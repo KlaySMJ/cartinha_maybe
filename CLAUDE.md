@@ -1,6 +1,8 @@
 # Guild for Hire: contexto e progresso
 
-Leia isto antes de mexer no projeto. Atualizado em 24/12/2026.
+@AGENTS.md
+
+Siga as instruções de `AGENTS.md` antes de qualquer tarefa. Este arquivo guarda o estado do projeto. Atualizado em 24/12/2026.
 
 ## O projeto
 
