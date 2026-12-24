@@ -1,8 +1,0 @@
-#modal, .over { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; background: #06161bcc; padding: 1rem; }
-#modal { z-index: 55; }
-.modal-box { max-width: min(66rem, 96vw); max-height: 90vh; overflow: auto; background: var(--table-dark); border: 4px solid var(--ink); border-radius: 1.2rem; padding: 1.4rem 1.8rem; display: grid; gap: 1rem; }
-.over .modal-box { text-align: center; justify-items: center; padding: 2rem 3rem; }
-.modal-box:has(.deck-grid) { width: 66rem; }
-.modal-box header { display: flex; justify-content: space-between; align-items: center; gap: 2rem; }
-.rules { max-width: 46rem; font-weight: 500; display: grid; gap: .7rem; } .rules ul { margin: 0; padding-left: 1.2rem; }
-.rules dl { display: grid; grid-template-columns: max-content 1fr; gap: .3rem 1rem; margin: 0; } .rules dt { color: var(--yellow); font-weight: 800; } .rules dd { margin: 0; }

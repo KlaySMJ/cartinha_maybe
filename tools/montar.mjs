@@ -8,7 +8,7 @@ const ctx = await context({
   absWorkingDir: fileURLToPath(new URL('..', import.meta.url)),
   entryPoints: { jogo: 'src/ui/main.js', 'jogo-estilo': 'src/styles/index.css' },
   outdir: 'dist', bundle: true, format: 'iife', charset: 'utf8', target: 'es2022',
-  loader: { '.woff2': 'dataurl' }, logLevel: 'info',
+  loader: { '.woff2': 'dataurl', '.webp': 'dataurl' }, logLevel: 'info',
   banner: { js: '// Gerado por "npm run montar". Edite os arquivos em src/, não este.', css: '/* Gerado por "npm run montar". Edite os arquivos em src/, não este. */' },
 });
 await ctx.rebuild();

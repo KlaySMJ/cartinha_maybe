@@ -1,0 +1,4 @@
+@font-face { font-family: Gra; font-weight: 700; src: url('../../node_modules/@fontsource/grandstander/files/grandstander-latin-700-normal.woff2') format('woff2'); }
+@font-face { font-family: Gra; font-weight: 800; src: url('../../node_modules/@fontsource/grandstander/files/grandstander-latin-800-normal.woff2') format('woff2'); }
+@font-face { font-family: Atk; font-weight: 400; src: url('../../node_modules/@fontsource/atkinson-hyperlegible-next/files/atkinson-hyperlegible-next-latin-400-normal.woff2') format('woff2'); }
+@font-face { font-family: Atk; font-weight: 700; src: url('../../node_modules/@fontsource/atkinson-hyperlegible-next/files/atkinson-hyperlegible-next-latin-700-normal.woff2') format('woff2'); }

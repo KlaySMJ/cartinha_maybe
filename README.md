@@ -16,9 +16,11 @@ Jogo de cartas PVE por turnos. Regras em [docs/regras.md](docs/regras.md).
 | `src/data/config.js` | Números gerais: vida, mana, mão, rodadas |
 | `src/engine/battle` | Regras da luta, sem ligação com a tela |
 | `src/engine/ai`, `src/engine/run` | Decisões do inimigo; rodadas e recompensas |
-| `src/ui/screens`, `components`, `battle` | Telas, peças reutilizáveis e a tela de luta |
-| `src/ui/art` | Desenhos em SVG: personagens por classe e inimigo, ícones e objetos do balcão. Carta sem desenho usa o emoji |
-| `src/styles` | Estilos, na mesma divisão |
+| `src/ui/main.js`, `cenas.js`, `textos.js` | Telas, animações e controles; cor de cada lugar; frases e títulos |
+| `src/ui/arte` | Artes novas aprovadas |
+| `src/ui/art` | Desenhos antigos em SVG, usados enquanto a arte nova de cada carta não chega |
+| `src/styles` | Estilos e fontes |
+| `docs/redesign` | Direção do visual novo, brief das imagens e artes em tamanho original |
 | `dist` | Jogo montado, gerado a partir de `src`. Não edite à mão |
 | `tests`, `tools` | Testes; montagem e simulador |
 

@@ -8,10 +8,37 @@
   <link rel="stylesheet" href="dist/jogo-estilo.css">
 </head>
 <body>
-  <div id="scene" hidden aria-hidden="true"></div>
-  <main id="app"></main>
-  <div id="modal" hidden></div>
-  <div id="inspector" hidden></div>
+<svg width="0" height="0" style="position:absolute"><defs>
+<symbol id="s-tinteiro" viewBox="0 0 70 70"><path class="o" fill="#2a7f92" d="M35 5c18-1 31 13 30 30 0 18-13 31-31 30C17 65 4 52 5 34 5 17 17 5 35 5z"/><path fill="#3fb6c9" d="M35 11c14 0 24 10 24 23 0 5-2 10-5 14C42 45 24 47 14 40 9 24 20 11 35 11z"/><path fill="#c9f3f6" d="M18 22c4-6 9-8 14-8 2 0 1 4-1 4-4 1-7 3-9 7-2 2-5 0-4-3z"/></symbol>
+<symbol id="s-cera" viewBox="0 0 100 100"><path class="o" fill="#e8503a" d="M50 5c12-2 18 6 28 9 11 3 15 13 14 24 0 9 6 15 1 26-4 10-13 11-20 19-8 9-16 13-27 11-10-1-16-6-24-11C12 77 7 70 7 58c0-9-5-16 0-27C12 21 20 20 28 13c6-6 13-7 22-8z"/><path fill="#b8362d" d="M91 40c0 9 6 15 1 26-4 9-13 10-20 18-8 8-16 12-26 10-9-1-15-5-22-10 30 8 58-8 67-44z"/><circle cx="50" cy="49" r="31" fill="none" stroke="#b8362d" stroke-width="4"/><path d="M24 30c5-8 12-12 20-13" fill="none" stroke="#ffb3a0" stroke-width="5" stroke-linecap="round"/></symbol>
+<symbol id="s-losango" viewBox="0 0 100 100"><path class="o" fill="#e0a63a" d="M51 5 94 48 50 95 6 51z"/><path fill="#b57a26" d="M94 48 50 95 40 85 82 40z"/><path d="M20 47 46 20" stroke="#ffe6a3" stroke-width="5" stroke-linecap="round"/></symbol>
+<symbol id="s-cadeado" viewBox="0 0 100 100"><path class="o" fill="none" style="stroke-width:19" d="M30 48V32c1-26 41-26 41 1v15"/><path d="M30 48V32c1-26 41-26 41 1v15" fill="none" stroke="#a7a0bd" stroke-width="9"/><path class="o" fill="#77708f" d="M17 47c22-4 45-3 67 0 3 15 2 30-1 44-22 4-44 4-65 0-3-15-3-30-1-44z"/><path fill="#1a1020" d="M50 58c8 0 11 9 5 13l4 13H42l4-13c-6-4-3-13 4-13z"/></symbol>
+<symbol id="s-aperto" viewBox="0 0 100 100"><use href="#s-cera"/><path fill="#ffd9cd" stroke="#b8362d" stroke-width="3" stroke-linejoin="round" d="M50 27l7 14 16 2-12 11 3 16-14-8-14 8 3-16-12-11 16-2z"/></symbol>
+<symbol id="s-ampulheta" viewBox="0 0 50 50"><path class="o" style="stroke-width:4" fill="#f3f0e6" d="M10 5h30v5c0 8-11 9-11 15s11 7 11 15v5H10v-5c0-8 11-9 11-15S10 18 10 10z"/><path fill="#f4be3f" d="M15 40c2-6 7-7 10-9 3 2 8 3 10 9zM17 14h16c-2 4-6 5-8 8-2-3-6-4-8-8z"/></symbol>
+<symbol id="s-escudo" viewBox="0 0 100 100"><path class="o" fill="#aeb7cc" d="M50 6c14 8 26 11 39 11 2 34-7 60-39 77C18 77 9 51 11 17c13 0 25-3 39-11z"/><path fill="#77809d" d="M89 17c2 34-7 60-39 77V84c22-14 31-35 31-62z"/></symbol>
+<symbol id="s-fumo" viewBox="0 0 70 60"><path class="o" fill="#d8d3e3" d="M18 52C2 52 1 32 15 30 12 12 34 4 42 17c14-6 26 8 18 19 9 5 5 17-7 16z"/><path class="f" d="M26 38c0-9 13-10 14-1 1 7-8 9-9 3"/></symbol>
+</defs></svg>
+<div id="stage">
+<svg id="cena" viewBox="-960 -540 3840 2160"></svg><div id="luz"></div><div id="luz2"></div>
+<header id="prog"><h1></h1><p><span id="pedido"></span><br><span id="turno"></span></p></header>
+<div id="rival-mao"></div>
+<div id="rivaldeck" style="left:360px;top:-6px;width:80px;height:100px;z-index:49" class="rot"></div>
+<button id="rival" aria-label="Chefe inimigo"><div class="figc"></div><div class="vida"><svg><use href="#s-cera"/></svg><div class="num"></div></div></button><div id="rplaca" class="placa"></div>
+<div id="rmana" class="barra mini" style="left:1196px;top:132px;z-index:52"></div>
+<button id="eu" class="ret" aria-label="Seu herói" style="left:166px;top:684px"><div class="aro"></div><div class="plaq"></div><div class="vida"><svg><use href="#s-cera"/></svg><div class="num"></div></div></button>
+<button id="poder" aria-label="Poder heroico"><svg viewBox="0 0 104 104"><circle cx="52" cy="52" r="45" class="o" fill="#2f2a55"/><circle cx="52" cy="52" r="40" fill="none" stroke="#1a1020" stroke-width="8"/><circle class="anel" cx="52" cy="52" r="40" fill="none" stroke="#f4be3f" stroke-width="7" stroke-dasharray="251.3" transform="rotate(-90 52 52)"/><g class="ic"></g></svg></button>
+<div id="mana" class="barra" style="left:92px;top:984px;z-index:52"></div>
+<button id="sineta" aria-label="Encerrar turno"><svg viewBox="0 0 190 165"><circle class="halo" cx="95" cy="95" r="88" fill="#f4be3f44"/><path class="o" fill="#7a4636" d="M22 132c45-8 100-9 146 0l5 24c-50 7-105 7-156 0z"/><path fill="#a8673c" d="M28 136c42-6 92-7 134-1l1 7c-45-5-92-4-136 1z"/><g class="campa"><path class="o" fill="#e0a63a" d="M34 126c0-45 24-74 61-75 38 0 61 30 62 74-41 7-82 7-123 1z"/><path fill="#b57a26" d="M157 125c-41 7-82 7-122 1 60-1 95-22 98-60 16 14 24 35 24 59z"/><path d="M52 104c4-18 13-29 27-35" fill="none" stroke="#ffe6a3" stroke-width="8" stroke-linecap="round"/><path class="o" fill="#e8503a" d="M83 50c-2-8-1-14 1-19 8-3 15-3 22 0 3 6 3 12 1 19z"/></g></svg><span class="plaq2">Encerrar turno</span></button>
+<div id="deck" style="left:1632px;top:896px;width:160px;height:160px;z-index:51"><svg viewBox="0 0 160 160"><path class="o" fill="#4a4fb5" d="M26 14l112-4 2 90H24z"/><path class="o" fill="#5d62c8" d="M20 30l122-4 2 80H18z"/><path class="o" fill="#a8673c" d="M8 58c48-5 98-5 146 0l-6 92c-46 6-90 6-134 0z"/><path fill="#7a4636" d="M150 118l-2 32c-46 6-90 6-134 0l-2-24c48 9 95 6 138-8z"/><path class="o" fill="#e0a63a" d="M58 124c14-3 30-3 45 0l-4 13c-12 3-25 3-37 0z"/></svg><div class="num cont" style="left:0;right:0;top:78px;text-align:center"></div></div>
+<div id="descarte" style="left:1806px;top:924px;width:90px;height:130px;z-index:51"><svg viewBox="0 0 90 130"><path class="o" fill="#77708f" d="M8 112c24-9 51-9 75 0-3 14-71 15-75 0z"/><path class="o" style="stroke-width:9" d="M45 112V14"/><path d="M45 112V12" stroke="#c9c4d6" stroke-width="4"/><g id="folhas"></g></svg><div class="num cont" style="left:0;right:0;top:52px;text-align:center"></div></div>
+<div id="passivas"></div><button id="arma" aria-label="Arma equipada" hidden></button><div id="fumaca"></div><button id="campo-eu" class="cpo" hidden></button><button id="campo-ri" class="cpo" hidden></button><div id="estado"></div>
+<div id="dica" role="status"><span></span></div>
+<svg id="mira"><path id="fio0" fill="none" stroke="#1a1020" stroke-width="17" stroke-linecap="round" stroke-dasharray="21 20"/><path id="fio" fill="none" stroke="#ff4f8b" stroke-width="10.5" stroke-linecap="round" stroke-dasharray="21 20" style="filter:drop-shadow(0 0 7px #ff4f8b)"/></svg>
+<div id="mao"></div>
+<div id="tip" class="dicaobj"></div>
+<div id="insp" role="dialog" aria-label="Inspeção de carta"></div>
+<div id="foco" aria-hidden="true"></div><div id="troca"></div><div id="tela"></div><div id="cartas" role="dialog" aria-label="Baralho"></div><div id="pasta" aria-hidden="true"><i></i><i></i></div>
+</div>
   <noscript>O jogo precisa de JavaScript.</noscript>
   <script src="dist/jogo.js"></script>
 </body>
