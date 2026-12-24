@@ -1,0 +1,34 @@
+.battle { height: 100dvh; min-height: 46rem; overflow: hidden; }
+.table { height: 100%; display: grid; grid-template-rows: 9.3rem 11.5rem 2.5rem 11.5rem minmax(0, 1fr); gap: .3rem; padding: .3rem 1.4rem 0; }
+.top { position: relative; display: flex; justify-content: space-between; align-items: flex-start; }
+.top .hero { position: absolute; left: 50%; margin-left: -5.1rem; bottom: -.55rem; }
+.foe-info { display: grid; gap: .25rem; justify-items: start; background: #1a0f17d9; border: 3px solid var(--ink); border-radius: .5rem; padding: .45rem .9rem .5rem; } .foe-info strong { font: 700 2.1rem/1 var(--title); }
+.counts { display: flex; gap: 1rem; font-size: 1.05rem; font-weight: 800; } .low { color: var(--yellow); }
+.tools { display: flex; gap: .6rem; }
+.mana { display: inline-flex; align-items: center; gap: .15rem; } .mana b { margin-right: .4rem; font-size: 1.2rem; } .mana i { width: 1.1rem; height: 1.1rem; border-radius: .2rem; transform: rotate(45deg) scale(.75); border: 2px solid var(--ink); background: #0007; } .mana i.used { background: #2b4a80; } .mana i.full { background: linear-gradient(135deg, #b5e3ff, #2f8dff 60%); box-shadow: 0 0 .5rem #58b4ff; }
+.board { position: relative; z-index: 1; display: flex; justify-content: center; align-items: center; gap: 1.7rem; }
+/* Balcão do inimigo em cima, mesa da guilda embaixo. */
+.board::before { content: ''; position: absolute; z-index: -1; inset: 0 calc(50% - 21rem); border: 3px solid var(--ink); border-radius: 1rem; background: linear-gradient(#662238, #44152a); box-shadow: 0 .3rem .8rem #0009; outline: 2px dashed #e08a9c55; outline-offset: -.55rem; }
+.board.player::before { background: linear-gradient(#1f6a5c, #174f49); outline-color: #a6e8cf55; }
+.board.drop::before { box-shadow: 0 0 0 4px var(--yellow), 0 0 2rem #ffcb4588; } .board.drop { cursor: pointer; }
+.mid { position: relative; z-index: 1; display: grid; grid-template-columns: 1fr 42rem 1fr; align-items: center; }
+.hint { position: relative; top: -.15rem; grid-column: 2; padding: .1rem 1rem .2rem; text-align: center; font: 400 1.7rem/1.1 var(--led); color: #ffb340; text-shadow: 0 0 .6rem #ff8a00aa; background: repeating-linear-gradient(#0000 0 2px, #0005 2px 4px), #17090b; border: 3px solid var(--ink); border-radius: .3rem; box-shadow: 0 0 0 2px #7d6a5a; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mid .end { grid-column: 3; justify-self: start; margin-left: .9rem; min-width: 10rem; padding-inline: .6rem; }
+.bottom { position: relative; z-index: 2; display: flex; gap: 1rem; align-items: flex-end; margin: 0 -1.4rem; padding: 0 1.4rem .7rem; background: linear-gradient(#26131bcc, #1c0d15f0); border-top: 3px solid var(--ink); box-shadow: inset 0 4px 0 -1px #c9973c; }
+.me, .mine-info { width: 22rem; flex: none; display: grid; gap: .8rem; align-content: end; }
+/* O herói do jogador sai por cima do balcão, atrás da placa com nome e mana. */
+.me { position: relative; height: 100%; }
+.me::before { content: ''; position: absolute; left: -3rem; bottom: 0; width: 20rem; height: 18rem; background: radial-gradient(closest-side, #59f0d04d, #0000); pointer-events: none; }
+.me .hero { position: absolute; left: -.3rem; bottom: 2.7rem; }
+.me-side { position: absolute; left: 15.2rem; bottom: 3.7rem; display: grid; gap: .9rem; justify-items: center; }
+.plate { position: absolute; z-index: 3; left: 0; right: .6rem; bottom: 0; display: flex; align-items: center; justify-content: space-between; gap: .8rem; padding: .2rem .8rem .3rem; background: linear-gradient(#fdf3d8, #dcc394); color: var(--ink); border: 3px solid var(--ink); border-radius: .4rem; box-shadow: 0 .25rem 0 var(--ink); } .plate strong { font: 700 1.9rem/1 var(--title); }
+.mine-info { justify-items: end; gap: .4rem; } .mine-info .chips { justify-content: flex-end; }
+.pile { width: 5.2rem; height: 6.6rem; display: grid; place-content: center; justify-items: center; border: 3px solid var(--ink); border-radius: .4rem; background: repeating-linear-gradient(45deg, #a92a55 0 .5rem, #8d1f46 .5rem 1rem); box-shadow: .2rem .2rem 0 #ecd6a6, .25rem .25rem 0 2px var(--ink), .5rem .5rem 0 #ecd6a6, .55rem .55rem 0 2px var(--ink); margin: 0 .8rem .6rem 0; line-height: 1; text-shadow: 0 2px 0 var(--ink); } .pile b { font-size: 2.3rem; } .pile.low { color: var(--yellow); } .pile.empty { background: #0005; border-style: dashed; box-shadow: none; }
+.power { width: 6rem; height: 6rem; padding: 0; border: 3px solid var(--ink); border-radius: 50%; background: #5d4a58; box-shadow: 0 .3rem 0 var(--ink); display: grid; place-content: center; justify-items: center; line-height: 1; } .power .ico { width: 2.9rem; height: 2.9rem; } .power small { font-size: .98rem; font-weight: 800; } .power:not(.ready) .ico { filter: grayscale(.8) brightness(.85); } .power.ready { background: var(--pink); box-shadow: 0 .3rem 0 var(--ink), 0 0 1.6rem var(--pink); }
+@media (prefers-reduced-motion: no-preference) { .power.ready { animation: call 1s ease-in-out var(--phase) infinite; } }
+.hand { flex: 1; display: flex; justify-content: center; align-items: flex-end; gap: .8rem; min-width: 0; }
+.hand .card { height: 11.4em; transform: translateY(var(--y)) rotate(var(--r)); transform-origin: 50% 130%; transition: transform .12s ease-out; }
+.hand .card.playable { box-shadow: 0 0 0 2px #5fe08f, 0 .25em .6em #000a; } .hand .card.blocked { filter: brightness(.74) saturate(.8); }
+.hand .card:hover, .hand .card:focus-visible, .hand .card.selected { transform: translateY(-1.3rem) scale(1.06); z-index: 3; filter: none; } .hand .card.selected { box-shadow: 0 0 0 4px var(--yellow); }
+.drawer { position: fixed; z-index: 35; top: 0; right: 0; bottom: 0; width: 21rem; background: #160c13f5; border-left: 3px solid var(--ink); padding: 1rem; display: flex; flex-direction: column; gap: .8rem; } .drawer header { display: flex; justify-content: space-between; align-items: center; }
+.log { margin: 0; padding: 0; list-style: none; overflow: auto; flex: 1; font-size: 1.1rem; line-height: 1.25; display: grid; gap: .3rem; align-content: start; scrollbar-width: thin; } .log .turn { color: var(--yellow); font-weight: 800; border-bottom: 1px solid #fff3; }

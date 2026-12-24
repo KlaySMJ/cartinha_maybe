@@ -1,0 +1,20 @@
+{
+  "name": "guild-for-hire",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "montar": "node tools/montar.mjs",
+    "dev": "node tools/montar.mjs --observar",
+    "pretest": "npm run -s montar",
+    "test": "node --test tests/*.test.js",
+    "simular": "node tools/simular.mjs"
+  },
+  "devDependencies": {
+    "@fontsource/barlow-semi-condensed": "5.3.1",
+    "@fontsource/grenze": "5.3.1",
+    "@fontsource/grenze-gotisch": "5.3.1",
+    "@fontsource/vt323": "5.3.1",
+    "esbuild": "0.25.0"
+  }
+}

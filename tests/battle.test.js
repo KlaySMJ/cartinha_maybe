@@ -1,0 +1,238 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { CARDS } from '../src/data/cards/index.js';
+import { CLASSES } from '../src/data/classes/index.js';
+import { ENEMIES } from '../src/data/enemies/index.js';
+import * as B from '../src/engine/battle/index.js';
+import { enemyTurn } from '../src/engine/ai/index.js';
+import { battleSeed, enemyOf, newRun, refusePack, takePack } from '../src/engine/run/index.js';
+import { makePacks, makePassives } from '../src/engine/run/rewards.js';
+
+// Luta controlada: mesa vazia, mão escolhida e 7 de mana.
+function setup({ hand = [], mine = [], foes = [], enemy = 'slime', passives = [], deck } = {}) {
+  const b = B.createBattle({ deck: deck || Array(20).fill('cavaleiro'), enemyId: enemy, passives, seed: 7 });
+  B.mulligan(b, []);
+  const put = (s, id) => { const d = CARDS[id]; const c = { uid: b.nextUid++, id, owner: s, slot: b.sides[s].board.length, atk: d.atk, hp: d.hp, maxHp: d.hp, tempAtk: 0, kw: [], tempKw: [], equip: null, sick: false, attacks: 1 }; b.sides[s].board.push(c); return c; };
+  const p = b.sides.player;
+  p.mana = p.maxMana = 7;
+  p.hand = hand.map(id => ({ uid: b.nextUid++, id }));
+  return { b, p, e: b.sides.enemy, h: p.hand.map(c => c.uid), m: mine.map(id => put('player', id)), f: foes.map(id => put('enemy', id)) };
+}
+
+test('decks têm o tamanho definido', () => {
+  assert.equal(CLASSES.cacador.deck.length, 10);
+  for (const e of Object.values(ENEMIES)) {
+    assert.equal(Object.values(e.deck).reduce((a, n) => a + n), 9 + e.round * 3);
+    for (const id of Object.keys(e.deck)) assert.ok(CARDS[id], id);
+  }
+});
+
+test('começa com 3 cartas, compra no turno 1 e a mana vai até 7', () => {
+  const b = B.createBattle({ deck: Array(30).fill('cavaleiro'), enemyId: 'slime' });
+  assert.equal(b.sides.player.hand.length, 3);
+  B.mulligan(b, [b.sides.player.hand[0].uid]);
+  assert.equal(b.sides.player.hand.length, 4);
+  assert.equal(b.sides.player.mana, 1);
+  for (let i = 0; i < 9; i++) { B.endTurn(b); b.sides.enemy.hand = []; B.endTurn(b); }
+  assert.equal(b.sides.player.mana, 7);
+  assert.equal(b.sides.player.hand.length, 7, 'mão limitada a 7');
+});
+
+test('deck de 10 cartas perde no turno 12, no quinto Quebra-Galho', () => {
+  const b = B.createBattle({ deck: CLASSES.cacador.deck, enemyId: 'slime' });
+  B.mulligan(b, []);
+  while (!b.winner) B.endTurn(b);
+  assert.equal(b.winner, 'enemy');
+  assert.equal(b.endReason, 'deck');
+  assert.equal(b.sides.player.turns, 12);
+});
+
+test('herói só é atacado com a mesa vazia, exceto por Esquivo', () => {
+  const { b, m, f, e } = setup({ mine: ['cavaleiro', 'entregadora'], foes: ['rato'] });
+  assert.deepEqual(B.attackTargets(b, m[0]), [f[0].uid]);
+  assert.ok(B.attackTargets(b, m[1]).includes('hero:enemy'));
+  B.attack(b, m[0].uid, f[0].uid);
+  assert.equal(e.board.length, 0);
+  assert.deepEqual(B.attackTargets(b, m[1]), ['hero:enemy']);
+});
+
+test('Atropelar passa o excesso e só ao atacar', () => {
+  const { b, m, f, e } = setup({ mine: ['orc'], foes: ['rato'] });
+  B.attack(b, m[0].uid, f[0].uid);
+  assert.equal(e.hp, ENEMIES.slime.hp - 5);
+});
+
+test('criatura nova espera um turno, salvo Investida', () => {
+  const { b, h } = setup({ hand: ['cavaleiro', 'capanga'] });
+  B.playCard(b, 'player', h[0]); B.playCard(b, 'player', h[1]);
+  assert.equal(B.canAttack(b, B.find(b, h[0])), false);
+  assert.equal(B.canAttack(b, B.find(b, h[1])), true);
+});
+
+test('tributo com mesa cheia reserva o espaço e a ficha não bloqueia a carta', () => {
+  const { b, h, m, p } = setup({ hand: ['orc'], mine: ['estagiario', 'cavaleiro', 'cavaleiro'] });
+  B.playCard(b, 'player', h[0], { tributes: [m[0].uid] });
+  assert.deepEqual(p.board.map(c => c.id), ['orc', 'cavaleiro', 'cavaleiro']);
+});
+
+test('tributo com espaço sobrando ainda invoca a ficha de Ao morrer', () => {
+  const { b, h, m, p } = setup({ hand: ['orc'], mine: ['estagiario'] });
+  B.playCard(b, 'player', h[0], { tributes: [m[0].uid] });
+  assert.deepEqual(p.board.map(c => c.id), ['orc', 'substituto']);
+  assert.equal(p.discount, 1, 'Reposição vale para a próxima criatura');
+});
+
+test('mesa cheia impede criatura comum e tributo é sempre exigido', () => {
+  const { b, h } = setup({ hand: ['cavaleiro'], mine: ['cavaleiro', 'cavaleiro', 'cavaleiro'] });
+  assert.match(B.whyNotPlay(b, 'player', h[0]), /cheia/);
+  const x = setup({ hand: ['orc'] });
+  assert.match(B.whyNotPlay(x.b, 'player', x.h[0]), /tributo/);
+});
+
+test('Escudeiro tributado fortalece a criatura que entra', () => {
+  const { b, h, m, p } = setup({ hand: ['ogro'], mine: ['escudeiro'] });
+  B.playCard(b, 'player', h[0], { tributes: [m[0].uid] });
+  assert.equal(p.board[0].atk, 7);
+});
+
+test('equipamento novo substitui o anterior e maldição remove melhoria', () => {
+  const { b, h, m, e } = setup({ hand: ['exclusividade'], mine: ['cavaleiro'] });
+  B.playCard(b, 'player', h[0], { targets: [m[0].uid] });
+  assert.equal(B.getAtk(b, m[0]), 4); assert.equal(m[0].hp, 5);
+  b.active = 'enemy'; e.mana = 7; e.hand = [{ uid: 999, id: 'mofo' }];
+  B.playCard(b, 'enemy', 999, { targets: [m[0].uid] });
+  assert.equal(B.getAtk(b, m[0]), 0); assert.equal(m[0].hp, 3);
+  assert.ok(b.sides.player.discard.some(c => c.id === 'exclusividade'));
+});
+
+test('empate é derrota do jogador', () => {
+  const { b, m, f, p, e } = setup({ mine: ['orc'], foes: ['dinamite'] });
+  p.hp = 1; e.hp = 1;
+  p.board = [m[0]]; m[0].hp = 1; f[0].atk = 1;
+  // o orc morre junto; a dinamite só pode acertar o herói
+  B.attack(b, m[0].uid, f[0].uid);
+  assert.equal(b.winner, 'enemy');
+});
+
+test('Hora Extra libera após 5 criaturas e recarrega em 3 turnos', () => {
+  const { b, p, h } = setup({ hand: ['mutirao', 'cavaleiro'] });
+  p.power.progress = 2;
+  B.playCard(b, 'player', h[0]);
+  assert.notEqual(B.whyNotPower(b), '');
+  B.playCard(b, 'player', h[1]);
+  B.usePower(b);
+  assert.deepEqual(p.board.map(c => c.atk), [2, 2, 3]);
+  const used = p.turns;
+  while (B.whyNotPower(b)) { B.endTurn(b); }
+  assert.equal(p.turns, used + 3);
+});
+
+test('magia de campo dura o número de turnos escrito', () => {
+  const { b, h, p } = setup({ hand: ['seguro'] });
+  B.playCard(b, 'player', h[0]);
+  for (let i = 0; i < 2; i++) { B.endTurn(b); B.endTurn(b); }
+  assert.ok(p.field);
+  B.endTurn(b); B.endTurn(b);
+  assert.equal(p.field, null);
+});
+
+test('Pedágio encarece só a primeira carta do turno', () => {
+  const { b, h, p, e } = setup({ hand: ['cavaleiro', 'cavaleiro'] });
+  e.field = { uid: 900, id: 'pedagio', turns: 2 };
+  B.playCard(b, 'player', h[0]);
+  assert.equal(p.mana, 4);
+  assert.equal(B.getCost(b, 'player', p.hand[0]), 2);
+});
+
+test('cartas nunca se perdem nem se duplicam durante lutas completas', () => {
+  for (const enemyId of Object.keys(ENEMIES)) for (let seed = 1; seed <= 30; seed++) {
+    const run = newRun(seed); takePack(run, (run.offer = makePacks(run), 0));
+    const b = B.createBattle({ deck: run.deck, enemyId, seed });
+    B.mulligan(b, []);
+    const count = s => { const x = b.sides[s]; const eq = [...b.sides.player.board, ...b.sides.enemy.board].filter(c => c.equip?.by === s).length;
+      return x.deck.length + [...x.hand, ...x.discard, ...x.board].filter(c => !CARDS[c.id].token).length + (x.field ? 1 : 0) + eq; };
+    const total = { player: count('player'), enemy: count('enemy') };
+    for (let i = 0; i < 80 && !b.winner; i++) {
+      if (b.active === 'enemy') enemyTurn(b);
+      else {
+        const card = b.sides.player.hand.find(c => !B.whyNotPlay(b, 'player', c.uid));
+        if (card) {
+          const d = CARDS[card.id];
+          B.playCard(b, 'player', card.uid, { tributes: b.sides.player.board.slice(0, d.tribute || 0).map(c => c.uid), targets: (d.target || []).map(t => B.validTargets(b, 'player', t)[0]) });
+        } else B.endTurn(b);
+      }
+      for (const s of ['player', 'enemy']) {
+        const slots = b.sides[s].board.map(c => c.slot);
+        assert.ok(slots.every(x => [0, 1, 2].includes(x)));
+        assert.deepEqual(slots, [...new Set(slots)].sort(), 'colunas únicas e em ordem');
+      }
+      if (!b.winner) { assert.equal(count('player'), total.player, enemyId); assert.equal(count('enemy'), total.enemy, enemyId); }
+    }
+  }
+});
+
+test('recompensas: 3 pacotes de 3, no máximo 1 neutra, 2 passivas da classe e 1 geral', () => {
+  for (let seed = 1; seed < 300; seed++) {
+    const run = newRun(seed), packs = makePacks(run);
+    assert.equal(new Set(packs.map(p => p.arch)).size, 3);
+    for (const p of packs) { assert.equal(p.cards.length, 3); assert.ok(p.cards.filter(id => CARDS[id].arch === 'neutra').length <= 1); assert.ok(new Set(p.cards).size >= 2); }
+    assert.equal(new Set(makePassives(run)).size, 3);
+  }
+});
+
+test('recusar pacote remove 1 carta, mas o deck nunca fica abaixo de 8', () => {
+  const run = newRun(3);
+  run.offer = makePacks(run); refusePack(run, 0);
+  assert.equal(run.deck.length, 9);
+  run.deck.length = 8;
+  assert.throws(() => refusePack(run, 0));
+});
+
+test('recomeçar a luta salva repete a mesma mão e o mesmo deck', () => {
+  const run = newRun(5), again = JSON.parse(JSON.stringify(run));
+  const make = r => B.createBattle({ deck: r.deck, enemyId: enemyOf(r), passives: r.passives, seed: battleSeed(r) });
+  assert.deepEqual(make(run), make(again));
+  run.round = 2;
+  assert.notDeepEqual(make(run).sides.player.hand, make(again).sides.player.hand);
+});
+
+const layout = side => [0, 1, 2].map(i => side.board.find(c => c.slot === i)?.id || null);
+
+test('criatura mantém a coluna quando outra morre', () => {
+  const { b, p, m, h } = setup({ hand: ['cavaleiro'], mine: ['cavaleiro', 'entregadora', 'capanga'], foes: ['orc'] });
+  B.attack(b, m[0].uid, b.sides.enemy.board[0].uid);
+  assert.deepEqual(layout(p), [null, 'entregadora', 'capanga']);
+  assert.deepEqual(B.openSlots(b, 'player'), [0]);
+  B.playCard(b, 'player', h[0]);
+  assert.deepEqual(layout(p), ['cavaleiro', 'entregadora', 'capanga']);
+});
+
+test('jogador escolhe a coluna; coluna ocupada é recusada sem gastar mana', () => {
+  const { b, p, h } = setup({ hand: ['cavaleiro', 'capanga'] });
+  B.playCard(b, 'player', h[0], { slot: 2 });
+  assert.deepEqual(layout(p), [null, null, 'cavaleiro']);
+  const mana = p.mana;
+  for (const slot of [2, 3, -1]) assert.throws(() => B.playCard(b, 'player', h[1], { slot }), /coluna/);
+  assert.equal(p.mana, mana);
+  assert.equal(p.hand.length, 1);
+  B.playCard(b, 'player', h[1], { slot: 1 });
+  assert.deepEqual(layout(p), [null, 'capanga', 'cavaleiro']);
+});
+
+test('tributo entra na coluna escolhida e a ficha não a ocupa', () => {
+  const a = setup({ hand: ['orc'], mine: ['estagiario', 'cavaleiro'] });
+  assert.deepEqual(B.openSlots(a.b, 'player', [a.m[0].uid]), [0, 2]);
+  assert.throws(() => B.playCard(a.b, 'player', a.h[0], { tributes: [a.m[0].uid], slot: 1 }), /coluna/);
+  B.playCard(a.b, 'player', a.h[0], { tributes: [a.m[0].uid], slot: 2 });
+  assert.deepEqual(layout(a.p), ['substituto', 'cavaleiro', 'orc']);
+  const c = setup({ hand: ['orc'], mine: ['estagiario', 'cavaleiro'] });
+  B.playCard(c.b, 'player', c.h[0], { tributes: [c.m[0].uid], slot: 0 });
+  assert.deepEqual(layout(c.p), ['orc', 'cavaleiro', 'substituto']);
+});
+
+test('ficha de Ao morrer surge na coluna de quem morreu', () => {
+  const { b, p, m, f } = setup({ mine: ['cavaleiro', 'cavaleiro', 'estagiario'], foes: ['ratazana'] });
+  p.board.shift();
+  B.attack(b, m[2].uid, f[0].uid);
+  assert.deepEqual(layout(p), [null, 'cavaleiro', 'substituto']);
+});

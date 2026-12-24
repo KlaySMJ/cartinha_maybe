@@ -1,0 +1,16 @@
+.art { position: relative; }
+.portrait { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+.emoji { display: grid; place-items: center; width: 100%; height: 100%; font-size: 3rem; background: #b9a98a; }
+.ico { width: 1.15em; height: 1.15em; vertical-align: -.2em; }
+.eyes { transform-box: fill-box; transform-origin: center; }
+@media (prefers-reduced-motion: no-preference) {
+  .battle .fig { transform-origin: 60px 120px; animation: breathe 3s ease-in-out calc(var(--phase) + var(--d, 0s)) infinite; }
+  .battle .creature .eyes, .battle .hero .eyes { animation: blink 5s linear calc(var(--phase) + var(--d, 0s)) infinite; }
+  .battle .hand .fig, .battle .hand .eyes { animation: none; }
+  .hero.panic .fig { animation: panic .16s linear infinite; } .hero.panic .eyes { animation: none; transform: scale(1.22); }
+  .spark { transform-box: fill-box; transform-origin: center; animation: spark .5s steps(2) infinite; }
+}
+@keyframes breathe { 50% { transform: scale(1.015, 1.035); } }
+@keyframes blink { 0%, 95%, 100% { transform: none; } 97.5% { transform: scaleY(.08); } }
+@keyframes panic { 25% { transform: translateX(-1.6px); } 75% { transform: translateX(1.6px); } }
+@keyframes spark { 50% { transform: scale(1.35) rotate(20deg); } }

@@ -1,0 +1,19 @@
+#scene { position: fixed; inset: 0; z-index: 0; overflow: hidden; }
+.wood { position: absolute; inset: 0; background: var(--grain), repeating-linear-gradient(#0008 0 3px, #fff1 3px 5px, #0000 5px 10.5rem), linear-gradient(#7a4a2e, #6d3f27 60%, #5a3221); }
+.ambient { position: absolute; inset: 0; background: radial-gradient(26rem 14rem at 50% 3rem, #ffcb7a66, #0000 75%), radial-gradient(22rem 18rem at 6% 48%, #ffb04a40, #0000 70%), radial-gradient(circle at 50% 48%, #0000 34%, #120810d9 92%); }
+/* Objetos pequenos e escuros nas bordas: dão clima sem disputar atenção com a luta. */
+.thing { position: absolute; transform: translateY(-50%); } .thing svg { display: block; width: 100%; overflow: visible; }
+.candles, .mug, .router, .memo { filter: brightness(.72) saturate(.85) drop-shadow(0 .4rem .3rem #0009); }
+.neon { z-index: 1; left: 3rem; top: 34%; width: 12rem; text-align: center; padding: .4rem 0 .5rem; border: 3px solid #ff8db3; border-radius: .7rem; box-shadow: 0 0 1rem #ff4f8b88, inset 0 0 1rem #ff4f8b44; } .neon b { display: block; font: 700 2.4rem/.9 var(--title); color: #ffe3ee; text-shadow: 0 0 .3rem #ff4f8b, 0 0 1.1rem #ff4f8b; } .neon span { font: 400 1.25rem/1 var(--led); color: #c9fff2; text-shadow: 0 0 .7rem var(--cyan); }
+.candles { left: 2rem; top: 53%; width: 8rem; } .mug { left: 13rem; top: 55%; width: 7.5rem; } .router { right: 3rem; top: 62%; width: 10rem; }
+.memo { right: 4rem; top: 30%; width: 13rem; padding: 1.1rem .9rem; background: linear-gradient(#fdf3d8, #ecd6a6); color: var(--ink); border: 3px solid var(--ink); transform: translateY(-50%) rotate(3deg); display: grid; gap: .3rem; } .memo b { font: 700 1.35rem/1 var(--name); } .memo small { font-size: .95rem; } .memo span { font-size: 1rem; line-height: 1.15; }
+.memo::before { content: ''; position: absolute; top: -.8rem; left: 38%; width: 3.4rem; height: 1.3rem; background: #ffe46bcc; transform: rotate(-4deg); }
+@media (prefers-reduced-motion: no-preference) {
+  .flame { transform-box: fill-box; transform-origin: 50% 100%; animation: flame .9s ease-in-out infinite alternate; } .flame:nth-of-type(2) { animation-duration: .7s; } .flame:nth-of-type(3) { animation-duration: 1.1s; }
+  .led { animation: led 1.1s steps(2) infinite; } .steam { animation: steam 3s ease-in-out infinite; }
+}
+/* Placa de hotel: o letreiro falha de vez em quando e o "aberta 24h" pisca. */
+@media (prefers-reduced-motion: no-preference) { .neon { animation: sign 7s linear infinite; } .neon span { animation: vacancy 2s steps(1) infinite; } }
+@keyframes sign { 0%, 58%, 62%, 74%, 78%, 100% { opacity: 1; } 59%, 61% { opacity: .35; } 75%, 77% { opacity: .5; } }
+@keyframes vacancy { 0%, 100% { opacity: 1; } 60% { opacity: .12; } }
+@keyframes flame { to { transform: scale(.88, 1.12) skewX(4deg); } } @keyframes led { 50% { fill: #14532d; } } @keyframes steam { 50% { transform: translateY(-5px); opacity: .4; } }
