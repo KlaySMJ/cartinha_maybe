@@ -18,6 +18,7 @@ Jogo de cartas PVE por turnos. Regras em [docs/regras.md](docs/regras.md).
 | `src/engine/ai`, `src/engine/run` | Decisões do inimigo; rodadas e recompensas |
 | `src/ui/main.js`, `cenas.js`, `textos.js` | Telas, animações e controles; cor de cada lugar; frases e títulos |
 | `src/ui/arte` | Artes novas aprovadas |
+| `src/ui/som.js`, `src/ui/sons` | Sons: cada `.mp3` da pasta entra no jogo pelo nome do arquivo. Rode `npm run montar` depois de trocar |
 | `src/ui/art` | Desenhos antigos em SVG, usados enquanto a arte nova de cada carta não chega |
 | `src/styles` | Estilos e fontes |
 | `docs/redesign` | Direção do visual novo, brief das imagens e artes em tamanho original |

@@ -209,3 +209,5 @@ svg .f{stroke:var(--ink);stroke-width:3;stroke-linejoin:round;stroke-linecap:rou
 .lutas{left:960px;top:500px;display:flex;gap:44px}.lutas>div{width:220px;font-size:calc(19px*var(--t));line-height:1.3}.lutas i{position:relative;display:block;width:150px;height:150px;border-radius:50%;border:7px solid var(--verde);overflow:hidden;margin-bottom:12px;box-shadow:0 0 0 5px var(--ink)}.lutas .mal i{border-color:var(--coral)}.lutas b{display:block;font:700 calc(23px*var(--t))/1.1 Gra}
 #tela .pal>.lutas{position:absolute}
 #pedido,#pedido+br{display:none}#prog{width:312px}#prog h1{font-size:28px;text-wrap:balance}#prog p{font-size:calc(17px*var(--t));margin-top:2px}
+#som{position:absolute;right:20px;top:18px;width:64px;height:64px;z-index:91;padding:0;border:0;background:none;cursor:pointer}
+#som[hidden]{display:none}#som svg{width:100%;height:100%}#som .off,#som.mudo .on{display:none}#som.mudo .off{display:inline}

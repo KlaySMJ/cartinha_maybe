@@ -1288,8 +1288,8 @@
   var NS = 'stroke="none"';
   var p = (d, fill = "none", o = "") => `<path d="${d}" fill="${fill}" ${o}/>`;
   var flat = (d, fill) => p(d, fill, NS);
-  var e = (cx, cy, rx, ry, fill, o = "") => `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="${fill}" ${o}/>`;
-  var dot = (cx, cy, r2, fill = INK) => e(cx, cy, r2, r2, fill, NS);
+  var e = (cx2, cy, rx, ry, fill, o = "") => `<ellipse cx="${cx2}" cy="${cy}" rx="${rx}" ry="${ry}" fill="${fill}" ${o}/>`;
+  var dot = (cx2, cy, r2, fill = INK) => e(cx2, cy, r2, r2, fill, NS);
   var r = (x, y, w, h, fill, rx = 2, o = "") => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${fill}" ${o}/>`;
   var text = (x, y, size, t, fill = INK, o = "", w = 0) => `<text x="${x}" y="${y}" font-size="${size}" text-anchor="middle" font-weight="900" font-family="Barlow Semi Condensed, Arial Narrow, sans-serif" fill="${fill}" ${NS} ${o} ${w ? `textLength="${w}" lengthAdjust="spacingAndGlyphs"` : ""}>${t}</text>`;
   var eyes = (body3) => `<g class="eyes">${body3}</g>`;
@@ -2301,6 +2301,68 @@
     return h + `<path d="${l}" stroke="#1a1020" stroke-opacity=".42" stroke-width="4" fill="none"/><path d="M-960 520h3840M-960 560h3840M-960 804h3840M-960 838h3840" stroke="#1a1020" stroke-width="7"/><path d="M-960 527h3840M-960 567h3840" stroke="#ffe9d0" stroke-opacity=".28" stroke-width="5"/><defs><radialGradient id="vg${k}" cx=".5" cy=".49" r=".42"><stop offset=".35" stop-color="#1a1020" stop-opacity="0"/><stop offset="1" stop-color="#1a1020" stop-opacity=".86"/></radialGradient></defs><rect x="-960" y="-540" width="3840" height="2160" fill="url(#vg${k})"/>`;
   }
 
+  // sons:arquivos
+  var arquivos_default = {};
+
+  // src/ui/som.js
+  var VOL = { carimbo: 0.7, caneta: 0.35, papel: 0.4, pasta: 0.45, teclas: 0.5, baque: 0.75, gaveta: 0.55, sineta: 0.6, senha: 0.4, altofalante: 0.5, faca: 0.5, spray: 0.5, cafe: 0.5, grampo: 0.5, maquina: 0.5, lampada: 0.5, escritorio: 0.14 };
+  var KEY2 = "guild-for-hire.som";
+  var buf = {};
+  var ult = {};
+  var cx = null;
+  var geral = null;
+  var mudo = false;
+  try {
+    mudo = localStorage.getItem(KEY2) === "mudo";
+  } catch {
+  }
+  var temSom = Object.keys(arquivos_default).length > 0;
+  var estaMudo = () => mudo;
+  var bytes = (u) => Uint8Array.from(atob(u.slice(u.indexOf(",") + 1)), (c) => c.charCodeAt(0)).buffer;
+  function liga() {
+    if (cx || !temSom) return;
+    cx = new AudioContext();
+    geral = cx.createGain();
+    geral.gain.value = mudo ? 0 : 1;
+    geral.connect(cx.destination);
+    for (const k in arquivos_default) buf[k] = cx.decodeAudioData(bytes(arquivos_default[k])).then((b2) => buf[k] = b2, () => buf[k] = null);
+    Promise.resolve(buf.escritorio).then((b2) => {
+      if (b2) solta("escritorio", b2, 1, true);
+    });
+  }
+  for (const t of ["pointerdown", "keydown"]) addEventListener(t, liga, { once: true, capture: true });
+  document.addEventListener("visibilitychange", () => {
+    if (cx) document.hidden ? cx.suspend() : cx.resume();
+  });
+  function solta(k, b2, ritmo, laco) {
+    const s = cx.createBufferSource(), g2 = cx.createGain();
+    s.buffer = b2;
+    s.loop = !!laco;
+    s.playbackRate.value = ritmo;
+    g2.gain.value = VOL[k] ?? 0.5;
+    s.connect(g2).connect(geral);
+    s.start();
+    return s;
+  }
+  function som(k) {
+    if (!cx || mudo || !buf[k]) return;
+    const t = cx.currentTime;
+    if (t - (ult[k] ?? -1) < 0.06) return;
+    ult[k] = t;
+    Promise.resolve(buf[k]).then((b2) => {
+      if (b2) solta(k, b2, 0.95 + Math.random() * 0.1);
+    });
+  }
+  function alternaSom() {
+    mudo = !mudo;
+    if (geral) geral.gain.setTargetAtTime(mudo ? 0 : 1, cx.currentTime, 0.03);
+    try {
+      localStorage.setItem(KEY2, mudo ? "mudo" : "ligado");
+    } catch {
+    }
+    return mudo;
+  }
+
   // src/ui/main.js
   var $ = (s) => document.querySelector(s);
   var calma = matchMedia("(prefers-reduced-motion:reduce)").matches;
@@ -2431,7 +2493,7 @@
       }
     });
     B.addEventListener("click", (ev) => {
-      if (ev.detail === 0) sel ? solta({ alvo: c.uid, vaga: l === "player" ? c.slot : -1 }) : l === "player" && mira({ kind: "attack", uid: c.uid });
+      if (ev.detail === 0) sel ? solta2({ alvo: c.uid, vaga: l === "player" ? c.slot : -1 }) : l === "player" && mira({ kind: "attack", uid: c.uid });
     });
     B.addEventListener("contextmenu", (ev) => {
       ev.preventDefault();
@@ -2765,7 +2827,7 @@
     vagaJogada = sel.slot;
     faz(() => playCard(b, "player", u, j));
   }
-  function solta(o) {
+  function solta2(o) {
     if (!sel || !vivo()) return;
     const s = nextStep(b, sel);
     if (s.kind === "attack" || s.kind === "heroAttack") {
@@ -2848,10 +2910,10 @@
       return;
     }
     if (e2.target.closest?.("#sineta,#poder,.ofer")) return;
-    solta(sob(p2));
+    solta2(sob(p2));
   });
   $("#rival").addEventListener("click", (e2) => {
-    if (e2.detail === 0 && sel) solta({ alvo: "hero:enemy" });
+    if (e2.detail === 0 && sel) solta2({ alvo: "hero:enemy" });
   });
   for (const q of ["#eu", "#arma"]) {
     $(q).addEventListener("pointerdown", (e2) => {
@@ -2873,6 +2935,7 @@
   };
   $("#sineta").onclick = () => {
     if (!vivo()) return;
+    som("sineta");
     cancela();
     an($("#sineta .campa"), [0, 10, -10, 6, -4, 0].map((r2) => ({ transform: `rotate(${r2}deg)` })), { duration: 520 });
     faz(() => endTurn(b));
@@ -2960,6 +3023,7 @@
   var pulo = (el) => an(el, [{ transform: "scale(1)" }, { transform: "scale(1.32) rotate(-8deg)" }, { transform: "none" }], { duration: 340, easing: QUICA });
   var MOSTRA = {
     async play(ev) {
+      som(CARDS[ev.id].type === "magia" ? "maquina" : "pasta");
       const d = CARDS[ev.id], x = XS.player[vagaJogada ?? 1];
       if (ev.side === "player") {
         const uid = [...M.keys()].find((k) => !ev.snap.sides.player.hand.some((c2) => c2.uid === k)), c = M.get(uid);
@@ -2992,6 +3056,7 @@
       if (!o) return;
       const f = o.el.querySelector(".fig"), G = CARDS[o.id].tribute || CARDS[o.id].cost > 3, p2 = an(f, [{ transform: "translateY(-190px) scale(.4) rotate(-6deg)", easing: "cubic-bezier(.55,0,1,.45)" }, { transform: "translateY(0) scale(1.04,1.06)", offset: 0.45 }, { transform: "scale(1.13,.86)", offset: 0.58 }, { transform: "scale(.97,1.05)", offset: 0.78 }, { transform: "none" }], { duration: 560 });
       await esp(250);
+      som("carimbo");
       treme(G ? 8 : 3);
       papeis(XS[o.l][o.slot], YS[o.l], ["#b9a6c4", "#d8d3e3"], 8);
       await p2;
@@ -3001,6 +3066,7 @@
       const h = ev.uid === "hero:player", A = lugar(ev.uid), B = lugar(ev.target);
       let el;
       if (h) {
+        som("faca");
         el = document.createElement("div");
         el.className = "arremesso";
         el.dataset.solto = 1;
@@ -3018,6 +3084,7 @@
       await esp(330);
     },
     async damage(ev) {
+      som("baque");
       desenha(ev.snap);
       const g2 = golpe, forte = Math.max(...ev.hits.map((h) => h.n));
       treme(forte > 3 ? 8 : 4);
@@ -3036,6 +3103,7 @@
       if (calma) await esp(200);
     },
     async death(ev) {
+      som("gaveta");
       desenha(ev.snap);
       foco(null);
       await Promise.all(ev.uids.map(async (u) => {
@@ -3053,6 +3121,7 @@
     async draw(ev) {
       desenha(ev.snap);
       if (ev.side === "player") {
+        som("papel");
         const c = M.get(ev.uid);
         if (c) await compra(c);
         await esp(60);
@@ -3062,6 +3131,7 @@
       }
     },
     async buff(ev) {
+      som("grampo");
       desenha(ev.snap);
       const o = U.get(ev.target);
       if (!o) return;
@@ -3070,12 +3140,14 @@
       if (calma) await esp(200);
     },
     async heal(ev) {
+      som("cafe");
       desenha(ev.snap);
       salto(lugar(ev.target), "+" + ev.n, "#a9f0c8");
       await pulo($(ev.target === "hero:enemy" ? "#rival .vida" : "#eu .vida"));
       await esp(150);
     },
     async weapon(ev) {
+      som("faca");
       desenha(ev.snap);
       await pulo($("#arma .disco"));
     },
@@ -3084,18 +3156,21 @@
       await pulo($(ev.side === "player" ? "#campo-eu" : "#campo-ri"));
     },
     async smoke(ev) {
+      som("spray");
       desenha(ev.snap);
       if (ev.n < 0) salto(lugar("hero:" + ev.side), "Puf!", "#d8d3e3");
       await pulo($("#fumaca"));
       await esp(140);
     },
     async power(ev) {
+      som("altofalante");
       desenha(ev.snap);
       pulo($("#poder"));
       an($("#eu"), [{ transform: "none" }, { transform: "scale(1.25) rotate(-4deg)", offset: 0.35 }, { transform: "scale(1.25) rotate(3deg)", offset: 0.6 }, { transform: "none" }], { duration: 700 });
       await faixa(CLASSES[ev.snap.cls].power.name + "!", 700);
     },
     async copy(ev) {
+      som("teclas");
       desenha(ev.snap);
       await faixa("Copiado!", 520);
     },
@@ -3105,8 +3180,10 @@
     },
     async turn(ev) {
       desenha(ev.snap);
-      if (ev.side === "player" && ev.snap.sides.player.turns > 1) await faixa("Sua vez", 480);
-      else await esp(320);
+      if (ev.side === "player" && ev.snap.sides.player.turns > 1) {
+        som("senha");
+        await faixa("Sua vez", 480);
+      } else await esp(320);
     }
   };
   var compra = (c) => {
@@ -3160,7 +3237,7 @@
       v.style.cssText = `left:${XS.player[i] - 125}px;top:${YS.player - 52}px`;
       v.setAttribute("aria-label", "Coluna " + (i + 1));
       v.onclick = (e2) => {
-        if (e2.detail === 0 && sel) solta({ vaga: i });
+        if (e2.detail === 0 && sel) solta2({ vaga: i });
       };
       st.append(v);
     }
@@ -3191,6 +3268,7 @@
       for (const c2 of l) {
         if (g2 !== ger) return;
         c2.el.style.opacity = "";
+        som("papel");
         compra(c2);
         await esp(110);
       }
@@ -3256,12 +3334,14 @@ ${novo ? `<div class="chao" style="left:120px;top:950px;width:700px;height:90px"
     const luta = n === "luta";
     T_.hidden = luta;
     [...st.children].forEach((e2) => {
-      if (!["tela", "insp", "cartas", "pasta"].includes(e2.id)) e2.inert = !luta;
+      if (!["tela", "insp", "cartas", "pasta", "som"].includes(e2.id)) e2.inert = !luta;
     });
     if (luta) return comeca();
     ger++;
     T_.innerHTML = `<div class="pal">${TELA[n]()}</div>`;
     const P = (q, k, o) => T_.querySelectorAll(q).forEach((e2, i) => e2.animate(k, { fill: "backwards", duration: calma ? 1 : 520, delay: calma ? 0 : i * 130 + (o || 150), easing: "cubic-bezier(.34,1.4,.64,1)" }));
+    const S = { vitoria: "carimbo", final: "carimbo", derrota: "lampada", pacotes: "maquina", passiva: "maquina" }[n];
+    if (S) setTimeout(som, 350, S);
     if (n === "pacotes") P(".pac", [{ transform: "translateY(-900px) rotate(5deg)" }, { transform: "none" }], 250);
     if (n === "passiva") P(".rel", [{ transform: "translateY(-900px)" }, { transform: "none" }], 250);
     if (n === "missao") {
@@ -3277,6 +3357,7 @@ ${novo ? `<div class="chao" style="left:120px;top:950px;width:700px;height:90px"
   async function vai(n) {
     if (indo) return;
     indo = true;
+    som("pasta");
     $("#tip").style.opacity = 0;
     const p2 = $("#pasta"), [a, c] = p2.children, d = { duration: 320, easing: "cubic-bezier(.4,0,.2,1)", fill: "both" };
     p2.style.display = "block";
@@ -3417,6 +3498,7 @@ ${novo ? `<div class="chao" style="left:120px;top:950px;width:700px;height:90px"
       else if (sel) cancela();
     }
     if (e2.key.toLowerCase() === "e" && !e2.ctrlKey && !e2.metaKey && !e2.repeat && T_.hidden) $("#sineta").click();
+    if (e2.key.toLowerCase() === "m" && !e2.ctrlKey && !e2.metaKey && !e2.repeat && temSom) $("#som").click();
   });
   addEventListener("contextmenu", (e2) => {
     e2.preventDefault();
@@ -3432,6 +3514,21 @@ ${novo ? `<div class="chao" style="left:120px;top:950px;width:700px;height:90px"
     r2.setProperty("--t", Math.min(1.3, Math.max(1, 0.86 / ESC)));
     if (V && T_.hidden) mao();
   }
+  var mostraSom = () => {
+    const e2 = $("#som");
+    e2.hidden = !temSom;
+    e2.classList.toggle("mudo", estaMudo());
+    e2.setAttribute("aria-pressed", !estaMudo());
+  };
+  $("#som").onclick = () => {
+    alternaSom();
+    mostraSom();
+    som("caneta");
+  };
+  mostraSom();
+  addEventListener("click", (e2) => {
+    if (e2.target.closest(".btn,.nicho,.rel,#troca .mc")) som("caneta");
+  }, true);
   addEventListener("resize", ajusta);
   ajusta();
   pinta("menu");
