@@ -1,1 +1,5 @@
 node_modules/
+
+# Skills do Claude instaladas neste computador
+.claude/
+skills-lock.json
