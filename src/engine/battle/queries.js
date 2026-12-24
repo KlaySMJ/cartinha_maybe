@@ -1,0 +1,80 @@
+// Perguntas sobre o estado. Nada aqui altera a luta.
+import { CARDS } from '../../data/cards/index.js';
+import { CLASSES } from '../../data/classes/index.js';
+import { PASSIVES } from '../../data/passives/index.js';
+import { SLOTS } from '../../data/config.js';
+import { ctx } from './effects.js';
+
+export const other = s => (s === 'player' ? 'enemy' : 'player');
+export const def = c => CARDS[c.id];
+export const find = (b, uid) => b.sides.player.board.find(c => c.uid === uid) || b.sides.enemy.board.find(c => c.uid === uid) || null;
+
+// Colunas (0 a 2) onde uma criatura pode entrar; as tributadas contam como livres.
+export function openSlots(b, s, tributes = []) {
+  const side = b.sides[s], taken = side.board.filter(c => !tributes.includes(c.uid)).map(c => c.slot);
+  return Array.from({ length: SLOTS }, (_, i) => i).filter(i => i !== side.reserved && !taken.includes(i));
+}
+
+export function hasKw(b, c, kw) {
+  return !!(def(c).kw?.includes(kw) || c.kw.includes(kw) || c.tempKw.includes(kw) || (c.equip && def(c.equip).kw?.includes(kw)));
+}
+export function getAtk(b, c) {
+  const side = b.sides[c.owner];
+  const eq = c.equip && def(c.equip);
+  if (eq && eq.setAtk !== undefined) return Math.max(0, eq.setAtk + c.tempAtk);
+  const has = kw => hasKw(b, c, kw);
+  let a = c.atk + c.tempAtk + (eq?.atk || 0);
+  if (side.field) a += def(side.field).atkBonus?.(has) || 0;
+  for (const id of side.passives) a += PASSIVES[id].atkBonus?.(has) || 0;
+  return Math.max(0, a);
+}
+export function getCost(b, s, card) {
+  const side = b.sides[s], d = def(card);
+  let cost = d.cost;
+  if (d.type === 'criatura') cost -= side.discount;
+  else {
+    cost -= side.spellDiscount;
+    for (const src of [...side.board.map(def), ...side.passives.map(id => PASSIVES[id])]) cost -= src.spellSaving?.(side) || 0;
+  }
+  const foeField = b.sides[other(s)].field;
+  if (foeField && def(foeField).toll && side.cardsPlayed === 0) cost += def(foeField).toll;
+  return Math.max(0, cost);
+}
+export function validTargets(b, s, spec) {
+  const mine = b.sides[s].board.map(c => c.uid), foes = b.sides[other(s)].board.map(c => c.uid);
+  if (spec === 'inimigo') return [...foes, 'hero:' + other(s)]; // criatura ou herói
+  return spec === 'aliada' ? mine : spec === 'inimiga' ? foes : [...mine, ...foes];
+}
+// Devolve '' se a carta pode ser jogada, ou o motivo de não poder.
+export function whyNotPlay(b, s, uid) {
+  const side = b.sides[s], card = side.hand.find(c => c.uid === uid);
+  if (b.phase !== 'main' || b.winner || b.active !== s) return 'Não é a sua vez.';
+  if (!card) return 'A carta não está na mão.';
+  const d = def(card);
+  if (getCost(b, s, card) > side.mana) return 'Mana insuficiente.';
+  if (d.type === 'criatura') {
+    if (d.tribute && side.board.length < d.tribute) return `Precisa de ${d.tribute} criatura${d.tribute > 1 ? 's' : ''} sua${d.tribute > 1 ? 's' : ''} para o tributo.`;
+    if (!d.tribute && side.board.length >= SLOTS) return 'Sua mesa está cheia.';
+  } else {
+    for (const spec of d.target || []) if (!validTargets(b, s, spec).length) return spec === 'aliada' ? 'Precisa de uma criatura sua em campo.' : 'Precisa de uma criatura inimiga em campo.';
+    if (d.needsSpace && side.board.length >= SLOTS) return 'Sua mesa está cheia.';
+    if (d.needsSmoke && !side.smoke) return 'Você não tem Fumaça.';
+    if (d.needsDead && !side.lastDead) return 'Nenhuma criatura morreu ainda.';
+  }
+  return '';
+}
+export function canAttack(b, c) {
+  return !b.winner && b.phase === 'main' && b.active === c.owner && c.attacks > 0 && (!c.sick || hasKw(b, c, 'Investida')) && getAtk(b, c) > 0;
+}
+export function attackTargets(b, c) {
+  const foe = other(c.owner), list = b.sides[foe].board.map(x => x.uid);
+  if (!list.length || hasKw(b, c, 'Esquivo')) list.push('hero:' + foe);
+  return list;
+}
+export function whyNotPower(b) {
+  const p = b.sides.player, pw = CLASSES[b.cls].power;
+  if (b.active !== 'player' || b.winner || b.phase !== 'main') return 'Não é a sua vez.';
+  if (p.power.progress < pw.req) return `Falta cumprir o requisito: ${p.power.progress}/${pw.req}.`;
+  if (p.power.cooldown > 0) return `Em recarga: ${p.power.cooldown} turno(s).`;
+  return pw.whyNot?.(ctx(b, 'player')) || '';
+}

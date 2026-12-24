@@ -1,0 +1,27 @@
+/* Carta. Todas as medidas são em em: para mudar o tamanho, basta mudar o font-size. */
+.card { --c: #b5652a; --art: 5.7; position: relative; flex: none; font-size: 1rem; width: 10.4em; height: 12.6em; padding: 0; display: flex; flex-direction: column; align-items: center; text-align: center; color: var(--ink); background: linear-gradient(170deg, #fdf3d8, #ecd6a6); border: 3px solid var(--ink); border-radius: .6em; box-shadow: 0 .25em .6em #000a; }
+.card.t-magia { --c: #2f5fc0; } .card.t-equipamento { --c: #7443b5; } .card.t-campo { --c: #22804a; } .card.t-arma { --c: #a32f3f; }
+/* Na mão a altura é limitada, então a arte cede espaço ao texto. */
+.hand .long { --art: 4.7; } .hand .longest { --art: 3.6; } .hand .long .text { font-size: .9em; } .longest .text { font-size: .84em; line-height: 1; padding-block: 0 .1em; }
+/* A arte ocupa o topo inteiro, e o personagem aparece completo, com a cabeça saindo da moldura. */
+.card .art { flex: none; width: 100%; height: calc(var(--art) * 1em); background: var(--c); border-radius: .4em .4em 0 0; }
+.card .back { border-radius: .4em .4em 0 0; }
+.card .front { inset: auto auto 0 50%; width: 6.5em; height: 6.5em; margin-left: -3.25em; overflow: visible; clip-path: inset(-20% -4% 0 -4%); }
+.card .emoji { font-size: 3em; }
+.card .name { flex: none; width: 100%; min-height: 1.55em; padding: .1em 1.9em .15em; display: grid; place-items: center; font: 700 1.05em/.9 var(--name); color: #fff; background: var(--c); border-block: 3px solid var(--ink); text-shadow: 0 1px 0 var(--ink); }
+.card .text { flex: 1; display: flex; align-items: center; padding: .1em .5em .3em; font-size: .95em; line-height: 1.06; }
+.card .tab { position: absolute; z-index: 1; top: .3em; right: .35em; padding: 0 .45em; border-radius: .3em; background: #1a0f17cc; color: #fff; font-size: .72em; font-weight: 800; }
+.card.t-criatura .tab { display: none; }
+.card.t-magia .name, .card.t-equipamento .name, .card.t-campo .name { padding-inline: .4em; }
+.card .fine { flex: none; width: 88%; padding: .4em 0 .6em; border-top: 1px dashed #8a6d45; font-size: .8em; line-height: 1.15; font-style: italic; color: #5d4630; }
+.card .cost, .atk, .hp { position: absolute; z-index: 2; display: grid; place-items: center; width: 2.4em; height: 2.4em; color: #fff; font-family: var(--body); font-weight: 800; line-height: 1; text-shadow: 0 0 3px var(--ink), 0 2px 0 var(--ink); }
+.card .cost { top: -.55em; left: -.55em; width: 1.75em; height: 1.75em; font-size: 1.35em; background: #2263d6; border: 3px solid var(--ink); border-radius: .4em; transform: rotate(-6deg); }
+.atk { left: -.5rem; bottom: -.5rem; background: var(--burst) center/contain no-repeat; } .hp { right: -.5rem; bottom: -.5rem; background: var(--heart) center/contain no-repeat; }
+/* Ataque e vida ficam junto do nome, sempre visíveis. */
+.card .atk, .card .hp, .card .dur { top: calc((var(--art) - .2) / 1.4 * 1em); bottom: auto; width: 1.95em; height: 1.95em; font-size: 1.4em; } .card .atk { left: -.4em; } .card .hp, .card .dur { right: -.4em; }
+#inspector { position: fixed; z-index: 60; width: 17rem; pointer-events: none; display: grid; justify-items: center; gap: .5rem; padding-top: 1rem; }
+#inspector .card { font-size: 1.5rem; height: auto; min-height: 13em; }
+#inspector p { width: 100%; background: var(--ink); border: 2px solid var(--paper); border-radius: .3rem; padding: .35rem .6rem; font-size: 1rem; line-height: 1.2; }
+#inspector p b { color: var(--yellow); }
+.deck-grid { width: min(66rem, 100%); display: grid; grid-template-columns: repeat(auto-fill, 10.4rem); gap: 1.8rem 1.4rem; justify-content: center; padding: 1.2rem 1rem; }
+button.card:hover { filter: brightness(1.05); transform: translateY(-.4rem); }

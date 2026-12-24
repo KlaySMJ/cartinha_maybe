@@ -1,0 +1,5 @@
+.mulligan { position: absolute; z-index: 10; inset: 0; padding-top: 5rem; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.6rem; background: linear-gradient(#12081000, #120810d9 24%); pointer-events: none; }
+.mulligan > * { pointer-events: auto; } .mulligan h2 { font-size: 2.8rem; } .mulligan .row { gap: 2.6rem; }
+.pick { display: grid; justify-items: center; gap: .9rem; } .pick .card { font-size: 1.35rem; height: 13.4em; }
+.pick > b { padding: .1rem 1rem; border-radius: .3rem; background: #1f9d57; } .pick.out > b { background: var(--red); } .pick.out .card { transform: rotate(-4deg) translateY(.6rem); filter: brightness(.6) saturate(.6); outline: 4px dashed var(--pink); }
+.choosing .board, .choosing .mid .end { visibility: hidden; }

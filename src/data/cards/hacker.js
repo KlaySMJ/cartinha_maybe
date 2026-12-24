@@ -1,0 +1,38 @@
+import { campo, criatura, equipamento, magia } from './helpers.js';
+
+export const hacker = {
+  // Fichas
+  popup_ficha: criatura('Pop-up', '🪟', 0, 1, 1, { token: true, fine: 'O X verdadeiro é o outro.' }),
+  folha_ficha: criatura('Folha Amassada', '📄', 0, 1, 1, { token: true, fine: 'Página 1 de 900.' }),
+
+  // Deck inicial
+  ping: magia('Ping', '📡', 1, 'Cause 3 de dano a um inimigo.', { fine: 'Tem alguém aí? Agora tem menos.', target: ['inimigo'], play: g => g.damage(g.targets[0], 3) }),
+  script: magia('Script Pronto', '📜', 0, 'Cause 1 de dano a uma criatura.', { fine: 'Copiado de um fórum. Ninguém sabe por que funciona.', target: ['criatura'], play: g => g.damage(g.targets[0], 1) }),
+  ram: magia('Baixar Mais RAM', '💾', 2, 'Compre 1 carta. Coloque um Ping na sua mão.', { fine: 'Grátis, seguro e sem pegadinha. Confia.', play: g => { g.draw(1); g.give('ping'); } }),
+  sobrecarga: magia('Sobrecarga', '🔌', 3, 'Cause 5 de dano a um inimigo.', { fine: 'Sete réguas em uma tomada só.', target: ['inimigo'], play: g => g.damage(g.targets[0], 5) }),
+  firewall: campo('Firewall', '🧱', 1, 'Por 3 turnos: a primeira criatura que atacar você em cada turno causa 2 de dano a menos.', { fine: 'É literalmente uma parede pegando fogo.', turns: 3, guard: 2 }),
+  aspirador: criatura('Robô Aspirador', '🤖', 1, 2, 3, { fine: 'Já mapeou a casa. Está planejando algo.' }),
+  drone: criatura('Drone de Café', '🚁', 2, 3, 4, { fine: 'Entrega quente. Às vezes na cabeça.', text: 'Ao jogar uma magia, recebe +1 de ataque neste turno.', onSpell: g => g.temp(g.self, 1) }),
+  suporte: criatura('Suporte Técnico', '🎧', 3, 3, 4, { fine: 'Já tentou desligar o dragão e ligar de novo?', text: 'Ao entrar: sua próxima magia neste turno custa 2 a menos.', onEnter: g => { g.side.spellDiscount += 2; } }),
+
+  // Spam: muitas magias baratas em sequência
+  corrente: magia('Corrente da Vovó', '👵', 1, 'Cause 2 de dano a uma criatura. Compre 1 carta.', { arch: 'spam', fine: 'Repasse a 10 aventureiros ou sua mana cai.', target: ['criatura'], play: g => { g.damage(g.targets[0], 2); g.draw(1); } }),
+  popup: magia('Anúncio Pop-up', '🪟', 0, 'Invoque um Pop-up 1/1.', { arch: 'spam', fine: 'Você é o milionésimo visitante do castelo!', needsSpace: true, play: g => g.summon('popup_ficha') }),
+  responder: magia('Responder a Todos', '📧', 2, 'Cause 2 de dano a todas as criaturas inimigas.', { arch: 'spam', fine: 'Era só para o chefe. Foi para o reino.', play: g => g.damageMany(g.theirs().map(c => c.uid), 2) }),
+  newsletter: campo('Newsletter Eterna', '📰', 1, 'Por 3 turnos: ao jogar uma magia, cause 1 de dano a um inimigo aleatório.', { arch: 'spam', fine: 'O botão de cancelar leva a outra newsletter.', turns: 3, onSpell: g => g.damage(g.randomFoe(), 1) }),
+  marketing: criatura('Goblin do Marketing', '📣', 2, 2, 3, { arch: 'spam', fine: 'Conhece você melhor que sua mãe.', text: 'Ao entrar: coloque um Script Pronto na sua mão.', onEnter: g => g.give('script') }),
+
+  // Bots: lacaios que reagem a cada magia
+  chatbot: criatura('Chatbot Sarcástico', '💬', 2, 1, 3, { arch: 'bots', fine: 'Não entendi. Você quis dizer "derrota"?', text: 'Ao jogar uma magia, recebe +1/+1.', onSpell: g => g.buff(g.self, 1, 1) }),
+  entregador: criatura('Drone Desgovernado', '🛸', 3, 3, 4, { arch: 'bots', fine: 'Sua encomenda chegou. Pela janela.', text: 'Ao jogar uma magia, cause 1 de dano a um inimigo aleatório.', onSpell: g => g.damage(g.randomFoe(), 1) }),
+  impressora: criatura('Impressora Possuída', '🖨️', 3, 3, 4, { arch: 'bots', fine: 'O exorcista também não achou o driver.', text: 'Ao jogar sua primeira magia no turno, invoque uma Folha Amassada 1/1.', onSpell: g => { if (g.side.spellsPlayed === 1) g.summon('folha_ficha'); } }),
+  servidor: criatura('Servidor do Porão', '🗄️', 4, 4, 6, { arch: 'bots', fine: 'Aquece a guilda inteira no inverno.', text: 'Sua primeira magia em cada turno custa 1 a menos.', spellSaving: side => (side.spellsPlayed === 0 ? 1 : 0) }),
+  atualizacao: equipamento('Atualização Forçada', '⬆️', 1, '+2/+2.', { arch: 'bots', fine: 'Reiniciando no pior momento possível.', atk: 2, hp: 2 }),
+
+  // Malware: maldições e campos que desgastam
+  pendrive: equipamento('Pendrive Achado no Chão', '🦠', 1, 'Maldição: no início do seu turno, a criatura sofre 2 de dano.', { arch: 'malware', fine: 'Estava escrito "fotos do rei". Quem resistiria?', target: ['inimiga'], onTick: g => g.damage(g.self, 2) }),
+  sequestro: equipamento('Sequestro de Dados', '🔒', 2, 'Maldição: o ataque da criatura passa a ser 0.', { arch: 'malware', fine: 'Sua espada foi criptografada. Pague em queijo.', target: ['inimiga'], setAtk: 0 }),
+  telaazul: magia('Tela Azul', '🟦', 4, 'Destrua uma criatura inimiga.', { arch: 'malware', fine: 'Um erro ocorreu. O erro é você.', target: ['inimiga'], play: g => g.destroy(g.targets[0]) }),
+  mineracao: campo('Mineração Escondida', '⛏️', 2, 'Por 3 turnos: no início do seu turno, cause 1 de dano a todos os inimigos.', { arch: 'malware', fine: 'Por isso o castelo anda tão lento.', turns: 3, onStart: g => { g.damageMany(g.theirs().map(c => c.uid), 1); g.damage(g.foeHero, 1); } }),
+  golpista: criatura('Príncipe Golpista', '🤴', 3, 3, 4, { arch: 'malware', fine: 'Herdou uma fortuna. Só falta a sua taxa.', text: 'Ao entrar: cause 2 de dano ao herói inimigo e recupere 2 de vida.', onEnter: g => { g.damage(g.foeHero, 2); g.heal(2); } }),
+};
