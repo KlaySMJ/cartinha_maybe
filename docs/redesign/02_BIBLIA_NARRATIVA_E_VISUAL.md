@@ -43,7 +43,7 @@ O mundo leva o absurdo a sério, e o desenho não esconde que ele é divertido. 
 - Os textos de humor que já existem nas cartas são preservados, e as cartas sem frase ganharam uma.
 - Cada missão tem um título de lenda, com o pedido banal logo abaixo.
 - Texto de regra é direto e não leva piada.
-- A piada vem do contraste entre a missão e o ofício, nunca de meme, marca ou referência externa.
+- O humor mistura fantasia medieval, vida moderna e cultura pop. Trabalho é um dos temas, não o único. Veja o documento 06.
 
 ## Personalidade das classes
 

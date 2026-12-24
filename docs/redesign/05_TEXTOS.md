@@ -1,6 +1,6 @@
 # Guild for Hire: textos
 
-As frases marcadas como **nova** foram escritas agora e aguardam sua leitura. As outras já estavam no código e não mudaram. Nada foi gravado no código do jogo.
+As frases marcadas como **nova** foram escritas agora e aguardam sua leitura. As outras já estavam no código e não mudaram. As frases novas já aparecem no jogo e seguem a direção do documento 06.
 
 ## Missões
 
@@ -34,21 +34,21 @@ As missões da Heroína da Lenda e do Dragão Credor ainda não têm título nem
 | Orc Segurança | Seu nome não está na lista. O de ninguém está. | Existente |
 | Rescisão | Assine aqui, aqui e aqui. Agora corra. | Existente |
 | Adicional de Risco | O capacete é obrigatório. A dinamite também. | Existente |
-| Esqueleto Terceirizado | A agência garante reposição de peças em até 30 dias. | **Nova** |
-| Figurante | Já morreu em onze batalhas. A crítica elogiou três. | **Nova** |
-| Necromante do RH | O desligamento foi um mal-entendido. Pode voltar segunda. | **Nova** |
-| Mutirão | Ninguém sabe quem chamou. Todos acham que foi o outro. | **Nova** |
-| Seguro de Vida | Não cobre morte por espada, magia ou segunda-feira. | **Nova** |
-| Ogro da Mudança | O piano chegou inteiro. A escada, não. | **Nova** |
-| Minotauro Personal | Só mais uma série. O labirinto não se corre sozinho. | **Nova** |
-| Escudeiro de Aluguel | Carrega sete espadas. Não tem autorização para usar nenhuma. | **Nova** |
-| Contrato de Exclusividade | Válido por esta vida e pela próxima, se houver vaga. | **Nova** |
-| Horário de Pico | Todo mundo sai às seis. Alguns saem pela parede. | **Nova** |
-| Goblin de Patinete | O freio é opcional. Ela optou. | **Nova** |
-| Ninja de Aplicativo | Avalie este assassinato de uma a cinco estrelas. | **Nova** |
-| Caubói Perdido | Não está perdida. O deserto é que se mudou. | **Nova** |
-| Café Duplo | O segundo é para acordar do primeiro. | **Nova** |
-| Bandeirada | A corrida começou antes do combinado. A cobrança também. | **Nova** |
+| Esqueleto Terceirizado | Montado com peças de três jogos diferentes. | **Nova** |
+| Figurante | Vestiu a camisa vermelha sem perguntar por quê. | **Nova** |
+| Necromante do RH | Ninguém morre de vez. É só esperar a próxima temporada. | **Nova** |
+| Mutirão | Alguém escreveu “bora” no grupo do reino. Foi todo mundo. | **Nova** |
+| Seguro de Vida | Dá direito a uma vida extra. Cogumelo verde não incluso. | **Nova** |
+| Ogro da Mudança | Tem camadas. E carrega uma geladeira sozinho. | **Nova** |
+| Minotauro Personal | Não vai sair do labirinto hoje. É dia de perna. | **Nova** |
+| Escudeiro de Aluguel | Carrega a espada, o herói e a trilogia inteira. | **Nova** |
+| Contrato de Exclusividade | Um contrato para a todos prender. | **Nova** |
+| Horário de Pico | O trem sai da plataforma que fica dentro da parede. | **Nova** |
+| Goblin de Patinete | Tentou um giro de 900 graus. Caiu no 899. | **Nova** |
+| Ninja de Aplicativo | Corre com os braços para trás. Chega antes do pedido. | **Nova** |
+| Caubói Perdido | Veio do faroeste, do espaço ou dos dois. O mapa não decide. | **Nova** |
+| Café Duplo | Restaura a vida, a alma e a segunda-feira. | **Nova** |
+| Bandeirada | Casco azul não é aceito como pagamento. | **Nova** |
 
 ### Shinobi
 
@@ -114,50 +114,50 @@ As missões da Heroína da Lenda e do Dragão Credor ainda não têm título nem
 
 | Carta | Frase | Situação |
 |---|---|---|
-| Quebra-Galho | Sabe fazer de tudo. Nunca terminou nada. | **Nova** |
-| Aventureiro Aposentado | Salvou o reino duas vezes. Pediram comprovante das duas. | **Nova** |
-| Mochileira | Conhece todas as estradas. Deve em todas as estalagens. | **Nova** |
-| Poção Genérica | Contém cura. Pode conter traços de cura. | **Nova** |
+| Quebra-Galho | Um clipe, um chiclete e ele abre qualquer masmorra. | **Nova** |
+| Aventureiro Aposentado | Já foi aventureiro. Aí levou uma flechada no joelho. | **Nova** |
+| Mochileira | Nunca entra em pânico. Nunca esquece a toalha. | **Nova** |
+| Poção Genérica | Vermelha cura, azul dá mana. Esta é meio roxa. | **Nova** |
 
 ### Inimigas
 
 | Carta | Frase | Situação |
 |---|---|---|
 | Rato | Primeira ocorrência. Era só o caminho da escola. | Existente |
-| Gotinha | Pediu demissão do resto do corpo. | **Nova** |
+| Gotinha | Vale 1 de experiência. Não insista. | **Nova** |
 | Rato de Porão | Procurado por barulho depois das 22h. | Existente |
 | Ratazana | Procurada por morder o fiscal. Duas vezes. | Existente |
 | Guarda Rato | Procurado por porte ilegal de escorredor. | Existente |
 | Ninhada | Reunião extraordinária do condomínio. | Existente |
-| Filhote | Procurado por furto de chinelo. Só o esquerdo. | **Nova** |
-| Lobo Cinzento | Trabalha em alcateia, mas pede para constar que não gosta. | **Nova** |
-| Lobo Veloz | Quando a vizinhança reclama do barulho, ele já está em outra rua. | **Nova** |
-| Uivo | Das 22h às 6h, com intervalo para água. | **Nova** |
-| Gosminha | Subiu pelo ralo para reclamar do sabão. | **Nova** |
-| Slime Médio | Dividiu o almoço. Depois, dividiu-se. | **Nova** |
-| Slime Gordo | Não é o entupimento. É o morador. | **Nova** |
+| Filhote | Na lua cheia, ele se transforma em um filhote acordado. | **Nova** |
+| Lobo Cinzento | Avisaram que o inverno está chegando. Ele já trocou o pelo. | **Nova** |
+| Lobo Veloz | Bip, bip. Não, esse é o outro. | **Nova** |
+| Uivo | Começou com um. Agora tem coreografia. | **Nova** |
+| Gosminha | O primeiro monstro de todo herói. O último de alguns. | **Nova** |
+| Slime Médio | Junte dois e vira um grande. Não junte. | **Nova** |
+| Slime Gordo | Engoliu um cavaleiro. Dá para ver a capa boiando. | **Nova** |
 | Goblin Batedor | Viu cem soldados. Eram quatro. Um era poste. | **Nova** |
-| Goblin Ladrão | Devolve tudo que rouba, mas nunca para o dono. | **Nova** |
-| Goblin da Dinamite | O prazo dele é curto. O pavio, mais. | **Nova** |
-| Chefe Goblin | Nunca viu esta dívida. A assinatura é parecida, admite. | **Nova** |
-| Faca Enferrujada | O ferro é bom. O resto é ferrugem com opinião. | **Nova** |
-| Esqueleto | A festa acaba quando o último sair. Ninguém saiu. | **Nova** |
-| Arqueiro Esqueleto | Acertou o bolo, o anfitrião e a banda. Mirava o alvo. | **Nova** |
-| Cavaleiro Ossudo | Só entra se alguém ceder o lugar. Não especifica por quanto tempo. | **Nova** |
-| Reerguer | A saída do cemitério exige duas vias. Ele só trouxe uma. | **Nova** |
-| Esporo | Saiu para tomar ar. Agora o ar é ele. | **Nova** |
-| Cogumelão | Dorme de pé desde a primavera. O canteiro agradece. | **Nova** |
-| Mofo | A espada estava limpa ontem, segundo o dono da espada. | **Nova** |
-| Nuvem de Esporos | Previsão para amanhã: espirros, com risco de cogumelo. | **Nova** |
-| Sapo | Trouxe a intimação em três vias. Coaxou nas três. | **Nova** |
-| Corvo | A resposta é não. A pergunta pode ficar com ele. | **Nova** |
-| Golem de Lama | Recebeu ordem de não deixar passar. Esqueceu o quê. | **Nova** |
-| Raio Verde | O escudo tinha garantia. O dono, não. | **Nova** |
-| Virou Sapo | Continua cavaleiro no papel. O papel está molhado. | **Nova** |
-| Cabra | Comeu o recibo, a segunda via e parte do guichê. | **Nova** |
-| Trollzinho | Cobra pedágio no corredor de casa. A avó paga. | **Nova** |
-| Troll Pai | Três filhos, uma ponte, nenhum feriado. | **Nova** |
-| Pedregulho | O aviso de queda também caiu. | **Nova** |
-| Pedágio | Troco só em pedra. | **Nova** |
-| Rastreador | Largou o canil real. O faro ele levou. | **Nova** |
-| Lobo Alfa | Já usou nove coleiras. Nenhuma por mais de um minuto. | **Nova** |
+| Goblin Ladrão | Viu o seu anel e chamou de precioso. | **Nova** |
+| Goblin da Dinamite | Não olha para a explosão. Devia. | **Nova** |
+| Chefe Goblin | Fez uma oferta irrecusável. Você recusou. | **Nova** |
+| Faca Enferrujada | Isso não é uma faca. Isso é tétano. | **Nova** |
+| Esqueleto | Fica parado até você virar as costas. Aí dança. | **Nova** |
+| Arqueiro Esqueleto | Queima no sol, erra de perto e mora na sua floresta. | **Nova** |
+| Cavaleiro Ossudo | Perdeu o braço e disse que foi só um arranhão. | **Nova** |
+| Reerguer | Você morreu. Tentar de novo? | **Nova** |
+| Esporo | Quem respira começa a estalar. | **Nova** |
+| Cogumelão | Já fez muito encanador crescer na vida. | **Nova** |
+| Mofo | Grudou na espada. De noite, os dois conversam. | **Nova** |
+| Nuvem de Esporos | O mapa está fechando. Corra para o centro. | **Nova** |
+| Sapo | Já foi príncipe. Prefere as moscas. | **Nova** |
+| Corvo | Nunca mais. Ou só na próxima quinta. | **Nova** |
+| Golem de Lama | Escreveram “vivo” na testa dele. Com erro de digitação. | **Nova** |
+| Raio Verde | Existem três feitiços proibidos. Este é o quarto. | **Nova** |
+| Virou Sapo | Um beijo resolve. Ninguém se ofereceu. | **Nova** |
+| Cabra | Passa por cima da ponte, da cerca e da física. | **Nova** |
+| Trollzinho | Comenta em tudo. Não leu nada. | **Nova** |
+| Troll Pai | Você não vai passar. Nem com desconto. | **Nova** |
+| Pedregulho | O arqueólogo de chapéu já saiu correndo. | **Nova** |
+| Pedágio | Insira mais uma ficha para continuar. | **Nova** |
+| Rastreador | Farejou o vampiro, o lobisomem e o triângulo amoroso. | **Nova** |
+| Lobo Alfa | Escreveu um livro sobre ser alfa. A matilha não leu. | **Nova** |
