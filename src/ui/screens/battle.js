@@ -1,5 +1,5 @@
 // Controla a luta: seleção, ações do jogador, turno do inimigo e fim.
-import { attack, canAttack, canHeroAttack, canOffer, choosePending, createBattle, def, endTurn, find, act, heroAttack, mulligan, offer, playCard, usePower, whyNotPlay, whyNotPower } from '../../engine/battle/index.js';
+import { attack, canAttack, canHeroAttack, canOffer, createBattle, def, endTurn, find, act, heroAttack, mulligan, offer, playCard, usePower, whyNotPlay, whyNotPower } from '../../engine/battle/index.js';
 import { enemyAction } from '../../engine/ai/index.js';
 import { battleSeed, enemyOf, loseBattle, winBattle } from '../../engine/run/index.js';
 import { hideScene, showScene } from '../battle/scene.js';
@@ -25,7 +25,7 @@ export function battleScreen(app) {
     const focus = document.activeElement?.dataset;
     const key = focus?.act && [focus.act, focus.arg];
     app.root.innerHTML = battleHTML(snap || b, {
-      live: on, idle, log, swap: b.phase === 'mulligan' ? swap : null, hint: notice || step?.hint, confirm: step?.kind === 'confirm',
+      live: on, idle, log, swap: b.phase === 'mulligan' ? swap : null, hint: notice || step?.hint,
       targets: new Set(step?.kind === 'slot' ? [] : step?.valid), slots: new Set(step?.kind === 'slot' ? step.valid : []), logOpen, selected: new Set(sel ? [sel.uid, ...(sel.tributes || []), ...(sel.targets || [])] : []),
     });
     const list = app.root.querySelector('.log');
@@ -75,7 +75,6 @@ export function battleScreen(app) {
   }
   function choose(target) {
     const step = nextStep(b, sel);
-    if (step.kind === 'pending') { if (step.valid.includes(target)) perform(() => choosePending(b, target)); return; }
     if (!step.valid.includes(target)) { notice = /attack/i.test(sel.kind) && String(target).startsWith('hero') ? 'O herói só pode ser atacado com a mesa vazia.' : 'Esse alvo não é válido.'; draw(); return; }
     notice = '';
     if (step.kind === 'heroAttack') perform(() => heroAttack(b, target));
@@ -104,20 +103,27 @@ export function battleScreen(app) {
     hand(arg, { drag }) {
       if (!live()) return;
       const uid = Number(arg);
-      if (b.sides.player.pending) return;
-      if (sel?.uid === uid && !drag) { if (nextStep(b, sel).kind === 'confirm') return advance(); return cancel(); }
+      if (sel?.uid === uid && !drag) return cancel();
       const why = whyNotPlay(b, 'player', uid);
       sel = why ? null : { kind: 'card', uid, tributes: [], targets: [] };
       notice = why;
+      // Sem alvo nem coluna para escolher, o clique já usa a carta.
+      if (!why && !drag && nextStep(b, sel).kind === 'confirm') return advance();
       draw();
+    },
+    // Fim de um arraste. Carta sem alvo é usada em qualquer lugar fora da mão.
+    drop(_, { over, home }) {
+      if (!live() || !sel) return;
+      if (home && !(over && nextStep(b, sel).valid.includes(over.arg))) return cancel();
+      if (nextStep(b, sel).kind === 'confirm') return advance();
+      if (['creature', 'slot', 'hero', 'board'].includes(over?.act)) actions[over.act](over.arg, {});
     },
     creature(arg, { drag }) {
       if (!live()) return;
       const uid = Number(arg), c = find(b, uid);
-      if (b.sides.player.pending) return choose(uid);
       if (sel?.kind === 'heroAttack') return c.owner === 'enemy' ? choose(uid) : cancel();
       if (sel?.kind === 'card' && nextStep(b, sel).kind === 'slot') return c.owner === 'player' ? place(c.slot) : undefined;
-      if (sel?.kind === 'card') return nextStep(b, sel).kind === 'confirm' ? (c.owner === 'player' ? advance() : undefined) : choose(uid);
+      if (sel?.kind === 'card') return choose(uid);
       if (sel?.kind === 'attack' && c.owner === 'enemy') return choose(uid);
       if (c.owner === 'enemy') return;
       if (sel?.uid === uid && !drag) return cancel();
@@ -128,14 +134,12 @@ export function battleScreen(app) {
       draw();
     },
     slot(arg) {
-      if (!live() || !sel) return;
-      const kind = nextStep(b, sel).kind;
-      if (kind === 'slot') place(Number(arg)); else if (kind === 'confirm') advance();
+      if (live() && sel) place(Number(arg));
     },
     log() { logOpen = !logOpen; draw(busy ? lastSnap : null); },
     hero(arg, { drag }) {
       if (!live()) return;
-      if (b.sides.player.pending || (sel && arg === 'hero:enemy')) return choose(arg);
+      if (sel && arg === 'hero:enemy') return choose(arg);
       if (arg !== 'hero:player' || !b.sides.player.weapon) return;
       if (sel?.kind === 'heroAttack' && !drag) return cancel();
       if (!canHeroAttack(b, 'player')) { sel = null; notice = 'Você já atacou com a arma neste turno.'; return draw(); }
@@ -148,10 +152,9 @@ export function battleScreen(app) {
     board(arg) {
       if (!live() || !sel) return;
       if (arg === 'enemy' && /attack/i.test(sel.kind) && !b.sides.enemy.board.length) return choose('hero:enemy'); // arrastou até a mesa vazia
-      if (arg === 'player' && sel.kind === 'card' && nextStep(b, sel).kind === 'confirm') advance();
     },
     power() { if (!live()) return; const why = whyNotPower(b); if (why) { sel = null; notice = why; draw(); } else perform(() => usePower(b)); },
-    end() { if (live() && !b.sides.player.pending) perform(() => endTurn(b)); },
+    end() { if (live()) perform(() => endTurn(b)); },
     menu() {
       openModal('Menu', `<div class="stack"><button type="button" class="btn" data-act="show-rules">Ver regras</button><button type="button" class="btn" data-act="show-deck">Ver meu deck</button>
         <button type="button" class="btn" data-act="leave">Sair (a run fica salva; esta luta recomeça)</button><button type="button" class="btn danger" data-act="quit-run">Abandonar a run</button></div>`);
@@ -164,7 +167,7 @@ export function battleScreen(app) {
     const path = app.root.querySelector('.arrow path');
     if (!path) return;
     const step = live() ? nextStep(b, sel) : null;
-    const from = app.root.querySelector(sel?.kind === 'heroAttack' || b.sides.player.pending ? '.hero.mine' : `[data-uid="${sel?.uid}"]`);
+    const from = app.root.querySelector(sel?.kind === 'heroAttack' ? '.hero.mine' : `[data-uid="${sel?.uid}"]`);
     if (!step || step.kind === 'confirm' || !from) { path.setAttribute('d', ''); return; }
     const r = from.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + 10;
     path.setAttribute('d', `M${x},${y} Q${(x + e.clientX) / 2},${Math.min(y, e.clientY) - 50} ${e.clientX},${e.clientY}`);

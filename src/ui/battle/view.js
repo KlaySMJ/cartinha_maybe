@@ -17,7 +17,7 @@ const fatigue = s => (s.fatigue ? `<small>Quebra-Galho ${s.fatigue}/${FATIGUE_LI
 
 function hero(s, art, ui, cls) {
   const panic = s.hp > 0 && s.hp <= s.maxHp * PANIC;
-  const armed = s.id === 'player' && ui.live && !ui.pending && canHeroAttack(ui.b, 'player');
+  const armed = s.id === 'player' && ui.live && canHeroAttack(ui.b, 'player');
   return `<button type="button" class="hero ${cls} ${armed ? 'ready' : ''} ${ui.selected?.has('hero:' + s.id) ? 'selected' : ''} ${panic ? 'panic' : ''} ${ui.targets?.has('hero:' + s.id) ? 'target' : ''}" data-act="hero" data-arg="hero:${s.id}" data-hero="${s.id}" data-drag aria-label="${s.name}, ${s.hp} de vida">
     ${armed ? `<span class="aura"></span><span class="mark">${icon('espadas')}</span>` : ''}<span class="art">${art}</span>${panic ? '<span class="sweat"><i></i><i></i><i></i></span>' : ''}<span class="hp ${s.hp < s.maxHp ? 'bad' : ''}">${Math.max(0, s.hp)}</span></button>`;
 }
@@ -37,12 +37,11 @@ function board(b, s, ui) {
       : '<span class="slot"></span>';
   };
   const cells = Array.from({ length: SLOTS }, (_, i) => `<div class="cell">${cell(i)}</div>`).join('');
-  return `<div class="board ${s.id} ${mine && ui.confirm ? 'drop' : ''}" data-act="board" data-arg="${s.id}">${cells}</div>`;
+  return `<div class="board ${s.id} " data-act="board" data-arg="${s.id}">${cells}</div>`;
 }
 
 export function battleHTML(b, ui) {
   ui.b = b;
-  ui.pending = !!b.sides.player.pending;
   const { player: p, enemy: e } = b.sides, cls = CLASSES[b.cls], pw = cls.power, why = whyNotPower(b);
   const unlocked = p.power.progress >= pw.req;
   // A mão abre em leque e se aperta para caber em 48rem.
@@ -61,7 +60,7 @@ export function battleHTML(b, ui) {
       <div class="mid"><p class="hint" aria-live="polite">${hint}</p>
         <button type="button" class="btn end ${ui.idle ? 'glow' : ''}" data-act="end" ${ui.live ? '' : 'disabled'}>${b.active === 'player' ? 'Encerrar turno' : 'Turno do inimigo'}</button></div>
       ${board(b, p, ui)}
-      <footer class="bottom">
+      <footer class="bottom" data-home>
         <div class="me">
           ${hero(p, heroPortrait(b.cls, cls.icon), ui, 'mine')}
           <div class="me-side"><div class="gear">${gear(b, p)}</div>

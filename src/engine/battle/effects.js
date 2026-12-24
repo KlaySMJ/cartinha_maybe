@@ -50,12 +50,14 @@ export function draw(b, s, n = 1) {
     if (side.fatigue >= FATIGUE_LIMIT) finish(b, other(s), 'deck');
   }
 }
+// Coluna usada quando ninguém escolheu: sorteada para o inimigo, a mais à esquerda para o jogador.
+export const autoSlot = (b, s, open) => (s === 'enemy' ? pick(b, open) : open[0]);
 // near: coluna preferida (a de quem morreu, nos efeitos de Ao morrer).
 export function summon(b, s, id, { card = null, near = null } = {}) {
   const side = b.sides[s], open = openSlots(b, s);
   if (!open.length) return false;
   card ??= { uid: b.nextUid++, id };
-  enter(b, s, newCreature(card, s), open.includes(near) ? near : open[0]);
+  enter(b, s, newCreature(card, s), open.includes(near) ? near : autoSlot(b, s, open));
   emit(b, 'summon', { uid: card.uid }, `${def(card).name} entrou em campo (${side.name}).`);
   return true;
 }
@@ -104,8 +106,6 @@ export function ctx(b, s, extra = {}) {
     destroy: t => { const c = find(b, t); if (c) { c.doomed = true; resolveDeaths(b); } },
     heal: n => heal(b, s, n), draw: n => draw(b, s, n), summon: id => summon(b, s, id, { near: extra.near }),
     give: id => give(b, s, id),
-    // Pede ao jogador um alvo inimigo; a passiva "id" resolve a escolha em onChoose.
-    ask: (id, text) => { b.sides[s].pending = { id, valid: [], text }; },
     buff: (t, a, h) => buff(b, t, a, h),
     buffNext: (a, h) => { const x = b.sides[s].nextBuff || { atk: 0, hp: 0 }; b.sides[s].nextBuff = { atk: x.atk + a, hp: x.hp + h }; },
     temp: (t, a, kw) => { const c = find(b, t); if (c) { c.tempAtk += a; if (kw) c.tempKw.push(kw); emit(b, 'buff', { target: t, text2: `+${a}` }); } },

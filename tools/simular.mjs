@@ -16,7 +16,6 @@ const combos = (l, k) => k === 0 ? [[]] : l.flatMap((x, i) => combos(l.slice(i +
 
 function actions(b) {
   const p = b.sides.player, out = [];
-  if (p.pending) return p.pending.valid.map(target => ({ t: 'choose', target }));
   for (const c of p.hand) {
     if (whyNotPlay(b, 'player', c.uid)) continue;
     const d = CARDS[c.id];
@@ -42,7 +41,7 @@ function playerTurn(b) {
     const c = structuredClone(b), seq = [], offering = Math.random() < 0.5; // metade das tentativas não faz Oferenda
     for (;;) {
       const list = c.winner ? [] : actions(c).filter(a => offering || a.t !== 'offer');
-      if (!list.length || (!c.sides.player.pending && Math.random() < 0.06)) break;
+      if (!list.length || Math.random() < 0.06) break;
       const a = any(list); act(c, a); seq.push(a);
     }
     const s = score(c);

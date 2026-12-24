@@ -49,7 +49,6 @@ export function validTargets(b, s, spec) {
 export function whyNotPlay(b, s, uid) {
   const side = b.sides[s], card = side.hand.find(c => c.uid === uid);
   if (b.phase !== 'main' || b.winner || b.active !== s) return 'Não é a sua vez.';
-  if (side.pending) return side.pending.text;
   if (!card) return 'A carta não está na mão.';
   const d = def(card);
   if (getCost(b, s, card) > side.mana) return 'Mana insuficiente.';
@@ -65,7 +64,7 @@ export function whyNotPlay(b, s, uid) {
   return '';
 }
 export function canAttack(b, c) {
-  return !b.winner && b.phase === 'main' && b.active === c.owner && !b.sides[c.owner].pending && c.attacks > 0 && (!c.sick || hasKw(b, c, 'Investida')) && getAtk(b, c) > 0;
+  return !b.winner && b.phase === 'main' && b.active === c.owner && c.attacks > 0 && (!c.sick || hasKw(b, c, 'Investida')) && getAtk(b, c) > 0;
 }
 export function attackTargets(b, c) {
   const foe = other(c.owner), list = b.sides[foe].board.map(x => x.uid);
@@ -75,7 +74,6 @@ export function attackTargets(b, c) {
 export function whyNotPower(b) {
   const p = b.sides.player, pw = CLASSES[b.cls].power;
   if (b.active !== 'player' || b.winner || b.phase !== 'main') return 'Não é a sua vez.';
-  if (p.pending) return p.pending.text;
   if (p.power.progress < pw.req) return `Falta cumprir o requisito: ${p.power.progress}/${pw.req}.`;
   if (p.power.cooldown > 0) return `Em recarga: ${p.power.cooldown} turno(s).`;
   return pw.whyNot?.(ctx(b, 'player')) || '';

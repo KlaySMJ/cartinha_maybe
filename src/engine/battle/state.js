@@ -3,7 +3,7 @@ import { CARDS } from '../../data/cards/index.js';
 import { CLASSES } from '../../data/classes/index.js';
 import { ENEMIES } from '../../data/enemies/index.js';
 import { PASSIVES } from '../../data/passives/index.js';
-import { PLAYER_HP, START_HAND } from '../../data/config.js';
+import { ENEMY_EXTRA_MANA, playerHp, START_HAND } from '../../data/config.js';
 import { shuffle } from '../rng.js';
 import { ctx } from './effects.js';
 import { startTurn } from './turns.js';
@@ -16,7 +16,7 @@ function makeSide(b, id, name, baseHp, ids, passives) {
   return {
     id, name, hp, maxHp: hp, mana: 0, maxMana: 0, turns: 0, fatigue: 0,
     hand: deck.splice(0, START_HAND + sum('extraCards')), deck, board: [], discard: [], field: null, passives: [...passives],
-    discount: 0, spellDiscount: 0, copyNext: false, pending: null, guardUsed: false, nextBuff: null, reserved: null, diedThisTurn: false,
+    discount: 0, spellDiscount: 0, copyNext: false, guardUsed: false, nextBuff: null, reserved: null, diedThisTurn: false,
     cardsPlayed: 0, creaturesPlayed: 0, spellsPlayed: 0, lastDead: null, power: null,
     ...weaponState(),
   };
@@ -26,8 +26,9 @@ export function createBattle({ deck, enemyId, passives = [], cls = 'cacador', se
   const b = { rng: seed | 0, nextUid: 1, phase: 'mulligan', active: 'player', winner: null, endReason: '', enemyId, cls, record, events: [], sides: {} };
   const e = ENEMIES[enemyId];
   const enemyDeck = Object.entries(e.deck).flatMap(([id, n]) => Array(n).fill(id));
-  b.sides.player = makeSide(b, 'player', 'Você', PLAYER_HP, deck, [CLASSES[cls].passive, ...passives]);
+  b.sides.player = makeSide(b, 'player', 'Você', playerHp(e.round), deck, [CLASSES[cls].passive, ...passives]);
   b.sides.enemy = makeSide(b, 'enemy', e.name, e.hp, enemyDeck, e.passive ? [e.passive] : []);
+  b.sides.enemy.maxMana = ENEMY_EXTRA_MANA;
   b.sides.player.power = { progress: 0, cooldown: 0 };
   return b;
 }

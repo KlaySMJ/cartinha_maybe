@@ -236,3 +236,35 @@ test('ficha de Ao morrer surge na coluna de quem morreu', () => {
   B.attack(b, m[2].uid, f[0].uid);
   assert.deepEqual(layout(p), [null, 'cavaleiro', 'substituto']);
 });
+
+test('a vida do jogador cresce a cada rodada: 12, 14, 16', () => {
+  for (const [enemyId, e] of Object.entries(ENEMIES)) {
+    const hp = passives => B.createBattle({ deck: CLASSES.cacador.deck, enemyId, passives }).sides.player.hp;
+    assert.equal(hp([]), 10 + 2 * e.round);
+    assert.equal(hp(['colete']), 15 + 2 * e.round);
+  }
+});
+
+test('inimigo começa com 2 de mana e chega a 7 um turno antes', () => {
+  const b = B.createBattle({ deck: Array(30).fill('cavaleiro'), enemyId: 'troll' });
+  B.mulligan(b, []);
+  const seen = [];
+  for (let i = 0; i < 7; i++) { B.endTurn(b); seen.push(b.sides.enemy.mana); B.endTurn(b); }
+  assert.deepEqual(seen, [2, 3, 4, 5, 6, 7, 7]);
+});
+
+test('inimigo sorteia a coluna ao jogar e ao invocar', () => {
+  for (const id of ['rato', 'ninhada']) {
+    const used = new Set();
+    for (let seed = 1; seed <= 40; seed++) {
+      const b = B.createBattle({ deck: CLASSES.cacador.deck, enemyId: 'ratos', seed });
+      B.mulligan(b, []); B.endTurn(b);
+      b.sides.enemy.hand = [{ uid: 900, id }]; b.sides.enemy.board = [];
+      B.playCard(b, 'enemy', 900);
+      const slots = b.sides.enemy.board.map(c => c.slot);
+      assert.deepEqual(slots, [...slots].sort());
+      slots.forEach(s => used.add(s));
+    }
+    assert.equal(used.size, 3, id);
+  }
+});

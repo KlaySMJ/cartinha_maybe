@@ -28,43 +28,25 @@ test('hacker: deck de 10, 5 recompensas por arquétipo e 4 passivas', () => {
   assert.equal(makePacks(run).length, 3); assert.equal(new Set(makePassives(run)).size, 3);
 });
 
-test('Overclock: só na segunda magia, com alvo escolhido', () => {
-  const { b, p, e, h, f } = setup({ hand: ['ping', 'ping', 'ping'], foes: ['trollpai'] });
-  B.playCard(b, 'player', h[0], { targets: [HERO] });
-  assert.equal(p.pending, null);
-  B.playCard(b, 'player', h[1], { targets: [HERO] });
-  assert.equal(p.pending.id, 'overclock');
-  assert.deepEqual(p.pending.valid, [f[0].uid, HERO]);
-  assert.throws(() => B.choosePending(b, 'hero:player'));
-  B.choosePending(b, f[0].uid);
-  assert.equal(f[0].hp, CARDS.trollpai.hp - 1);
-  assert.equal(e.hp, e.maxHp - 6);
-  B.playCard(b, 'player', h[2], { targets: [HERO] });
-  assert.equal(p.pending, null);
-  assert.throws(() => B.choosePending(b, HERO));
+test('Overclock: 1 de dano aleatório, só na segunda magia do turno', () => {
+  const { b, e, h, f } = setup({ hand: ['ping', 'ping', 'ping'], foes: ['trollpai'] });
+  const total = () => e.hp + f[0].hp, t0 = total();
+  B.playCard(b, 'player', h[0], { targets: [HERO] }); assert.equal(total(), t0 - 3);
+  B.playCard(b, 'player', h[1], { targets: [HERO] }); assert.equal(total(), t0 - 7);
+  B.playCard(b, 'player', h[2], { targets: [HERO] }); assert.equal(total(), t0 - 10);
 });
 
-test('Overclock pendente bloqueia as outras ações, e o alvo é o que sobrou em campo', () => {
-  const { b, p, h, m } = setup({ hand: ['ping', 'ping', 'aspirador'], mine: ['drone'], foes: ['rato', 'rato'] });
-  p.power.progress = 4;
-  B.playCard(b, 'player', h[0], { targets: [b.sides.enemy.board[0].uid] });
-  B.playCard(b, 'player', h[1], { targets: [b.sides.enemy.board[0].uid] });
-  assert.deepEqual(p.pending.valid, [HERO]);
-  assert.match(B.whyNotPlay(b, 'player', h[2]), /Overclock/);
-  assert.match(B.whyNotPower(b), /Overclock/);
-  assert.equal(B.canAttack(b, m[0]), false);
-  assert.throws(() => B.endTurn(b), /Overclock/);
-  B.act(b, { t: 'choose', target: HERO });
-  B.endTurn(b);
-  assert.equal(b.active, 'enemy');
-});
-
-test('Overclock não fica pendente se a magia venceu a luta', () => {
-  const { b, p, e, h } = setup({ hand: ['ping', 'ping'] });
-  e.hp = 5;
-  B.playCard(b, 'player', h[0], { targets: [HERO] });
-  B.playCard(b, 'player', h[1], { targets: [HERO] });
-  assert.equal(b.winner, 'player'); assert.equal(p.pending, null);
+test('Overclock sorteia entre herói e criaturas, e o Cooler de Gelo dobra o dano', () => {
+  const hit = new Set();
+  for (let seed = 1; seed <= 40; seed++) {
+    const { b, e, h, f } = setup({ hand: ['ping', 'ping'], foes: ['trollpai'], passives: ['turbinado'] });
+    b.rng = seed * 7919;
+    B.playCard(b, 'player', h[0], { targets: [HERO] }); B.playCard(b, 'player', h[1], { targets: [HERO] });
+    const onHero = e.maxHp - 6 - e.hp, onFoe = CARDS.trollpai.hp - f[0].hp;
+    assert.equal(onHero + onFoe, 2);
+    hit.add(onHero ? 'hero' : 'foe');
+  }
+  assert.equal(hit.size, 2);
 });
 
 test('Ctrl+V copia a próxima magia comum de custo até 3 e ignora as outras', () => {
@@ -78,7 +60,7 @@ test('Ctrl+V copia a próxima magia comum de custo até 3 e ignora as outras', (
   assert.equal(e.board.length, 1);
   B.playCard(b, 'player', h[2]);
   assert.equal(p.copyNext, true, 'magia de campo não gasta a cópia');
-  B.choosePending(b, f[1].uid);
+  e.board = []; // só o herói pode ser sorteado
   const hp = e.hp;
   B.playCard(b, 'player', h[1], { targets: [HERO] });
   assert.equal(e.hp, hp - 6);
@@ -119,7 +101,7 @@ test('Suporte Técnico: desconto de 2 só na próxima magia e só neste turno', 
 test('Drone de Café ganha ataque a cada magia, até o fim do turno', () => {
   const { b, h, m } = setup({ hand: ['ping', 'ram'], mine: ['drone'] });
   B.playCard(b, 'player', h[0], { targets: [HERO] });
-  B.playCard(b, 'player', h[1]); B.choosePending(b, HERO);
+  B.playCard(b, 'player', h[1]);
   assert.equal(B.getAtk(b, m[0]), CARDS.drone.atk + 2);
   B.endTurn(b);
   assert.equal(B.getAtk(b, m[0]), CARDS.drone.atk);
@@ -130,8 +112,7 @@ test('magia de campo não reage a si mesma; Pendrive fere no início do seu turn
   const total = () => e.hp + f[0].hp;
   const t0 = total();
   B.playCard(b, 'player', h[0]); assert.equal(total(), t0);
-  B.playCard(b, 'player', h[1], { targets: [f[0].uid] }); assert.equal(total(), t0 - 1);
-  B.choosePending(b, HERO);
+  B.playCard(b, 'player', h[1], { targets: [f[0].uid] }); assert.equal(total(), t0 - 2, 'Newsletter e Overclock');
   const hp = f[0].hp;
   B.endTurn(b); assert.equal(f[0].hp, hp);
   B.endTurn(b); assert.equal(f[0].hp, hp - 2);
@@ -142,6 +123,5 @@ test('Servidor do Porão e Modo Madrugada barateiam a magia certa', () => {
   const cost = i => B.getCost(b, 'player', p.hand.find(c => c.uid === h[i]));
   assert.equal(cost(0), 0); B.playCard(b, 'player', h[0], { targets: [HERO] });
   assert.equal(cost(1), 1); B.playCard(b, 'player', h[1], { targets: [HERO] });
-  B.choosePending(b, HERO);
   assert.equal(cost(2), CARDS.sobrecarga.cost - 2);
 });

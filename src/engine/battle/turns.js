@@ -32,7 +32,6 @@ export function startTurn(b, s) {
 export function endTurn(b) {
   if (b.phase !== 'main' || b.winner) return;
   const s = b.active, side = b.sides[s];
-  if (side.pending) throw new Error(side.pending.text);
   side.spellDiscount = 0; side.copyNext = false;
   for (const x of ['player', 'enemy']) for (const c of b.sides[x].board) { c.tempAtk = 0; c.tempKw = []; }
   weaponTurnEnd(side);

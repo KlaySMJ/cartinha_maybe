@@ -2,7 +2,7 @@
 import { CLASSES } from '../../data/classes/index.js';
 import { PASSIVES } from '../../data/passives/index.js';
 import { resolveDeaths } from './deaths.js';
-import { clearField, countForPower, ctx, damageHero, enter, guard, removeEquip } from './effects.js';
+import { autoSlot, clearField, countForPower, ctx, damageHero, enter, guard, removeEquip } from './effects.js';
 import { emit } from './events.js';
 import { attackTargets, canAttack, def, find, getAtk, getCost, hasKw, openSlots, other, validTargets, whyNotPlay, whyNotPower } from './queries.js';
 import { newCreature } from './state.js';
@@ -25,7 +25,7 @@ export function playCard(b, s, uid, { tributes = [], targets = [], slot } = {}) 
   });
   if (isCreature) {
     const open = openSlots(b, s, tributes);
-    slot ??= tributes.length ? find(b, tributes[0]).slot : open[0];
+    slot ??= s === 'player' && tributes.length ? find(b, tributes[0]).slot : autoSlot(b, s, open);
     if (!open.includes(slot)) throw new Error('Essa coluna está ocupada.');
   }
 
@@ -86,21 +86,6 @@ function afterSpell(b, s, uid, spell) {
   if (b.winner) return;
   for (const id of side.passives) PASSIVES[id].onSpell?.(ctx(b, s), spell);
   resolveDeaths(b);
-  if (!side.pending) return;
-  side.pending.valid = b.winner ? [] : validTargets(b, s, 'inimigo');
-  if (!side.pending.valid.length) side.pending = null;
-  else emit(b, 'ask', { side: s });
-}
-
-// Resolve a escolha que uma passiva deixou em aberto.
-export function choosePending(b, target) {
-  const s = b.active, side = b.sides[s], ask = side.pending;
-  if (!ask || b.winner) throw new Error('Não há nada para escolher.');
-  if (!ask.valid.includes(target)) throw new Error('Alvo inválido.');
-  side.pending = null;
-  emit(b, 'choose', { side: s, target }, `${side.name}: ${PASSIVES[ask.id].name}.`);
-  PASSIVES[ask.id].onChoose(ctx(b, s), target);
-  resolveDeaths(b);
 }
 
 export function attack(b, uid, target) {
@@ -137,7 +122,6 @@ export function act(b, a) {
   if (a.t === 'play') playCard(b, b.active, a.uid, a);
   else if (a.t === 'attack') attack(b, a.uid, a.target);
   else if (a.t === 'power') usePower(b);
-  else if (a.t === 'choose') choosePending(b, a.target);
   else if (a.t === 'heroAttack') heroAttack(b, a.target);
   else if (a.t === 'offer') offer(b, a.uid);
   else endTurn(b);

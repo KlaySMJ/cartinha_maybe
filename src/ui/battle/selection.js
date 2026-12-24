@@ -2,8 +2,6 @@
 import { attackTargets, def, find, heroAttackTargets, openSlots, validTargets } from '../../engine/battle/index.js';
 
 export function nextStep(b, sel) {
-  const pending = b.sides.player.pending;
-  if (pending) return { kind: 'pending', valid: pending.valid, hint: pending.text };
   if (!sel) return null;
   if (sel.kind === 'heroAttack') return { kind: 'heroAttack', valid: heroAttackTargets(b, 'player'), hint: 'Escolha o alvo da sua arma.' };
   if (sel.kind === 'attack') return { kind: 'attack', valid: attackTargets(b, find(b, sel.uid)), hint: 'Escolha o alvo do ataque.' };
@@ -13,5 +11,5 @@ export function nextStep(b, sel) {
   const spec = (d.target || [])[sel.targets.length];
   if (spec) return { kind: 'target', valid: validTargets(b, 'player', spec), hint: spec === 'aliada' ? 'Escolha uma criatura sua.' : spec === 'inimigo' ? 'Escolha um inimigo.' : spec === 'inimiga' ? 'Escolha uma criatura inimiga.' : 'Escolha uma criatura.' };
   if (d.type === 'criatura' && sel.slot === undefined) return { kind: 'slot', valid: openSlots(b, 'player', sel.tributes), hint: 'Escolha a coluna.' };
-  return { kind: 'confirm', valid: [], hint: 'Clique na sua mesa para jogar.' };
+  return { kind: 'confirm', valid: [], hint: 'Solte a carta para usar.' };
 }

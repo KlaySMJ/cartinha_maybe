@@ -1,5 +1,5 @@
 // Clique, arraste e teclado viram a mesma coisa: data-act="ação" data-arg="valor".
-// Arrastar de A até B equivale a clicar em A e depois em B.
+// Ao soltar um arraste, a tela recebe a ação "drop" com o que estava embaixo (over) e se caiu na área da mão (home).
 export function listen(root, onAct) {
   let down = null;
   const at = e => document.elementFromPoint(e.clientX, e.clientY)?.closest('[data-act]');
@@ -17,7 +17,7 @@ export function listen(root, onAct) {
     if (!down) return;
     const d = down, el = at(e);
     down = null;
-    if (d.dragging) { if (el && !(el.dataset.act === d.el.dataset.act && el.dataset.arg === d.el.dataset.arg)) fire(el); }
+    if (d.dragging) onAct('drop', null, { over: el && { act: el.dataset.act, arg: el.dataset.arg }, home: !!document.elementFromPoint(e.clientX, e.clientY)?.closest('[data-home]') });
     else if (el && el.dataset.act === d.el.dataset.act && el.dataset.arg === d.el.dataset.arg) fire(el);
   });
   root.addEventListener('click', e => { if (e.detail === 0) fire(e.target.closest('[data-act]')); }); // teclado

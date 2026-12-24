@@ -10,7 +10,6 @@
 /* Balcão do inimigo em cima, mesa da guilda embaixo. */
 .board::before { content: ''; position: absolute; z-index: -1; inset: 0 calc(50% - 21rem); border: 3px solid var(--ink); border-radius: 1rem; background: linear-gradient(#662238, #44152a); box-shadow: 0 .3rem .8rem #0009; outline: 2px dashed #e08a9c55; outline-offset: -.55rem; }
 .board.player::before { background: linear-gradient(#1f6a5c, #174f49); outline-color: #a6e8cf55; }
-.board.drop::before { box-shadow: 0 0 0 4px var(--yellow), 0 0 2rem #ffcb4588; } .board.drop { cursor: pointer; }
 .mid { position: relative; z-index: 1; display: grid; grid-template-columns: 1fr 42rem 1fr; align-items: center; }
 .hint { position: relative; top: -.15rem; grid-column: 2; padding: .1rem 1rem .2rem; text-align: center; font: 400 1.7rem/1.1 var(--led); color: #ffb340; text-shadow: 0 0 .6rem #ff8a00aa; background: repeating-linear-gradient(#0000 0 2px, #0005 2px 4px), #17090b; border: 3px solid var(--ink); border-radius: .3rem; box-shadow: 0 0 0 2px #7d6a5a; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .mid .end { grid-column: 3; justify-self: start; margin-left: .9rem; min-width: 10rem; padding-inline: .6rem; }

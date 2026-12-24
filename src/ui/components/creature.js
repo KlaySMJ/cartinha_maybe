@@ -19,5 +19,5 @@ export function creatureHTML(b, c, ui) {
     <span class="art">${portrait(c.id, d.icon)}</span><span class="badges">${badges}</span><span class="name">${d.name}</span>
     <span class="atk ${atk > d.atk ? 'good' : atk < d.atk ? 'bad' : ''}">${atk}</span>
     <span class="hp ${c.hp < c.maxHp ? 'bad' : c.maxHp > d.hp ? 'good' : ''}">${Math.max(0, c.hp)}</span>
-  </button>${ui.live && c.owner === 'player' && !ui.pending && canOffer(b, c) ? `<button type="button" class="offer" data-act="offer" data-arg="${c.uid}" title="Oferenda: ${d.offer.text}">Oferenda</button>` : ''}`;
+  </button>${ui.live && c.owner === 'player' && canOffer(b, c) ? `<button type="button" class="offer" data-act="offer" data-arg="${c.uid}" title="Oferenda: ${d.offer.text}">Oferenda</button>` : ''}`;
 }

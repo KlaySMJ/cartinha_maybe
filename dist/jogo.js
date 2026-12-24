@@ -169,11 +169,13 @@
   var ENEMIES = { ...rodada1, ...rodada2, ...rodada3 };
 
   // src/data/config.js
-  var PLAYER_HP = 30;
+  var PLAYER_HP = { base: 10, porRodada: 2 };
+  var playerHp = (round) => PLAYER_HP.base + PLAYER_HP.porRodada * round;
   var SLOTS = 3;
   var START_HAND = 3;
   var HAND_LIMIT = 7;
   var MAX_MANA = 7;
+  var ENEMY_EXTRA_MANA = 1;
   var FATIGUE_LIMIT = 5;
   var LAST_ROUND = 3;
   var MIN_DECK = 8;
@@ -445,11 +447,10 @@
       name: "Overclock",
       icon: "🔥",
       innate: true,
-      text: "Ao jogar sua segunda magia no mesmo turno, cause 1 de dano a um inimigo à sua escolha.",
+      text: "Ao jogar sua segunda magia no mesmo turno, cause 1 de dano a um inimigo aleatório.",
       onSpell: (g2) => {
-        if (g2.side.spellsPlayed === 2) g2.ask("overclock", "Overclock: escolha um inimigo.");
-      },
-      onChoose: (g2, target) => g2.damage(target, g2.side.passives.includes("turbinado") ? 2 : 1)
+        if (g2.side.spellsPlayed === 2) g2.damage(g2.randomFoe(), g2.side.passives.includes("turbinado") ? 2 : 1);
+      }
     },
     turbinado: { name: "Cooler de Gelo", icon: "🧊", cls: "hacker", text: "Overclock causa 2 de dano em vez de 1." },
     madrugada: { name: "Modo Madrugada", icon: "🌙", cls: "hacker", text: "Sua terceira magia em cada turno custa 2 a menos.", spellSaving: (side) => side.spellsPlayed === 2 ? 2 : 0 },
@@ -475,7 +476,7 @@
 
   // src/data/passives/gerais.js
   var gerais = {
-    colete: { name: "Colete Reforçado", icon: "🦺", cls: "geral", text: "Comece cada luta com 35 de vida.", extraHp: 5 },
+    colete: { name: "Colete Reforçado", icon: "🦺", cls: "geral", text: "Comece cada luta com 5 de vida a mais.", extraHp: 5 },
     mochila: { name: "Mochila Grande", icon: "🎒", cls: "geral", text: "Comece cada luta com 1 carta a mais.", extraCards: 1 },
     cafeguilda: { name: "Café da Guilda", icon: "☕", cls: "geral", text: "No primeiro turno de cada luta, tenha 1 de mana a mais.", firstTurnMana: 1 }
   };
@@ -1550,7 +1551,6 @@
   function whyNotPlay(b, s2, uid) {
     const side = b.sides[s2], card = side.hand.find((c) => c.uid === uid);
     if (b.phase !== "main" || b.winner || b.active !== s2) return "Não é a sua vez.";
-    if (side.pending) return side.pending.text;
     if (!card) return "A carta não está na mão.";
     const d = def(card);
     if (getCost(b, s2, card) > side.mana) return "Mana insuficiente.";
@@ -1566,7 +1566,7 @@
     return "";
   }
   function canAttack(b, c) {
-    return !b.winner && b.phase === "main" && b.active === c.owner && !b.sides[c.owner].pending && c.attacks > 0 && (!c.sick || hasKw(b, c, "Investida")) && getAtk(b, c) > 0;
+    return !b.winner && b.phase === "main" && b.active === c.owner && c.attacks > 0 && (!c.sick || hasKw(b, c, "Investida")) && getAtk(b, c) > 0;
   }
   function attackTargets(b, c) {
     const foe = other(c.owner), list = b.sides[foe].board.map((x) => x.uid);
@@ -1576,7 +1576,6 @@
   function whyNotPower(b) {
     const p2 = b.sides.player, pw = CLASSES[b.cls].power;
     if (b.active !== "player" || b.winner || b.phase !== "main") return "Não é a sua vez.";
-    if (p2.pending) return p2.pending.text;
     if (p2.power.progress < pw.req) return `Falta cumprir o requisito: ${p2.power.progress}/${pw.req}.`;
     if (p2.power.cooldown > 0) return `Em recarga: ${p2.power.cooldown} turno(s).`;
     return pw.whyNot?.(ctx(b, "player")) || "";
@@ -1788,11 +1787,12 @@
       if (side.fatigue >= FATIGUE_LIMIT) finish(b, other(s2), "deck");
     }
   }
+  var autoSlot = (b, s2, open) => s2 === "enemy" ? pick(b, open) : open[0];
   function summon(b, s2, id, { card = null, near = null } = {}) {
     const side = b.sides[s2], open = openSlots(b, s2);
     if (!open.length) return false;
     card ??= { uid: b.nextUid++, id };
-    enter(b, s2, newCreature(card, s2), open.includes(near) ? near : open[0]);
+    enter(b, s2, newCreature(card, s2), open.includes(near) ? near : autoSlot(b, s2, open));
     emit(b, "summon", { uid: card.uid }, `${def(card).name} entrou em campo (${side.name}).`);
     return true;
   }
@@ -1857,10 +1857,6 @@
       draw: (n) => draw(b, s2, n),
       summon: (id) => summon(b, s2, id, { near: extra.near }),
       give: (id) => give(b, s2, id),
-      // Pede ao jogador um alvo inimigo; a passiva "id" resolve a escolha em onChoose.
-      ask: (id, text2) => {
-        b.sides[s2].pending = { id, valid: [], text: text2 };
-      },
       buff: (t, a, h) => buff(b, t, a, h),
       buffNext: (a, h) => {
         const x = b.sides[s2].nextBuff || { atk: 0, hp: 0 };
@@ -1923,7 +1919,6 @@
   function endTurn(b) {
     if (b.phase !== "main" || b.winner) return;
     const s2 = b.active, side = b.sides[s2];
-    if (side.pending) throw new Error(side.pending.text);
     side.spellDiscount = 0;
     side.copyNext = false;
     for (const x of ["player", "enemy"]) for (const c of b.sides[x].board) {
@@ -1959,7 +1954,6 @@
       discount: 0,
       spellDiscount: 0,
       copyNext: false,
-      pending: null,
       guardUsed: false,
       nextBuff: null,
       reserved: null,
@@ -1976,8 +1970,9 @@
     const b = { rng: seed | 0, nextUid: 1, phase: "mulligan", active: "player", winner: null, endReason: "", enemyId, cls, record, events: [], sides: {} };
     const e2 = ENEMIES[enemyId];
     const enemyDeck = Object.entries(e2.deck).flatMap(([id, n]) => Array(n).fill(id));
-    b.sides.player = makeSide(b, "player", "Você", PLAYER_HP, deck, [CLASSES[cls].passive, ...passives2]);
+    b.sides.player = makeSide(b, "player", "Você", playerHp(e2.round), deck, [CLASSES[cls].passive, ...passives2]);
     b.sides.enemy = makeSide(b, "enemy", e2.name, e2.hp, enemyDeck, e2.passive ? [e2.passive] : []);
+    b.sides.enemy.maxMana = ENEMY_EXTRA_MANA;
     b.sides.player.power = { progress: 0, cooldown: 0 };
     return b;
   }
@@ -2012,7 +2007,7 @@
     });
     if (isCreature) {
       const open = openSlots(b, s2, tributes);
-      slot ??= tributes.length ? find(b, tributes[0]).slot : open[0];
+      slot ??= s2 === "player" && tributes.length ? find(b, tributes[0]).slot : autoSlot(b, s2, open);
       if (!open.includes(slot)) throw new Error("Essa coluna está ocupada.");
     }
     side.mana -= getCost(b, s2, card);
@@ -2084,19 +2079,6 @@
     if (b.winner) return;
     for (const id of side.passives) PASSIVES[id].onSpell?.(ctx(b, s2), spell);
     resolveDeaths(b);
-    if (!side.pending) return;
-    side.pending.valid = b.winner ? [] : validTargets(b, s2, "inimigo");
-    if (!side.pending.valid.length) side.pending = null;
-    else emit(b, "ask", { side: s2 });
-  }
-  function choosePending(b, target) {
-    const s2 = b.active, side = b.sides[s2], ask = side.pending;
-    if (!ask || b.winner) throw new Error("Não há nada para escolher.");
-    if (!ask.valid.includes(target)) throw new Error("Alvo inválido.");
-    side.pending = null;
-    emit(b, "choose", { side: s2, target }, `${side.name}: ${PASSIVES[ask.id].name}.`);
-    PASSIVES[ask.id].onChoose(ctx(b, s2), target);
-    resolveDeaths(b);
   }
   function attack(b, uid, target) {
     const c = find(b, uid);
@@ -2130,7 +2112,6 @@
     if (a.t === "play") playCard(b, b.active, a.uid, a);
     else if (a.t === "attack") attack(b, a.uid, a.target);
     else if (a.t === "power") usePower(b);
-    else if (a.t === "choose") choosePending(b, a.target);
     else if (a.t === "heroAttack") heroAttack(b, a.target);
     else if (a.t === "offer") offer(b, a.uid);
     else endTurn(b);
@@ -2197,7 +2178,7 @@
     <li>Com o deck vazio, você compra Quebra-Galhos 1/1. Quem comprar 5 perde.</li>
   </ul>
   <h3>Palavras-chave</h3><dl>${Object.entries(KEYWORDS).map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join("")}</dl>
-  <h3>Controles</h3><p>Clique ou arraste. Ao jogar uma criatura, escolha a coluna: ela fica nesse lugar até morrer. Magias sem alvo são jogadas clicando na sua mesa. <b>Esc</b> ou botão direito cancela, <b>E</b> encerra o turno.</p>
+  <h3>Controles</h3><p>Clique ou arraste. Ao jogar uma criatura, escolha a coluna: ela fica nesse lugar até morrer. Magias sem alvo são usadas com um clique, ou arrastando para fora da mão. <b>Esc</b> ou botão direito cancela, <b>E</b> encerra o turno.</p>
 </div>`;
 
   // src/ui/lib/input.js
@@ -2223,9 +2204,8 @@
       if (!down) return;
       const d = down, el3 = at(e2);
       down = null;
-      if (d.dragging) {
-        if (el3 && !(el3.dataset.act === d.el.dataset.act && el3.dataset.arg === d.el.dataset.arg)) fire(el3);
-      } else if (el3 && el3.dataset.act === d.el.dataset.act && el3.dataset.arg === d.el.dataset.arg) fire(el3);
+      if (d.dragging) onAct("drop", null, { over: el3 && { act: el3.dataset.act, arg: el3.dataset.arg }, home: !!document.elementFromPoint(e2.clientX, e2.clientY)?.closest("[data-home]") });
+      else if (el3 && el3.dataset.act === d.el.dataset.act && el3.dataset.arg === d.el.dataset.arg) fire(el3);
     });
     root.addEventListener("click", (e2) => {
       if (e2.detail === 0) fire(e2.target.closest("[data-act]"));
@@ -2568,8 +2548,6 @@
 
   // src/ui/battle/selection.js
   function nextStep(b, sel) {
-    const pending = b.sides.player.pending;
-    if (pending) return { kind: "pending", valid: pending.valid, hint: pending.text };
     if (!sel) return null;
     if (sel.kind === "heroAttack") return { kind: "heroAttack", valid: heroAttackTargets(b, "player"), hint: "Escolha o alvo da sua arma." };
     if (sel.kind === "attack") return { kind: "attack", valid: attackTargets(b, find(b, sel.uid)), hint: "Escolha o alvo do ataque." };
@@ -2579,7 +2557,7 @@
     const spec = (d.target || [])[sel.targets.length];
     if (spec) return { kind: "target", valid: validTargets(b, "player", spec), hint: spec === "aliada" ? "Escolha uma criatura sua." : spec === "inimigo" ? "Escolha um inimigo." : spec === "inimiga" ? "Escolha uma criatura inimiga." : "Escolha uma criatura." };
     if (d.type === "criatura" && sel.slot === void 0) return { kind: "slot", valid: openSlots(b, "player", sel.tributes), hint: "Escolha a coluna." };
-    return { kind: "confirm", valid: [], hint: "Clique na sua mesa para jogar." };
+    return { kind: "confirm", valid: [], hint: "Solte a carta para usar." };
   }
 
   // src/ui/art/icons.js
@@ -2622,7 +2600,7 @@
     <span class="art">${portrait(c.id, d.icon)}</span><span class="badges">${badges}</span><span class="name">${d.name}</span>
     <span class="atk ${atk > d.atk ? "good" : atk < d.atk ? "bad" : ""}">${atk}</span>
     <span class="hp ${c.hp < c.maxHp ? "bad" : c.maxHp > d.hp ? "good" : ""}">${Math.max(0, c.hp)}</span>
-  </button>${ui.live && c.owner === "player" && !ui.pending && canOffer(b, c) ? `<button type="button" class="offer" data-act="offer" data-arg="${c.uid}" title="Oferenda: ${d.offer.text}">Oferenda</button>` : ""}`;
+  </button>${ui.live && c.owner === "player" && canOffer(b, c) ? `<button type="button" class="offer" data-act="offer" data-arg="${c.uid}" title="Oferenda: ${d.offer.text}">Oferenda</button>` : ""}`;
   }
 
   // src/ui/battle/view.js
@@ -2633,7 +2611,7 @@
   var fatigue = (s2) => s2.fatigue ? `<small>Quebra-Galho ${s2.fatigue}/${FATIGUE_LIMIT}</small>` : "";
   function hero(s2, art, ui, cls) {
     const panic = s2.hp > 0 && s2.hp <= s2.maxHp * PANIC;
-    const armed = s2.id === "player" && ui.live && !ui.pending && canHeroAttack(ui.b, "player");
+    const armed = s2.id === "player" && ui.live && canHeroAttack(ui.b, "player");
     return `<button type="button" class="hero ${cls} ${armed ? "ready" : ""} ${ui.selected?.has("hero:" + s2.id) ? "selected" : ""} ${panic ? "panic" : ""} ${ui.targets?.has("hero:" + s2.id) ? "target" : ""}" data-act="hero" data-arg="hero:${s2.id}" data-hero="${s2.id}" data-drag aria-label="${s2.name}, ${s2.hp} de vida">
     ${armed ? `<span class="aura"></span><span class="mark">${icon("espadas")}</span>` : ""}<span class="art">${art}</span>${panic ? '<span class="sweat"><i></i><i></i><i></i></span>' : ""}<span class="hp ${s2.hp < s2.maxHp ? "bad" : ""}">${Math.max(0, s2.hp)}</span></button>`;
   }
@@ -2649,11 +2627,10 @@
       return mine ? `<button type="button" class="slot ${ui.slots?.has(i) ? "open" : ""}" data-act="slot" data-arg="${i}" aria-label="Coluna ${i + 1}, vazia" ${ui.slots?.size ? "" : 'tabindex="-1"'}>${ui.slots?.has(i) ? "Contratar aqui" : "Vaga aberta"}</button>` : '<span class="slot"></span>';
     };
     const cells = Array.from({ length: SLOTS }, (_, i) => `<div class="cell">${cell(i)}</div>`).join("");
-    return `<div class="board ${s2.id} ${mine && ui.confirm ? "drop" : ""}" data-act="board" data-arg="${s2.id}">${cells}</div>`;
+    return `<div class="board ${s2.id} " data-act="board" data-arg="${s2.id}">${cells}</div>`;
   }
   function battleHTML(b, ui) {
     ui.b = b;
-    ui.pending = !!b.sides.player.pending;
     const { player: p2, enemy: e2 } = b.sides, cls = CLASSES[b.cls], pw = cls.power, why = whyNotPower(b);
     const unlocked = p2.power.progress >= pw.req;
     const n = p2.hand.length, fan = (i) => `--r:${((i - (n - 1) / 2) * 2.2).toFixed(1)}deg;--y:${(Math.abs(i - (n - 1) / 2) ** 2 * 0.13).toFixed(2)}rem;${i && n > 4 ? `margin-left:${(37.6 / (n - 1) - 11.2).toFixed(2)}rem` : ""}`;
@@ -2671,7 +2648,7 @@
       <div class="mid"><p class="hint" aria-live="polite">${hint}</p>
         <button type="button" class="btn end ${ui.idle ? "glow" : ""}" data-act="end" ${ui.live ? "" : "disabled"}>${b.active === "player" ? "Encerrar turno" : "Turno do inimigo"}</button></div>
       ${board(b, p2, ui)}
-      <footer class="bottom">
+      <footer class="bottom" data-home>
         <div class="me">
           ${hero(p2, heroPortrait(b.cls, cls.icon), ui, "mine")}
           <div class="me-side"><div class="gear">${gear(b, p2)}</div>
@@ -2725,7 +2702,6 @@
         log,
         swap: b.phase === "mulligan" ? swap : null,
         hint: notice || step?.hint,
-        confirm: step?.kind === "confirm",
         targets: new Set(step?.kind === "slot" ? [] : step?.valid),
         slots: new Set(step?.kind === "slot" ? step.valid : []),
         logOpen,
@@ -2785,10 +2761,6 @@
     }
     function choose(target) {
       const step = nextStep(b, sel);
-      if (step.kind === "pending") {
-        if (step.valid.includes(target)) perform(() => choosePending(b, target));
-        return;
-      }
       if (!step.valid.includes(target)) {
         notice = /attack/i.test(sel.kind) && String(target).startsWith("hero") ? "O herói só pode ser atacado com a mesa vazia." : "Esse alvo não é válido.";
         draw2();
@@ -2839,23 +2811,26 @@
       hand(arg, { drag }) {
         if (!live()) return;
         const uid = Number(arg);
-        if (b.sides.player.pending) return;
-        if (sel?.uid === uid && !drag) {
-          if (nextStep(b, sel).kind === "confirm") return advance();
-          return cancel();
-        }
+        if (sel?.uid === uid && !drag) return cancel();
         const why = whyNotPlay(b, "player", uid);
         sel = why ? null : { kind: "card", uid, tributes: [], targets: [] };
         notice = why;
+        if (!why && !drag && nextStep(b, sel).kind === "confirm") return advance();
         draw2();
+      },
+      // Fim de um arraste. Carta sem alvo é usada em qualquer lugar fora da mão.
+      drop(_, { over, home }) {
+        if (!live() || !sel) return;
+        if (home && !(over && nextStep(b, sel).valid.includes(over.arg))) return cancel();
+        if (nextStep(b, sel).kind === "confirm") return advance();
+        if (["creature", "slot", "hero", "board"].includes(over?.act)) actions[over.act](over.arg, {});
       },
       creature(arg, { drag }) {
         if (!live()) return;
         const uid = Number(arg), c = find(b, uid);
-        if (b.sides.player.pending) return choose(uid);
         if (sel?.kind === "heroAttack") return c.owner === "enemy" ? choose(uid) : cancel();
         if (sel?.kind === "card" && nextStep(b, sel).kind === "slot") return c.owner === "player" ? place(c.slot) : void 0;
-        if (sel?.kind === "card") return nextStep(b, sel).kind === "confirm" ? c.owner === "player" ? advance() : void 0 : choose(uid);
+        if (sel?.kind === "card") return choose(uid);
         if (sel?.kind === "attack" && c.owner === "enemy") return choose(uid);
         if (c.owner === "enemy") return;
         if (sel?.uid === uid && !drag) return cancel();
@@ -2865,10 +2840,7 @@
         draw2();
       },
       slot(arg) {
-        if (!live() || !sel) return;
-        const kind = nextStep(b, sel).kind;
-        if (kind === "slot") place(Number(arg));
-        else if (kind === "confirm") advance();
+        if (live() && sel) place(Number(arg));
       },
       log() {
         logOpen = !logOpen;
@@ -2876,7 +2848,7 @@
       },
       hero(arg, { drag }) {
         if (!live()) return;
-        if (b.sides.player.pending || sel && arg === "hero:enemy") return choose(arg);
+        if (sel && arg === "hero:enemy") return choose(arg);
         if (arg !== "hero:player" || !b.sides.player.weapon) return;
         if (sel?.kind === "heroAttack" && !drag) return cancel();
         if (!canHeroAttack(b, "player")) {
@@ -2895,7 +2867,6 @@
       board(arg) {
         if (!live() || !sel) return;
         if (arg === "enemy" && /attack/i.test(sel.kind) && !b.sides.enemy.board.length) return choose("hero:enemy");
-        if (arg === "player" && sel.kind === "card" && nextStep(b, sel).kind === "confirm") advance();
       },
       power() {
         if (!live()) return;
@@ -2907,7 +2878,7 @@
         } else perform(() => usePower(b));
       },
       end() {
-        if (live() && !b.sides.player.pending) perform(() => endTurn(b));
+        if (live()) perform(() => endTurn(b));
       },
       menu() {
         openModal("Menu", `<div class="stack"><button type="button" class="btn" data-act="show-rules">Ver regras</button><button type="button" class="btn" data-act="show-deck">Ver meu deck</button>
@@ -2925,7 +2896,7 @@
       const path = app2.root.querySelector(".arrow path");
       if (!path) return;
       const step = live() ? nextStep(b, sel) : null;
-      const from = app2.root.querySelector(sel?.kind === "heroAttack" || b.sides.player.pending ? ".hero.mine" : `[data-uid="${sel?.uid}"]`);
+      const from = app2.root.querySelector(sel?.kind === "heroAttack" ? ".hero.mine" : `[data-uid="${sel?.uid}"]`);
       if (!step || step.kind === "confirm" || !from) {
         path.setAttribute("d", "");
         return;
@@ -2975,10 +2946,11 @@
   function missionScreen(app2) {
     const { run: run2 } = app2, e2 = ENEMIES[enemyOf(run2)], cls = CLASSES[run2.cls], pw = cls.power;
     const chip = (id) => `<li><span class="art">${portrait("p_" + id, PASSIVES[id].icon)}</span><span><b>${PASSIVES[id].name}</b> ${PASSIVES[id].text}</span></li>`;
+    const hp = playerHp(run2.round) + run2.passives.reduce((n, id) => n + (PASSIVES[id].extraHp || 0), 0);
     return {
       draw() {
         app2.root.innerHTML = `<section class="screen"><p class="round">Rodada ${run2.round} de ${LAST_ROUND}</p>
-        <article class="poster"><h1>${e2.mission}</h1><div class="foe">${heroPortrait(enemyOf(run2), e2.icon)}</div><h2>${e2.name}</h2><p class="life">${e2.hp}</p><p>${e2.tip}</p>
+        <article class="poster"><h1>${e2.mission}</h1><div class="foe">${heroPortrait(enemyOf(run2), e2.icon)}</div><h2>${e2.name}</h2><div class="lives"><span>Inimigo <b class="life">${e2.hp}</b></span><span>Você <b class="life">${hp}</b></span></div><p>${e2.tip}</p>
           ${e2.passive ? `<p class="warn"><b>${PASSIVES[e2.passive].name}:</b> ${PASSIVES[e2.passive].text}</p>` : ""}</article>
         <ul class="kit">${[cls.passive, ...run2.passives].map(chip).join("")}<li><span class="art mega">${powerIcon(run2.cls)}</span><span><b>${pw.name}</b> ${pw.text} Libera com ${pw.req} ${pw.reqText}. Recarga de ${pw.cooldown} turnos.</span></li></ul>
         <div class="row"><button type="button" class="btn" data-act="show-deck">Ver deck (${run2.deck.length})</button><button type="button" class="btn big" data-act="fight">Aceitar missão</button></div></section>`;

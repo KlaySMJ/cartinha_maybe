@@ -8,5 +8,5 @@ export const rulesHTML = () => `<div class="rules">
     <li>Com o deck vazio, você compra Quebra-Galhos 1/1. Quem comprar 5 perde.</li>
   </ul>
   <h3>Palavras-chave</h3><dl>${Object.entries(KEYWORDS).map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>
-  <h3>Controles</h3><p>Clique ou arraste. Ao jogar uma criatura, escolha a coluna: ela fica nesse lugar até morrer. Magias sem alvo são jogadas clicando na sua mesa. <b>Esc</b> ou botão direito cancela, <b>E</b> encerra o turno.</p>
+  <h3>Controles</h3><p>Clique ou arraste. Ao jogar uma criatura, escolha a coluna: ela fica nesse lugar até morrer. Magias sem alvo são usadas com um clique, ou arrastando para fora da mão. <b>Esc</b> ou botão direito cancela, <b>E</b> encerra o turno.</p>
 </div>`;

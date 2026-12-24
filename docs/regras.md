@@ -16,7 +16,7 @@ Uma guilda de fantasia medieval tentou invocar heróis lendários e errou. Viera
 
 ## 1.1 Objetivo e preparação
 
-- Vence quem zerar a vida do oponente. O jogador começa cada luta com 30.
+- Vence quem zerar a vida do oponente. A vida do jogador cresce com a run: 12 na rodada 1 e mais 2 por rodada, até 30 no boss. **[S44]**
 - Vida, mana, deck, arma e todos os efeitos voltam ao estado inicial a cada luta. As cartas usadas ou destruídas voltam ao deck.
 - Cada lado começa com 3 cartas. O jogador pode trocar quantas quiser, uma única vez. As trocadas voltam ao deck, que é embaralhado.
 - O inimigo não troca cartas. **[S1]**
@@ -25,7 +25,7 @@ Uma guilda de fantasia medieval tentou invocar heróis lendários e errou. Viera
 
 ## 1.2 O turno
 
-1. **Início:** a mana máxima sobe 1 (de 1 até 7) e é toda recuperada. Recargas e durações diminuem 1.
+1. **Início:** a mana máxima sobe 1 (de 1 até 7) e é toda recuperada. O inimigo começa com 1 a mais: tem 2 no primeiro turno e chega a 7 um turno antes. **[S45]** Recargas e durações diminuem 1.
 2. **Compra:** 1 carta.
 3. **Ação:** jogar cartas, atacar e usar o poder heroico, em qualquer ordem.
 4. **Fim:** terminam os efeitos que valem "neste turno".
@@ -97,7 +97,8 @@ Equipamentos e magias de campo contam como magia para efeitos como "ao jogar uma
 ## 1.8 Casos especiais
 
 - **Mortes ao mesmo tempo:** ativam primeiro os efeitos do lado de quem está jogando, da esquerda para a direita. **[S16]**
-- **Coluna das fichas:** a que surge por Ao morrer entra na coluna de quem morreu, se estiver livre. As outras invocações usam a coluna livre mais à esquerda. **[S41]**
+- **Coluna das fichas:** a que surge por Ao morrer entra na coluna de quem morreu, se estiver livre. As outras invocações do jogador usam a coluna livre mais à esquerda. **[S41]**
+- **Colunas do inimigo:** ele sorteia a coluna livre de cada criatura que joga ou invoca. **[S45]**
 - **Invocar sem espaço:** a criatura que não couber é perdida. **[S17]**
 - **Alvo que some antes do efeito:** o efeito não faz nada. **[S18]**
 - **Magia que exige alvo:** não pode ser jogada sem um alvo válido. **[S19]**
@@ -126,18 +127,18 @@ O jogador vê a passiva, a mana e o número de cartas na mão do inimigo, mas n�
 
 São 10 rodadas, com inimigo sorteado entre pelo menos 3 variações. Perder reinicia a run.
 
-| Rodada | Pacote de cartas | Extra ao vencer | Deck ao entrar* | Vida do inimigo [S26] | Meta de vitória [S27] |
-|---|---|---|---|---|---|
-| 1 | 3 cartas | | 10 | 12 a 14 | 98% |
-| 2 | 3 cartas | Passiva | 13 | 16 a 18 | 97% |
-| 3 | 3 cartas | Carta especial | 16 | 20 a 22 | 95% |
-| 4 | 3 cartas | | 20 | 24 | 94% |
-| **5 (miniboss)** | 2 cartas | Passiva e loja | 23 | 32 | 85% |
-| 6 | 2 cartas | Carta especial | 25 | 28 | 94% |
-| 7 | 2 cartas | | 28 | 32 | 92% |
-| 8 | 2 cartas | | 30 | 36 | 90% |
-| 9 | 2 cartas | Carta especial | 32 | 40 | 88% |
-| **10 (boss)** | | Fim da run | 35 | 50 | 68% |
+| Rodada | Pacote de cartas | Extra ao vencer | Deck ao entrar* | Sua vida [S44] | Vida do inimigo [S26] | Meta de vitória [S27] |
+|---|---|---|---|---|---|---|
+| 1 | 3 cartas | | 10 | 12 | 12 a 14 | 98% |
+| 2 | 3 cartas | Passiva | 13 | 14 | 16 a 18 | 97% |
+| 3 | 3 cartas | Carta especial | 16 | 16 | 20 a 22 | 95% |
+| 4 | 3 cartas | | 20 | 18 | 24 | 94% |
+| **5 (miniboss)** | 2 cartas | Passiva e loja | 23 | 20 | 32 | 85% |
+| 6 | 2 cartas | Carta especial | 25 | 22 | 28 | 94% |
+| 7 | 2 cartas | | 28 | 24 | 32 | 92% |
+| 8 | 2 cartas | | 30 | 26 | 36 | 90% |
+| 9 | 2 cartas | Carta especial | 32 | 28 | 40 | 88% |
+| **10 (boss)** | | Fim da run | 35 | 30 | 50 | 68% |
 
 \* Aceitando todos os pacotes e sem usar a loja. As metas multiplicadas dão cerca de 34%, ou 1 vitória em 3 runs.
 
@@ -225,7 +226,7 @@ Um ninja dramático de um clã que perdeu espaço para câmeras de segurança. *
 
 Um gênio de pijama que veio de outro mundo por engano. **Transforma várias magias baratas em um turno explosivo.**
 
-- **Passiva, Overclock:** ao jogar sua segunda magia no mesmo turno, cause 1 de dano a um inimigo à sua escolha.
+- **Passiva, Overclock:** ao jogar sua segunda magia no mesmo turno, cause 1 de dano a um inimigo aleatório.
 - **Poder heroico, Ctrl+V:** sua próxima magia comum neste turno, de custo até 3, faz efeito duas vezes. *Requisito:* jogar 4 magias. *Recarga:* 3.
 
 | Qtd. | Carta | Tipo | Custo | Atributos e texto |
@@ -386,6 +387,7 @@ Tudo aqui foi decidido nas nossas conversas:
 - O Guerreiro virou Shinobi, e o Netrunner se chama Hacker por enquanto.
 - O herói só pode ser atacado com a mesa vazia.
 - A recompensa é um pacote de 3 cartas, ou de 2 a partir da rodada 5, em vez de 1 carta.
+- A vida do jogador cresce por rodada, em vez de ser sempre 30.
 - É possível recusar o pacote e remover 1 carta.
 - Equipamentos também podem ir em criaturas inimigas.
 - Cada classe tem uma passiva própria, e há cerca de 10 cartas neutras.
@@ -423,7 +425,7 @@ Para as recompensas funcionarem, foi preciso criar cartas e passivas que não es
 | Taxa de Rescisão | Caçador | Na primeira vez em cada turno que uma criatura sua morre, cause 1 de dano ao herói inimigo. |
 | Treinamento Pesado | Caçador | Criaturas com Tributo entram com +1/+1. |
 | Frete Expresso | Caçador | Suas criaturas com Investida ou Esquivo têm +1 de ataque. |
-| Colete Reforçado | Geral | Comece cada luta com 35 de vida. |
+| Colete Reforçado | Geral | Comece cada luta com 5 de vida a mais. |
 | Mochila Grande | Geral | Comece cada luta com 1 carta a mais. |
 | Café da Guilda | Geral | No primeiro turno de cada luta, tenha 1 de mana a mais. |
 
