@@ -8,7 +8,7 @@ export const hacker = {
   // Deck inicial
   ping: magia('Ping', '📡', 1, 'Cause 3 de dano a um inimigo.', { fine: 'Tem alguém aí? Agora tem menos.', target: ['inimigo'], play: g => g.damage(g.targets[0], 3) }),
   script: magia('Script Pronto', '📜', 0, 'Cause 1 de dano a uma criatura.', { fine: 'Copiado de um fórum. Ninguém sabe por que funciona.', target: ['criatura'], play: g => g.damage(g.targets[0], 1) }),
-  ram: magia('Baixar Mais RAM', '💾', 2, 'Compre 1 carta. Coloque um Ping na sua mão.', { fine: 'Grátis, seguro e sem pegadinha. Confia.', play: g => { g.draw(1); g.give('ping'); } }),
+  ram: magia('Baixar Mais RAM', '💾', 2, 'Compre 1 carta. Coloque um Script Pronto na sua mão.', { fine: 'Grátis, seguro e sem pegadinha. Confia.', play: g => { g.draw(1); g.give('script'); } }),
   sobrecarga: magia('Sobrecarga', '🔌', 3, 'Cause 5 de dano a um inimigo.', { fine: 'Sete réguas em uma tomada só.', target: ['inimigo'], play: g => g.damage(g.targets[0], 5) }),
   firewall: campo('Firewall', '🧱', 1, 'Por 3 turnos: a primeira criatura que atacar você em cada turno causa 2 de dano a menos.', { fine: 'É literalmente uma parede pegando fogo.', turns: 3, guard: 2 }),
   aspirador: criatura('Robô Aspirador', '🤖', 1, 2, 2, { fine: 'Já mapeou a casa. Está planejando algo.' }),
@@ -27,7 +27,7 @@ export const hacker = {
   entregador: criatura('Drone Desgovernado', '🛸', 3, 2, 4, { arch: 'bots', fine: 'Sua encomenda chegou. Pela janela.', text: 'Ao jogar uma magia, cause 1 de dano a um inimigo aleatório.', onSpell: g => g.damage(g.randomFoe(), 1) }),
   impressora: criatura('Impressora Possuída', '🖨️', 3, 2, 4, { arch: 'bots', fine: 'O exorcista também não achou o driver.', text: 'Ao jogar sua primeira magia no turno, invoque uma Folha Amassada 1/1.', onSpell: g => { if (g.side.spellsPlayed === 1) g.summon('folha_ficha'); } }),
   servidor: criatura('Servidor do Porão', '🗄️', 4, 3, 5, { arch: 'bots', fine: 'Aquece a guilda inteira no inverno.', text: 'Sua primeira magia em cada turno custa 1 a menos.', spellSaving: side => (side.spellsPlayed === 0 ? 1 : 0) }),
-  atualizacao: equipamento('Atualização Forçada', '⬆️', 1, '+2/+2.', { arch: 'bots', fine: 'Reiniciando no pior momento possível.', atk: 2, hp: 2 }),
+  atualizacao: equipamento('Atualização Forçada', '⬆️', 1, '+1/+2.', { arch: 'bots', fine: 'Reiniciando no pior momento possível.', atk: 1, hp: 2 }),
 
   // Malware: maldições e campos que desgastam
   pendrive: equipamento('Pendrive Achado no Chão', '🦠', 1, 'Maldição: no início do seu turno, a criatura sofre 2 de dano.', { arch: 'malware', fine: 'Estava escrito "fotos do rei". Quem resistiria?', target: ['inimiga'], onTick: g => g.damage(g.self, 2) }),

@@ -222,8 +222,8 @@ Um ninja dramático de um clã que perdeu espaço para câmeras de segurança. *
 | 2 | Ferreira Aposentada | Criatura | 2 | 2/3. Em campo: +1 de ataque. Oferenda: +1 de ataque e +1 de durabilidade. |
 | 1 | Clone Malfeito | Criatura | 2 | 3/2. Ao entrar: ganhe 1 Fumaça. Oferenda: +2 de ataque. |
 | 1 | Sapo Burocrata | Criatura | 3 | 3/4. Em campo: +1 de ataque. Oferenda: +1 de ataque e Atropelar. |
-| 1 | Espada de Segunda Mão | Arma | 2 | 3 de ataque, 3 de durabilidade. |
-| 1 | Katana da Família | Arma | 3 | 4 de ataque, 3 de durabilidade. |
+| 1 | Espada de Segunda Mão | Arma | 2 | 3 de ataque, 2 de durabilidade. |
+| 1 | Katana da Família | Arma | 3 | 4 de ataque, 2 de durabilidade. |
 | 1 | Bomba de Fumaça | Magia comum | 1 | Ganhe 1 Fumaça. Sua arma recebe +1 de ataque. |
 | 1 | Shuriken | Magia comum | 1 | Cause 3 de dano a uma criatura. |
 
@@ -247,7 +247,7 @@ Um gênio de pijama que veio de outro mundo por engano. **Transforma várias mag
 |---|---|---|---|---|
 | 2 | Ping | Magia comum | 1 | Cause 3 de dano a um inimigo. |
 | 1 | Script Pronto | Magia comum | 0 | Cause 1 de dano a uma criatura. |
-| 1 | Baixar Mais RAM | Magia comum | 2 | Compre 1 carta. Coloque um Ping na sua mão. |
+| 1 | Baixar Mais RAM | Magia comum | 2 | Compre 1 carta. Coloque um Script Pronto na sua mão. |
 | 1 | Sobrecarga | Magia comum | 3 | Cause 5 de dano a um inimigo. |
 | 1 | Firewall | Magia de campo | 1 | Por 3 turnos: a primeira criatura que atacar você em cada turno causa 2 de dano a menos. |
 | 1 | Robô Aspirador | Criatura | 1 | 2/2 |
@@ -558,11 +558,11 @@ Para as recompensas funcionarem, foi preciso criar cartas e passivas que não es
 | Descartáveis | Mutirão | Magia comum | 2 | Invoque dois Substitutos 1/1. |
 | Descartáveis | Seguro de Vida | Magia de campo | 2 | Por 3 turnos: quando uma criatura sua morre, cause 1 de dano ao herói inimigo. |
 | Brutamontes | Ogro da Mudança | Criatura | 3 | 5/4. Tributo 1. Atropelar. |
-| Brutamontes | Minotauro Personal | Criatura | 5 | 8/8. Tributo 2. Atropelar. |
+| Brutamontes | Minotauro Personal | Criatura | 5 | 8/8. Tributo 2. Ao entrar: destrua uma criatura inimiga. Sem inimigos na mesa, entra sem efeito. |
 | Brutamontes | Escudeiro de Aluguel | Criatura | 2 | 1/2. Ao morrer: a próxima criatura que você jogar recebe +2/+2. |
-| Brutamontes | Contrato de Exclusividade | Equipamento | 2 | +2/+2 e Atropelar. |
+| Brutamontes | Contrato de Exclusividade | Equipamento | 3 | +2/+2 e Atropelar. |
 | Brutamontes | Horário de Pico | Magia comum | 1 | Uma criatura sua recebe +3 de ataque e Atropelar neste turno. |
-| Ligeiros | Goblin de Patinete | Criatura | 1 | 2/1. Investida. |
+| Ligeiros | Goblin de Patinete | Criatura | 2 | 2/1. Investida. |
 | Ligeiros | Ninja de Aplicativo | Criatura | 3 | 3/2. Esquivo. |
 | Ligeiros | Caubói Perdido | Criatura | 4 | 4/3. Investida. Atropelar. |
 | Ligeiros | Café Duplo | Magia comum | 2 | Uma criatura sua recebe +1 de ataque neste turno e um ataque extra. |
@@ -573,7 +573,7 @@ Para as recompensas funcionarem, foi preciso criar cartas e passivas que não es
 | Neutra | Irmão Gêmeo do Mal | Magia comum | 2 | Invoque uma cópia 1/1 de uma criatura sua, com as mesmas habilidades. |
 | Neutra | Bardo de Uma Música Só | Criatura | 3 | 2/3. Ao entrar: suas outras criaturas recebem +1 de ataque neste turno. |
 | Neutra | Herói Atropelado | Criatura | 4 | 3/3. Ao entrar: recebe +1/+1 para cada criatura inimiga. |
-| Neutra | Taverneira de Vassoura | Criatura | 5 | 4/4. Ao entrar: devolva à mão a criatura inimiga com mais ataque. |
+| Neutra | Taverneira de Vassoura | Criatura | 4 | 3/3. Ao entrar: devolva à mão a criatura inimiga com mais ataque. |
 | Neutra | Estátua Viva | Criatura | 3 | 3/3. Ao entrar: bloqueia o primeiro dano que sofrer. |
 | Neutra | Capa Esvoaçante | Equipamento | 1 | +1/+2. |
 | Neutra | Fogueira de Descanso | Magia de campo | 2 | Por 3 turnos: no início do seu turno, recupere 2 de vida. |
@@ -593,15 +593,15 @@ Para as recompensas funcionarem, foi preciso criar cartas e passivas que não es
 | Arquétipo | Carta | Tipo | Custo | Atributos e texto |
 |---|---|---|---|---|
 | Golpe Único | Discípulo Empolgado | Criatura | 2 | 2/2. Oferenda: sua arma recebe +3 de ataque. |
-| Golpe Único | Raposa de Recados | Criatura | 3 | 3/2. Investida. Oferenda: +2 de ataque para sua arma e compre 1 carta. |
+| Golpe Único | Raposa de Recados | Criatura | 3 | 3/2. Investida. Oferenda: sua arma recebe +1 de ataque. |
 | Golpe Único | Tutorial de Técnica Secreta | Magia comum | 2 | Sua arma recebe +2 de ataque e Atropelar. |
 | Golpe Único | Gritar o Nome do Golpe | Magia comum | 1 | Sua arma recebe +3 de ataque neste turno. |
-| Golpe Único | Clones em Oferta | Magia comum | 2 | Invoque dois Clones 1/1 com Oferenda: +1 de ataque. |
+| Golpe Único | Clones em Oferta | Magia comum | 2 | Invoque três Clones 1/1. |
 | Forja | Martelo de Obra | Arma | 4 | 4 de ataque, 4 de durabilidade. Atropelar. |
 | Forja | Fita Isolante | Magia comum | 1 | Sua arma recebe +1 de ataque e +1 de durabilidade. |
 | Forja | Bigorna Portátil | Magia de campo | 2 | Por 3 turnos: no início do seu turno, sua arma recebe +1 de ataque. |
-| Forja | Afiador Ambulante | Criatura | 3 | 2/3. Em campo: sua arma tem +1 de ataque. Ao entrar: +1 de durabilidade. |
-| Forja | Samurai de Cosplay | Criatura | 4 | 3/4. Em campo: sua arma tem +2 de ataque. |
+| Forja | Afiador Ambulante | Criatura | 3 | 2/3. Ao entrar: sua arma recebe +1 de durabilidade. |
+| Forja | Samurai de Cosplay | Criatura | 4 | 2/4. Em campo: sua arma tem +2 de ataque. |
 | Sombras | Gato das Sombras | Criatura | 2 | 1/2. Esquivo. Ao entrar: ganhe 1 Fumaça. |
 | Sombras | Assassina de Agenda Cheia | Criatura | 3 | 3/3. Ao entrar: para cada Fumaça sua, cause 1 de dano a um inimigo aleatório. |
 | Sombras | Sumiço Dramático | Magia comum | 2 | Gaste toda a sua Fumaça. Cause 2 de dano ao herói inimigo para cada carga. |
@@ -628,7 +628,7 @@ Para as recompensas funcionarem, foi preciso criar cartas e passivas que não es
 | Bots | Drone Desgovernado | Criatura | 3 | 2/4. Ao jogar uma magia, cause 1 de dano a um inimigo aleatório. |
 | Bots | Impressora Possuída | Criatura | 3 | 2/4. Ao jogar sua primeira magia no turno, invoque uma Folha Amassada 1/1. |
 | Bots | Servidor do Porão | Criatura | 4 | 3/5. Sua primeira magia em cada turno custa 1 a menos. |
-| Bots | Atualização Forçada | Equipamento | 1 | +2/+2. |
+| Bots | Atualização Forçada | Equipamento | 1 | +1/+2. |
 | Malware | Pendrive Achado no Chão | Equipamento | 1 | Maldição: no início do seu turno, a criatura sofre 2 de dano. |
 | Malware | Sequestro de Dados | Equipamento | 2 | Maldição: o ataque da criatura passa a ser 0. |
 | Malware | Tela Azul | Magia comum | 4 | Destrua uma criatura inimiga. |
@@ -683,9 +683,9 @@ Uma entre três depois da rodada 3. Não aparecem nos pacotes, e só existe uma 
 
 | Carta | Tipo | Custo | Atributos e texto |
 |---|---|---|---|
-| Dragão de Bolso | Criatura | 5 | 4/4. Esquivo. Ao entrar: cause 2 de dano a todas as criaturas inimigas. |
+| Dragão de Bolso | Criatura | 5 | 3/4. Esquivo. Ao entrar: cause 2 de dano a todas as criaturas inimigas. |
 | T. Rex de Coleira | Criatura | 6 | 9/9. Tributo 1. Atropelar. |
-| Fênix Teimosa | Criatura | 3 | 3/2. Investida. Ao morrer: volta para a sua mão. |
+| Fênix Teimosa | Criatura | 3 | 3/2. Investida. Ao morrer: volta para a sua mão no fim do turno em que morreu, seu ou do inimigo. Com a mão cheia, fica no descarte. |
 | Cavalo de Troia | Criatura | 4 | 2/5. Ao morrer: invoque três Substitutos 1/1. |
 | Lich Colecionador | Criatura | 4 | 3/5. Uma vez por turno, quando outra criatura sua morre, compre 1 carta. |
 | Revoada | Magia comum | 3 | Encha sua mesa de Pombos 1/1 com Esquivo. |
@@ -696,13 +696,13 @@ Uma entre três depois da rodada 3. Não aparecem nos pacotes, e só existe uma 
 
 | Carta | Tipo | Custo | Atributos e texto |
 |---|---|---|---|
-| Espada que Fala | Arma | 3 | 3 de ataque, 3 de durabilidade. Ganha +1 de ataque a cada golpe. |
+| Espada que Fala | Arma | 4 | 3 de ataque, 3 de durabilidade. Ganha +1 de ataque a cada golpe. |
 | Lâmina Laser | Arma | 5 | 6 de ataque, 2 de durabilidade. Atropelar. |
 | Tartaruga Centenária | Criatura | 3 | 1/7. Em campo: sua arma tem +1 de ataque. |
 | Raposa de Nove Caudas | Criatura | 5 | 5/4. Ao entrar: ganhe 3 de Fumaça. |
-| Dragão de Origami | Criatura | 4 | 4/3. Esquivo. Oferenda: sua arma recebe +4 de ataque. |
-| Chuva de Shurikens | Magia comum | 3 | Cause 2 de dano a todas as criaturas inimigas. Sua arma recebe +1 de ataque. |
-| Lua de Sangue | Magia de campo | 3 | Por 3 turnos: sua arma não perde durabilidade. |
+| Dragão de Origami | Criatura | 5 | 4/3. Esquivo. Ao entrar: sua arma recebe +4 de ataque. |
+| Chuva de Shurikens | Magia comum | 3 | Cause 1 de dano a todos os inimigos, inclusive o herói. Sua arma recebe +1 de ataque. |
+| Lua de Sangue | Magia de campo | 3 | Por 2 turnos: sua arma não perde durabilidade. |
 | Replay | Magia comum | 2 | Seu herói pode atacar mais uma vez neste turno. |
 
 **Hacker**
@@ -713,9 +713,9 @@ Uma entre três depois da rodada 3. Não aparecem nos pacotes, e só existe uma 
 | IA Apaixonada | Criatura | 5 | 4/6. Suas magias comuns causam +1 de dano. |
 | Nave-Mãe | Criatura | 6 | 5/7. Ao jogar uma magia, invoque uma Naveta 1/1. |
 | Modo Deus | Magia comum | 5 | Seu herói não sofre dano até o seu próximo turno. |
-| Satélite em Queda | Magia comum | 6 | Cause 8 de dano a um inimigo e 2 às outras criaturas inimigas. |
+| Satélite em Queda | Magia comum | 7 | Cause 8 de dano a um inimigo e 2 às outras criaturas inimigas. |
 | Voltar no Tempo | Magia comum | 3 | Devolva todas as criaturas à mão dos donos. |
-| Cheat de Mana | Magia comum | 0 | Receba 3 de mana neste turno. |
+| Cheat de Mana | Magia comum | 0 | Receba 3 de mana neste turno. No próximo turno, você tem 2 de mana a menos. |
 | Bola de Cristal | Magia de campo | 2 | Por 3 turnos: no início do seu turno, compre 1 carta. |
 
 ## O que a simulação mostrou nas rodadas 4 e 5

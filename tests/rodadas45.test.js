@@ -4,12 +4,13 @@ import { CARDS } from '../src/data/cards/index.js';
 import { CLASSES } from '../src/data/classes/index.js';
 import { ENEMIES } from '../src/data/enemies/index.js';
 import { PASSIVES } from '../src/data/passives/index.js';
-import { LAST_ROUND } from '../src/data/config.js';
+import { HAND_LIMIT, LAST_ROUND } from '../src/data/config.js';
 import * as B from '../src/engine/battle/index.js';
 import { enemyOf, drawEnemies, leaveShop, newRun, takePack, takePassive, takeSpecial, winBattle } from '../src/engine/run/index.js';
 import { makeShop, SHOP, useShop } from '../src/engine/run/shop.js';
 import { debugRun } from '../src/engine/run/debug.js';
 import { makeBossPassives, makePacks } from '../src/engine/run/rewards.js';
+import { nextStep } from '../src/ui/battle/selection.js';
 import { drawn } from '../src/ui/art/index.js';
 
 function setup({ hand = [], mine = [], foes = [], enemy = 'slime', cls = 'cacador' } = {}) {
@@ -117,6 +118,7 @@ test('Pata de Metal pode matar e ativa Ao morrer', () => {
 test('especiais do Caçador', () => {
   let x = setup({ hand: ['rescisao'], mine: ['fenix'], foes: ['trollpai'] });
   play(x, 0, { targets: [x.m[0].uid, x.f[0].uid] });
+  assert.deepEqual(x.p.hand.map(c => c.id), [], 'só volta no fim do turno'); B.endTurn(x.b);
   assert.deepEqual(x.p.hand.map(c => c.id), ['fenix']); assert.ok(!x.p.discard.some(c => c.id === 'fenix'));
   x = setup({ hand: ['botao'], mine: ['cavalo_troia'], foes: ['trollpai', 'rato'] }); play(x);
   assert.deepEqual(ids(x.p), ['substituto', 'substituto', 'substituto']); assert.equal(x.e.board.length, 0);
@@ -133,6 +135,13 @@ test('especiais do Shinobi', () => {
   assert.equal(B.getWeaponAtk(x.b, 'player'), 4); assert.equal(x.p.weapon.dur, 2); assert.ok(!B.canHeroAttack(x.b, 'player'));
   play(x, 1); play(x, 2); B.heroAttack(x.b, 'hero:enemy');
   assert.equal(x.e.hp, 22 - 7); assert.equal(x.p.weapon.dur, 2, 'Lua de Sangue preserva a arma');
+  B.endTurn(x.b); B.endTurn(x.b); assert.ok(x.p.field, 'vale no turno seguinte'); B.endTurn(x.b); B.endTurn(x.b); assert.equal(x.p.field, null, 'acaba depois de 2 turnos');
+  x = setup({ cls: 'shinobi', hand: ['chuva'], foes: ['trollpai', 'rato'] }); let hp = x.e.hp; const v = x.f[0].hp; play(x);
+  assert.equal(x.e.hp, hp - 1); assert.equal(x.f[0].hp, v - 1); assert.equal(B.getWeaponAtk(x.b, 'player'), 2);
+  x = setup({ cls: 'shinobi', hand: ['origami'] }); play(x); assert.equal(B.getWeaponAtk(x.b, 'player'), 5); assert.ok(!B.canOffer(x.b, x.p.board[0]));
+  x = setup({ cls: 'shinobi', hand: ['clones_oferta'] }); play(x); assert.equal(x.p.board.length, 3); assert.ok(!B.canOffer(x.b, x.p.board[0]));
+  x = setup({ cls: 'shinobi', hand: ['espada_usada', 'afiador'], mine: ['raposa'] }); play(x); play(x, 1); assert.equal(x.p.weapon.dur, 3); assert.equal(B.getWeaponAtk(x.b, 'player'), 3);
+  const mao = x.p.hand.length; B.offer(x.b, x.m[0].uid); assert.equal(B.getWeaponAtk(x.b, 'player'), 4); assert.equal(x.p.hand.length, mao);
 });
 test('especiais do Hacker', () => {
   let x = setup({ cls: 'hacker', hand: ['ping'], mine: ['ia'], enemy: 'troll' });
@@ -144,6 +153,7 @@ test('especiais do Hacker', () => {
   assert.equal(x.p.board.length + x.e.board.length, 0); assert.deepEqual(x.p.hand.map(c => c.id), ['drone']); assert.deepEqual(x.e.hand.map(c => c.id), ['rato']);
   x = setup({ cls: 'hacker', hand: ['cheat', 'script'], mine: ['gato_teclado', 'nave_mae'] }); play(x);
   assert.equal(x.p.mana, 10); assert.equal(x.p.board.length, 3); assert.equal(x.p.hand.length, 2); assert.equal(CARDS[x.p.hand[1].id].type, 'magia');
+  B.endTurn(x.b); B.endTurn(x.b); assert.equal(x.p.mana, x.p.maxMana - 2, 'Cheat cobra 2 no turno seguinte'); B.endTurn(x.b); B.endTurn(x.b); assert.equal(x.p.mana, x.p.maxMana, 'e só nele');
   x = setup({ cls: 'hacker', hand: ['satelite'], foes: ['golemlama', 'trollpai'] }); play(x, 0, { targets: [x.f[0].uid] });
   assert.deepEqual(x.e.board.map(c => c.hp), [4]);
 });
@@ -201,4 +211,25 @@ test('passivas de boss do Shinobi e do Hacker', () => {
   x = com('contra_fumaca', { cls: 'shinobi', enemy: 'troll', foes: ['ciclope'] }); x.p.smoke = 1; const hp = x.p.hp, soma = x.e.hp + 6; B.endTurn(x.b); B.attack(x.b, x.f[0].uid, 'hero:player'); assert.equal(x.p.hp, hp); assert.equal(x.e.hp + x.f[0].hp, soma - 1);
   x = com('eco', { cls: 'hacker', enemy: 'troll', hand: ['ping', 'ping'] }); play(x, 0, { targets: ['hero:enemy'] }); assert.equal(x.e.hp, 16); 
   x = com('combo', { cls: 'hacker', hand: ['script', 'script', 'script'], foes: ['ciclope'] }); for (let i = 0; i < 3; i++) play(x, i, { targets: [x.f[0].uid] }); assert.equal(x.p.hand.length, 1);
+});
+
+test('Fênix: morta no turno do inimigo, volta no fim daquele turno; com a mão cheia, fica no descarte', () => {
+  for (const cheia of [false, true]) {
+    const x = setup({ mine: ['fenix'], foes: ['trollpai'] });
+    B.endTurn(x.b); if (cheia) x.p.hand = Array.from({ length: HAND_LIMIT }, () => ({ uid: x.b.nextUid++, id: 'pocao' }));
+    B.attack(x.b, x.f[0].uid, x.m[0].uid);
+    assert.ok(!x.p.hand.some(c => c.id === 'fenix')); B.endTurn(x.b);
+    assert.equal(x.p.hand.some(c => c.id === 'fenix'), !cheia); assert.equal(x.p.discard.some(c => c.id === 'fenix'), cheia);
+  }
+});
+test('Minotauro: destrói a criatura escolhida ao entrar e entra mesmo sem inimigos', () => {
+  let x = setup({ hand: ['minotauro'], mine: ['cavaleiro', 'cavaleiro'], foes: ['trollpai', 'cabra'] });
+  const tributes = x.m.map(c => c.uid);
+  assert.throws(() => play(x, 0, { tributes }), /Alvo/);
+  play(x, 0, { tributes, targets: [x.f[0].uid] });
+  assert.deepEqual(ids(x.e), ['cabra']); assert.deepEqual(ids(x.p), ['minotauro']);
+  x = setup({ hand: ['minotauro'], mine: ['cavaleiro', 'cavaleiro'] });
+  const sel = { kind: 'card', uid: x.h[0], tributes: x.m.map(c => c.uid), targets: [] };
+  assert.equal(nextStep(x.b, sel).kind, 'slot', 'a tela não pede alvo com a mesa inimiga vazia');
+  play(x, 0, { tributes: sel.tributes }); assert.deepEqual(ids(x.p), ['minotauro']);
 });

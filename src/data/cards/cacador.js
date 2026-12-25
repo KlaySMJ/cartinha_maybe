@@ -21,13 +21,13 @@ export const cacador = {
 
   // Brutamontes
   ogro: criatura('Ogro da Mudança', '📦', 3, 5, 4, { arch: 'brutamontes', tribute: 1, kw: ['Atropelar'] }),
-  minotauro: criatura('Minotauro Personal', '🐂', 5, 8, 8, { arch: 'brutamontes', tribute: 2, kw: ['Atropelar'] }),
+  minotauro: criatura('Minotauro Personal', '🐂', 5, 8, 8, { arch: 'brutamontes', tribute: 2, target: ['inimiga'], text: 'Ao entrar: destrua uma criatura inimiga.', onEnter: g => g.destroy(g.targets[0]) }),
   escudeiro: criatura('Escudeiro de Aluguel', '🎒', 2, 1, 2, { arch: 'brutamontes', text: 'Ao morrer: a próxima criatura que você jogar recebe +2/+2.', onDeath: g => g.buffNext(2, 2) }),
-  exclusividade: equipamento('Contrato de Exclusividade', '🖋️', 2, '+2/+2.', { arch: 'brutamontes', atk: 2, hp: 2, kw: ['Atropelar'] }),
+  exclusividade: equipamento('Contrato de Exclusividade', '🖋️', 3, '+2/+2.', { arch: 'brutamontes', atk: 2, hp: 2, kw: ['Atropelar'] }),
   pico: magia('Horário de Pico', '⏰', 1, 'Uma criatura sua recebe +3 de ataque e Atropelar neste turno.', { arch: 'brutamontes', target: ['aliada'], play: g => g.temp(g.targets[0], 3, 'Atropelar') }),
 
   // Ligeiros
-  patinete: criatura('Goblin de Patinete', '🛴', 1, 2, 1, { arch: 'ligeiros', kw: ['Investida'] }),
+  patinete: criatura('Goblin de Patinete', '🛴', 2, 2, 1, { arch: 'ligeiros', kw: ['Investida'] }),
   ninja: criatura('Ninja de Aplicativo', '🥷', 3, 3, 2, { arch: 'ligeiros', kw: ['Esquivo'] }),
   cauboi: criatura('Caubói Perdido', '🤠', 4, 4, 3, { arch: 'ligeiros', kw: ['Investida', 'Atropelar'] }),
   cafe: magia('Café Duplo', '☕', 2, 'Uma criatura sua recebe +1 de ataque neste turno e um ataque extra.', { arch: 'ligeiros', target: ['aliada'], play: g => { g.temp(g.targets[0], 1); g.extraAttack(g.targets[0]); } }),

@@ -9,7 +9,9 @@ export function nextStep(b, sel) {
   const left = (d.tribute || 0) - sel.tributes.length;
   if (left > 0) return { kind: 'tribute', valid: p.board.map(c => c.uid).filter(u => !sel.tributes.includes(u)), hint: `Escolha ${left} criatura${left > 1 ? 's' : ''} sua${left > 1 ? 's' : ''} para sacrificar.` };
   const spec = (d.target || [])[sel.targets.length];
-  if (spec) return { kind: 'target', valid: validTargets(b, 'player', spec), hint: spec === 'aliada' ? 'Escolha uma criatura sua.' : spec === 'inimigo' ? 'Escolha um inimigo.' : spec === 'inimiga' ? 'Escolha uma criatura inimiga.' : 'Escolha uma criatura.' };
+  const valid = spec ? validTargets(b, 'player', spec) : [];
+  // criatura com alvo ao entrar: sem alvo na mesa, entra mesmo assim
+  if (spec && (valid.length || d.type !== 'criatura')) return { kind: 'target', valid, hint: spec === 'aliada' ? 'Escolha uma criatura sua.' : spec === 'inimigo' ? 'Escolha um inimigo.' : spec === 'inimiga' ? 'Escolha uma criatura inimiga.' : 'Escolha uma criatura.' };
   if (d.type === 'criatura' && sel.slot === undefined) return { kind: 'slot', valid: openSlots(b, 'player', sel.tributes), hint: 'Escolha a coluna.' };
   return { kind: 'confirm', valid: [], hint: 'Solte a carta para usar.' };
 }

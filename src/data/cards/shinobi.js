@@ -5,31 +5,31 @@ import { arma, campo, criatura, magia } from './helpers.js';
 export const shinobi = {
   // Fichas
   kunai: arma('Kunai', '🗡️', 0, 1, 1, { token: true, fine: 'Sempre tem uma. Ninguém sabe de onde sai.' }),
-  clone_ficha: criatura('Clone de Amostra', '👥', 0, 1, 1, { token: true, text: 'Oferenda: sua arma recebe +1 de ataque.', fine: 'Válido enquanto durarem os estoques.', offer: { text: '+1 de ataque', use: g => g.improve({ atk: 1 }) } }),
+  clone_ficha: criatura('Clone de Amostra', '👥', 0, 1, 1, { token: true, fine: 'Válido enquanto durarem os estoques.' }),
 
   // Deck inicial
   aprendiz: criatura('Aprendiz do Clã', '🥋', 1, 2, 2, { arch: 'golpe', text: 'Oferenda: sua arma recebe +2 de ataque.', fine: 'Mensalidade do clã em atraso. Aceita pagar com serviço.', offer: { text: '+2 de ataque', use: g => g.improve({ atk: 2 }) } }),
   ferreira: criatura('Ferreira Aposentada', '👵', 2, 2, 3, { arch: 'forja', weaponBonus: 1, text: 'Em campo: sua arma tem +1 de ataque. Oferenda: +1 de ataque e +1 de durabilidade.', fine: 'Aposentou-se três vezes. Voltou nas três.', offer: { text: '+1 de ataque e +1 de durabilidade', use: g => g.improve({ atk: 1, dur: 1 }) } }),
   clone_malfeito: criatura('Clone Malfeito', '🫥', 2, 3, 2, { arch: 'sombras', text: 'Ao entrar: ganhe 1 Fumaça. Oferenda: sua arma recebe +2 de ataque.', fine: 'Era para ser idêntico. A técnica veio sem manual.', onEnter: g => g.smoke(1), offer: { text: '+2 de ataque', use: g => g.improve({ atk: 2 }) } }),
   sapo_burocrata: criatura('Sapo Burocrata', '🐸', 3, 3, 4, { arch: 'forja', weaponBonus: 1, text: 'Em campo: sua arma tem +1 de ataque. Oferenda: +1 de ataque e Atropelar.', fine: 'Invocação sujeita a análise em até 5 dias úteis.', offer: { text: '+1 de ataque e Atropelar', use: g => g.improve({ atk: 1, kw: 'Atropelar' }) } }),
-  espada_usada: arma('Espada de Segunda Mão', '⚔️', 2, 3, 3, { arch: 'forja', fine: 'Único dono. Ele não vai reclamar.' }),
-  katana: arma('Katana da Família', '🗡️', 3, 4, 3, { arch: 'forja', fine: 'Passada de pai para filho, com 12 parcelas em aberto.' }),
+  espada_usada: arma('Espada de Segunda Mão', '⚔️', 2, 3, 2, { arch: 'forja', fine: 'Único dono. Ele não vai reclamar.' }),
+  katana: arma('Katana da Família', '🗡️', 3, 4, 2, { arch: 'forja', fine: 'Passada de pai para filho, com 12 parcelas em aberto.' }),
   bomba_fumaca: magia('Bomba de Fumaça', '💣', 1, 'Ganhe 1 Fumaça. Sua arma recebe +1 de ataque.', { arch: 'sombras', fine: 'Não usar perto do detector de incêndio.', play: g => { g.smoke(1); g.improve({ atk: 1 }); } }),
   shuriken: magia('Shuriken', '✴️', 1, 'Cause 3 de dano a uma criatura.', { target: ['criatura'], fine: 'Não é um pião. Já perguntaram.', play: g => g.damage(g.targets[0], 3) }),
 
   // Golpe Único
   discipulo: criatura('Discípulo Empolgado', '🔥', 2, 2, 2, { arch: 'golpe', text: 'Oferenda: sua arma recebe +3 de ataque.', fine: 'Leu só o primeiro capítulo e já quer a técnica final.', offer: { text: '+3 de ataque', use: g => g.improve({ atk: 3 }) } }),
-  raposa: criatura('Raposa de Recados', '🦊', 3, 3, 2, { arch: 'golpe', kw: ['Investida'], text: 'Oferenda: +2 de ataque para sua arma e compre 1 carta.', fine: 'Entrega em mãos. Ou em patas, conforme o plano.', offer: { text: '+2 de ataque e compre 1 carta', use: g => { g.improve({ atk: 2 }); g.draw(1); } } }),
+  raposa: criatura('Raposa de Recados', '🦊', 3, 3, 2, { arch: 'golpe', kw: ['Investida'], text: 'Oferenda: sua arma recebe +1 de ataque.', fine: 'Entrega em mãos. Ou em patas, conforme o plano.', offer: { text: '+1 de ataque', use: g => g.improve({ atk: 1 }) } }),
   tutorial: magia('Tutorial de Técnica Secreta', '📱', 2, 'Sua arma recebe +2 de ataque e Atropelar.', { arch: 'golpe', fine: 'Deixe seu joinha antes do golpe final.', play: g => g.improve({ atk: 2, kw: 'Atropelar' }) }),
   grito: magia('Gritar o Nome do Golpe', '📢', 1, 'Sua arma recebe +3 de ataque neste turno.', { arch: 'golpe', fine: 'Quanto mais comprido o nome, maior o dano.', play: g => g.improve({ temp: 3 }) }),
-  clones_oferta: magia('Clones em Oferta', '👥', 2, 'Invoque dois Clones 1/1 com Oferenda: +1 de ataque.', { arch: 'golpe', needsSpace: true, fine: 'Leve dois, pague dois. Mas são clones!', play: g => { g.summon('clone_ficha'); g.summon('clone_ficha'); } }),
+  clones_oferta: magia('Clones em Oferta', '👥', 2, 'Invoque três Clones 1/1.', { arch: 'golpe', needsSpace: true, fine: 'Leve três, pague dois. Mas são clones!', play: g => { for (let i = 0; i < 3; i++) g.summon('clone_ficha'); } }),
 
   // Forja
   martelo: arma('Martelo de Obra', '🔨', 4, 4, 4, { arch: 'forja', kw: ['Atropelar'], fine: 'Emprestado do vizinho em 1583.' }),
   fita: magia('Fita Isolante', '🩹', 1, 'Sua arma recebe +1 de ataque e +1 de durabilidade.', { arch: 'forja', fine: 'O quinto elemento.', play: g => g.improve({ atk: 1, dur: 1 }) }),
   bigorna: campo('Bigorna Portátil', '⚒️', 2, 'Por 3 turnos: no início do seu turno, sua arma recebe +1 de ataque.', { arch: 'forja', turns: 3, fine: 'Portátil é modo de dizer.', onStart: g => g.improve({ atk: 1 }) }),
-  afiador: criatura('Afiador Ambulante', '🚲', 3, 2, 3, { arch: 'forja', weaponBonus: 1, text: 'Em campo: sua arma tem +1 de ataque. Ao entrar: +1 de durabilidade.', fine: 'Olha o afiador! Faca, tesoura e lâmina ancestral!', onEnter: g => g.improve({ dur: 1 }) }),
-  cosplay: criatura('Samurai de Cosplay', '🎎', 4, 3, 4, { arch: 'forja', weaponBonus: 2, text: 'Em campo: sua arma tem +2 de ataque.', fine: 'A armadura é de papelão. A pose é de verdade.' }),
+  afiador: criatura('Afiador Ambulante', '👺', 3, 2, 3, { arch: 'forja', text: 'Ao entrar: sua arma recebe +1 de durabilidade.', onEnter: g => g.improve({ dur: 1 }) }),
+  cosplay: criatura('Samurai de Cosplay', '🎎', 4, 2, 4, { arch: 'forja', weaponBonus: 2, text: 'Em campo: sua arma tem +2 de ataque.', fine: 'A armadura é de papelão. A pose é de verdade.' }),
 
   // Sombras
   gato_sombra: criatura('Gato das Sombras', '🐈‍⬛', 2, 1, 2, { arch: 'sombras', kw: ['Esquivo'], text: 'Ao entrar: ganhe 1 Fumaça.', fine: 'Derruba copos e regimes.', onEnter: g => g.smoke(1) }),

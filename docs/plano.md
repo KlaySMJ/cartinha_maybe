@@ -18,7 +18,7 @@ Registro da conversa de 24/12/2026. As rodadas 6 e 7, as passivas de boss, a loj
 - A vida volta cheia a cada luta (como hoje) ou o dano passa para a próxima? Sem resposta, segue como hoje.
 - O boss da rodada 10 continua sendo o Dragão Credor?
 - Dificuldade das rodadas 1 a 5: você vence sempre com o Caçador, e apertado. Shinobi e Hacker foram reduzidos em 24/12 e esperam o seu teste. Simulador: 64% de runs completas com o Caçador, 75% com o Shinobi e 77% com o Hacker. A meta das regras é cerca de 72%.
-- Fênix Teimosa parece forte demais: é a recompensa que mais ajuda o Caçador, com folga. Botão Vermelho, Espada na Pedra, Cheat de Mana e Lua de Sangue parecem fracas.
+- Fênix Teimosa parecia forte demais e foi reduzida em 25/12: agora só volta para a mão no fim do turno. Falta medir. Botão Vermelho, Espada na Pedra, Cheat de Mana e Lua de Sangue parecem fracas.
 
 ## Proposta: decks desbloqueáveis
 

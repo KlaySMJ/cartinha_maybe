@@ -228,6 +228,8 @@ export function ctx(b, s, extra = {}) {
       if (side.lastDead === g.self) side.lastDead = null;
       emit(b, 'draw', { side: s, uid: g.self }, `${def(side.hand.at(-1)).name} voltou para a mão.`);
     },
+    // o mesmo, mas só no fim do turno em que ela morreu
+    recallLater: () => { b.sides[s].returning.push(g.self); },
     heal: n => heal(b, s, n), draw: n => draw(b, s, n), summon: id => summon(b, s, id, { near: extra.near }),
     give: id => give(b, s, id),
     buff: (t, a, h) => buff(b, t, a, h),

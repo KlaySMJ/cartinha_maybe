@@ -13,6 +13,7 @@ export function startTurn(b, s) {
   side.turns++;
   side.maxMana = Math.min(MAX_MANA, side.maxMana + 1);
   side.mana = side.maxMana + (side.turns === 1 ? side.passives.reduce((n, id) => n + (PASSIVES[id].firstTurnMana || 0), 0) : 0) + side.passives.filter(id => side.turns <= (PASSIVES[id].earlyMana || 0)).length;
+  side.mana = Math.max(0, side.mana - side.manaDebt); side.manaDebt = 0; // Cheat de Mana
   for (const x of ['player', 'enemy']) b.sides[x].turn = {};
   side.cardsPlayed = side.creaturesPlayed = side.spellsPlayed = 0;
   b.sides.player.diedThisTurn = b.sides.enemy.diedThisTurn = false;
@@ -42,6 +43,7 @@ export function endTurn(b) {
   for (const id of side.passives) PASSIVES[id].onTurnEnd?.(ctx(b, s));
   for (const id of b.sides[other(s)].passives) PASSIVES[id].onFoeTurnEnd?.(ctx(b, other(s)));
   resolveDeaths(b);
+  if (!b.winner) for (const x of ['player', 'enemy']) for (const uid of b.sides[x].returning.splice(0)) ctx(b, x, { self: uid }).recall();
   if (!b.winner) startTurn(b, other(s));
 }
 

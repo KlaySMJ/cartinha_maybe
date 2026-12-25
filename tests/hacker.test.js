@@ -102,6 +102,7 @@ test('Drone de Café ganha ataque a cada magia, até o fim do turno', () => {
   const { b, h, m } = setup({ hand: ['ping', 'ram'], mine: ['drone'] });
   B.playCard(b, 'player', h[0], { targets: [HERO] });
   B.playCard(b, 'player', h[1]);
+  assert.equal(b.sides.player.hand.at(-1).id, 'script', 'Baixar Mais RAM dá um Script Pronto');
   assert.equal(B.getAtk(b, m[0]), CARDS.drone.atk + 2);
   B.endTurn(b);
   assert.equal(B.getAtk(b, m[0]), CARDS.drone.atk);

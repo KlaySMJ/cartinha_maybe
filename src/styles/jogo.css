@@ -268,7 +268,8 @@ svg .f{stroke:var(--ink);stroke-width:3;stroke-linejoin:round;stroke-linecap:rou
 #rival.panico .vida,#eu.panico .vida{animation:late .7s infinite ease-in-out}@keyframes late{50%{scale:1.16}}
 /* dano no jogador: acerta a tela, não o retrato */
 #golpe{inset:-540px -960px;z-index:76;pointer-events:none;opacity:0;background:radial-gradient(1150px 700px at 50% 50%,transparent 42%,#d21f3a99 78%,#a8102ccc)}
-#rasgo{left:560px;top:330px;width:800px;height:560px;z-index:77;pointer-events:none}#rasgo path{fill:none;stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:100}
+#rasgo{left:560px;top:330px;width:800px;height:560px;z-index:77;pointer-events:none}/* Invisível fora da animação: a ponta redonda do traço ficava na tela como um ponto laranja. */
+#rasgo path{opacity:0;fill:none;stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:100}
 /* esteira das missões */
 .esteira{left:850px;top:34px;width:800px;height:118px}.esteira .roda{transform-box:fill-box;transform-origin:50% 50%}
 @media(prefers-reduced-motion:reduce){.quem img,.chefao,.heroi,.suor i,.panico .figc,.panico .figh,.panico .vida{animation:none!important}}

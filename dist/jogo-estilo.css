@@ -2651,6 +2651,7 @@ svg .f {
   pointer-events: none;
 }
 #rasgo path {
+  opacity: 0;
   fill: none;
   stroke-linecap: round;
   stroke-dasharray: 100;

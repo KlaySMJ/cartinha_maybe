@@ -86,13 +86,18 @@ K manda uma carta por vez, com o que muda. O que ele não citar fica como está.
 
 - **Goblin Estagiário:** a arte agora fica dentro da moldura, sem cobrir o nome. Fundo novo, o balcão da guilda com pilhas de papel, em `src/ui/art/fundos.js`.
 
+- **Caçador, a pedido de K:** Goblin de Patinete custa 2 (era 1), Dragão de Bolso 3/4 (era 4/4), Contrato de Exclusividade custa 3 (era 2). Minotauro Personal perdeu Atropelar e, ao entrar, destrói uma criatura inimiga escolhida (não o chefe). Fênix Teimosa só volta para a mão no fim do turno (`recallLater` e `returning`) e ganhou desenho novo, de pássaro.
+- **Shinobi, a pedido de K (armas fortes demais):** Katana da Família 4/2 e Espada de Segunda Mão 3/2 (eram 3 de durabilidade). Clones em Oferta: três Clones 1/1 sem Oferenda. Raposa de Recados: a Oferenda dá só +1 de ataque. Afiador Ambulante virou um tengu, só com o efeito ao entrar e sem frase. Samurai de Cosplay 2/4. Espada que Fala custa 4. Chuva de Shurikens causa 1 de dano a todos os inimigos, inclusive o chefe. Lua de Sangue dura 2 turnos. Dragão de Origami custa 5 e dá o +4 ao entrar. Assassina de Agenda Cheia com desenho novo.
+- **Hacker, a pedido de K:** Baixar Mais RAM dá um Script Pronto (era Ping). Atualização Forçada +1/+2 (era +2/+2). Cheat de Mana tira 2 de mana do turno seguinte (`manaDebt`). Satélite em Queda custa 7 (era 6). Suporte Técnico sem a placa no desenho.
+- **Neutras, a pedido de K:** só a Taverneira de Vassoura mudou: custa 4 e é 3/3 (era 5, 4/4).
+- **Simulador só no fim:** K pediu para mudar todas as cartas primeiro e simular depois. Nessa hora, rode `npm run treinar` antes. As três classes e as neutras já foram; faltam as outras cartas que ele quiser mudar.
 - **Alfa da Matilha (chefe), a pedido de K:** virou meme de "chad": rosto quadrado, queixo partido, olhar semicerrado e topete, sem os óculos escuros. Desenho próprio em `heroi_alfa`, em `lobos.js`. As criaturas dele também viraram chads: Lobo Alfa, Rastreador, Filhote e Lobo Cinzento. Os dois últimos também estão na luta do Lobo Solitário, então têm versão `_chad`, usada só na luta do Alfa (`pele`, em `main.js`); no resto do jogo aparecem normais.
 
 ## Vozes de invocação (25/12)
 
 - **Regra de K:** todo som do jogo vem do ElevenLabs. A `musica.mp3` atual foi composta por código e precisa ser trocada por uma do ElevenLabs.
 - **Como funciona:** cada criatura tem uma voz em `src/ui/invocacoes.js`; sem o arquivo `inv_...`, toca só o carimbo.
-- **Situação:** 10 de 77 já no jogo, a partir dos arquivos que K baixou (goblin, lobo, armadura, rato, corrida, fantasma, ogro, pop_gente, rato_guarda, uivo). A de ossos foi gerada, mas não baixada. As outras 66 estão prontas para gerar no fluxo "Guild for Hire - invocações". `tools/baixar-sons.mjs` e `.bat` não são mais necessários: K prefere baixar os sons ele mesmo.
+- **Situação:** as 77 vozes do mapa já estão no jogo, a partir dos arquivos que K baixou. `inv_drone` veio quase mudo e pode ser gerado de novo no fluxo "Guild for Hire - invocações". 50 criaturas, a maioria das rodadas 6 e 7 e neutras novas, ainda não têm voz no mapa e tocam só o carimbo. O volume já é igualado por `mede`, em `som.js`. `tools/baixar-sons.mjs` e `.bat` não são mais necessários: K prefere baixar os sons ele mesmo.
 
 ## Depois
 

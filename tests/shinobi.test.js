@@ -37,7 +37,7 @@ test('arma equipa, ataca no mesmo turno, uma vez por turno, e quebra', () => {
   assert.equal(p.spellsPlayed, 0, 'arma não é magia');
   B.heroAttack(b, 'hero:enemy');
   assert.equal(e.hp, e.maxHp - 3);
-  assert.equal(p.weapon.dur, 2);
+  assert.equal(p.weapon.dur, CARDS.espada_usada.dur - 1);
   p.weapon.dur = 1;
   assert.throws(() => B.heroAttack(b, 'hero:enemy'), /já atacou/);
   round(b);
@@ -50,7 +50,7 @@ test('trocar de arma não dá um segundo ataque e perde as melhorias', () => {
   const { b, h, p } = setup({ hand: ['fita', 'katana'], weapon: 'espada_usada' });
   B.playCard(b, 'player', h[0]);
   assert.equal(B.getWeaponAtk(b, 'player'), 4);
-  assert.equal(p.weapon.dur, 4);
+  assert.equal(p.weapon.dur, CARDS.espada_usada.dur + 1);
   B.heroAttack(b, 'hero:enemy');
   B.playCard(b, 'player', h[1]);
   assert.equal(B.getWeaponAtk(b, 'player'), CARDS.katana.atk, 'só o ataque da katana');
@@ -77,7 +77,7 @@ test('bônus Em campo vale só com arma e não cria Kunai', () => {
   assert.equal(B.getWeaponAtk(b, 'player'), 4);
   B.offer(b, h[0]);
   assert.equal(p.weapon.atk, 4);
-  assert.equal(p.weapon.dur, 4);
+  assert.equal(p.weapon.dur, CARDS.espada_usada.dur + 1);
   assert.equal(B.getWeaponAtk(b, 'player'), 4, 'perde o bônus Em campo e ganha o da Oferenda');
 });
 
