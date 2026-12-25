@@ -65,6 +65,10 @@ O chão de tábuas com faixas parecia uma esteira parada. K escolheu trocar por 
 - **Para testar:** menu, Testar luta, "Abrir a loja".
 - **Dados da run:** `run.bonusHp` guarda a vida da Marmita e vai para `createBattle`.
 
+## Leitura das cartas do inimigo (25/12)
+
+K achou rápido demais. Agora toda carta do inimigo para à esquerda pelo tempo de ler (1,1 s mais 20 ms por letra nas magias, até 3 s), uma linha rosa mostra o alvo e a carta voa até ele. Um toque na tela adianta. Código: `apresenta` e `leitura`, em `main.js`.
+
 ## Desempenho (25/12)
 
 K achou o jogo pesado e pediu que as imagens carregassem só quando preciso.

@@ -265,6 +265,19 @@ function corte(p, dx, dy, n) {
   e.innerHTML = '<svg viewBox="0 0 120 120"><path d="M8 84Q60 6 112 44Q64 34 8 84Z" fill="#fff" stroke="#1a1020" stroke-width="4" stroke-linejoin="round"/></svg>'; st.append(e);
   e.animate([{ transform: g, clipPath: 'inset(0 100% 0 0)' }, { transform: g, clipPath: 'inset(0)', offset: .4 }, { transform: g, clipPath: 'inset(0 0 0 100%)' }], { duration: 300, fill: 'forwards' }).finished.then(() => e.remove());
 }
+// Espera para dar tempo de ler. Um toque na tela adianta.
+const leitura = ms => new Promise(ok => { let t; const fim = () => { clearTimeout(t); removeEventListener('pointerdown', fim, true); ok(); }; t = setTimeout(fim, ms); setTimeout(() => addEventListener('pointerdown', fim, true), 250); });
+// Carta do inimigo: para na esquerda pelo tempo de ler, aponta para o alvo e voa até ele.
+async function apresenta(ev, de) {
+  const d = CARDS[ev.id], f = mk(ev.id), g = ger, para = 'translate(262px,352px)', alvos = (ev.targets || []).filter(t => typeof t === 'string' || U.has(t)), magia = d.type !== 'criatura';
+  foco(null); f.style.cssText += ';left:-150px;top:-225px;z-index:74'; f.classList.add('mostra'); st.append(f);
+  await an(f, [{ transform: de }, { transform: para + ' scale(1.12)', offset: .8 }, { transform: para + ' scale(1.04)' }], { duration: 430, easing: 'cubic-bezier(.3,0,.2,1)' }); f.style.transform = para + ' scale(1.04)';
+  let S = null; if (magia && alvos.length) { S = document.createElement('div'); S.className = 'aponta'; S.innerHTML = `<svg viewBox="0 0 1920 1080">${alvos.map(t => { const p = lugar(t), mx = (430 + p.x) / 2, my = Math.min(352, p.y) - 60; return `<path d="M430 352Q${mx} ${my} ${p.x} ${p.y}"/><circle cx="${p.x}" cy="${p.y}" r="62"/>`; }).join('')}</svg>`; st.append(S); }
+  if (g === ger) await leitura(magia ? Math.min(3000, 1100 + d.text.length * 20) : d.text ? Math.min(2200, 700 + d.text.length * 16) : 550);
+  S?.remove(); const p = magia && alvos.length ? lugar(alvos.at(-1)) : null;
+  if (g === ger) await an(f, p ? [{ transform: para + ' scale(1.04)' }, { transform: `translate(${p.x}px,${p.y}px) scale(.16) rotate(20deg)` }] : [{ transform: para + ' scale(1.04)', opacity: 1 }, { transform: para + ' scale(.8)', opacity: 0 }], { duration: p ? 300 : 200, easing: 'cubic-bezier(.5,0,.9,.6)' });
+  f.remove(); if (p) papeis(p.x, p.y, ['#c79bff', '#ffd34d', '#8fe3ff'], 10);
+}
 const MOSTRA = {
   async play(ev) {
     if (b.enemyId === 'alfa' && ev.side === 'enemy' && CARDS[ev.id].type === 'criatura' && !jaJogouCriatura) { jaJogouCriatura = true; usaHab(); }
@@ -275,8 +288,7 @@ const MOSTRA = {
         const cr = d.type === 'criatura', k = cr ? [`translate(${x}px,560px) scale(.42)`, `translate(${x}px,560px) scale(.38)`] : d.type === 'arma' ? ['translate(420px,700px) scale(.6)', 'translate(436px,806px) scale(.16)'] : d.type === 'campo' ? ['translate(560px,560px) scale(.7)', 'translate(452px,578px) scale(.16)'] : d.type === 'equipamento' && t ? [`translate(${t.x}px,${t.y - 60}px) scale(.5)`, `translate(${t.x + 80}px,${t.y - 60}px) scale(.12) rotate(360deg)`] : ['translate(960px,560px) scale(.86) rotate(-3deg)', 'translate(960px,560px) scale(.8)'];
         await an(c.el, [{ transform: de }, { transform: k[0], offset: cr ? .7 : .5 }, { transform: k[1], opacity: d.type === 'magia' ? 0 : 1 }], { duration: cr ? 280 : 560, easing: SAI }); c.el.remove(); if (cr) papeis(x, 560, ['#f4be3f', '#f3f0e6', '#d9a02c']); else if (d.type === 'magia') papeis(960, 560, ['#5b7fe0', '#f3f0e6'], 12); return; }
     }
-    desenha(ev.snap); const f = mk(ev.id); f.style.cssText += ';left:-150px;top:-225px;z-index:74'; st.append(f);
-    await an(f, [{ transform: 'translate(610px,20px) scale(.36) rotateY(180deg)' }, { transform: 'translate(960px,400px) scale(.95) rotateY(0)', offset: .28 }, { transform: 'translate(960px,400px) scale(.95)', offset: .86 }, { transform: 'translate(960px,400px) scale(.7)', opacity: 0 }], { duration: 1250, easing: 'cubic-bezier(.4,0,.2,1)' }); if (calma) await esp(500); f.remove();
+    desenha(ev.snap); await apresenta(ev, 'translate(610px,20px) scale(.36) rotateY(180deg)');
   },
   async summon(ev) { desenha(ev.snap); const o = U.get(ev.uid); if (!o) return; const f = o.el.querySelector('.fig'), G = CARDS[o.id].tribute || CARDS[o.id].cost > 3, p = an(f, [{ transform: 'translateY(-190px) scale(.4) rotate(-6deg)', easing: 'cubic-bezier(.55,0,1,.45)' }, { transform: 'translateY(0) scale(1.04,1.06)', offset: .45 }, { transform: 'scale(1.13,.86)', offset: .58 }, { transform: 'scale(.97,1.05)', offset: .78 }, { transform: 'none' }], { duration: 560 }); await esp(250); const [voz, tom] = VOZES[o.id] ?? [], fala = existe('inv_' + voz); som('carimbo', 1, fala ? .4 : 1); if (fala) som('inv_' + voz, tom, 1.3); treme(G ? 8 : 3); papeis(XS[o.l][o.slot], YS[o.l], ['#b9a6c4', '#d8d3e3'], 8); await p; },
   async attack(ev) {
@@ -354,8 +366,8 @@ const MOSTRA = {
   },
   // Magia sorteada: a carta sai do chapéu, gira e aparece para o jogador ler.
   async cast(ev) {
-    som('maquina'); desenha(ev.snap); const f = mk(ev.id), meu = ev.side === 'player', x = meu ? 200 : 960, y = meu ? 660 : 120; f.style.cssText += ';left:-150px;top:-225px;z-index:74'; st.append(f); papeis(x, y + 40, ['#c79bff', '#ffd34d', '#8fe3ff', '#ff8ab8'], 14);
-    await an(f, [{ transform: `translate(${x}px,${y}px) scale(.1) rotate(-200deg)` }, { transform: 'translate(960px,430px) scale(.95) rotate(0)', offset: .32 }, { transform: 'translate(960px,430px) scale(.95)', offset: .86 }, { transform: 'translate(960px,430px) scale(.7)', opacity: 0 }], { duration: 1300, easing: 'cubic-bezier(.4,0,.2,1)' }); if (calma) await esp(500); f.remove();
+    som('maquina'); desenha(ev.snap); const meu = ev.side === 'player', x = meu ? 200 : 960, y = meu ? 660 : 120; papeis(x, y + 40, ['#c79bff', '#ffd34d', '#8fe3ff', '#ff8ab8'], 14);
+    await apresenta(ev, `translate(${x}px,${y}px) scale(.1) rotate(-200deg)`);
   },
   async arrow(ev) {
     desenha(ev.snap); const A = ev.side === 'player' ? { x: 230, y: 660 } : { x: 960, y: 170 }, B = lugar(ev.target), e = document.createElement('div'), r = Math.atan2(B.y - A.y, B.x - A.x) * 180 / Math.PI, k = ev.big ? 1.7 : 1; e.className = 'flecha'; e.innerHTML = '<svg viewBox="0 0 120 30"><path class="o" d="M14 15H96" style="stroke-width:11"/><path d="M14 15H96" stroke="#c98a4a" stroke-width="5"/><path class="o" fill="#e6ecf7" d="M92 3l26 12-26 12 6-12z"/><path class="o" fill="#ff7a6b" d="M24 15L10 3H0l9 12-9 12h10z"/></svg>'; st.append(e); som('faca');
@@ -380,7 +392,7 @@ const ICP = { cacador: '<path class="o" style="stroke-width:4" fill="#ff7a59" d=
 const vidaMax = () => playerHp(run.round) + run.passives.reduce((n, i) => n + (PASSIVES[i].extraHp || 0), 0);
 function comeca() {
   ger++; const g = ger, id = enemyOf(run), E = ENEMIES[id]; b = createBattle({ deck: run.deck, enemyId: id, passives: run.passives, bonusHp: run.bonusHp, cls: run.cls, seed: battleSeed(run), record: true }); if (run.debug?.half) b.sides.enemy.hp = Math.floor(b.sides.enemy.maxHp / 2);
-  golpe?.fim?.(); $('#eu').classList.remove('avanca'); sel = null; golpe = null; vagaJogada = null; busy = true; foco(null); dica(''); for (const k of [...U.keys()]) tiraU(k); for (const c of M.values()) c.el.remove(); M.clear(); document.querySelectorAll('.salto,.pap,.vaga,.faixa,.corte-golpe,.pata-golpe,.holofotes,.notinha,.clarao').forEach(e => e.remove());
+  golpe?.fim?.(); $('#eu').classList.remove('avanca'); sel = null; golpe = null; vagaJogada = null; busy = true; foco(null); dica(''); for (const k of [...U.keys()]) tiraU(k); for (const c of M.values()) c.el.remove(); M.clear(); document.querySelectorAll('.salto,.pap,.vaga,.faixa,.corte-golpe,.pata-golpe,.holofotes,.notinha,.clarao,.mostra,.aponta').forEach(e => e.remove());
   $('#cena').innerHTML = paisagem(CH[id][3]); $('#prog h1').textContent = TITULOS[id]; $('#pedido').textContent = E.mission; $('#rplaca').textContent = E.name; $('#rival .figc').innerHTML = chefe(id); $('#rival').classList.toggle('inteiro', id === 'ratos'); $('#rival').setAttribute('aria-label', E.name);
   $('#eu .plaq').textContent = CLASSES[run.cls].name; $('#eu .figh').innerHTML = run.cls === 'cacador' ? `<div class="corte"><img src="${HER}" alt="" draggable="false"></div>` : img('heroi_' + run.cls); $('#poder .ic').innerHTML = ICP[run.cls]; $('#arma').dataset.uid = $('#campo-eu').dataset.uid = $('#campo-ri').dataset.uid = ''; jaJogouCriatura = false;
   const P = $('#passivas'); P.innerHTML = ''; const add = (i, x, y, ri) => { const e = document.createElement('button'); e.className = ri ? 'extra ri' : 'extra'; e.style.cssText = `left:${x}px;top:${y}px`; e.innerHTML = ri ? quadro(ri) : quadro('p_' + i); e.setAttribute('aria-label', PASSIVES[i].name); P.append(e); dicaObj(e, () => [PASSIVES[i].name, PASSIVES[i].text, ri ? 1560 : x, ri ? 206 : 740]); };

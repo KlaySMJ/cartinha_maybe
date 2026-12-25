@@ -5238,6 +5238,41 @@ ${pilha(2, 167, 8, 0)}${pilha(206, 167, 9, 3)}
     st.append(e2);
     e2.animate([{ transform: g2, clipPath: "inset(0 100% 0 0)" }, { transform: g2, clipPath: "inset(0)", offset: 0.4 }, { transform: g2, clipPath: "inset(0 0 0 100%)" }], { duration: 300, fill: "forwards" }).finished.then(() => e2.remove());
   }
+  var leitura = (ms) => new Promise((ok) => {
+    let t;
+    const fim2 = () => {
+      clearTimeout(t);
+      removeEventListener("pointerdown", fim2, true);
+      ok();
+    };
+    t = setTimeout(fim2, ms);
+    setTimeout(() => addEventListener("pointerdown", fim2, true), 250);
+  });
+  async function apresenta(ev, de) {
+    const d = CARDS[ev.id], f = mk(ev.id), g2 = ger, para = "translate(262px,352px)", alvos = (ev.targets || []).filter((t) => typeof t === "string" || U.has(t)), magia2 = d.type !== "criatura";
+    foco(null);
+    f.style.cssText += ";left:-150px;top:-225px;z-index:74";
+    f.classList.add("mostra");
+    st.append(f);
+    await an(f, [{ transform: de }, { transform: para + " scale(1.12)", offset: 0.8 }, { transform: para + " scale(1.04)" }], { duration: 430, easing: "cubic-bezier(.3,0,.2,1)" });
+    f.style.transform = para + " scale(1.04)";
+    let S = null;
+    if (magia2 && alvos.length) {
+      S = document.createElement("div");
+      S.className = "aponta";
+      S.innerHTML = `<svg viewBox="0 0 1920 1080">${alvos.map((t) => {
+        const p3 = lugar(t), mx = (430 + p3.x) / 2, my = Math.min(352, p3.y) - 60;
+        return `<path d="M430 352Q${mx} ${my} ${p3.x} ${p3.y}"/><circle cx="${p3.x}" cy="${p3.y}" r="62"/>`;
+      }).join("")}</svg>`;
+      st.append(S);
+    }
+    if (g2 === ger) await leitura(magia2 ? Math.min(3e3, 1100 + d.text.length * 20) : d.text ? Math.min(2200, 700 + d.text.length * 16) : 550);
+    S?.remove();
+    const p2 = magia2 && alvos.length ? lugar(alvos.at(-1)) : null;
+    if (g2 === ger) await an(f, p2 ? [{ transform: para + " scale(1.04)" }, { transform: `translate(${p2.x}px,${p2.y}px) scale(.16) rotate(20deg)` }] : [{ transform: para + " scale(1.04)", opacity: 1 }, { transform: para + " scale(.8)", opacity: 0 }], { duration: p2 ? 300 : 200, easing: "cubic-bezier(.5,0,.9,.6)" });
+    f.remove();
+    if (p2) papeis(p2.x, p2.y, ["#c79bff", "#ffd34d", "#8fe3ff"], 10);
+  }
   var MOSTRA = {
     async play(ev) {
       if (b.enemyId === "alfa" && ev.side === "enemy" && CARDS[ev.id].type === "criatura" && !jaJogouCriatura) {
@@ -5264,12 +5299,7 @@ ${pilha(2, 167, 8, 0)}${pilha(206, 167, 9, 3)}
         }
       }
       desenha(ev.snap);
-      const f = mk(ev.id);
-      f.style.cssText += ";left:-150px;top:-225px;z-index:74";
-      st.append(f);
-      await an(f, [{ transform: "translate(610px,20px) scale(.36) rotateY(180deg)" }, { transform: "translate(960px,400px) scale(.95) rotateY(0)", offset: 0.28 }, { transform: "translate(960px,400px) scale(.95)", offset: 0.86 }, { transform: "translate(960px,400px) scale(.7)", opacity: 0 }], { duration: 1250, easing: "cubic-bezier(.4,0,.2,1)" });
-      if (calma) await esp(500);
-      f.remove();
+      await apresenta(ev, "translate(610px,20px) scale(.36) rotateY(180deg)");
     },
     async summon(ev) {
       desenha(ev.snap);
@@ -5533,13 +5563,9 @@ ${pilha(2, 167, 8, 0)}${pilha(206, 167, 9, 3)}
     async cast(ev) {
       som("maquina");
       desenha(ev.snap);
-      const f = mk(ev.id), meu = ev.side === "player", x = meu ? 200 : 960, y = meu ? 660 : 120;
-      f.style.cssText += ";left:-150px;top:-225px;z-index:74";
-      st.append(f);
+      const meu = ev.side === "player", x = meu ? 200 : 960, y = meu ? 660 : 120;
       papeis(x, y + 40, ["#c79bff", "#ffd34d", "#8fe3ff", "#ff8ab8"], 14);
-      await an(f, [{ transform: `translate(${x}px,${y}px) scale(.1) rotate(-200deg)` }, { transform: "translate(960px,430px) scale(.95) rotate(0)", offset: 0.32 }, { transform: "translate(960px,430px) scale(.95)", offset: 0.86 }, { transform: "translate(960px,430px) scale(.7)", opacity: 0 }], { duration: 1300, easing: "cubic-bezier(.4,0,.2,1)" });
-      if (calma) await esp(500);
-      f.remove();
+      await apresenta(ev, `translate(${x}px,${y}px) scale(.1) rotate(-200deg)`);
     },
     async arrow(ev) {
       desenha(ev.snap);
@@ -5624,7 +5650,7 @@ ${pilha(2, 167, 8, 0)}${pilha(206, 167, 9, 3)}
     for (const k of [...U.keys()]) tiraU(k);
     for (const c of M.values()) c.el.remove();
     M.clear();
-    document.querySelectorAll(".salto,.pap,.vaga,.faixa,.corte-golpe,.pata-golpe,.holofotes,.notinha,.clarao").forEach((e2) => e2.remove());
+    document.querySelectorAll(".salto,.pap,.vaga,.faixa,.corte-golpe,.pata-golpe,.holofotes,.notinha,.clarao,.mostra,.aponta").forEach((e2) => e2.remove());
     $("#cena").innerHTML = paisagem(CH[id][3]);
     $("#prog h1").textContent = TITULOS[id];
     $("#pedido").textContent = E.mission;
