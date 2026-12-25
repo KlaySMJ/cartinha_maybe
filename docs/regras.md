@@ -560,6 +560,13 @@ Para as recompensas funcionarem, foi preciso criar cartas e passivas que não es
 | Neutra | Aventureiro Aposentado | Criatura | 3 | 3/4 |
 | Neutra | Mochileira | Criatura | 2 | 1/3. Ao entrar: compre 1 carta. |
 | Neutra | Poção Genérica | Magia comum | 1 | Recupere 5 de vida. |
+| Neutra | Irmão Gêmeo do Mal | Magia comum | 2 | Invoque uma cópia 1/1 de uma criatura sua, com as mesmas habilidades. |
+| Neutra | Bardo de Uma Música Só | Criatura | 3 | 2/3. Ao entrar: suas outras criaturas recebem +1 de ataque neste turno. |
+| Neutra | Herói Atropelado | Criatura | 4 | 3/3. Ao entrar: recebe +1/+1 para cada criatura inimiga. |
+| Neutra | Taverneira de Vassoura | Criatura | 5 | 4/4. Ao entrar: devolva à mão a criatura inimiga com mais ataque. |
+| Neutra | Estátua Viva | Criatura | 3 | 3/3. Ao entrar: bloqueia o primeiro dano que sofrer. |
+| Neutra | Capa Esvoaçante | Equipamento | 1 | +1/+2. |
+| Neutra | Fogueira de Descanso | Magia de campo | 2 | Por 3 turnos: no início do seu turno, recupere 2 de vida. |
 
 | Passiva | Origem | Texto |
 |---|---|---|

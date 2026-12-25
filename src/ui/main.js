@@ -247,13 +247,12 @@ function papeis(x, y, cs, n = 16) { if (calma) return; for (let i = 0; i < n; i+
 const treme = n => { if (!calma) $('#cena').animate([0, n, -n, n * .6, -n * .4, 0].map(y => ({ transform: `translate(${y * .4}px,${y}px)` })), { duration: 260 }); };
 async function faixa(t, ms = 650) { const e = document.createElement('div'); e.className = 'faixa'; e.textContent = t; st.append(e); an(e, [{ transform: 'translate(-50%,-50%) scale(1.8) rotate(6deg)', opacity: 0 }, { transform: 'translate(-50%,-50%) rotate(-2deg)', opacity: 1 }], { duration: 220, easing: QUICA }); await esp(ms); e.remove(); }
 const pulo = el => an(el, [{ transform: 'scale(1)' }, { transform: 'scale(1.32) rotate(-8deg)' }, { transform: 'none' }], { duration: 340, easing: QUICA });
-// O herói sai do lugar com a arma na mão: agacha, salta até o alvo e volta quando o golpe acerta.
+// O herói sai do lugar para atacar: agacha, salta até o alvo e volta quando o golpe acerta.
 async function avancaHeroi(ev, A, B) {
-  const E = $('#eu'), el = $('#eu .figh'), arma = document.createElement('div'), dx = (B.x - A.x) * .8, dy = (B.y - A.y) * .8 + 30, L = Math.hypot(dx, dy) || 1, ms = calma ? 1 : 460;
-  arma.className = 'empunha'; arma.innerHTML = img(V.sides.player.weapon.id); el.append(arma); E.classList.add('avanca'); som('faca');
+  const E = $('#eu'), el = $('#eu .figh'), dx = (B.x - A.x) * .8, dy = (B.y - A.y) * .8 + 30, L = Math.hypot(dx, dy) || 1, ms = calma ? 1 : 460;
+  E.classList.add('avanca'); som('faca');
   el.animate([{ transform: 'none', easing: 'ease-out' }, { transform: `translate(${-dx / L * 44}px,${-dy / L * 26}px) rotate(-9deg) scale(1.06,.9)`, offset: .45, easing: 'cubic-bezier(.6,0,.9,.5)' }, { transform: `translate(${dx}px,${dy}px) rotate(12deg) scale(.86)` }], { duration: ms, fill: 'forwards' });
-  arma.animate([{ transform: 'rotate(0) scale(.4)' }, { transform: 'rotate(-75deg) scale(1.05)', offset: .5, easing: 'ease-in' }, { transform: 'rotate(55deg) scale(1.15)' }], { duration: ms, fill: 'forwards' });
-  golpe = { el, dx, dy, r: 12, uid: ev.uid, corte: true, fim: () => { arma.remove(); E.classList.remove('avanca'); } }; await esp(ms);
+  golpe = { el, dx, dy, r: 12, uid: ev.uid, corte: true, fim: () => { E.classList.remove('avanca'); } }; await esp(ms);
 }
 // Risco branco que atravessa o alvo na direção do golpe.
 function corte(p, dx, dy, n) {

@@ -46,7 +46,9 @@ Escolhas feitas ao juntar:
 - **Passivas de volta na luta:** a junção tinha apagado a linha do `main.js` que põe os ícones na tela. Os do chefe agora ficam abaixo dos botões de sair e som.
 - **Menos texto, a pedido de K:** saiu a frase do menu, o botão agora diz só "Continuar" e saiu a frase da tela de pagamento.
 - **Memória do projeto:** `docs/memoria.md`.
+- **Ataque com arma, a pedido de K:** a arma não aparece mais girando na mão do herói; só ele avança.
 - **Hacker reduzido, a pedido de K:** Drone de Café 1/4 (era 3/3) e Robô Aspirador 2/2 (era 2/3). Sem teste nem simulação, também a pedido dele.
+- **Neutras:** agora são 10, limite pedido por K. As 7 novas têm desenho próprio (Irmão Gêmeo do Mal, Estátua Viva, Bardo de Uma Música Só, Herói Atropelado, Taverneira de Vassoura, Capa Esvoaçante, Fogueira de Descanso) e esperam ajustes dele. O `aprendido.json` do simulador ainda não as conhece: rode `npm run treinar` antes de medir. K recusou Galinha Vingativa, Chinelo Teleguiado e Dragão Vegetariano, e pediu menos cartas sem efeito.
 
 ## Depois
 

@@ -28,6 +28,7 @@ São 10 rodadas planejadas e **7 prontas**. A run hoje termina ao vencer a rodad
 - Da rodada 6 em diante, todo inimigo tem **2 passivas**. Da 7 em diante, elas são **agressivas**.
 - Baralho inimigo grande nas rodadas altas, para o jogador não vencer porque as cartas do inimigo acabaram. Hoje: 12, 15, 18, 21, 24, 30 e 34 cartas nas rodadas 1 a 7.
 - Toda rodada nova traz também algumas cartas que compram cartas, para os dois lados.
+- Carta nova do jogador precisa ter efeito. O dono acha que já há cartas demais só com ataque e vida.
 - Passiva do jogador que funciona em todo turno costuma ficar forte demais. Prefira "uma vez por luta" ou "a cada 2 turnos".
 
 ## O que já está no jogo

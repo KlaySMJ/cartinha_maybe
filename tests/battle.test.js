@@ -171,6 +171,25 @@ test('cartas nunca se perdem nem se duplicam durante lutas completas', () => {
   }
 });
 
+test('neutras: dez no total, cada uma com desenho, e as novas fazem o que dizem', async () => {
+  const { drawn } = await import('../src/ui/art/index.js'), ids = Object.keys(CARDS).filter(id => CARDS[id].arch === 'neutra');
+  assert.equal(ids.length, 10); for (const id of ids) assert.ok(drawn().includes(id), id);
+  const luta = (id, foes = 0) => {
+    const b = B.createBattle({ cls: 'cacador', deck: Array(20).fill('cavaleiro'), enemyId: 'troll', passives: [], seed: 3, record: true }), p = b.sides.player, e = b.sides.enemy;
+    B.mulligan(b, []); p.mana = 9; p.hand.push({ uid: 900, id }); e.passives = [];
+    for (let i = 0; i < foes; i++) { e.hand.push({ uid: 910 + i, id: 'cavaleiro' }); e.board.push({ ...criaturaCrua(910 + i), slot: i }); } e.hand = [];
+    return { b, p, e };
+  };
+  const criaturaCrua = uid => ({ uid, id: 'cavaleiro', owner: 'enemy', atk: 2, hp: 3, maxHp: 3, kw: [], tempAtk: 0, tempKw: [], attacks: 0, sick: false, equip: null });
+  let x = luta('isekai', 2); B.playCard(x.b, 'player', 900); assert.deepEqual([x.p.board[0].atk, x.p.board[0].hp], [5, 5]);
+  x = luta('gemeo'); x.p.hand.push({ uid: 901, id: 'necromante' }); B.playCard(x.b, 'player', 901); B.playCard(x.b, 'player', 900, { targets: [901] }); assert.deepEqual(x.p.board.map(c => [c.id, c.atk, c.hp]), [['necromante', 2, 4], ['necromante', 1, 1]]);
+  x = luta('estatua_viva'); B.playCard(x.b, 'player', 900); assert.equal(x.p.board[0].block, true); assert.equal(CARDS.estatua_viva.hp, x.p.board[0].hp);
+  x = luta('taverneira', 2); x.e.board[1].atk = 4; B.playCard(x.b, 'player', 900); assert.deepEqual([x.e.board.map(c => c.uid), x.e.hand.map(c => c.uid)], [[910], [911]]);
+  x = luta('fogueira'); x.p.hp = 5; B.playCard(x.b, 'player', 900); B.endTurn(x.b); x.p.hp = 5; if (x.b.active === 'enemy') B.endTurn(x.b); assert.equal(x.p.hp, 7);
+  x = luta('bardo'); x.p.hand.push({ uid: 902, id: 'cavaleiro' }); B.playCard(x.b, 'player', 902); B.playCard(x.b, 'player', 900); assert.deepEqual(x.p.board.map(c => B.getAtk(x.b, c)), [3, 2]);
+  x = luta('capa'); x.p.hand.push({ uid: 902, id: 'cavaleiro' }); B.playCard(x.b, 'player', 902); B.playCard(x.b, 'player', 900, { targets: [902] }); assert.deepEqual([B.getAtk(x.b, x.p.board[0]), x.p.board[0].hp], [3, 5]);
+});
+
 test('recompensas: 3 pacotes de 3, no máximo 1 neutra, 2 passivas da classe e 1 geral', () => {
   for (let seed = 1; seed < 300; seed++) {
     const run = newRun(seed), packs = makePacks(run);
