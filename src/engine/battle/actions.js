@@ -2,7 +2,7 @@
 import { CLASSES } from '../../data/classes/index.js';
 import { PASSIVES } from '../../data/passives/index.js';
 import { resolveDeaths } from './deaths.js';
-import { autoSlot, clearField, countForPower, ctx, damageHero, enter, guard, removeEquip } from './effects.js';
+import { autoSlot, clearField, countForPower, ctx, damageHero, enter, foeAttacked, guard, heroHit, removeEquip, soak } from './effects.js';
 import { emit } from './events.js';
 import { attackTargets, canAttack, def, find, getAtk, getCost, hasKw, openSlots, other, validTargets, whyNotPlay, whyNotPower } from './queries.js';
 import { newCreature } from './state.js';
@@ -42,6 +42,7 @@ export function playCard(b, s, uid, { tributes = [], targets = [], slot } = {}) 
       for (const t of tributes) find(b, t).doomed = find(b, t).sacrificed = true;
       resolveDeaths(b);
       side.reserved = null;
+      for (const x of [...side.board]) def(x).onTribute?.(ctx(b, s, { self: x.uid }));
       if (b.winner) return;
     }
     const c = newCreature(card, s);
@@ -51,6 +52,8 @@ export function playCard(b, s, uid, { tributes = [], targets = [], slot } = {}) 
     enter(b, s, c, slot);
     emit(b, 'summon', { uid });
     d.onEnter?.(ctx(b, s, { self: uid, targets }));
+    for (const id of b.sides[other(s)].passives) PASSIVES[id].onFoeCreature?.(ctx(b, other(s)), c, side.creaturesPlayed === 1);
+    if (find(b, uid)) for (const id of side.passives) PASSIVES[id].onCreatureIn?.(ctx(b, s), c);
   } else if (d.type === 'equipamento') {
     const c = find(b, targets[0]);
     removeEquip(b, c);
@@ -64,12 +67,14 @@ export function playCard(b, s, uid, { tributes = [], targets = [], slot } = {}) 
     side.field = { uid, id: card.id, turns: d.turns ?? null };
     emit(b, 'field', { side: s });
   } else {
-    const twice = side.copyNext && d.cost <= COPY_MAX_COST;
-    d.play(ctx(b, s, { targets }));
+    const byPower = side.copyNext && d.cost <= COPY_MAX_COST;
+    const echo = !byPower && !side.once.echo && side.passives.some(id => d.cost <= (PASSIVES[id].echo ?? -1));
+    const twice = byPower || echo;
+    d.play(ctx(b, s, { targets, spell: true }));
     if (twice) {
-      side.copyNext = false;
+      if (echo) side.once.echo = true; else side.copyNext = false;
       resolveDeaths(b);
-      if (!b.winner) { emit(b, 'copy', { side: s, id: card.id, targets }, `${d.name} fez efeito de novo.`); d.play(ctx(b, s, { targets })); }
+      if (!b.winner) { emit(b, 'copy', { side: s, id: card.id, targets }, `${d.name} fez efeito de novo.`); d.play(ctx(b, s, { targets, spell: true })); }
     }
     side.discard.push(card);
   }
@@ -95,15 +100,17 @@ export function attack(b, uid, target) {
   c.attacks--;
   const a = getAtk(b, c), foe = other(c.owner);
   emit(b, 'attack', { uid, target }, `${def(c).name} atacou ${typeof target === 'string' ? (foe === 'player' ? 'você' : b.sides[foe].name) : def(find(b, target)).name}.`);
-  if (typeof target === 'string') damageHero(b, foe, a - guard(b, foe));
+  const feriu = n => { heroHit(b, c.owner, n); if (n > 0) def(c).onHeroHit?.(ctx(b, c.owner, { self: uid })); };
+  if (typeof target === 'string') feriu(damageHero(b, foe, a - guard(b, foe)));
   else {
-    const t = find(b, target), back = getAtk(b, t), excess = a - t.hp;
-    t.hp -= a; c.hp -= back;
-    const hits = [{ target, n: a }];
+    const t = find(b, target), back = soak(b, c, getAtk(b, t)), dado = soak(b, t, a), excess = dado - t.hp;
+    t.hp -= dado; c.hp -= back;
+    const hits = dado ? [{ target, n: dado }] : [];
     if (back) hits.push({ target: uid, n: back });
-    emit(b, 'damage', { hits });
-    if (excess > 0 && hasKw(b, c, 'Atropelar')) damageHero(b, foe, excess);
+    if (hits.length) emit(b, 'damage', { hits });
+    if (excess > 0 && hasKw(b, c, 'Atropelar')) feriu(damageHero(b, foe, excess));
   }
+  foeAttacked(b, c.owner, uid, target);
   resolveDeaths(b);
 }
 

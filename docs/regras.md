@@ -8,7 +8,7 @@ Nome do jogo e das classes são provisórios.
 
 ## O mundo
 
-Uma guilda de fantasia medieval tentou invocar heróis lendários e errou. Vieram hackers, entregadores e máquinas de refrigerante. Eles ficaram, e o reino se modernizou. Os aventureiros clássicos perderam o emprego, e a guilda agora contrata quem aparecer. O tom é de paródia aberta de gêneros e clichês, com personagens e nomes próprios. O miniboss e o boss são de fantasia comum.
+Uma guilda de fantasia medieval tentou invocar heróis lendários e errou. Vieram hackers, entregadores e máquinas de refrigerante. Eles ficaram, e o reino se modernizou. Os aventureiros clássicos perderam o emprego, e a guilda agora contrata quem aparecer. O tom é de paródia aberta de gêneros e clichês, com personagens e nomes próprios. O boss é de fantasia comum. O miniboss é o Silverpawn, um urso roqueiro com pata de metal.
 
 ---
 
@@ -121,7 +121,11 @@ O jogador vê a passiva, a mana e o número de cartas na mão do inimigo, mas n�
 4. Ataca. Prefere trocas em que destrói sem morrer, depois trocas de igual valor. Ataca o herói sempre que puder, se não houver uma troca melhor. Não faz ataques em que só ele perde.
 5. Gasta o resto da mana na carta mais cara possível. Só tributa se a nova criatura valer mais que as perdidas.
 
-**Tamanho do deck inimigo:** sempre maior que o do jogador na mesma rodada: 12, 15 e 18 cartas nas rodadas 1 a 3. **[S25]**
+**Compra:** a partir da rodada 6, os inimigos têm cartas que compram. Eles usam quando a mão está curta e param quando restam 6 cartas ou menos no baralho.
+
+**Bloqueio:** a criatura anula por completo o primeiro dano que sofrer, inclusive de Atropelar.
+
+**Tamanho do deck inimigo:** sempre maior que o do jogador na mesma rodada: 12, 15, 18, 21, 24, 30 e 34 cartas nas rodadas 1 a 7. **[S25]**
 
 ## 1.11 A run
 
@@ -132,10 +136,10 @@ São 10 rodadas, com inimigo sorteado entre pelo menos 3 variações. Perder rei
 | 1 | 3 cartas | | 10 | 12 | 12 a 14 | 98% |
 | 2 | 3 cartas | Passiva | 13 | 14 | 16 a 18 | 97% |
 | 3 | 3 cartas | Carta especial | 16 | 16 | 20 a 22 | 95% |
-| 4 | 3 cartas | | 20 | 18 | 24 | 94% |
-| **5 (miniboss)** | 2 cartas | Passiva e loja | 23 | 20 | 32 | 85% |
-| 6 | 2 cartas | Carta especial | 25 | 22 | 28 | 94% |
-| 7 | 2 cartas | | 28 | 24 | 32 | 92% |
+| 4 | 3 cartas | | 20 | 18 | 22 a 24 | 94% |
+| **5 (miniboss)** | 2 cartas | Passiva e loja | 23 | 20 | 26 | 85% |
+| 6 | 2 cartas | Carta especial | 25 | 22 | 24 a 28 | 94% |
+| 7 | 2 cartas | | 28 | 24 | 20 a 24 | 83% |
 | 8 | 2 cartas | | 30 | 26 | 36 | 90% |
 | 9 | 2 cartas | Carta especial | 32 | 28 | 40 | 88% |
 | **10 (boss)** | | Fim da run | 35 | 30 | 50 | 68% |
@@ -205,9 +209,9 @@ Um ninja dramático de um clã que perdeu espaço para câmeras de segurança. *
 | Qtd. | Carta | Tipo | Custo | Atributos e texto |
 |---|---|---|---|---|
 | 2 | Aprendiz do Clã | Criatura | 1 | 2/2. Oferenda: +2 de ataque. |
-| 2 | Ferreira Aposentada | Criatura | 2 | 2/4. Em campo: +1 de ataque. Oferenda: +1 de ataque e +1 de durabilidade. |
+| 2 | Ferreira Aposentada | Criatura | 2 | 2/3. Em campo: +1 de ataque. Oferenda: +1 de ataque e +1 de durabilidade. |
 | 1 | Clone Malfeito | Criatura | 2 | 3/2. Ao entrar: ganhe 1 Fumaça. Oferenda: +2 de ataque. |
-| 1 | Sapo Burocrata | Criatura | 3 | 3/5. Em campo: +1 de ataque. Oferenda: +1 de ataque e Atropelar. |
+| 1 | Sapo Burocrata | Criatura | 3 | 3/4. Em campo: +1 de ataque. Oferenda: +1 de ataque e Atropelar. |
 | 1 | Espada de Segunda Mão | Arma | 2 | 3 de ataque, 3 de durabilidade. |
 | 1 | Katana da Família | Arma | 3 | 4 de ataque, 3 de durabilidade. |
 | 1 | Bomba de Fumaça | Magia comum | 1 | Ganhe 1 Fumaça. Sua arma recebe +1 de ataque. |
@@ -237,7 +241,7 @@ Um gênio de pijama que veio de outro mundo por engano. **Transforma várias mag
 | 1 | Sobrecarga | Magia comum | 3 | Cause 5 de dano a um inimigo. |
 | 1 | Firewall | Magia de campo | 1 | Por 3 turnos: a primeira criatura que atacar você em cada turno causa 2 de dano a menos. |
 | 1 | Robô Aspirador | Criatura | 1 | 2/3 |
-| 2 | Drone de Café | Criatura | 2 | 3/4. Ao jogar uma magia, recebe +1 de ataque neste turno. |
+| 2 | Drone de Café | Criatura | 2 | 3/3. Ao jogar uma magia, recebe +1 de ataque neste turno. |
 | 1 | Suporte Técnico | Criatura | 3 | 3/4. Ao entrar: sua próxima magia neste turno custa 2 a menos. |
 
 **Mudança [S43]:** com os números aprovados antes, a classe quase nunca vencia, porque ficava sem deck. A tabela acima já traz os valores novos.
@@ -251,7 +255,7 @@ Um gênio de pijama que veio de outro mundo por engano. **Transforma várias mag
 
 ---
 
-# 3. Inimigos das rodadas 1 a 3
+# 3. Inimigos das rodadas 1 a 6
 
 Todos são sugestões. **[S39]** Cada um ensina uma parte do jogo.
 
@@ -345,6 +349,97 @@ Todos são sugestões. **[S39]** Cada um ensina uma parte do jogo.
 | 3 | Lobo Alfa | 4 | 6/5. Tributo 1. Atropelar. |
 | 2 | Uivo (magia) | 1 | Criaturas aliadas recebem +1 de ataque neste turno. |
 
+## Rodada 4: decks de 21 cartas, com passiva
+
+**Mímico (22 de vida).** *Imitação:* A primeira criatura que você joga em cada turno ganha uma cópia 1/1 do lado dele.
+
+| Qtd. | Carta | Custo | Texto |
+|---|---|---|---|
+| 5 | Baú Júnior | 1 | 1/2 |
+| 4 | Cadeira Mordedora | 2 | 2/2 |
+| 3 | Porta Falsa | 3 | 1/4 |
+| 3 | Armário Faminto | 4 | 3/4 |
+| 3 | Tapete Engolidor (magia) | 2 | Cause 3 de dano a uma criatura. |
+| 3 | Tesouro Suspeito (magia) | 3 | Invoque dois Bauzinhos 1/1. |
+
+**Disco Voador (24 de vida).** *Abdução:* A cada 3 turnos dele, sua criatura com mais ataque volta para a sua mão.
+
+| Qtd. | Carta | Custo | Texto |
+|---|---|---|---|
+| 5 | Homenzinho Verde | 1 | 2/1 |
+| 4 | Vaca Abduzida | 2 | 2/3 |
+| 4 | Sonda Curiosa | 2 | 2/1. Esquivo. |
+| 3 | Androide Educado | 4 | 4/4 |
+| 3 | Raio Trator (magia) | 3 | Devolva uma criatura à mão do dono. |
+| 2 | Círculo no Milharal (campo) | 2 | Por 3 turnos: no início do turno do dono, invoque um Clone Verde 1/1. |
+
+**Vampiro de Praia (24 de vida).** *Bronzeado de Sangue:* Quando uma criatura dele causa dano a você, ele recupera a mesma quantidade de vida.
+
+| Qtd. | Carta | Custo | Texto |
+|---|---|---|---|
+| 5 | Morcego de Sunga | 1 | 1/1. Esquivo. |
+| 5 | Banhista Pálido | 2 | 3/2 |
+| 4 | Salva-Mortes | 3 | 3/4 |
+| 2 | Conde do Quiosque | 5 | 5/5 |
+| 3 | Protetor Fator 5000 (equipamento) | 1 | +1/+2. |
+| 2 | Maré Vermelha (magia) | 3 | Cause 4 de dano a uma criatura. |
+
+## Rodada 5 (miniboss): decks de 24 cartas, com passiva
+
+**Silverpawn (26 de vida).** *Pata de Metal:* No fim do turno dele, causa 1 de dano à sua criatura com mais vida, ou a você se a sua mesa estiver vazia. *Bis:* uma vez por luta, no início do turno dele com metade da vida ou menos, chama dois Fãs Invasores 1/1.
+
+| Qtd. | Carta | Custo | Texto |
+|---|---|---|---|
+| 5 | Fã da Grade | 1 | 2/1 |
+| 5 | Urso Punk | 2 | 2/2 |
+| 4 | Polvo Baterista | 3 | 2/3. Ao entrar: cause 1 de dano a todas as criaturas inimigas. |
+| 3 | Ex-Baixista | 4 | 4/3. Investida. |
+| 3 | Distorção (magia) | 4 | Cause 2 de dano a todas as criaturas inimigas. |
+| 2 | Volume no 11 (campo) | 2 | Por 3 turnos: as criaturas do dono têm +1 de ataque. |
+| 2 | Voz na Sua Cabeça (maldição) | 2 | Maldição: -1 de ataque. No início do turno do dono, a criatura sofre 1 de dano. |
+
+## Rodada 6: decks de 27 cartas, com passiva
+
+A partir desta rodada, todo inimigo tem duas passivas.
+
+**Medusa de Ressaca (24 de vida).** *Quem Acendeu a Luz?:* A cada 2 turnos, ela tira os óculos. No seu turno seguinte, quem atacar vira pedra e não ataca no próximo, inclusive o seu herói. *Cobras no Cabelo:* Quem ataca a Medusa diretamente sofre 1 de dano, inclusive o seu herói.
+
+| Qtd. | Carta | Custo | Texto |
+|---|---|---|---|
+| 6 | Cobrinha Enjoada | 1 | 2/1. |
+| 5 | Convidado de Pedra | 2 | 2/4. |
+| 4 | Sátiro da Saideira | 3 | 4/3. |
+| 3 | Irmã Górgona | 4 | 4/5. |
+| 3 | Ciclope Porteiro | 5 | 6/6. |
+| 3 | Olhar Atravessado (magia) | 3 | Cause 4 de dano a uma criatura. |
+| 3 | Dor de Cabeça (maldição) | 2 | Maldição: -2 de ataque. |
+
+**Flautista Desafinado (24 de vida).** *Nota Errada:* A cada 2 turnos, sua criatura mais fraca passa para o lado dele, pode atacar e volta no fim do turno. Se a mesa dele estiver cheia, ela foge para a sua mão. *Praga de Ratos:* No fim do turno dele, se tiver menos de 2 criaturas, invoca um Rato Fã 1/1.
+
+| Qtd. | Carta | Custo | Texto |
+|---|---|---|---|
+| 6 | Rato de Coral | 1 | 2/1. |
+| 5 | Aldeão de Tampão | 2 | 1/4. |
+| 4 | Alaúde Rabugento | 3 | 3/3. |
+| 3 | Bobo da Corte | 4 | 4/4. Investida. |
+| 3 | Carroça da Turnê | 5 | 4/6. |
+| 3 | Solo Interminável (magia) | 3 | Cause 2 de dano a todas as criaturas inimigas. |
+| 3 | Bis que Ninguém Pediu (campo) | 2 | Por 2 turnos: as criaturas do dono têm +1 de ataque. |
+
+**Cavaleiro sem Cabeça (22 de vida).** *Sem Pé nem Cabeça:* A primeira criatura dele que morre em cada turno volta para a mão dele. *Pavio Curto:* Cada criatura dele que morre dá 1 de estresse. Com 4, ele perde a cabeça: causa 2 de dano a todas as suas criaturas e volta a zero.
+
+| Qtd. | Carta | Custo | Texto |
+|---|---|---|---|
+| 6 | Morcego de Abóbora | 1 | 2/1. |
+| 5 | Escudeiro Assombrado | 2 | 2/2. |
+| 4 | Cavalo das Trevas | 3 | 3/2. Investida. |
+| 3 | Carruagem Fantasma | 5 | 5/5. Atropelar. |
+| 3 | Abóbora Explosiva | 2 | 1/1. Ao morrer: cause 2 de dano a um inimigo aleatório. |
+| 3 | Machado Voador (magia) | 3 | Cause 4 de dano a uma criatura. |
+| 3 | Cabeça Emprestada (equipamento) | 1 | +2/+1. |
+
+**Regras que faltavam:** a cópia do Mímico mantém as habilidades da original, menos Ao entrar, e some ao morrer. Uma criatura devolvida à mão perde equipamento e melhorias; ficha devolvida some, e com a mão cheia a carta vai para o descarte.
+
 ---
 
 # 4. Problemas de equilíbrio e design
@@ -394,7 +489,7 @@ Tudo aqui foi decidido nas nossas conversas:
 
 # 6. Protótipo
 
-Documento aprovado e protótipo criado: as 3 classes, rodadas 1 a 3, no navegador. A run termina ao vencer a rodada 3, então cartas especiais, loja e rodadas seguintes ainda não aparecem.
+Documento aprovado e protótipo criado: as 3 classes, rodadas 1 a 6, no navegador. Depois do Silverpawn, na rodada 5, vêm a passiva de boss e a loja. A run termina ao vencer a rodada 6.
 
 Para as recompensas funcionarem, foi preciso criar cartas e passivas que não estavam na versão aprovada. **Todas são sugestões. [S40]** As cartas do deck inicial que pertencem a um arquétipo também podem aparecer nos pacotes.
 
@@ -462,18 +557,18 @@ Para as recompensas funcionarem, foi preciso criar cartas e passivas que não es
 |---|---|---|---|---|
 | Spam | Corrente da Vovó | Magia comum | 1 | Cause 2 de dano a uma criatura. Compre 1 carta. |
 | Spam | Anúncio Pop-up | Magia comum | 0 | Invoque um Pop-up 1/1. |
-| Spam | Responder a Todos | Magia comum | 2 | Cause 2 de dano a todas as criaturas inimigas. |
+| Spam | Responder a Todos | Magia comum | 3 | Cause 2 de dano a todas as criaturas inimigas. |
 | Spam | Newsletter Eterna | Magia de campo | 1 | Por 3 turnos: ao jogar uma magia, cause 1 de dano a um inimigo aleatório. |
 | Spam | Goblin do Marketing | Criatura | 2 | 2/3. Ao entrar: coloque um Script Pronto na sua mão. |
 | Bots | Chatbot Sarcástico | Criatura | 2 | 1/3. Ao jogar uma magia, recebe +1/+1. |
-| Bots | Drone Desgovernado | Criatura | 3 | 3/4. Ao jogar uma magia, cause 1 de dano a um inimigo aleatório. |
-| Bots | Impressora Possuída | Criatura | 3 | 3/4. Ao jogar sua primeira magia no turno, invoque uma Folha Amassada 1/1. |
-| Bots | Servidor do Porão | Criatura | 4 | 4/6. Sua primeira magia em cada turno custa 1 a menos. |
+| Bots | Drone Desgovernado | Criatura | 3 | 2/4. Ao jogar uma magia, cause 1 de dano a um inimigo aleatório. |
+| Bots | Impressora Possuída | Criatura | 3 | 2/4. Ao jogar sua primeira magia no turno, invoque uma Folha Amassada 1/1. |
+| Bots | Servidor do Porão | Criatura | 4 | 3/5. Sua primeira magia em cada turno custa 1 a menos. |
 | Bots | Atualização Forçada | Equipamento | 1 | +2/+2. |
 | Malware | Pendrive Achado no Chão | Equipamento | 1 | Maldição: no início do seu turno, a criatura sofre 2 de dano. |
 | Malware | Sequestro de Dados | Equipamento | 2 | Maldição: o ataque da criatura passa a ser 0. |
 | Malware | Tela Azul | Magia comum | 4 | Destrua uma criatura inimiga. |
-| Malware | Mineração Escondida | Magia de campo | 2 | Por 3 turnos: no início do seu turno, cause 1 de dano a todos os inimigos. |
+| Malware | Mineração Escondida | Magia de campo | 3 | Por 3 turnos: no início do seu turno, cause 1 de dano a todos os inimigos. |
 | Malware | Príncipe Golpista | Criatura | 3 | 3/4. Ao entrar: cause 2 de dano ao herói inimigo e recupere 2 de vida. |
 
 | Passiva | Texto |
@@ -483,7 +578,83 @@ Para as recompensas funcionarem, foi preciso criar cartas e passivas que não es
 | Backup na Nuvem | Comece cada luta com um Script Pronto a mais na mão. |
 | Antivírus Vencido | A primeira criatura que atacar você em cada turno causa 1 de dano a menos. |
 
-## O que a simulação mostrou
+## Passivas de boss
+
+Depois do Silverpawn, a oferta mistura estas com as passivas normais que você ainda não tem. Pelo menos 1 das 3 é de boss.
+
+| Passiva | Origem | Texto |
+|---|---|---|
+| Pata Reserva | Geral | A cada 2 turnos seus, no fim do turno, cause 1 de dano à criatura inimiga com mais vida, ou ao chefe se a mesa dele estiver vazia. |
+| Segunda Chance | Geral | Uma vez por luta, ao chegar a 0 de vida, volte com 1. |
+| Relógio Adiantado | Geral | Tenha 1 de mana a mais nos seus 2 primeiros turnos de cada luta. |
+| Leve Dois | Caçador | A primeira criatura que você joga em cada luta entra com uma cópia 1/1. |
+| Sem Descanso | Caçador | A primeira criatura de custo até 2 que você joga em cada turno tem Investida. |
+| Volta Amanhã | Caçador | A primeira criatura sua que morre em cada luta volta para a mão. Fichas não contam. |
+| Mão Dupla | Shinobi | Uma vez por luta, ao equipar uma arma do seu deck, seu herói pode atacar mais uma vez neste turno. |
+| Herança de Lâmina | Shinobi | Quando sua arma quebra, a próxima entra com +1 de ataque. |
+| Contra-ataque de Fumaça | Shinobi | Quando a Fumaça anula um dano, cause 1 de dano a um inimigo aleatório. |
+| Eco | Hacker | Uma vez por luta, sua primeira magia comum de custo até 2 faz efeito duas vezes. |
+| Superaquecimento | Hacker | Overclock também ativa na sua quarta magia do turno. |
+| Combo Infinito | Hacker | Ao jogar sua terceira magia no turno, compre 1 carta. |
+
+## Cartas especiais
+
+Uma entre três depois da rodada 3. Não aparecem nos pacotes, e só existe uma de cada por run.
+
+**Caçador**
+
+| Carta | Tipo | Custo | Atributos e texto |
+|---|---|---|---|
+| Dragão de Bolso | Criatura | 5 | 4/4. Esquivo. Ao entrar: cause 2 de dano a todas as criaturas inimigas. |
+| T. Rex de Coleira | Criatura | 6 | 9/9. Tributo 1. Atropelar. |
+| Fênix Teimosa | Criatura | 3 | 3/2. Investida. Ao morrer: volta para a sua mão. |
+| Cavalo de Troia | Criatura | 4 | 2/5. Ao morrer: invoque três Substitutos 1/1. |
+| Lich Colecionador | Criatura | 4 | 3/5. Uma vez por turno, quando outra criatura sua morre, compre 1 carta. |
+| Revoada | Magia comum | 3 | Encha sua mesa de Pombos 1/1 com Esquivo. |
+| Espada na Pedra | Equipamento | 2 | Investida. +4 de ataque. |
+| Botão Vermelho | Magia comum | 4 | Destrua todas as criaturas, inclusive as suas. |
+
+**Shinobi**
+
+| Carta | Tipo | Custo | Atributos e texto |
+|---|---|---|---|
+| Espada que Fala | Arma | 3 | 3 de ataque, 3 de durabilidade. Ganha +1 de ataque a cada golpe. |
+| Lâmina Laser | Arma | 5 | 6 de ataque, 2 de durabilidade. Atropelar. |
+| Tartaruga Centenária | Criatura | 3 | 1/7. Em campo: sua arma tem +1 de ataque. |
+| Raposa de Nove Caudas | Criatura | 5 | 5/4. Ao entrar: ganhe 3 de Fumaça. |
+| Dragão de Origami | Criatura | 4 | 4/3. Esquivo. Oferenda: sua arma recebe +4 de ataque. |
+| Chuva de Shurikens | Magia comum | 3 | Cause 2 de dano a todas as criaturas inimigas. Sua arma recebe +1 de ataque. |
+| Lua de Sangue | Magia de campo | 3 | Por 3 turnos: sua arma não perde durabilidade. |
+| Replay | Magia comum | 2 | Seu herói pode atacar mais uma vez neste turno. |
+
+**Hacker**
+
+| Carta | Tipo | Custo | Atributos e texto |
+|---|---|---|---|
+| Gato no Teclado | Criatura | 3 | 2/4. Ao jogar sua primeira magia no turno, coloque uma magia aleatória na sua mão. |
+| IA Apaixonada | Criatura | 5 | 4/6. Suas magias comuns causam +1 de dano. |
+| Nave-Mãe | Criatura | 6 | 5/7. Ao jogar uma magia, invoque uma Naveta 1/1. |
+| Modo Deus | Magia comum | 5 | Seu herói não sofre dano até o seu próximo turno. |
+| Satélite em Queda | Magia comum | 6 | Cause 8 de dano a um inimigo e 2 às outras criaturas inimigas. |
+| Voltar no Tempo | Magia comum | 3 | Devolva todas as criaturas à mão dos donos. |
+| Cheat de Mana | Magia comum | 0 | Receba 3 de mana neste turno. |
+| Bola de Cristal | Magia de campo | 2 | Por 3 turnos: no início do seu turno, compre 1 carta. |
+
+## O que a simulação mostrou nas rodadas 4 e 5
+
+300 runs por classe com o simulador novo, que planeja o turno e escolhe recompensas. As vitórias são de quem chegou àquela luta. A palavra final é de quem joga.
+
+| Inimigo | Caçador | Shinobi | Hacker |
+|---|---|---|---|
+| Mímico | 98% | 99% | 100% |
+| Disco Voador | 99% | 100% | 100% |
+| Vampiro de Praia | 95% | 99% | 96% |
+| Silverpawn | 76% | 83% | 95% |
+| **Vitória nas 5 rodadas** | 64% | 75% | 77% |
+
+Shinobi e Hacker tinham sido fortalecidos com base no simulador antigo, que jogava mal com eles. Oito cartas foram reduzidas em 24/12: Ferreira Aposentada, Sapo Burocrata, Drone de Café, Responder a Todos, Mineração Escondida, Servidor do Porão, Drone Desgovernado e Impressora Possuída.
+
+## O que a simulação mostrou nas rodadas 1 a 3
 
 Foram 200 runs com um jogador automático, que não joga como uma pessoa. Servem para comparar inimigos, não como taxa de vitória real.
 

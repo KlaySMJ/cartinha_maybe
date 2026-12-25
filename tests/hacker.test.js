@@ -22,8 +22,8 @@ test('hacker: deck de 10, 5 recompensas por arquétipo e 4 passivas', () => {
   const c = CLASSES.hacker;
   assert.equal(c.deck.length, 10);
   for (const id of c.deck) assert.ok(CARDS[id], id);
-  for (const a of Object.keys(c.archetypes)) assert.equal(Object.values(CARDS).filter(d => d.arch === a).length, 5, a);
-  assert.equal(Object.values(PASSIVES).filter(p => p.cls === 'hacker').length, 4);
+  for (const a of Object.keys(c.archetypes)) assert.equal(Object.values(CARDS).filter(d => d.arch === a).length, { malware: 7 }[a] ?? 6, a);
+  assert.equal(Object.values(PASSIVES).filter(p => p.cls === 'hacker' && !p.boss).length, 4);
   const run = newRun(3, 'hacker');
   assert.equal(makePacks(run).length, 3); assert.equal(new Set(makePassives(run)).size, 3);
 });

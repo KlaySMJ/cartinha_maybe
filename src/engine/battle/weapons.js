@@ -1,7 +1,7 @@
 // Armas, Oferenda e Fumaça. O estado existe nos dois lados, mas só o Shinobi usa armas por enquanto.
 import { PASSIVES } from '../../data/passives/index.js';
 import { resolveDeaths } from './deaths.js';
-import { countForPower, damageHero } from './effects.js';
+import { countForPower, ctx, damageHero, foeAttacked, soak } from './effects.js';
 import { emit } from './events.js';
 import { def, find, getAtk, other } from './queries.js';
 
@@ -19,7 +19,7 @@ const weaponKw = (w, kw) => w.kw.includes(kw) || !!def(w).kw?.includes(kw);
 const myTurn = (b, s) => !b.winner && b.phase === 'main' && b.active === s;
 export function canHeroAttack(b, s) {
   const w = b.sides[s].weapon;
-  return myTurn(b, s) && !!w && w.attacks > 0 && getWeaponAtk(b, s) > 0;
+  return myTurn(b, s) && !!w && w.attacks > 0 && !b.sides[s].heroStone && getWeaponAtk(b, s) > 0;
 }
 export function heroAttackTargets(b, s) {
   const side = b.sides[s], foe = other(s), list = b.sides[foe].board.map(c => c.uid);
@@ -39,7 +39,7 @@ export function equipWeapon(b, s, id, uid = b.nextUid++) {
   const side = b.sides[s], d = def({ id });
   dropWeapon(b, s);
   side.weapon = { uid, id, atk: d.atk, dur: d.dur, kw: [], attacks: side.heroAttacks };
-  for (const p of side.passives) PASSIVES[p].onEquip?.(side.weapon, d);
+  for (const p of side.passives) PASSIVES[p].onEquip?.(side.weapon, d, ctx(b, s));
   emit(b, 'weapon', { side: s }, `${side.name}: arma equipada, ${d.name} ${side.weapon.atk}/${side.weapon.dur}.`);
 }
 // Melhora a arma. Sem arma, a passiva da classe pode fornecer uma (a Kunai), que já recebe a melhoria.
@@ -67,15 +67,18 @@ export function heroAttack(b, target) {
   emit(b, 'attack', { uid: 'hero:' + s, target }, `${side.name}: ataque com ${name} em ${typeof target === 'string' ? b.sides[foe].name : def(find(b, target)).name}.`);
   if (typeof target === 'string') damageHero(b, foe, a);
   else {
-    const t = find(b, target), back = getAtk(b, t), excess = a - t.hp;
-    t.hp -= a;
-    emit(b, 'damage', { hits: [{ target, n: a }] });
+    const t = find(b, target), back = getAtk(b, t), dado = soak(b, t, a), excess = dado - t.hp;
+    t.hp -= dado;
+    if (dado) emit(b, 'damage', { hits: [{ target, n: dado }] });
     damageHero(b, s, back);
     if (excess > 0 && weaponKw(w, 'Atropelar')) damageHero(b, foe, excess);
   }
-  if (--w.dur <= 0) {
+  foeAttacked(b, s, 'hero:' + s, target);
+  if (def(w).growth) { w.atk += def(w).growth; emit(b, 'weapon', { side: s }, `${name}: +${def(w).growth} de ataque.`); }
+  if (!(side.field && def(side.field).keepsWeapon) && --w.dur <= 0) {
     dropWeapon(b, s);
     emit(b, 'weapon', { side: s }, `${name} quebrou.`);
+    for (const p of side.passives) PASSIVES[p].onBreak?.(ctx(b, s));
   }
   resolveDeaths(b);
 }
@@ -105,7 +108,11 @@ export function spendSmoke(b, s, n, text = `${b.sides[s].name}: ${n} de Fumaça 
   return real;
 }
 // Devolve true se uma carga de Fumaça anulou o dano por completo.
-export const smokeBlocks = (b, s) => spendSmoke(b, s, 1, `${b.sides[s].name}: a Fumaça anulou o dano.`) > 0;
+export function smokeBlocks(b, s) {
+  if (!spendSmoke(b, s, 1, `${b.sides[s].name}: a Fumaça anulou o dano.`)) return false;
+  for (const p of b.sides[s].passives) PASSIVES[p].onSmokeBlock?.(ctx(b, s));
+  return true;
+}
 
 // ---------- Turno ----------
 export function weaponTurnStart(side) {
@@ -119,5 +126,6 @@ export const weaponCtx = (b, s) => ({
   improve: up => improveWeapon(b, s, up),
   smoke: n => gainSmoke(b, s, n),
   spendSmoke: n => spendSmoke(b, s, n),
+  extraHeroAttack: () => { const side = b.sides[s]; side.heroAttacks++; if (side.weapon) side.weapon.attacks++; },
   shadowStep: () => { b.sides[s].stepped = true; },
 });

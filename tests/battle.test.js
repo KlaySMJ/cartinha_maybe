@@ -22,7 +22,7 @@ function setup({ hand = [], mine = [], foes = [], enemy = 'slime', passives = []
 test('decks têm o tamanho definido', () => {
   assert.equal(CLASSES.cacador.deck.length, 10);
   for (const e of Object.values(ENEMIES)) {
-    assert.equal(Object.values(e.deck).reduce((a, n) => a + n), 9 + e.round * 3);
+    assert.equal(Object.values(e.deck).reduce((a, n) => a + n), { 6: 30, 7: 34 }[e.round] ?? 9 + e.round * 3);
     for (const id of Object.keys(e.deck)) assert.ok(CARDS[id], id);
   }
 });
@@ -150,7 +150,7 @@ test('cartas nunca se perdem nem se duplicam durante lutas completas', () => {
     const b = B.createBattle({ deck: run.deck, enemyId, seed });
     B.mulligan(b, []);
     const count = s => { const x = b.sides[s]; const eq = [...b.sides.player.board, ...b.sides.enemy.board].filter(c => c.equip?.by === s).length;
-      return x.deck.length + [...x.hand, ...x.discard, ...x.board].filter(c => !CARDS[c.id].token).length + (x.field ? 1 : 0) + eq; };
+      return x.deck.length + [...x.hand, ...x.discard, ...x.board.filter(c => !c.home), ...b.sides[s === 'player' ? 'enemy' : 'player'].board.filter(c => c.home)].filter(c => !c.token && !CARDS[c.id].token).length + (x.field ? 1 : 0) + eq; };
     const total = { player: count('player'), enemy: count('enemy') };
     for (let i = 0; i < 80 && !b.winner; i++) {
       if (b.active === 'enemy') enemyTurn(b);

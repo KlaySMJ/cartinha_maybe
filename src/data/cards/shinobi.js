@@ -9,9 +9,9 @@ export const shinobi = {
 
   // Deck inicial
   aprendiz: criatura('Aprendiz do Clã', '🥋', 1, 2, 2, { arch: 'golpe', text: 'Oferenda: sua arma recebe +2 de ataque.', fine: 'Mensalidade do clã em atraso. Aceita pagar com serviço.', offer: { text: '+2 de ataque', use: g => g.improve({ atk: 2 }) } }),
-  ferreira: criatura('Ferreira Aposentada', '👵', 2, 2, 4, { arch: 'forja', weaponBonus: 1, text: 'Em campo: sua arma tem +1 de ataque. Oferenda: +1 de ataque e +1 de durabilidade.', fine: 'Aposentou-se três vezes. Voltou nas três.', offer: { text: '+1 de ataque e +1 de durabilidade', use: g => g.improve({ atk: 1, dur: 1 }) } }),
+  ferreira: criatura('Ferreira Aposentada', '👵', 2, 2, 3, { arch: 'forja', weaponBonus: 1, text: 'Em campo: sua arma tem +1 de ataque. Oferenda: +1 de ataque e +1 de durabilidade.', fine: 'Aposentou-se três vezes. Voltou nas três.', offer: { text: '+1 de ataque e +1 de durabilidade', use: g => g.improve({ atk: 1, dur: 1 }) } }),
   clone_malfeito: criatura('Clone Malfeito', '🫥', 2, 3, 2, { arch: 'sombras', text: 'Ao entrar: ganhe 1 Fumaça. Oferenda: sua arma recebe +2 de ataque.', fine: 'Era para ser idêntico. A técnica veio sem manual.', onEnter: g => g.smoke(1), offer: { text: '+2 de ataque', use: g => g.improve({ atk: 2 }) } }),
-  sapo_burocrata: criatura('Sapo Burocrata', '🐸', 3, 3, 5, { arch: 'forja', weaponBonus: 1, text: 'Em campo: sua arma tem +1 de ataque. Oferenda: +1 de ataque e Atropelar.', fine: 'Invocação sujeita a análise em até 5 dias úteis.', offer: { text: '+1 de ataque e Atropelar', use: g => g.improve({ atk: 1, kw: 'Atropelar' }) } }),
+  sapo_burocrata: criatura('Sapo Burocrata', '🐸', 3, 3, 4, { arch: 'forja', weaponBonus: 1, text: 'Em campo: sua arma tem +1 de ataque. Oferenda: +1 de ataque e Atropelar.', fine: 'Invocação sujeita a análise em até 5 dias úteis.', offer: { text: '+1 de ataque e Atropelar', use: g => g.improve({ atk: 1, kw: 'Atropelar' }) } }),
   espada_usada: arma('Espada de Segunda Mão', '⚔️', 2, 3, 3, { arch: 'forja', fine: 'Único dono. Ele não vai reclamar.' }),
   katana: arma('Katana da Família', '🗡️', 3, 4, 3, { arch: 'forja', fine: 'Passada de pai para filho, com 12 parcelas em aberto.' }),
   bomba_fumaca: magia('Bomba de Fumaça', '💣', 1, 'Ganhe 1 Fumaça. Sua arma recebe +1 de ataque.', { arch: 'sombras', fine: 'Não usar perto do detector de incêndio.', play: g => { g.smoke(1); g.improve({ atk: 1 }); } }),
@@ -37,4 +37,8 @@ export const shinobi = {
   sumico: magia('Sumiço Dramático', '💨', 2, 'Gaste toda a sua Fumaça. Cause 2 de dano ao herói inimigo para cada carga.', { arch: 'sombras', needsSmoke: true, fine: 'Saiu sem pagar a conta.', play: g => g.damage(g.foeHero, 2 * g.spendSmoke(3)) }),
   maquina_fumaca: campo('Máquina de Fumaça', '🌫️', 2, 'Por 3 turnos: no início do seu turno, ganhe 1 Fumaça.', { arch: 'sombras', turns: 3, fine: 'Alugada de uma banda de casamento.', onStart: g => g.smoke(1) }),
   adaga: arma('Adaga Discreta', '🗡️', 3, 3, 2, { arch: 'sombras', kw: ['Esquivo'], fine: 'Acompanha capinha de guarda-chuva.' }),
+
+  // Compra de cartas
+  espia: criatura('Espiã do Telhado', '🏮', 2, 2, 2, { arch: 'sombras', text: 'Ao entrar: gaste 1 Fumaça para comprar 2 cartas.', fine: 'Sabe de tudo. Só não sabe descer.', onEnter: g => { if (g.spendSmoke(1)) g.draw(2); } }),
+  manual: magia('Manual de Instruções', '📖', 1, 'Sua arma recebe +1 de durabilidade. Compre 1 carta.', { arch: 'forja', fine: 'Passo 1: não segurar por este lado.', play: g => { g.improve({ dur: 1 }); g.draw(1); } }),
 };

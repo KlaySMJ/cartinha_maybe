@@ -32,4 +32,9 @@ export const cacador = {
   cauboi: criatura('Caubói Perdido', '🤠', 4, 4, 3, { arch: 'ligeiros', kw: ['Investida', 'Atropelar'] }),
   cafe: magia('Café Duplo', '☕', 2, 'Uma criatura sua recebe +1 de ataque neste turno e um ataque extra.', { arch: 'ligeiros', target: ['aliada'], play: g => { g.temp(g.targets[0], 1); g.extraAttack(g.targets[0]); } }),
   bandeirada: campo('Bandeirada', '🏁', 2, 'Por 3 turnos: suas criaturas com Investida ou Esquivo têm +1 de ataque.', { arch: 'ligeiros', turns: 3, atkBonus: has => (has('Investida') || has('Esquivo') ? 1 : 0) }),
+
+  // Compra de cartas
+  vale: magia('Vale-Refeição', '🍱', 1, 'Destrua uma criatura sua. Compre 2 cartas.', { arch: 'descartaveis', target: ['aliada'], fine: 'Não aceito em tavernas, cavernas e em lugar nenhum.', play: g => { g.destroy(g.targets[0]); g.draw(2); } }),
+  olheiro: criatura('Olheiro de Talentos', '🔭', 3, 2, 4, { arch: 'brutamontes', text: 'Uma vez por turno, ao pagar um Tributo, compre 1 carta.', fine: 'Vê potencial em todo mundo. Principalmente nos outros.', onTribute: g => { if (g.once()) g.draw(1); } }),
+  carteiro: criatura('Carteiro Veloz', '📬', 2, 2, 2, { arch: 'ligeiros', kw: ['Esquivo'], text: 'Ao causar dano ao herói inimigo, compre 1 carta.', fine: 'Só para se o cachorro for maior que ele.', onHeroHit: g => g.draw(1) }),
 };

@@ -31,9 +31,10 @@ O reino se chama **Valdívida**, capital **Alvará**. Nele, magia é contrato: u
 | Rodada 1 | **Baixios de Alvará** | Porão da taverna, condomínio, esgoto real | Implementado |
 | Rodada 2 | **Arrabalde** | Salão de penhores goblin, cemitério, horta | Implementado |
 | Rodada 3 | **Ermos Registrados** | Brejo, ponte velha, bosque | Implementado |
-| Rodada 5 | **Estrada Real** | Arco dos Heróis, com o miniboss Heroína da Lenda | História aprovada, sem cartas |
+| Rodada 4 | A definir | Masmorra do Mímico, pasto do Disco Voador, praia do Vampiro | Implementado, com desenhos em SVG |
+| Rodada 5 | A definir | Palco do Silverpawn, que tomou o lugar da Heroína da Lenda como miniboss | Implementado, com desenhos em SVG |
 | Rodada 10 | **Cofre do Credor** | Montanha do tesouro, com o boss Dragão Credor | História aprovada, sem cartas |
-| Rodadas 4 e 6 a 9 | A definir | Inimigos ainda não existem no projeto | Só planejado |
+| Rodadas 6 a 9 | A definir | Inimigos ainda não existem no projeto | Só planejado |
 
 ## Tom
 

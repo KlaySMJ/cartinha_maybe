@@ -24,7 +24,7 @@ const round = b => { B.endTurn(b); b.sides.enemy.hand = []; B.endTurn(b); };
 test('classe tem deck de 10 e 5 cartas novas por arquétipo', () => {
   const deck = CLASSES.shinobi.deck;
   assert.equal(deck.length, 10);
-  for (const arch of Object.keys(CLASSES.shinobi.archetypes)) assert.equal(Object.keys(shinobi).filter(id => shinobi[id].arch === arch && !deck.includes(id)).length, 5, arch);
+  for (const arch of Object.keys(CLASSES.shinobi.archetypes)) assert.equal(Object.keys(shinobi).filter(id => shinobi[id].arch === arch && !deck.includes(id)).length, { golpe: 5 }[arch] ?? 6, arch);
   for (const id of Object.keys(shinobi)) assert.equal(CARDS[id], shinobi[id], 'id repetido em outro arquivo: ' + id);
   const run = newRun(4, 'shinobi');
   assert.equal(makePacks(run).length, 3);

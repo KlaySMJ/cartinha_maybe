@@ -1,11 +1,12 @@
 // Efeitos básicos e o contexto "g" usado por cartas, passivas e poderes.
+import { CARDS } from '../../data/cards/index.js';
 import { CLASSES } from '../../data/classes/index.js';
 import { PASSIVES } from '../../data/passives/index.js';
 import { FATIGUE_LIMIT, HAND_LIMIT, SLOTS } from '../../data/config.js';
-import { pick } from '../rng.js';
+import { pick, rand } from '../rng.js';
 import { finish, resolveDeaths } from './deaths.js';
 import { emit } from './events.js';
-import { def, find, openSlots, other } from './queries.js';
+import { def, find, getAtk, isToken, openSlots, other } from './queries.js';
 import { newCreature } from './state.js';
 import { smokeBlocks, weaponCtx } from './weapons.js';
 
@@ -21,14 +22,27 @@ export function enter(b, s, creature, slot) {
   b.sides[s].board.sort((x, y) => x.slot - y.slot);
   countForPower(b, s, 'criatura');
 }
+// Devolve o dano realmente sofrido (0 se foi anulado).
 export function damageHero(b, s, n) {
-  if (n <= 0 || smokeBlocks(b, s)) return;
-  b.sides[s].hp -= n;
+  if (n <= 0) return 0;
+  if (b.sides[s].immune) { emit(b, 'immune', { side: s }, `${b.sides[s].name}: o dano não teve efeito.`); return 0; }
+  if (smokeBlocks(b, s)) return 0;
+  b.sides[s].hp -= n; b.sides[s].turn.hurt = true;
   emit(b, 'damage', { hits: [{ target: 'hero:' + s, n }] });
+  return n;
 }
-export function damageMany(b, uids, n) {
+// Uma criatura do lado s feriu o herói inimigo.
+export function heroHit(b, s, n) { if (n > 0) for (const id of b.sides[s].passives) PASSIVES[id].onHeroHit?.(ctx(b, s), n); }
+// Bloqueio: anula o primeiro dano que a criatura sofreria. Devolve o dano que passa.
+export function soak(b, c, n) {
+  if (n <= 0 || !c.block) return n;
+  c.block = false;
+  emit(b, 'block', { target: c.uid }, `${def(c).name} bloqueou o dano.`);
+  return 0;
+}
+export function damageMany(b, uids, total) {
   const hits = [];
-  for (const u of uids) { const c = find(b, u); if (c) { c.hp -= n; hits.push({ target: u, n }); } }
+  for (const u of uids) { const c = find(b, u), n = c ? soak(b, c, total) : 0; if (c && n > 0) { c.hp -= n; hits.push({ target: u, n }); } }
   if (hits.length) emit(b, 'damage', { hits });
 }
 export function heal(b, s, n) {
@@ -60,6 +74,90 @@ export function summon(b, s, id, { card = null, near = null } = {}) {
   enter(b, s, newCreature(card, s), open.includes(near) ? near : autoSlot(b, s, open));
   emit(b, 'summon', { uid: card.uid }, `${def(card).name} entrou em campo (${side.name}).`);
   return true;
+}
+// Cópia 1/1 de uma criatura, com as mesmas habilidades. Conta como ficha.
+export function copyCreature(b, s, src) {
+  const open = openSlots(b, s);
+  if (!open.length) return;
+  const c = newCreature({ uid: b.nextUid++, id: src.id }, s);
+  c.atk = c.hp = c.maxHp = 1; c.token = true;
+  enter(b, s, c, autoSlot(b, s, open));
+  emit(b, 'summon', { uid: c.uid }, `${b.sides[s].name} copiou ${def(src).name}.`);
+}
+// Avisa o defensor de que foi atacado (criatura pelo uid, herói por 'hero:lado').
+export function foeAttacked(b, s, who, target) { for (const id of b.sides[other(s)].passives) PASSIVES[id].onFoeAttack?.(ctx(b, other(s)), who, target); }
+// Vira pedra: não ataca mais neste turno nem no próximo turno do dono.
+export function petrify(b, who) {
+  const hero = typeof who === 'string', x = hero ? b.sides[who.slice(5)] : find(b, who);
+  if (!x || (!hero && x.hp <= 0)) return;
+  if (hero) x.heroStone = 2; else x.stone = 2;
+  emit(b, 'petrify', { target: who }, `${hero ? x.name : def(x).name} virou pedra.`);
+}
+// Leva a criatura para o outro lado até o fim do turno. Ela continua sendo do dono (home).
+function cross(b, c, to, slot) {
+  const from = b.sides[c.owner];
+  from.board = from.board.filter(x => x !== c);
+  c.owner = to; c.slot = slot;
+  b.sides[to].board.push(c); b.sides[to].board.sort((x, y) => x.slot - y.slot);
+}
+export function lure(b, uid) {
+  const c = find(b, uid), to = c && other(c.owner), open = c && openSlots(b, to);
+  if (!c) return;
+  if (!open.length) { emit(b, 'banner', { text2: `${def(c).name} fugiu!` }); return bounce(b, uid); }
+  c.home = c.owner; c.homeSlot = c.slot;
+  cross(b, c, to, autoSlot(b, to, open));
+  c.sick = false; c.attacks = 1; c.stone = 0;
+  emit(b, 'cross', { uid, lured: true }, `${def(c).name} seguiu a flauta.`);
+}
+export function sendBack(b, uid) {
+  const c = find(b, uid), open = c && openSlots(b, c.home);
+  if (!c || c.hp <= 0) return;
+  if (!open.length) return bounce(b, uid);
+  cross(b, c, c.home, open.includes(c.homeSlot) ? c.homeSlot : open[0]);
+  c.home = null; c.attacks = 0;
+  emit(b, 'cross', { uid }, `${def(c).name} voltou.`);
+}
+// Devolve uma criatura à mão do dono. Fichas somem; com a mão cheia, a carta vai para o descarte.
+export function bounce(b, uid) {
+  const c = find(b, uid);
+  if (!c) return;
+  const side = b.sides[c.home || c.owner], onBoard = b.sides[c.owner];
+  removeEquip(b, c);
+  onBoard.board = onBoard.board.filter(x => x !== c);
+  if (!isToken(c)) (side.hand.length < HAND_LIMIT ? side.hand : side.discard).push({ uid: c.uid, id: c.id });
+  emit(b, 'bounce', { uid }, `${def(c).name} saiu de campo.`);
+}
+// ---------- Rodada 7 ----------
+// Magias de qualquer classe que funcionam sozinhas, sem arma, Fumaça ou escolha do jogador.
+export const FEITICOS = ['ping', 'shuriken', 'sobrecarga', 'corrente', 'responder', 'mutirao', 'clones_oferta', 'pico', 'telaazul'];
+// Lança de graça uma delas, em alvo aleatório. Conta como magia para as criaturas que reagem.
+export function castRandom(b, s) {
+  if (b.winner) return;
+  const foes = b.sides[other(s)].board.filter(c => c.hp > 0).map(c => c.uid), mine = b.sides[s].board.filter(c => c.hp > 0).map(c => c.uid);
+  const alvos = { inimigo: ['hero:' + other(s), ...foes], criatura: foes, inimiga: foes, aliada: mine };
+  const pode = FEITICOS.filter(id => { const d = CARDS[id]; return (d.target || []).every(t => alvos[t].length) && !(d.needsSpace && !openSlots(b, s).length) && !(id === 'responder' && !foes.length); });
+  const id = pick(b, pode), targets = (CARDS[id].target || []).map(t => pick(b, alvos[t]));
+  emit(b, 'cast', { side: s, id, targets }, `${b.sides[s].name} lançou ${CARDS[id].name}.`);
+  CARDS[id].play(ctx(b, s, { targets, spell: true }));
+  resolveDeaths(b);
+  for (const c of [...b.sides[s].board]) if (!b.winner && b.sides[s].board.includes(c)) def(c).onSpell?.(ctx(b, s, { self: c.uid }), CARDS[id]);
+  resolveDeaths(b);
+}
+// Flechas em alvos aleatórios, uma de cada vez.
+export function shoot(b, s, n, dano = 1) {
+  for (let i = 0; i < n && !b.winner; i++) {
+    const foe = other(s), t = pick(b, ['hero:' + foe, ...b.sides[foe].board.filter(c => c.hp > 0).map(c => c.uid)]);
+    emit(b, 'arrow', { side: s, target: t, big: dano > 1 });
+    if (typeof t === 'string') damageHero(b, foe, dano); else damageMany(b, [t], dano);
+    const c = typeof t === 'number' && find(b, t), matou = c && c.hp <= 0;
+    resolveDeaths(b);
+    if (matou && !b.winner) for (const id of b.sides[s].passives) PASSIVES[id].onArrowKill?.(ctx(b, s));
+  }
+}
+// Uma magia comum qualquer da classe, sem contar as especiais.
+function randomSpell(b) {
+  const { deck, archetypes } = CLASSES[b.cls];
+  return pick(b, Object.keys(CARDS).filter(id => CARDS[id].type === 'magia' && (deck.includes(id) || archetypes[CARDS[id].arch])));
 }
 // Põe na mão uma carta criada por efeito. Ela só existe nesta luta.
 export function give(b, s, id) {
@@ -97,13 +195,39 @@ export function clearField(b, s) {
 
 export function ctx(b, s, extra = {}) {
   const foe = other(s);
+  const plus = n => n + (extra.spell ? b.sides[s].board.reduce((t, c) => t + (def(c).spellPower || 0), 0) : 0);
   const g = {
-    self: null, targets: [], foeHero: 'hero:' + foe, side: b.sides[s], def,
+    self: null, targets: [], hero: 'hero:' + s, foeHero: 'hero:' + foe, side: b.sides[s], def,
     discount: n => { b.sides[s].discount = n; },
     mine: () => [...b.sides[s].board], theirs: () => [...b.sides[foe].board],
-    damage: (t, n) => (typeof t === 'string' ? damageHero(b, t.slice(5), n) : damageMany(b, [t], n)),
-    damageMany: (list, n) => damageMany(b, list, n),
+    damage: (t, n) => (typeof t === 'string' ? damageHero(b, t.slice(5), plus(n)) : damageMany(b, [t], plus(n))),
+    damageMany: (list, n) => damageMany(b, list, plus(n)),
     destroy: t => { const c = find(b, t); if (c) { c.doomed = true; resolveDeaths(b); } },
+    destroyMany: list => { for (const u of list) { const c = find(b, u); if (c) c.doomed = true; } resolveDeaths(b); },
+    atk: c => getAtk(b, c),
+    copy: c => copyCreature(b, s, c),
+    castRandom: () => castRandom(b, s), shoot: (n, dano) => shoot(b, s, n, dano),
+    foeDraw: n => draw(b, foe, n),
+    stealCopy: () => { const h = b.sides[foe].hand; if (h.length) give(b, s, pick(b, h).id); }, // copia uma carta da mão do outro lado
+    chance: () => rand(b) < .5,
+    petrify: t => petrify(b, t),
+    lure: t => lure(b, t),
+    sendBack: t => sendBack(b, t),
+    inDiscard: () => b.sides[s].discard.some(c => c.uid === g.self),
+    bounce: t => bounce(b, t),
+    announce: text => emit(b, 'banner', { text2: text }),
+    show: (type, data) => emit(b, type, data), // só animação, sem efeito nas regras
+    giveRandomSpell: () => give(b, s, randomSpell(b)),
+    // true só na primeira vez em cada turno para esta criatura
+    once: () => { const c = find(b, g.self); if (!c || c.used) return false; return (c.used = true); },
+    // tira do descarte a criatura que acabou de morrer e devolve à mão
+    recall: () => {
+      const side = b.sides[s], i = side.discard.findIndex(c => c.uid === g.self);
+      if (i < 0 || side.hand.length >= HAND_LIMIT) return;
+      side.hand.push(...side.discard.splice(i, 1));
+      if (side.lastDead === g.self) side.lastDead = null;
+      emit(b, 'draw', { side: s, uid: g.self }, `${def(side.hand.at(-1)).name} voltou para a mão.`);
+    },
     heal: n => heal(b, s, n), draw: n => draw(b, s, n), summon: id => summon(b, s, id, { near: extra.near }),
     give: id => give(b, s, id),
     buff: (t, a, h) => buff(b, t, a, h),
@@ -111,6 +235,7 @@ export function ctx(b, s, extra = {}) {
     temp: (t, a, kw) => { const c = find(b, t); if (c) { c.tempAtk += a; if (kw) c.tempKw.push(kw); emit(b, 'buff', { target: t, text2: `+${a}` }); } },
     extraAttack: t => { const c = find(b, t); if (c) c.attacks += 1; },
     randomFoe: () => pick(b, ['hero:' + foe, ...b.sides[foe].board.filter(c => c.hp > 0).map(c => c.uid)]),
+    randomFoeCreature: () => pick(b, b.sides[foe].board.filter(c => c.hp > 0).map(c => c.uid)),
     revive: () => {
       const side = b.sides[s], i = side.discard.findIndex(c => c.uid === side.lastDead);
       if (i >= 0 && side.board.length < SLOTS) { const [card] = side.discard.splice(i, 1); side.lastDead = null; summon(b, s, card.id, { card }); }

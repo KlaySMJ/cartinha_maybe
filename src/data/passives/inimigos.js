@@ -2,4 +2,47 @@ export const inimigos = {
   bruxa: { name: 'Praga', icon: '🤢', text: 'No fim do turno, se jogou uma magia, causa 1 de dano a você.', onTurnEnd: g => { if (g.side.spellsPlayed > 0) g.damage(g.foeHero, 1); } },
   troll: { name: 'Regeneração', icon: '💚', text: 'No início do turno, recupera 2 de vida se tiver uma criatura em campo.', onTurnStart: g => { if (g.mine().length) g.heal(2); } },
   alfa: { name: 'Instinto', icon: '🐾', text: 'A primeira criatura que joga em cada turno recebe Investida.', rushFirst: true, onPlayCreature: (g, c) => { if (g.side.creaturesPlayed === 0) c.kw.push('Investida'); } },
+  mimico: { name: 'Imitação', icon: '🧰', text: 'A primeira criatura que você joga em cada turno ganha uma cópia 1/1 do lado dele.', onFoeCreature: (g, c, first) => { if (first) g.copy(c); } },
+  disco: { name: 'Abdução', icon: '🛸', text: 'A cada 3 turnos dele, sua criatura com mais ataque volta para a sua mão.', onTurnStart: g => {
+    const alvo = g.theirs().sort((x, y) => g.atk(y) - g.atk(x) || y.hp - x.hp)[0];
+    if (g.side.turns % 3 === 0 && alvo) { g.announce('Abdução!'); g.bounce(alvo.uid); }
+  } },
+  vampiro: { name: 'Bronzeado de Sangue', icon: '🧛', text: 'Quando uma criatura dele causa dano a você, ele recupera a mesma quantidade de vida.', onHeroHit: (g, n) => g.heal(n) },
+  silverpawn: { name: 'Pata de Metal', icon: '🦾', text: 'No fim do turno dele, causa 1 de dano à sua criatura com mais vida, ou a você se a sua mesa estiver vazia. Bis: uma vez por luta, com metade da vida ou menos, ele chama dois Fãs Invasores 1/1.',
+    onTurnStart: g => {
+      if (g.side.encore || g.side.hp > g.side.maxHp / 2) return;
+      g.side.encore = true; g.show('encore');
+      g.summon('fa_ficha'); g.summon('fa_ficha');
+    },
+    onTurnEnd: g => {
+      const alvo = g.theirs().sort((x, y) => y.hp - x.hp)[0], alvoId = alvo ? alvo.uid : g.foeHero;
+      g.show('paw', { target: alvoId });
+      g.damage(alvoId, 1);
+    } },
+  // Medusa: olhar ligado (side.glare) vale durante o turno seguinte do jogador.
+  medusa: { name: 'Quem Acendeu a Luz?', icon: '🕶️', text: 'A cada 2 turnos, ela tira os óculos. No seu turno seguinte, quem atacar vira pedra e não ataca no próximo, inclusive o seu herói.',
+    onTurnStart: g => { if (g.side.turns % 2 === 0) { g.side.glare = true; g.show('glare', { on: true }); } },
+    onFoeTurnEnd: g => { if (g.side.glare) { g.side.glare = false; g.show('glare', { on: false }); } },
+    onFoeAttack: (g, who) => { if (g.side.glare) g.petrify(who); } },
+  cobras: { name: 'Cobras no Cabelo', icon: '🐍', text: 'Quem ataca a Medusa diretamente sofre 1 de dano, inclusive o seu herói.', onFoeAttack: (g, who, target) => { if (target === g.hero) g.damage(who, 1); } },
+  flautista: { name: 'Nota Errada', icon: '🪈', text: 'A cada 2 turnos, sua criatura mais fraca passa para o lado dele, pode atacar e volta no fim do turno. Se a mesa dele estiver cheia, ela foge para a sua mão.',
+    onTurnStart: g => {
+      const alvo = g.theirs().sort((x, y) => g.atk(x) - g.atk(y) || x.hp - y.hp)[0];
+      if (g.side.turns % 2 === 0 && alvo) g.lure(alvo.uid);
+    },
+    onTurnEnd: g => { for (const c of g.mine().filter(c => c.home)) g.sendBack(c.uid); } },
+  praga: { name: 'Praga de Ratos', icon: '🐀', text: 'No fim do turno dele, se tiver menos de 2 criaturas, invoca um Rato Fã 1/1.', onTurnEnd: g => { if (g.mine().length < 2) g.summon('rato_fa'); } },
+  semcabeca: { name: 'Sem Pé nem Cabeça', icon: '🎃', text: 'A primeira criatura dele que morre em cada turno volta para a mão dele.', onDeath: g => { if (!g.side.turn.semcabeca && g.inDiscard()) { g.side.turn.semcabeca = true; g.recall(); } } },
+  // Rodada 7
+  brilho: { name: 'Brilho Próprio', icon: '✨', text: 'A primeira criatura que ele joga em cada turno bloqueia o primeiro dano que sofrer.', onPlayCreature: (g, c) => { if (g.side.creaturesPlayed === 0) c.block = true; } },
+  olhempramim: { name: 'Olhem pra Mim!', icon: '🪞', text: 'Se ele não sofrer dano no seu turno, causa 3 de dano a você. Não vale no seu primeiro turno.', wantsAttention: 3, onFoeTurnEnd: g => { if (g.side.turns > 0 && !g.side.turn.hurt) { g.show('vain'); g.damage(g.foeHero, 3); } } },
+  qualera: { name: 'Qual Era Mesmo?', icon: '🎩', text: 'A partir do segundo turno dela, lança de graça uma magia aleatória de qualquer classe por turno, em um alvo aleatório.', onTurnStart: g => { if (g.side.turns > 1) g.castRandom(); } },
+  asduas: { name: 'Na Dúvida, as Duas', icon: '🪄', text: 'Com metade da vida ou menos, lança duas magias por turno.', onTurnStart: g => { if (g.side.hp <= g.side.maxHp / 2) g.castRandom(); } },
+  atira: { name: 'Atira Primeiro', icon: '🏹', text: 'A partir do segundo turno dela, dispara 3 flechas de 1 de dano por turno em alvos aleatórios entre você e suas criaturas.', onTurnStart: g => { if (g.side.turns > 1) g.shoot(3 + g.mine().reduce((n, c) => n + (g.def(c).arrows || 0), 0)); } },
+  acertei: { name: 'Acertei?', icon: '🎯', text: 'Na primeira vez em cada turno que uma flecha mata uma criatura, dispara outra de 3 de dano em um alvo aleatório.', onArrowKill: g => { if (g.side.turn.acertei) return; g.side.turn.acertei = true; g.announce('Acertei?'); g.shoot(1, 3); } },
+  pavio: { name: 'Pavio Curto', icon: '😤', text: 'Cada criatura dele que morre dá 1 de estresse. Com 4, ele perde a cabeça: causa 2 de dano a todas as suas criaturas e volta a zero.', stressMax: 4, onDeath: g => {
+    g.side.stress++;
+    if (g.side.stress < 4) return g.show('stress');
+    g.side.stress = 0; g.show('boom'); g.damageMany(g.theirs().map(c => c.uid), 2);
+  } },
 };

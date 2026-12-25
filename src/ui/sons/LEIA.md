@@ -18,4 +18,10 @@ Coloque aqui os sons em `.mp3` com estes nomes e rode `npm run montar`.
 | `grampo` | Bônus ou redução em criatura |
 | `maquina` | Magia; tela de pagamento |
 | `lampada` | Derrota |
-| `escritorio` | Fundo, em repetição |
+| `musica` | Trilha de fundo, em repetição |
+| `escritorio` | Fundo antigo, usado só enquanto não houver `musica` |
+| `inv_...` | Voz de cada criatura ao entrar; a lista está em `src/ui/invocacoes.js` |
+| `pata` | Pata de Metal do Silverpawn |
+| `bis` | Silverpawn com metade da vida |
+
+O silêncio no começo e a diferença de volume entre os arquivos são corrigidos pelo jogo.

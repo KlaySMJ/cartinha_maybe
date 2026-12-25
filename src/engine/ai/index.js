@@ -3,7 +3,8 @@ import { act, attackTargets, canAttack, def, find, getAtk, getCost, hasKw, other
 import { PASSIVES } from '../../data/passives/index.js';
 import { SLOTS } from '../../data/config.js';
 
-export const value = (b, c) => getAtk(b, c) + c.hp + (def(c).kw?.length || 0) + (def(c).onDeath ? 1 : 0);
+export const value = (b, c) => getAtk(b, c) + c.hp + (def(c).kw?.length || 0) + (def(c).onDeath ? 1 : 0) + (c.block ? 2 : 0);
+const keep = (b, c) => (c.home ? 0 : value(b, c)); // criatura do outro lado: pode ser gasta à vontade
 const cardValue = d => d.atk + d.hp + (d.kw?.length || 0);
 
 function bestAttack(b, s) {
@@ -21,8 +22,9 @@ function bestAttack(b, s) {
       const t = find(b, target), kills = a >= t.hp, dies = getAtk(b, t) >= c.hp;
       const together = ready.reduce((n, x) => n + getAtk(b, x), 0) >= t.hp;
       if (kills && !dies) score = 10 + value(b, t);
-      else if (kills) score = value(b, t) - value(b, c) + 3;
+      else if (kills) score = value(b, t) - keep(b, c) + 3;
       else if (!dies) score = 1;
+      else if (c.home) score = 1;
       else score = together && value(b, t) > value(b, c) ? 2 : -1;
       if (hasKw(b, c, 'Atropelar')) score += Math.max(0, a - t.hp);
     }
@@ -34,9 +36,11 @@ function bestAttack(b, s) {
 function removalAction(b, s, playable) {
   const foes = [...b.sides[other(s)].board].sort((x, y) => value(b, y) - value(b, x));
   if (!foes.length) return null;
+  const bom = d => foes.length >= 2 || foes.some(c => c.hp <= d.dmg && value(b, c) >= 4); // vale gastar dano em área?
   for (const card of playable) {
     const d = def(card);
     let t = null;
+    if (d.ai === 'varrer' && bom(d)) return { t: 'play', uid: card.uid };
     if (d.ai === 'remover') t = foes.find(c => c.hp <= d.dmg && value(b, c) >= 4) || foes.find(c => value(b, c) >= 7);
     if (d.ai === 'maldicao') t = foes.filter(c => !c.equip || (def(c.equip).atk || 0) > 0).sort((x, y) => getAtk(b, y) - getAtk(b, x)).find(c => getAtk(b, c) >= (d.setAtk !== undefined ? 3 : 2));
     if (t) return { t: 'play', uid: card.uid, targets: [t.uid] };
@@ -78,7 +82,7 @@ export function enemyAction(b) {
   if (rushed) return rushed;
 
   if (by('grito') && ready.length) return { t: 'play', uid: by('grito').uid };
-  const holder = side.board.filter(c => !c.equip || (def(c.equip).atk || 0) < 0).sort((x, y) => y.hp - x.hp)[0];
+  const holder = side.board.filter(c => !c.home).filter(c => !c.equip || (def(c.equip).atk || 0) < 0).sort((x, y) => y.hp - x.hp)[0];
   if (by('equipar') && holder) return { t: 'play', uid: by('equipar').uid, targets: [holder.uid] };
 
   const hit = bestAttack(b, s);
@@ -87,6 +91,12 @@ export function enemyAction(b) {
   const creature = creatureAction(b, s, creatures);
   const extra = by('invocar') || (!side.field && by('campo'));
   if (extra && (!creature || (def(extra).ai === 'invocar' && side.board.length <= SLOTS - 2 && def(extra).cost >= def(side.hand.find(c => c.uid === creature.uid)).cost))) return { t: 'play', uid: extra.uid };
+  // Compra quando a mão está curta e não atrapalha a jogada do turno. Perto do fim do baralho, para de comprar.
+  const custo = c => (c ? getCost(b, s, side.hand.find(x => x.uid === c.uid)) : 0);
+  const compra = by('comprar');
+  if (compra && side.hand.length <= 5 && side.deck.length > 6 && (!creature || side.board.length >= 2 || side.mana >= custo(creature) + custo(compra))) return { t: 'play', uid: compra.uid };
+  const solta = by('sempre');
+  if (solta && (!creature || side.board.length >= 2 || side.mana >= custo(creature) + custo(solta))) return { t: 'play', uid: solta.uid };
   return creature || { t: 'end' };
 }
 

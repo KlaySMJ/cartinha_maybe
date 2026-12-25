@@ -1,0 +1,106 @@
+# Guild for Hire: plano das próximas etapas
+
+Registro da conversa de 24/12/2026. A rodada 6, as passivas de boss e a loja já estão no jogo. O resto ainda não. Os números são ponto de partida para o simulador.
+
+**Como ler:** *Decidido* veio de você. *Proposta* espera a sua resposta.
+
+## Decidido
+
+- Ordem: decks desbloqueáveis; passiva, loja e rodada 6; depois rodadas 7 a 10.
+- Os inimigos são decididos aos poucos, uma rodada por vez. Agora, só os 3 da rodada 6.
+- A passiva depois do Silverpawn recompensa mais que a da rodada 2, porque ele é um boss. A primeira versão ficou forte demais.
+- O protótipo usa os desenhos atuais até todas as artes ficarem prontas.
+- O mundo e os inimigos são de fantasia medieval. Quem vem de fora são os heróis e os aliados. Paródias como o Silverpawn são bem-vindas nos bosses.
+- O Hacker terá um boss próprio na rodada 5, porque vence o Silverpawn quase sempre (94% no simulador). A ideia ainda não apareceu; por enquanto ele enfrenta o Silverpawn.
+
+## Em aberto
+
+- A vida volta cheia a cada luta (como hoje) ou o dano passa para a próxima? Sem resposta, segue como hoje.
+- O boss da rodada 10 continua sendo o Dragão Credor?
+- Dificuldade das rodadas 1 a 5: você vence sempre com o Caçador, e apertado. Shinobi e Hacker foram reduzidos em 24/12 e esperam o seu teste. Simulador: 64% de runs completas com o Caçador, 75% com o Shinobi e 77% com o Hacker. A meta das regras é cerca de 72%.
+- Fênix Teimosa parece forte demais: é a recompensa que mais ajuda o Caçador, com folga. Botão Vermelho, Espada na Pedra, Cheat de Mana e Lua de Sangue parecem fracas.
+
+## Proposta: decks desbloqueáveis
+
+| Classe | Deck | Conquista | Cartas |
+|---|---|---|---|
+| Caçador | Peso-Pesado | Tributar 15 criaturas, somando as runs | 2 Goblin Estagiário, 2 Escudeiro de Aluguel, 2 Ogro da Mudança, Figurante, Minotauro Personal, Mutirão, Horário de Pico |
+| Shinobi | Fantasma | Anular 10 danos com Fumaça, somando as runs | 2 Gato das Sombras, 2 Clone Malfeito, 2 Adaga Discreta, Assassina de Agenda Cheia, Bomba de Fumaça, Sumiço Dramático, Máquina de Fumaça |
+| Hacker | Vírus | Jogar 6 magias em um só turno | 2 Pendrive Achado no Chão, 2 Ping, 2 Robô Aspirador, Sequestro de Dados, Mineração Escondida, Príncipe Golpista, Corrente da Vovó |
+
+## Decidido: passivas de boss
+
+Aprovadas em 24/12. Depois do Silverpawn, elas são sorteadas junto com as passivas normais que você ainda não tem, para a oferta variar.
+
+Pelo menos 1 das 3 opções é sempre de boss.
+
+| Passiva | Origem | Texto |
+|---|---|---|
+| Pata Reserva | Geral | A cada 2 turnos seus, no fim do turno, cause 1 de dano à criatura inimiga com mais vida, ou ao chefe se a mesa dele estiver vazia. |
+| Segunda Chance | Geral | Uma vez por luta, ao chegar a 0, volte com 1 de vida. |
+| Relógio Adiantado | Geral | Tenha 1 de mana a mais nos seus 2 primeiros turnos. |
+| Leve Dois | Caçador | A primeira criatura que você joga em cada luta entra com uma cópia 1/1. |
+| Sem Descanso | Caçador | A primeira criatura de custo até 2 que você joga em cada turno tem Investida. |
+| Volta Amanhã | Caçador | A primeira criatura sua que morre em cada luta volta para a mão. |
+| Mão Dupla | Shinobi | Uma vez por luta, ao equipar uma arma, seu herói pode atacar mais uma vez no turno. |
+| Herança de Lâmina | Shinobi | Quando sua arma quebra, a próxima entra com +1 de ataque. |
+| Contra-ataque de Fumaça | Shinobi | Quando a Fumaça anula um dano, cause 1 a um inimigo aleatório. |
+| Eco | Hacker | Uma vez por luta, sua primeira magia comum de custo até 2 faz efeito duas vezes. |
+| Superaquecimento | Hacker | Overclock também ativa na sua quarta magia do turno. |
+| Combo Infinito | Hacker | Ao jogar a terceira magia no turno, compre 1 carta. |
+
+A primeira versão, recusada por ser forte demais, tinha os mesmos nomes com efeito em todo turno.
+
+## Feito: loja
+
+3 pontos. Cada um remove uma carta ou adiciona uma aleatória da classe, às cegas. *Proposta ainda sem resposta:* por 2 pontos, ver 3 cartas e escolher 1.
+
+## Feito: rodada 6
+
+Medusa de Ressaca, Flautista Desafinado e Cavaleiro sem Cabeça (agora estressado). Pombo e Sereia saíram. Cartas e números em `docs/regras.md`.
+
+Regra nova: da rodada 6 em diante, todo inimigo tem duas passivas. A receita dos inimigos é uma lenda clássica com um problema bem humano.
+
+Vitórias no simulador, para quem chega lá (meta: cerca de 85%):
+
+| Inimigo | Caçador | Shinobi | Hacker |
+|---|---|---|---|
+| Medusa de Ressaca | 97% | 76% | 97% |
+| Flautista Desafinado | 84% | 77% | 97% |
+| Cavaleiro sem Cabeça | 89% | 83% | 89% |
+
+A Medusa ainda está fácil para Caçador e Hacker. Deixá-la mais forte derruba o Shinobi, que ataca com o próprio herói.
+
+## Proposta: metas de dificuldade
+
+Vitórias entre quem chega à rodada. As rodadas 1 a 5 serão apertadas depois, uma mudança por vez.
+
+| Rodada | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Meta | 97% | 95% | 90% | 88% | 80% | 85% | 83% | 80% | 78% | 65% |
+
+## Ideias para depois
+
+| Rodada | Inimigo | Passiva |
+|---|---|---|
+| 7 | Mago da Roleta | Sorteia um efeito no início de cada turno. |
+| 7 | Kraken de Aquário | A cada 2 turnos, invoca um Tentáculo. |
+| 8 | Morte de Férias | No fim do turno dela, toda criatura com 1 de vida morre, dos dois lados. |
+| 8 | Gato de Sete Vidas | Na primeira vez que chegaria a 0, volta com 7 de vida. |
+| 8 | Robô de Sucata | A cada turno, a criatura mais forte dele ganha +1/+1. |
+| 9 | Seu Reflexo | Usa o deck inicial e a passiva da sua classe, com mais vida. |
+| 9 | Zumbi Influencer | A primeira criatura sua que morre em cada turno passa para o lado dele, 1/1. |
+| 9 | O Narrador | A cada 3 turnos, anuncia uma regra nova que vale para os dois. |
+| 10 | Dragão Credor | Cada carta que você joga põe uma moeda no tesouro. Com 6, ele leva sua criatura mais forte. Com metade da vida, põe duas Pilhas de Ouro 0/4 em campo. |
+
+A Capivara Suprema (se você não atacar, ela também não ataca) ficou de reserva.
+
+## Feito: rodada 7 e compra de cartas (24/12)
+
+- **Paladino Vaidoso** (24 de vida): Brilho Próprio e Olhem pra Mim!. A segunda não vale no primeiro turno do jogador.
+- **Feiticeira Indecisa** (20): Qual Era Mesmo? e Na Dúvida, as Duas. Começa no segundo turno dela.
+- **Arqueira Míope** (20): Atira Primeiro e Acertei?. Começa no segundo turno dela.
+- Baralhos inimigos: 30 cartas na rodada 6 e 34 na 7. Cada inimigo dessas rodadas tem cartas de compra.
+- Nove cartas de compra para o jogador: quatro do Hacker, três do Caçador e duas do Shinobi.
+- Compêndio no menu. As cartas inimigas só aparecem com DEBUG ligado.
+- Simulador, 100 lutas por classe (Caçador, Shinobi, Hacker): Paladino 72/60/84%, Feiticeira 66/82/87%, Arqueira 63/70/85%.

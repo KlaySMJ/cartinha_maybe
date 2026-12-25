@@ -2,7 +2,7 @@
 import { PASSIVES } from '../../data/passives/index.js';
 import { ctx, removeEquip } from './effects.js';
 import { emit } from './events.js';
-import { def, other } from './queries.js';
+import { def, isToken, other } from './queries.js';
 
 export function resolveDeaths(b) {
   while (!b.winner) {
@@ -13,25 +13,31 @@ export function resolveDeaths(b) {
     const equips = new Map(dead.map(c => [c, c.equip]));
     for (const c of dead) {
       removeEquip(b, c);
-      if (!def(c).token) { b.sides[c.owner].discard.push({ uid: c.uid, id: c.id }); b.sides[c.owner].lastDead = c.uid; }
+      if (!isToken(c)) { const dono = b.sides[c.home || c.owner]; dono.discard.push({ uid: c.uid, id: c.id }); dono.lastDead = c.uid; }
     }
     for (const c of dead) {
-      const side = b.sides[c.owner], eq = equips.get(c);
+      const s = c.home || c.owner, side = b.sides[s], eq = equips.get(c);
       if (!side.diedThisTurn) {
         side.diedThisTurn = true;
-        for (const id of side.passives) PASSIVES[id].onFirstDeath?.(ctx(b, c.owner));
+        for (const id of side.passives) PASSIVES[id].onFirstDeath?.(ctx(b, s));
       }
-      if (c.sacrificed) def(c).offer?.use(ctx(b, c.owner, { self: c.uid }));
-      def(c).onDeath?.(ctx(b, c.owner, { self: c.uid, near: c.slot }));
-      if (eq) def(eq).onDeath?.(ctx(b, c.owner, { self: c.uid, near: c.slot }));
-      for (const ally of [...side.board]) if (!dead.includes(ally)) def(ally).onAllyDeath?.(ctx(b, c.owner, { self: ally.uid }));
-      if (side.field) def(side.field).onAllyDeath?.(ctx(b, c.owner));
+      for (const id of side.passives) PASSIVES[id].onDeath?.(ctx(b, s, { self: c.uid }), c);
+      if (c.sacrificed) def(c).offer?.use(ctx(b, s, { self: c.uid }));
+      def(c).onDeath?.(ctx(b, s, { self: c.uid, near: c.slot }));
+      if (eq) def(eq).onDeath?.(ctx(b, s, { self: c.uid, near: c.slot }));
+      for (const ally of [...side.board]) if (!dead.includes(ally)) def(ally).onAllyDeath?.(ctx(b, s, { self: ally.uid }));
+      if (side.field) def(side.field).onAllyDeath?.(ctx(b, s));
     }
   }
   checkEnd(b);
 }
 export function checkEnd(b) {
   if (b.winner) return;
+  const p = b.sides.player, life = p.passives.map(id => PASSIVES[id].secondLife).find(Boolean);
+  if (p.hp <= 0 && life && !p.once.secondLife) {
+    p.once.secondLife = true; p.hp = life;
+    emit(b, 'banner', { text2: 'Segunda chance!', side: 'player' }, `Você: voltou com ${life} de vida.`);
+  }
   if (b.sides.player.hp <= 0) finish(b, 'enemy', 'vida'); // empate também é derrota
   else if (b.sides.enemy.hp <= 0) finish(b, 'player', 'vida');
 }

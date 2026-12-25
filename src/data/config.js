@@ -9,7 +9,12 @@ export const MAX_MANA = 7;
 export const ENEMY_EXTRA_MANA = 1; // o inimigo compensa jogar em segundo: começa com 2 e chega a 7 um turno antes
 export const FATIGUE_LIMIT = 5;
 
-export const LAST_ROUND = 3; // 10 na versão completa
+export const LAST_ROUND = 7; // 10 na versão completa
 export const MIN_DECK = 8;
 export const PASSIVE_ROUNDS = [2, 5];
+export const SPECIAL_ROUNDS = [3, 6];
+export const BOSS_ROUNDS = [5]; // depois delas: passivas de boss na oferta e loja
+export const SHOP_POINTS = 3;
 export const packSize = round => (round <= 4 ? 3 : 2);
+
+export const DEBUG = true; // botão "Testar luta" no menu; troque para false na versão final

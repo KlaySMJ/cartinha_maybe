@@ -16,7 +16,7 @@ function makeSide(b, id, name, baseHp, ids, passives) {
   return {
     id, name, hp, maxHp: hp, mana: 0, maxMana: 0, turns: 0, fatigue: 0,
     hand: deck.splice(0, START_HAND + sum('extraCards')), deck, board: [], discard: [], field: null, passives: [...passives],
-    discount: 0, spellDiscount: 0, copyNext: false, guardUsed: false, nextBuff: null, reserved: null, diedThisTurn: false,
+    discount: 0, spellDiscount: 0, copyNext: false, immune: false, encore: false, once: {}, turn: {}, glare: false, stress: 0, heroStone: 0, guardUsed: false, nextBuff: null, reserved: null, diedThisTurn: false,
     cardsPlayed: 0, creaturesPlayed: 0, spellsPlayed: 0, lastDead: null, power: null,
     ...weaponState(),
   };
@@ -27,7 +27,7 @@ export function createBattle({ deck, enemyId, passives = [], cls = 'cacador', se
   const e = ENEMIES[enemyId];
   const enemyDeck = Object.entries(e.deck).flatMap(([id, n]) => Array(n).fill(id));
   b.sides.player = makeSide(b, 'player', 'Você', playerHp(e.round), deck, [CLASSES[cls].passive, ...passives]);
-  b.sides.enemy = makeSide(b, 'enemy', e.name, e.hp, enemyDeck, e.passive ? [e.passive] : []);
+  b.sides.enemy = makeSide(b, 'enemy', e.name, e.hp, enemyDeck, e.passives || (e.passive ? [e.passive] : []));
   b.sides.enemy.maxMana = ENEMY_EXTRA_MANA;
   b.sides.player.power = { progress: 0, cooldown: 0 };
   return b;

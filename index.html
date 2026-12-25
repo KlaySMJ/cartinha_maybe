@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, viewport-fit=cover">
   <title>Guild for Hire</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎯</text></svg>">
   <link rel="stylesheet" href="dist/jogo-estilo.css">
@@ -25,7 +25,7 @@
 <div id="rivaldeck" style="left:360px;top:-6px;width:80px;height:100px;z-index:49" class="rot"></div>
 <button id="rival" aria-label="Chefe inimigo"><div class="figc"></div><div class="vida"><svg><use href="#s-cera"/></svg><div class="num"></div></div></button><div id="rplaca" class="placa"></div>
 <div id="rmana" class="barra mini" style="left:1196px;top:132px;z-index:52"></div>
-<button id="eu" class="ret" aria-label="Seu herói" style="left:166px;top:684px"><div class="aro"></div><div class="plaq"></div><div class="vida"><svg><use href="#s-cera"/></svg><div class="num"></div></div></button>
+<button id="eu" aria-label="Seu herói"><div class="figh"></div><div class="pau"></div><div class="plaq"></div><div class="vida"><svg><use href="#s-cera"/></svg><div class="num"></div></div></button>
 <button id="poder" aria-label="Poder heroico"><svg viewBox="0 0 104 104"><circle cx="52" cy="52" r="45" class="o" fill="#2f2a55"/><circle cx="52" cy="52" r="40" fill="none" stroke="#1a1020" stroke-width="8"/><circle class="anel" cx="52" cy="52" r="40" fill="none" stroke="#f4be3f" stroke-width="7" stroke-dasharray="251.3" transform="rotate(-90 52 52)"/><g class="ic"></g></svg></button>
 <div id="mana" class="barra" style="left:92px;top:984px;z-index:52"></div>
 <button id="sineta" aria-label="Encerrar turno"><svg viewBox="0 0 190 165"><circle class="halo" cx="95" cy="95" r="88" fill="#f4be3f44"/><path class="o" fill="#7a4636" d="M22 132c45-8 100-9 146 0l5 24c-50 7-105 7-156 0z"/><path fill="#a8673c" d="M28 136c42-6 92-7 134-1l1 7c-45-5-92-4-136 1z"/><g class="campa"><path class="o" fill="#e0a63a" d="M34 126c0-45 24-74 61-75 38 0 61 30 62 74-41 7-82 7-123 1z"/><path fill="#b57a26" d="M157 125c-41 7-82 7-122 1 60-1 95-22 98-60 16 14 24 35 24 59z"/><path d="M52 104c4-18 13-29 27-35" fill="none" stroke="#ffe6a3" stroke-width="8" stroke-linecap="round"/><path class="o" fill="#e8503a" d="M83 50c-2-8-1-14 1-19 8-3 15-3 22 0 3 6 3 12 1 19z"/></g></svg><span class="plaq2">Encerrar turno</span></button>
@@ -37,6 +37,7 @@
 <div id="mao"></div>
 <div id="tip" class="dicaobj"></div>
 <div id="insp" role="dialog" aria-label="Inspeção de carta"></div>
+<button id="sair" aria-label="Sair da luta" title="Sair da luta" hidden><svg viewBox="0 0 70 70"><circle cx="35" cy="35" r="30" class="o" fill="#a8243a"/><path d="M36 19H21v32h15" fill="none" stroke="#f3f0e6" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M31 35h20M43 26l9 9-9 9" fill="none" stroke="#f4be3f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 <button id="som" aria-label="Som" title="Som (M)" hidden><svg viewBox="0 0 70 70"><circle cx="35" cy="35" r="30" class="o" fill="#2f2a55"/><path fill="#f3f0e6" d="M17 29h9l12-10v32L26 41h-9z"/><path class="on" d="M45 27c5 5 5 11 0 16M51 21c9 9 9 19 0 28" fill="none" stroke="#f4be3f" stroke-width="4" stroke-linecap="round"/><path class="off" d="M46 29l12 12M58 29L46 41" stroke="#ff8a70" stroke-width="4.5" stroke-linecap="round"/></svg></button>
 <div id="foco" aria-hidden="true"></div><div id="troca"></div><div id="tela"></div><div id="cartas" role="dialog" aria-label="Baralho"></div><div id="pasta" aria-hidden="true"><i></i><i></i></div>
 </div>

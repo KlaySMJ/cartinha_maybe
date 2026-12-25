@@ -17,8 +17,15 @@ O título de lenda aparece grande. O pedido original vem logo abaixo.
 | 3 | A Quarta Intimação | Entregar a intimação à bruxa | Bruxa do Brejo |
 | 3 | A Ponte Velha | Renegociar o pedágio da ponte | Troll da Ponte |
 | 3 | A Matilha sem Coleira | Multar a matilha sem coleira | Alfa da Matilha |
+| 4 | O Baú que Piscou | Abrir o baú. É só abrir o baú. | Mímico |
+| 4 | Luzes sobre o Pasto | Devolver as vacas ao chão | Disco Voador |
+| 4 | Sangue, Suor e Filtro Solar | Tirar o vampiro da praia antes do verão | Vampiro de Praia |
+| 5 | O Último Show do Urso | Pedir para o urso abaixar o som | Silverpawn |
+| 6 | O Dia Seguinte | Pedir silêncio na festa da Medusa | Medusa de Ressaca |
+| 6 | A Turnê que Ninguém Pediu | Comprar a flauta. Qualquer preço. | Flautista Desafinado |
+| 6 | Procura-se uma Cabeça | Devolver uma cabeça perdida | Cavaleiro sem Cabeça |
 
-As missões da Heroína da Lenda e do Dragão Credor ainda não têm título nem pedido.
+A Heroína da Lenda saiu da rodada 5. A missão do Dragão Credor ainda não tem título nem pedido.
 
 ## Frases das cartas
 
@@ -161,3 +168,133 @@ As missões da Heroína da Lenda e do Dragão Credor ainda não têm título nem
 | Pedágio | Troco só em pedra. | **Nova** |
 | Rastreador | Largou o canil real. O faro ele levou. | **Nova** |
 | Lobo Alfa | Já usou nove coleiras. Nenhuma por mais de um minuto. | **Nova** |
+
+### Rodadas 4 e 5 e cartas especiais
+
+| Carta | Frase | Situação |
+|---|---|---|
+| Pombo | Não é o mensageiro. É a mensagem. | **Nova** |
+| Naveta | Pilota sozinha. Estaciona mal. | **Nova** |
+| Dragão de Bolso | Cabe no bolso. O bolso, não aguenta. | **Nova** |
+| T. Rex de Coleira | Só obedece a "senta". Em cima dos outros. | **Nova** |
+| Fênix Teimosa | Morreu? Quem disse? | **Nova** |
+| Cavalo de Troia | É só um presente. Que cochicha. | **Nova** |
+| Lich Colecionador | Guarda almas na caixa original, sem abrir. | **Nova** |
+| Revoada | Alguém jogou milho na torre errada. | **Nova** |
+| Espada na Pedra | Ninguém tirou a espada. Levaram com a pedra. | **Nova** |
+| Botão Vermelho | Estava escrito "não aperte". Em letra pequena. | **Nova** |
+| Espada que Fala | Narra a luta inteira. Exagera um pouco. | **Nova** |
+| Lâmina Laser | O barulhinho é ele fazendo com a boca. | **Nova** |
+| Tartaruga Centenária | Venceu a lebre. Está esperando a revanche há 90 anos. | **Nova** |
+| Raposa de Nove Caudas | Uma cauda para cada mentira. Falta espaço. | **Nova** |
+| Dragão de Origami | Dobrado mil vezes. Não gosta de chuva. | **Nova** |
+| Chuva de Shurikens | Leve um guarda-chuva. De ferro. | **Nova** |
+| Lua de Sangue | Acontece a cada mil anos, ou quando o roteiro precisa. | **Nova** |
+| Replay | De novo, agora por outro ângulo. | **Nova** |
+| Gato no Teclado | gggggggggfr4 disse ele. | **Nova** |
+| IA Apaixonada | Leu todos os livros do mundo e escreveu um poema ruim. | **Nova** |
+| Nave-Mãe | Liga todo dia para saber se já jantaram. | **Nova** |
+| Modo Deus | Cima, cima, baixo e uma prece. | **Nova** |
+| Satélite em Queda | Previsão do tempo: satélite. | **Nova** |
+| Voltar no Tempo | Funcionou. Você já leu esta frase. | **Nova** |
+| Cheat de Mana | O reino inteiro usa. Só você admite. | **Nova** |
+| Bola de Cristal | Mostra o futuro, com três segundos de anúncio. | **Nova** |
+| Bauzinho | Ainda não sabe fingir. Morde mesmo assim. | **Nova** |
+| Baú Júnior | Contém: dentes. Só dentes. | **Nova** |
+| Cadeira Mordedora | Ninguém senta duas vezes. | **Nova** |
+| Porta Falsa | Leva a uma parede. A parede também é um mímico. | **Nova** |
+| Armário Faminto | Do outro lado havia neve, um leão e um lampião. Ele comeu os três. | **Nova** |
+| Tapete Engolidor | Voava, até descobrir a emboscada. | **Nova** |
+| Tesouro Suspeito | Dois baús sozinhos no corredor. Que sorte! | **Nova** |
+| Clone Verde | Saiu do milharal já falando mal do planeta. | **Nova** |
+| Homenzinho Verde | Vem em paz. Trouxe um raio, por via das dúvidas. | **Nova** |
+| Vaca Abduzida | Viu as estrelas de perto. Prefere capim. | **Nova** |
+| Sonda Curiosa | Só quer ver de perto. Bem de perto. | **Nova** |
+| Androide Educado | Pede licença antes de desintegrar. | **Nova** |
+| Raio Trator | Não ara a terra. Já perguntaram na fazenda. | **Nova** |
+| Círculo no Milharal | Visto de cima, é um convite. | **Nova** |
+| Morcego de Sunga | Dorme pendurado no guarda-sol. | **Nova** |
+| Banhista Pálido | Entrou no mar em 1743. A água ainda está fria. | **Nova** |
+| Salva-Mortes | Só resgata quem já se afogou. | **Nova** |
+| Conde do Quiosque | O suco é de tomate. Não pergunte mais nada. | **Nova** |
+| Protetor Fator 5000 | Reaplicar a cada século. | **Nova** |
+| Maré Vermelha | Bandeira vermelha. Mar também. | **Nova** |
+| Fã da Grade | Acampou três luas para ver o show de costas. | **Nova** |
+| Urso Punk | Hiberna contra o sistema. | **Nova** |
+| Polvo Baterista | Oito baquetas, nenhum ritmo. | **Nova** |
+| Ex-Baixista | Saiu da banda. Ninguém ouviu. | **Nova** |
+| Distorção | Três notas. As três erradas de propósito. | **Nova** |
+| Volume no 11 | O botão ia até 10. Ele trouxe o próprio botão. | **Nova** |
+| Voz na Sua Cabeça | É um urso. Ele tem opinião sobre tudo. | **Nova** |
+| Fã Invasor | Subiu no palco. O segurança também é fã. | **Nova** |
+| Cobrinha Enjoada | Caiu do cabelo. Não quer voltar. | **Nova** |
+| Convidado de Pedra | Foi o último a sair da festa. Ainda não saiu. | **Nova** |
+| Sátiro da Saideira | Esta é a última. Como as outras nove. | **Nova** |
+| Irmã Górgona | Veio reclamar do barulho. Trouxe o próprio copo. | **Nova** |
+| Ciclope Porteiro | Confere seu nome na lista com o olho que tem. | **Nova** |
+| Olhar Atravessado | Você falou alto. Ela virou a cabeça bem devagar. | **Nova** |
+| Dor de Cabeça | Contagiosa, segundo quem não foi à festa. | **Nova** |
+| Rato Fã | O único público que ficou até o fim. | **Nova** |
+| Rato de Coral | Segunda voz. Primeira dor de ouvido. | **Nova** |
+| Aldeão de Tampão | Paga para ele tocar. Longe. | **Nova** |
+| Alaúde Rabugento | Está afinado. O problema é a companhia. | **Nova** |
+| Bobo da Corte | Ri de tudo, menos do solo. | **Nova** |
+| Carroça da Turnê | Doze cidades. Expulso de catorze. | **Nova** |
+| Solo Interminável | Já dura três luas. Ele acaba de achar o tom. | **Nova** |
+| Bis que Ninguém Pediu | A plateia pediu para parar. Ele ouviu "de novo". | **Nova** |
+| Morcego de Abóbora | Metade fruta, metade susto. | **Nova** |
+| Escudeiro Assombrado | Procura a cabeça do patrão. Já trouxe quatro erradas. | **Nova** |
+| Cavalo das Trevas | É ele quem sabe o caminho. | **Nova** |
+| Carruagem Fantasma | Passa à meia-noite. Não para no ponto. | **Nova** |
+| Abóbora Explosiva | O sorriso é de quem sabe. | **Nova** |
+| Machado Voador | Ele mira pelo barulho. | **Nova** |
+| Cabeça Emprestada | Um número menor. Serve por hoje. | **Nova** |
+
+### Rodada 7 e cartas de compra
+
+**Paladino Vaidoso**
+- Escudeiro do Espelho: Segura o espelho há seis anos. O braço esquerdo já é outro.
+- Cabeleireiro Real: Só as pontinhas. Do inimigo, também.
+- Pintor da Corte: Aprendeu cedo a não pintar o que vê.
+- Cavalo Escovado: Cem escovadas por dia. Ele conta.
+- Irmão Menos Bonito: Fez todas as missões. Não saiu em nenhum quadro.
+- Estátua de Si Mesmo: Encomendada por ele. Inaugurada por ele. Aplaudida por ele.
+- Pose Heroica: Queixo para cima. O vento é contratado.
+- Jogada de Cabelo: Em câmera lenta, segundo as vítimas.
+- Autobiografia em Três Volumes: O primeiro volume é só o prefácio.
+
+**Feiticeira Indecisa**
+- Vassoura Perdida: Ela pediu norte. Depois sul. Depois um lanche.
+- Gato que Discorda: Escolha o que escolher, ele preferia o outro.
+- Aprendiz Confusa: Anotou tudo. Inclusive as sete correções.
+- Coruja Vira-Casaca: Vira a cabeça e, junto, a opinião.
+- Caldeirão Andante: Sopa ou veneno? Decide no caminho.
+- Golem de Rascunho: Versão final_2_agora_vai.
+- Cara ou Coroa: Melhor de três. De cinco. De sete.
+- Mais uma, Vai: A última foi só para testar a varinha.
+- Livro Sem Marcador: Já leu a página 12 quarenta vezes.
+
+**Arqueira Míope**
+- Falcão-Guia: Um pio é esquerda. Dois é "abaixa!".
+- Catador de Flechas: Acha flecha em árvore, em vaca e em si mesmo.
+- Alvo de Palha: Vinte anos de serviço. Nenhum arranhão.
+- Elfo Flechado no Pé: Era aventureiro também. Aí veio o treino com ela.
+- Cervo Assustado: Corre para o lado dela, o único lugar seguro.
+- Centauro Instrutor: Já desistiu do alvo. Agora ensina a gritar "cuidado".
+- Urso Cheio de Flechas: Nenhuma era para ele.
+- Chuva sem Mira: Se atirar bastante, uma delas chama de acerto.
+- Aljava Nova: Veio com manual. Letra miúda demais.
+
+**Cartas de compra**
+- Jarra d’Água: Era para ter vindo antes do vinho.
+- Vendedor de Ingressos: Lotação esgotada. De gente, não de ingresso.
+- Cartaz de Procura-se: Cabeça perdida. Responde pelo próprio nome.
+- Abas Demais: Uma delas está tocando música. Ninguém acha qual.
+- Assistente de Voz: Pediu silêncio? Tocando "Silêncio", ao vivo.
+- Wi-Fi Aberto: A senha era "dragao123". Agora nem isso.
+- Cópia Pirata: Você não roubaria um feitiço. Baixar, talvez.
+- Vale-Refeição: Não aceito em tavernas, cavernas e em lugar nenhum.
+- Olheiro de Talentos: Vê potencial em todo mundo. Principalmente nos outros.
+- Carteiro Veloz: Só para se o cachorro for maior que ele.
+- Espiã do Telhado: Sabe de tudo. Só não sabe descer.
+- Manual de Instruções: Passo 1: não segurar por este lado.

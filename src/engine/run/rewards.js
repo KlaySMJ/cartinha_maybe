@@ -14,8 +14,20 @@ export function makePacks(run, size = 3) {
     return { arch, cards: ids };
   });
 }
+// Depois de um boss: normais e de boss no mesmo sorteio, com pelo menos uma de boss.
+export function makeBossPassives(run) {
+  const free = shuffle(run, Object.keys(PASSIVES).filter(id => [run.cls, 'geral'].includes(PASSIVES[id].cls) && !run.passives.includes(id)));
+  const first = free.find(id => PASSIVES[id].boss);
+  return shuffle(run, [first, ...free.filter(id => id !== first).slice(0, 2)]);
+}
+// Carta da loja: qualquer uma dos arquétipos da classe, sem as especiais.
+export const shopCard = run => pick(run, Object.keys(CARDS).filter(id => CLASSES[run.cls].archetypes[CARDS[id].arch]));
 export function makePassives(run) {
-  const free = Object.keys(PASSIVES).filter(id => PASSIVES[id].cls && !run.passives.includes(id));
+  const free = Object.keys(PASSIVES).filter(id => PASSIVES[id].cls && !PASSIVES[id].boss && !run.passives.includes(id));
   const own = shuffle(run, free.filter(id => PASSIVES[id].cls === run.cls)).slice(0, 2);
   return [...own, pick(run, free.filter(id => PASSIVES[id].cls === 'geral'))];
+}
+// Três cartas especiais da classe que ainda não estão no deck.
+export function makeSpecials(run) {
+  return shuffle(run, Object.keys(CARDS).filter(id => CARDS[id].special === run.cls && !run.deck.includes(id))).slice(0, 3);
 }

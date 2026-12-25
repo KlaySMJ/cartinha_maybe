@@ -1,0 +1,184 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { CARDS } from '../src/data/cards/index.js';
+import { CLASSES } from '../src/data/classes/index.js';
+import { ENEMIES } from '../src/data/enemies/index.js';
+import { PASSIVES } from '../src/data/passives/index.js';
+import { LAST_ROUND } from '../src/data/config.js';
+import * as B from '../src/engine/battle/index.js';
+import { enemyOf, drawEnemies, leaveShop, newRun, shopBuy, shopRemove, takePack, takePassive, takeSpecial, winBattle } from '../src/engine/run/index.js';
+import { debugRun } from '../src/engine/run/debug.js';
+import { makeBossPassives, makePacks } from '../src/engine/run/rewards.js';
+import { drawn } from '../src/ui/art/index.js';
+
+function setup({ hand = [], mine = [], foes = [], enemy = 'slime', cls = 'cacador' } = {}) {
+  const b = B.createBattle({ deck: Array(20).fill('cavaleiro'), enemyId: enemy, cls, seed: 7 });
+  B.mulligan(b, []);
+  const put = (s, id) => { const d = CARDS[id], c = { uid: b.nextUid++, id, owner: s, slot: b.sides[s].board.length, atk: d.atk, hp: d.hp, maxHp: d.hp, tempAtk: 0, kw: [], tempKw: [], equip: null, sick: false, attacks: 1 }; b.sides[s].board.push(c); return c; };
+  const p = b.sides.player, e = b.sides.enemy;
+  p.mana = p.maxMana = 7; p.hand = hand.map(id => ({ uid: b.nextUid++, id })); e.hand = [];
+  return { b, p, e, h: p.hand.map(c => c.uid), m: mine.map(id => put('player', id)), f: foes.map(id => put('enemy', id)) };
+}
+const ids = side => side.board.map(c => c.id);
+const play = (x, i = 0, o = {}) => B.playCard(x.b, 'player', x.h[i], o);
+
+test('a run vai até a rodada 7, com Silverpawn na 5 e passiva e loja depois dele', () => {
+  for (const cls of Object.keys(CLASSES)) {
+    const run = newRun(11, cls), etapas = [];
+    while (run.stage !== 'vitoria') {
+      etapas.push(run.stage + run.round);
+      if (run.stage === 'missao') { assert.equal(ENEMIES[enemyOf(run)].round, run.round); winBattle(run, {}); }
+      else if (run.stage === 'pacote') takePack(run, 0);
+      else if (run.stage === 'passiva') { if (run.round === 5) assert.ok(run.offer.some(id => PASSIVES[id].boss)); else assert.ok(run.offer.every(id => !PASSIVES[id].boss)); takePassive(run, 0); }
+      else if (run.stage === 'loja') { shopBuy(run); shopRemove(run, 0); shopBuy(run); assert.throws(() => shopBuy(run), /pontos/); leaveShop(run); }
+      else { assert.equal(new Set(run.offer).size, 3); assert.ok(run.offer.every(id => CARDS[id].special === cls)); takeSpecial(run, 1); }
+    }
+    assert.deepEqual(etapas, ['missao1', 'pacote1', 'missao2', 'pacote2', 'passiva2', 'missao3', 'pacote3', 'especial3', 'missao4', 'pacote4', 'missao5', 'pacote5', 'passiva5', 'loja5', 'missao6', 'pacote6', 'especial6', 'missao7']);
+    assert.equal(run.enemies[4], 'silverpawn');
+    assert.equal(run.deck.length, 10 + 12 + 1 + 2 + 2 - 1 + 2 + 1);
+  }
+});
+test('run salva com 3 rodadas ganha os inimigos que faltam', () => {
+  const run = newRun(4); run.enemies.length = 3;
+  assert.equal(drawEnemies(run).enemies.length, LAST_ROUND);
+  assert.ok(run.enemies.every((id, i) => ENEMIES[id].round === i + 1));
+});
+test('8 especiais por classe, fora dos pacotes, e toda carta e chefe tem desenho', () => {
+  for (const cls of Object.keys(CLASSES)) assert.equal(Object.values(CARDS).filter(c => c.special === cls).length, 8);
+  for (let s = 1; s < 100; s++) for (const p of makePacks(newRun(s))) assert.ok(p.cards.every(id => !CARDS[id].special));
+  const d = drawn();
+  for (const id of Object.keys(CARDS)) assert.ok(d.includes(id), id);
+  for (const id of Object.keys(ENEMIES)) assert.ok(d.includes('heroi_' + id), id);
+});
+
+test('Mímico copia só a primeira criatura do turno; a cópia some ao morrer', () => {
+  const x = setup({ enemy: 'mimico', hand: ['entregadora', 'cavaleiro'] });
+  play(x); play(x, 1);
+  assert.deepEqual(ids(x.e), ['entregadora']);
+  const c = x.e.board[0];
+  assert.deepEqual([c.atk, c.hp], [1, 1]);
+  assert.ok(B.hasKw(x.b, c, 'Esquivo'));
+  const antes = x.e.discard.length; c.hp = 0; B.endTurn(x.b);
+  assert.equal(x.e.discard.length, antes);
+});
+test('Disco Voador abduz a criatura com mais ataque no terceiro turno dele', () => {
+  const x = setup({ enemy: 'disco', mine: ['cavaleiro', 'orc'] });
+  x.e.deck = Array(9).fill(0).map(() => ({ uid: x.b.nextUid++, id: 'androide' }));
+  for (let i = 1; i <= 3; i++) { assert.equal(x.p.board.length, 2, 'turno ' + i); B.endTurn(x.b); if (i < 3) B.endTurn(x.b); }
+  assert.deepEqual(ids(x.p), ['cavaleiro']);
+  assert.ok(x.p.hand.some(c => c.uid === x.m[1].uid));
+});
+test('Vampiro se cura com o dano que as criaturas dele causam ao herói', () => {
+  const x = setup({ enemy: 'vampiro', foes: ['banhista'] });
+  x.e.hp = 10; B.endTurn(x.b); B.attack(x.b, x.f[0].uid, 'hero:player');
+  assert.equal(x.e.hp, 13);
+});
+test('Pata de Metal: criatura com mais vida ou herói, sempre com 1 de dano', () => {
+  const x = setup({ enemy: 'silverpawn', mine: ['cavaleiro', 'orc'] });
+  B.endTurn(x.b); B.endTurn(x.b);
+  assert.equal(x.m[1].hp, 4); assert.equal(x.m[0].hp, 3);
+  x.p.board = []; x.e.hp = 5; const hp = x.p.hp;
+  B.endTurn(x.b); B.endTurn(x.b);
+  assert.equal(x.p.hp, hp - 1);
+});
+test('Bis: com metade da vida, chama dois fãs uma única vez', () => {
+  const x = setup({ enemy: 'silverpawn' });
+  x.e.hp = 14; B.endTurn(x.b); assert.equal(x.e.board.length, 0); B.endTurn(x.b);
+  x.e.hp = 13; B.endTurn(x.b); assert.deepEqual(ids(x.e), ['fa_ficha', 'fa_ficha']);
+  assert.ok(!B.canAttack(x.b, x.e.board[0]), 'fã espera um turno');
+  B.endTurn(x.b); x.e.board = []; B.endTurn(x.b); assert.equal(x.e.board.length, 0);
+});
+test('Pata de Metal pode matar e ativa Ao morrer', () => {
+  const x = setup({ enemy: 'silverpawn', mine: ['estagiario'] });
+  B.endTurn(x.b); B.endTurn(x.b);
+  assert.deepEqual(ids(x.p), ['substituto']);
+});
+
+test('especiais do Caçador', () => {
+  let x = setup({ hand: ['rescisao'], mine: ['fenix'], foes: ['trollpai'] });
+  play(x, 0, { targets: [x.m[0].uid, x.f[0].uid] });
+  assert.deepEqual(x.p.hand.map(c => c.id), ['fenix']); assert.ok(!x.p.discard.some(c => c.id === 'fenix'));
+  x = setup({ hand: ['botao'], mine: ['cavalo_troia'], foes: ['trollpai', 'rato'] }); play(x);
+  assert.deepEqual(ids(x.p), ['substituto', 'substituto', 'substituto']); assert.equal(x.e.board.length, 0);
+  x = setup({ hand: ['mutirao', 'botao'], mine: ['lich'] }); play(x); const n = x.p.hand.length;
+  x.p.board[1].hp = x.p.board[2].hp = 0; B.playCard(x.b, 'player', (x.p.hand.push({ uid: 999, id: 'pocao' }), 999));
+  assert.equal(x.p.hand.length, n + 1, 'Lich compra só uma vez por turno');
+  x = setup({ hand: ['revoada'] }); play(x); assert.equal(x.p.board.length, 3);
+  x = setup({ hand: ['espada_pedra', 'cavaleiro'] }); play(x, 1); play(x, 0, { targets: [x.h[1]] });
+  assert.ok(B.canAttack(x.b, x.p.board[0])); assert.equal(B.getAtk(x.b, x.p.board[0]), 6);
+});
+test('especiais do Shinobi', () => {
+  let x = setup({ cls: 'shinobi', hand: ['espada_fala', 'replay', 'lua'], enemy: 'troll' });
+  x.p.mana = 20; play(x); B.heroAttack(x.b, 'hero:enemy');
+  assert.equal(B.getWeaponAtk(x.b, 'player'), 4); assert.equal(x.p.weapon.dur, 2); assert.ok(!B.canHeroAttack(x.b, 'player'));
+  play(x, 1); play(x, 2); B.heroAttack(x.b, 'hero:enemy');
+  assert.equal(x.e.hp, 22 - 7); assert.equal(x.p.weapon.dur, 2, 'Lua de Sangue preserva a arma');
+});
+test('especiais do Hacker', () => {
+  let x = setup({ cls: 'hacker', hand: ['ping'], mine: ['ia'], enemy: 'troll' });
+  play(x, 0, { targets: ['hero:enemy'] }); assert.equal(x.e.hp, 18);
+  x = setup({ cls: 'hacker', hand: ['modo_deus'], foes: ['trollpai'] }); play(x); const hp = x.p.hp;
+  B.endTurn(x.b); B.attack(x.b, x.f[0].uid, 'hero:player'); assert.equal(x.p.hp, hp);
+  B.endTurn(x.b); assert.equal(x.p.immune, false);
+  x = setup({ cls: 'hacker', hand: ['voltar_tempo'], mine: ['drone', 'popup_ficha'], foes: ['rato'] }); play(x);
+  assert.equal(x.p.board.length + x.e.board.length, 0); assert.deepEqual(x.p.hand.map(c => c.id), ['drone']); assert.deepEqual(x.e.hand.map(c => c.id), ['rato']);
+  x = setup({ cls: 'hacker', hand: ['cheat', 'script'], mine: ['gato_teclado', 'nave_mae'] }); play(x);
+  assert.equal(x.p.mana, 10); assert.equal(x.p.board.length, 3); assert.equal(x.p.hand.length, 2); assert.equal(CARDS[x.p.hand[1].id].type, 'magia');
+  x = setup({ cls: 'hacker', hand: ['satelite'], foes: ['golemlama', 'trollpai'] }); play(x, 0, { targets: [x.f[0].uid] });
+  assert.deepEqual(x.e.board.map(c => c.hp), [4]);
+});
+test('Testar luta chega em qualquer inimigo com o baralho da rodada', () => {
+  for (const id of Object.keys(ENEMIES)) { const run = debugRun(9, 'shinobi', id); assert.equal(enemyOf(run), id); assert.equal(run.stage, 'missao'); }
+  const run = debugRun(9, 'hacker', 'silverpawn'); assert.equal(run.deck.length, 23); assert.equal(run.passives.length, 1);
+});
+
+test('oferta depois do boss varia e nunca repete o que você já tem', () => {
+  const vistas = new Set();
+  for (let s = 1; s < 300; s++) { const run = newRun(s, 'shinobi'); run.passives = ['colete']; const o = makeBossPassives(run); assert.equal(new Set(o).size, 3); assert.ok(o.some(id => PASSIVES[id].boss)); assert.ok(!o.includes('colete')); o.forEach(id => vistas.add(id)); }
+  assert.equal(vistas.size, 12);
+});
+test('Medusa: com os óculos fora, quem ataca vira pedra por um turno, inclusive o herói', () => {
+  const x = setup({ enemy: 'medusa', mine: ['cavaleiro', 'orc'], cls: 'shinobi', hand: ['espada_usada'] }); x.e.deck = Array.from({ length: 9 }, () => ({ uid: x.b.nextUid++, id: 'ciclope' }));
+  x.p.mana = 9; play(x);
+  B.endTurn(x.b); B.endTurn(x.b); assert.equal(x.e.glare, false);
+  B.endTurn(x.b); assert.equal(x.e.glare, true); B.endTurn(x.b); assert.equal(x.e.glare, true);
+  x.e.board = []; const hp = x.p.hp;
+  B.attack(x.b, x.m[1].uid, 'hero:enemy'); assert.equal(x.m[1].hp, 4, 'cobras mordem'); B.heroAttack(x.b, 'hero:enemy'); assert.equal(x.p.hp, hp - 1);
+  B.endTurn(x.b); assert.equal(x.e.glare, false); B.endTurn(x.b);
+  assert.deepEqual([B.canAttack(x.b, x.m[0]), B.canAttack(x.b, x.m[1]), B.canHeroAttack(x.b, 'player')], [true, false, false]);
+  B.endTurn(x.b); x.e.board = []; B.endTurn(x.b); assert.ok(B.canAttack(x.b, x.m[1])); assert.ok(B.canHeroAttack(x.b, 'player'));
+});
+test('Flautista leva a mais fraca, ela pode atacar e volta; se morrer, vai para o descarte do dono', () => {
+  const x = setup({ enemy: 'flautista', mine: ['cavaleiro', 'orc'] }); B.endTurn(x.b); B.endTurn(x.b); B.endTurn(x.b);
+  assert.equal(x.m[0].owner, 'enemy'); assert.ok(B.canAttack(x.b, x.m[0]));
+  B.attack(x.b, x.m[0].uid, x.m[1].uid); const vivo = x.m[0].hp > 0; B.endTurn(x.b);
+  if (vivo) { assert.equal(x.m[0].owner, 'player'); assert.ok(B.canAttack(x.b, x.m[0])); } else assert.ok(x.p.discard.some(c => c.uid === x.m[0].uid) && !x.e.discard.length);
+  const y = setup({ enemy: 'flautista', mine: ['cavaleiro', 'orc'] }); for (let i = 0; i < 4; i++) B.endTurn(y.b); assert.deepEqual(ids(y.p), ['cavaleiro', 'orc']); assert.equal(y.m[0].home, null);
+  const z = setup({ enemy: 'flautista', mine: ['cavaleiro'], foes: ['ciclope', 'ciclope', 'ciclope'] }); B.endTurn(z.b); B.endTurn(z.b); B.endTurn(z.b); assert.ok(z.p.hand.some(c => c.uid === z.m[0].uid)); assert.equal(z.p.board.length, 0);
+});
+test('Praga de Ratos repõe a mesa vazia', () => { const x = setup({ enemy: 'flautista' }); B.endTurn(x.b); B.endTurn(x.b); assert.deepEqual(ids(x.e), ['rato_fa']); });
+test('Pavio Curto: a quarta morte causa 2 a todas as suas criaturas e zera', () => {
+  const x = setup({ enemy: 'semcabeca', hand: ['botao'], mine: [], foes: ['morcego_abobora', 'carruagem', 'morcego_abobora'] }); x.e.stress = 1; play(x); assert.equal(x.e.stress, 0);
+  const y = setup({ enemy: 'semcabeca', mine: ['orc', 'cavaleiro'], foes: ['morcego_abobora'] }); y.e.stress = 3; B.attack(y.b, y.m[0].uid, y.f[0].uid); assert.equal(y.m[1].hp, 1); assert.equal(y.e.stress, 0);
+});
+test('Cavaleiro sem Cabeça recolhe só a primeira criatura do turno', () => {
+  const x = setup({ enemy: 'semcabeca', hand: ['botao'], foes: ['morcego_abobora', 'carruagem'] }); play(x);
+  assert.deepEqual(x.e.hand.map(c => c.id), ['morcego_abobora']); assert.deepEqual(x.e.discard.map(c => c.id), ['carruagem']);
+});
+const com = (id, o) => { const x = setup(o); x.p.passives.push(id); return x; };
+test('passivas de boss do Caçador e gerais', () => {
+  let x = com('leve_dois', { hand: ['cavaleiro', 'cavaleiro'] }); play(x); play(x, 1); assert.deepEqual(x.p.board.map(c => c.atk), [2, 1, 2]);
+  x = com('sem_descanso', { hand: ['capanga', 'cavaleiro', 'entregadora'] }); x.p.mana = 9; play(x, 1); play(x, 2); assert.deepEqual(x.p.board.map(c => B.canAttack(x.b, c)), [true, false]);
+  x = com('volta_amanha', { hand: ['rescisao', 'rescisao'], mine: ['cavaleiro', 'orc'], foes: ['ciclope'] }); play(x, 0, { targets: [x.m[0].uid, x.f[0].uid] }); play(x, 1, { targets: [x.m[1].uid, x.f[0].uid] }); assert.deepEqual(x.p.hand.map(c => c.id), ['cavaleiro']);
+  x = com('segunda_chance', { foes: ['ciclope'] }); x.p.hp = 3; B.endTurn(x.b); B.attack(x.b, x.f[0].uid, 'hero:player'); assert.equal(x.p.hp, 1); assert.equal(x.b.winner, null);
+  x.f[0].attacks = 1; B.attack(x.b, x.f[0].uid, 'hero:player'); assert.equal(x.b.winner, 'enemy');
+  const b = B.createBattle({ deck: Array(20).fill('cavaleiro'), enemyId: 'slime', passives: ['relogio'] }); B.mulligan(b, []); const m = []; for (let i = 0; i < 3; i++) { m.push(b.sides.player.mana); B.endTurn(b); B.endTurn(b); } assert.deepEqual(m, [2, 3, 3]);
+  x = com('pata_reserva', { foes: ['ciclope'] }); B.endTurn(x.b); assert.equal(x.f[0].hp, 6); B.endTurn(x.b); B.endTurn(x.b); assert.equal(x.f[0].hp, 5);
+});
+test('passivas de boss do Shinobi e do Hacker', () => {
+  let x = com('mao_dupla', { cls: 'shinobi', enemy: 'troll', hand: ['espada_usada', 'espada_usada'] }); x.p.mana = 9; play(x); B.heroAttack(x.b, 'hero:enemy'); B.heroAttack(x.b, 'hero:enemy'); assert.equal(x.e.hp, 16); play(x, 1); assert.ok(!B.canHeroAttack(x.b, 'player'));
+  x = com('heranca', { cls: 'shinobi', enemy: 'troll', hand: ['espada_usada', 'espada_usada'] }); x.p.mana = 9; play(x); x.p.weapon.dur = 1; B.heroAttack(x.b, 'hero:enemy'); play(x, 1); assert.equal(x.p.weapon.atk, 4);
+  x = com('contra_fumaca', { cls: 'shinobi', enemy: 'troll', foes: ['ciclope'] }); x.p.smoke = 1; const hp = x.p.hp, soma = x.e.hp + 6; B.endTurn(x.b); B.attack(x.b, x.f[0].uid, 'hero:player'); assert.equal(x.p.hp, hp); assert.equal(x.e.hp + x.f[0].hp, soma - 1);
+  x = com('eco', { cls: 'hacker', enemy: 'troll', hand: ['ping', 'ping'] }); play(x, 0, { targets: ['hero:enemy'] }); assert.equal(x.e.hp, 16); 
+  x = com('combo', { cls: 'hacker', hand: ['script', 'script', 'script'], foes: ['ciclope'] }); for (let i = 0; i < 3; i++) play(x, i, { targets: [x.f[0].uid] }); assert.equal(x.p.hand.length, 1);
+});

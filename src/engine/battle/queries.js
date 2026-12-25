@@ -7,6 +7,7 @@ import { ctx } from './effects.js';
 
 export const other = s => (s === 'player' ? 'enemy' : 'player');
 export const def = c => CARDS[c.id];
+export const isToken = c => !!(c.token || def(c).token); // ficha ou cópia: some ao sair de campo
 export const find = (b, uid) => b.sides.player.board.find(c => c.uid === uid) || b.sides.enemy.board.find(c => c.uid === uid) || null;
 
 // Colunas (0 a 2) onde uma criatura pode entrar; as tributadas contam como livres.
@@ -59,12 +60,13 @@ export function whyNotPlay(b, s, uid) {
     for (const spec of d.target || []) if (!validTargets(b, s, spec).length) return spec === 'aliada' ? 'Precisa de uma criatura sua em campo.' : 'Precisa de uma criatura inimiga em campo.';
     if (d.needsSpace && side.board.length >= SLOTS) return 'Sua mesa está cheia.';
     if (d.needsSmoke && !side.smoke) return 'Você não tem Fumaça.';
+    if (d.needsFoeHand && !b.sides[other(s)].hand.length) return 'O inimigo está sem cartas na mão.';
     if (d.needsDead && !side.lastDead) return 'Nenhuma criatura morreu ainda.';
   }
   return '';
 }
 export function canAttack(b, c) {
-  return !b.winner && b.phase === 'main' && b.active === c.owner && c.attacks > 0 && (!c.sick || hasKw(b, c, 'Investida')) && getAtk(b, c) > 0;
+  return !b.winner && b.phase === 'main' && b.active === c.owner && c.attacks > 0 && !c.stone && (!c.sick || hasKw(b, c, 'Investida')) && getAtk(b, c) > 0;
 }
 export function attackTargets(b, c) {
   const foe = other(c.owner), list = b.sides[foe].board.map(x => x.uid);

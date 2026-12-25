@@ -1,6 +1,6 @@
 export const hacker = {
   overclock: { name: 'Overclock', icon: '🔥', innate: true, text: 'Ao jogar sua segunda magia no mesmo turno, cause 1 de dano a um inimigo aleatório.',
-    onSpell: g => { if (g.side.spellsPlayed === 2) g.damage(g.randomFoe(), g.side.passives.includes('turbinado') ? 2 : 1); } },
+    onSpell: g => { if (g.side.spellsPlayed === 2 || (g.side.spellsPlayed === 4 && g.side.passives.includes('superaquecimento'))) g.damage(g.randomFoe(), g.side.passives.includes('turbinado') ? 2 : 1); } },
 
   turbinado: { name: 'Cooler de Gelo', icon: '🧊', cls: 'hacker', text: 'Overclock causa 2 de dano em vez de 1.' },
   madrugada: { name: 'Modo Madrugada', icon: '🌙', cls: 'hacker', text: 'Sua terceira magia em cada turno custa 2 a menos.', spellSaving: side => (side.spellsPlayed === 2 ? 2 : 0) },

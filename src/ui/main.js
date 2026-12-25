@@ -2,24 +2,25 @@
 import { createBattle, mulligan, playCard, attack, usePower, act, endTurn, heroAttack, offer, whyNotPlay, whyNotPower, canAttack, canHeroAttack, canOffer, attackTargets, heroAttackTargets, getAtk, getCost, getWeaponAtk, def, find, openSlots } from '../engine/battle/index.js';
 import { enemyAction } from '../engine/ai/index.js';
 import { nextStep } from './battle/selection.js';
-import { newRun, enemyOf, battleSeed, winBattle, loseBattle, takePack, refusePack, takePassive } from '../engine/run/index.js';
+import { newRun, enemyOf, battleSeed, winBattle, loseBattle, takePack, refusePack, takePassive, takeSpecial, shopBuy, shopRemove, leaveShop } from '../engine/run/index.js';
+import { debugRun } from '../engine/run/debug.js';
 import { CARDS } from '../data/cards/index.js';
 import { TYPE_NAMES } from '../data/cards/helpers.js';
 import { CLASSES } from '../data/classes/index.js';
 import { ENEMIES } from '../data/enemies/index.js';
 import { PASSIVES } from '../data/passives/index.js';
 import { KEYWORDS } from '../data/keywords.js';
-import { playerHp, MIN_DECK, LAST_ROUND, FATIGUE_LIMIT } from '../data/config.js';
+import { playerHp, MIN_DECK, LAST_ROUND, FATIGUE_LIMIT, DEBUG, SHOP_POINTS } from '../data/config.js';
 import { drawn, portrait } from './art/index.js';
 import { loadRun, saveRun } from './lib/storage.js';
 import { FRASES, TITULOS } from './textos.js';
 import GOB from './arte/spr_estagiario.webp';
 import HER from './arte/her_cacador_neutro.webp';
-import ROSTO from './arte/her_cacador_rosto.webp';
 import RATOS from './arte/che_ratos.webp';
 import CENA from './arte/cen_ratos.webp';
 import { cena } from './cenas.js';
-import { som, temSom, estaMudo, alternaSom } from './som.js';
+import { som, existe, temSom, estaMudo, alternaSom } from './som.js';
+import { VOZES } from './invocacoes.js';
 
 const $ = s => document.querySelector(s), calma = matchMedia('(prefers-reduced-motion:reduce)').matches, st = $('#stage');
 // Cada desenho antigo tem fundo e figura. Os dois viram imagens separadas: a figura fica de pé no campo.
@@ -32,7 +33,7 @@ const esp = ms => new Promise(r => setTimeout(r, calma ? ms * .4 : ms));
 const an = (el, k, o) => el ? el.animate(k, { fill: 'none', ...o, duration: calma ? 1 : o.duration }).finished.catch(() => {}) : Promise.resolve();
 const QUICA = 'cubic-bezier(.34,1.56,.64,1)', SAI = 'cubic-bezier(.2,.8,.2,1)';
 const XS = { player: [640, 960, 1280], enemy: [680, 960, 1240] }, YS = { player: 752, enemy: 480 };
-let ESC = 1, b = null, V = null, run = null, sel = null, busy = false, hov = null, ger = 0, vagaJogada = null;
+let ESC = 1, DEITA = false, b = null, V = null, run = null, sel = null, busy = false, hov = null, ger = 0, vagaJogada = null;
 const U = new Map(), M = new Map();
 
 /* ---------- cartas ---------- */
@@ -46,7 +47,7 @@ function carta(id) {
   const base = d.type === 'criatura' ? ['losango', d.atk, 'cera', d.hp] : d.type === 'arma' ? ['losango', d.atk, 'escudo', d.dur] : null;
   return `<div class="aba"></div><div class="corpo"></div><div class="nome ${d.name.length > 17 ? 'longo' : ''}">${d.name}</div>
 <div class="jan">${id === 'estagiario' ? '<div class="quadro sol"></div>' : quadro(id)}</div>${id === 'estagiario' ? `<img class="arte" src="${GOB}" draggable="false" alt="" style="left:33px;top:20px;width:234px;clip-path:polygon(-5% -5%,105% -5%,105% 91.5%,-5% 91.5%)">` : ''}
-<div class="tipo">${nomeTipo(d)}</div><div class="texto ${t ? '' : 'so'} ${n > 92 ? 'mini' : n > 66 ? 'med' : ''}">${t ? `<span>${t}</span>` : ''}<em>${frase(id)}</em></div>
+<div class="tipo">${nomeTipo(d)}${d.special ? ' ★' : ''}</div><div class="texto ${t ? '' : 'so'} ${n > 92 ? 'mini' : n > 66 ? 'med' : ''}">${t ? `<span>${t}</span>` : ''}<em>${frase(id)}</em></div>
 <div class="custo">${us('tinteiro')}<div class="num">${d.cost}</div></div>${base ? `<div class="base"><div class="at">${us(base[0])}<div class="num">${base[1]}</div></div><div class="vi">${us(base[2])}<div class="num">${base[3]}</div></div></div>` : ''}`;
 }
 function mk(id, cl = '') { const e = document.createElement('div'), d = CARDS[id]; e.className = `carta ${d.type} ${cl}`; e.style.setProperty('--via', `var(${VIA[d.type]})`); e.innerHTML = carta(id); return e; }
@@ -78,6 +79,7 @@ function dicaObj(e, f) { const t = $('#tip'), m = () => { const r = f(); if (!r)
 const dica = t => { $('#dica span').textContent = t || ''; };
 
 /* ---------- desenho do estado ---------- */
+let figura = ''; const selos = new Map(); // variação do rosto do chefe e contadores das passivas dele
 const vivo = () => !!b && !busy && b.phase === 'main' && b.active === 'player' && !b.winner;
 const tint = v => `<svg class="tint ${v ? '' : 'vazio'}" viewBox="0 0 70 78"><path class="o" fill="#4b3a78" d="M10 28c-9 22-3 44 25 45 28 0 34-23 25-45z"/><path class="tinta" fill="#3fb6c9" d="M12 36c-4 18 2 31 23 32 21 0 27-14 23-32-15-5-31-4-46 0z"/><path class="o" fill="#e0a63a" d="M17 28l2-19h32l2 19z"/><path d="M17 44c-1 5-1 9 1 13" stroke="#ffffffaa" stroke-width="5" stroke-linecap="round" fill="none"/></svg>`;
 const barra = (el, n, m) => { el.innerHTML = Array.from({ length: Math.max(n, m) }, (_, i) => tint(i < n)).join('') + `<b>${n}/${m}</b>`; };
@@ -98,9 +100,9 @@ function tiraU(uid) { const o = U.get(uid); if (o) { o.el.remove(); U.delete(uid
 function desenha(s) {
   V = s; const p = s.sides.player, e = s.sides.enemy, vistos = new Set();
   for (const c of [...p.board, ...e.board]) {
-    vistos.add(c.uid); const o = U.get(c.uid) || criaU(c), d = CARDS[c.id], a = getAtk(s, c), [na, nv] = o.el.querySelectorAll('.et .num');
+    vistos.add(c.uid); if (U.get(c.uid) && (U.get(c.uid).l !== c.owner || U.get(c.uid).slot !== c.slot)) tiraU(c.uid); const o = U.get(c.uid) || criaU(c), d = CARDS[c.id], a = getAtk(s, c), [na, nv] = o.el.querySelectorAll('.et .num');
     na.textContent = a; nv.textContent = Math.max(0, c.hp); na.className = 'num' + cor(a, d.atk); nv.className = 'num' + (c.hp < c.maxHp ? ' ferida' : cor(c.maxHp, d.hp));
-    const q = c.equip?.id || null; if (q !== o.eq) { o.eq = q; const S = o.el.querySelector('.selo'); S.hidden = !q; S.className = 'selo' + (q && (c.equip.by !== c.owner) ? ' mald' : ''); S.innerHTML = q ? quadro(q) : ''; if (q) an(S, [{ transform: 'scale(2.2) rotate(-40deg)' }, { transform: 'none' }], { duration: 320, easing: QUICA }); }
+    const q = c.equip?.id || null; if (q !== o.eq) { o.eq = q; const S = o.el.querySelector('.selo'); S.hidden = !q; S.className = 'selo' + (q && (c.equip.by !== (c.home || c.owner)) ? ' mald' : ''); S.innerHTML = q ? quadro(q) : ''; if (q) an(S, [{ transform: 'scale(2.2) rotate(-40deg)' }, { transform: 'none' }], { duration: 320, easing: QUICA }); }
   }
   for (const k of [...U.keys()]) if (!vistos.has(k)) tiraU(k);
   const naMao = new Set(p.hand.map(c => c.uid)), mostra = s.phase !== 'mulligan';
@@ -118,7 +120,9 @@ function desenha(s) {
   const w = p.weapon, W = $('#arma'); W.hidden = !w; if (w) { const a = getWeaponAtk(s, 'player'); if (W.dataset.uid !== String(w.uid)) { W.dataset.uid = w.uid; W.innerHTML = `<div class="disco">${quadro(w.id)}</div><div class="et at">${us('losango')}<div class="num"></div></div><div class="et vi">${us('escudo')}<div class="num"></div></div>`; } const [x, y] = W.querySelectorAll('.num'); x.textContent = a; x.className = 'num' + cor(a, CARDS[w.id].atk); y.textContent = w.dur; y.className = 'num' + cor(w.dur, CARDS[w.id].dur); }
   $('#fumaca').innerHTML = Array.from({ length: p.smoke }, () => `<i>${us('fumo')}</i>`).join('');
   for (const [k, l] of [['#campo-eu', p], ['#campo-ri', e]]) { const E = $(k); E.hidden = !l.field; if (l.field && E.dataset.uid !== String(l.field.uid)) { E.dataset.uid = l.field.uid; E.innerHTML = `<div class="disco">${quadro(l.field.id)}</div><div class="num"></div>`; } if (l.field) E.querySelector('.num').textContent = l.field.turns ?? ''; }
-  $('#estado').innerHTML = [p.copyNext && 'Próxima magia em dobro', p.stepped && 'Arma alcança o chefe', p.nextBuff && `Próxima criatura +${p.nextBuff.atk}/+${p.nextBuff.hp}`, p.fatigue && `Quebra-Galho ${p.fatigue} de ${FATIGUE_LIMIT}`].filter(Boolean).map(t => `<span>${t}</span>`).join('');
+  $('#estado').innerHTML = [p.copyNext && 'Próxima magia em dobro', p.stepped && 'Arma alcança o chefe', p.immune && 'Imune a dano', p.heroStone && 'Seu herói virou pedra', e.glare && 'Sem óculos: quem atacar vira pedra', s.active === 'player' && mostra && e.turns > 0 && !e.turn.hurt && e.passives.includes('olhempramim') && 'Ele quer atenção: cause dano a ele ou sofra 3', p.nextBuff && `Próxima criatura +${p.nextBuff.atk}/+${p.nextBuff.hp}`, p.fatigue && `Quebra-Galho ${p.fatigue} de ${FATIGUE_LIMIT}`].filter(Boolean).map(t => `<span>${t}</span>`).join('');
+  const jeito = e.glare ? '_olhar' : e.stress ? '_' + e.stress : ''; if (jeito !== figura) { figura = jeito; $('#rival .figc').innerHTML = chefe(s.enemyId + jeito); }
+  $('#eu').classList.toggle('pedra', !!p.heroStone); for (const [i, B] of selos) { const n = PASSIVES[i].stressMax ? `${e.stress}/${PASSIVES[i].stressMax}` : ['medusa', 'flautista'].includes(i) ? 2 - e.turns % 2 : ''; if (B.textContent !== String(n)) { B.textContent = n; pulo(B); } }
   st.classList.toggle('vez-rival', s.active === 'enemy' && mostra); marcas(); mao();
 }
 function marcas() {
@@ -126,7 +130,7 @@ function marcas() {
   const alvos = new Set(step && step.kind !== 'slot' ? step.valid : []), esc = new Set(sel ? [sel.uid, ...(sel.tributes || []), ...(sel.targets || [])] : []);
   st.classList.toggle('mirando', !!step && (alvos.size > 0));
   for (const [uid, o] of U) { const c = find(V, uid); if (!c) continue; const m = o.l === 'player', pode = on && m && canAttack(b, c), k = o.el.classList, of = o.el.querySelector('.ofer'); if (pode) algo = true;
-    k.toggle('pronta', pode && !sel); k.toggle('dorme', m && c.sick && !canAttack(V, c)); k.toggle('cansada', m && !c.sick && c.attacks < 1 && V.active === 'player'); k.toggle('valida', alvos.has(uid)); k.toggle('escol', !!step && esc.has(uid)); if (of) of.hidden = !(on && !sel && canOffer(b, c)); }
+    k.toggle('pronta', pode && !sel); k.toggle('dorme', m && c.sick && !canAttack(V, c)); k.toggle('pedra', !!c.stone); k.toggle('bloqueio', !!c.block); k.toggle('encantada', !!c.home); k.toggle('cansada', m && !c.sick && c.attacks < 1 && V.active === 'player'); k.toggle('valida', alvos.has(uid)); k.toggle('escol', !!step && esc.has(uid)); if (of) of.hidden = !(on && !sel && canOffer(b, c)); }
   for (const [uid, c] of M) { const h = V.sides.player.hand.find(x => x.uid === uid); if (!h) continue; const cu = getCost(V, 'player', h), d = CARDS[h.id], ok = on && !whyNotPlay(b, 'player', uid); if (ok) algo = true; const k = c.el.classList; k.toggle('ok', ok); k.toggle('nao', on && !ok); k.toggle('menos', cu < d.cost); k.toggle('falta', cu > d.cost || cu > V.sides.player.mana); c.el.querySelector('.custo .num').textContent = cu; c.el.setAttribute('aria-label', `${d.name}, custo ${cu}`); }
   const arma = on && canHeroAttack(b, 'player'), pw = on && !whyNotPower(b); if (arma || pw) algo = true;
   $('#arma').classList.toggle('pronta', arma && !sel); $('#eu').classList.toggle('pronta', arma && !sel); $('#poder').classList.toggle('livre', pw); $('#rival').classList.toggle('valida', alvos.has('hero:enemy'));
@@ -138,20 +142,32 @@ function marcas() {
 /* ---------- mão ---------- */
 function criaC(c) {
   const el = mk(c.id), o = { uid: c.uid, id: c.id, el, novo: true }; el.tabIndex = 0; el.setAttribute('role', 'button'); M.set(c.uid, o); $('#mao').append(el);
-  el.addEventListener('pointerenter', () => { if (!sel) { hov = o; mao(); } }); el.addEventListener('pointerleave', () => { if (hov === o && !sel) { hov = null; mao(); } });
   el.addEventListener('focus', () => { if (el.matches(':focus-visible')) { hov = o; mao(); } }); el.addEventListener('blur', () => { if (hov === o && !sel) { hov = null; mao(); } });
-  el.addEventListener('pointerdown', e => { if (!e.button) { e.preventDefault(); pega(o, e); } }); el.addEventListener('contextmenu', e => { e.preventDefault(); insp(c.id); });
+  el.addEventListener('pointerdown', e => { if (!e.button) { e.preventDefault(); pega(cartaSob(xy(e)) || o, e); } }); el.addEventListener('contextmenu', e => { e.preventDefault(); insp((cartaSob(xy(e)) || o).id); });
   el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (sel?.uid === o.uid) cancela(); else if (vivo()) { cancela(); if (pega(o)) { sel.fixo = true; avanca(); } } } const l = [...M.values()], i = l.indexOf(o), v = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (v) l[(i + v + l.length) % l.length].el.focus(); });
 }
 function mao() {
   const l = [...M.values()], n = l.length, s = sel?.kind === 'card' ? M.get(sel.uid) : null; if (!sel || s) foco((s || hov || {}).id);
   const base = Math.max(.587, Math.min(.66, .587 * (.8 + .21 * Math.max(1, Math.min(1.4, .68 / ESC))))), w = 300 * base, pa = Math.min(w * .76, (970 - w) / Math.max(1, n - 1)), hi = l.indexOf(hov);
-  l.forEach((c, i) => { const k = i - (n - 1) / 2; let x = 965 + k * pa, y = 945 + Math.min(24, k * k * 3.4), r = Math.max(-12, Math.min(12, k * Math.min(4, 24 / n))), z = i + 1, sc = base; if (hi >= 0 && i !== hi) { const d = i - hi; x += Math.sign(d) * (Math.abs(d) === 1 ? 34 : Math.abs(d) === 2 ? 12 : 0); }
+  l.forEach((c, i) => { const k = i - (n - 1) / 2; let x = 965 + k * pa, y = 945 + Math.min(24, k * k * 3.4), r = Math.max(-12, Math.min(12, k * Math.min(4, 24 / n))), z = i + 1, sc = base; c.rep = { x, y, r: r * Math.PI / 180, s: base }; if (hi >= 0 && i !== hi) { const d = i - hi; x += Math.sign(d) * (Math.abs(d) === 1 ? 34 : Math.abs(d) === 2 ? 12 : 0); }
     if (c === hov && c !== s) { sc = base * 1.06; y = 1080 - 225 * sc - 14; r = 0; z = 50; } if (c === s && !sel.arr) { y -= 46; r = 0; z = 50; } c.el.classList.toggle('hov', c === hov); if (!(c === s && sel.arr)) { c.el.style.zIndex = z; c.el.style.transform = `translate(${x}px,${y}px) rotate(${r}deg) scale(${sc})`; } });
 }
 
+// Carta da mão sob o ponteiro. Usa o lugar de descanso de cada uma, e não o elemento na tela:
+// a carta destacada sobe e empurra as vizinhas, e se isso mudasse o alvo o destaque piscaria.
+function cartaSob(p) {
+  for (const c of [...M.values()].reverse()) { if (!c.rep) continue; const { x, y, r, s } = c.rep, dx = p.x - x, dy = p.y - y, lx = dx * Math.cos(r) + dy * Math.sin(r), ly = dy * Math.cos(r) - dx * Math.sin(r); if (Math.abs(lx) <= 150 * s && ly >= -225 * s) return c; }
+  if (hov?.rep && M.get(hov.uid) === hov) { const s = hov.rep.s * 1.06; if (Math.abs(p.x - hov.rep.x) <= 150 * s && p.y >= 1066 - 450 * s) return hov; } // parte da carta destacada acima da fileira
+  return null;
+}
+let hovMouse = false;
+addEventListener('pointermove', e => {
+  if (sel || !T_.hidden) return; const c = e.target.closest?.('#insp,#cartas,#troca,#pasta') ? null : cartaSob(xy(e));
+  if (c === hov || (!c && !hovMouse)) return; hov = c; hovMouse = !!c; mao();
+});
+
 /* ---------- escolha e jogada ---------- */
-const xy = e => { const r = st.getBoundingClientRect(); return { x: (e.clientX - r.left) / ESC, y: (e.clientY - r.top) / ESC }; };
+const xy = e => { const r = st.getBoundingClientRect(); return DEITA ? { x: (e.clientY - r.top) / ESC, y: (r.right - e.clientX) / ESC } : { x: (e.clientX - r.left) / ESC, y: (e.clientY - r.top) / ESC }; };
 const treme1 = el => an(el, [0, -7, 7, -5, 5, 0].map(x => ({ translate: x + 'px 0' })), { duration: 280 });
 function pega(o, e) {
   if (!vivo()) return false; if (sel) { cancela(); return false; }
@@ -160,14 +176,14 @@ function pega(o, e) {
 }
 function mira(s, e) {
   if (!vivo()) return; const heroi = s.kind === 'heroAttack', c = !heroi && find(b, s.uid);
-  if (heroi ? !canHeroAttack(b, 'player') : !canAttack(b, c)) { dica(heroi ? (b.sides.player.weapon ? 'Você já atacou com a arma neste turno.' : '') : c.sick ? `${def(c).name} só pode atacar no próximo turno.` : c.attacks < 1 ? `${def(c).name} já atacou neste turno.` : 'Sem ataque para usar.'); return; }
+  if (heroi ? !canHeroAttack(b, 'player') : !canAttack(b, c)) { dica(heroi ? (b.sides.player.heroStone ? 'Seu herói virou pedra e não ataca neste turno.' : b.sides.player.weapon ? 'Você já atacou com a arma neste turno.' : '') : c.stone ? `${def(c).name} virou pedra e não ataca neste turno.` : c.sick ? `${def(c).name} só pode atacar no próximo turno.` : c.attacks < 1 ? `${def(c).name} já atacou neste turno.` : 'Sem ataque para usar.'); return; }
   sel = { ...s, ini: e && xy(e) }; if (!e) { if (direto()) return; sel.fixo = true; } marcas();
 }
 // Só há o chefe para atacar: o clique já ataca.
 function direto() { const h = sel.kind === 'heroAttack', v = h ? heroAttackTargets(b, 'player') : attackTargets(b, find(b, sel.uid)); if (v.length === 1 && v[0] === 'hero:enemy') { const u = sel.uid; faz(() => h ? heroAttack(b, v[0]) : attack(b, u, v[0])); return true; } return false; }
 function cancela() { const c = sel && M.get(sel.uid); if (c) c.el.classList.remove('arr'); sel = null; hov = null; fio(); marcas(); mao(); dica(''); }
 function fio(a, p) { const d = a ? `M${a.x} ${a.y}Q${(a.x + p.x) / 2} ${Math.min(a.y, p.y) - 90} ${p.x} ${p.y}` : ''; $('#fio').setAttribute('d', d); $('#fio0').setAttribute('d', d); }
-const lugar = t => t === 'hero:enemy' ? { x: 960, y: 170 } : t === 'hero:player' ? { x: 254, y: 772 } : (o => o ? { x: XS[o.l][o.slot], y: YS[o.l] - (o.l === 'player' ? 130 : 105) } : { x: 960, y: 540 })(U.get(t));
+const lugar = t => t === 'hero:enemy' ? { x: 960, y: 170 } : t === 'hero:player' ? { x: 200, y: 720 } : (o => o ? { x: XS[o.l][o.slot], y: YS[o.l] - (o.l === 'player' ? 130 : 105) } : { x: 960, y: 540 })(U.get(t));
 function avanca() {
   let s = nextStep(b, sel);
   if (s.kind === 'slot' && (sel.tributes.length || s.valid.length === 1)) { sel.slot = sel.tributes.length ? find(b, sel.tributes.at(-1)).slot : s.valid[0]; s = nextStep(b, sel); }
@@ -186,12 +202,12 @@ function volta(t) { const c = M.get(sel.uid); cancela(); if (t) dica(t); if (c) 
 addEventListener('pointermove', e => {
   if (!sel || !vivo()) return; const p = xy(e);
   if (sel.kind === 'card') { const c = M.get(sel.uid); if (!sel.fixo) { if (!sel.arr && Math.hypot(p.x - sel.ini.x, p.y - sel.ini.y) > 9) { sel.arr = true; hov = null; c.el.classList.add('arr'); marcas(); mao(); } if (sel.arr) { sel.r += ((p.x - sel.lx) * 1.1 - sel.r) * .22; sel.lx = p.x; c.el.style.zIndex = 99; c.el.style.transform = `translate(${p.x}px,${p.y}px) rotate(${Math.max(-10, Math.min(10, sel.r))}deg) scale(${p.y < 790 ? .46 : .64})`; } } else if (['tribute', 'target'].includes(nextStep(b, sel).kind)) { const m = new DOMMatrix(getComputedStyle(c.el).transform); fio(sel.targets.length ? lugar(sel.targets.at(-1)) : { x: m.e, y: m.f - 120 }, p); } else fio(); return; }
-  fio(sel.kind === 'heroAttack' ? { x: 254, y: 740 } : lugar(sel.uid), p);
+  fio(sel.kind === 'heroAttack' ? { x: 200, y: 640 } : lugar(sel.uid), p);
 });
 function sob(p) {
   for (const [uid, o] of U) if (Math.abs(p.x - XS[o.l][o.slot]) < 122 && p.y > YS[o.l] - (o.l === 'player' ? 272 : 215) && p.y < YS[o.l] + 46) return { alvo: uid, vaga: o.l === 'player' ? o.slot : -1 };
   const r = { vaga: p.y > 500 && p.y < 815 ? XS.player.findIndex(x => Math.abs(p.x - x) < 158) : -1, fora: p.y > 800 };
-  if (Math.abs(p.x - 960) < 175 && p.y > -30 && p.y < 330) r.alvo = 'hero:enemy'; else if (Math.hypot(p.x - 254, p.y - 772) < 105) r.alvo = 'hero:player'; return r;
+  if (Math.abs(p.x - 960) < 175 && p.y > -30 && p.y < 330) r.alvo = 'hero:enemy'; else if (Math.abs(p.x - 200) < 160 && p.y > 550 && p.y < 890) r.alvo = 'hero:player'; return r;
 }
 addEventListener('pointerup', e => {
   if (!sel || e.button || !vivo()) return; const p = xy(e);
@@ -214,34 +230,48 @@ async function faz(fn) {
 const foto = () => { const { events, ...r } = b; return structuredClone(r); };
 async function toca(g) { for (const ev of b.events.splice(0)) { if (g !== ger) return; if (golpe && ev.t !== 'damage') recolhe(); await (MOSTRA[ev.t] || (async x => desenha(x.snap)))(ev); } if (golpe) recolhe(); }
 let golpe = null;
-function recolhe() { const { el, dx, dy, r } = golpe; golpe = null; el.getAnimations().forEach(a => a.cancel()); an(el, [{ transform: `translate(${dx}px,${dy}px) rotate(${r}deg)` }, { transform: 'none' }], { duration: 280, easing: SAI }).then(() => { el.style.zIndex = ''; if (el.dataset.solto) el.remove(); }); }
+function recolhe() { const { el, dx, dy, r, fim } = golpe; golpe = null; el.getAnimations().forEach(a => a.cancel()); an(el, [{ transform: `translate(${dx}px,${dy}px) rotate(${r}deg)` }, { transform: 'none' }], { duration: 280, easing: SAI }).then(() => { el.style.zIndex = ''; fim?.(); }); }
 function salto(p, t, c) { const e = document.createElement('div'); e.className = 'num salto'; e.textContent = t; e.style.cssText = `left:${p.x}px;top:${p.y - 80}px;color:${c}`; st.append(e); e.animate([{ transform: 'scale(.5)', opacity: 0 }, { transform: 'scale(1.4)', opacity: 1, offset: .22 }, { transform: 'scale(1) translateY(-16px)', opacity: 1, offset: .7 }, { transform: 'translateY(-56px)', opacity: 0 }], { duration: 950, easing: 'ease-out' }).finished.then(() => e.remove()); }
 function papeis(x, y, cs, n = 16) { if (calma) return; for (let i = 0; i < n; i++) { const e = document.createElement('div'); e.className = 'pap'; const a = Math.random() * 6.28, r = 70 + Math.random() * 130; e.style.cssText = `left:${x - 13}px;top:${y - 9}px;background:${cs[i % cs.length]}`; st.append(e); e.animate([{ transform: 'rotate(0) scale(.6)' }, { transform: `translate(${Math.cos(a) * r}px,${Math.sin(a) * r * .7 - 40}px) rotate(${a * 120}deg)`, offset: .45, easing: 'ease-in' }, { transform: `translate(${Math.cos(a) * r * 1.25}px,${Math.sin(a) * r * .6 + 110}px) rotate(${a * 260}deg)`, opacity: 0 }], { duration: 650 + Math.random() * 350, easing: 'cubic-bezier(.1,.8,.3,1)' }).finished.then(() => e.remove()); } }
 const treme = n => { if (!calma) $('#cena').animate([0, n, -n, n * .6, -n * .4, 0].map(y => ({ transform: `translate(${y * .4}px,${y}px)` })), { duration: 260 }); };
 async function faixa(t, ms = 650) { const e = document.createElement('div'); e.className = 'faixa'; e.textContent = t; st.append(e); an(e, [{ transform: 'translate(-50%,-50%) scale(1.8) rotate(6deg)', opacity: 0 }, { transform: 'translate(-50%,-50%) rotate(-2deg)', opacity: 1 }], { duration: 220, easing: QUICA }); await esp(ms); e.remove(); }
 const pulo = el => an(el, [{ transform: 'scale(1)' }, { transform: 'scale(1.32) rotate(-8deg)' }, { transform: 'none' }], { duration: 340, easing: QUICA });
+// O herói sai do lugar com a arma na mão: agacha, salta até o alvo e volta quando o golpe acerta.
+async function avancaHeroi(ev, A, B) {
+  const E = $('#eu'), el = $('#eu .figh'), arma = document.createElement('div'), dx = (B.x - A.x) * .8, dy = (B.y - A.y) * .8 + 30, L = Math.hypot(dx, dy) || 1, ms = calma ? 1 : 460;
+  arma.className = 'empunha'; arma.innerHTML = img(V.sides.player.weapon.id); el.append(arma); E.classList.add('avanca'); som('faca');
+  el.animate([{ transform: 'none', easing: 'ease-out' }, { transform: `translate(${-dx / L * 44}px,${-dy / L * 26}px) rotate(-9deg) scale(1.06,.9)`, offset: .45, easing: 'cubic-bezier(.6,0,.9,.5)' }, { transform: `translate(${dx}px,${dy}px) rotate(12deg) scale(.86)` }], { duration: ms, fill: 'forwards' });
+  arma.animate([{ transform: 'rotate(0) scale(.4)' }, { transform: 'rotate(-75deg) scale(1.05)', offset: .5, easing: 'ease-in' }, { transform: 'rotate(55deg) scale(1.15)' }], { duration: ms, fill: 'forwards' });
+  golpe = { el, dx, dy, r: 12, uid: ev.uid, corte: true, fim: () => { arma.remove(); E.classList.remove('avanca'); } }; await esp(ms);
+}
+// Risco branco que atravessa o alvo na direção do golpe.
+function corte(p, dx, dy, n) {
+  if (calma) return; const e = document.createElement('div'), g = `rotate(${Math.atan2(dy, dx) * 180 / Math.PI + 90}deg) scale(${Math.min(1.5, .9 + n * .06)})`; e.className = 'corte-golpe'; e.style.left = p.x + 'px'; e.style.top = p.y + 'px';
+  e.innerHTML = '<svg viewBox="0 0 120 120"><path d="M8 84Q60 6 112 44Q64 34 8 84Z" fill="#fff" stroke="#1a1020" stroke-width="4" stroke-linejoin="round"/></svg>'; st.append(e);
+  e.animate([{ transform: g, clipPath: 'inset(0 100% 0 0)' }, { transform: g, clipPath: 'inset(0)', offset: .4 }, { transform: g, clipPath: 'inset(0 0 0 100%)' }], { duration: 300, fill: 'forwards' }).finished.then(() => e.remove());
+}
 const MOSTRA = {
   async play(ev) {
     som(CARDS[ev.id].type === 'magia' ? 'maquina' : 'pasta'); const d = CARDS[ev.id], x = XS.player[vagaJogada ?? 1];
     if (ev.side === 'player') {
       const uid = [...M.keys()].find(k => !ev.snap.sides.player.hand.some(c => c.uid === k)), c = M.get(uid);
       if (c) { M.delete(uid); c.el.classList.remove('arr', 'ok', 'hov'); c.el.style.zIndex = 70; const de = c.el.style.transform; desenha(ev.snap); const t = ev.targets?.length ? lugar(ev.targets.at(-1)) : null;
-        const cr = d.type === 'criatura', k = cr ? [`translate(${x}px,560px) scale(.42)`, `translate(${x}px,560px) scale(.38)`] : d.type === 'arma' ? ['translate(420px,700px) scale(.6)', 'translate(424px,806px) scale(.16)'] : d.type === 'campo' ? ['translate(560px,560px) scale(.7)', 'translate(452px,578px) scale(.16)'] : d.type === 'equipamento' && t ? [`translate(${t.x}px,${t.y - 60}px) scale(.5)`, `translate(${t.x + 80}px,${t.y - 60}px) scale(.12) rotate(360deg)`] : ['translate(960px,560px) scale(.86) rotate(-3deg)', 'translate(960px,560px) scale(.8)'];
+        const cr = d.type === 'criatura', k = cr ? [`translate(${x}px,560px) scale(.42)`, `translate(${x}px,560px) scale(.38)`] : d.type === 'arma' ? ['translate(420px,700px) scale(.6)', 'translate(436px,806px) scale(.16)'] : d.type === 'campo' ? ['translate(560px,560px) scale(.7)', 'translate(452px,578px) scale(.16)'] : d.type === 'equipamento' && t ? [`translate(${t.x}px,${t.y - 60}px) scale(.5)`, `translate(${t.x + 80}px,${t.y - 60}px) scale(.12) rotate(360deg)`] : ['translate(960px,560px) scale(.86) rotate(-3deg)', 'translate(960px,560px) scale(.8)'];
         await an(c.el, [{ transform: de }, { transform: k[0], offset: cr ? .7 : .5 }, { transform: k[1], opacity: d.type === 'magia' ? 0 : 1 }], { duration: cr ? 280 : 560, easing: SAI }); c.el.remove(); if (cr) papeis(x, 560, ['#f4be3f', '#f3f0e6', '#d9a02c']); else if (d.type === 'magia') papeis(960, 560, ['#5b7fe0', '#f3f0e6'], 12); return; }
     }
     desenha(ev.snap); const f = mk(ev.id); f.style.cssText += ';left:-150px;top:-225px;z-index:74'; st.append(f);
     await an(f, [{ transform: 'translate(610px,20px) scale(.36) rotateY(180deg)' }, { transform: 'translate(960px,400px) scale(.95) rotateY(0)', offset: .28 }, { transform: 'translate(960px,400px) scale(.95)', offset: .86 }, { transform: 'translate(960px,400px) scale(.7)', opacity: 0 }], { duration: 1250, easing: 'cubic-bezier(.4,0,.2,1)' }); if (calma) await esp(500); f.remove();
   },
-  async summon(ev) { desenha(ev.snap); const o = U.get(ev.uid); if (!o) return; const f = o.el.querySelector('.fig'), G = CARDS[o.id].tribute || CARDS[o.id].cost > 3, p = an(f, [{ transform: 'translateY(-190px) scale(.4) rotate(-6deg)', easing: 'cubic-bezier(.55,0,1,.45)' }, { transform: 'translateY(0) scale(1.04,1.06)', offset: .45 }, { transform: 'scale(1.13,.86)', offset: .58 }, { transform: 'scale(.97,1.05)', offset: .78 }, { transform: 'none' }], { duration: 560 }); await esp(250); som('carimbo'); treme(G ? 8 : 3); papeis(XS[o.l][o.slot], YS[o.l], ['#b9a6c4', '#d8d3e3'], 8); await p; },
+  async summon(ev) { desenha(ev.snap); const o = U.get(ev.uid); if (!o) return; const f = o.el.querySelector('.fig'), G = CARDS[o.id].tribute || CARDS[o.id].cost > 3, p = an(f, [{ transform: 'translateY(-190px) scale(.4) rotate(-6deg)', easing: 'cubic-bezier(.55,0,1,.45)' }, { transform: 'translateY(0) scale(1.04,1.06)', offset: .45 }, { transform: 'scale(1.13,.86)', offset: .58 }, { transform: 'scale(.97,1.05)', offset: .78 }, { transform: 'none' }], { duration: 560 }); await esp(250); const [voz, tom] = VOZES[o.id] ?? [], fala = existe('inv_' + voz); som('carimbo', 1, fala ? .4 : 1); if (fala) som('inv_' + voz, tom, 1.3); treme(G ? 8 : 3); papeis(XS[o.l][o.slot], YS[o.l], ['#b9a6c4', '#d8d3e3'], 8); await p; },
   async attack(ev) {
     desenha(ev.snap); const h = ev.uid === 'hero:player', A = lugar(ev.uid), B = lugar(ev.target); let el;
-    if (h) { som('faca'); el = document.createElement('div'); el.className = 'arremesso'; el.dataset.solto = 1; el.style.cssText = `left:${A.x + 120}px;top:${A.y - 20}px`; el.innerHTML = quadro(V.sides.player.weapon.id); st.append(el); A.x += 120; pulo($('#eu')); } else el = U.get(ev.uid)?.el; if (!el) return;
-    const f = h ? .96 : .74, dx = (B.x - A.x) * f, dy = (B.y - A.y) * f, L = Math.hypot(dx, dy) || 1, r = h ? 380 : dx >= 0 ? 7 : -7; el.style.zIndex = 60;
-    el.animate([{ transform: 'none', easing: 'ease-out' }, { transform: `translate(${-dx / L * 36}px,${-dy / L * 36}px) rotate(${h ? -30 : -r}deg)`, offset: .52, easing: 'cubic-bezier(.55,0,1,.45)' }, { transform: `translate(${dx}px,${dy}px) rotate(${r}deg)` }], { duration: calma ? 1 : 330, fill: 'forwards' }); golpe = { el, dx, dy, r, uid: ev.uid }; await esp(330);
+    if (h) return avancaHeroi(ev, A, B); el = U.get(ev.uid)?.el; if (!el) return;
+    const f = .74, dx = (B.x - A.x) * f, dy = (B.y - A.y) * f, L = Math.hypot(dx, dy) || 1, r = dx >= 0 ? 7 : -7; el.style.zIndex = 60;
+    el.animate([{ transform: 'none', easing: 'ease-out' }, { transform: `translate(${-dx / L * 36}px,${-dy / L * 36}px) rotate(${-r}deg)`, offset: .52, easing: 'cubic-bezier(.55,0,1,.45)' }, { transform: `translate(${dx}px,${dy}px) rotate(${r}deg)` }], { duration: calma ? 1 : 330, fill: 'forwards' }); golpe = { el, dx, dy, r, uid: ev.uid }; await esp(330);
   },
   async damage(ev) {
     som('baque'); desenha(ev.snap); const g = golpe, forte = Math.max(...ev.hits.map(h => h.n)); treme(forte > 3 ? 8 : 4);
-    const l = ev.hits.map(h => { const p = lugar(h.target), heroi = typeof h.target === 'string'; salto(p, '-' + h.n, '#ff8a70'); if (!g || h.target !== g.uid) papeis(p.x, p.y, ['#ffe6a3', '#ffb347', '#f3f0e6'], 8);
+    const l = ev.hits.map(h => { const p = lugar(h.target), heroi = typeof h.target === 'string'; salto(p, '-' + h.n, '#ff8a70'); if (g?.corte && h.target !== g.uid) corte(p, g.dx, g.dy, h.n); if (!g || h.target !== g.uid) papeis(p.x, p.y, ['#ffe6a3', '#ffb347', '#f3f0e6'], 8);
       const el = heroi ? (h.target === 'hero:enemy' ? $('#rival .figc') : $('#eu')) : U.get(h.target)?.el.querySelector('.fig'), s = h.target === 'hero:enemy' || U.get(h.target)?.l === 'enemy' ? 1 : -1;
       return an(el, [{ transform: 'none', filter: 'brightness(2.6) saturate(.2)' }, { transform: `translateX(${18 * s}px) rotate(${6 * s}deg) scale(.95)`, offset: .3 }, { transform: 'none' }], { duration: 400, easing: SAI }); });
     if (g) { await esp(90); if (golpe) recolhe(); } await Promise.all(l); if (calma) await esp(200);
@@ -253,23 +283,88 @@ const MOSTRA = {
   async weapon(ev) { som('faca'); desenha(ev.snap); await pulo($('#arma .disco')); }, async field(ev) { desenha(ev.snap); await pulo($(ev.side === 'player' ? '#campo-eu' : '#campo-ri')); },
   async smoke(ev) { som('spray'); desenha(ev.snap); if (ev.n < 0) salto(lugar('hero:' + ev.side), 'Puf!', '#d8d3e3'); await pulo($('#fumaca')); await esp(140); },
   async power(ev) { som('altofalante'); desenha(ev.snap); pulo($('#poder')); an($('#eu'), [{ transform: 'none' }, { transform: 'scale(1.25) rotate(-4deg)', offset: .35 }, { transform: 'scale(1.25) rotate(3deg)', offset: .6 }, { transform: 'none' }], { duration: 700 }); await faixa(CLASSES[ev.snap.cls].power.name + '!', 700); },
+  async banner(ev) { desenha(ev.snap); som('altofalante'); pulo($(ev.side === 'player' ? '#eu .figh' : '#rival .figc')); await faixa(ev.text2, 600); },
+  // A pata sai do chefe, arma o golpe e desce no alvo.
+  async paw(ev) {
+    desenha(ev.snap); const B = lugar(ev.target), e = document.createElement('div'), meu = ev.side === 'player', F = $(meu ? '#eu .figh' : '#rival .figc'); e.className = 'pata-golpe'; e.innerHTML = img('p_pata'); e.style.left = B.x + 'px'; e.style.top = B.y + 'px'; st.append(e);
+    const dx = (meu ? 260 : 1070) - B.x, dy = (meu ? 700 : 210) - B.y; an(F, [{ transform: 'none' }, { transform: 'translate(26px,-14px) rotate(9deg)', offset: .5 }, { transform: 'translate(-14px,18px) rotate(-8deg)', offset: .75 }, { transform: 'none' }], { duration: 760, easing: 'ease-in-out' }); som('pata');
+    await an(e, [{ transform: `translate(${dx}px,${dy}px) rotate(0) scale(.45)`, opacity: 0 }, { transform: `translate(${dx * .55}px,${dy * .5 - 150}px) rotate(150deg) scale(1.15)`, opacity: 1, offset: .6, easing: 'cubic-bezier(.7,0,1,.5)' }, { transform: 'translate(0,-46px) rotate(180deg) scale(1)', opacity: 1 }], { duration: 430 });
+    e.style.transform = 'translate(0,-46px) rotate(180deg)'; treme(9); papeis(B.x, B.y, ['#eef2fa', '#c8d0dd', '#ffd34d', '#ff7a3a'], 14);
+    e.animate([{ transform: 'translate(0,-46px) rotate(180deg) scale(1.12,.86)' }, { transform: 'translate(0,-46px) rotate(180deg)', offset: .3, opacity: 1 }, { transform: 'translate(0,-190px) rotate(180deg) scale(.8)', opacity: 0 }], { duration: calma ? 1 : 520, easing: 'ease-out', fill: 'forwards' }).finished.then(() => e.remove());
+  },
+  // Metade da vida: apagam as luzes, os holofotes giram e ele muda de cara.
+  async encore(ev) {
+    desenha(ev.snap); const L = document.createElement('div'); L.className = 'holofotes'; L.innerHTML = '<i></i><i></i><i></i>'; st.append(L); som('bis'); await an(L, [{ opacity: 0 }, { opacity: 1 }], { duration: 260 });
+    $('#rival .figc').innerHTML = chefe(b.enemyId + '_bis'); treme(8); an($('#rival .figc'), [{ transform: 'scale(1.5) rotate(-6deg)' }, { transform: 'scale(.94) rotate(4deg)', offset: .5 }, { transform: 'none' }], { duration: 620, easing: QUICA });
+    papeis(700, 330, ['#ff4f8b', '#ffd34d', '#1fb5a4', '#f3f0e6'], 22); papeis(1220, 330, ['#ff4f8b', '#ffd34d', '#1fb5a4', '#f3f0e6'], 22); await faixa('Bis!', 1100); an(L, [{ opacity: 1 }, { opacity: 0 }], { duration: 400 }).then(() => L.remove());
+  },
+  // Ela baixa os óculos (e depois põe de volta). A figura troca em desenha().
+  async glare(ev) {
+    if (!ev.on) return desenha(ev.snap);
+    som('bis'); const L = document.createElement('div'); L.className = 'clarao'; st.append(L); desenha(ev.snap); treme(6);
+    an($('#rival .figc'), [{ transform: 'scale(1.18)' }, { transform: 'scale(.97)', offset: .6 }, { transform: 'none' }], { duration: 520, easing: QUICA });
+    an(L, [{ opacity: 0 }, { opacity: 1, offset: .2 }, { opacity: 0 }], { duration: 900 }).then(() => L.remove()); await faixa('Quem acendeu a luz?', 900);
+  },
+  async petrify(ev) {
+    som('grampo'); desenha(ev.snap); const h = typeof ev.target === 'string', p = lugar(ev.target), el = h ? $('#eu .figh') : U.get(ev.target)?.el.querySelector('.fig');
+    papeis(p.x, p.y, ['#b9bccb', '#8e92a8', '#d7d9e4'], 14); salto(p, 'Pedra!', '#d7d9e4');
+    await an(el, [{ transform: 'none' }, { transform: 'scale(1.08,.94)', offset: .3 }, { transform: 'scale(.98,1.03)', offset: .6 }, { transform: 'none' }], { duration: 380 });
+  },
+  // A criatura atravessa a mesa: some de um lado e o desenho anda até o outro.
+  async cross(ev) {
+    const A = lugar(ev.uid), g = ger; tiraU(ev.uid); desenha(ev.snap); const B = lugar(ev.uid), F = U.get(ev.uid)?.el; if (!F) return;
+    if (ev.lured) { som('altofalante'); an($('#rival .figc'), [0, -7, 7, -5, 0].map(r => ({ transform: `rotate(${r}deg)` })), { duration: 800 });
+      for (let i = 0; i < 6; i++) setTimeout(async () => { if (g !== ger) return; const e = document.createElement('div'); e.className = 'num notinha'; e.textContent = i % 2 ? '♪' : '♫'; e.style.color = ['#ffd34d', '#8dffb8', '#ff8ab8'][i % 3]; st.append(e); await an(e, [{ transform: 'translate(960px,190px) scale(.5)', opacity: 0 }, { transform: `translate(${(960 + A.x) / 2 + (i % 2 ? 90 : -90)}px,${(190 + A.y) / 2}px) scale(1.3) rotate(${i % 2 ? 20 : -20}deg)`, opacity: 1, offset: .55 }, { transform: `translate(${A.x + (i - 2.5) * 30}px,${A.y - 40}px) scale(.8)`, opacity: 0 }], { duration: 700, easing: 'ease-in-out' }); e.remove(); }, i * 80);
+    } else som('papel');
+    const dx = A.x - B.x, dy = A.y - B.y; F.style.zIndex = 62;
+    await an(F, [0, .25, .5, .75, 1].map((t, i) => ({ transform: `translate(${dx * (1 - t)}px,${dy * (1 - t) - (i % 2 ? 34 : 0)}px) rotate(${i % 2 ? (i > 2 ? -7 : 7) : 0}deg)`, offset: t })), { duration: ev.lured ? 900 : 560, easing: 'ease-in-out' }); F.style.zIndex = '';
+    if (ev.lured) await faixa(`${CARDS[U.get(ev.uid)?.id]?.name || 'Criatura'} seguiu a flauta!`, 620);
+  },
+  async stress(ev) { desenha(ev.snap); som('grampo'); salto({ x: 960, y: 150 }, `Estresse ${ev.snap.sides.enemy.stress} de 4`, '#ffb347'); await an($('#rival .figc'), [0, -6, 6, -4, 4, 0].map(x => ({ transform: `translateX(${x}px)` })), { duration: 300 }); },
+  // Perde a cabeça: a abóbora cai no meio da mesa do jogador e explode.
+  async boom(ev) {
+    faixa('Perdeu a cabeça!', 800); const e = document.createElement('div'); e.className = 'pata-golpe'; e.innerHTML = img('abobora'); st.append(e); e.style.left = '960px'; e.style.top = '620px'; som('faca');
+    await an(e, [{ transform: 'translate(-60px,-400px) scale(.4)' }, { transform: 'translate(-90px,-520px) rotate(200deg) scale(.8)', offset: .4 }, { transform: 'translate(0,0) rotate(720deg) scale(1.2)' }], { duration: 720, easing: 'ease-in' }); e.remove(); desenha(ev.snap); treme(14); papeis(960, 620, ['#ff8a2f', '#ffe46b', '#8dffb8', '#d9661a'], 26);
+  },
+  async block(ev) { som('grampo'); desenha(ev.snap); const p = lugar(ev.target); salto(p, 'Bloqueou!', '#ffe6a3'); papeis(p.x, p.y, ['#ffe46b', '#fffaf0', '#8fe3ff'], 10); await an(U.get(ev.target)?.el.querySelector('.fig'), [{ transform: 'none' }, { transform: 'scale(1.1,.94)', offset: .3 }, { transform: 'none' }], { duration: 300 }); },
+  // O paladino foi ignorado: o reflexo do espelho cega o jogador.
+  async vain(ev) {
+    som('bis'); const L = document.createElement('div'); L.className = 'clarao'; st.append(L); desenha(ev.snap); an($('#rival .figc'), [{ transform: 'none' }, { transform: 'scale(1.2) rotate(-5deg)', offset: .4 }, { transform: 'none' }], { duration: 620, easing: QUICA });
+    an(L, [{ opacity: 0 }, { opacity: 1, offset: .25 }, { opacity: 0 }], { duration: 900 }).then(() => L.remove()); await faixa('Olhem pra mim!', 760);
+  },
+  // Magia sorteada: a carta sai do chapéu, gira e aparece para o jogador ler.
+  async cast(ev) {
+    som('maquina'); desenha(ev.snap); const f = mk(ev.id), meu = ev.side === 'player', x = meu ? 200 : 960, y = meu ? 660 : 120; f.style.cssText += ';left:-150px;top:-225px;z-index:74'; st.append(f); papeis(x, y + 40, ['#c79bff', '#ffd34d', '#8fe3ff', '#ff8ab8'], 14);
+    await an(f, [{ transform: `translate(${x}px,${y}px) scale(.1) rotate(-200deg)` }, { transform: 'translate(960px,430px) scale(.95) rotate(0)', offset: .32 }, { transform: 'translate(960px,430px) scale(.95)', offset: .86 }, { transform: 'translate(960px,430px) scale(.7)', opacity: 0 }], { duration: 1300, easing: 'cubic-bezier(.4,0,.2,1)' }); if (calma) await esp(500); f.remove();
+  },
+  async arrow(ev) {
+    desenha(ev.snap); const A = ev.side === 'player' ? { x: 230, y: 660 } : { x: 960, y: 170 }, B = lugar(ev.target), e = document.createElement('div'), r = Math.atan2(B.y - A.y, B.x - A.x) * 180 / Math.PI, k = ev.big ? 1.7 : 1; e.className = 'flecha'; e.innerHTML = '<svg viewBox="0 0 120 30"><path class="o" d="M14 15H96" style="stroke-width:11"/><path d="M14 15H96" stroke="#c98a4a" stroke-width="5"/><path class="o" fill="#e6ecf7" d="M92 3l26 12-26 12 6-12z"/><path class="o" fill="#ff7a6b" d="M24 15L10 3H0l9 12-9 12h10z"/></svg>'; st.append(e); som('faca');
+    if (ev.side === 'enemy') an($('#rival .figc'), [{ transform: 'none' }, { transform: 'translateY(-8px) scale(1.03)' }, { transform: 'none' }], { duration: 200 });
+    await an(e, [{ transform: `translate(${A.x}px,${A.y}px) rotate(${r}deg) scale(${k})` }, { transform: `translate(${B.x}px,${B.y}px) rotate(${r}deg) scale(${k})` }], { duration: ev.big ? 340 : 210, easing: 'cubic-bezier(.5,0,.9,.6)' }); e.remove();
+  },
+  async immune(ev) { desenha(ev.snap); salto(lugar('hero:' + ev.side), 'Imune!', '#ffe6a3'); await esp(200); },
+  async bounce(ev) { som('papel'); const o = U.get(ev.uid); if (o) await an(o.el.querySelector('.fig'), [{ transform: 'none', opacity: 1 }, { transform: 'translateY(-60px) rotate(8deg) scale(.9)', opacity: 1, offset: .45 }, { transform: 'translateY(-260px) rotate(-14deg) scale(.2)', opacity: 0 }], { duration: 420, easing: SAI }); desenha(ev.snap); },
   async copy(ev) { som('teclas'); desenha(ev.snap); await faixa('Copiado!', 520); }, async burn(ev) { desenha(ev.snap); if (ev.side === 'player') await faixa(`Mão cheia: ${CARDS[ev.id].name} foi para o descarte`, 900); },
   async turn(ev) { desenha(ev.snap); if (ev.side === 'player' && ev.snap.sides.player.turns > 1) { som('senha'); await faixa('Sua vez', 480); } else await esp(320); },
 };
 const compra = c => { c.novo = false; return an(c.el, [{ transform: 'translate(1712px,960px) rotate(-25deg) scale(.35) rotateY(180deg)' }, { transform: 'translate(1450px,780px) rotate(-8deg) scale(.68)', offset: .5 }, { transform: c.el.style.transform }], { duration: 440, easing: SAI }); };
 
 /* ---------- luta ---------- */
-const CH = { ratos: ['rato', 'Bando de ratos', 'Enche a mesa de ratos fracos.', 'porao'], lobo: ['loboveloz', 'Ataque rápido', 'Bate forte, mas aguenta pouco.', 'patio'], slime: ['slimemedio', 'Muro de gosma', 'Enche a mesa de corpos que se dividem ao morrer.', 'esgoto'], goblins: ['ladrao', 'Ladrões esquivos', 'Atacam você mesmo com a sua mesa cheia.', 'penhor'], esqueletos: ['ossudo', 'Sacrifício', 'Troca os fracos por cavaleiros fortes.', 'cemiterio'], cogumelo: ['mofo', 'Esporos', 'Enfraquece suas criaturas aos poucos.', 'horta'], bruxa: ['raio', 'Praga', 'Causa 1 de dano a você no fim do turno em que usar magia.', 'brejo'], troll: ['trollzinho', 'Regeneração', 'Recupera 2 de vida por turno se tiver uma criatura em campo.', 'ponte'], alfa: ['loboalfa', 'Instinto', 'A primeira criatura que joga em cada turno já ataca.', 'bosque'] };
+const CH = { ratos: ['rato', 'Bando de ratos', 'Enche a mesa de ratos fracos.', 'porao'], lobo: ['loboveloz', 'Ataque rápido', 'Bate forte, mas aguenta pouco.', 'patio'], slime: ['slimemedio', 'Muro de gosma', 'Enche a mesa de corpos que se dividem ao morrer.', 'esgoto'], goblins: ['ladrao', 'Ladrões esquivos', 'Atacam você mesmo com a sua mesa cheia.', 'penhor'], esqueletos: ['ossudo', 'Sacrifício', 'Troca os fracos por cavaleiros fortes.', 'cemiterio'], cogumelo: ['mofo', 'Esporos', 'Enfraquece suas criaturas aos poucos.', 'horta'], bruxa: ['raio', 'Praga', 'Causa 1 de dano a você no fim do turno em que usar magia.', 'brejo'], troll: ['trollzinho', 'Regeneração', 'Recupera 2 de vida por turno se tiver uma criatura em campo.', 'ponte'], alfa: ['loboalfa', 'Instinto', 'A primeira criatura que joga em cada turno já ataca.', 'bosque'],
+  mimico: ['baujr', 'Imitação', 'Copia sua primeira criatura de cada turno, em versão 1/1.', 'masmorra'], disco: ['trator', 'Abdução', 'A cada 3 turnos, devolve sua criatura com mais ataque para a sua mão.', 'pasto'], vampiro: ['morcego', 'Bronzeado de Sangue', 'Recupera a vida que as criaturas dele tiram de você.', 'praia'], silverpawn: ['p_pata', 'Pata de Metal', 'Bate no fim de todo turno dele. Com metade da vida, chama a plateia para o palco.', 'palco'],
+  medusa: ['oculos', 'Quem Acendeu a Luz?', 'A cada 2 turnos ela tira os óculos. No seu turno seguinte, quem atacar vira pedra e não ataca no próximo.', 'festa', 'cobrinha', 'Cobras no Cabelo', 'Quem ataca a Medusa diretamente sofre 1 de dano.'],
+  flautista: ['flauta', 'Nota Errada', 'A cada 2 turnos, leva sua criatura mais fraca para lutar por ele. No fim do turno, ela volta.', 'praca', 'rato_ficha', 'Praga de Ratos', 'Com menos de 2 criaturas, ele invoca um Rato Fã 1/1.'],
+  semcabeca: ['abobora', 'Sem Pé nem Cabeça', 'A primeira criatura dele que morre em cada turno volta para a mão.', 'abobora', 'cha', 'Pavio Curto', 'A cada 4 mortes dele, perde a cabeça: 2 de dano a todas as suas criaturas.'], paladino: ['brilho', 'Brilho Próprio', 'A primeira criatura que ele joga em cada turno bloqueia o primeiro dano.', 'salao', 'espelho', 'Olhem pra Mim!', 'Se ele não sofrer dano no seu turno, causa 3 de dano a você. Não vale no seu primeiro turno.'], feiticeira: ['chapeus', 'Qual Era Mesmo?', 'Do segundo turno dela em diante, lança uma magia aleatória de qualquer classe por turno.', 'torre', 'duas_varinhas', 'Na Dúvida, as Duas', 'Com metade da vida ou menos, lança duas por turno.'], arqueira: ['flechas', 'Atira Primeiro', 'Do segundo turno dela em diante, dispara 3 flechas de 1 em você e nas suas criaturas, ao acaso.', 'clareira', 'acertei', 'Acertei?', 'A primeira flecha que mata uma criatura no turno rende outra, de 3 de dano.'] };
 const chefe = (id, at = '') => id === 'ratos' ? `<img class="novo" src="${RATOS}" alt="" draggable="false" ${at}>` : img('heroi_' + id, 1, at);
 const ICP = { cacador: '<path class="o" style="stroke-width:4" fill="#ff7a59" d="M26 45l12-2 28-15c5 10 7 30 3 44L39 61l-12-1c-3-5-3-10-1-15z"/><path class="o" style="stroke-width:4" fill="#e0a63a" d="M34 61l5 16h9l-4-14z"/><path class="f" style="stroke:#ffe6a3;stroke-width:4" d="M77 36l7-5M80 50h8M77 64l7 5"/>', shinobi: '<path class="o" style="stroke-width:4" fill="#d8d3e3" d="M38 28c10-2 13 8 11 20-1 9-13 9-15 0-2-9-2-18 4-20zM35 58h13c1 8-12 9-13 0z"/><path class="o" style="stroke-width:4" fill="#8fe3ff" d="M64 40c10-2 13 8 11 20-1 9-13 9-15 0-2-9-2-18 4-20zM61 70h13c1 8-12 9-13 0z"/>', hacker: '<path class="o" style="stroke-width:4" fill="#4fb286" d="M27 26h34v40H27z"/><path class="o" style="stroke-width:4" fill="#c6f27a" d="M42 38h35v40H42z"/><path class="f" style="stroke-width:4" d="M50 50h19M50 59h19M50 68h12"/>' };
 const vidaMax = () => playerHp(run.round) + run.passives.reduce((n, i) => n + (PASSIVES[i].extraHp || 0), 0);
 function comeca() {
-  ger++; const g = ger, id = enemyOf(run), E = ENEMIES[id]; b = createBattle({ deck: run.deck, enemyId: id, passives: run.passives, cls: run.cls, seed: battleSeed(run), record: true });
-  sel = null; golpe = null; vagaJogada = null; busy = true; foco(null); dica(''); for (const k of [...U.keys()]) tiraU(k); for (const c of M.values()) c.el.remove(); M.clear(); document.querySelectorAll('.salto,.pap,.vaga,.faixa,.arremesso').forEach(e => e.remove());
+  ger++; const g = ger, id = enemyOf(run), E = ENEMIES[id]; b = createBattle({ deck: run.deck, enemyId: id, passives: run.passives, cls: run.cls, seed: battleSeed(run), record: true }); if (run.debug?.half) b.sides.enemy.hp = Math.floor(b.sides.enemy.maxHp / 2);
+  golpe?.fim?.(); $('#eu').classList.remove('avanca'); sel = null; golpe = null; vagaJogada = null; busy = true; foco(null); dica(''); for (const k of [...U.keys()]) tiraU(k); for (const c of M.values()) c.el.remove(); M.clear(); document.querySelectorAll('.salto,.pap,.vaga,.faixa,.corte-golpe,.pata-golpe,.holofotes,.notinha,.clarao').forEach(e => e.remove());
   $('#cena').innerHTML = cena(CH[id][3], CENA); $('#prog h1').textContent = TITULOS[id]; $('#pedido').textContent = E.mission; $('#rplaca').textContent = E.name; $('#rival .figc').innerHTML = chefe(id); $('#rival').classList.toggle('inteiro', id === 'ratos'); $('#rival').setAttribute('aria-label', E.name);
-  $('#eu .plaq').textContent = CLASSES[run.cls].name; $('#eu .aro').innerHTML = run.cls === 'cacador' ? `<img src="${ROSTO}" alt="" draggable="false">` : quadro('heroi_' + run.cls); $('#poder .ic').innerHTML = ICP[run.cls]; $('#arma').dataset.uid = $('#campo-eu').dataset.uid = $('#campo-ri').dataset.uid = '';
-  const P = $('#passivas'); P.innerHTML = ''; const add = (i, x, y, ri) => { const e = document.createElement('button'); e.className = 'extra'; e.style.cssText = `left:${x}px;top:${y}px`; e.innerHTML = ri ? quadro(CH[id][0]) : quadro('p_' + i); e.setAttribute('aria-label', PASSIVES[i].name); P.append(e); dicaObj(e, () => [PASSIVES[i].name, PASSIVES[i].text, ri ? x + 80 : x, ri ? y : 740]); };
-  [CLASSES[run.cls].passive, ...run.passives].forEach((i, k) => add(i, 166 + k * 70, 886)); if (E.passive) add(E.passive, 1530, 58, true);
+  $('#eu .plaq').textContent = CLASSES[run.cls].name; $('#eu .figh').innerHTML = run.cls === 'cacador' ? `<div class="corte"><img src="${HER}" alt="" draggable="false"></div>` : img('heroi_' + run.cls); $('#poder .ic').innerHTML = ICP[run.cls]; $('#arma').dataset.uid = $('#campo-eu').dataset.uid = $('#campo-ri').dataset.uid = '';
+  const P = $('#passivas'); P.innerHTML = ''; const add = (i, x, y, ri) => { const e = document.createElement('button'); e.className = 'extra'; e.style.cssText = `left:${x}px;top:${y}px`; e.innerHTML = ri ? quadro(ri) : quadro('p_' + i); e.setAttribute('aria-label', PASSIVES[i].name); P.append(e); dicaObj(e, () => [PASSIVES[i].name, PASSIVES[i].text, ri ? 1560 : x, ri ? 132 : 740]); };
+  [CLASSES[run.cls].passive, ...run.passives].forEach((i, k) => add(i, 92 + k * 70, 886)); figura = ''; selos.clear(); b.sides.enemy.passives.forEach((i, k) => { const x = 1752 - k * 76; add(i, x, 58, CH[id][k ? 4 : 0]); const s = document.createElement('b'); s.className = 'num conta'; s.style.cssText = `left:${x + 30}px;top:120px`; P.append(s); selos.set(i, s); });
   for (let i = 0; i < 3; i++) { const v = document.createElement('button'); v.className = 'vaga'; v.style.cssText = `left:${XS.player[i] - 125}px;top:${YS.player - 52}px`; v.setAttribute('aria-label', 'Coluna ' + (i + 1)); v.onclick = e => { if (e.detail === 0 && sel) solta({ vaga: i }); }; st.append(v); }
   desenha(foto()); const troca = new Set(), H = b.sides.player.hand, T = $('#troca');
   T.innerHTML = `<div class="cx"><h2>Sua mão inicial</h2><p>Clique nas cartas que quer trocar. Só dá para trocar uma vez.</p><div class="grade">${H.map(c => mini(c.id, H.length > 4 ? .8 : .95, `data-u="${c.uid}" aria-pressed="false"`)).join('')}</div><button class="btn">Começar a luta</button></div>`; T.className = 'on'; T.querySelector('.btn').focus({ preventScroll: true });
@@ -279,51 +374,84 @@ function comeca() {
 function fim() { const g = ger, p = b.sides.player, won = b.winner === 'player'; busy = true; marcas(); (won ? winBattle : loseBattle)(run, { enemyId: b.enemyId, won, turns: p.turns, hp: Math.max(0, p.hp), reason: b.endReason }); salva(); setTimeout(() => g === ger && vai(won ? (run.stage === 'vitoria' ? 'final' : 'vitoria') : 'derrota'), calma ? 50 : 700); }
 
 /* ---------- salvamento ---------- */
-const salva = () => saveRun(run), salvaRun = loadRun;
+const salva = () => { if (!run.debug) saveRun(run); }, salvaRun = loadRun;
 const jaJogou = () => { try { return !!localStorage.getItem('guild-for-hire.run'); } catch { return false; } };
 
 /* ---------- telas ---------- */
 const fundo = k => `<svg class="fundo" viewBox="-960 -540 3840 2160">${cena(k, CENA)}</svg>`;
 const quem = () => run.cls === 'cacador' ? `<img src="${HER}" alt="Caçador" style="position:absolute;left:210px;top:150px;height:820px">` : `<div class="pau" style="left:230px;top:905px;width:560px"></div>${img('heroi_' + run.cls, 1, 'style="position:absolute;left:200px;top:300px;width:620px"')}`;
-const passos = () => `<svg class="fiochas" viewBox="0 0 700 80"><path d="M10 30Q180 66 350 40T690 30" fill="none" stroke="#1a1020" stroke-width="13"/><path d="M10 30Q180 66 350 40T690 30" fill="none" stroke="#f3e3b4" stroke-width="6" stroke-dasharray="14 6"/>${[90, 350, 610].map((x, i) => { const r = run.round - 1; return `<g transform="translate(${x} ${i === 1 ? 40 : 47})"><circle r="${i === r ? 27 : 20}" class="o" fill="${i < r ? '#4fb286' : i === r ? '#f4be3f' : '#77708f'}"/>${i < r ? '<path d="M-9 0l7 8 12-15" class="f" style="stroke-width:6"/>' : `<text y="${i === r ? 10 : 8}" text-anchor="middle" font-family="Gra" font-weight="800" font-size="${i === r ? 30 : 23}" fill="#1a1020">${i + 1}</text>`}</g>`; }).join('')}</svg>`;
-const lutas = () => `<div class="lutas">${run.stats.map(s => `<div class="${s.won ? '' : 'mal'}"><i>${s.enemyId === 'ratos' ? `<div class="quadro sol"><img src="${RATOS}" alt="" style="object-fit:cover;object-position:50% 22%"></div>` : quadro('heroi_' + s.enemyId)}</i><b>${ENEMIES[s.enemyId].name}</b><span>${s.won ? 'Vitória' : s.reason === 'deck' ? 'Baralho vazio' : 'Derrota'}<br>${s.turns} ${s.turns > 1 ? 'turnos' : 'turno'}</span></div>`).join('')}</div>`;
-const desfecho = (t, p, bt, a) => `${fundo('guilda')}<div class="chao" style="left:270px;top:920px;width:520px;height:80px"></div>${quem()}<h1 style="left:960px;top:${t.length > 19 ? 170 : 250}px;width:880px;font-size:92px">${t}</h1><p style="left:964px;top:${t.length > 19 ? 385 : 370}px;width:780px">${p}</p>${lutas()}<button class="btn" data-a="${a}" style="left:960px;top:840px">${bt}</button>`;
+const passos = () => `<svg class="fiochas" viewBox="0 0 700 80"><path d="M10 30Q180 66 350 40T690 30" fill="none" stroke="#1a1020" stroke-width="13"/><path d="M10 30Q180 66 350 40T690 30" fill="none" stroke="#f3e3b4" stroke-width="6" stroke-dasharray="14 6"/>${Array.from({ length: LAST_ROUND }, (_, i) => { const r = run.round - 1, x = 70 + i * 560 / (LAST_ROUND - 1), t = (x - 10) % 340 / 340, [a, c, d] = x < 350 ? [30, 66, 40] : [40, 14, 30], y = (1 - t) ** 2 * a + 2 * t * (1 - t) * c + t * t * d; return `<g transform="translate(${x} ${y})"><circle r="${i === r ? 27 : 20}" class="o" fill="${i < r ? '#4fb286' : i === r ? '#f4be3f' : '#77708f'}"/>${i < r ? '<path d="M-9 0l7 8 12-15" class="f" style="stroke-width:6"/>' : `<text y="${i === r ? 10 : 8}" text-anchor="middle" font-family="Gra" font-weight="800" font-size="${i === r ? 30 : 23}" fill="#1a1020">${i + 1}</text>`}</g>`; }).join('')}</svg>`;
+const lutas = () => `<div class="lutas ${run.stats.length > 3 ? 'muitas' : ''}">${run.stats.map(s => `<div class="${s.won ? '' : 'mal'}"><i>${s.enemyId === 'ratos' ? `<div class="quadro sol"><img src="${RATOS}" alt="" style="object-fit:cover;object-position:50% 22%"></div>` : quadro('heroi_' + s.enemyId)}</i><b>${ENEMIES[s.enemyId].name}</b><span>${s.won ? 'Vitória' : s.reason === 'deck' ? 'Baralho vazio' : 'Derrota'}<br>${s.turns} ${s.turns > 1 ? 'turnos' : 'turno'}</span></div>`).join('')}</div>`;
+const desfecho = (t, p, bt, a) => `${fundo('guilda')}<div class="chao" style="left:270px;top:920px;width:520px;height:80px"></div>${quem()}<h1 style="left:960px;top:${t.length > 19 ? 170 : 250}px;width:880px;font-size:92px">${t}</h1><p style="left:964px;top:${t.length > 19 ? 385 : 370}px;width:780px">${p}</p>${lutas()}<button class="btn" data-a="${a}" style="left:960px;top:840px">${bt}</button>${run.debug ? '<button class="btn sec" data-a="denovo" style="left:1330px;top:840px">Testar de novo</button>' : ''}`;
 let cls = 'cacador';
 const TELA = {
   menu: () => { const s = salvaRun(); return `${fundo('guilda')}${img('entregadora', 1, 'style="position:absolute;left:850px;top:160px;width:300px"')}<div class="pau" style="left:1570px;top:432px;width:290px"></div>${img('orc', 1, 'style="position:absolute;left:1560px;top:134px;width:310px"')}<div class="chao" style="left:1190px;top:905px;width:330px;height:66px"></div><img src="${HER}" alt="" style="left:1110px;top:130px;height:840px"><div class="chao" style="left:1540px;top:930px;width:300px;height:58px"></div><img src="${GOB}" alt="" style="left:1500px;top:575px;width:360px">
-<div class="logo">Guild<br><span>for</span> Hire</div><p style="left:136px;top:530px;width:640px;font-size:27px">A guilda invocou os heróis errados. As missões continuam as mesmas.</p><div class="pend">${s ? `<button class="btn gr" data-a="continua">Continuar: rodada ${s.round}, ${CLASSES[s.cls].name}</button>` : ''}<button class="btn ${s ? 'sec' : 'gr'}" data-a="nova">Nova run</button><button class="btn sec" data-a="regras">Como jogar</button></div>`; },
+<div class="logo">Guild<br><span>for</span> Hire</div><p style="left:136px;top:530px;width:640px;font-size:27px">A guilda invocou os heróis errados. As missões continuam as mesmas.</p><div class="pend">${s ? `<button class="btn gr" data-a="continua">Continuar: rodada ${s.round}, ${CLASSES[s.cls].name}</button>` : ''}<button class="btn ${s ? 'sec' : 'gr'}" data-a="nova">Nova run</button><button class="btn sec" data-a="regras">Como jogar</button><button class="btn sec" data-a="livro">Compêndio</button></div>${DEBUG ? '<button class="btn sec men" data-a="debug" style="left:1500px;top:24px">Testar luta (D)</button>' : ''}`; },
   heroi: () => { const h = CLASSES[cls], P = PASSIVES[h.passive]; return `${fundo('guilda')}<h1 style="left:0;right:0;top:32px;text-align:center">Quem aceita o serviço?</h1>${Object.keys(CLASSES).map((k, i) => `<button class="nicho ${k === cls ? 'sim' : ''}" aria-pressed="${k === cls}" data-a="ver" data-v="${k}" style="left:${120 + i * 580}px;--c:${{ cacador: '#2f6b57', shinobi: '#b8433a', hacker: '#2a8796' }[k]}"><div class="quem">${k === 'cacador' ? `<img src="${HER}" alt="">` : `<div class="pau" style="left:42px;bottom:-14px;width:420px"></div>${img('heroi_' + k, 1, 'class="busto"')}`}</div><div class="plaq">${CLASSES[k].name}</div></button>`).join('')}
 <div class="info" style="left:120px;top:832px;width:400px"><b>${h.name}</b>${h.pitch}</div><div class="info" style="left:560px;top:832px;width:430px"><b>${P.name}</b>${P.text}</div><div class="info" style="left:1030px;top:832px;width:430px"><b>${h.power.name}</b>${h.power.text} Libera com ${h.power.req} ${h.power.reqText}.</div>
 <button class="btn" data-a="contrata" style="left:1520px;top:824px;width:280px">Contratar</button><button class="btn sec men" data-a="baralho" style="left:1520px;top:918px;width:280px">Ver baralho</button><button class="btn sec men" data-a="menu" style="left:1520px;top:996px;width:280px">Voltar</button>`; },
-  missao: () => { const id = enemyOf(run), E = ENEMIES[id], c = CH[id], novo = id === 'ratos'; return `${fundo(c[3])}<div class="veu"></div>${passos()}<div class="pedido"><h1>${TITULOS[id]}</h1><div class="car">${E.mission}</div><div class="hab"><div class="obj">${quadro(c[0])}</div><div><b>${c[1]}</b>${c[2]}</div></div><div class="acoes"><button class="btn" data-a="luta">Aceitar missão</button><button class="btn sec men" data-a="baralho">Ver baralho</button></div></div>
+  missao: () => { const id = enemyOf(run), E = ENEMIES[id], c = CH[id], novo = id === 'ratos', dois = !!c[4]; return `${fundo(c[3])}<div class="veu"></div>${passos()}<div class="pedido"><h1>${TITULOS[id]}</h1><div class="car">${E.mission}</div>${[0, 4].slice(0, dois ? 2 : 1).map(k => `<div class="hab ${dois ? 'par' : ''}"><div class="obj">${quadro(c[k])}</div><div><b>${c[k + 1]}</b>${c[k + 2]}</div></div>`).join('')}<div class="acoes"><button class="btn" data-a="luta">Aceitar missão</button><button class="btn sec men" data-a="baralho">Ver baralho</button></div></div>
 ${novo ? `<div class="chao" style="left:120px;top:950px;width:700px;height:90px"></div><img class="chefao" src="${RATOS}" alt="${E.name}" style="left:125px;top:85px;height:925px">` : `<div class="caixa" style="left:130px;top:215px;width:610px;height:610px;transform:rotate(-4deg)">${quadro('heroi_' + id)}</div>`}<div class="nomec" style="top:${novo ? 905 : 800}px"><i>${us('cera')}<span class="num">${E.hp}</span></i>${E.name}</div>`; },
   vitoria: () => { const s = run.stats.at(-1); return desfecho('Missão cumprida!', `${ENEMIES[s.enemyId].name} aceitou os termos. A guilda já descontou a parte dela.`, 'Receber pagamento', 'segue'); },
   derrota: () => desfecho('Missão fracassada', run.stats.at(-1).reason === 'deck' ? 'Você comprou o quinto Quebra-Galho. Contrato rescindido por falta de pessoal.' : 'Contrato rescindido. O próximo da fila já foi chamado.', 'Voltar ao balcão', 'menu'),
-  final: () => desfecho('Três serviços cumpridos!', 'Faltam sete para quitar a dívida da guilda, mas o protótipo termina aqui.', 'Voltar ao balcão', 'menu'),
+  final: () => desfecho('Sete serviços cumpridos!', 'Faltam três para quitar a dívida da guilda, mas o protótipo termina aqui.', 'Voltar ao balcão', 'menu'),
   pacotes: () => `${fundo('guilda')}<h1 style="left:0;right:0;top:36px;text-align:center">Escolha seu pagamento</h1><p style="left:0;right:0;top:112px;text-align:center">Todas as cartas do pacote entram no seu baralho, que tem ${run.deck.length}.</p>${run.offer.map((p, i) => `<div class="pac" style="left:${70 + i * 610}px"><div class="env"></div><div class="leq">${p.cards.map((id, j) => mini(id, .6, `data-j="${j}"`).replace('style="', `style="left:${j * 178 + 12}px;top:${j === 1 ? 112 : 134}px;transform:rotate(${(j - 1) * 4}deg);`)).join('')}</div><div class="plaq">${CLASSES[run.cls].archetypes[p.arch]}</div><button class="btn" data-a="leva" data-v="${i}">Levar este</button></div>`).join('')}<button class="btn sec men" data-a="recusa" style="left:960px;top:930px;translate:-50% 0;white-space:nowrap">${run.deck.length > MIN_DECK ? 'Recusar e remover 1 carta do baralho' : 'Recusar os três'}</button>`,
-  passiva: () => `${fundo('guilda')}<h1 style="left:0;right:0;top:60px;text-align:center">Escolha uma passiva</h1><p style="left:0;right:0;top:142px;text-align:center">Vale até o fim da run.</p>${run.offer.map((k, i) => `<button class="rel" data-a="pass" data-v="${i}" style="left:${205 + i * 540}px"><div class="obj">${quadro('p_' + k)}</div><b>${PASSIVES[k].name}</b><span>${PASSIVES[k].text}</span></button>`).join('')}`,
+  passiva: () => `${fundo('guilda')}<h1 style="left:0;right:0;top:60px;text-align:center">${run.offer.some(k => PASSIVES[k].boss) ? 'O prêmio do boss' : 'Escolha uma passiva'}</h1><p style="left:0;right:0;top:142px;text-align:center">${run.offer.some(k => PASSIVES[k].boss) ? 'Escolha uma. ' : ''}Vale até o fim da run.</p>${run.offer.map((k, i) => `<button class="rel ${PASSIVES[k].boss ? 'boss' : ''}" data-a="pass" data-v="${i}" style="left:${205 + i * 540}px"><div class="obj">${quadro('p_' + k)}</div><b>${PASSIVES[k].name}</b><span>${PASSIVES[k].text}</span></button>`).join('')}`,
+  loja: () => { const { points: n, bought: l } = run.offer; return `${fundo('guilda')}<h1 style="left:0;right:0;top:50px;text-align:center">Loja da guilda</h1><p style="left:0;right:0;top:134px;text-align:center">${n ? `Você tem ${n} ${n > 1 ? 'pontos' : 'ponto'}. O que sobrar se perde.` : 'Seus pontos acabaram.'}</p><div class="pontos">${Array.from({ length: SHOP_POINTS }, (_, i) => `<i class="${i < n ? '' : 'gasto'}">${us('losango')}</i>`).join('')}</div>
+<button class="banca" data-a="compra" ${n ? '' : 'disabled'} style="left:300px"><div class="carta"><div class="costas">${us('cadeado')}</div></div><b>Comprar no escuro</b><span>Uma carta sorteada da sua classe entra no baralho.</span><em>1 ponto</em></button>
+<button class="banca" data-a="vende" ${n && run.deck.length > MIN_DECK ? '' : 'disabled'} style="left:720px"><div class="cesto">${$('#descarte svg').outerHTML.replace(/<g id="folhas">.*?<\/g>/, ['#f3f0e6', '#f4be3f', '#8fa8ee', '#8fd0b2'].map((c, i) => `<path class="o" style="stroke-width:4" fill="${c}" d="M${14 + i * 2} ${92 - i * 13}l58-${6 + i * 3} 4 20-60 7z"/>`).join(''))}</div><b>Remover uma carta</b><span>Seu baralho tem ${run.deck.length}. Menos cartas, mais chance das melhores.</span><em>1 ponto</em></button>
+<div class="comprou"><b>${l.length ? 'Você levou' : 'Nada na sacola ainda'}</b><div>${l.map(id => mini(id, .5)).join('')}</div></div><button class="btn" data-a="sai" style="left:960px;top:930px;translate:-50% 0;white-space:nowrap">Seguir viagem</button>`; },
+  especial: () => `${fundo('guilda')}<h1 style="left:0;right:0;top:60px;text-align:center">Escolha uma carta especial</h1><div class="especiais">${run.offer.map((id, i) => mini(id, 1.2, `data-a="especial" data-v="${i}"`)).join('')}</div><button class="btn sec men" data-a="baralho" style="left:960px;top:950px;translate:-50% 0">Ver baralho</button>`,
 };
 const T_ = $('#tela');
-function pinta(n) {
+function pinta(n) { $('#sair').hidden = n !== 'luta';
   const luta = n === 'luta'; T_.hidden = luta; [...st.children].forEach(e => { if (!['tela', 'insp', 'cartas', 'pasta', 'som'].includes(e.id)) e.inert = !luta; }); if (luta) return comeca(); ger++; T_.innerHTML = `<div class="pal">${TELA[n]()}</div>`;
   const P = (q, k, o) => T_.querySelectorAll(q).forEach((e, i) => e.animate(k, { fill: 'backwards', duration: calma ? 1 : 520, delay: calma ? 0 : i * 130 + (o || 150), easing: 'cubic-bezier(.34,1.4,.64,1)' }));
-  const S = { vitoria: 'carimbo', final: 'carimbo', derrota: 'lampada', pacotes: 'maquina', passiva: 'maquina' }[n]; if (S) setTimeout(som, 350, S);
+  const S = { vitoria: 'carimbo', final: 'carimbo', derrota: 'lampada', pacotes: 'maquina', passiva: 'maquina', especial: 'maquina', loja: 'sineta' }[n]; if (S) setTimeout(som, 350, S);
   if (n === 'pacotes') P('.pac', [{ transform: 'translateY(-900px) rotate(5deg)' }, { transform: 'none' }], 250); if (n === 'passiva') P('.rel', [{ transform: 'translateY(-900px)' }, { transform: 'none' }], 250);
+  if (n === 'especial') P('.especiais .mc', [{ transform: 'translateY(-900px) rotate(5deg)' }, { transform: 'none' }], 250);
   if (n === 'missao') { P('.pedido', [{ transform: 'scale(1.5) rotate(8deg)', opacity: 0 }, { transform: 'rotate(-1.2deg)', opacity: 1 }], 200); P('.chefao', [{ transform: 'translateX(-700px) rotate(-8deg)' }, { transform: 'none' }], 420); P('.caixa', [{ transform: 'translateX(-700px) rotate(-14deg)' }, { transform: 'rotate(-4deg)' }], 420); P('.nomec', [{ transform: 'translateX(-50%) scale(0) rotate(-14deg)' }, { transform: 'translateX(-50%) rotate(-2deg)' }], 820); }
   if (['vitoria', 'derrota', 'final'].includes(n)) P('h1', [{ transform: 'scale(2.6) rotate(14deg)', opacity: 0 }, { transform: 'none', opacity: 1 }], 250); if (n === 'menu') P('.logo', [{ transform: 'scale(1.7) rotate(9deg)', opacity: 0 }, { transform: 'rotate(-3deg)', opacity: 1 }], 60);
 }
+const repinta = n => { T_.innerHTML = `<div class="pal">${TELA[n]()}</div>`; };
 let indo = false;
 async function vai(n) { if (indo) return; indo = true; som('pasta'); $('#tip').style.opacity = 0; const p = $('#pasta'), [a, c] = p.children, d = { duration: 320, easing: 'cubic-bezier(.4,0,.2,1)', fill: 'both' }; p.style.display = 'block'; an(a, [{ transform: 'translateY(-101%) rotate(-2deg)' }, { transform: 'none' }], d); await an(c, [{ transform: 'translateY(101%) rotate(-2deg)' }, { transform: 'none' }], d); pinta(n); await esp(90); an(a, [{ transform: 'none' }, { transform: 'translateY(-101%) rotate(2deg)' }], d); await an(c, [{ transform: 'none' }, { transform: 'translateY(101%) rotate(2deg)' }], d); p.style.display = 'none'; p.getAnimations({ subtree: true }).forEach(x => x.cancel()); indo = false; }
-const segue = () => vai({ missao: 'missao', pacote: 'pacotes', passiva: 'passiva' }[run.stage]);
+const segue = () => vai({ missao: 'missao', pacote: 'pacotes', passiva: 'passiva', especial: 'especial', loja: 'loja' }[run.stage]);
 const fechaCartas = () => { $('#cartas').className = ''; };
 function abre(tit, sub, corpo, bt = 'Fechar') { const c = $('#cartas'); c.innerHTML = `<div class="cx"><h2>${tit}</h2><p>${sub}</p>${corpo}<button class="btn sec" data-a="fecha">${bt}</button></div>`; c.className = 'on'; c.querySelector('.btn:last-child').focus(); }
 function grade(deck, rem) { const q = {}; deck.forEach(x => { q[x] = (q[x] || 0) + 1; }); const ids = Object.keys(q).sort((x, y) => CARDS[x].cost - CARDS[y].cost || CARDS[x].name.localeCompare(CARDS[y].name)), s = ids.length > 14 ? .48 : ids.length > 7 ? .6 : .66; return `<div class="grade" ${s === .6 ? 'style="padding:0 90px"' : ''}>${ids.map(id => mini(id, s, rem ? `data-a="tira" data-v="${id}"` : '', q[id])).join('')}</div>`; }
+// ---------- compêndio ----------
+// Fichas que um chefe põe na mesa, por carta ou passiva.
+const invocadas = id => ({ ratos: ['rato_ficha'], slime: ['gosma_ficha'], mimico: ['bau_ficha'], disco: ['homenzinho_ficha'], silverpawn: ['fa_ficha'], flautista: ['rato_fa'] }[id] || []).filter(c => CARDS[c] && !ENEMIES[id].deck[c]);
+// Aliadas por classe e arquétipo. As inimigas só aparecem com DEBUG ligado.
+const livro = { aba: 'cacador', sub: 0, ini: 0 };
+const semFicha = l => l.sort((x, y) => !!CARDS[x].token - !!CARDS[y].token || CARDS[x].cost - CARDS[y].cost || CARDS[x].name.localeCompare(CARDS[y].name));
+function gruposDe(aba) {
+  if (aba === 'inimigas') return Array.from({ length: LAST_ROUND }, (_, i) => ['Rodada ' + (i + 1), Object.keys(ENEMIES).filter(id => ENEMIES[id].round === i + 1)]);
+  const todas = Object.keys(CARDS);
+  if (aba === 'neutras') return [['Neutras', semFicha([...todas.filter(id => CARDS[id].arch === 'neutra'), 'quebragalho'])]];
+  const C = CLASSES[aba], fichas = { cacador: ['substituto'], shinobi: ['kunai', 'clone_ficha'], hacker: ['popup_ficha', 'folha_ficha'] }[aba];
+  return [['Iniciais', semFicha([...new Set(C.deck)])], ...Object.entries(C.archetypes).map(([k, n]) => [n, semFicha(todas.filter(id => CARDS[id].arch === k && !C.deck.includes(id) && !CARDS[id].token))]), ['Especiais ★', semFicha(todas.filter(id => CARDS[id].special === aba))], ['Fichas', fichas]];
+}
+const teste = { cls: 'cacador', ini: 'silverpawn', half: false };
 const ACT = {
   nova() { cls = 'cacador'; vai('heroi'); }, continua() { run = salvaRun(); segue(); }, menu: () => vai('menu'), ver(v) { cls = v; T_.innerHTML = `<div class="pal">${TELA.heroi()}</div>`; T_.querySelector('.nicho.sim').focus({ preventScroll: true }); },
   contrata() { const primeira = !jaJogou(); run = newRun(Math.floor(Math.random() * 2 ** 31), cls); if (primeira) run.enemies[0] = 'ratos'; salva(); segue(); },
-  luta: () => vai('luta'), segue, leva(i) { takePack(run, +i); salva(); segue(); }, recusa() { if (run.deck.length > MIN_DECK) abre('Remover 1 carta', 'Clique na carta que sai do baralho até o fim da run.', grade(run.deck, true), 'Voltar aos pagamentos'); else { refusePack(run, null); salva(); segue(); } },
-  tira(id) { refusePack(run, run.deck.indexOf(id)); salva(); fechaCartas(); segue(); }, pass(i) { takePassive(run, +i); salva(); segue(); },
+  larga() { ger++; busy = true; sel = null; fechaCartas(); vai('menu'); }, luta: () => vai('luta'), segue, leva(i) { takePack(run, +i); salva(); segue(); }, recusa() { if (run.deck.length > MIN_DECK) abre('Remover 1 carta', 'Clique na carta que sai do baralho até o fim da run.', grade(run.deck, true), 'Voltar aos pagamentos'); else { refusePack(run, null); salva(); segue(); } },
+  compra() { const id = shopBuy(run); salva(); som('maquina'); repinta('loja'); an(T_.querySelector('.comprou .mc:last-child'), [{ transform: 'translate(-900px,40px) rotateY(180deg) scale(1.6)' }, { transform: 'translate(-420px,-60px) rotateY(0) scale(2)', offset: .55 }, { transform: 'none' }], { duration: 900, easing: SAI }); return id; },
+  vende() { abre('Remover 1 carta', 'Clique na carta que sai do baralho até o fim da run.', grade(run.deck, true), 'Voltar à loja'); }, sai() { leaveShop(run); salva(); segue(); },
+  tira(id) { if (run.stage === 'loja') { shopRemove(run, run.deck.indexOf(id)); salva(); fechaCartas(); som('gaveta'); return repinta('loja'); } refusePack(run, run.deck.indexOf(id)); salva(); fechaCartas(); segue(); }, pass(i) { takePassive(run, +i); salva(); segue(); }, especial(i) { takeSpecial(run, +i); salva(); segue(); },
   baralho() { const d = T_.querySelector('.nicho') ? CLASSES[cls].deck : run.deck; abre(T_.querySelector('.nicho') ? `Baralho inicial: ${CLASSES[cls].name}` : 'Seu baralho', `${d.length} cartas. Clique em uma para ver de perto.`, grade(d)); }, fecha: fechaCartas,
+  debug() { const o = (a, v, t, on) => `<button class="btn men ${on ? '' : 'sec'}" data-a="${a}" data-v="${v}" aria-pressed="${on}">${t}</button>`; abre('Testar luta', 'O baralho é sorteado como numa run até essa rodada. Não mexe na run salva.', `<div class="debug"><div>${Object.keys(CLASSES).map(k => o('dcls', k, CLASSES[k].name, k === teste.cls)).join('')}</div><div>${Object.keys(ENEMIES).reverse().map(k => o('dini', k, `${ENEMIES[k].round}. ${ENEMIES[k].name}`, k === teste.ini)).join('')}</div><div>${o('dmeia', '', `Chefe com metade da vida: ${teste.half ? 'sim' : 'não'}`, teste.half)}</div><div><button class="btn gr" data-a="dvai">Lutar</button></div></div>`); },
+  dcls(v) { teste.cls = v; ACT.debug(); }, dini(v) { teste.ini = v; ACT.debug(); }, dmeia() { teste.half = !teste.half; ACT.debug(); }, denovo: () => ACT.dvai(),
+  dvai() { fechaCartas(); run = debugRun(Math.floor(Math.random() * 2 ** 31), teste.cls, teste.ini, teste.half); vai('luta'); },
+  livro() {
+    const bt = (a, v, t, on) => `<button class="btn men ${on ? '' : 'sec'}" data-a="${a}" data-v="${v}" aria-pressed="${on}">${t}</button>`, abas = [...Object.keys(CLASSES).map(k => [k, CLASSES[k].name]), ['neutras', 'Neutras'], ...(DEBUG ? [['inimigas', 'Inimigas (teste)']] : [])];
+    const G = gruposDe(livro.aba), [, lista] = G[livro.sub], mau = livro.aba === 'inimigas', id = mau && lista[livro.ini], E = mau && ENEMIES[id], cartas = mau ? semFicha([...Object.keys(E.deck), ...invocadas(id)]) : lista, s = cartas.length > 12 ? .46 : cartas.length > 8 ? .56 : .6;
+    const sub = mau ? `${E.hp} de vida, ${Object.values(E.deck).reduce((a, n) => a + n, 0)} cartas. ${(E.passives || (E.passive ? [E.passive] : [])).map(p => `<b>${PASSIVES[p].name}:</b> ${PASSIVES[p].text}`).join(' ')}` : 'Toque em uma carta para ver de perto.';
+    abre('Compêndio', '', `<div class="livro"><div>${abas.map(([k, n]) => bt('laba', k, n, k === livro.aba)).join('')}</div>${G.length > 1 ? `<div>${G.map(([n], i) => bt('lsub', i, n, i === livro.sub)).join('')}</div>` : ''}${mau ? `<div>${lista.map((k, i) => bt('lini', i, ENEMIES[k].name, i === livro.ini)).join('')}</div>` : ''}</div><p class="${mau ? 'miudo' : ''}">${sub}</p><div class="grade livreto">${cartas.map(c => mini(c, s, '', mau ? E.deck[c] : 0)).join('')}</div>`);
+  },
+  laba(v) { Object.assign(livro, { aba: v, sub: 0, ini: 0 }); ACT.livro(); }, lsub(v) { Object.assign(livro, { sub: +v, ini: 0 }); ACT.livro(); }, lini(v) { livro.ini = +v; ACT.livro(); },
   regras() { abre('Como jogar', '', `<div class="regras"><div><b>Vencer</b>Zere a vida do chefe antes que ele zere a sua.</div><div><b>Mesa vazia</b>O herói só pode ser atacado se não houver criaturas do lado dele. Esquivo e magias ignoram isso.</div><div><b>Mana</b>Sobe 1 por turno, até 7. O que sobra não passa para o próximo turno.</div><div><b>Criaturas</b>Cada lado tem três colunas. Uma criatura espera um turno para atacar.</div><div><b>Jogar e atacar</b>Arraste, ou clique na carta ou criatura e depois no alvo. Com a arma, clique no seu retrato. Esc cancela.</div><div><b>Ver de perto</b>Clique com o botão direito em qualquer carta.</div><div><b>Fim do baralho</b>Cada compra vira um Quebra-Galho 1/1. Quem comprar o quinto perde.</div><div><b>Encerrar turno</b>Toque a sineta ou aperte E.</div></div>`); },
 };
 for (const q of ['#tela', '#cartas']) $(q).addEventListener('click', e => { const x = e.target.closest('[data-a]'); if (x) { if (!indo) ACT[x.dataset.a](x.dataset.v); } else { const c = e.target.closest('.mc'); if (c) insp(c.dataset.c); } });
@@ -333,11 +461,14 @@ dicaObj($('#deck'), () => { const p = V.sides.player; return ['Seu baralho', `${
 dicaObj($('#descarte'), () => ['Descarte', `${V.sides.player.discard.length} cartas.`, 1560, 800]); dicaObj($('#rivaldeck'), () => { const e = V.sides.enemy; return ['Baralho do chefe', `${e.deck.length} cartas no baralho e ${e.hand.length} na mão.${e.fatigue ? ` Quebra-Galho ${e.fatigue} de ${FATIGUE_LIMIT}.` : ''}`, 470, 110]; });
 dicaObj($('#fumaca'), () => ['Fumaça', KEYWORDS.Fumaça, 40, 560]);
 for (const [q, f] of [['#arma', () => V.sides.player.weapon], ['#campo-eu', () => V.sides.player.field], ['#campo-ri', () => V.sides.enemy.field]]) { const E = $(q); E.addEventListener('pointerenter', () => { const c = f(); if (c && !sel) foco(c.id); }); E.addEventListener('pointerleave', () => { if (!sel) foco(null); }); E.addEventListener('contextmenu', e => { e.preventDefault(); const c = f(); if (c) insp(c.id); }); }
+if (DEBUG) addEventListener('keydown', e => { if (e.key.toLowerCase() === 'd' && !e.ctrlKey && !e.metaKey && !e.repeat && !T_.hidden && T_.querySelector('[data-a=debug]') && !$('#cartas').className) ACT.debug(); });
 addEventListener('keydown', e => { if (e.key === 'Escape') { if ($('#insp').className) $('#insp').className = ''; else if ($('#cartas').className) fechaCartas(); else if (sel) cancela(); } if (e.key.toLowerCase() === 'e' && !e.ctrlKey && !e.metaKey && !e.repeat && T_.hidden) $('#sineta').click(); if (e.key.toLowerCase() === 'm' && !e.ctrlKey && !e.metaKey && !e.repeat && temSom) $('#som').click(); });
 addEventListener('contextmenu', e => { e.preventDefault(); if (sel) cancela(); });
 addEventListener('pointermove', e => { if (!calma && e.pointerType !== 'touch') $('#cena').style.translate = `${(e.clientX / innerWidth - .5) * -12}px ${(e.clientY / innerHeight - .5) * -6}px`; });
-function ajusta() { ESC = Math.min(innerWidth / 1920, innerHeight / 1080); const r = document.documentElement.style; r.setProperty('--s', ESC); r.setProperty('--t', Math.min(1.3, Math.max(1, .86 / ESC))); if (V && T_.hidden) mao(); }
+// No celular em pé, a mesa aparece deitada: basta girar o aparelho.
+function ajusta() { const { clientWidth: w, clientHeight: h } = document.documentElement; DEITA = h > w && w < 700; ESC = DEITA ? Math.min(h / 1920, w / 1080) : Math.min(w / 1920, h / 1080); const r = document.documentElement.style; r.setProperty('--giro', DEITA ? '90deg' : '0deg'); r.setProperty('--s', ESC); r.setProperty('--t', Math.min(1.3, Math.max(1, .86 / ESC))); if (V && T_.hidden) mao(); }
 const mostraSom = () => { const e = $('#som'); e.hidden = !temSom; e.classList.toggle('mudo', estaMudo()); e.setAttribute('aria-pressed', !estaMudo()); };
 $('#som').onclick = () => { alternaSom(); mostraSom(); som('caneta'); }; mostraSom();
+$('#sair').onclick = () => { if (sel) cancela(); abre('Sair da luta?', run.debug ? 'É uma luta de teste. Nada se perde.' : 'Sua run fica salva. Ao continuar, esta luta recomeça do início.', '<button class="btn" data-a="larga" style="position:static;margin:34px 24px 0 0">Sair para o menu</button>', 'Continuar lutando'); };
 addEventListener('click', e => { if (e.target.closest('.btn,.nicho,.rel,#troca .mc')) som('caneta'); }, true);
 addEventListener('resize', ajusta); ajusta(); pinta('menu');

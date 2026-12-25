@@ -5,7 +5,7 @@ Jogo de cartas PVE por turnos. Regras em [docs/regras.md](docs/regras.md).
 - **Jogar:** abra o `index.html` com dois cliques. Não precisa de servidor nem de instalação.
 - **Depois de editar algo em `src`:** rode `npm run montar` e atualize a página. Com `npm run dev` aberto, isso acontece a cada arquivo salvo. Na primeira vez, rode `npm install` (requer Node.js 20 ou mais novo).
 - **Testar as regras:** `npm test`
-- **Estimar a dificuldade:** `npm run simular`
+- **Estimar a dificuldade:** `npm run simular`. Depois de criar ou mudar cartas, rode antes `npm run treinar`
 
 ## Pastas
 
