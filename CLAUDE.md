@@ -86,11 +86,13 @@ K manda uma carta por vez, com o que muda. O que ele não citar fica como está.
 
 - **Goblin Estagiário:** a arte agora fica dentro da moldura, sem cobrir o nome. Fundo novo, o balcão da guilda com pilhas de papel, em `src/ui/art/fundos.js`.
 
+- **Alfa da Matilha (chefe), a pedido de K:** virou meme de "chad": rosto quadrado, queixo partido, olhar semicerrado e topete, sem os óculos escuros. Desenho próprio em `heroi_alfa`, em `lobos.js`. As criaturas dele também viraram chads: Lobo Alfa, Rastreador, Filhote e Lobo Cinzento. Os dois últimos também estão na luta do Lobo Solitário, então têm versão `_chad`, usada só na luta do Alfa (`pele`, em `main.js`); no resto do jogo aparecem normais.
+
 ## Vozes de invocação (25/12)
 
 - **Regra de K:** todo som do jogo vem do ElevenLabs. A `musica.mp3` atual foi composta por código e precisa ser trocada por uma do ElevenLabs.
 - **Como funciona:** cada criatura tem uma voz em `src/ui/invocacoes.js`; sem o arquivo `inv_...`, toca só o carimbo.
-- **Situação:** 4 de 77 já no jogo, a partir dos arquivos que K baixou (goblin, lobo, armadura, rato). A de ossos foi gerada, mas não baixada. As outras 72 estão prontas para gerar no fluxo "Guild for Hire - invocações". `tools/baixar-sons.mjs` e `.bat` não são mais necessários: K prefere baixar os sons ele mesmo.
+- **Situação:** 10 de 77 já no jogo, a partir dos arquivos que K baixou (goblin, lobo, armadura, rato, corrida, fantasma, ogro, pop_gente, rato_guarda, uivo). A de ossos foi gerada, mas não baixada. As outras 66 estão prontas para gerar no fluxo "Guild for Hire - invocações". `tools/baixar-sons.mjs` e `.bat` não são mais necessários: K prefere baixar os sons ele mesmo.
 
 ## Depois
 

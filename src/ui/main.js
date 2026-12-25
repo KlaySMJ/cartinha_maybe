@@ -29,7 +29,10 @@ const $ = s => document.querySelector(s), calma = matchMedia('(prefers-reduced-m
 const RAIZ = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="480" height="480">';
 // Cada desenho só é montado na primeira vez que aparece.
 const uri = new Proxy({}, { get: (c, k) => c[k] ??= portrait(k).match(/<svg class="portrait[^]*?<\/svg>/g).map(x => 'data:image/svg+xml,' + encodeURIComponent(x.replace(/<svg [^>]*>/, RAIZ))) });
-const img = (k, c = 1, at = '') => `<img src="${uri[k][c]}" alt="" draggable="false" ${at}>`;
+// Na luta do Alfa, as criaturas que têm desenho "_chad" usam essa versão.
+const CHADS = new Set(drawn().filter(k => k.endsWith('_chad')));
+const pele = k => b?.enemyId === 'alfa' && T_.hidden && CHADS.has(k + '_chad') ? k + '_chad' : k;
+const img = (k, c = 1, at = '') => `<img src="${uri[pele(k)][c]}" alt="" draggable="false" ${at}>`;
 const FGOB = 'data:image/svg+xml,' + encodeURIComponent(FUNDO_ESTAGIARIO);
 const quadro = k => k === 'estagiario' ? `<div class="quadro"><img src="${FGOB}" alt="" draggable="false"><img class="gob" src="${GOB}" alt="" draggable="false"></div>` : `<div class="quadro">${img(k, 0)}${img(k)}</div>`;
 const us = i => `<svg width="100%" height="100%"><use href="#s-${i}"/></svg>`;
