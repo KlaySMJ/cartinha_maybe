@@ -28,6 +28,7 @@ São 10 rodadas planejadas e **7 prontas**. A run hoje termina ao vencer a rodad
 - Da rodada 6 em diante, todo inimigo tem **2 passivas**. Da 7 em diante, elas são **agressivas**.
 - Baralho inimigo grande nas rodadas altas, para o jogador não vencer porque as cartas do inimigo acabaram. Hoje: 12, 15, 18, 21, 24, 30 e 34 cartas nas rodadas 1 a 7.
 - Toda rodada nova traz também algumas cartas que compram cartas, para os dois lados.
+- A frase de piada só aparece no Compêndio, na carta ampliada. Fora dele, carta sem efeito fica sem texto.
 - Carta nova do jogador precisa ter efeito. O dono acha que já há cartas demais só com ataque e vida.
 - Passiva do jogador que funciona em todo turno costuma ficar forte demais. Prefira "uma vez por luta" ou "a cada 2 turnos".
 
@@ -43,7 +44,7 @@ São 10 rodadas planejadas e **7 prontas**. A run hoje termina ao vencer a rodad
 | 6 | Medusa de Ressaca, Flautista Desafinado, Cavaleiro sem Cabeça (estressado) |
 | 7 | Paladino Vaidoso, Feiticeira Indecisa, Arqueira Míope |
 
-- Depois das rodadas 2 e 5: passiva nova. Na 5, pelo menos uma das 3 opções é de boss, e há uma loja de 3 pontos.
+- Depois das rodadas 2 e 5: passiva nova. Na 5, pelo menos uma das 3 opções é de boss, e há a loja: 3 moedas e 3 opções sorteadas entre 7 (`src/engine/run/shop.js`).
 - Depois das rodadas 3 e 6: carta especial.
 - Compêndio de cartas no menu. A aba das inimigas só aparece com `DEBUG` ligado.
 - Botão "Testar luta" no menu, também só com `DEBUG`. **Desligar em `src/data/config.js` na versão final.**
@@ -62,7 +63,7 @@ São 10 rodadas planejadas e **7 prontas**. A run hoje termina ao vencer a rodad
 
 **Ainda não aprovado, não faça sem perguntar**
 - Baralhos iniciais desbloqueáveis por conquistas (proposta em `docs/plano.md`).
-- Loja: por 2 pontos, ver 3 cartas e escolher 1.
+- Uma segunda loja, menor, depois da rodada 3.
 - Boss próprio do Hacker na rodada 5. O dono quer um, mas nenhuma ideia agradou. Por enquanto o Hacker enfrenta o Silverpawn.
 - Apertar as rodadas 1 a 5.
 - Inimigos das rodadas 8 e 9 e o boss da 10 (o Dragão Credor é a ideia antiga).
@@ -83,13 +84,13 @@ Vitórias do simulador em 100 lutas por classe, para quem chega à rodada:
 | Feiticeira | 66% | 82% | 87% |
 | Arqueira | 63% | 70% | 85% |
 
-Medido antes de o Hacker perder força em 25/12 (Drone de Café 1/4 e Robô Aspirador 2/2).
+A tabela é de antes de o Hacker perder força em 25/12 (Drone de Café 2/3 e Robô Aspirador 2/2) e das neutras novas. Depois disso, runs completas em 1.000 por classe: Hacker 43%, Caçador 33%, Shinobi 33%.
 
 Meta: 85% na rodada 6, 83% na 7 e 80% na 8. Estes números valem no lugar dos mais antigos de `docs/plano.md`. O simulador joga pior que o dono, que diz vencer sempre com o Caçador, mas apertado.
 
 ## Código
 
-JavaScript puro em módulos, sem framework. O esbuild junta `src` em `dist`.
+JavaScript puro em módulos, sem framework. O esbuild junta `src` em `dist`. Imagens (`dist/arte`) e trilha (`dist/musica.js`) ficam separadas e só carregam quando preciso: o jogo depende da pasta `dist` inteira.
 
 | Comando | O que faz |
 |---|---|
@@ -105,7 +106,7 @@ Para jogar, abra `index.html`. O mapa das pastas está no `README.md`.
 1. Cartas em `src/data/cards/enemies/rodadaN.js` e inimigos em `src/data/enemies/rodadaN.js`. Inclua os dois no `index.js` de cada pasta.
 2. Passivas em `src/data/passives/inimigos.js`. A lista de ganchos está no topo de `passives/index.js`.
 3. Desenhos SVG de 120×120 em `src/ui/art/characters`, com as peças de `src/ui/art/shared.js`.
-4. Cenário em `src/ui/cenas.js` e frases em `src/ui/textos.js`.
+4. Cenário próprio, parado, na lista `L` de `src/ui/cenas.js` (o nome vai em `CH`, no `main.js`; objetos grandes só nos lados), e frases em `src/ui/textos.js`.
 5. `LAST_ROUND` em `src/data/config.js`.
 6. Testes em `tests`, depois `npm run treinar`, simulador e uma luta de verdade no navegador, também em tela de celular.
 7. Atualize `docs/regras.md`, `docs/plano.md`, `docs/redesign/05_TEXTOS.md` e este arquivo.

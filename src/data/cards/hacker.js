@@ -12,7 +12,7 @@ export const hacker = {
   sobrecarga: magia('Sobrecarga', '🔌', 3, 'Cause 5 de dano a um inimigo.', { fine: 'Sete réguas em uma tomada só.', target: ['inimigo'], play: g => g.damage(g.targets[0], 5) }),
   firewall: campo('Firewall', '🧱', 1, 'Por 3 turnos: a primeira criatura que atacar você em cada turno causa 2 de dano a menos.', { fine: 'É literalmente uma parede pegando fogo.', turns: 3, guard: 2 }),
   aspirador: criatura('Robô Aspirador', '🤖', 1, 2, 2, { fine: 'Já mapeou a casa. Está planejando algo.' }),
-  drone: criatura('Drone de Café', '🚁', 2, 1, 4, { fine: 'Entrega quente. Às vezes na cabeça.', text: 'Ao jogar uma magia, recebe +1 de ataque neste turno.', onSpell: g => g.temp(g.self, 1) }),
+  drone: criatura('Drone de Café', '🚁', 2, 2, 3, { fine: 'Entrega quente. Às vezes na cabeça.', text: 'Ao jogar uma magia, recebe +1 de ataque neste turno.', onSpell: g => g.temp(g.self, 1) }),
   suporte: criatura('Suporte Técnico', '🎧', 3, 3, 4, { fine: 'Já tentou desligar o dragão e ligar de novo?', text: 'Ao entrar: sua próxima magia neste turno custa 2 a menos.', onEnter: g => { g.side.spellDiscount += 2; } }),
 
   // Spam: muitas magias baratas em sequência

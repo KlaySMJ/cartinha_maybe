@@ -4,8 +4,14 @@ import { ctx, removeEquip } from './effects.js';
 import { emit } from './events.js';
 import { def, isToken, other } from './queries.js';
 
+// Avisa cada criatura na primeira vez que ela sofre dano, mesmo que morra.
+function firstHurt(b) {
+  for (const s of ['player', 'enemy']) for (const c of [...b.sides[s].board]) if (c.hurt && !c.hurtDone && !b.winner) { c.hurtDone = true; def(c).onHurt?.(ctx(b, s, { self: c.uid })); }
+}
 export function resolveDeaths(b) {
   while (!b.winner) {
+    firstHurt(b);
+    if (b.winner) break;
     const dead = [b.active, other(b.active)].flatMap(s => b.sides[s].board.filter(c => c.hp <= 0 || c.doomed));
     if (!dead.length) break;
     emit(b, 'death', { uids: dead.map(c => c.uid) }, dead.map(c => def(c).name).join(', ') + (dead.length > 1 ? ' morreram.' : ' morreu.'));

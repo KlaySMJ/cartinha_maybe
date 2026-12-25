@@ -149,7 +149,7 @@ São 10 rodadas, com inimigo sorteado entre pelo menos 3 variações. Perder rei
 **Pacotes**
 - O jogador escolhe 1 entre 3 pacotes e leva todas as cartas dele.
 - Cada pacote segue um arquétipo e pode ter 2 cópias da mesma carta. Os 3 oferecidos são de arquétipos diferentes. **[S28]**
-- No máximo 1 carta neutra por pacote. **[S29]**
+- No máximo 1 carta neutra por pacote, com 45% de chance em cada pacote. **[S29]**
 - O jogador pode recusar os 3 e, em troca, remover 1 carta do deck.
 - Não há limite de cópias. Cada carta especial só aparece se ainda não foi obtida na run. **[S30]**
 - O deck nunca fica com menos de 8 cartas. **[S31]**
@@ -158,7 +158,17 @@ São 10 rodadas, com inimigo sorteado entre pelo menos 3 variações. Perder rei
 
 **Cartas especiais:** 1 entre 3, de um conjunto de 8 por classe. **[S32]**
 
-**Loja (após o miniboss):** 3 pontos, válidos só naquela visita. Cada ponto remove uma carta ou adiciona uma carta aleatória da classe, às cegas.
+**Loja (após o miniboss):** 3 moedas, válidas só naquela visita. Aparecem 3 opções sorteadas das 7 abaixo, sempre com pelo menos uma de 1 moeda. Cada opção só pode ser usada uma vez.
+
+| Moedas | Opção | Efeito |
+|---|---|---|
+| 1 | Comprar no escuro | Uma carta aleatória da classe entra no deck. |
+| 1 | Remover uma carta | Tira uma carta do deck, respeitando o mínimo de 8. |
+| 1 | Marmita da Guilda | +3 de vida máxima até o fim da run. |
+| 2 | Vitrine | Mostra 2 cartas da classe e 1 neutra. O jogador leva 1. |
+| 2 | Xerox Mágica | Leva uma cópia de uma carta do deck que não seja especial. |
+| 2 | Trocar passiva | Devolve uma passiva e escolhe outra entre 3, com pelo menos uma de boss. |
+| 3 | Debaixo do balcão | Escolhe 1 entre 3 cartas especiais da classe. |
 
 **Ordem das recompensas:** pacote, passiva, carta especial e, por último, loja. **[S33]**
 
@@ -241,7 +251,7 @@ Um gênio de pijama que veio de outro mundo por engano. **Transforma várias mag
 | 1 | Sobrecarga | Magia comum | 3 | Cause 5 de dano a um inimigo. |
 | 1 | Firewall | Magia de campo | 1 | Por 3 turnos: a primeira criatura que atacar você em cada turno causa 2 de dano a menos. |
 | 1 | Robô Aspirador | Criatura | 1 | 2/2 |
-| 2 | Drone de Café | Criatura | 2 | 1/4. Ao jogar uma magia, recebe +1 de ataque neste turno. |
+| 2 | Drone de Café | Criatura | 2 | 2/3. Ao jogar uma magia, recebe +1 de ataque neste turno. |
 | 1 | Suporte Técnico | Criatura | 3 | 3/4. Ao entrar: sua próxima magia neste turno custa 2 a menos. |
 
 **Mudança [S43]:** com os números aprovados antes, a classe quase nunca vencia, porque ficava sem deck. A tabela acima já traz os valores novos.
@@ -557,7 +567,7 @@ Para as recompensas funcionarem, foi preciso criar cartas e passivas que não es
 | Ligeiros | Caubói Perdido | Criatura | 4 | 4/3. Investida. Atropelar. |
 | Ligeiros | Café Duplo | Magia comum | 2 | Uma criatura sua recebe +1 de ataque neste turno e um ataque extra. |
 | Ligeiros | Bandeirada | Magia de campo | 2 | Por 3 turnos: suas criaturas com Investida ou Esquivo têm +1 de ataque. |
-| Neutra | Aventureiro Aposentado | Criatura | 3 | 3/4 |
+| Neutra | Aventureiro Aposentado | Criatura | 3 | 3/4. Na primeira vez que sofrer dano, compre 1 carta. |
 | Neutra | Mochileira | Criatura | 2 | 1/3. Ao entrar: compre 1 carta. |
 | Neutra | Poção Genérica | Magia comum | 1 | Recupere 5 de vida. |
 | Neutra | Irmão Gêmeo do Mal | Magia comum | 2 | Invoque uma cópia 1/1 de uma criatura sua, com as mesmas habilidades. |

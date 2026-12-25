@@ -10,7 +10,7 @@ export function makePacks(run, size = 3) {
     const pool = shuffle(run, cards(arch));
     const ids = pool.slice(0, size);
     if (rand(run) < 0.4) ids[1] = ids[0];
-    if (rand(run) < 0.3) ids[size - 1] = pick(run, cards('neutra'));
+    if (rand(run) < 0.45) ids[size - 1] = pick(run, cards('neutra'));
     return { arch, cards: ids };
   });
 }

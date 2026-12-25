@@ -42,7 +42,7 @@ export function soak(b, c, n) {
 }
 export function damageMany(b, uids, total) {
   const hits = [];
-  for (const u of uids) { const c = find(b, u), n = c ? soak(b, c, total) : 0; if (c && n > 0) { c.hp -= n; hits.push({ target: u, n }); } }
+  for (const u of uids) { const c = find(b, u), n = c ? soak(b, c, total) : 0; if (c && n > 0) { c.hp -= n; c.hurt = true; hits.push({ target: u, n }); } }
   if (hits.length) emit(b, 'damage', { hits });
 }
 export function heal(b, s, n) {

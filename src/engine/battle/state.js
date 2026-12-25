@@ -22,11 +22,11 @@ function makeSide(b, id, name, baseHp, ids, passives) {
   };
 }
 
-export function createBattle({ deck, enemyId, passives = [], cls = 'cacador', seed = 1, record = false }) {
+export function createBattle({ deck, enemyId, passives = [], cls = 'cacador', seed = 1, bonusHp = 0, record = false }) {
   const b = { rng: seed | 0, nextUid: 1, phase: 'mulligan', active: 'player', winner: null, endReason: '', enemyId, cls, record, events: [], sides: {} };
   const e = ENEMIES[enemyId];
   const enemyDeck = Object.entries(e.deck).flatMap(([id, n]) => Array(n).fill(id));
-  b.sides.player = makeSide(b, 'player', 'Você', playerHp(e.round), deck, [CLASSES[cls].passive, ...passives]);
+  b.sides.player = makeSide(b, 'player', 'Você', playerHp(e.round) + bonusHp, deck, [CLASSES[cls].passive, ...passives]);
   b.sides.enemy = makeSide(b, 'enemy', e.name, e.hp, enemyDeck, e.passives || (e.passive ? [e.passive] : []));
   b.sides.enemy.maxMana = ENEMY_EXTRA_MANA;
   b.sides.player.power = { progress: 0, cooldown: 0 };

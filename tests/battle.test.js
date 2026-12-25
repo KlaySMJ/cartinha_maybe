@@ -187,6 +187,10 @@ test('neutras: dez no total, cada uma com desenho, e as novas fazem o que dizem'
   x = luta('taverneira', 2); x.e.board[1].atk = 4; B.playCard(x.b, 'player', 900); assert.deepEqual([x.e.board.map(c => c.uid), x.e.hand.map(c => c.uid)], [[910], [911]]);
   x = luta('fogueira'); x.p.hp = 5; B.playCard(x.b, 'player', 900); B.endTurn(x.b); x.p.hp = 5; if (x.b.active === 'enemy') B.endTurn(x.b); assert.equal(x.p.hp, 7);
   x = luta('bardo'); x.p.hand.push({ uid: 902, id: 'cavaleiro' }); B.playCard(x.b, 'player', 902); B.playCard(x.b, 'player', 900); assert.deepEqual(x.p.board.map(c => B.getAtk(x.b, c)), [3, 2]);
+  x = luta('aposentado', 1); B.playCard(x.b, 'player', 900); let m = x.p.hand.length; x.p.board[0].sick = false; x.p.hand.push({ uid: 903, id: 'ping' });
+  B.attack(x.b, 900, 910); assert.equal(x.p.hand.length, m + 2); B.playCard(x.b, 'player', 903, { targets: ['hero:enemy'] }); assert.equal(x.p.hand.length, m + 1);
+  x.p.hand.push({ uid: 904, id: 'script' }); B.playCard(x.b, 'player', 904, { targets: [900] }); assert.equal(x.p.hand.length, m + 1); // só na primeira vez
+  x = luta('aposentado'); B.playCard(x.b, 'player', 900); m = x.p.hand.length; x.p.hand.push({ uid: 905, id: 'vale' }); B.playCard(x.b, 'player', 905, { targets: [900] }); assert.equal(x.p.hand.length, m + 2); // destruir não é dano
   x = luta('capa'); x.p.hand.push({ uid: 902, id: 'cavaleiro' }); B.playCard(x.b, 'player', 902); B.playCard(x.b, 'player', 900, { targets: [902] }); assert.deepEqual([B.getAtk(x.b, x.p.board[0]), x.p.board[0].hp], [3, 5]);
 });
 

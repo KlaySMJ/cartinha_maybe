@@ -9,15 +9,15 @@ import { CLASSES } from '../src/data/classes/index.js';
 import { ENEMIES } from '../src/data/enemies/index.js';
 import { createBattle, mulligan } from '../src/engine/battle/index.js';
 import { enemyTurn } from '../src/engine/ai/index.js';
-import { battleSeed, enemyOf, leaveShop, newRun, shopRemove, takePack, takePassive, takeSpecial, winBattle } from '../src/engine/run/index.js';
-import { escolhePacote, escolheUm, NIVEIS, piorCarta, trocaInicial, turno } from './jogador.mjs';
+import { battleSeed, enemyOf, leaveShop, newRun, takePack, takePassive, takeSpecial, winBattle } from '../src/engine/run/index.js';
+import { escolhePacote, escolheUm, fazCompras, NIVEIS, trocaInicial, turno } from './jogador.mjs';
 
 const [N = '100', classe = 'todas', nivel = 'normal', so] = process.argv.slice(2);
 if (!NIVEIS[nivel] || (classe !== 'todas' && !CLASSES[classe]) || (so && !ENEMIES[so])) { console.error('Uso: npm run simular -- <runs> <todas|' + Object.keys(CLASSES).join('|') + '> <' + Object.keys(NIVEIS).join('|') + '> [inimigo]'); process.exit(1); }
 const pc = (a, b) => (b ? Math.round(100 * a / b) : 0);
 
 function luta(run, id) {
-  const b = createBattle({ cls: run.cls, deck: run.deck, enemyId: id, passives: run.passives, seed: battleSeed(run) });
+  const b = createBattle({ cls: run.cls, deck: run.deck, enemyId: id, passives: run.passives, bonusHp: run.bonusHp, seed: battleSeed(run) });
   mulligan(b, trocaInicial(b));
   while (!b.winner) b.active === 'player' ? turno(b, NIVEIS[nivel]) : enemyTurn(b);
   return b;
@@ -27,7 +27,7 @@ function recompensa(run) {
   if (run.stage === 'pacote') takePack(run, escolhePacote(run));
   if (run.stage === 'passiva') takePassive(run, escolheUm(run));
   if (run.stage === 'especial') takeSpecial(run, escolheUm(run));
-  if (run.stage === 'loja') { for (let i = 0; i < 3; i++) shopRemove(run, piorCarta(run)); leaveShop(run); }
+  if (run.stage === 'loja') { fazCompras(run); leaveShop(run); }
 }
 for (const cls of classe === 'todas' ? Object.keys(CLASSES) : [classe]) {
   const stat = {}; let ganhas = 0;

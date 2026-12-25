@@ -8,6 +8,7 @@ import { CLASSES } from '../src/data/classes/index.js';
 import { act, attackTargets, canAttack, canHeroAttack, canOffer, find, getAtk, getWeaponAtk, hasKw, heroAttackTargets, openSlots, validTargets, whyNotPlay, whyNotPower } from '../src/engine/battle/index.js';
 import { enemyTurn, value } from '../src/engine/ai/index.js';
 import { shuffle } from '../src/engine/rng.js';
+import { useShop, whyNotShop } from '../src/engine/run/shop.js';
 
 export const NIVEIS = { rapido: { feixe: 6, finais: 4, respostas: 2, horizonte: 1 }, normal: { feixe: 12, finais: 8, respostas: 4, horizonte: 1 }, forte: { feixe: 24, finais: 14, respostas: 8, horizonte: 3 } };
 
@@ -112,4 +113,10 @@ const melhor = n => n.indexOf(Math.max(...n));
 export const escolhePacote = run => melhor(run.offer.map(o => o.cards.reduce((s, id) => s + vale(run, id), 0)));
 export const escolheUm = run => melhor(run.offer.map(id => vale(run, id))); // passiva ou carta especial
 export const piorCarta = run => melhor(run.deck.map(id => -vale(run, id)));
+// Loja: usa primeiro as opções que costumam ajudar mais, enquanto houver moeda.
+export function fazCompras(run) {
+  const maior = l => melhor(l.map(id => (CARDS[id]?.special ? -9 : vale(run, id)))), mostra = run.offer.show;
+  const como = { especial: () => melhor(mostra.especial.map(id => vale(run, id))), vitrine: () => maior(mostra.vitrine), remover: () => piorCarta(run), marmita: () => 0, xerox: () => maior(run.deck), escuro: () => 0 };
+  for (const id of Object.keys(como)) if (!whyNotShop(run, id)) useShop(run, id, como[id]());
+}
 export const trocaInicial = b => b.sides.player.hand.filter(c => CARDS[c.id].cost > 2 || CARDS[c.id].tribute).map(c => c.uid);

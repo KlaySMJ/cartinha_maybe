@@ -53,7 +53,7 @@ A primeira versão, recusada por ser forte demais, tinha os mesmos nomes com efe
 
 ## Feito: loja
 
-3 pontos. Cada um remove uma carta ou adiciona uma aleatória da classe, às cegas. *Proposta ainda sem resposta:* por 2 pontos, ver 3 cartas e escolher 1.
+Refeita em 25/12: 3 moedas e 3 opções sorteadas entre 7, cada uma usável uma vez. Tabela na seção 1.11 de `docs/regras.md`. A ideia de uma segunda loja, menor, depois da rodada 3 ainda não teve resposta.
 
 ## Feito: rodada 6
 

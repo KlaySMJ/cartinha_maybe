@@ -104,7 +104,7 @@ export function attack(b, uid, target) {
   if (typeof target === 'string') feriu(damageHero(b, foe, a - guard(b, foe)));
   else {
     const t = find(b, target), back = soak(b, c, getAtk(b, t)), dado = soak(b, t, a), excess = dado - t.hp;
-    t.hp -= dado; c.hp -= back;
+    t.hp -= dado; c.hp -= back; if (dado > 0) t.hurt = true; if (back > 0) c.hurt = true;
     const hits = dado ? [{ target, n: dado }] : [];
     if (back) hits.push({ target: uid, n: back });
     if (hits.length) emit(b, 'damage', { hits });

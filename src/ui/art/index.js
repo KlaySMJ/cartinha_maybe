@@ -13,6 +13,7 @@ import { lobos } from './characters/lobos.js';
 import { compra } from './characters/compra.js';
 import { disco } from './characters/disco.js';
 import { especiais } from './characters/especiais.js';
+import { loja } from './characters/loja.js';
 import { medusa } from './characters/medusa.js';
 import { mimico } from './characters/mimico.js';
 import { neutras } from './characters/neutras.js';
@@ -27,7 +28,7 @@ import { silverpawn } from './characters/silverpawn.js';
 import { trolls } from './characters/trolls.js';
 import { vampiro } from './characters/vampiro.js';
 
-const ART = { ...cacador, ...cacadorRecompensas, ...neutras, ...ratos, ...lobos, ...gosmas, ...goblins, ...esqueletos, ...cogumelos, ...brejo, ...trolls, ...passivas, ...shinobi, ...hacker, ...mimico, ...disco, ...vampiro, ...silverpawn, ...especiais, ...medusa, ...flautista, ...abobora, ...passivasBoss, ...compra, ...paladino, ...feiticeira, ...arqueira };
+const ART = { ...cacador, ...cacadorRecompensas, ...neutras, ...ratos, ...lobos, ...gosmas, ...goblins, ...esqueletos, ...cogumelos, ...brejo, ...trolls, ...passivas, ...shinobi, ...hacker, ...mimico, ...disco, ...vampiro, ...silverpawn, ...especiais, ...medusa, ...flautista, ...abobora, ...passivasBoss, ...compra, ...paladino, ...feiticeira, ...arqueira, ...loja };
 export const portrait = (id, icon) => ART[id]?.() ?? `<span class="emoji">${icon}</span>`;
 export const heroPortrait = (id, icon) => portrait('heroi_' + id, icon);
 export const drawn = () => Object.keys(ART);

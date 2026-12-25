@@ -6,7 +6,8 @@ import { ENEMIES } from '../src/data/enemies/index.js';
 import { PASSIVES } from '../src/data/passives/index.js';
 import { LAST_ROUND } from '../src/data/config.js';
 import * as B from '../src/engine/battle/index.js';
-import { enemyOf, drawEnemies, leaveShop, newRun, shopBuy, shopRemove, takePack, takePassive, takeSpecial, winBattle } from '../src/engine/run/index.js';
+import { enemyOf, drawEnemies, leaveShop, newRun, takePack, takePassive, takeSpecial, winBattle } from '../src/engine/run/index.js';
+import { makeShop, SHOP, useShop } from '../src/engine/run/shop.js';
 import { debugRun } from '../src/engine/run/debug.js';
 import { makeBossPassives, makePacks } from '../src/engine/run/rewards.js';
 import { drawn } from '../src/ui/art/index.js';
@@ -22,6 +23,25 @@ function setup({ hand = [], mine = [], foes = [], enemy = 'slime', cls = 'cacado
 const ids = side => side.board.map(c => c.id);
 const play = (x, i = 0, o = {}) => B.playCard(x.b, 'player', x.h[i], o);
 
+test('loja: 3 opções sorteadas, uma vez cada, com troco sempre útil', () => {
+  const vistas = new Set(), naLoja = (seed, cls, options) => { const run = newRun(seed, cls); run.round = 5; run.stage = 'loja'; run.passives = ['colete']; run.offer = makeShop(run); if (options) { run.offer.options = options; for (const id of options) run.offer.show[id] ??= SHOP[id].sorteia?.(run); } return run; };
+  for (let i = 0; i < 300; i++) {
+    const run = naLoja(i, Object.keys(CLASSES)[i % 3]), { options, points } = run.offer; options.forEach(id => vistas.add(id));
+    assert.equal(points, 3); assert.equal(new Set(options).size, 3); assert.ok(options.some(id => SHOP[id].cost === 1));
+  }
+  assert.equal(vistas.size, 7);
+  let run = naLoja(4, 'hacker', ['escuro', 'marmita', 'remover']); const n = run.deck.length;
+  useShop(run, 'escuro'); assert.throws(() => useShop(run, 'escuro'), /Esgotado/); useShop(run, 'marmita'); useShop(run, 'remover', 0); assert.equal(run.deck.length, n); assert.equal(run.offer.points, 0);
+  const vida = bonusHp => B.createBattle({ deck: run.deck, enemyId: 'troll', cls: 'hacker', bonusHp }).sides.player.maxHp; assert.equal(vida(run.bonusHp), vida(0) + 3);
+  run = naLoja(5, 'shinobi', ['vitrine', 'xerox', 'passiva']); assert.equal(new Set(run.offer.show.vitrine).size, 3); assert.equal(CARDS[run.offer.show.vitrine[2]].arch, 'neutra');
+  assert.equal(useShop(run, 'vitrine', 1), run.offer.show.vitrine[1]); assert.throws(() => useShop(run, 'xerox', 0), /moedas/);
+  run = naLoja(6, 'cacador', ['passiva', 'xerox', 'especial']); assert.ok(!run.offer.show.passiva.includes('colete'));
+  useShop(run, 'passiva', { sai: 0, entra: 2 }); assert.deepEqual(run.passives, [run.offer.show.passiva[2]]);
+  run = naLoja(7, 'cacador', ['xerox', 'especial', 'escuro']); run.deck.push('trex'); assert.throws(() => useShop(run, 'xerox', run.deck.length - 1), /especial/); assert.equal(run.offer.points, 3); assert.equal(useShop(run, 'xerox', 0), run.deck[0]);
+  run = naLoja(8, 'cacador', ['especial', 'escuro', 'remover']); assert.equal(CARDS[useShop(run, 'especial', 2)].special, 'cacador'); assert.equal(run.offer.points, 0);
+  run.offer = { points: 3, bought: [] }; drawEnemies(run); assert.equal(run.offer.options.length, 3); // run salva na loja antiga
+});
+
 test('a run vai até a rodada 7, com Silverpawn na 5 e passiva e loja depois dele', () => {
   for (const cls of Object.keys(CLASSES)) {
     const run = newRun(11, cls), etapas = [];
@@ -30,12 +50,12 @@ test('a run vai até a rodada 7, com Silverpawn na 5 e passiva e loja depois del
       if (run.stage === 'missao') { assert.equal(ENEMIES[enemyOf(run)].round, run.round); winBattle(run, {}); }
       else if (run.stage === 'pacote') takePack(run, 0);
       else if (run.stage === 'passiva') { if (run.round === 5) assert.ok(run.offer.some(id => PASSIVES[id].boss)); else assert.ok(run.offer.every(id => !PASSIVES[id].boss)); takePassive(run, 0); }
-      else if (run.stage === 'loja') { shopBuy(run); shopRemove(run, 0); shopBuy(run); assert.throws(() => shopBuy(run), /pontos/); leaveShop(run); }
+      else if (run.stage === 'loja') leaveShop(run);
       else { assert.equal(new Set(run.offer).size, 3); assert.ok(run.offer.every(id => CARDS[id].special === cls)); takeSpecial(run, 1); }
     }
     assert.deepEqual(etapas, ['missao1', 'pacote1', 'missao2', 'pacote2', 'passiva2', 'missao3', 'pacote3', 'especial3', 'missao4', 'pacote4', 'missao5', 'pacote5', 'passiva5', 'loja5', 'missao6', 'pacote6', 'especial6', 'missao7']);
     assert.equal(run.enemies[4], 'silverpawn');
-    assert.equal(run.deck.length, 10 + 12 + 1 + 2 + 2 - 1 + 2 + 1);
+    assert.equal(run.deck.length, 10 + 12 + 1 + 2 + 2 + 1);
   }
 });
 test('run salva com 3 rodadas ganha os inimigos que faltam', () => {

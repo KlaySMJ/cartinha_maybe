@@ -22,7 +22,7 @@ Jogo de cartas PVE por turnos. Regras em [docs/regras.md](docs/regras.md).
 | `src/ui/art` | Desenhos antigos em SVG, usados enquanto a arte nova de cada carta não chega |
 | `src/styles` | Estilos e fontes |
 | `docs/redesign` | Direção criativa e do visual, ideias de inimigos, brief das imagens e artes em tamanho original |
-| `dist` | Jogo montado, gerado a partir de `src`. Não edite à mão |
+| `dist` | Jogo montado, gerado a partir de `src`, com imagens e trilha em arquivos separados. Não edite à mão |
 | `tests`, `tools` | Testes; montagem e simulador |
 
 **Classe nova:** crie um arquivo em `data/cards`, `data/classes` e `data/passives` e inclua cada um no `index.js` da pasta.

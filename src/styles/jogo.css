@@ -8,7 +8,10 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 body{position:fixed;inset:0}
 #stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform:translate(-50%,-50%) rotate(var(--giro,0deg)) scale(var(--s));touch-action:none}
 #stage>*{position:absolute}
-#cena{will-change:transform,translate;left:-960px;top:-540px;width:3840px;height:2160px;pointer-events:none}
+#cena{will-change:transform;left:-960px;top:-540px;width:3840px;height:2160px;pointer-events:none}
+#cena>*,.fundo>*{display:block;width:100%;height:100%}
+/* Fora da luta, a mesa não é desenhada nem animada por trás da tela. */
+#stage.fora>:not(#tela,#insp,#cartas,#pasta,#som,#sair,#tip,#foco){display:none}
 .g{font-family:Gra,cursive;font-weight:800}
 .num{font-family:Gra,cursive;font-weight:800;color:var(--papel);-webkit-text-stroke:7px var(--ink);paint-order:stroke fill;line-height:1}
 svg{display:block;overflow:visible}
@@ -45,17 +48,17 @@ svg .f{stroke:var(--ink);stroke-width:3;stroke-linejoin:round;stroke-linecap:rou
 .carta .costas{position:absolute;inset:0;border:5px solid var(--ink);border-radius:20px 26px 18px 22px;background:var(--carim);box-shadow:inset 0 -10px 0 #1a102040,inset 0 0 0 12px #b92a58,inset 0 0 0 15px #1a102055}
 .guilda .costas{background:var(--carb);box-shadow:inset 0 -10px 0 #1a102040,inset 0 0 0 12px #3b3f9a,inset 0 0 0 15px #1a102055}
 .costas svg{position:absolute;left:75px;top:150px;width:150px;height:150px}
-.carta .texto.so em{display:block;font-size:17px}
+.carta .texto.so em{font-size:17px}
 /* mão */
 #mao{left:0;top:0;width:0;height:0;z-index:60}
-#mao .carta{left:-150px;top:-225px;cursor:grab;transition:transform .24s var(--sai);will-change:transform;filter:drop-shadow(0 8px 0 #1a102066)}
+#mao .carta{left:-150px;top:-225px;cursor:grab;transition:transform .24s var(--sai);will-change:transform;border-radius:20px 26px 18px 22px/22px 18px 24px 18px;box-shadow:0 8px 0 #1a102066}
 #mao .carta .corpo{transition:box-shadow .15s}
 #mao .carta.ok .corpo{box-shadow:inset 0 -10px 0 #1a102038,inset 5px 5px 0 #ffffff59,0 0 0 7px var(--ceu),0 0 22px 9px #8fe3ff99}
 /* Sombra por cima, e não filter: no Safari do iPhone o filtro cinza ficava preso na carta que voltava a ser jogável. */
 #mao .carta::after{content:"";position:absolute;inset:-6px;border-radius:24px;background:#1a1020;opacity:0;pointer-events:none;z-index:3}
 #mao .carta.nao:not(.hov)::after{opacity:.42}#mao .carta.nao.hov::after{opacity:.22}
-#mao .carta.hov{filter:drop-shadow(0 26px 14px #1a102099);transition-duration:.14s}
-#mao .carta.arr{transition:none;cursor:grabbing;pointer-events:none;filter:drop-shadow(0 30px 16px #1a102099)}
+#mao .carta.hov{box-shadow:0 26px 28px #1a102099;transition-duration:.14s}
+#mao .carta.arr{transition:none;cursor:grabbing;pointer-events:none;box-shadow:0 30px 32px #1a102099}
 #mao .carta:focus-visible{outline-offset:12px}
 #rival-mao{left:610px;top:-14px;width:0;height:0;z-index:50}
 #rival-mao .carta{left:-150px;top:-225px;transition:transform .38s var(--sai)}
@@ -120,7 +123,7 @@ svg .f{stroke:var(--ink);stroke-width:3;stroke-linejoin:round;stroke-linecap:rou
 #insp{z-index:98}#cartas{z-index:94}#troca{z-index:78}#insp.on,#cartas.on,#troca.on{display:grid}
 #insp .cx{display:flex;gap:90px;align-items:center;transform:scale(calc(.55 + .45*var(--t)))}
 #insp .mold{position:relative;width:420px;height:630px}#insp .carta{transform:scale(1.4);transform-origin:0 0}
-#insp .carta .texto em{display:block}
+#insp.livrao .carta .texto em{display:block}
 #insp dl{width:430px;font-size:22px;line-height:1.35}#insp dt{font:700 27px/1.2 Gra;color:var(--manila);margin-top:18px}#insp dd{margin:0}
 .btn{background:var(--carb);border:5px solid var(--ink);box-shadow:inset 0 0 0 4px var(--latao),0 7px 0 var(--ink);border-radius:14px 17px 13px 18px;position:relative;padding:15px 32px;font:700 28px/1 Gra;transition:transform .1s,box-shadow .1s}
 .btn:hover{transform:translateY(-3px);box-shadow:inset 0 0 0 4px #ffd98a,0 10px 0 var(--ink)}.btn:active{transform:translateY(5px);box-shadow:inset 0 0 0 4px var(--latao),0 2px 0 var(--ink)}
@@ -175,7 +178,7 @@ svg .f{stroke:var(--ink);stroke-width:3;stroke-linejoin:round;stroke-linecap:rou
 #rival{left:790px;top:-18px;width:340px;height:300px;z-index:14}#rival .figc{position:absolute;inset:0;transform-origin:50% 100%;animation:resp 3s infinite ease-in-out}#rival .figc img{position:absolute;left:10px;top:0;width:320px}
 #rival .vida{position:absolute;right:-26px;top:62px;width:112px;height:112px}#rival .vida svg{position:absolute;inset:0;width:100%;height:100%}#rival .vida .num{position:absolute;inset:0;display:grid;place-items:center;font-size:56px}
 .placa{left:1190px;top:62px;z-index:52;white-space:nowrap;transform:rotate(-1.5deg);background:var(--rosa);color:var(--ink);border:5px solid var(--ink);border-radius:10px 13px 9px 14px;padding:3px 20px 6px;font:700 calc(27px*var(--t))/1.2 Gra}
-#foco{left:46px;top:84px;width:342px;height:513px;z-index:56;pointer-events:none;opacity:0;transition:opacity .12s}#foco .carta{left:0;top:0;transform:scale(1.14);transform-origin:0 0;filter:drop-shadow(0 12px 0 #1a102077)}#foco .carta .texto em{display:block}
+#foco{left:46px;top:84px;width:342px;height:513px;z-index:56;pointer-events:none;opacity:0;transition:opacity .12s}#foco .carta{left:0;top:0;transform:scale(1.14);transform-origin:0 0;border-radius:20px 26px 18px 22px/22px 18px 24px 18px;box-shadow:0 12px 0 #1a102077}
 .uni .et,.uni .espera,.uni .selo{z-index:3}
 #rival{top:-6px}#rival .figc img{width:300px;left:20px}#rival .figc::after{content:"";position:absolute;left:-6px;right:-6px;top:290px;height:26px;background:var(--mad);border:5px solid var(--ink);border-radius:7px 9px 8px 6px;box-shadow:inset 0 -7px 0 #7a4636}
 #rival{height:350px}#rival .figc img{top:24px}#rival .figc::after{top:316px}
@@ -184,6 +187,7 @@ svg .f{stroke:var(--ink);stroke-width:3;stroke-linejoin:round;stroke-linecap:rou
 @media(prefers-reduced-motion:reduce){.uni .fig img,.vaga.on{animation:none}#mao .carta{transition-duration:.01s}}
 
 .sol{background:radial-gradient(circle at 34% 24%,#ffcf7a 0 26%,#d88a55 26.5% 48%,#8e5478 48.5% 74%,#5b3a78 74.5%)}
+.quadro .gob{object-position:50% 0;inset:2% 0 auto;height:122%;object-fit:contain}
 .carta .texto.med{font-size:15.5px}.carta .texto.mini{font-size:14px;line-height:1.2}.carta .texto .eqt{color:#2c6b50}
 .menosn{color:#cdb0ff!important}.mais{color:#a9f0c8!important}.ferida{color:#ffc0b3!important}
 .carta.campo .aba{left:24px;right:24px;width:auto;top:-9px;height:20px;border-radius:5px}.carta.campo .aba::before,.carta.campo .aba::after{content:"";position:absolute;top:1px;width:12px;height:12px;border-radius:50%;background:var(--latao);border:3px solid var(--ink)}.carta.campo .aba::before{left:14px}.carta.campo .aba::after{right:14px}
@@ -207,7 +211,8 @@ svg .f{stroke:var(--ink);stroke-width:3;stroke-linejoin:round;stroke-linecap:rou
 #sair{position:absolute;right:98px;top:18px;width:64px;height:64px;z-index:91;padding:0;border:0;background:none;cursor:pointer}#sair[hidden]{display:none}#sair svg{width:100%;height:100%}
 #som{position:absolute;right:20px;top:18px;width:64px;height:64px;z-index:91;padding:0;border:0;background:none;cursor:pointer}
 #som[hidden]{display:none}#som svg{width:100%;height:100%}#som .off,#som.mudo .on{display:none}#som.mudo .off{display:inline}
-.lutas.muitas{gap:14px}.lutas.muitas>div{width:140px;font-size:calc(16px*var(--t))}.lutas.muitas i{width:104px;height:104px}.lutas.muitas b{font-size:calc(19px*var(--t))}
+/* Até dez lutas: duas filas de cinco, sem sair da tela. */
+.lutas.muitas{gap:14px}.lutas.muitas>div{width:140px;font-size:calc(16px*var(--t))}.lutas.muitas i{width:104px;height:104px}.lutas.muitas b{font-size:calc(19px*var(--t))}.lutas.filas{top:478px;width:900px;display:grid;grid-template-columns:repeat(5,164px);gap:18px 18px}.lutas.filas>div{width:164px}.lutas.filas i{width:94px;height:94px;margin-bottom:8px}
 .especiais{left:0;right:0;top:252px;display:flex;justify-content:center;gap:110px}.especiais .mc{position:relative;transition:transform .2s var(--quica)}.especiais .mc:hover{transform:translateY(-14px) rotate(-1.5deg)}
 /* Quem sobe no hover mantém a área antiga clicável, senão o destaque pisca quando o mouse está na borda. */
 #mao .carta.hov::before{content:"";position:absolute;inset:0 0 -60px}
@@ -232,10 +237,19 @@ svg .f{stroke:var(--ink);stroke-width:3;stroke-linejoin:round;stroke-linecap:rou
 #passivas .conta{position:absolute;z-index:54;line-height:1;transform:translateX(-50%);font-size:27px;pointer-events:none;white-space:nowrap}
 .hab.par{margin-top:26px;padding-top:24px;gap:24px;font-size:calc(22px*var(--t))}.hab.par+.hab.par{margin-top:20px;padding-top:0;border-top:0}.hab.par .obj{width:104px;height:104px}.hab.par b{font-size:calc(29px*var(--t));margin-bottom:3px}
 .notinha{left:0;top:0;font-size:64px;z-index:72;pointer-events:none}
-.pontos{left:0;right:0;top:186px;display:flex;justify-content:center;gap:16px}.pontos i{width:58px;height:58px}.pontos .gasto{filter:grayscale(1) brightness(.45)}
-.banca{width:380px;height:560px;top:290px;text-align:center;color:var(--papel)}.banca .carta,.banca .cesto{position:relative;margin:0 auto;transition:transform .2s var(--quica)}.banca .carta{zoom:.6;width:300px;height:450px}.banca .cesto{width:187px;height:270px}.banca .cesto svg{width:100%;height:100%}.banca:hover:not(:disabled) .carta,.banca:hover:not(:disabled) .cesto{transform:translateY(-16px) rotate(-3deg)}
-.banca b{display:block;margin-top:26px;font:800 34px/1.1 Gra}.banca span{display:block;margin:10px 20px 14px;font-size:calc(21px*var(--t));line-height:1.3}.banca em{display:inline-block;background:var(--manila);color:var(--ink);border:4px solid var(--ink);border-radius:10px;padding:3px 18px 5px;font:700 24px/1.2 Gra}.banca:disabled{filter:grayscale(.8) brightness(.55);cursor:default}
-.comprou{left:1170px;top:300px;width:560px;text-align:center}.comprou>b{font:800 30px/1.1 Gra}.comprou>div{display:flex;justify-content:center;gap:22px;margin-top:22px}
+.moeda{display:inline-block;width:40px;height:40px;border-radius:50%;border:5px solid var(--ink);background:radial-gradient(circle at 34% 30%,#fff3c0 0 12%,transparent 13%),radial-gradient(circle,#e0a63a 0 46%,#ffd34d 48%);vertical-align:middle}.moeda.gasto{filter:grayscale(1) brightness(.45)}
+.bolsa{left:74px;top:146px;display:flex;align-items:center;gap:12px;color:var(--papel);font-size:calc(24px*var(--t));white-space:nowrap}.bolsa .moeda{width:52px;height:52px}.bolsa span{margin-left:14px}
+.prateleira{left:70px;top:246px;width:1150px;display:flex;gap:35px}
+.prod{position:relative;width:360px;height:620px;background:var(--papel);color:var(--ink);border:6px solid var(--ink);border-radius:18px 23px 17px 24px;box-shadow:0 12px 0 #1a102088;padding:0 20px 86px;text-align:center;transition:transform .2s var(--quica);display:flex;flex-direction:column;align-items:center}.prod:hover:not(:disabled),.prod:focus-visible{transform:translateY(-14px) rotate(-1.2deg)}
+.prod .viu{position:relative;width:348px;height:300px;flex:none;margin:0 -20px;border-bottom:6px solid var(--ink);border-radius:12px 17px 0 0;overflow:hidden}.prod b{margin:20px 0 10px;font:800 32px/1.08 Gra}.prod>span{font-size:calc(22px*var(--t));line-height:1.3}
+.prod em{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);display:flex;gap:6px;align-items:center;justify-content:center;min-width:120px;height:56px;padding:0 18px;background:var(--carb);color:var(--papel);border:5px solid var(--ink);border-radius:12px;font:700 23px/1 Gra;white-space:nowrap}
+.prod:disabled{cursor:default}.prod:disabled>:not(u){filter:grayscale(.9) brightness(.72)}.prod:disabled{background:#b8b3c0}.prod.foi em{display:none}
+.prod u{position:absolute;left:50%;top:150px;transform:translate(-50%,-50%) rotate(-13deg);text-decoration:none;font:800 50px/1 Gra;color:#fff;background:var(--carim);border:7px solid var(--ink);border-radius:12px;padding:12px 24px}
+.balcao{left:1260px;top:800px;width:1700px;height:400px;background:#7d4527;border:7px solid var(--ink);border-top-width:34px;border-top-color:#a8673c;box-shadow:0 -7px 0 var(--ink)}
+.vende{left:1370px;top:352px;width:450px;height:450px;overflow:hidden}.vende img{width:100%;height:100%;transform-origin:50% 100%}
+.fala{left:1300px;top:150px;width:520px;background:#fff;color:var(--ink);border:6px solid var(--ink);border-radius:26px;padding:20px 26px;font:700 calc(26px*var(--t))/1.25 Gra;text-align:center;transform-origin:60% 120%}.fala::after{content:"";position:absolute;left:55%;bottom:-23px;width:30px;height:30px;background:#fff;border:solid var(--ink);border-width:0 6px 6px 0;transform:rotate(45deg)}
+.sacola{left:1290px;top:856px;width:600px;display:flex;justify-content:center;gap:16px}
+.escolhas{display:flex;justify-content:center;flex-wrap:wrap;gap:26px;margin:10px 0 34px}.esc{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;width:330px;padding:24px 20px;background:var(--papel);color:var(--ink);border:6px solid var(--ink);border-radius:18px 23px 17px 24px;transition:transform .2s var(--quica)}.esc:hover,.esc:focus-visible{transform:translateY(-10px)}.esc .obj{position:relative;width:170px;height:170px;margin:0 auto 18px;border-radius:50%;border:7px solid var(--ink);overflow:hidden}.esc b{display:block;font:800 29px/1.1 Gra;margin-bottom:8px}.esc span{font-size:calc(21px*var(--t));line-height:1.3}
 .flecha{left:0;top:0;width:0;height:0;z-index:72;pointer-events:none}.flecha svg{position:absolute;left:-96px;top:-15px;width:120px;height:30px}
 .uni.bloqueio::after{content:"";position:absolute;left:-112px;bottom:4px;width:224px;height:224px;border-radius:50%;border:7px solid #ffe46b;box-shadow:0 0 0 4px var(--ink),inset 0 0 0 4px var(--ink),0 0 22px 6px #ffe46b88;background:radial-gradient(circle at 36% 28%,#fff8,#ffe46b22 40%,#ffe46b33);pointer-events:none;z-index:2}
 .livro{display:flex;flex-direction:column;gap:14px;margin:16px 0 14px}.livro>div{display:flex;justify-content:center;flex-wrap:wrap;gap:12px}.livro .btn.men{font-size:calc(20px*var(--t));padding:9px 18px 11px;white-space:nowrap}

@@ -68,7 +68,7 @@ export function heroAttack(b, target) {
   if (typeof target === 'string') damageHero(b, foe, a);
   else {
     const t = find(b, target), back = getAtk(b, t), dado = soak(b, t, a), excess = dado - t.hp;
-    t.hp -= dado;
+    t.hp -= dado; if (dado > 0) t.hurt = true;
     if (dado) emit(b, 'damage', { hits: [{ target, n: dado }] });
     damageHero(b, s, back);
     if (excess > 0 && weaponKw(w, 'Atropelar')) damageHero(b, foe, excess);

@@ -1,7 +1,7 @@
 import { campo, criatura, equipamento, magia } from './helpers.js';
 
 export const neutras = {
-  aposentado: criatura('Aventureiro Aposentado', '🧓', 3, 3, 4, { arch: 'neutra' }),
+  aposentado: criatura('Aventureiro Aposentado', '🧓', 3, 3, 4, { arch: 'neutra', text: 'Na primeira vez que sofrer dano, compre 1 carta.', onHurt: g => g.draw(1) }),
   mochileira: criatura('Mochileira', '🧭', 2, 1, 3, { arch: 'neutra', text: 'Ao entrar: compre 1 carta.', onEnter: g => g.draw(1) }),
   pocao: magia('Poção Genérica', '🧪', 1, 'Recupere 5 de vida.', { arch: 'neutra', play: g => g.heal(5) }),
   gemeo: magia('Irmão Gêmeo do Mal', '🧔', 2, 'Invoque uma cópia 1/1 de uma criatura sua, com as mesmas habilidades.', { arch: 'neutra', target: ['aliada'], needsSpace: true, fine: 'Idêntico em tudo. Menos no cavanhaque.', play: g => { const c = g.mine().find(x => x.uid === g.targets[0]); if (c) g.copy(c); } }),
