@@ -90,14 +90,15 @@ K manda uma carta por vez, com o que muda. O que ele não citar fica como está.
 - **Shinobi, a pedido de K (armas fortes demais):** Katana da Família 4/2 e Espada de Segunda Mão 3/2 (eram 3 de durabilidade). Clones em Oferta: três Clones 1/1 sem Oferenda. Raposa de Recados: a Oferenda dá só +1 de ataque. Afiador Ambulante virou um tengu, só com o efeito ao entrar e sem frase. Samurai de Cosplay 2/4. Espada que Fala custa 4. Chuva de Shurikens causa 1 de dano a todos os inimigos, inclusive o chefe. Lua de Sangue dura 2 turnos. Dragão de Origami custa 5 e dá o +4 ao entrar. Assassina de Agenda Cheia com desenho novo.
 - **Hacker, a pedido de K:** Baixar Mais RAM dá um Script Pronto (era Ping). Atualização Forçada +1/+2 (era +2/+2). Cheat de Mana tira 2 de mana do turno seguinte (`manaDebt`). Satélite em Queda custa 7 (era 6). Suporte Técnico sem a placa no desenho.
 - **Neutras, a pedido de K:** só a Taverneira de Vassoura mudou: custa 4 e é 3/3 (era 5, 4/4).
-- **Simulador só no fim:** K pediu para mudar todas as cartas primeiro e simular depois. Nessa hora, rode `npm run treinar` antes. As três classes e as neutras já foram; faltam as outras cartas que ele quiser mudar.
+- **Rei dos Ratos, a pedido de K:** ganhou a passiva Ninhada em Fúria (6 ratos mortos: Ratazana Real 10/10 na mão, com contador no ícone). Rato de Porão ganha ataque quando outro rato entra; Ratazana ganha ataque por rato morto; Guarda Rato bloqueia o primeiro dano; a ficha Rato custa 2 e tem +1/+1 por outro rato. O Rato ainda só vem da Ninhada: falta K dizer se entra no baralho. Código: `tribe`, `horda`, `extraAtk`, `frail` e `onAllyIn`, explicados em `helpers.js`.
+- **Simulador só no fim:** K pediu para mudar todas as cartas primeiro e simular depois. Nessa hora, rode `npm run treinar` antes. As três classes, as neutras e o Rei dos Ratos já foram; faltam as outras cartas que ele quiser mudar.
 - **Alfa da Matilha (chefe), a pedido de K:** virou meme de "chad": rosto quadrado, queixo partido, olhar semicerrado e topete, sem os óculos escuros. Desenho próprio em `heroi_alfa`, em `lobos.js`. As criaturas dele também viraram chads: Lobo Alfa, Rastreador, Filhote e Lobo Cinzento. Os dois últimos também estão na luta do Lobo Solitário, então têm versão `_chad`, usada só na luta do Alfa (`pele`, em `main.js`); no resto do jogo aparecem normais.
 
 ## Vozes de invocação (25/12)
 
 - **Regra de K:** todo som do jogo vem do ElevenLabs. A `musica.mp3` atual foi composta por código e precisa ser trocada por uma do ElevenLabs.
 - **Como funciona:** cada criatura tem uma voz em `src/ui/invocacoes.js`; sem o arquivo `inv_...`, toca só o carimbo.
-- **Situação:** as 77 vozes do mapa já estão no jogo, a partir dos arquivos que K baixou. `inv_drone` veio quase mudo e pode ser gerado de novo no fluxo "Guild for Hire - invocações". 50 criaturas, a maioria das rodadas 6 e 7 e neutras novas, ainda não têm voz no mapa e tocam só o carimbo. O volume já é igualado por `mede`, em `som.js`. `tools/baixar-sons.mjs` e `.bat` não são mais necessários: K prefere baixar os sons ele mesmo.
+- **Situação:** todas as criaturas estão no mapa de vozes, com 116 sons diferentes; 77 arquivos já estão no jogo. Os outros 39 (rodadas 6 e 7, 4 neutras e 4 de classe) estão sendo gerados no fluxo "Guild for Hire - invocações" e tocam só o carimbo até K baixar o arquivo. `inv_drone` veio quase mudo e foi refeito: falta K baixar o novo. O volume já é igualado por `mede`, em `som.js`. `tools/baixar-sons.mjs` e `.bat` não são mais necessários: K prefere baixar os sons ele mesmo.
 
 ## Depois
 

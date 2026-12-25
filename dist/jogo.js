@@ -12,7 +12,7 @@
   var fichas = {
     quebragalho: criatura("Quebra-Galho", "🔧", 0, 1, 1, { token: true, fine: "Veio porque o deck acabou." }),
     substituto: criatura("Substituto", "🙋", 0, 1, 1, { token: true, fine: "Rosto não fornecido pela agência." }),
-    rato_ficha: criatura("Rato", "🐁", 0, 1, 1, { token: true, fine: "Primeira ocorrência. Era só o caminho da escola." }),
+    rato_ficha: criatura("Rato", "🐁", 2, 1, 1, { token: true, tribe: "rato", horda: "rato", text: "Tem +1/+1 para cada outro rato do seu lado.", fine: "Primeira ocorrência. Era só o caminho da escola." }),
     gosma_ficha: criatura("Gotinha", "💧", 0, 1, 1, { token: true })
   };
 
@@ -211,10 +211,16 @@
 
   // src/data/cards/enemies/rodada1.js
   var rodada1 = {
-    rato: criatura("Rato de Porão", "🐀", 1, 1, 1, { fine: "Procurado por barulho depois das 22h." }),
-    ratazana: criatura("Ratazana", "🐀", 2, 2, 2, { fine: "Procurada por morder o fiscal. Duas vezes." }),
-    guardarato: criatura("Guarda Rato", "🐭", 3, 3, 3, { fine: "Procurado por porte ilegal de escorredor." }),
-    ninhada: magia("Ninhada", "🧀", 2, "Invoque dois ratos 1/1.", { fine: "Reunião extraordinária do condomínio.", ai: "invocar", needsSpace: true, play: (g2) => {
+    rato: criatura("Rato de Porão", "🐀", 1, 1, 1, { tribe: "rato", text: "Quando outro rato entra do seu lado, recebe +1 de ataque.", onAllyIn: (g2, c) => {
+      if (g2.def(c).tribe === "rato") g2.buff(g2.self, 1, 0);
+    }, fine: "Procurado por barulho depois das 22h." }),
+    ratazana: criatura("Ratazana", "🐀", 2, 2, 2, { tribe: "rato", text: "Tem +1 de ataque para cada rato do seu lado que morreu nesta luta.", extraAtk: (side) => side.fallen.rato || 0, fine: "Procurada por morder o fiscal. Duas vezes." }),
+    guardarato: criatura("Guarda Rato", "🐭", 3, 3, 3, { tribe: "rato", text: "Ao entrar: bloqueia o primeiro dano que sofrer.", onEnter: (g2) => {
+      g2.mine().find((c) => c.uid === g2.self).block = true;
+    }, fine: "Procurado por porte ilegal de escorredor." }),
+    // só entra na mão pela passiva do Rei dos Ratos
+    ratazana_real: criatura("Ratazana Real", "👑", 5, 10, 10, { tribe: "rato", frail: true, text: "Sofre o dobro do dano ao lutar com criaturas.", fine: "Usa a coroa para esconder a orelha roída." }),
+    ninhada: magia("Ninhada", "🧀", 2, "Invoque dois Ratos.", { fine: "Reunião extraordinária do condomínio.", ai: "invocar", needsSpace: true, play: (g2) => {
       g2.summon("rato_ficha");
       g2.summon("rato_ficha");
     } }),
@@ -529,6 +535,7 @@
       name: "Rei dos Ratos",
       icon: "🐀",
       hp: 14,
+      passive: "ninhada_furia",
       mission: "Dedetizar o porão da taverna",
       client: '★★☆☆☆ "O último herói virou síndico."',
       tip: "Enche a mesa de ratos fracos.",
@@ -834,6 +841,18 @@
 
   // src/data/passives/inimigos.js
   var inimigos = {
+    ninhada_furia: {
+      name: "Ninhada em Fúria",
+      icon: "👑",
+      text: "Uma vez por luta, quando o sexto rato dele morre, ele recebe na mão a Ratazana Real, uma criatura 10/10.",
+      conta: (side) => `${Math.min(6, side.fallen.rato || 0)}/6`,
+      onDeath: (g2, c) => {
+        if (g2.def(c).tribe === "rato" && g2.side.fallen.rato === 6) {
+          g2.announce("A Ratazana Real vem aí!");
+          g2.give("ratazana_real");
+        }
+      }
+    },
     bruxa: { name: "Praga", icon: "🤢", text: "No fim do turno, se jogou uma magia, causa 1 de dano a você.", onTurnEnd: (g2) => {
       if (g2.side.spellsPlayed > 0) g2.damage(g2.foeHero, 1);
     } },
@@ -1010,12 +1029,13 @@
   function hasKw(b2, c, kw) {
     return !!(def(c).kw?.includes(kw) || c.kw.includes(kw) || c.tempKw.includes(kw) || c.equip && def(c.equip).kw?.includes(kw));
   }
+  var combatDamage = (c, n) => def(c).frail ? n * 2 : n;
   function getAtk(b2, c) {
     const side = b2.sides[c.owner];
     const eq = c.equip && def(c.equip);
     if (eq && eq.setAtk !== void 0) return Math.max(0, eq.setAtk + c.tempAtk);
     const has = (kw) => hasKw(b2, c, kw);
-    let a = c.atk + c.tempAtk + (eq?.atk || 0);
+    let a = c.atk + c.tempAtk + (eq?.atk || 0) + (def(c).extraAtk?.(side) || 0);
     if (side.field) a += def(side.field).atkBonus?.(has) || 0;
     for (const id of side.passives) a += PASSIVES[id].atkBonus?.(has) || 0;
     return Math.max(0, a);
@@ -1086,6 +1106,7 @@
       if (!dead.length) break;
       emit(b2, "death", { uids: dead.map((c) => c.uid) }, dead.map((c) => def(c).name).join(", ") + (dead.length > 1 ? " morreram." : " morreu."));
       for (const s of ["player", "enemy"]) b2.sides[s].board = b2.sides[s].board.filter((c) => !dead.includes(c));
+      syncHorda(b2);
       const equips = new Map(dead.map((c) => [c, c.equip]));
       for (const c of dead) {
         removeEquip(b2, c);
@@ -1096,7 +1117,8 @@
         }
       }
       for (const c of dead) {
-        const s = c.home || c.owner, side = b2.sides[s], eq = equips.get(c);
+        const s = c.home || c.owner, side = b2.sides[s], eq = equips.get(c), grupo = def(c).tribe;
+        if (grupo) side.fallen[grupo] = (side.fallen[grupo] || 0) + 1;
         if (!side.diedThisTurn) {
           side.diedThisTurn = true;
           for (const id of side.passives) PASSIVES[id].onFirstDeath?.(ctx(b2, s));
@@ -1266,7 +1288,23 @@
     creature.slot = slot;
     b2.sides[s].board.push(creature);
     b2.sides[s].board.sort((x, y) => x.slot - y.slot);
+    syncHorda(b2);
     countForPower(b2, s, "criatura");
+  }
+  function syncHorda(b2) {
+    for (const s of ["player", "enemy"]) for (const c of b2.sides[s].board) {
+      const grupo = def(c).horda;
+      if (!grupo || c.hp <= 0) continue;
+      const n = b2.sides[s].board.filter((x) => x !== c && x.hp > 0 && !x.doomed && def(x).tribe === grupo).length, d = n - (c.horda || 0);
+      if (!d) continue;
+      c.horda = n;
+      c.atk += d;
+      c.maxHp += d;
+      c.hp = d > 0 ? c.hp + d : Math.min(c.hp, c.maxHp);
+    }
+  }
+  function joined(b2, s, c) {
+    for (const x of [...b2.sides[s].board]) if (x !== c) def(x).onAllyIn?.(ctx(b2, s, { self: x.uid }), c);
   }
   function damageHero(b2, s, n) {
     if (n <= 0) return 0;
@@ -1331,8 +1369,10 @@
     const side = b2.sides[s], open = openSlots(b2, s);
     if (!open.length) return false;
     card ??= { uid: b2.nextUid++, id };
-    enter(b2, s, newCreature(card, s), open.includes(near) ? near : autoSlot(b2, s, open));
+    const c = newCreature(card, s);
+    enter(b2, s, c, open.includes(near) ? near : autoSlot(b2, s, open));
     emit(b2, "summon", { uid: card.uid }, `${def(card).name} entrou em campo (${side.name}).`);
+    joined(b2, s, c);
     return true;
   }
   function copyCreature(b2, s, src) {
@@ -1343,6 +1383,7 @@
     c.token = true;
     enter(b2, s, c, autoSlot(b2, s, open));
     emit(b2, "summon", { uid: c.uid }, `${b2.sides[s].name} copiou ${def(src).name}.`);
+    joined(b2, s, c);
   }
   function foeAttacked(b2, s, who, target) {
     for (const id of b2.sides[other(s)].passives) PASSIVES[id].onFoeAttack?.(ctx(b2, other(s)), who, target);
@@ -1361,6 +1402,7 @@
     c.slot = slot;
     b2.sides[to].board.push(c);
     b2.sides[to].board.sort((x, y) => x.slot - y.slot);
+    syncHorda(b2);
   }
   function lure(b2, uid) {
     const c = find(b2, uid), to = c && other(c.owner), open = c && openSlots(b2, to);
@@ -1392,6 +1434,7 @@
     const side = b2.sides[c.home || c.owner], onBoard = b2.sides[c.owner];
     removeEquip(b2, c);
     onBoard.board = onBoard.board.filter((x) => x !== c);
+    syncHorda(b2);
     if (!isToken(c)) (side.hand.length < HAND_LIMIT ? side.hand : side.discard).push({ uid: c.uid, id: c.id });
     emit(b2, "bounce", { uid }, `${def(c).name} saiu de campo.`);
   }
@@ -1658,6 +1701,7 @@
       lastDead: null,
       returning: [],
       manaDebt: 0,
+      fallen: {},
       power: null,
       ...weaponState()
     };
@@ -1736,6 +1780,7 @@
       side.creaturesPlayed++;
       enter(b2, s, c, slot);
       emit(b2, "summon", { uid });
+      joined(b2, s, c);
       d.onEnter?.(ctx(b2, s, { self: uid, targets }));
       for (const id of b2.sides[other(s)].passives) PASSIVES[id].onFoeCreature?.(ctx(b2, other(s)), c, side.creaturesPlayed === 1);
       if (find(b2, uid)) for (const id of side.passives) PASSIVES[id].onCreatureIn?.(ctx(b2, s), c);
@@ -1795,7 +1840,7 @@
     };
     if (typeof target === "string") feriu(damageHero(b2, foe, a - guard(b2, foe)));
     else {
-      const t = find(b2, target), back = soak(b2, c, getAtk(b2, t)), dado = soak(b2, t, a), excess = dado - t.hp;
+      const t = find(b2, target), back = soak(b2, c, combatDamage(c, getAtk(b2, t))), dado = soak(b2, t, combatDamage(t, a)), excess = Math.floor((dado - t.hp) / combatDamage(t, 1));
       t.hp -= dado;
       c.hp -= back;
       if (dado > 0) t.hurt = true;
@@ -1841,7 +1886,7 @@
       let score;
       if (target === hero) score = 5 + a;
       else {
-        const t = find(b2, target), kills = a >= t.hp, dies = getAtk(b2, t) >= c.hp;
+        const t = find(b2, target), kills = combatDamage(t, a) >= t.hp, dies = combatDamage(c, getAtk(b2, t)) >= c.hp;
         const together = ready.reduce((n, x) => n + getAtk(b2, x), 0) >= t.hp;
         if (kills && !dies) score = 10 + value(b2, t);
         else if (kills) score = value(b2, t) - keep(b2, c) + 3;
@@ -3668,6 +3713,19 @@
       [38, 50, 62, 74].map((x) => dot(x, 24, 2.4) + dot(x + 6, 33, 2.4)).join(""),
       p("M94 28 H112", "none", 'stroke-width="7"')
     ].join("")),
+    ratazana_real: () => mugshot("#3f1f45", "#5a2f60", g("translate(6 12) scale(.9)", [
+      p("M-4 126 Q2 90 38 84 L82 84 Q118 90 124 126Z", "#6b2fa0"),
+      p("M30 86 Q60 104 90 86 L104 100 Q60 130 16 100Z", "#fff4e0"),
+      dot(34, 101, 2.6),
+      dot(48, 108, 2.6),
+      dot(72, 108, 2.6),
+      dot(86, 101, 2.6),
+      head({ fur: "#5f5468", dark: "#433a4c", iris: "#ff6a4d", tooth: "#ffd34d" }),
+      p("M16 18 L25 27 L12 32", "#5a2f60"),
+      p("M66 44 L84 72 M70 58 L80 52", "none", 'stroke="#f3a0a5" stroke-width="3"'),
+      p("M40 88 L44 99 L49 90 M80 88 L76 99 L71 90", "#fffbe8", 'stroke-width="2.6"'),
+      p("M30 32 L20 -4 L42 12 L60 -10 L78 12 L100 -4 L90 32 Q60 22 30 32Z", "#ffd34d") + flat("M88 30 L96 4 L80 16 L77 27Z", "#d99a1c") + e(60, 14, 6, 7, "#e23b4e", 'stroke-width="2.6"') + dot(38, 20, 3.4, "#59f0d0") + dot(82, 20, 3.4, "#59f0d0")
+    ].join(""))),
     rato_ficha: () => mugshot("#8a6d8f", "#a588aa", g("translate(12 18) scale(.8)", p("M22 130 Q26 98 44 90 L76 90 Q94 98 98 130Z", "#cfc6d6") + head({ fur: "#cfc6d6", dark: "#a89db3", mood: "medo" }))),
     ninhada: () => prop("#8a5a1c", "#a8742c", [
       p("M6 104 L30 58 L112 78 L112 112 L6 112Z", "#ffcf4a"),
@@ -4773,6 +4831,7 @@ ${pilha(2, 167, 8, 0)}${pilha(206, 167, 9, 3)}
     rato: ["rato", 1],
     rato_ficha: ["rato", 1.2],
     ratazana: ["rato", 0.75],
+    ratazana_real: ["rato", 0.55],
     guardarato: ["rato_guarda", 1],
     filhote: ["filhote", 1],
     rastreador: ["cachorro", 1],
@@ -4835,7 +4894,54 @@ ${pilha(2, 167, 8, 0)}${pilha(206, 167, 9, 3)}
     fa_ficha: ["fa", 1.15],
     ursopunk: ["urso", 1],
     polvo: ["bateria", 1],
-    baixista: ["baixo", 1]
+    baixista: ["baixo", 1],
+    // Rodada 6: festa de pedra, turnê e abóbora
+    cobrinha: ["cobra", 1],
+    convidado: ["convidado_pedra", 1],
+    satiro: ["satiro", 1],
+    gorgona: ["gorgona", 1],
+    ciclope: ["ciclope", 1],
+    rato_fa: ["rato", 1.1],
+    rato_coral: ["rato", 1.35],
+    aldeao: ["aldeao", 1],
+    alaude: ["alaude", 1],
+    bobo: ["bobo", 1],
+    carroca: ["carroca", 1],
+    vendedor: ["ingressos", 1],
+    morcego_abobora: ["morcego", 0.85],
+    escudeiro_assombrado: ["escudeiro_vela", 1],
+    cavalo_trevas: ["cavalo_trevas", 1],
+    carruagem: ["carruagem", 1],
+    abobora: ["abobora", 1],
+    // Rodada 7: corte do espelho, bruxa e arqueira
+    escudeiro_espelho: ["espelho", 1],
+    cabeleireiro: ["tesoura", 1],
+    pintor: ["pincel", 1],
+    cavalo_escovado: ["cavalo_escovado", 1],
+    irmao_feio: ["irmao", 1],
+    estatua: ["estatua_cinzel", 1],
+    vassoura: ["vassoura", 1],
+    gato_discorda: ["gato", 1.1],
+    aprendiz_confusa: ["caderno", 1],
+    coruja: ["coruja", 1],
+    caldeirao: ["caldeirao", 1],
+    golem_rascunho: ["rascunho", 1],
+    falcao: ["falcao", 1],
+    catador: ["flechas", 1],
+    alvo_palha: ["palha", 1],
+    elfo_pe: ["elfo", 1],
+    cervo: ["cervo", 1],
+    centauro: ["centauro", 1],
+    urso_flechas: ["urso", 0.85],
+    // Neutras e de classe que vieram depois
+    estatua_viva: ["estatua_viva", 1],
+    bardo: ["bardo", 1],
+    isekai: ["caminhao", 1],
+    taverneira: ["taverneira", 1],
+    olheiro: ["luneta", 1],
+    carteiro: ["carteiro", 1],
+    espia: ["espia", 1],
+    assistente: ["assistente", 1]
   };
 
   // src/ui/main.js
@@ -5105,7 +5211,7 @@ ${pilha(2, 167, 8, 0)}${pilha(206, 167, 9, 3)}
     }
     $("#eu").classList.toggle("pedra", !!p2.heroStone);
     for (const [i, B] of selos) {
-      const n2 = PASSIVES[i].stressMax ? `${e2.stress}/${PASSIVES[i].stressMax}` : ["medusa", "flautista"].includes(i) ? 2 - e2.turns % 2 : "";
+      const n2 = PASSIVES[i].conta ? PASSIVES[i].conta(e2) : PASSIVES[i].stressMax ? `${e2.stress}/${PASSIVES[i].stressMax}` : ["medusa", "flautista"].includes(i) ? 2 - e2.turns % 2 : "";
       if (B.textContent !== String(n2)) {
         B.textContent = n2;
         pulo(B);
@@ -5956,7 +6062,7 @@ ${pilha(2, 167, 8, 0)}${pilha(206, 167, 9, 3)}
     return an(c.el, [{ transform: "translate(1712px,960px) rotate(-25deg) scale(.35) rotateY(180deg)" }, { transform: "translate(1450px,780px) rotate(-8deg) scale(.68)", offset: 0.5 }, { transform: c.el.style.transform }], { duration: 440, easing: SAI });
   };
   var CH = {
-    ratos: ["rato", "Bando de ratos", "Enche a mesa de ratos fracos.", "porao"],
+    ratos: ["ratazana_real", "Ninhada em Fúria", "Depois que 6 ratos morrem, ele recebe a Ratazana Real 10/10.", "porao"],
     lobo: ["loboveloz", "Ataque rápido", "Bate forte, mas aguenta pouco.", "patio"],
     slime: ["slimemedio", "Muro de gosma", "Enche a mesa de corpos que se dividem ao morrer.", "esgoto"],
     goblins: ["ladrao", "Ladrões esquivos", "Atacam você mesmo com a sua mesa cheia.", "penhor"],
@@ -6235,7 +6341,7 @@ ${novo ? `<div class="chao" style="left:120px;top:950px;width:700px;height:90px"
     const ids = Object.keys(q).sort((x, y) => CARDS[x].cost - CARDS[y].cost || CARDS[x].name.localeCompare(CARDS[y].name)), s = ids.length > 14 ? 0.48 : ids.length > 7 ? 0.6 : 0.66;
     return `<div class="grade" ${s === 0.6 ? 'style="padding:0 90px"' : ""}>${ids.map((id) => mini(id, s, rem ? `data-a="${acao}" data-v="${id}"` : "", q[id])).join("")}</div>`;
   }
-  var invocadas = (id) => ({ ratos: ["rato_ficha"], slime: ["gosma_ficha"], mimico: ["bau_ficha"], disco: ["homenzinho_ficha"], silverpawn: ["fa_ficha"], flautista: ["rato_fa"] }[id] || []).filter((c) => CARDS[c] && !ENEMIES[id].deck[c]);
+  var invocadas = (id) => ({ ratos: ["rato_ficha", "ratazana_real"], slime: ["gosma_ficha"], mimico: ["bau_ficha"], disco: ["homenzinho_ficha"], silverpawn: ["fa_ficha"], flautista: ["rato_fa"] }[id] || []).filter((c) => CARDS[c] && !ENEMIES[id].deck[c]);
   var livro = { aba: "cacador", sub: 0, ini: 0 };
   var semFicha = (l) => l.sort((x, y) => !!CARDS[x].token - !!CARDS[y].token || CARDS[x].cost - CARDS[y].cost || CARDS[x].name.localeCompare(CARDS[y].name));
   function gruposDe(aba) {

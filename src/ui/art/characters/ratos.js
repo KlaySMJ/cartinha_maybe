@@ -44,6 +44,12 @@ export const ratos = {
     p('M26 42 Q26 10 60 10 Q94 10 94 42Z', '#a9b3c4'), flat('M92 40 Q92 16 68 12 Q80 24 79 40Z', '#7f8a9f'), p('M18 42 H102', 'none', 'stroke-width="7"'), p('M20 42 H100', 'none', 'stroke="#c8d0dd" stroke-width="3"'),
     [38, 50, 62, 74].map(x => dot(x, 24, 2.4) + dot(x + 6, 33, 2.4)).join(''), p('M94 28 H112', 'none', 'stroke-width="7"'),
   ].join('')),
+  ratazana_real: () => mugshot('#3f1f45', '#5a2f60', g('translate(6 12) scale(.9)', [
+    p('M-4 126 Q2 90 38 84 L82 84 Q118 90 124 126Z', '#6b2fa0'), p('M30 86 Q60 104 90 86 L104 100 Q60 130 16 100Z', '#fff4e0'), dot(34, 101, 2.6), dot(48, 108, 2.6), dot(72, 108, 2.6), dot(86, 101, 2.6),
+    head({ fur: '#5f5468', dark: '#433a4c', iris: '#ff6a4d', tooth: '#ffd34d' }), p('M16 18 L25 27 L12 32', '#5a2f60'),
+    p('M66 44 L84 72 M70 58 L80 52', 'none', 'stroke="#f3a0a5" stroke-width="3"'), p('M40 88 L44 99 L49 90 M80 88 L76 99 L71 90', '#fffbe8', 'stroke-width="2.6"'),
+    p('M30 32 L20 -4 L42 12 L60 -10 L78 12 L100 -4 L90 32 Q60 22 30 32Z', '#ffd34d') + flat('M88 30 L96 4 L80 16 L77 27Z', '#d99a1c') + e(60, 14, 6, 7, '#e23b4e', 'stroke-width="2.6"') + dot(38, 20, 3.4, '#59f0d0') + dot(82, 20, 3.4, '#59f0d0'),
+  ].join(''))),
   rato_ficha: () => mugshot('#8a6d8f', '#a588aa', g('translate(12 18) scale(.8)', p('M22 130 Q26 98 44 90 L76 90 Q94 98 98 130Z', '#cfc6d6') + head({ fur: '#cfc6d6', dark: '#a89db3', mood: 'medo' }))),
   ninhada: () => prop('#8a5a1c', '#a8742c', [
     p('M6 104 L30 58 L112 78 L112 112 L6 112Z', '#ffcf4a'), p('M6 104 L112 90', 'none'), e(38, 84, 7, 5, '#d99a1c'), e(92, 104, 8, 5, '#d99a1c'), e(50, 106, 6, 4, '#d99a1c'),

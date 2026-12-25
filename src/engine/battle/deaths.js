@@ -1,6 +1,6 @@
 // Mortes, efeitos de "Ao morrer" e fim da luta.
 import { PASSIVES } from '../../data/passives/index.js';
-import { ctx, removeEquip } from './effects.js';
+import { ctx, removeEquip, syncHorda } from './effects.js';
 import { emit } from './events.js';
 import { def, isToken, other } from './queries.js';
 
@@ -16,13 +16,15 @@ export function resolveDeaths(b) {
     if (!dead.length) break;
     emit(b, 'death', { uids: dead.map(c => c.uid) }, dead.map(c => def(c).name).join(', ') + (dead.length > 1 ? ' morreram.' : ' morreu.'));
     for (const s of ['player', 'enemy']) b.sides[s].board = b.sides[s].board.filter(c => !dead.includes(c));
+    syncHorda(b);
     const equips = new Map(dead.map(c => [c, c.equip]));
     for (const c of dead) {
       removeEquip(b, c);
       if (!isToken(c)) { const dono = b.sides[c.home || c.owner]; dono.discard.push({ uid: c.uid, id: c.id }); dono.lastDead = c.uid; }
     }
     for (const c of dead) {
-      const s = c.home || c.owner, side = b.sides[s], eq = equips.get(c);
+      const s = c.home || c.owner, side = b.sides[s], eq = equips.get(c), grupo = def(c).tribe;
+      if (grupo) side.fallen[grupo] = (side.fallen[grupo] || 0) + 1;
       if (!side.diedThisTurn) {
         side.diedThisTurn = true;
         for (const id of side.passives) PASSIVES[id].onFirstDeath?.(ctx(b, s));

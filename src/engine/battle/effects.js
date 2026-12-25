@@ -20,8 +20,21 @@ export function enter(b, s, creature, slot) {
   creature.slot = slot;
   b.sides[s].board.push(creature);
   b.sides[s].board.sort((x, y) => x.slot - y.slot);
+  syncHorda(b);
   countForPower(b, s, 'criatura');
 }
+// Horda: acerta o +1/+1 de quem conta os companheiros na mesa. Perder o bônus nunca mata.
+export function syncHorda(b) {
+  for (const s of ['player', 'enemy']) for (const c of b.sides[s].board) {
+    const grupo = def(c).horda;
+    if (!grupo || c.hp <= 0) continue;
+    const n = b.sides[s].board.filter(x => x !== c && x.hp > 0 && !x.doomed && def(x).tribe === grupo).length, d = n - (c.horda || 0);
+    if (!d) continue;
+    c.horda = n; c.atk += d; c.maxHp += d; c.hp = d > 0 ? c.hp + d : Math.min(c.hp, c.maxHp);
+  }
+}
+// Avisa os companheiros de mesa de que uma criatura entrou.
+export function joined(b, s, c) { for (const x of [...b.sides[s].board]) if (x !== c) def(x).onAllyIn?.(ctx(b, s, { self: x.uid }), c); }
 // Devolve o dano realmente sofrido (0 se foi anulado).
 export function damageHero(b, s, n) {
   if (n <= 0) return 0;
@@ -71,8 +84,10 @@ export function summon(b, s, id, { card = null, near = null } = {}) {
   const side = b.sides[s], open = openSlots(b, s);
   if (!open.length) return false;
   card ??= { uid: b.nextUid++, id };
-  enter(b, s, newCreature(card, s), open.includes(near) ? near : autoSlot(b, s, open));
+  const c = newCreature(card, s);
+  enter(b, s, c, open.includes(near) ? near : autoSlot(b, s, open));
   emit(b, 'summon', { uid: card.uid }, `${def(card).name} entrou em campo (${side.name}).`);
+  joined(b, s, c);
   return true;
 }
 // Cópia 1/1 de uma criatura, com as mesmas habilidades. Conta como ficha.
@@ -83,6 +98,7 @@ export function copyCreature(b, s, src) {
   c.atk = c.hp = c.maxHp = 1; c.token = true;
   enter(b, s, c, autoSlot(b, s, open));
   emit(b, 'summon', { uid: c.uid }, `${b.sides[s].name} copiou ${def(src).name}.`);
+  joined(b, s, c);
 }
 // Avisa o defensor de que foi atacado (criatura pelo uid, herói por 'hero:lado').
 export function foeAttacked(b, s, who, target) { for (const id of b.sides[other(s)].passives) PASSIVES[id].onFoeAttack?.(ctx(b, other(s)), who, target); }
@@ -99,6 +115,7 @@ function cross(b, c, to, slot) {
   from.board = from.board.filter(x => x !== c);
   c.owner = to; c.slot = slot;
   b.sides[to].board.push(c); b.sides[to].board.sort((x, y) => x.slot - y.slot);
+  syncHorda(b);
 }
 export function lure(b, uid) {
   const c = find(b, uid), to = c && other(c.owner), open = c && openSlots(b, to);
@@ -124,6 +141,7 @@ export function bounce(b, uid) {
   const side = b.sides[c.home || c.owner], onBoard = b.sides[c.owner];
   removeEquip(b, c);
   onBoard.board = onBoard.board.filter(x => x !== c);
+  syncHorda(b);
   if (!isToken(c)) (side.hand.length < HAND_LIMIT ? side.hand : side.discard).push({ uid: c.uid, id: c.id });
   emit(b, 'bounce', { uid }, `${def(c).name} saiu de campo.`);
 }

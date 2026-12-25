@@ -11,7 +11,7 @@ export const VOZES = {
   // Mortos-vivos
   entregadora: ['fantasma', 1], esqueleto: ['ossos', 1], esqueleto_t: ['ossos', 1.1], arqueiro: ['arco', 1], ossudo: ['ossos', .8], necromante: ['necromante', 1], lich: ['necromante', .8],
   // Bichos
-  rato: ['rato', 1], rato_ficha: ['rato', 1.2], ratazana: ['rato', .75], guardarato: ['rato_guarda', 1], filhote: ['filhote', 1], rastreador: ['cachorro', 1], lobocinza: ['lobo', 1], loboveloz: ['lobo', 1.15], loboalfa: ['uivo', 1], raposa: ['raposa', 1], kitsune: ['kitsune', 1], gato_sombra: ['gato', .9], gato_teclado: ['gato_teclado', 1], sapo: ['sapo', 1.15], sapo_burocrata: ['sapo', .8], corvo: ['corvo', 1], cabra: ['cabra', 1], vaca: ['vaca', 1], morcego: ['morcego', 1], pombo_ficha: ['pombo', 1], tartaruga: ['tartaruga', 1],
+  rato: ['rato', 1], rato_ficha: ['rato', 1.2], ratazana: ['rato', .75], ratazana_real: ['rato', .55], guardarato: ['rato_guarda', 1], filhote: ['filhote', 1], rastreador: ['cachorro', 1], lobocinza: ['lobo', 1], loboveloz: ['lobo', 1.15], loboalfa: ['uivo', 1], raposa: ['raposa', 1], kitsune: ['kitsune', 1], gato_sombra: ['gato', .9], gato_teclado: ['gato_teclado', 1], sapo: ['sapo', 1.15], sapo_burocrata: ['sapo', .8], corvo: ['corvo', 1], cabra: ['cabra', 1], vaca: ['vaca', 1], morcego: ['morcego', 1], pombo_ficha: ['pombo', 1], tartaruga: ['tartaruga', 1],
   dragao_bolso: ['dragao', 1.2], trex: ['trex', 1], fenix: ['fenix', 1], cavalo_troia: ['cavalo_madeira', 1], origami: ['origami', 1],
   // Gosmas e cogumelos
   gosminha: ['gosma', 1.1], gosma_ficha: ['gosma', 1.35], slimemedio: ['gosma', .95], slimegordo: ['gosma', .75], esporo: ['cogumelo', 1.25], cogumelao: ['cogumelo', .8],
@@ -25,4 +25,10 @@ export const VOZES = {
   banhista: ['praia', 1], salvavidas: ['apito', 1], conde: ['vampiro', 1],
   // Banda do Silverpawn
   fagrade: ['fa', 1], fa_ficha: ['fa', 1.15], ursopunk: ['urso', 1], polvo: ['bateria', 1], baixista: ['baixo', 1],
+  // Rodada 6: festa de pedra, turnê e abóbora
+  cobrinha: ['cobra', 1], convidado: ['convidado_pedra', 1], satiro: ['satiro', 1], gorgona: ['gorgona', 1], ciclope: ['ciclope', 1], rato_fa: ['rato', 1.1], rato_coral: ['rato', 1.35], aldeao: ['aldeao', 1], alaude: ['alaude', 1], bobo: ['bobo', 1], carroca: ['carroca', 1], vendedor: ['ingressos', 1], morcego_abobora: ['morcego', .85], escudeiro_assombrado: ['escudeiro_vela', 1], cavalo_trevas: ['cavalo_trevas', 1], carruagem: ['carruagem', 1], abobora: ['abobora', 1],
+  // Rodada 7: corte do espelho, bruxa e arqueira
+  escudeiro_espelho: ['espelho', 1], cabeleireiro: ['tesoura', 1], pintor: ['pincel', 1], cavalo_escovado: ['cavalo_escovado', 1], irmao_feio: ['irmao', 1], estatua: ['estatua_cinzel', 1], vassoura: ['vassoura', 1], gato_discorda: ['gato', 1.1], aprendiz_confusa: ['caderno', 1], coruja: ['coruja', 1], caldeirao: ['caldeirao', 1], golem_rascunho: ['rascunho', 1], falcao: ['falcao', 1], catador: ['flechas', 1], alvo_palha: ['palha', 1], elfo_pe: ['elfo', 1], cervo: ['cervo', 1], centauro: ['centauro', 1], urso_flechas: ['urso', .85],
+  // Neutras e de classe que vieram depois
+  estatua_viva: ['estatua_viva', 1], bardo: ['bardo', 1], isekai: ['caminhao', 1], taverneira: ['taverneira', 1], olheiro: ['luneta', 1], carteiro: ['carteiro', 1], espia: ['espia', 1], assistente: ['assistente', 1],
 };

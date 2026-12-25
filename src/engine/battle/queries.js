@@ -19,12 +19,14 @@ export function openSlots(b, s, tributes = []) {
 export function hasKw(b, c, kw) {
   return !!(def(c).kw?.includes(kw) || c.kw.includes(kw) || c.tempKw.includes(kw) || (c.equip && def(c.equip).kw?.includes(kw)));
 }
+// Dano que a criatura sofre em combate com outra criatura.
+export const combatDamage = (c, n) => (def(c).frail ? n * 2 : n);
 export function getAtk(b, c) {
   const side = b.sides[c.owner];
   const eq = c.equip && def(c.equip);
   if (eq && eq.setAtk !== undefined) return Math.max(0, eq.setAtk + c.tempAtk);
   const has = kw => hasKw(b, c, kw);
-  let a = c.atk + c.tempAtk + (eq?.atk || 0);
+  let a = c.atk + c.tempAtk + (eq?.atk || 0) + (def(c).extraAtk?.(side) || 0);
   if (side.field) a += def(side.field).atkBonus?.(has) || 0;
   for (const id of side.passives) a += PASSIVES[id].atkBonus?.(has) || 0;
   return Math.max(0, a);

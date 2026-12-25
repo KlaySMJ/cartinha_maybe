@@ -269,16 +269,18 @@ Um gênio de pijama que veio de outro mundo por engano. **Transforma várias mag
 
 Todos são sugestões. **[S39]** Cada um ensina uma parte do jogo.
 
-## Rodada 1: decks de 12 cartas, sem passiva
+## Rodada 1: decks de 12 cartas. Só o Rei dos Ratos tem passiva
 
-**Rei dos Ratos (14 de vida).** Ensina a limpar a mesa.
+**Rei dos Ratos (14 de vida).** Ensina a escolher quem matar primeiro. *Ninhada em Fúria:* Uma vez por luta, quando o sexto rato dele morre, ele recebe na mão a Ratazana Real. Contam todos os ratos dele, inclusive as fichas.
 
 | Qtd. | Carta | Custo | Texto |
 |---|---|---|---|
-| 5 | Rato de Porão | 1 | 1/1 |
-| 3 | Ratazana | 2 | 2/2 |
-| 2 | Guarda Rato | 3 | 3/3 |
-| 2 | Ninhada (magia) | 2 | Invoque dois ratos 1/1. |
+| 5 | Rato de Porão | 1 | 1/1. Quando outro rato entra do seu lado, recebe +1 de ataque. |
+| 3 | Ratazana | 2 | 2/2. Tem +1 de ataque para cada rato do seu lado que morreu nesta luta. |
+| 2 | Guarda Rato | 3 | 3/3. Ao entrar: bloqueia o primeiro dano que sofrer. |
+| 2 | Ninhada (magia) | 2 | Invoque dois Ratos. |
+| ficha | Rato | 2 | 1/1. Tem +1/+1 para cada outro rato do seu lado. Perder esse bônus não mata. |
+| passiva | Ratazana Real | 5 | 10/10. Sofre o dobro do dano ao lutar com criaturas. Arma e magia causam dano normal. |
 
 **Lobo Solitário (12 de vida).** Ensina a se defender de pressão.
 

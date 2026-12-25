@@ -1,5 +1,5 @@
 // Decisão do inimigo: uma ação por vez, na ordem descrita em docs/regras.md (1.10).
-import { act, attackTargets, canAttack, def, find, getAtk, getCost, hasKw, other, validTargets, whyNotPlay } from '../battle/index.js';
+import { act, attackTargets, canAttack, combatDamage, def, find, getAtk, getCost, hasKw, other, validTargets, whyNotPlay } from '../battle/index.js';
 import { PASSIVES } from '../../data/passives/index.js';
 import { SLOTS } from '../../data/config.js';
 
@@ -19,7 +19,7 @@ function bestAttack(b, s) {
     let score;
     if (target === hero) score = 5 + a;
     else {
-      const t = find(b, target), kills = a >= t.hp, dies = getAtk(b, t) >= c.hp;
+      const t = find(b, target), kills = combatDamage(t, a) >= t.hp, dies = combatDamage(c, getAtk(b, t)) >= c.hp;
       const together = ready.reduce((n, x) => n + getAtk(b, x), 0) >= t.hp;
       if (kills && !dies) score = 10 + value(b, t);
       else if (kills) score = value(b, t) - keep(b, c) + 3;

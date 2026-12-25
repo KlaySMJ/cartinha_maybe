@@ -150,7 +150,7 @@ test('cartas nunca se perdem nem se duplicam durante lutas completas', () => {
     const b = B.createBattle({ deck: run.deck, enemyId, seed });
     B.mulligan(b, []);
     const count = s => { const x = b.sides[s]; const eq = [...b.sides.player.board, ...b.sides.enemy.board].filter(c => c.equip?.by === s).length;
-      return x.deck.length + [...x.hand, ...x.discard, ...x.board.filter(c => !c.home), ...b.sides[s === 'player' ? 'enemy' : 'player'].board.filter(c => c.home)].filter(c => !c.token && !CARDS[c.id].token).length + (x.field ? 1 : 0) + eq; };
+      return x.deck.length + [...x.hand, ...x.discard, ...x.board.filter(c => !c.home), ...b.sides[s === 'player' ? 'enemy' : 'player'].board.filter(c => c.home)].filter(c => !c.token && !CARDS[c.id].token && c.id !== 'ratazana_real').length + (x.field ? 1 : 0) + eq; };
     const total = { player: count('player'), enemy: count('enemy') };
     for (let i = 0; i < 80 && !b.winner; i++) {
       if (b.active === 'enemy') enemyTurn(b);
@@ -290,4 +290,24 @@ test('inimigo sorteia a coluna ao jogar e ao invocar', () => {
     }
     assert.equal(used.size, 3, id);
   }
+});
+
+test('Rei dos Ratos: horda, Rato de Porão, Ratazana e Guarda Rato', () => {
+  const { b, e, f, m } = setup({ enemy: 'ratos', foes: ['rato'], mine: ['orc'] }), a = c => [B.getAtk(b, c), c.hp];
+  B.endTurn(b); e.mana = 9; e.hand = [{ uid: 900, id: 'ninhada' }]; B.playCard(b, 'enemy', 900);
+  const [r1, r2] = e.board.filter(c => c.id === 'rato_ficha');
+  assert.deepEqual([a(f[0]), a(r1), a(r2)], [[3, 1], [3, 3], [3, 3]]);
+  B.endTurn(b); B.attack(b, m[0].uid, r1.uid);
+  assert.deepEqual(a(r2), [2, 2], 'perde o bônus de quem morreu'); assert.equal(e.fallen.rato, 1);
+  B.endTurn(b); e.mana = 9; e.board = []; e.hand = [{ uid: 901, id: 'ratazana' }, { uid: 902, id: 'guardarato' }]; B.playCard(b, 'enemy', 901); B.playCard(b, 'enemy', 902);
+  assert.deepEqual(a(e.board.find(c => c.uid === 901)), [3, 2]); assert.ok(e.board.find(c => c.uid === 902).block);
+});
+test('Ratazana Real: vem no sexto rato morto, uma vez, e sofre o dobro de criaturas', () => {
+  const { b, e, p, m } = setup({ enemy: 'ratos', mine: ['cavaleiro'] });
+  e.hand = []; e.board = []; e.fallen.rato = 4;
+  const poe = id => { const c = { uid: b.nextUid++, id, owner: 'enemy', slot: e.board.length, atk: CARDS[id].atk, hp: CARDS[id].hp, maxHp: CARDS[id].hp, tempAtk: 0, kw: [], tempKw: [], equip: null, sick: false, attacks: 1 }; e.board.push(c); return c; };
+  const mata = () => { poe('rato'); poe('rato'); for (const c of e.board) c.hp = 0; B.endTurn(b); };
+  mata(); assert.equal(e.hand.filter(c => c.id === 'ratazana_real').length, 1);
+  B.endTurn(b); mata(); assert.equal(e.hand.filter(c => c.id === 'ratazana_real').length, 1); B.endTurn(b);
+  const real = poe('ratazana_real'); m[0].hp = 99; B.attack(b, m[0].uid, real.uid); assert.equal(real.hp, 6, 'o cavaleiro tem 2 de ataque'); assert.equal(m[0].hp, 89);
 });

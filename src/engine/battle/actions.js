@@ -2,9 +2,9 @@
 import { CLASSES } from '../../data/classes/index.js';
 import { PASSIVES } from '../../data/passives/index.js';
 import { resolveDeaths } from './deaths.js';
-import { autoSlot, clearField, countForPower, ctx, damageHero, enter, foeAttacked, guard, heroHit, removeEquip, soak } from './effects.js';
+import { autoSlot, clearField, countForPower, ctx, damageHero, enter, foeAttacked, guard, heroHit, joined, removeEquip, soak } from './effects.js';
 import { emit } from './events.js';
-import { attackTargets, canAttack, def, find, getAtk, getCost, hasKw, openSlots, other, validTargets, whyNotPlay, whyNotPower } from './queries.js';
+import { attackTargets, canAttack, combatDamage, def, find, getAtk, getCost, hasKw, openSlots, other, validTargets, whyNotPlay, whyNotPower } from './queries.js';
 import { newCreature } from './state.js';
 import { endTurn } from './turns.js';
 import { equipWeapon, heroAttack, offer } from './weapons.js';
@@ -51,6 +51,7 @@ export function playCard(b, s, uid, { tributes = [], targets = [], slot } = {}) 
     side.creaturesPlayed++;
     enter(b, s, c, slot);
     emit(b, 'summon', { uid });
+    joined(b, s, c);
     d.onEnter?.(ctx(b, s, { self: uid, targets }));
     for (const id of b.sides[other(s)].passives) PASSIVES[id].onFoeCreature?.(ctx(b, other(s)), c, side.creaturesPlayed === 1);
     if (find(b, uid)) for (const id of side.passives) PASSIVES[id].onCreatureIn?.(ctx(b, s), c);
@@ -103,7 +104,7 @@ export function attack(b, uid, target) {
   const feriu = n => { heroHit(b, c.owner, n); if (n > 0) def(c).onHeroHit?.(ctx(b, c.owner, { self: uid })); };
   if (typeof target === 'string') feriu(damageHero(b, foe, a - guard(b, foe)));
   else {
-    const t = find(b, target), back = soak(b, c, getAtk(b, t)), dado = soak(b, t, a), excess = dado - t.hp;
+    const t = find(b, target), back = soak(b, c, combatDamage(c, getAtk(b, t))), dado = soak(b, t, combatDamage(t, a)), excess = Math.floor((dado - t.hp) / combatDamage(t, 1));
     t.hp -= dado; c.hp -= back; if (dado > 0) t.hurt = true; if (back > 0) c.hurt = true;
     const hits = dado ? [{ target, n: dado }] : [];
     if (back) hits.push({ target: uid, n: back });
