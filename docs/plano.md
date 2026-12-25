@@ -1,13 +1,13 @@
 # Guild for Hire: plano das próximas etapas
 
-Registro da conversa de 24/12/2026. A rodada 6, as passivas de boss e a loja já estão no jogo. O resto ainda não. Os números são ponto de partida para o simulador.
+Registro da conversa de 24/12/2026. As rodadas 6 e 7, as passivas de boss, a loja, as cartas de compra e o compêndio já estão no jogo. O resto ainda não. O resumo para quem chega agora está em `docs/memoria.md`. Os números são ponto de partida para o simulador.
 
 **Como ler:** *Decidido* veio de você. *Proposta* espera a sua resposta.
 
 ## Decidido
 
 - Ordem: decks desbloqueáveis; passiva, loja e rodada 6; depois rodadas 7 a 10.
-- Os inimigos são decididos aos poucos, uma rodada por vez. Agora, só os 3 da rodada 6.
+- Os inimigos são decididos aos poucos, uma rodada por vez. As rodadas 6 e 7 estão fechadas; a próxima é a 8.
 - A passiva depois do Silverpawn recompensa mais que a da rodada 2, porque ele é um boss. A primeira versão ficou forte demais.
 - O protótipo usa os desenhos atuais até todas as artes ficarem prontas.
 - O mundo e os inimigos são de fantasia medieval. Quem vem de fora são os heróis e os aliados. Paródias como o Silverpawn são bem-vindas nos bosses.
@@ -81,10 +81,10 @@ Vitórias entre quem chega à rodada. As rodadas 1 a 5 serão apertadas depois, 
 
 ## Ideias para depois
 
+Nenhuma foi aprovada. São anteriores à receita atual dos inimigos (ver `docs/memoria.md`).
+
 | Rodada | Inimigo | Passiva |
 |---|---|---|
-| 7 | Mago da Roleta | Sorteia um efeito no início de cada turno. |
-| 7 | Kraken de Aquário | A cada 2 turnos, invoca um Tentáculo. |
 | 8 | Morte de Férias | No fim do turno dela, toda criatura com 1 de vida morre, dos dois lados. |
 | 8 | Gato de Sete Vidas | Na primeira vez que chegaria a 0, volta com 7 de vida. |
 | 8 | Robô de Sucata | A cada turno, a criatura mais forte dele ganha +1/+1. |

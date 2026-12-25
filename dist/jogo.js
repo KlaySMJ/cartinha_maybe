@@ -94,8 +94,8 @@
     } }),
     sobrecarga: magia("Sobrecarga", "🔌", 3, "Cause 5 de dano a um inimigo.", { fine: "Sete réguas em uma tomada só.", target: ["inimigo"], play: (g2) => g2.damage(g2.targets[0], 5) }),
     firewall: campo("Firewall", "🧱", 1, "Por 3 turnos: a primeira criatura que atacar você em cada turno causa 2 de dano a menos.", { fine: "É literalmente uma parede pegando fogo.", turns: 3, guard: 2 }),
-    aspirador: criatura("Robô Aspirador", "🤖", 1, 2, 3, { fine: "Já mapeou a casa. Está planejando algo." }),
-    drone: criatura("Drone de Café", "🚁", 2, 3, 3, { fine: "Entrega quente. Às vezes na cabeça.", text: "Ao jogar uma magia, recebe +1 de ataque neste turno.", onSpell: (g2) => g2.temp(g2.self, 1) }),
+    aspirador: criatura("Robô Aspirador", "🤖", 1, 2, 2, { fine: "Já mapeou a casa. Está planejando algo." }),
+    drone: criatura("Drone de Café", "🚁", 2, 1, 4, { fine: "Entrega quente. Às vezes na cabeça.", text: "Ao jogar uma magia, recebe +1 de ataque neste turno.", onSpell: (g2) => g2.temp(g2.self, 1) }),
     suporte: criatura("Suporte Técnico", "🎧", 3, 3, 4, { fine: "Já tentou desligar o dragão e ligar de novo?", text: "Ao entrar: sua próxima magia neste turno custa 2 a menos.", onEnter: (g2) => {
       g2.side.spellDiscount += 2;
     } }),
@@ -5193,8 +5193,20 @@
       e2.innerHTML = ri ? quadro(ri) : quadro("p_" + i);
       e2.setAttribute("aria-label", PASSIVES[i].name);
       P.append(e2);
-      dicaObj(e2, () => [PASSIVES[i].name, PASSIVES[i].text, ri ? 1560 : x, ri ? 132 : 740]);
+      dicaObj(e2, () => [PASSIVES[i].name, PASSIVES[i].text, ri ? 1560 : x, ri ? 206 : 740]);
     };
+    [CLASSES[run.cls].passive, ...run.passives].forEach((i, k) => add(i, 92 + k * 70, 886));
+    figura = "";
+    selos.clear();
+    b.sides.enemy.passives.forEach((i, k) => {
+      const x = 1752 - k * 76;
+      add(i, x, 100, CH[id][k ? 4 : 0]);
+      const s = document.createElement("b");
+      s.className = "num conta";
+      s.style.cssText = `left:${x + 30}px;top:164px`;
+      P.append(s);
+      selos.set(i, s);
+    });
     for (let i = 0; i < 3; i++) {
       const v = document.createElement("button");
       v.className = "vaga";
@@ -5274,7 +5286,7 @@
     menu: () => {
       const s = salvaRun();
       return `${fundo("guilda")}${img("entregadora", 1, 'style="position:absolute;left:850px;top:160px;width:300px"')}<div class="pau" style="left:1570px;top:432px;width:290px"></div>${img("orc", 1, 'style="position:absolute;left:1560px;top:134px;width:310px"')}<div class="chao" style="left:1190px;top:905px;width:330px;height:66px"></div><img class="heroi" src="${her_cacador_neutro_default}" alt="" style="left:1110px;top:130px;height:840px"><div class="chao" style="left:1540px;top:930px;width:300px;height:58px"></div><img class="heroi" src="${spr_estagiario_default}" alt="" style="animation-delay:-1.4s;left:1500px;top:575px;width:360px">
-<div class="logo">Guild<br><span>for</span> Hire</div><p style="left:136px;top:530px;width:640px;font-size:27px">A guilda invocou os heróis errados. As missões continuam as mesmas.</p><div class="pend">${s ? `<button class="btn gr" data-a="continua">Continuar: rodada ${s.round}, ${CLASSES[s.cls].name}</button>` : ""}<button class="btn ${s ? "sec" : "gr"}" data-a="nova">Nova run</button><button class="btn sec" data-a="regras">Como jogar</button><button class="btn sec" data-a="livro">Compêndio</button></div>${DEBUG ? '<button class="btn sec men" data-a="debug" style="left:1500px;top:24px">Testar luta (D)</button>' : ""}`;
+<div class="logo">Guild<br><span>for</span> Hire</div><div class="pend" style="top:570px">${s ? `<button class="btn gr" data-a="continua">Continuar</button>` : ""}<button class="btn ${s ? "sec" : "gr"}" data-a="nova">Nova run</button><button class="btn sec" data-a="regras">Como jogar</button><button class="btn sec" data-a="livro">Compêndio</button></div>${DEBUG ? '<button class="btn sec men" data-a="debug" style="left:1500px;top:24px">Testar luta (D)</button>' : ""}`;
     },
     heroi: () => {
       const h = CLASSES[cls], P = PASSIVES[h.passive];
@@ -5293,7 +5305,7 @@ ${novo ? `<div class="chao" style="left:120px;top:950px;width:700px;height:90px"
     },
     derrota: () => desfecho("Missão fracassada", run.stats.at(-1).reason === "deck" ? "Você comprou o quinto Quebra-Galho. Contrato rescindido por falta de pessoal." : "Contrato rescindido. O próximo da fila já foi chamado.", "Voltar ao balcão", "menu"),
     final: () => desfecho("Sete serviços cumpridos!", "Faltam três para quitar a dívida da guilda, mas o protótipo termina aqui.", "Voltar ao balcão", "menu"),
-    pacotes: () => `${fundo("guilda")}<h1 style="left:0;right:0;top:36px;text-align:center">Escolha seu pagamento</h1><p style="left:0;right:0;top:112px;text-align:center">Todas as cartas do pacote entram no seu baralho, que tem ${run.deck.length}.</p>${run.offer.map((p2, i) => `<div class="pac" style="left:${70 + i * 610}px"><div class="env"></div><div class="leq">${p2.cards.map((id, j) => mini(id, 0.6, `data-j="${j}"`).replace('style="', `style="left:${j * 178 + 12}px;top:${j === 1 ? 112 : 134}px;transform:rotate(${(j - 1) * 4}deg);`)).join("")}</div><div class="plaq">${CLASSES[run.cls].archetypes[p2.arch]}</div><button class="btn" data-a="leva" data-v="${i}">Levar este</button></div>`).join("")}<button class="btn sec men" data-a="recusa" style="left:960px;top:930px;translate:-50% 0;white-space:nowrap">${run.deck.length > MIN_DECK ? "Recusar e remover 1 carta do baralho" : "Recusar os três"}</button>`,
+    pacotes: () => `${fundo("guilda")}<h1 style="left:0;right:0;top:60px;text-align:center">Escolha seu pagamento</h1>${run.offer.map((p2, i) => `<div class="pac" style="left:${70 + i * 610}px"><div class="env"></div><div class="leq">${p2.cards.map((id, j) => mini(id, 0.6, `data-j="${j}"`).replace('style="', `style="left:${j * 178 + 12}px;top:${j === 1 ? 112 : 134}px;transform:rotate(${(j - 1) * 4}deg);`)).join("")}</div><div class="plaq">${CLASSES[run.cls].archetypes[p2.arch]}</div><button class="btn" data-a="leva" data-v="${i}">Levar este</button></div>`).join("")}<button class="btn sec men" data-a="recusa" style="left:960px;top:930px;translate:-50% 0;white-space:nowrap">${run.deck.length > MIN_DECK ? "Recusar e remover 1 carta do baralho" : "Recusar os três"}</button>`,
     passiva: () => `${fundo("guilda")}<h1 style="left:0;right:0;top:60px;text-align:center">${run.offer.some((k) => PASSIVES[k].boss) ? "O prêmio do boss" : "Escolha uma passiva"}</h1><p style="left:0;right:0;top:142px;text-align:center">${run.offer.some((k) => PASSIVES[k].boss) ? "Escolha uma. " : ""}Vale até o fim da run.</p>${run.offer.map((k, i) => `<button class="rel ${PASSIVES[k].boss ? "boss" : ""}" data-a="pass" data-v="${i}" style="left:${205 + i * 540}px"><div class="obj">${quadro("p_" + k)}</div><b>${PASSIVES[k].name}</b><span>${PASSIVES[k].text}</span></button>`).join("")}`,
     loja: () => {
       const { points: n, bought: l } = run.offer;

@@ -4,7 +4,7 @@ Vale para qualquer agente que trabalhe neste repositório. Responda a K em portu
 
 ## Antes de fazer qualquer coisa
 
-1. Leia `CLAUDE.md` inteiro: estado atual, decisões de K e o que está em andamento.
+1. Leia `CLAUDE.md` inteiro: estado atual, decisões de K e o que está em andamento. Leia também `docs/memoria.md`: jeito de trabalhar de K, receita dos inimigos, ideias recusadas, pendências e números medidos.
 2. Rode `git status` e `git log --oneline -5`. Se houver mudanças que não são suas, não as descarte: pergunte.
 3. Ache a tarefa na tabela abaixo e leia os arquivos indicados **antes** de editar.
 4. Se o pedido contrariar uma decisão registrada, avise K e pergunte antes de mudar.

@@ -240,8 +240,8 @@ Um gênio de pijama que veio de outro mundo por engano. **Transforma várias mag
 | 1 | Baixar Mais RAM | Magia comum | 2 | Compre 1 carta. Coloque um Ping na sua mão. |
 | 1 | Sobrecarga | Magia comum | 3 | Cause 5 de dano a um inimigo. |
 | 1 | Firewall | Magia de campo | 1 | Por 3 turnos: a primeira criatura que atacar você em cada turno causa 2 de dano a menos. |
-| 1 | Robô Aspirador | Criatura | 1 | 2/3 |
-| 2 | Drone de Café | Criatura | 2 | 3/3. Ao jogar uma magia, recebe +1 de ataque neste turno. |
+| 1 | Robô Aspirador | Criatura | 1 | 2/2 |
+| 2 | Drone de Café | Criatura | 2 | 1/4. Ao jogar uma magia, recebe +1 de ataque neste turno. |
 | 1 | Suporte Técnico | Criatura | 3 | 3/4. Ao entrar: sua próxima magia neste turno custa 2 a menos. |
 
 **Mudança [S43]:** com os números aprovados antes, a classe quase nunca vencia, porque ficava sem deck. A tabela acima já traz os valores novos.
@@ -255,7 +255,7 @@ Um gênio de pijama que veio de outro mundo por engano. **Transforma várias mag
 
 ---
 
-# 3. Inimigos das rodadas 1 a 6
+# 3. Inimigos das rodadas 1 a 7
 
 Todos são sugestões. **[S39]** Cada um ensina uma parte do jogo.
 
@@ -398,7 +398,7 @@ Todos são sugestões. **[S39]** Cada um ensina uma parte do jogo.
 | 2 | Volume no 11 (campo) | 2 | Por 3 turnos: as criaturas do dono têm +1 de ataque. |
 | 2 | Voz na Sua Cabeça (maldição) | 2 | Maldição: -1 de ataque. No início do turno do dono, a criatura sofre 1 de dano. |
 
-## Rodada 6: decks de 27 cartas, com passiva
+## Rodada 6: decks de 30 cartas, com duas passivas
 
 A partir desta rodada, todo inimigo tem duas passivas.
 
@@ -413,6 +413,7 @@ A partir desta rodada, todo inimigo tem duas passivas.
 | 3 | Ciclope Porteiro | 5 | 6/6. |
 | 3 | Olhar Atravessado (magia) | 3 | Cause 4 de dano a uma criatura. |
 | 3 | Dor de Cabeça (maldição) | 2 | Maldição: -2 de ataque. |
+| 3 | Jarra d’Água (magia) | 2 | Compre 2 cartas. |
 
 **Flautista Desafinado (24 de vida).** *Nota Errada:* A cada 2 turnos, sua criatura mais fraca passa para o lado dele, pode atacar e volta no fim do turno. Se a mesa dele estiver cheia, ela foge para a sua mão. *Praga de Ratos:* No fim do turno dele, se tiver menos de 2 criaturas, invoca um Rato Fã 1/1.
 
@@ -425,6 +426,7 @@ A partir desta rodada, todo inimigo tem duas passivas.
 | 3 | Carroça da Turnê | 5 | 4/6. |
 | 3 | Solo Interminável (magia) | 3 | Cause 2 de dano a todas as criaturas inimigas. |
 | 3 | Bis que Ninguém Pediu (campo) | 2 | Por 2 turnos: as criaturas do dono têm +1 de ataque. |
+| 3 | Vendedor de Ingressos | 2 | 1/3. Ao entrar: compre 1 carta. |
 
 **Cavaleiro sem Cabeça (22 de vida).** *Sem Pé nem Cabeça:* A primeira criatura dele que morre em cada turno volta para a mão dele. *Pavio Curto:* Cada criatura dele que morre dá 1 de estresse. Com 4, ele perde a cabeça: causa 2 de dano a todas as suas criaturas e volta a zero.
 
@@ -437,6 +439,51 @@ A partir desta rodada, todo inimigo tem duas passivas.
 | 3 | Abóbora Explosiva | 2 | 1/1. Ao morrer: cause 2 de dano a um inimigo aleatório. |
 | 3 | Machado Voador (magia) | 3 | Cause 4 de dano a uma criatura. |
 | 3 | Cabeça Emprestada (equipamento) | 1 | +2/+1. |
+| 3 | Cartaz de Procura-se (campo) | 2 | Por 3 turnos: na primeira vez em cada turno que uma criatura sua morre, compre 1 carta. |
+
+## Rodada 7: decks de 34 cartas, com duas passivas
+
+**Paladino Vaidoso (24 de vida).** *Brilho Próprio:* A primeira criatura que ele joga em cada turno bloqueia o primeiro dano que sofrer. *Olhem pra Mim!:* Se ele não sofrer dano no seu turno, causa 3 de dano a você. Não vale no seu primeiro turno.
+
+| Qtd. | Carta | Custo | Texto |
+|---|---|---|---|
+| 5 | Escudeiro do Espelho | 1 | 1/3. |
+| 5 | Cabeleireiro Real | 2 | 2/3. Ao entrar: outra criatura sua recebe +1/+1. |
+| 4 | Pintor da Corte | 3 | 2/4. Ao entrar: compre 1 carta. |
+| 4 | Cavalo Escovado | 3 | 4/2. Investida. |
+| 4 | Irmão Menos Bonito | 4 | 4/5. |
+| 3 | Estátua de Si Mesmo | 5 | 5/7. |
+| 3 | Pose Heroica (magia) | 2 | Suas criaturas recebem +1 de ataque neste turno. |
+| 3 | Jogada de Cabelo (magia) | 3 | Cause 2 de dano a todas as criaturas inimigas. |
+| 3 | Autobiografia em Três Volumes (magia) | 3 | Compre 2 cartas. |
+
+**Feiticeira Indecisa (20 de vida).** *Qual Era Mesmo?:* A partir do segundo turno dela, lança de graça uma magia aleatória de qualquer classe por turno, em um alvo aleatório. *Na Dúvida, as Duas:* Com metade da vida ou menos, lança duas magias por turno.
+
+| Qtd. | Carta | Custo | Texto |
+|---|---|---|---|
+| 5 | Vassoura Perdida | 1 | 1/1. |
+| 5 | Gato que Discorda | 2 | 1/3. |
+| 4 | Aprendiz Confusa | 2 | 1/4. Quando você lança uma magia, recebe +1 de ataque. |
+| 4 | Coruja Vira-Casaca | 3 | 2/3. Esquivo. Ao entrar: compre 1 carta. |
+| 4 | Caldeirão Andante | 4 | 3/4. |
+| 3 | Golem de Rascunho | 5 | 4/5. |
+| 3 | Cara ou Coroa (magia) | 2 | Sorteie: 3 de dano a uma criatura inimiga aleatória ou 2 ao herói inimigo. |
+| 3 | Mais uma, Vai (magia) | 2 | Lance uma magia aleatória de qualquer classe em um alvo aleatório. |
+| 3 | Livro Sem Marcador (magia) | 3 | Compre 2 cartas. |
+
+**Arqueira Míope (20 de vida).** *Atira Primeiro:* A partir do segundo turno dela, dispara 3 flechas de 1 de dano por turno em alvos aleatórios entre você e suas criaturas. *Acertei?:* Na primeira vez em cada turno que uma flecha mata uma criatura, dispara outra de 3 de dano em um alvo aleatório.
+
+| Qtd. | Carta | Custo | Texto |
+|---|---|---|---|
+| 5 | Falcão-Guia | 1 | 1/1. Esquivo. |
+| 4 | Catador de Flechas | 2 | 1/3. Ao entrar: compre 1 carta. |
+| 4 | Alvo de Palha | 2 | 0/6. |
+| 5 | Elfo Flechado no Pé | 3 | 3/3. |
+| 4 | Cervo Assustado | 3 | 2/3. Investida. |
+| 3 | Centauro Instrutor | 4 | 2/5. Em campo: a Arqueira atira 1 flecha a mais por turno. |
+| 3 | Urso Cheio de Flechas | 5 | 4/5. |
+| 3 | Chuva sem Mira (magia) | 3 | Dispare 4 flechas de 1 de dano em inimigos aleatórios. |
+| 3 | Aljava Nova (magia) | 2 | Compre 2 cartas. |
 
 **Regras que faltavam:** a cópia do Mímico mantém as habilidades da original, menos Ao entrar, e some ao morrer. Uma criatura devolvida à mão perde equipamento e melhorias; ficha devolvida some, e com a mão cheia a carta vai para o descarte.
 
@@ -489,7 +536,7 @@ Tudo aqui foi decidido nas nossas conversas:
 
 # 6. Protótipo
 
-Documento aprovado e protótipo criado: as 3 classes, rodadas 1 a 6, no navegador. Depois do Silverpawn, na rodada 5, vêm a passiva de boss e a loja. A run termina ao vencer a rodada 6.
+Documento aprovado e protótipo criado: as 3 classes, rodadas 1 a 7, no navegador. Depois do Silverpawn, na rodada 5, vêm a passiva de boss e a loja. A run termina ao vencer a rodada 7.
 
 Para as recompensas funcionarem, foi preciso criar cartas e passivas que não estavam na versão aprovada. **Todas são sugestões. [S40]** As cartas do deck inicial que pertencem a um arquétipo também podem aparecer nos pacotes.
 
@@ -577,6 +624,20 @@ Para as recompensas funcionarem, foi preciso criar cartas e passivas que não es
 | Modo Madrugada | Sua terceira magia em cada turno custa 2 a menos. |
 | Backup na Nuvem | Comece cada luta com um Script Pronto a mais na mão. |
 | Antivírus Vencido | A primeira criatura que atacar você em cada turno causa 1 de dano a menos. |
+
+## Cartas de compra (rodada 7)
+
+| Classe | Carta | Custo | Texto |
+|---|---|---|---|
+| Caçador | Vale-Refeição (magia) | 1 | Destrua uma criatura sua. Compre 2 cartas. |
+| Caçador | Olheiro de Talentos | 3 | 2/4. Uma vez por turno, ao pagar um Tributo, compre 1 carta. |
+| Caçador | Carteiro Veloz | 2 | 2/2. Esquivo. Ao causar dano ao herói inimigo, compre 1 carta. |
+| Shinobi | Espiã do Telhado | 2 | 2/2. Ao entrar: gaste 1 Fumaça para comprar 2 cartas. |
+| Shinobi | Manual de Instruções (magia) | 1 | Sua arma recebe +1 de durabilidade. Compre 1 carta. |
+| Hacker | Abas Demais (magia) | 2 | Compre 2 cartas. |
+| Hacker | Wi-Fi Aberto (magia) | 0 | Os dois jogadores compram 2 cartas. |
+| Hacker | Assistente de Voz | 3 | 2/4. Ao jogar sua segunda magia no turno, compre 1 carta. |
+| Hacker | Cópia Pirata (magia) | 1 | Coloque na sua mão uma cópia de uma carta aleatória da mão do inimigo. |
 
 ## Passivas de boss
 

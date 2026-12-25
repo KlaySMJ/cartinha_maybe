@@ -41,7 +41,15 @@ Escolhas feitas ao juntar:
 - **Esteira:** uma ficha por rodada, de acordo com `LAST_ROUND`.
 - **Sons:** ficaram os arquivos cortados e comprimidos de 24/12.
 
+## Correções de 25/12, depois da junção
+
+- **Passivas de volta na luta:** a junção tinha apagado a linha do `main.js` que põe os ícones na tela. Os do chefe agora ficam abaixo dos botões de sair e som.
+- **Menos texto, a pedido de K:** saiu a frase do menu, o botão agora diz só "Continuar" e saiu a frase da tela de pagamento.
+- **Memória do projeto:** `docs/memoria.md`.
+- **Hacker reduzido, a pedido de K:** Drone de Café 1/4 (era 3/3) e Robô Aspirador 2/2 (era 2/3). Sem teste nem simulação, também a pedido dele.
+
 ## Depois
 
+- Escolher os 3 inimigos da rodada 8 (ideias em andamento, nada aprovado).
 - Gerar o Lote 1 de imagens (`docs/redesign/GUILD_FOR_HIRE_GPT_ASSET_BRIEF.md`), usando o goblin novo como referência.
 - K ainda não disse se a esteira que pediu era mesmo a das rodadas.
