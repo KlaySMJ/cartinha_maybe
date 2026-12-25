@@ -2,9 +2,10 @@
 import { CLASSES } from '../../data/classes/index.js';
 import { PASSIVES } from '../../data/passives/index.js';
 import { resolveDeaths } from './deaths.js';
-import { autoSlot, clearField, countForPower, ctx, damageHero, enter, foeAttacked, guard, heroHit, joined, removeEquip, soak } from './effects.js';
+import { attach, autoSlot, clearField, countForPower, ctx, damageHero, enter, foeAttacked, guard, heroHit, joined, revenge, soak } from './effects.js';
 import { emit } from './events.js';
-import { attackTargets, canAttack, combatDamage, def, find, getAtk, getCost, hasKw, openSlots, other, validTargets, whyNotPlay, whyNotPower } from './queries.js';
+import { attackTargets, canAttack, combatDamage, def, find, getAtk, getCost, hasKw, isToken, openSlots, other, validTargets, whyNotPlay, whyNotPower } from './queries.js';
+import { pick } from '../rng.js';
 import { newCreature } from './state.js';
 import { endTurn } from './turns.js';
 import { equipWeapon, heroAttack, offer } from './weapons.js';
@@ -17,6 +18,7 @@ export function playCard(b, s, uid, { tributes = [], targets = [], slot } = {}) 
   if (why) throw new Error(why);
   const side = b.sides[s], card = side.hand.find(c => c.uid === uid), d = def(card);
   const isCreature = d.type === 'criatura';
+  let menos = 0; // dano a menos da magia, pelo Gato Preto
   if (new Set(tributes).size !== (d.tribute || 0) || tributes.some(t => !side.board.some(c => c.uid === t))) throw new Error('Tributo inválido.');
   (d.target || []).forEach((spec, i) => {
     const valid = validTargets(b, s, spec);
@@ -33,8 +35,14 @@ export function playCard(b, s, uid, { tributes = [], targets = [], slot } = {}) 
   side.hand = side.hand.filter(c => c !== card);
   side.cardsPlayed++;
   if (isCreature) side.discount = 0;
-  else if (d.type !== 'arma') { side.spellDiscount = 0; side.spellsPlayed++; countForPower(b, s, 'magia'); }
+  else if (d.type !== 'arma') { side.spellDiscount = 0; menos = side.hex; side.hex = 0; side.spellsPlayed++; countForPower(b, s, 'magia'); }
   emit(b, 'play', { side: s, id: card.id, targets }, `${side.name}: ${d.name}.`);
+  // Gato que Discorda: a magia é gasta sem fazer efeito.
+  if (side.spellNull && (d.type === 'magia' || d.type === 'campo')) {
+    side.spellNull--; side.discard.push(card);
+    emit(b, 'banner', { text2: 'Magia anulada!', side: other(s) }, `${d.name} foi anulada.`);
+    return;
+  }
 
   if (isCreature) {
     if (d.tribute) {
@@ -52,15 +60,12 @@ export function playCard(b, s, uid, { tributes = [], targets = [], slot } = {}) 
     enter(b, s, c, slot);
     emit(b, 'summon', { uid });
     joined(b, s, c);
+    if (card.gift) attach(b, s, c, card.gift);
     d.onEnter?.(ctx(b, s, { self: uid, targets }));
     for (const id of b.sides[other(s)].passives) PASSIVES[id].onFoeCreature?.(ctx(b, other(s)), c, side.creaturesPlayed === 1);
     if (find(b, uid)) for (const id of side.passives) PASSIVES[id].onCreatureIn?.(ctx(b, s), c);
   } else if (d.type === 'equipamento') {
-    const c = find(b, targets[0]);
-    removeEquip(b, c);
-    c.equip = { uid, id: card.id, by: s };
-    if (d.hp) { c.hp += d.hp; c.maxHp += d.hp; }
-    emit(b, 'buff', { target: c.uid, text2: d.icon });
+    attach(b, s, find(b, targets[0]), card);
   } else if (d.type === 'arma') {
     equipWeapon(b, s, card.id, uid);
   } else if (d.type === 'campo') {
@@ -71,11 +76,11 @@ export function playCard(b, s, uid, { tributes = [], targets = [], slot } = {}) 
     const byPower = side.copyNext && d.cost <= COPY_MAX_COST;
     const echo = !byPower && !side.once.echo && side.passives.some(id => d.cost <= (PASSIVES[id].echo ?? -1));
     const twice = byPower || echo;
-    d.play(ctx(b, s, { targets, spell: true }));
+    d.play(ctx(b, s, { targets, spell: true, menos, card: uid }));
     if (twice) {
       if (echo) side.once.echo = true; else side.copyNext = false;
       resolveDeaths(b);
-      if (!b.winner) { emit(b, 'copy', { side: s, id: card.id, targets }, `${d.name} fez efeito de novo.`); d.play(ctx(b, s, { targets, spell: true })); }
+      if (!b.winner) { emit(b, 'copy', { side: s, id: card.id, targets }, `${d.name} fez efeito de novo.`); d.play(ctx(b, s, { targets, spell: true, menos, card: uid })); }
     }
     side.discard.push(card);
   }
@@ -99,7 +104,26 @@ export function attack(b, uid, target) {
   if (!c || !canAttack(b, c)) throw new Error('Esta criatura não pode atacar agora.');
   if (!attackTargets(b, c).includes(target)) throw new Error('Alvo inválido.');
   c.attacks--;
-  const a = getAtk(b, c), foe = other(c.owner);
+  const side = b.sides[c.owner], resort = side.field && def(side.field).resort && !c.home;
+  if (resort) side.reserved = c.slot; // ninguém ocupa a coluna de quem vai voltar
+  strike(b, c, target);
+  if (!resort) return;
+  // Resort de Luxo: morre, volta como nova, ataca um inimigo aleatório e morre de novo.
+  if (find(b, uid)) { c.doomed = true; resolveDeaths(b); }
+  side.reserved = null;
+  const i = side.discard.findIndex(x => x.uid === uid);
+  if (b.winner || (i < 0 && !isToken(c))) return;
+  const volta = newCreature(i < 0 ? { uid, id: c.id } : side.discard.splice(i, 1)[0], c.owner), foe = other(c.owner);
+  volta.token = c.token; volta.attacks = 0;
+  enter(b, c.owner, volta, c.slot);
+  emit(b, 'summon', { uid });
+  joined(b, c.owner, volta);
+  strike(b, volta, pick(b, ['hero:' + foe, ...b.sides[foe].board.map(x => x.uid)]));
+  if (!b.winner && find(b, uid)) { volta.doomed = true; resolveDeaths(b); }
+}
+// Um golpe de criatura, do anúncio às mortes.
+function strike(b, c, target) {
+  const uid = c.uid, a = getAtk(b, c), foe = other(c.owner);
   emit(b, 'attack', { uid, target }, `${def(c).name} atacou ${typeof target === 'string' ? (foe === 'player' ? 'você' : b.sides[foe].name) : def(find(b, target)).name}.`);
   const feriu = n => { heroHit(b, c.owner, n); if (n > 0) def(c).onHeroHit?.(ctx(b, c.owner, { self: uid })); };
   if (typeof target === 'string') feriu(damageHero(b, foe, a - guard(b, foe)));
@@ -109,8 +133,11 @@ export function attack(b, uid, target) {
     const hits = dado ? [{ target, n: dado }] : [];
     if (back) hits.push({ target: uid, n: back });
     if (hits.length) emit(b, 'damage', { hits });
+    revenge(b, c, t); revenge(b, t, c);
     if (excess > 0 && hasKw(b, c, 'Atropelar')) feriu(damageHero(b, foe, excess));
   }
+  c.attacked = true;
+  if (typeof target === 'number') { const t = find(b, target); if (t) def(t).onAttacked?.(ctx(b, t.owner, { self: target }), uid); }
   foeAttacked(b, c.owner, uid, target);
   resolveDeaths(b);
 }

@@ -3,7 +3,7 @@ import { CARDS } from '../../data/cards/index.js';
 import { CLASSES } from '../../data/classes/index.js';
 import { PASSIVES } from '../../data/passives/index.js';
 import { FATIGUE_LIMIT, HAND_LIMIT, SLOTS } from '../../data/config.js';
-import { pick, rand } from '../rng.js';
+import { pick, rand, shuffle } from '../rng.js';
 import { finish, resolveDeaths } from './deaths.js';
 import { emit } from './events.js';
 import { def, find, getAtk, isToken, openSlots, other } from './queries.js';
@@ -18,6 +18,8 @@ export function countForPower(b, s, event) {
 // A coluna (slot) não muda enquanto a criatura estiver em campo; a mesa fica ordenada por ela.
 export function enter(b, s, creature, slot) {
   creature.slot = slot;
+  const extra = b.sides[s].nextHp;
+  if (extra) { creature.hp += extra; creature.maxHp += extra; b.sides[s].nextHp = 0; }
   b.sides[s].board.push(creature);
   b.sides[s].board.sort((x, y) => x.slot - y.slot);
   syncHorda(b);
@@ -34,11 +36,29 @@ export function syncHorda(b) {
   }
 }
 // Avisa os companheiros de mesa de que uma criatura entrou.
-export function joined(b, s, c) { for (const x of [...b.sides[s].board]) if (x !== c) def(x).onAllyIn?.(ctx(b, s, { self: x.uid }), c); }
+export function joined(b, s, c) {
+  for (const x of [...b.sides[s].board]) if (x !== c) def(x).onAllyIn?.(ctx(b, s, { self: x.uid }), c);
+  for (const id of b.sides[s].passives) PASSIVES[id].onJoin?.(ctx(b, s), c);
+}
+// Prende um equipamento na criatura. extra: criado por efeito, some do jogo ao sair.
+export function attach(b, s, c, card, extra = false) {
+  const antes = getAtk(b, c), d = def(card);
+  removeEquip(b, c);
+  c.equip = { uid: card.uid, id: card.id, by: s, extra };
+  if (d.hp) { c.hp += d.hp; c.maxHp += d.hp; }
+  emit(b, 'buff', { target: c.uid, text2: d.icon });
+  if (c.owner !== s && getAtk(b, c) < antes) for (const id of b.sides[s].passives) PASSIVES[id].onWeaken?.(ctx(b, s), c);
+}
+// Quem matou em combate uma criatura com "revenge" leva a maldição dela.
+export function revenge(b, killer, victim) {
+  const id = def(victim).revenge;
+  if (id && victim.hp <= 0 && killer.hp > 0) attach(b, victim.owner, killer, { uid: b.nextUid++, id }, true);
+}
 // Devolve o dano realmente sofrido (0 se foi anulado).
 export function damageHero(b, s, n) {
   if (n <= 0) return 0;
   if (b.sides[s].immune) { emit(b, 'immune', { side: s }, `${b.sides[s].name}: o dano não teve efeito.`); return 0; }
+  if (b.sides[s].shield) { b.sides[s].shield--; emit(b, 'block', { target: 'hero:' + s }, `${b.sides[s].name}: o escudo anulou o dano.`); return 0; }
   if (smokeBlocks(b, s)) return 0;
   b.sides[s].hp -= n; b.sides[s].turn.hurt = true;
   emit(b, 'damage', { hits: [{ target: 'hero:' + s, n }] });
@@ -57,6 +77,7 @@ export function damageMany(b, uids, total) {
   const hits = [];
   for (const u of uids) { const c = find(b, u), n = c ? soak(b, c, total) : 0; if (c && n > 0) { c.hp -= n; c.hurt = true; hits.push({ target: u, n }); } }
   if (hits.length) emit(b, 'damage', { hits });
+  return hits.reduce((n, h) => n + h.n, 0);
 }
 export function heal(b, s, n) {
   const side = b.sides[s], real = Math.min(n, side.maxHp - side.hp);
@@ -83,8 +104,10 @@ export const autoSlot = (b, s, open) => (s === 'enemy' ? pick(b, open) : open[0]
 export function summon(b, s, id, { card = null, near = null } = {}) {
   const side = b.sides[s], open = openSlots(b, s);
   if (!open.length) return false;
+  const nova = !card;
   card ??= { uid: b.nextUid++, id };
   const c = newCreature(card, s);
+  if (nova) c.token = true; // criada por efeito: some do jogo ao morrer
   enter(b, s, c, open.includes(near) ? near : autoSlot(b, s, open));
   emit(b, 'summon', { uid: card.uid }, `${def(card).name} entrou em campo (${side.name}).`);
   joined(b, s, c);
@@ -106,7 +129,9 @@ export function foeAttacked(b, s, who, target) { for (const id of b.sides[other(
 export function petrify(b, who) {
   const hero = typeof who === 'string', x = hero ? b.sides[who.slice(5)] : find(b, who);
   if (!x || (!hero && x.hp <= 0)) return;
-  if (hero) x.heroStone = 2; else x.stone = 2;
+  // A conta baixa no fim do turno do dono: 2 no turno dele (perde o próximo), 1 no turno do outro.
+  const n = b.active === (hero ? who.slice(5) : x.owner) ? 2 : 1;
+  if (hero) x.heroStone = Math.max(x.heroStone, n); else x.stone = Math.max(x.stone || 0, n);
   emit(b, 'petrify', { target: who }, `${hero ? x.name : def(x).name} virou pedra.`);
 }
 // Leva a criatura para o outro lado até o fim do turno. Ela continua sendo do dono (home).
@@ -124,7 +149,7 @@ export function lure(b, uid) {
   c.home = c.owner; c.homeSlot = c.slot;
   cross(b, c, to, autoSlot(b, to, open));
   c.sick = false; c.attacks = 1; c.stone = 0;
-  emit(b, 'cross', { uid, lured: true }, `${def(c).name} seguiu a flauta.`);
+  emit(b, 'cross', { uid, lured: true }, `${def(c).name} mudou de lado.`);
 }
 export function sendBack(b, uid) {
   const c = find(b, uid), open = c && openSlots(b, c.home);
@@ -145,33 +170,61 @@ export function bounce(b, uid) {
   if (!isToken(c)) (side.hand.length < HAND_LIMIT ? side.hand : side.discard).push({ uid: c.uid, id: c.id });
   emit(b, 'bounce', { uid }, `${def(c).name} saiu de campo.`);
 }
+// Estresse do Pavio Curto. Com 4, ele perde a cabeça e o contador zera.
+export function stress(b, s, n) {
+  const side = b.sides[s], max = side.passives.map(id => PASSIVES[id].stressMax).find(Boolean);
+  if (!max) return;
+  if (n < 0) { if (side.stress) { side.stress--; emit(b, 'stress', {}); } return; }
+  if (++side.stress < max) return emit(b, 'stress', {});
+  side.stress = 0; emit(b, 'boom', {});
+  damageMany(b, b.sides[other(s)].board.map(c => c.uid), 2);
+}
+// Põe cartas em posições aleatórias do baralho.
+function intoDeck(b, s, cards) { b.sides[s].deck = shuffle(b, [...b.sides[s].deck, ...cards]); }
+// Troca a criatura por uma ficha, na mesma coluna. A carta original vai para o descarte sem ativar Ao morrer.
+export function transform(b, uid, id) {
+  const c = find(b, uid);
+  if (!c) return;
+  removeEquip(b, c);
+  b.sides[c.owner].board = b.sides[c.owner].board.filter(x => x !== c);
+  if (!isToken(c)) b.sides[c.home || c.owner].discard.push({ uid: c.uid, id: c.id });
+  const n = newCreature({ uid: b.nextUid++, id }, c.owner);
+  enter(b, c.owner, n, c.slot);
+  emit(b, 'summon', { uid: n.uid }, `${def(c).name} virou ${def(n).name}.`);
+}
 // ---------- Rodada 7 ----------
-// Magias de qualquer classe que funcionam sozinhas, sem arma, Fumaça ou escolha do jogador.
-export const FEITICOS = ['ping', 'shuriken', 'sobrecarga', 'corrente', 'responder', 'mutirao', 'clones_oferta', 'pico', 'telaazul'];
+// Todas as magias do jogo, comuns e de campo, das classes, neutras, especiais e dos inimigos (regra de K).
+export const FEITICOS = Object.keys(CARDS).filter(id => ['magia', 'campo'].includes(CARDS[id].type) && !CARDS[id].token);
 // Lança de graça uma delas, em alvo aleatório. Conta como magia para as criaturas que reagem.
 export function castRandom(b, s) {
   if (b.winner) return;
   const foes = b.sides[other(s)].board.filter(c => c.hp > 0).map(c => c.uid), mine = b.sides[s].board.filter(c => c.hp > 0).map(c => c.uid);
   const alvos = { inimigo: ['hero:' + other(s), ...foes], criatura: foes, inimiga: foes, aliada: mine };
-  const pode = FEITICOS.filter(id => { const d = CARDS[id]; return (d.target || []).every(t => alvos[t].length) && !(d.needsSpace && !openSlots(b, s).length) && !(id === 'responder' && !foes.length); });
+  const pode = FEITICOS.filter(id => { const d = CARDS[id]; return (d.target || []).every(t => alvos[t].length) && !(d.needsSpace && !openSlots(b, s).length) && !(d.needsSmoke && !b.sides[s].smoke) && !(d.needsDead && !b.sides[s].lastDead) && !(d.needsFoeHand && !b.sides[other(s)].hand.length); });
   const id = pick(b, pode), targets = (CARDS[id].target || []).map(t => pick(b, alvos[t]));
   emit(b, 'cast', { side: s, id, targets }, `${b.sides[s].name} lançou ${CARDS[id].name}.`);
-  CARDS[id].play(ctx(b, s, { targets, spell: true }));
+  if (CARDS[id].type === 'campo') { clearField(b, s); b.sides[s].field = { uid: b.nextUid++, id, turns: CARDS[id].turns ?? null }; emit(b, 'field', { side: s }); }
+  else CARDS[id].play(ctx(b, s, { targets, spell: true }));
   resolveDeaths(b);
   for (const c of [...b.sides[s].board]) if (!b.winner && b.sides[s].board.includes(c)) def(c).onSpell?.(ctx(b, s, { self: c.uid }), CARDS[id]);
   resolveDeaths(b);
 }
 // Flechas em alvos aleatórios, uma de cada vez.
-export function shoot(b, s, n, dano = 1) {
+// passiva: a flecha veio de uma passiva.
+export function shoot(b, s, n, dano = 1, { passiva = false } = {}) {
   for (let i = 0; i < n && !b.winner; i++) {
+    b.sides[s].arrows++;
     const foe = other(s), t = pick(b, ['hero:' + foe, ...b.sides[foe].board.filter(c => c.hp > 0).map(c => c.uid)]);
     emit(b, 'arrow', { side: s, target: t, big: dano > 1 });
     if (typeof t === 'string') damageHero(b, foe, dano); else damageMany(b, [t], dano);
     const c = typeof t === 'number' && find(b, t), matou = c && c.hp <= 0;
     resolveDeaths(b);
     if (matou && !b.winner) for (const id of b.sides[s].passives) PASSIVES[id].onArrowKill?.(ctx(b, s));
+    if (matou && passiva && !b.winner && b.sides[s].field) def(b.sides[s].field).onPassiveKill?.(ctx(b, s));
   }
 }
+// Criaturas que o Caldeirão Andante pode achar: de qualquer classe ou inimigo, sem fichas nem cartas que só vêm de passiva.
+export const CRIATURAS = Object.keys(CARDS).filter(id => CARDS[id].type === 'criatura' && !CARDS[id].token && CARDS[id].cost <= 7 && id !== 'ratazana_real');
 // Uma magia comum qualquer da classe, sem contar as especiais.
 function randomSpell(b) {
   const { deck, archetypes } = CLASSES[b.cls];
@@ -200,7 +253,7 @@ export function buff(b, uid, a, h) {
 export function removeEquip(b, c) {
   if (!c.equip) return;
   const d = def(c.equip);
-  b.sides[c.equip.by].discard.push({ uid: c.equip.uid, id: c.equip.id });
+  if (!c.equip.extra) b.sides[c.equip.by].discard.push({ uid: c.equip.uid, id: c.equip.id });
   if (d.hp) { c.maxHp -= d.hp; c.hp = Math.min(c.hp, c.maxHp); }
   c.equip = null;
 }
@@ -213,7 +266,7 @@ export function clearField(b, s) {
 
 export function ctx(b, s, extra = {}) {
   const foe = other(s);
-  const plus = n => n + (extra.spell ? b.sides[s].board.reduce((t, c) => t + (def(c).spellPower || 0), 0) : 0);
+  const plus = n => (extra.spell ? Math.max(0, n + b.sides[s].board.reduce((t, c) => t + (def(c).spellPower || 0), 0) - (extra.menos || 0)) : n);
   const g = {
     self: null, targets: [], hero: 'hero:' + s, foeHero: 'hero:' + foe, side: b.sides[s], def,
     discount: n => { b.sides[s].discount = n; },
@@ -224,7 +277,58 @@ export function ctx(b, s, extra = {}) {
     destroyMany: list => { for (const u of list) { const c = find(b, u); if (c) c.doomed = true; } resolveDeaths(b); },
     atk: c => getAtk(b, c),
     copy: c => copyCreature(b, s, c),
-    castRandom: () => castRandom(b, s), shoot: (n, dano) => shoot(b, s, n, dano),
+    settle: () => resolveDeaths(b),
+    // n alvos diferentes entre o herói e as criaturas inimigas
+    sampleFoes: n => { const l = ['hero:' + foe, ...b.sides[foe].board.filter(c => c.hp > 0).map(c => c.uid)], r = []; while (r.length < n && l.length && !b.winner) { const t = pick(b, l); l.splice(l.indexOf(t), 1); r.push(t); } return r; },
+    stress: n => stress(b, s, n),
+    foeSummon: id => summon(b, foe, id),
+    schedule: (id, turns) => { b.sides[s].agenda.push({ id, turns }); },
+    shuffleIn: (id, n) => intoDeck(b, s, Array.from({ length: n }, () => ({ uid: b.nextUid++, id }))),
+    foeHandToDeck: () => {
+      const side = b.sides[foe], c = side.hand.length && pick(b, side.hand);
+      if (!c) return;
+      side.hand = side.hand.filter(x => x !== c); intoDeck(b, foe, [c]);
+      emit(b, 'banner', { text2: `${def(c).name} voltou para o baralho!`, side: s });
+    },
+    // criatura volta para o baralho do dono; ficha some
+    toDeck: t => {
+      const c = find(b, t), dono = c && (c.home || c.owner);
+      if (!c) return;
+      removeEquip(b, c);
+      b.sides[c.owner].board = b.sides[c.owner].board.filter(x => x !== c); syncHorda(b);
+      if (!isToken(c)) intoDeck(b, dono, [{ uid: c.uid, id: c.id }]);
+      emit(b, 'bounce', { uid: t }, `${def(c).name} voltou para o baralho.`);
+    },
+    // Pata de Metal: 1 de dano na criatura com mais vida, ou no herói. Os reforços valem só para o próximo golpe.
+    paw: () => {
+      const side = b.sides[s];
+      if (b.winner || !side.passives.some(id => PASSIVES[id].paw)) return;
+      const c = b.sides[foe].board.filter(x => x.hp > 0).sort((x, y) => y.hp - x.hp)[0], alvo = c ? c.uid : 'hero:' + foe, n = 1 + side.pawBonus, mata = side.pawKill;
+      side.pawBonus = 0; side.pawKill = false;
+      emit(b, 'paw', { target: alvo });
+      if (!c) damageHero(b, foe, n);
+      else if (damageMany(b, [alvo], n) && mata) c.doomed = true;
+    },
+    summonRandom: ids => summon(b, s, pick(b, ids), { near: extra.near }),
+    summonFallen: grupo => { const l = b.sides[s].graves.filter(id => CARDS[id].tribe === grupo); if (l.length) summon(b, s, pick(b, l)); },
+    copyFromDeck: () => { const d = b.sides[s].deck; if (d.length) give(b, s, pick(b, d).id); },
+    // o equipamento de quem morreu espera em uma criatura da mão, que entra com ele (ver playCard)
+    passEquip: () => {
+      const side = b.sides[s], i = side.discard.findIndex(c => c.uid === extra.equip?.uid), mao = side.hand.filter(c => def(c).type === 'criatura' && !c.gift);
+      if (i < 0 || !mao.length) return;
+      const [eq] = side.discard.splice(i, 1);
+      pick(b, mao).gift = eq;
+      emit(b, 'banner', { text2: `${def(eq).name} passou adiante!`, side: s });
+    },
+    castRandom: () => castRandom(b, s), shoot: (n, dano, op) => shoot(b, s, n, dano, op),
+    volley: () => { for (const id of b.sides[s].passives) PASSIVES[id].volley?.(g); },
+    giveFeitico: () => give(b, s, pick(b, FEITICOS)), foeGiveFeitico: () => give(b, foe, pick(b, FEITICOS)),
+    giveCreature: () => give(b, s, pick(b, CRIATURAS)),
+    nullNext: () => { b.sides[foe].spellNull++; },
+    summonFromDeck: id => {
+      const d = b.sides[s].deck, i = d.findIndex(c => c.id === id);
+      if (i >= 0 && openSlots(b, s).length) { const [card] = d.splice(i, 1); summon(b, s, id, { card }); }
+    },
     foeDraw: n => draw(b, foe, n),
     stealCopy: () => { const h = b.sides[foe].hand; if (h.length) give(b, s, pick(b, h).id); }, // copia uma carta da mão do outro lado
     chance: () => rand(b) < .5,
@@ -232,7 +336,7 @@ export function ctx(b, s, extra = {}) {
     lure: t => lure(b, t),
     sendBack: t => sendBack(b, t),
     inDiscard: () => b.sides[s].discard.some(c => c.uid === g.self),
-    bounce: t => bounce(b, t),
+    bounce: t => bounce(b, t), transform: (t, id) => transform(b, t, id),
     announce: text => emit(b, 'banner', { text2: text }),
     show: (type, data) => emit(b, type, data), // só animação, sem efeito nas regras
     giveRandomSpell: () => give(b, s, randomSpell(b)),
@@ -255,6 +359,7 @@ export function ctx(b, s, extra = {}) {
     temp: (t, a, kw) => { const c = find(b, t); if (c) { c.tempAtk += a; if (kw) c.tempKw.push(kw); emit(b, 'buff', { target: t, text2: `+${a}` }); } },
     extraAttack: t => { const c = find(b, t); if (c) c.attacks += 1; },
     randomFoe: () => pick(b, ['hero:' + foe, ...b.sides[foe].board.filter(c => c.hp > 0).map(c => c.uid)]),
+    randomAlly: () => pick(b, b.sides[s].board.filter(c => c.hp > 0 && !c.doomed).map(c => c.uid)),
     randomFoeCreature: () => pick(b, b.sides[foe].board.filter(c => c.hp > 0).map(c => c.uid)),
     revive: () => {
       const side = b.sides[s], i = side.discard.findIndex(c => c.uid === side.lastDead);

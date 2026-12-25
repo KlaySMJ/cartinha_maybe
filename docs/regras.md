@@ -269,63 +269,71 @@ Um gênio de pijama que veio de outro mundo por engano. **Transforma várias mag
 
 Todos são sugestões. **[S39]** Cada um ensina uma parte do jogo.
 
-## Rodada 1: decks de 12 cartas. Só o Rei dos Ratos tem passiva
+## Rodada 1: decks de 12 cartas, com passiva
 
 **Rei dos Ratos (14 de vida).** Ensina a escolher quem matar primeiro. *Ninhada em Fúria:* Uma vez por luta, quando o sexto rato dele morre, ele recebe na mão a Ratazana Real. Contam todos os ratos dele, inclusive as fichas.
 
 | Qtd. | Carta | Custo | Texto |
 |---|---|---|---|
-| 5 | Rato de Porão | 1 | 1/1. Quando outro rato entra do seu lado, recebe +1 de ataque. |
+| 3 | Rato de Porão | 1 | 1/1. Quando outro rato entra do seu lado, recebe +1 de ataque. |
 | 3 | Ratazana | 2 | 2/2. Tem +1 de ataque para cada rato do seu lado que morreu nesta luta. |
 | 2 | Guarda Rato | 3 | 3/3. Ao entrar: bloqueia o primeiro dano que sofrer. |
 | 2 | Ninhada (magia) | 2 | Invoque dois Ratos. |
-| ficha | Rato | 2 | 1/1. Tem +1/+1 para cada outro rato do seu lado. Perder esse bônus não mata. |
+| 2 | Rato | 2 | 1/1. Tem +1/+1 para cada outro rato do seu lado. Perder esse bônus não mata. A Ninhada invoca esta mesma criatura, como ficha. |
 | passiva | Ratazana Real | 5 | 10/10. Sofre o dobro do dano ao lutar com criaturas. Arma e magia causam dano normal. |
 
-**Lobo Solitário (12 de vida).** Ensina a se defender de pressão.
+**Lobo Solitário (12 de vida).** Ensina a se defender de pressão. *Sozinho Me Deito, Sem Chifres Me Levanto:* No início do turno dele, se ele tiver só uma criatura em campo, ela ganha +1 de vida, que fica até o fim da luta.
 
 | Qtd. | Carta | Custo | Texto |
 |---|---|---|---|
-| 4 | Filhote | 1 | 2/1 |
-| 4 | Lobo Cinzento | 2 | 3/2 |
+| 3 | Filhote | 1 | 2/1. Ao entrar: cause 1 de dano a uma criatura. |
+| 3 | Lobo Cinzento | 2 | 3/2. Tem +1 de ataque se houver outra criatura do seu lado. |
+| 2 | Lobo da Bolsa | 2 | 2/2. Ao entrar: se for a única criatura do seu lado, recebe +1/+1. |
 | 2 | Lobo Veloz | 3 | 3/2. Investida. |
 | 2 | Uivo (magia) | 1 | Criaturas aliadas recebem +1 de ataque neste turno. |
 
-**Slime de Esgoto (12 de vida).** Ensina a passar por muros e o valor de Atropelar.
+**Slime de Esgoto (12 de vida).** Ensina a passar por muros e o valor de Atropelar. *Divisão Celular:* A cada 3 criaturas que morrem, dos dois lados, ele invoca uma Gosmícula 0/1. As Gosmículas também contam.
 
 | Qtd. | Carta | Custo | Texto |
 |---|---|---|---|
-| 7 | Gosminha | 1 | 1/1 |
+| 3 | Gosminha | 1 | 1/1. Ao entrar: invoque uma Gosmícula 0/1. |
+| 3 | Gelatina de Festa | 1 | 1/2. Ao morrer: uma criatura aliada aleatória recebe +1/+1. |
+| 1 | Slime Fominha | 4 | 2/2. Ao entrar: devore suas outras criaturas e receba +2/+2 para cada uma. |
 | 3 | Slime Médio | 2 | 1/2. Ao morrer: invoque uma ficha 1/1. |
-| 2 | Slime Gordo | 4 | 3/4 |
+| 2 | Slime Gordo | 4 | 3/4. Ao morrer: invoque um Slime Médio. |
 
-## Rodada 2: decks de 15 cartas, sem passiva
+## Rodada 2: decks de 15 cartas, com passiva
 
-**Bando de Goblins (17 de vida).** Apresenta Esquivo e Ao morrer.
+**Bando de Goblins (17 de vida).** Apresenta Esquivo e Ao morrer. *Quinta Série:* A cada 5 goblins que entram do lado dele, jogados ou invocados, todos os goblins dele em campo recebem +1/+1.
 
 | Qtd. | Carta | Custo | Texto |
 |---|---|---|---|
-| 4 | Goblin Batedor | 1 | 2/1 |
-| 4 | Goblin Ladrão | 2 | 2/1. Esquivo. |
+| 3 | Goblin Batedor | 1 | 2/1. Ao entrar: invoque uma Caixa 0/1. |
+| 3 | Goblin Ladrão | 2 | 2/1. Esquivo. |
+| 2 | Goblin K.O. | 2 | 2/1. Quando outro goblin seu morre, invoque um Goblin 1/1 com Investida. Vale também quando o Goblin invocado morre. |
 | 3 | Goblin da Dinamite | 2 | 1/2. Ao morrer: cause 2 de dano a um inimigo aleatório. |
 | 2 | Chefe Goblin | 4 | 3/4. Ao entrar: seus outros goblins recebem +1/+1. |
 | 2 | Faca Enferrujada (equipamento) | 1 | +2 de ataque. |
 
-**Esqueletos do Cemitério (16 de vida).** Apresentam o tributo.
+**Esqueletos do Cemitério (16 de vida).** Apresentam o tributo. *Osso Duro de Roer:* A cada 3 turnos dele, recebe um Cavaleiro Ossudo na mão.
 
 | Qtd. | Carta | Custo | Texto |
 |---|---|---|---|
-| 5 | Esqueleto | 1 | 2/1 |
-| 4 | Arqueiro Esqueleto | 2 | 2/2. Ao entrar: cause 1 de dano a uma criatura. |
+| 3 | Esqueleto | 1 | 1/3 |
+| 3 | Arqueiro Esqueleto | 2 | 2/2. Ao entrar: cause 1 de dano a uma criatura. |
+| 1 | Carregadores de Caixão | 3 | 2/3. Ao morrer: invoque um Esqueleto, Arqueiro Esqueleto ou Cavaleiro Ossudo aleatório. |
 | 3 | Cavaleiro Ossudo | 3 | 5/4. Tributo 1. |
+| 2 | Mexer o Esqueleto (campo) | 2 | Por 4 turnos: no fim do turno do dono, invoque um Esqueleto, Arqueiro Esqueleto ou Cavaleiro Ossudo aleatório. |
 | 3 | Reerguer (magia) | 2 | Invoque a última criatura sua que morreu, exceto fichas. |
 
-**Cogumelo Tóxico (18 de vida).** Apresenta maldições e magias de campo.
+**Cogumelo Tóxico (18 de vida).** Apresenta maldições e magias de campo. *Fungo Oportunista:* Quando uma criatura do jogador perde ataque por uma maldição dele, ele compra 1 carta. Com o baralho vazio, não compra.
 
 | Qtd. | Carta | Custo | Texto |
 |---|---|---|---|
-| 5 | Esporo | 1 | 1/2 |
-| 4 | Cogumelão | 3 | 2/5 |
+| 3 | Esporo | 1 | 1/3 |
+| 2 | Cogumelo da Caverna | 2 | 1/1. A criatura que matar esta em combate é equipada com um Mofo, se sobreviver. |
+| 3 | Cogumelão | 3 | 2/5 |
+| 1 | Cogumelo do Prado | 3 | 2/3. Ao entrar: invoque uma cópia de um cogumelo aleatório dele que morreu nesta luta. |
 | 3 | Mofo (maldição) | 1 | A criatura recebe -2 de ataque, até o mínimo de 0. |
 | 3 | Nuvem de Esporos (campo) | 3 | Por 2 turnos: no início do turno do inimigo, cause 1 de dano às criaturas do jogador. |
 
@@ -335,19 +343,26 @@ Todos são sugestões. **[S39]** Cada um ensina uma parte do jogo.
 
 | Qtd. | Carta | Custo | Texto |
 |---|---|---|---|
-| 5 | Sapo | 1 | 1/2 |
-| 4 | Corvo | 2 | 2/1. Esquivo. |
-| 3 | Golem de Lama | 4 | 4/5 |
-| 4 | Raio Verde (magia) | 2 | Cause 3 de dano a uma criatura. |
+| 3 | Sapo | 1 | 1/2. Ao morrer: coloque um Raio Verde na mão. |
+| 2 | Gato Preto | 2 | 2/2. Ao entrar: a próxima magia custa 1 a menos e causa 1 de dano a menos, mesmo em outro turno. |
+| 3 | Corvo | 2 | 2/1. Esquivo. |
+| 3 | Golem de Lama | 4 | 4/5. Ao entrar: coloque um Punhado de Lama na mão. O Golem invocado por magia não dá outro. |
+| gerada | Punhado de Lama (magia) | 3 | Invoque um Golem de Lama 4/5. |
+| 3 | Raio Verde (magia) | 2 | Cause 3 de dano a uma criatura. |
+| 1 | Trago a Pessoa Amada (magia) | 3 | Uma criatura inimiga passa para o lado dela, pode atacar e volta no fim do turno. Com a mesa dela cheia, a criatura vai para a mão do dono. |
 | 2 | Virou Sapo (maldição) | 3 | O ataque da criatura passa a ser 1. |
+| 1 | Maldição da Bruxa (magia) | 4 | Transforme uma criatura inimiga em um Sapinho 1/1. A carta original vai para o descarte, sem ativar Ao morrer. |
 
 **Troll da Ponte (22 de vida).** *Passiva:* no início do turno dele, recupera 2 de vida se tiver uma criatura em campo.
 
 | Qtd. | Carta | Custo | Texto |
 |---|---|---|---|
-| 5 | Cabra | 1 | 1/2 |
-| 4 | Trollzinho | 2 | 2/3 |
-| 4 | Troll Pai | 5 | 5/6. Atropelar. |
+| 3 | Cabra | 1 | 2/2. Atropelar. |
+| 2 | Trollzinho | 2 | 2/3. Ao entrar: compre 1 carta. |
+| 2 | Troll Demolidor | 2 | 1/4. Ao entrar: coloque um Pedregulho na mão. |
+| 2 | Ciclope Confuso | 4 | 3/3. Ao entrar: cause 4 de dano a uma criatura. |
+| 2 | Troll Engenheiro | 5 | 5/6. Atropelar. |
+| 2 | Rebanho (magia) | 3 | Invoque duas Cabras 2/2 com Atropelar. |
 | 3 | Pedregulho (magia) | 3 | Cause 4 de dano a uma criatura. |
 | 2 | Pedágio (campo) | 2 | Por 2 turnos: a primeira carta do jogador em cada turno custa 1 a mais. |
 
@@ -355,8 +370,10 @@ Todos são sugestões. **[S39]** Cada um ensina uma parte do jogo.
 
 | Qtd. | Carta | Custo | Texto |
 |---|---|---|---|
-| 5 | Filhote | 1 | 2/1 |
-| 5 | Lobo Cinzento | 2 | 3/2 |
+| 3 | Filhote | 1 | 2/1. Esquivo. Ao entrar: cause 1 de dano a uma criatura. É uma versão só do Alfa: o do Lobo Solitário não tem Esquivo. |
+| 3 | Lobo Cinzento | 2 | 3/2. Tem +1 de ataque se houver outra criatura do seu lado. |
+| 2 | Loba Alfa | 3 | 4/2. Ao morrer: invoque dois Filhotes. |
+| 2 | Pré-Treino (campo) | 3 | Por 3 turnos: suas criaturas têm +2 de ataque. |
 | 3 | Rastreador | 3 | 3/3 |
 | 3 | Lobo Alfa | 4 | 6/5. Tributo 1. Atropelar. |
 | 2 | Uivo (magia) | 1 | Criaturas aliadas recebem +1 de ataque neste turno. |
@@ -367,10 +384,12 @@ Todos são sugestões. **[S39]** Cada um ensina uma parte do jogo.
 
 | Qtd. | Carta | Custo | Texto |
 |---|---|---|---|
-| 5 | Baú Júnior | 1 | 1/2 |
-| 4 | Cadeira Mordedora | 2 | 2/2 |
-| 3 | Porta Falsa | 3 | 1/4 |
-| 3 | Armário Faminto | 4 | 3/4 |
+| 3 | Bauzito | 1 | 1/3 |
+| 2 | Cadeira Mordedora | 2 | 2/2 |
+| 3 | Porta Falsa | 3 | 1/4. Ao entrar: bloqueia o primeiro dano que sofrer. |
+| 2 | Slime de Ácido | 3 | 1/1. Ao morrer: destrua uma criatura inimiga aleatória. |
+| 3 | Armário Faminto | 4 | 3/4. Ao entrar: invoque um Bauzinho 1/1. |
+| 2 | Loot de Herói (equipamento) | 2 | +2 de ataque. Ao morrer: invoque uma Espada 3/2 com Investida. |
 | 3 | Tapete Engolidor (magia) | 2 | Cause 3 de dano a uma criatura. |
 | 3 | Tesouro Suspeito (magia) | 3 | Invoque dois Bauzinhos 1/1. |
 
@@ -378,34 +397,42 @@ Todos são sugestões. **[S39]** Cada um ensina uma parte do jogo.
 
 | Qtd. | Carta | Custo | Texto |
 |---|---|---|---|
-| 5 | Homenzinho Verde | 1 | 2/1 |
-| 4 | Vaca Abduzida | 2 | 2/3 |
-| 4 | Sonda Curiosa | 2 | 2/1. Esquivo. |
-| 3 | Androide Educado | 4 | 4/4 |
+| 3 | Homenzinho Verde | 2 | 1/1. Ao entrar: invoque outro Homenzinho Verde. |
+| 3 | Vaca Abduzida | 2 | 2/3. Ao morrer: invoque um Clone Verde 1/1. |
+| 3 | Sonda Curiosa | 2 | 2/1. Esquivo. |
+| 3 | Androide Educado | 4 | 5/5. Ao entrar: devolva à mão a outra criatura mais fraca dele. |
+| 1 | Mascarado | 6 | 2/2. Ao entrar: recebe +2/+2 para cada criatura inimiga. |
+| 2 | Raio Laser (magia) | 3 | Cause 2 de dano a 2 inimigos aleatórios, herói incluso. Cada criatura que morrer dispara mais um raio de 2. |
 | 3 | Raio Trator (magia) | 3 | Devolva uma criatura à mão do dono. |
-| 2 | Círculo no Milharal (campo) | 2 | Por 3 turnos: no início do turno do dono, invoque um Clone Verde 1/1. |
+| 3 | Círculo no Milharal (campo) | 2 | Por 3 turnos: no início do turno do dono, invoque um Clone Verde 1/1. |
 
 **Vampiro de Praia (24 de vida).** *Bronzeado de Sangue:* Quando uma criatura dele causa dano a você, ele recupera a mesma quantidade de vida.
 
 | Qtd. | Carta | Custo | Texto |
 |---|---|---|---|
-| 5 | Morcego de Sunga | 1 | 1/1. Esquivo. |
-| 5 | Banhista Pálido | 2 | 3/2 |
-| 4 | Salva-Mortes | 3 | 3/4 |
-| 2 | Conde do Quiosque | 5 | 5/5 |
+| 3 | Morcego de Sunga | 2 | 1/1. Esquivo. Investida. |
+| 3 | Banhista Pálido | 2 | 3/2. Ao entrar: coloque na mão uma cópia de uma carta aleatória do próprio baralho. |
+| 3 | Salva-Mortes | 4 | 2/5. Ao entrar: compre 2 cartas. |
+| 2 | Conde do Quiosque | 5 | 5/5. Ao entrar: destrua a outra criatura mais fraca dele, que não seja um Conde, para invocar mais um Conde. |
+| 1 | Coconut (equipamento) | 1 | +1/+1. Ao morrer: passa para uma criatura aleatória da mão, que já entra com ele. |
+| 2 | Hotel Barato (campo) | 2 | Por 3 turnos: as criaturas inimigas têm -1 de ataque. |
+| 2 | Resort de Luxo (campo) | 4 | Por 2 turnos: ao atacar, a criatura dele morre, volta como nova, ataca um inimigo aleatório (herói incluso) e morre de novo. |
 | 3 | Protetor Fator 5000 (equipamento) | 1 | +1/+2. |
-| 2 | Maré Vermelha (magia) | 3 | Cause 4 de dano a uma criatura. |
+| 2 | Maré Vermelha (magia) | 4 | Cause 2 de dano a todos os inimigos, herói incluso. Recupera vida igual ao dano causado. |
 
 ## Rodada 5 (miniboss): decks de 24 cartas, com passiva
 
-**Silverpawn (26 de vida).** *Pata de Metal:* No fim do turno dele, causa 1 de dano à sua criatura com mais vida, ou a você se a sua mesa estiver vazia. *Bis:* uma vez por luta, no início do turno dele com metade da vida ou menos, chama dois Fãs Invasores 1/1.
+**Silverpawn (26 de vida).** *Pata de Metal:* No fim do turno dele, causa 1 de dano à sua criatura com mais vida, ou a você se a sua mesa estiver vazia. *Bis:* uma vez por luta, no início do turno dele com metade da vida ou menos, chama dois Fãs Invasores 2/2. Os reforços da Pata somam e valem só para o próximo golpe, mesmo que ele acerte o herói.
 
 | Qtd. | Carta | Custo | Texto |
 |---|---|---|---|
-| 5 | Fã da Grade | 1 | 2/1 |
-| 5 | Urso Punk | 2 | 2/2 |
-| 4 | Polvo Baterista | 3 | 2/3. Ao entrar: cause 1 de dano a todas as criaturas inimigas. |
+| 3 | Fã da Grade | 1 | 2/1. Ao entrar: a próxima Pata de Metal causa +1 de dano. |
+| 3 | Urso Punk | 2 | 2/2. Ao entrar: ativa a Pata de Metal. |
+| 3 | Polvo Baterista | 3 | 2/3. Ao entrar: cause 1 de dano a todas as criaturas inimigas. |
 | 3 | Ex-Baixista | 4 | 4/3. Investida. |
+| 2 | Estrela do Palco | 5 | 4/5. Ao entrar: a próxima Pata de Metal destrói a criatura que acertar. |
+| 2 | Luxo e Fama (magia) | 3 | Cause 1 de dano a todos os inimigos, herói incluso. A próxima Pata de Metal causa +1 de dano. |
+| 1 | Encher o Moral (magia) | 3 | Recupere 5 de vida e ative a Pata de Metal. |
 | 3 | Distorção (magia) | 4 | Cause 2 de dano a todas as criaturas inimigas. |
 | 2 | Volume no 11 (campo) | 2 | Por 3 turnos: as criaturas do dono têm +1 de ataque. |
 | 2 | Voz na Sua Cabeça (maldição) | 2 | Maldição: -1 de ataque. No início do turno do dono, a criatura sofre 1 de dano. |
@@ -418,12 +445,15 @@ A partir desta rodada, todo inimigo tem duas passivas.
 
 | Qtd. | Carta | Custo | Texto |
 |---|---|---|---|
-| 6 | Cobrinha Enjoada | 1 | 2/1. |
-| 5 | Convidado de Pedra | 2 | 2/4. |
-| 4 | Sátiro da Saideira | 3 | 4/3. |
+| 3 | Cobrinha Enjoada | 1 | 3/1. |
+| 3 | Convidado de Pedra | 2 | 1/4. Cada criatura que atacar esta vira pedra. |
+| 3 | Sátiro da Saideira | 3 | 4/3. |
 | 3 | Irmã Górgona | 4 | 4/5. |
+| 3 | Perseus??? | 4 | 3/3. Ao entrar: cause 2 de dano a 3 inimigos aleatórios. |
+| 1 | Minotauro Baladeiro | 5 | 5/5. Ao entrar: destrua todas as criaturas inimigas que atacaram no turno anterior. |
 | 3 | Ciclope Porteiro | 5 | 6/6. |
-| 3 | Olhar Atravessado (magia) | 3 | Cause 4 de dano a uma criatura. |
+| 3 | Olhar Atravessado (magia) | 3 | Cause 2 de dano a um inimigo aleatório e transforme-o em pedra. |
+| 2 | Saída à Francesa (magia) | 3 | Invoque uma Atena 2/2 e transforme um inimigo aleatório em pedra. |
 | 3 | Dor de Cabeça (maldição) | 2 | Maldição: -2 de ataque. |
 | 3 | Jarra d’Água (magia) | 2 | Compre 2 cartas. |
 
@@ -431,25 +461,32 @@ A partir desta rodada, todo inimigo tem duas passivas.
 
 | Qtd. | Carta | Custo | Texto |
 |---|---|---|---|
-| 6 | Rato de Coral | 1 | 2/1. |
-| 5 | Aldeão de Tampão | 2 | 1/4. |
-| 4 | Alaúde Rabugento | 3 | 3/3. |
-| 3 | Bobo da Corte | 4 | 4/4. Investida. |
-| 3 | Carroça da Turnê | 5 | 4/6. |
-| 3 | Solo Interminável (magia) | 3 | Cause 2 de dano a todas as criaturas inimigas. |
+| 3 | Rato de Coral | 2 | 2/1. Ao entrar: invoque dois Ratinhos do Coro 0/1, que ao morrer causam 1 de dano a um inimigo aleatório. |
+| 3 | Aldeão de Tampão | 2 | 1/4. Ao morrer: uma criatura inimiga aleatória passa para o lado dele até o fim do turno dele. |
+| 3 | Tartaruga no Alaúde | 3 | 4/5. Ao morrer: invoque uma Tartaruguinha Intrusa 2/2 para o oponente. |
+| 3 | Bobo da Corte | 5 | 4/4. Investida. Ao entrar: neste turno, tem +10 de ataque e não pode atacar heróis. |
+| 3 | Carroça da Turnê | 5 | 4/6. Ao morrer: invoque dois Vendedores de Ingressos. |
+| 3 | Solo Interminável (magia) | 3 | Cause 2 de dano a todas as criaturas inimigas. Compre 1 carta. |
+| 2 | Turnê Mundial (magia) | 3 | Daqui a 3 turnos dele, invoque uma Carroça da Turnê. Com a mesa cheia, ela espera. |
+| 2 | É Rato que Não Para (magia) | 3 | Embaralhe 3 cópias de Rato de Coral no baralho. Compre 1 carta. |
+| 1 | Nota Desafinada (magia) | 2 | Uma carta aleatória da mão do oponente volta para o baralho dele. |
+| 1 | Fora do Tom (magia) | 2 | Uma criatura inimiga volta para o baralho do dono. O oponente compra 1 carta. |
 | 3 | Bis que Ninguém Pediu (campo) | 2 | Por 2 turnos: as criaturas do dono têm +1 de ataque. |
-| 3 | Vendedor de Ingressos | 2 | 1/3. Ao entrar: compre 1 carta. |
+| 3 | Vendedor de Ingressos | 2 | 1/3. Ao entrar: compre 1 carta. Invocado pela Carroça, não compra. |
 
-**Cavaleiro sem Cabeça (22 de vida).** *Sem Pé nem Cabeça:* A primeira criatura dele que morre em cada turno volta para a mão dele. *Pavio Curto:* Cada criatura dele que morre dá 1 de estresse. Com 4, ele perde a cabeça: causa 2 de dano a todas as suas criaturas e volta a zero.
+**Cavaleiro sem Cabeça (22 de vida).** *Sem Pé nem Cabeça:* Quando a primeira criatura dele morre em cada turno, a próxima que entrar do lado dele ganha +2 de vida. *Pavio Curto:* Cada criatura dele que morre dá 1 de estresse. Com 4, ele perde a cabeça: causa 2 de dano a todas as suas criaturas e volta a zero.
 
 | Qtd. | Carta | Custo | Texto |
 |---|---|---|---|
-| 6 | Morcego de Abóbora | 1 | 2/1. |
-| 5 | Escudeiro Assombrado | 2 | 2/2. |
-| 4 | Cavalo das Trevas | 3 | 3/2. Investida. |
-| 3 | Carruagem Fantasma | 5 | 5/5. Atropelar. |
+| 3 | Morcego de Abóbora | 1 | 2/1. Ao morrer: aumente o estresse em 1, além do ponto do Pavio Curto. |
+| 3 | Escudeiro Assombrado | 2 | 2/1. Ao morrer: compre 1 carta. |
+| 3 | Cavalo das Trevas | 3 | 4/1. Investida. |
+| 3 | Carruagem Fantasma | 5 | 5/5. Atropelar. Ao morrer: invoque um Cavalinho das Sombras 2/1 com Investida. |
 | 3 | Abóbora Explosiva | 2 | 1/1. Ao morrer: cause 2 de dano a um inimigo aleatório. |
-| 3 | Machado Voador (magia) | 3 | Cause 4 de dano a uma criatura. |
+| 3 | Machado Voador (magia) | 3 | Cause 3 de dano a uma criatura. Se ela morrer, a carta volta para a mão no fim do turno. |
+| 2 | De Novo Não (magia) | 3 | Compre 2 cartas. Aumente o estresse em 1. |
+| 3 | Tochas e Forquilhas (magia) | 4 | Invoque um Aldeão Furioso 2/4. Cause 1 de dano a todos os inimigos. Reduza o estresse em 1. |
+| 1 | Pé de Pano (magia) | 7 | Invoque três Cavalos das Trevas 4/1 com Investida. |
 | 3 | Cabeça Emprestada (equipamento) | 1 | +2/+1. |
 | 3 | Cartaz de Procura-se (campo) | 2 | Por 3 turnos: na primeira vez em cada turno que uma criatura sua morre, compre 1 carta. |
 
@@ -459,43 +496,58 @@ A partir desta rodada, todo inimigo tem duas passivas.
 
 | Qtd. | Carta | Custo | Texto |
 |---|---|---|---|
-| 5 | Escudeiro do Espelho | 1 | 1/3. |
-| 5 | Cabeleireiro Real | 2 | 2/3. Ao entrar: outra criatura sua recebe +1/+1. |
-| 4 | Pintor da Corte | 3 | 2/4. Ao entrar: compre 1 carta. |
-| 4 | Cavalo Escovado | 3 | 4/2. Investida. |
-| 4 | Irmão Menos Bonito | 4 | 4/5. |
-| 3 | Estátua de Si Mesmo | 5 | 5/7. |
+| 3 | Escudeiro do Espelho | 1 | 1/3. |
+| 3 | Cabeleireiro Real | 2 | 2/3. Ao entrar: outra criatura sua recebe +1/+1. |
+| 2 | Sacerdote Envergonhado | 2 | 3/5. Ao entrar: cause 3 de dano ao próprio herói. Ele não o joga se for morrer disso. |
+| 3 | Pintor da Corte | 3 | 2/4. Ao entrar: compre 2 cartas. |
+| 3 | Cavalo Escovado | 3 | 4/2. Investida. |
+| 2 | Espelho Meu | 3 | 0/5. Ao entrar: se o herói dele não sofreu dano no turno anterior, recebe +3 de ataque. |
+| 3 | Irmão Menos Bonito | 4 | 4/5. Ao entrar: cause 2 de dano a uma criatura. Se ela morrer, compre 1 carta. |
+| 3 | Estátua de Si Mesmo | 5 | 5/7. Ao morrer: invoque uma Estátua Feia 0/7. |
+| 1 | Irmã Bela | 6 | 2/5. Ao entrar: invoque um Irmão Menos Bonito do baralho. Invocado assim, ele não causa dano ao entrar. |
+| 2 | Eles Me Adoram (magia) | 2 | O herói dele ganha um escudo, que anula o próximo dano. Escudos acumulam. Dano anulado não conta como dano sofrido. |
 | 3 | Pose Heroica (magia) | 2 | Suas criaturas recebem +1 de ataque neste turno. |
 | 3 | Jogada de Cabelo (magia) | 3 | Cause 2 de dano a todas as criaturas inimigas. |
 | 3 | Autobiografia em Três Volumes (magia) | 3 | Compre 2 cartas. |
 
-**Feiticeira Indecisa (20 de vida).** *Qual Era Mesmo?:* A partir do segundo turno dela, lança de graça uma magia aleatória de qualquer classe por turno, em um alvo aleatório. *Na Dúvida, as Duas:* Com metade da vida ou menos, lança duas magias por turno.
+**Feiticeira Indecisa (20 de vida).** *Qual Era Mesmo?:* A partir do segundo turno dela, lança de graça uma magia aleatória do jogo inteiro por turno, em um alvo aleatório. *Na Dúvida, as Duas:* Com metade da vida ou menos, lança duas magias por turno.
 
 | Qtd. | Carta | Custo | Texto |
 |---|---|---|---|
-| 5 | Vassoura Perdida | 1 | 1/1. |
-| 5 | Gato que Discorda | 2 | 1/3. |
-| 4 | Aprendiz Confusa | 2 | 1/4. Quando você lança uma magia, recebe +1 de ataque. |
-| 4 | Coruja Vira-Casaca | 3 | 2/3. Esquivo. Ao entrar: compre 1 carta. |
-| 4 | Caldeirão Andante | 4 | 3/4. |
-| 3 | Golem de Rascunho | 5 | 4/5. |
+| 3 | Vassoura Perdida | 1 | 1/1. Ao entrar: coloque uma magia aleatória na mão. |
+| 3 | Gato que Discorda | 2 | 1/3. Ao morrer: anula a próxima magia do oponente, comum ou de campo. A mana e a carta são gastas. |
+| 3 | Aprendiz Confusa | 2 | 1/4. Quando você lança uma magia, recebe +1 de ataque. |
+| 2 | Mago do Relógio | 2 | 1/1. Ao entrar: jogue uma moeda. Cara: destrua uma criatura inimiga aleatória. Coroa: destrua esta. |
+| 3 | Coruja Vira-Casaca | 3 | 2/3. Esquivo. Ao entrar: compre 1 carta. |
+| 3 | Caldeirão Andante | 4 | 3/4. Ao entrar: coloque na mão uma criatura aleatória de qualquer classe ou inimigo. |
+| 3 | Golem de Rascunho | 5 | 4/5. Ao entrar: coloque 2 magias aleatórias na mão. |
 | 3 | Cara ou Coroa (magia) | 2 | Sorteie: 3 de dano a uma criatura inimiga aleatória ou 2 ao herói inimigo. |
-| 3 | Mais uma, Vai (magia) | 2 | Lance uma magia aleatória de qualquer classe em um alvo aleatório. |
+| 2 | Mais uma, Vai (magia) | 2 | Lance uma magia aleatória em um alvo aleatório. |
+| 2 | A Melhor Maga de Todas (magia) | 2 | Lance uma magia aleatória. |
+| 2 | ISEKAI (magia) | 2 | Invoque um Herói Atropelado 3/3, sem o efeito de entrada. |
+| 1 | Quem Quer Feitiço? (campo) | 3 | Por 3 turnos: no início do turno dela, cada herói recebe uma magia aleatória na mão. |
+| 1 | Escola de Magia (magia) | 4 | Lance 3 magias aleatórias. |
 | 3 | Livro Sem Marcador (magia) | 3 | Compre 2 cartas. |
 
 **Arqueira Míope (20 de vida).** *Atira Primeiro:* A partir do segundo turno dela, dispara 3 flechas de 1 de dano por turno em alvos aleatórios entre você e suas criaturas. *Acertei?:* Na primeira vez em cada turno que uma flecha mata uma criatura, dispara outra de 3 de dano em um alvo aleatório.
 
 | Qtd. | Carta | Custo | Texto |
 |---|---|---|---|
-| 5 | Falcão-Guia | 1 | 1/1. Esquivo. |
-| 4 | Catador de Flechas | 2 | 1/3. Ao entrar: compre 1 carta. |
-| 4 | Alvo de Palha | 2 | 0/6. |
-| 5 | Elfo Flechado no Pé | 3 | 3/3. |
-| 4 | Cervo Assustado | 3 | 2/3. Investida. |
+| 3 | Falcão-Guia | 1 | 1/1. Esquivo. |
+| 3 | Catador de Flechas | 2 | 1/3. Ao entrar: compre 1 carta. |
+| 2 | Alvo de Palha | 2 | 0/6. |
+| 3 | Elfo Charmoso | 2 | 2/2. Ao entrar: dispare 2 flechas de 2 de dano em inimigos aleatórios. |
+| 3 | Elfo Flechado no Pé | 3 | 3/3. Em campo: a Arqueira atira 1 flecha a mais por turno. |
+| 3 | Cervo Assustado | 3 | 2/5. Investida. |
 | 3 | Centauro Instrutor | 4 | 2/5. Em campo: a Arqueira atira 1 flecha a mais por turno. |
-| 3 | Urso Cheio de Flechas | 5 | 4/5. |
+| 3 | Urso Cheio de Flechas | 5 | 4/5. Ao morrer: ative Atira Primeiro. |
+| 1 | Golem Cheio de Flechas | 20 | 6/7. Custa 1 a menos para cada flecha disparada por ela nesta luta, de qualquer origem. |
+| 3 | Competição de Tiro (campo) | 2 | Por 3 turnos: na primeira vez em cada turno que uma flecha das passivas mata uma criatura, compre 1 carta. |
+| 1 | Óculos de Grau (campo) | 3 | Por 2 turnos: Atira Primeiro dispara uma só flecha, de 3 de dano, em um alvo aleatório. Cada flecha extra soma 1 de dano. |
 | 3 | Chuva sem Mira (magia) | 3 | Dispare 4 flechas de 1 de dano em inimigos aleatórios. |
 | 3 | Aljava Nova (magia) | 2 | Compre 2 cartas. |
+
+**Magias aleatórias da Feiticeira:** a passiva, as cartas que lançam e as que põem magia na mão sorteiam entre todas as magias do jogo, comuns e de campo: das classes, neutras, especiais e de todos os inimigos. Equipamentos e maldições não são magias. Ao lançar, só entram no sorteio as que têm alvo e espaço naquela hora. As que melhoram arma podem sair e não fazem nada para ela.
 
 **Regras que faltavam:** a cópia do Mímico mantém as habilidades da original, menos Ao entrar, e some ao morrer. Uma criatura devolvida à mão perde equipamento e melhorias; ficha devolvida some, e com a mão cheia a carta vai para o descarte.
 

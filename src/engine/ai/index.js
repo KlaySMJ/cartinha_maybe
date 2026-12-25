@@ -13,6 +13,7 @@ function bestAttack(b, s) {
   const face = ready.filter(c => attackTargets(b, c).includes(hero));
   if (face.length && face.reduce((n, c) => n + getAtk(b, c), 0) >= foe.hp) return { t: 'attack', uid: face[0].uid, target: hero };
 
+  const resort = b.sides[s].field && def(b.sides[s].field).resort; // com o Resort, quem ataca morre de qualquer jeito
   let best = null, bestScore = 0;
   for (const c of ready) for (const target of attackTargets(b, c)) {
     const a = getAtk(b, c);
@@ -21,7 +22,8 @@ function bestAttack(b, s) {
     else {
       const t = find(b, target), kills = combatDamage(t, a) >= t.hp, dies = combatDamage(c, getAtk(b, t)) >= c.hp;
       const together = ready.reduce((n, x) => n + getAtk(b, x), 0) >= t.hp;
-      if (kills && !dies) score = 10 + value(b, t);
+      if (resort) score = kills ? 10 + value(b, t) : 2;
+      else if (kills && !dies) score = 10 + value(b, t);
       else if (kills) score = value(b, t) - keep(b, c) + 3;
       else if (!dies) score = 1;
       else if (c.home) score = 1;
@@ -48,10 +50,45 @@ function removalAction(b, s, playable) {
   return null;
 }
 
+// Magias de classe que chegam à mão do inimigo (Feiticeira) não têm "ai": aqui está quando vale usar cada uma.
+// Devolve os alvos, ou null para esperar. As que dependem de arma não estão na lista e saem só com a mana que sobrar.
+const FRACA = 3, FORTE = 4;
+const USOS = {
+  ping: x => [x.mata(3) ?? x.hero], sobrecarga: x => [x.mata(5) ?? x.hero], satelite: x => [x.mata(8) ?? x.hero],
+  shuriken: x => x.um(x.mata(3)), script: x => x.um(x.mata(1)), corrente: x => x.um(x.mata(2) ?? x.foes[0]?.uid),
+  telaazul: x => x.um(x.foes.find(c => value(x.b, c) >= FORTE + 1)?.uid),
+  rescisao: x => { const m = x.fraca(), t = x.mata(3); return m && t !== undefined ? [m, t] : null; },
+  vale: x => (x.side.hand.length <= 4 && x.compra ? x.um(x.fraca()) : null),
+  pico: x => x.um(x.pronto), cafe: x => x.um(x.pronto),
+  gemeo: x => x.um([...x.side.board].filter(c => !c.home && value(x.b, c) >= FORTE).sort((p, q) => value(x.b, q) - value(x.b, p))[0]?.uid),
+  responder: x => x.se(x.foes.length >= 2 || x.mata(2) !== undefined), chuva: x => x.se(x.foes.length > 0), mineracao: x => x.se(!x.side.field),
+  mutirao: x => x.se(x.side.board.length <= 1), clones_oferta: x => x.se(x.side.board.length <= 1), revoada: x => x.se(x.side.board.length <= 1), popup: x => x.se(x.side.board.length <= 1),
+  pocao: x => x.se(x.side.maxHp - x.side.hp >= 5), fogueira: x => x.se(!x.side.field && x.side.maxHp - x.side.hp >= 4), modo_deus: x => x.se(x.side.hp <= 10),
+  ram: x => x.se(x.compra), abas: x => x.se(x.compra), wifi: x => x.se(x.compra && x.side.hand.length <= 3), manual: x => x.se(x.compra), bola_cristal: x => x.se(x.compra && !x.side.field),
+  seguro: x => x.se(!x.side.field), bandeirada: x => x.se(!x.side.field && x.side.board.some(c => hasKw(x.b, c, 'Investida') || hasKw(x.b, c, 'Esquivo'))), firewall: x => x.se(!x.side.field), newsletter: x => x.se(!x.side.field), maquina_fumaca: x => x.se(!x.side.field),
+  pirata: x => x.se(x.side.hand.length <= 6), sumico: x => x.se(true), bomba_fumaca: x => x.se(true),
+  botao: x => x.se(x.soma(x.foes) - x.soma(x.side.board) >= 5), voltar_tempo: x => x.se(x.foes.length - x.side.board.length >= 2),
+  cheat: x => x.se(x.side.hand.some(c => { const n = getCost(x.b, x.s, c); return n > x.side.mana && n <= x.side.mana + 3; })),
+};
+function feiticoAction(b, s, playable) {
+  const side = b.sides[s], foes = [...b.sides[other(s)].board].sort((p, q) => value(b, q) - value(b, p));
+  const x = { b, s, side, foes, hero: 'hero:' + other(s), compra: side.deck.length > 6 && side.hand.length <= 5,
+    um: t => (t === undefined ? null : [t]), se: ok => (ok ? [] : null), soma: l => l.reduce((n, c) => n + value(b, c), 0),
+    mata: n => foes.find(c => c.hp <= n && !c.block)?.uid,
+    fraca: () => side.board.filter(c => c.home || value(b, c) <= FRACA).sort((p, q) => keep(b, p) - keep(b, q))[0]?.uid,
+    pronto: side.board.filter(c => canAttack(b, c)).sort((p, q) => q.hp - p.hp)[0]?.uid };
+  for (const card of playable) {
+    const targets = !def(card).ai && USOS[card.id]?.(x);
+    if (targets) return { t: 'play', uid: card.uid, targets };
+  }
+  return null;
+}
+
 function creatureAction(b, s, cards) {
   const side = b.sides[s];
   for (const card of cards) {
     const d = def(card);
+    if (d.selfDamage >= side.hp && !side.shield) continue;
     let tributes = [];
     if (d.tribute) {
       tributes = [...side.board].sort((x, y) => value(b, x) - value(b, y)).slice(0, d.tribute);
@@ -76,6 +113,8 @@ export function enemyAction(b) {
 
   const removal = removalAction(b, s, playable);
   if (removal) return removal;
+  const feitico = feiticoAction(b, s, playable);
+  if (feitico) return feitico;
 
   const rush = side.passives.some(id => PASSIVES[id].rushFirst) && side.creaturesPlayed === 0 ? creatures : creatures.filter(c => def(c).kw.includes('Investida'));
   const rushed = creatureAction(b, s, rush);
@@ -97,7 +136,10 @@ export function enemyAction(b) {
   if (compra && side.hand.length <= 5 && side.deck.length > 6 && (!creature || side.board.length >= 2 || side.mana >= custo(creature) + custo(compra))) return { t: 'play', uid: compra.uid };
   const solta = by('sempre');
   if (solta && (!creature || side.board.length >= 2 || side.mana >= custo(creature) + custo(solta))) return { t: 'play', uid: solta.uid };
-  return creature || { t: 'end' };
+  if (creature) return creature;
+  // Magias sem uso para ela (as de arma) saem com a mana que sobrou.
+  const sobra = playable.find(c => ['magia', 'campo'].includes(def(c).type) && !def(c).ai && !USOS[c.id] && !def(c).target && !(def(c).type === 'campo' && side.field));
+  return sobra ? { t: 'play', uid: sobra.uid } : { t: 'end' };
 }
 
 // Joga o turno inteiro do inimigo.

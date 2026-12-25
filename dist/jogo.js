@@ -12,8 +12,13 @@
   var fichas = {
     quebragalho: criatura("Quebra-Galho", "🔧", 0, 1, 1, { token: true, fine: "Veio porque o deck acabou." }),
     substituto: criatura("Substituto", "🙋", 0, 1, 1, { token: true, fine: "Rosto não fornecido pela agência." }),
-    rato_ficha: criatura("Rato", "🐁", 2, 1, 1, { token: true, tribe: "rato", horda: "rato", text: "Tem +1/+1 para cada outro rato do seu lado.", fine: "Primeira ocorrência. Era só o caminho da escola." }),
-    gosma_ficha: criatura("Gotinha", "💧", 0, 1, 1, { token: true })
+    // também é carta do baralho do Rei dos Ratos; a invocada pela Ninhada vira ficha sozinha (ver summon)
+    rato_ficha: criatura("Rato", "🐁", 2, 1, 1, { tribe: "rato", horda: "rato", text: "Tem +1/+1 para cada outro rato do seu lado.", fine: "Primeira ocorrência. Era só o caminho da escola." }),
+    gosma_ficha: criatura("Gotinha", "💧", 0, 1, 1, { token: true }),
+    sapo_ficha: criatura("Sapinho", "🐸", 0, 1, 1, { token: true, fine: "Ontem era guerreiro. Hoje tem um metro de língua." }),
+    gosmicula: criatura("Gosmícula", "🫧", 0, 0, 1, { token: true, fine: "Se espirrar, vira duas." }),
+    caixa: criatura("Caixa", "📦", 0, 0, 1, { token: true, fine: "Frágil. Este lado para cima. Ou não." }),
+    goblin_ficha: criatura("Goblin", "👺", 0, 1, 1, { token: true, tribe: "goblin", kw: ["Investida"], fine: "Chegou correndo. Não sabe para quê." })
   };
 
   // src/data/cards/neutras.js
@@ -224,18 +229,37 @@
       g2.summon("rato_ficha");
       g2.summon("rato_ficha");
     } }),
-    filhote: criatura("Filhote", "🐶", 1, 2, 1),
-    lobocinza: criatura("Lobo Cinzento", "🐺", 2, 3, 2),
+    filhote: criatura("Filhote", "🐶", 1, 2, 1, { text: "Ao entrar: cause 1 de dano a uma criatura.", target: ["inimiga"], onEnter: (g2) => {
+      if (g2.targets[0]) g2.damage(g2.targets[0], 1);
+    } }),
+    lobocinza: criatura("Lobo Cinzento", "🐺", 2, 3, 2, { text: "Tem +1 de ataque se houver outra criatura do seu lado.", extraAtk: (side, c) => side.board.some((x) => x !== c && x.hp > 0) ? 1 : 0 }),
     loboveloz: criatura("Lobo Veloz", "🐺", 3, 3, 2, { kw: ["Investida"] }),
+    lobo_bolsa: criatura("Lobo da Bolsa", "📈", 2, 2, 2, { text: "Ao entrar: se for a única criatura do seu lado, recebe +1/+1.", fine: "Compra na baixa. Uiva na alta.", onEnter: (g2) => {
+      if (g2.mine().length === 1) g2.buff(g2.self, 1, 1);
+    } }),
     uivo: magia("Uivo", "🌕", 1, "Criaturas aliadas recebem +1 de ataque neste turno.", { ai: "grito", play: (g2) => g2.mine().forEach((c) => g2.temp(c.uid, 1)) }),
-    gosminha: criatura("Gosminha", "🟢", 1, 1, 1),
+    gosminha: criatura("Gosminha", "🟢", 1, 1, 1, { text: "Ao entrar: invoque uma Gosmícula 0/1.", onEnter: (g2) => g2.summon("gosmicula") }),
+    gelatina: criatura("Gelatina de Festa", "🍮", 1, 1, 2, { text: "Ao morrer: uma criatura aliada aleatória recebe +1/+1.", fine: "Sobrou do aniversário do rei. Do rei anterior.", onDeath: (g2) => {
+      const c = g2.randomAlly();
+      if (c) g2.buff(c, 1, 1);
+    } }),
+    slime_fominha: criatura("Slime Fominha", "🍽️", 4, 2, 2, { text: "Ao entrar: devore suas outras criaturas e receba +2/+2 para cada uma.", fine: "Disse que ia só beliscar.", onEnter: (g2) => {
+      const l = g2.mine().filter((c) => c.uid !== g2.self).map((c) => c.uid);
+      if (l.length) {
+        g2.buff(g2.self, 2 * l.length, 2 * l.length);
+        g2.destroyMany(l);
+      }
+    } }),
     slimemedio: criatura("Slime Médio", "🟩", 2, 1, 2, { text: "Ao morrer: invoque uma Gotinha 1/1.", onDeath: (g2) => g2.summon("gosma_ficha") }),
-    slimegordo: criatura("Slime Gordo", "🫠", 4, 3, 4)
+    slimegordo: criatura("Slime Gordo", "🫠", 4, 3, 4, { text: "Ao morrer: invoque um Slime Médio.", onDeath: (g2) => g2.summon("slimemedio") })
   };
 
   // src/data/cards/enemies/rodada2.js
   var rodada2 = {
-    batedor: criatura("Goblin Batedor", "👺", 1, 2, 1, { tribe: "goblin" }),
+    batedor: criatura("Goblin Batedor", "👺", 1, 2, 1, { tribe: "goblin", text: "Ao entrar: invoque uma Caixa 0/1.", onEnter: (g2) => g2.summon("caixa") }),
+    goblin_ko: criatura("Goblin K.O.", "🥊", 2, 2, 1, { tribe: "goblin", text: "Quando outro goblin seu morre, invoque um Goblin 1/1 com Investida.", fine: "Pq K.O. nunca tá em campo?", onAllyDeath: (g2, c) => {
+      if (g2.def(c).tribe === "goblin") g2.summon("goblin_ficha");
+    } }),
     ladrao: criatura("Goblin Ladrão", "💰", 2, 2, 1, { tribe: "goblin", kw: ["Esquivo"] }),
     dinamite: criatura("Goblin da Dinamite", "🧨", 2, 1, 2, { tribe: "goblin", text: "Ao morrer: cause 2 de dano a um inimigo aleatório.", onDeath: (g2) => g2.damage(g2.randomFoe(), 2) }),
     chefegoblin: criatura("Chefe Goblin", "👑", 4, 3, 4, {
@@ -246,12 +270,16 @@
       })
     }),
     faca: equipamento("Faca Enferrujada", "🔪", 1, "+2 de ataque.", { atk: 2, ai: "equipar" }),
-    esqueleto: criatura("Esqueleto", "💀", 1, 2, 1),
+    esqueleto: criatura("Esqueleto", "💀", 1, 1, 3),
     arqueiro: criatura("Arqueiro Esqueleto", "🏹", 2, 2, 2, { text: "Ao entrar: cause 1 de dano a uma criatura.", target: ["inimiga"], onEnter: (g2) => g2.damage(g2.targets[0], 1) }),
     ossudo: criatura("Cavaleiro Ossudo", "☠️", 3, 5, 4, { tribute: 1 }),
+    carregadores: criatura("Carregadores de Caixão", "⚰️", 3, 2, 3, { text: "Ao morrer: invoque um esqueleto aleatório.", fine: "Eles dançam. Você paga o velório.", onDeath: (g2) => g2.summonRandom(["esqueleto", "arqueiro", "ossudo"]) }),
+    mexer_esqueleto: campo("Mexer o Esqueleto", "🪩", 2, "Por 4 turnos: no fim do seu turno, invoque um esqueleto aleatório.", { ai: "campo", turns: 4, fine: "O corpo foi. O ritmo ficou.", onEnd: (g2) => g2.summonRandom(["esqueleto", "arqueiro", "ossudo"]) }),
     reerguer: magia("Reerguer", "🪦", 2, "Invoque a última criatura sua que morreu, exceto fichas.", { ai: "invocar", needsSpace: true, needsDead: true, play: (g2) => g2.revive() }),
-    esporo: criatura("Esporo", "🍄", 1, 1, 2),
-    cogumelao: criatura("Cogumelão", "🍄", 3, 2, 5),
+    esporo: criatura("Esporo", "🍄", 1, 1, 3, { tribe: "cogumelo" }),
+    cogumelo_caverna: criatura("Cogumelo da Caverna", "🍄", 2, 1, 1, { tribe: "cogumelo", text: "A criatura que matar esta em combate é equipada com um Mofo.", fine: "Não coma. Não encoste. Não respire perto.", revenge: "mofo" }),
+    cogumelao: criatura("Cogumelão", "🍄", 3, 2, 5, { tribe: "cogumelo" }),
+    cogumelo_prado: criatura("Cogumelo do Prado", "🍄", 3, 2, 3, { tribe: "cogumelo", text: "Ao entrar: invoque uma cópia de um cogumelo aleatório seu que morreu nesta luta.", fine: "Brota onde outro caiu. Não pergunte o adubo.", onEnter: (g2) => g2.summonFallen("cogumelo") }),
     mofo: equipamento("Mofo", "🦠", 1, "Maldição: a criatura recebe -2 de ataque.", { target: ["inimiga"], atk: -2, ai: "maldicao" }),
     nuvem: campo("Nuvem de Esporos", "🌫️", 3, "Por 2 turnos: no início do turno do dono, cause 1 de dano às criaturas do oponente.", { ai: "campo", turns: 2, onStart: (g2) => g2.damageMany(g2.theirs().map((c) => c.uid), 1) })
   };
@@ -320,17 +348,41 @@
 
   // src/data/cards/enemies/rodada3.js
   var rodada3 = {
-    sapo: criatura("Sapo", "🐸", 1, 1, 2),
+    sapo: criatura("Sapo", "🐸", 1, 1, 2, { text: "Ao morrer: coloque um Raio Verde na sua mão.", onDeath: (g2) => g2.give("raio") }),
+    gato_preto: criatura("Gato Preto", "🐈‍⬛", 2, 2, 2, { text: "Ao entrar: sua próxima magia custa 1 a menos e causa 1 de dano a menos.", fine: "Cruzou a rua. A rua teve azar.", onEnter: (g2) => {
+      g2.side.hex++;
+    } }),
     corvo: criatura("Corvo", "🐦‍⬛", 2, 2, 1, { kw: ["Esquivo"] }),
-    golemlama: criatura("Golem de Lama", "🗿", 4, 4, 5),
+    golemlama: criatura("Golem de Lama", "🗿", 4, 4, 5, { text: "Ao entrar: coloque um Punhado de Lama na sua mão.", onEnter: (g2) => g2.give("lama") }),
+    lama: magia("Punhado de Lama", "🟤", 3, "Invoque um Golem de Lama 4/5.", { ai: "invocar", needsSpace: true, fine: "Só acrescente água e uma palavra escrita errado.", play: (g2) => g2.summon("golemlama") }),
+    // vem do Golem de Lama
+    maldicao_bruxa: magia("Maldição da Bruxa", "🧙‍♀️", 4, "Transforme uma criatura inimiga em um Sapinho 1/1.", { target: ["inimiga"], dmg: 99, ai: "remover", fine: "Efeitos colaterais: coaxar e gostar de mosca.", play: (g2) => g2.transform(g2.targets[0], "sapo_ficha") }),
+    pessoa_amada: magia("Trago a Pessoa Amada", "💘", 3, "Uma criatura inimiga passa para o seu lado e pode atacar. Ela volta no fim do turno.", { target: ["inimiga"], dmg: 99, ai: "remover", fine: "Em três dias. Ou em um, com muita pressa.", play: (g2) => g2.lure(g2.targets[0]) }),
     raio: magia("Raio Verde", "⚡", 2, "Cause 3 de dano a uma criatura.", { target: ["inimiga"], dmg: 3, ai: "remover", play: (g2) => g2.damage(g2.targets[0], 3) }),
     virousapo: equipamento("Virou Sapo", "🐸", 3, "Maldição: o ataque da criatura passa a ser 1.", { target: ["inimiga"], setAtk: 1, ai: "maldicao" }),
-    cabra: criatura("Cabra", "🐐", 1, 1, 2),
-    trollzinho: criatura("Trollzinho", "🧌", 2, 2, 3),
-    trollpai: criatura("Troll Pai", "🧌", 5, 5, 6, { kw: ["Atropelar"] }),
+    cabra: criatura("Cabra", "🐐", 1, 2, 2, { kw: ["Atropelar"] }),
+    trollzinho: criatura("Trollzinho", "🧌", 2, 2, 3, { text: "Ao entrar: compre 1 carta.", onEnter: (g2) => g2.draw(1) }),
+    troll_demolidor: criatura("Troll Demolidor", "🧌", 2, 1, 4, { text: "Ao entrar: coloque um Pedregulho na sua mão.", fine: "Derruba primeiro. Pede a planta depois.", onEnter: (g2) => g2.give("pedregulho") }),
+    ciclope_confuso: criatura("Ciclope Confuso", "👁️", 4, 3, 3, { text: "Ao entrar: cause 4 de dano a uma criatura.", target: ["inimiga"], fine: "Mirou na placa. Diz que foi de propósito.", onEnter: (g2) => {
+      if (g2.targets[0]) g2.damage(g2.targets[0], 4);
+    } }),
+    rebanho: magia("Rebanho", "🐐", 3, "Invoque duas Cabras 2/2 com Atropelar.", { ai: "invocar", needsSpace: true, fine: "Abriram a porteira. Fecharam tarde.", play: (g2) => {
+      g2.summon("cabra");
+      g2.summon("cabra");
+    } }),
+    trollpai: criatura("Troll Engenheiro", "🧌", 5, 5, 6, { kw: ["Atropelar"] }),
     pedregulho: magia("Pedregulho", "🪨", 3, "Cause 4 de dano a uma criatura.", { target: ["inimiga"], dmg: 4, ai: "remover", play: (g2) => g2.damage(g2.targets[0], 4) }),
     pedagio: campo("Pedágio", "🚧", 2, "Por 2 turnos: a primeira carta do oponente em cada turno custa 1 a mais.", { ai: "campo", turns: 2, toll: 1 }),
     rastreador: criatura("Rastreador", "🐕", 3, 3, 3),
+    // O Filhote e a Loba da luta do Alfa. O Filhote comum fica com o Lobo Solitário.
+    filhote_alfa: criatura("Filhote", "🐶", 1, 2, 1, { kw: ["Esquivo"], text: "Ao entrar: cause 1 de dano a uma criatura.", target: ["inimiga"], fine: "Pede mesada para pagar a academia.", onEnter: (g2) => {
+      if (g2.targets[0]) g2.damage(g2.targets[0], 1);
+    } }),
+    loba_alfa: criatura("Loba Alfa", "🐺", 3, 4, 2, { text: "Ao morrer: invoque dois Filhotes 2/1 com Esquivo.", fine: "Quem manda na matilha é ela. Ele só fala mais alto.", onDeath: (g2) => {
+      g2.summon("filhote_alfa");
+      g2.summon("filhote_alfa");
+    } }),
+    pretreino: campo("Pré-Treino", "🥤", 3, "Por 3 turnos: suas criaturas têm +2 de ataque.", { ai: "campo", turns: 3, atkBonus: () => 2, fine: "Um copo dá energia. Dois mostram o futuro." }),
     loboalfa: criatura("Lobo Alfa", "🐺", 4, 6, 5, { tribute: 1, kw: ["Atropelar"] })
   };
 
@@ -338,10 +390,17 @@
   var rodada4 = {
     // Mímico
     bau_ficha: criatura("Bauzinho", "🧰", 0, 1, 1, { token: true, fine: "Ainda não sabe fingir. Morde mesmo assim." }),
-    baujr: criatura("Baú Júnior", "🧰", 1, 1, 2, { fine: "Contém: dentes. Só dentes." }),
+    baujr: criatura("Bauzito", "🧰", 1, 1, 3, { fine: "Contém: dentes. Só dentes." }),
     cadeira: criatura("Cadeira Mordedora", "🪑", 2, 2, 2, { fine: "Ninguém senta duas vezes." }),
-    portafalsa: criatura("Porta Falsa", "🚪", 3, 1, 4, { fine: "Leva a uma parede. A parede também é um mímico." }),
-    armario: criatura("Armário Faminto", "🗄️", 4, 3, 4, { fine: "Do outro lado havia neve, um leão e um lampião. Ele comeu os três." }),
+    portafalsa: criatura("Porta Falsa", "🚪", 3, 1, 4, { text: "Ao entrar: bloqueia o primeiro dano que sofrer.", onEnter: (g2) => {
+      g2.mine().find((c) => c.uid === g2.self).block = true;
+    }, fine: "Leva a uma parede. A parede também é um mímico." }),
+    armario: criatura("Armário Faminto", "🗄️", 4, 3, 4, { text: "Ao entrar: invoque um Bauzinho 1/1.", onEnter: (g2) => g2.summon("bau_ficha"), fine: "Do outro lado havia neve, um leão e um lampião. Ele comeu os três." }),
+    slime_acido: criatura("Slime de Ácido", "🧪", 3, 1, 1, { text: "Ao morrer: destrua uma criatura inimiga aleatória.", fine: "Abraço grátis. A pele é por sua conta.", onDeath: (g2) => {
+      if (g2.theirs().some((c) => c.hp > 0 && !c.doomed)) g2.destroy(g2.randomFoeCreature());
+    } }),
+    loot: equipamento("Loot de Herói", "🎒", 2, "+2 de ataque. Ao morrer: invoque uma Espada 3/2 com Investida.", { atk: 2, ai: "equipar", fine: "Caiu do último herói. Ele também caiu.", onDeath: (g2) => g2.summon("espada_ficha") }),
+    espada_ficha: criatura("Espada", "🗡️", 0, 3, 2, { token: true, kw: ["Investida"], fine: "Procura dono novo. O antigo foi digerido." }),
     tapete: magia("Tapete Engolidor", "🧶", 2, "Cause 3 de dano a uma criatura.", { fine: "Voava, até descobrir a emboscada.", target: ["inimiga"], dmg: 3, ai: "remover", play: (g2) => g2.damage(g2.targets[0], 3) }),
     liquidacao: magia("Tesouro Suspeito", "🪙", 3, "Invoque dois Bauzinhos 1/1.", { fine: "Dois baús sozinhos no corredor. Que sorte!", ai: "invocar", needsSpace: true, play: (g2) => {
       g2.summon("bau_ficha");
@@ -349,30 +408,76 @@
     } }),
     // Disco Voador
     homenzinho_ficha: criatura("Clone Verde", "👽", 0, 1, 1, { token: true, fine: "Saiu do milharal já falando mal do planeta." }),
-    homenzinho: criatura("Homenzinho Verde", "👽", 1, 2, 1, { fine: "Vem em paz. Trouxe um raio, por via das dúvidas." }),
-    vaca: criatura("Vaca Abduzida", "🐄", 2, 2, 3, { fine: "Viu as estrelas de perto. Prefere capim." }),
+    homenzinho: criatura("Homenzinho Verde", "👽", 2, 1, 1, { text: "Ao entrar: invoque outro Homenzinho Verde.", onEnter: (g2) => g2.summon("homenzinho"), fine: "Vem em paz. Trouxe um raio, por via das dúvidas." }),
+    vaca: criatura("Vaca Abduzida", "🐄", 2, 2, 3, { text: "Ao morrer: invoque um Clone Verde 1/1.", onDeath: (g2) => g2.summon("homenzinho_ficha"), fine: "Viu as estrelas de perto. Prefere capim." }),
     sonda: criatura("Sonda Curiosa", "🛰️", 2, 2, 1, { kw: ["Esquivo"], fine: "Só quer ver de perto. Bem de perto." }),
-    androide: criatura("Androide Educado", "🤖", 4, 4, 4, { fine: "Pede licença antes de desintegrar." }),
+    androide: criatura("Androide Educado", "🤖", 4, 5, 5, {
+      text: "Ao entrar: devolva à mão sua outra criatura mais fraca.",
+      onEnter: (g2) => {
+        const c = g2.mine().filter((x) => x.uid !== g2.self).sort((x, y) => !!x.token - !!y.token || g2.atk(x) + x.hp - g2.atk(y) - y.hp)[0];
+        if (c) g2.bounce(c.uid);
+      },
+      fine: "Pede licença antes de desintegrar."
+    }),
+    mascarado: criatura("Mascarado", "🏒", 6, 2, 2, { text: "Ao entrar: recebe +2/+2 para cada criatura inimiga.", fine: "Como ele veio parar aqui?", onEnter: (g2) => {
+      const n = 2 * g2.theirs().length;
+      if (n) g2.buff(g2.self, n, n);
+    } }),
+    laser: magia("Raio Laser", "🔫", 3, "Cause 2 de dano a 2 inimigos aleatórios. Cada criatura que morrer dispara mais um raio de 2 de dano.", { ai: "sempre", fine: "Piu. Piu. Às vezes, mais um piu.", play: (g2) => {
+      for (let alvos = g2.sampleFoes(2); alvos.length; ) {
+        for (const t of alvos) g2.damage(t, 2);
+        const mortos = g2.theirs().filter((c) => c.hp <= 0).length;
+        g2.settle();
+        alvos = Array.from({ length: mortos }, () => g2.sampleFoes(1)[0]).filter(Boolean);
+      }
+    } }),
     trator: magia("Raio Trator", "🔦", 3, "Devolva uma criatura à mão do dono.", { fine: "Não ara a terra. Já perguntaram na fazenda.", target: ["inimiga"], dmg: 99, ai: "remover", play: (g2) => g2.bounce(g2.targets[0]) }),
     circulo: campo("Círculo no Milharal", "🌾", 2, "Por 3 turnos: no início do turno do dono, invoque um Clone Verde 1/1.", { fine: "Visto de cima, é um convite.", ai: "campo", turns: 3, onStart: (g2) => g2.summon("homenzinho_ficha") }),
     // Vampiro de Praia
-    morcego: criatura("Morcego de Sunga", "🦇", 1, 1, 1, { kw: ["Esquivo"], fine: "Dorme pendurado no guarda-sol." }),
-    banhista: criatura("Banhista Pálido", "🩳", 2, 3, 2, { fine: "Entrou no mar em 1743. A água ainda está fria." }),
-    salvavidas: criatura("Salva-Mortes", "🛟", 3, 3, 4, { fine: "Só resgata quem já se afogou." }),
-    conde: criatura("Conde do Quiosque", "🍹", 5, 5, 5, { fine: "O suco é de tomate. Não pergunte mais nada." }),
+    morcego: criatura("Morcego de Sunga", "🦇", 2, 1, 1, { kw: ["Esquivo", "Investida"], fine: "Dorme pendurado no guarda-sol." }),
+    banhista: criatura("Banhista Pálido", "🩳", 2, 3, 2, { text: "Ao entrar: coloque na mão uma cópia de uma carta aleatória do seu baralho.", onEnter: (g2) => g2.copyFromDeck(), fine: "Entrou no mar em 1743. A água ainda está fria." }),
+    salvavidas: criatura("Salva-Mortes", "🛟", 4, 2, 5, { text: "Ao entrar: compre 2 cartas.", onEnter: (g2) => g2.draw(2), fine: "Só resgata quem já se afogou." }),
+    conde: criatura("Conde do Quiosque", "🍹", 5, 5, 5, {
+      text: "Ao entrar: destrua sua outra criatura mais fraca para invocar mais um Conde do Quiosque.",
+      onEnter: (g2) => {
+        const c = g2.mine().filter((x) => x.uid !== g2.self && x.id !== "conde").sort((x, y) => g2.atk(x) + x.hp - g2.atk(y) - y.hp)[0];
+        if (c) {
+          g2.destroy(c.uid);
+          g2.summon("conde");
+        }
+      },
+      fine: "O suco é de tomate. Não pergunte mais nada."
+    }),
     protetor: equipamento("Protetor Fator 5000", "🧴", 1, "+1/+2.", { fine: "Reaplicar a cada século.", atk: 1, hp: 2, ai: "equipar" }),
-    mare: magia("Maré Vermelha", "🌊", 3, "Cause 4 de dano a uma criatura.", { fine: "Bandeira vermelha. Mar também.", target: ["inimiga"], dmg: 4, ai: "remover", play: (g2) => g2.damage(g2.targets[0], 4) })
+    mare: magia("Maré Vermelha", "🌊", 4, "Cause 2 de dano a todos os inimigos. Recupere vida igual ao dano causado.", { fine: "Bandeira vermelha. Mar também.", dmg: 2, ai: "varrer", play: (g2) => g2.heal(g2.damageMany(g2.theirs().map((c) => c.uid), 2) + g2.damage(g2.foeHero, 2)) }),
+    hotel: campo("Hotel Barato", "🏨", 2, "Por 3 turnos: as criaturas inimigas têm -1 de ataque.", { ai: "campo", turns: 3, foeAtk: -1, fine: "Café da manhã incluso. O de ontem." }),
+    resort: campo("Resort de Luxo", "🏝️", 4, "Por 2 turnos: ao atacar, sua criatura morre, volta, ataca um inimigo aleatório e morre de novo.", { ai: "campo", turns: 2, resort: true, fine: "Pacote completo: morrer, voltar e morrer bronzeado." }),
+    coconut: equipamento("Coconut", "🥥", 1, "+1/+1. Ao morrer: passa para uma criatura aleatória da sua mão, que já entra com ele.", { atk: 1, hp: 1, ai: "equipar", fine: "Sempre cai na cabeça de alguém.", onDeath: (g2) => g2.passEquip() })
   };
 
   // src/data/cards/enemies/rodada5.js
   var todas2 = (g2, n) => g2.damageMany(g2.theirs().map((c) => c.uid), n);
   var rodada5 = {
     // Silverpawn
-    fa_ficha: criatura("Fã Invasor", "🎤", 0, 1, 1, { token: true, fine: "Subiu no palco. O segurança também é fã." }),
-    fagrade: criatura("Fã da Grade", "🤘", 1, 2, 1, { fine: "Acampou três luas para ver o show de costas." }),
-    ursopunk: criatura("Urso Punk", "🐻", 2, 2, 2, { fine: "Hiberna contra o sistema." }),
+    fa_ficha: criatura("Fã Invasor", "🎤", 0, 2, 2, { token: true, fine: "Subiu no palco. O segurança também é fã." }),
+    fagrade: criatura("Fã da Grade", "🤘", 1, 2, 1, { text: "Ao entrar: a próxima Pata de Metal causa +1 de dano.", onEnter: (g2) => {
+      g2.side.pawBonus++;
+    }, fine: "Acampou três luas para ver o show de costas." }),
+    ursopunk: criatura("Urso Punk", "🐻", 2, 2, 2, { text: "Ao entrar: ativa a Pata de Metal.", onEnter: (g2) => g2.paw(), fine: "Hiberna contra o sistema." }),
     polvo: criatura("Polvo Baterista", "🐙", 3, 2, 3, { text: "Ao entrar: cause 1 de dano a todas as criaturas inimigas.", fine: "Oito baquetas, nenhum ritmo.", onEnter: (g2) => todas2(g2, 1) }),
     baixista: criatura("Ex-Baixista", "🎸", 4, 4, 3, { kw: ["Investida"], fine: "Saiu da banda. Ninguém ouviu." }),
+    estrela_palco: criatura("Estrela do Palco", "🐼", 5, 4, 5, { text: "Ao entrar: a próxima Pata de Metal destrói a criatura que acertar.", fine: "Só faz bis se tiver bambu no camarim.", onEnter: (g2) => {
+      g2.side.pawKill = true;
+    } }),
+    luxo: magia("Luxo e Fama", "💎", 3, "Cause 1 de dano a todos os inimigos. A próxima Pata de Metal causa +1 de dano.", { ai: "sempre", fine: "Exigiu toalhas brancas e queijo sem buraco.", play: (g2) => {
+      todas2(g2, 1);
+      g2.damage(g2.foeHero, 1);
+      g2.side.pawBonus++;
+    } }),
+    moral: magia("Encher o Moral", "❤️", 3, "Recupere 5 de vida e ative a Pata de Metal.", { ai: "sempre", fine: "Elogio de mãe também conta.", play: (g2) => {
+      g2.heal(5);
+      g2.paw();
+    } }),
     distorcao: magia("Distorção", "📢", 4, "Cause 2 de dano a todas as criaturas inimigas.", { fine: "Três notas. As três erradas de propósito.", ai: "varrer", dmg: 2, play: (g2) => todas2(g2, 2) }),
     volume: campo("Volume no 11", "🎚️", 2, "Por 3 turnos: as criaturas do dono têm +1 de ataque.", { fine: "O botão ia até 10. Ele trouxe o próprio botão.", ai: "campo", turns: 3, atkBonus: () => 1 }),
     voz: equipamento("Voz na Sua Cabeça", "👻", 2, "Maldição: -1 de ataque. No início do turno do dono, a criatura sofre 1 de dano.", { fine: "É um urso. Ele tem opinião sobre tudo.", target: ["inimiga"], atk: -1, ai: "maldicao", onTick: (g2) => g2.damage(g2.self, 1) })
@@ -382,31 +487,90 @@
   var todas3 = (g2, n) => g2.damageMany(g2.theirs().map((c) => c.uid), n);
   var rodada6 = {
     // Medusa de Ressaca
-    cobrinha: criatura("Cobrinha Enjoada", "🐍", 1, 2, 1, { fine: "Caiu do cabelo. Não quer voltar." }),
-    convidado: criatura("Convidado de Pedra", "🗿", 2, 2, 4, { fine: "Foi o último a sair da festa. Ainda não saiu." }),
+    cobrinha: criatura("Cobrinha Enjoada", "🐍", 1, 3, 1, { fine: "Caiu do cabelo. Não quer voltar." }),
+    convidado: criatura("Convidado de Pedra", "🗿", 2, 1, 4, { text: "Cada criatura que atacar esta vira pedra.", onAttacked: (g2, who) => g2.petrify(who), fine: "Foi o último a sair da festa. Ainda não saiu." }),
     satiro: criatura("Sátiro da Saideira", "🍷", 3, 4, 3, { fine: "Esta é a última. Como as outras nove." }),
     gorgona: criatura("Irmã Górgona", "👩", 4, 4, 5, { fine: "Veio reclamar do barulho. Trouxe o próprio copo." }),
     ciclope: criatura("Ciclope Porteiro", "👁️", 5, 6, 6, { fine: "Confere seu nome na lista com o olho que tem." }),
-    olhar: magia("Olhar Atravessado", "👀", 3, "Cause 4 de dano a uma criatura.", { fine: "Você falou alto. Ela virou a cabeça bem devagar.", target: ["inimiga"], dmg: 4, ai: "remover", play: (g2) => g2.damage(g2.targets[0], 4) }),
+    olhar: magia("Olhar Atravessado", "👀", 3, "Cause 2 de dano a um inimigo aleatório e transforme-o em pedra.", { fine: "Você falou alto. Ela virou a cabeça bem devagar.", ai: "sempre", play: (g2) => {
+      const [t] = g2.sampleFoes(1);
+      g2.damage(t, 2);
+      g2.petrify(t);
+    } }),
+    minotauro_baladeiro: criatura("Minotauro Baladeiro", "🐂", 5, 5, 5, { text: "Ao entrar: destrua todas as criaturas inimigas que atacaram no turno anterior.", fine: "Lembra de todo mundo que pisou no casco dele.", onEnter: (g2) => g2.destroyMany(g2.theirs().filter((c) => c.attacked).map((c) => c.uid)) }),
+    perseus: criatura("Perseus???", "🛡️", 4, 3, 3, { text: "Ao entrar: cause 2 de dano a 3 inimigos aleatórios.", fine: "Até tu?", onEnter: (g2) => {
+      for (const t of g2.sampleFoes(3)) g2.damage(t, 2);
+    } }),
+    atena: criatura("Atena", "🦉", 0, 2, 2, { token: true, fine: "Deusa da sabedoria. Foi embora antes do karaokê." }),
+    saida_francesa: magia("Saída à Francesa", "🚪", 3, "Invoque uma Atena 2/2 e transforme um inimigo aleatório em pedra.", { ai: "sempre", fine: "Foi ao banheiro. Já está em outro reino.", play: (g2) => {
+      g2.summon("atena");
+      g2.petrify(g2.sampleFoes(1)[0]);
+    } }),
     dor: equipamento("Dor de Cabeça", "🤕", 2, "Maldição: -2 de ataque.", { fine: "Contagiosa, segundo quem não foi à festa.", target: ["inimiga"], atk: -2, ai: "maldicao" }),
     jarra: magia("Jarra d’Água", "🫗", 2, "Compre 2 cartas.", { fine: "Era para ter vindo antes do vinho.", ai: "comprar", play: (g2) => g2.draw(2) }),
     // Flautista Desafinado
     rato_fa: criatura("Rato Fã", "🐀", 0, 1, 1, { token: true, fine: "O único público que ficou até o fim." }),
-    rato_coral: criatura("Rato de Coral", "🐀", 1, 2, 1, { fine: "Segunda voz. Primeira dor de ouvido." }),
-    aldeao: criatura("Aldeão de Tampão", "🧑‍🌾", 2, 1, 4, { fine: "Paga para ele tocar. Longe." }),
-    alaude: criatura("Alaúde Rabugento", "🪕", 3, 3, 3, { fine: "Está afinado. O problema é a companhia." }),
-    bobo: criatura("Bobo da Corte", "🃏", 4, 4, 4, { kw: ["Investida"], fine: "Ri de tudo, menos do solo." }),
-    carroca: criatura("Carroça da Turnê", "🛒", 5, 4, 6, { fine: "Doze cidades. Expulso de catorze." }),
-    solo: magia("Solo Interminável", "🎼", 3, "Cause 2 de dano a todas as criaturas inimigas.", { fine: "Já dura três luas. Ele acaba de achar o tom.", ai: "varrer", dmg: 2, play: (g2) => todas3(g2, 2) }),
+    rato_coral: criatura("Rato de Coral", "🐀", 2, 2, 1, { text: "Ao entrar: invoque dois Ratinhos do Coro 0/1.", onEnter: (g2) => {
+      g2.summon("ratinho");
+      g2.summon("ratinho");
+    }, fine: "Segunda voz. Primeira dor de ouvido." }),
+    aldeao: criatura("Aldeão de Tampão", "🧑‍🌾", 2, 1, 4, { text: "Ao morrer: uma criatura inimiga aleatória passa para o seu lado até o fim do seu turno.", onDeath: (g2) => {
+      const c = g2.randomFoeCreature();
+      if (c) g2.lure(c);
+    }, fine: "Paga para ele tocar. Longe." }),
+    alaude: criatura("Tartaruga no Alaúde", "🐢", 3, 4, 5, { text: "Ao morrer: invoque uma Tartaruguinha Intrusa 2/2 para o oponente.", fine: "Não foi convidado, mas veio mesmo assim.", onDeath: (g2) => g2.foeSummon("tartaruguinha") }),
+    tartaruguinha: criatura("Tartaruguinha Intrusa", "🐢", 0, 2, 2, { token: true, fine: "Entrou pelos fundos. Levou dois dias." }),
+    ratinho: criatura("Ratinho do Coro", "🐁", 0, 0, 1, { token: true, text: "Ao morrer: cause 1 de dano a um inimigo aleatório.", fine: "Só mexe a boca. Quem canta é o de trás.", onDeath: (g2) => g2.damage(g2.randomFoe(), 1) }),
+    bobo: criatura("Bobo da Corte", "🃏", 5, 4, 4, { kw: ["Investida"], text: "Ao entrar: neste turno, tem +10 de ataque e não pode atacar heróis.", onEnter: (g2) => {
+      g2.temp(g2.self, 10);
+      g2.mine().find((c) => c.uid === g2.self).noHero = true;
+    }, fine: "Ri de tudo, menos do solo." }),
+    carroca: criatura("Carroça da Turnê", "🛒", 5, 4, 6, { text: "Ao morrer: invoque dois Vendedores de Ingressos.", onDeath: (g2) => {
+      g2.summon("vendedor");
+      g2.summon("vendedor");
+    }, fine: "Doze cidades. Expulso de catorze." }),
+    solo: magia("Solo Interminável", "🎼", 3, "Cause 2 de dano a todas as criaturas inimigas. Compre 1 carta.", { fine: "Já dura três luas. Ele acaba de achar o tom.", ai: "varrer", dmg: 2, play: (g2) => {
+      todas3(g2, 2);
+      g2.draw(1);
+    } }),
+    turne_mundial: magia("Turnê Mundial", "🌍", 3, "Daqui a 3 turnos seus, invoque uma Carroça da Turnê.", { ai: "sempre", fine: "Três reinos, um público. É o mesmo rato.", play: (g2) => g2.schedule("carroca", 3) }),
+    rato_nao_para: magia("É Rato que Não Para", "🐀", 3, "Embaralhe 3 cópias de Rato de Coral no seu baralho. Compre 1 carta.", { ai: "sempre", fine: "Você fecha a porta. Eles têm ensaio.", play: (g2) => {
+      g2.shuffleIn("rato_coral", 3);
+      g2.draw(1);
+    } }),
+    nota_desafinada: magia("Nota Desafinada", "🎵", 2, "Uma carta aleatória da mão do oponente volta para o baralho dele.", { ai: "sempre", needsFoeHand: true, fine: "Até a sua carta tapou os ouvidos.", play: (g2) => g2.foeHandToDeck() }),
+    nota_errada: magia("Fora do Tom", "🎶", 2, "Uma criatura inimiga volta para o baralho do dono. O oponente compra 1 carta.", { target: ["inimiga"], dmg: 99, ai: "remover", fine: "Era um dó. Deu dó.", play: (g2) => {
+      g2.toDeck(g2.targets[0]);
+      g2.foeDraw(1);
+    } }),
     bis_ninguem: campo("Bis que Ninguém Pediu", "🎺", 2, "Por 2 turnos: as criaturas do dono têm +1 de ataque.", { fine: 'A plateia pediu para parar. Ele ouviu "de novo".', ai: "campo", turns: 2, atkBonus: () => 1 }),
     vendedor: criatura("Vendedor de Ingressos", "🎟️", 2, 1, 3, { text: "Ao entrar: compre 1 carta.", fine: "Lotação esgotada. De gente, não de ingresso.", onEnter: (g2) => g2.draw(1) }),
     // Cavaleiro sem Cabeça
-    morcego_abobora: criatura("Morcego de Abóbora", "🦇", 1, 2, 1, { fine: "Metade fruta, metade susto." }),
-    escudeiro_assombrado: criatura("Escudeiro Assombrado", "🕯️", 2, 2, 2, { fine: "Procura a cabeça do patrão. Já trouxe quatro erradas." }),
-    cavalo_trevas: criatura("Cavalo das Trevas", "🐎", 3, 3, 2, { kw: ["Investida"], fine: "É ele quem sabe o caminho." }),
-    carruagem: criatura("Carruagem Fantasma", "🛞", 5, 5, 5, { kw: ["Atropelar"], fine: "Passa à meia-noite. Não para no ponto." }),
+    morcego_abobora: criatura("Morcego de Abóbora", "🦇", 1, 2, 1, { text: "Ao morrer: aumente seu estresse em 1.", onDeath: (g2) => g2.stress(1), fine: "Metade fruta, metade susto." }),
+    escudeiro_assombrado: criatura("Escudeiro Assombrado", "🕯️", 2, 2, 1, { text: "Ao morrer: compre 1 carta.", onDeath: (g2) => g2.draw(1), fine: "Procura a cabeça do patrão. Já trouxe quatro erradas." }),
+    cavalo_trevas: criatura("Cavalo das Trevas", "🐎", 3, 4, 1, { kw: ["Investida"], fine: "É ele quem sabe o caminho." }),
+    carruagem: criatura("Carruagem Fantasma", "🛞", 5, 5, 5, { kw: ["Atropelar"], text: "Ao morrer: invoque um Cavalinho das Sombras 2/1 com Investida.", onDeath: (g2) => g2.summon("cavalinho"), fine: "Passa à meia-noite. Não para no ponto." }),
     abobora: criatura("Abóbora Explosiva", "🎃", 2, 1, 1, { text: "Ao morrer: cause 2 de dano a um inimigo aleatório.", fine: "O sorriso é de quem sabe.", onDeath: (g2) => g2.damage(g2.randomFoe(), 2) }),
-    machado: magia("Machado Voador", "🪓", 3, "Cause 4 de dano a uma criatura.", { fine: "Ele mira pelo barulho.", target: ["inimiga"], dmg: 4, ai: "remover", play: (g2) => g2.damage(g2.targets[0], 4) }),
+    cavalinho: criatura("Cavalinho das Sombras", "🐴", 0, 2, 1, { token: true, kw: ["Investida"], fine: "Ainda usa rodinhas." }),
+    aldeao_furioso: criatura("Aldeão Furioso", "🔥", 0, 2, 4, { token: true, fine: "Trouxe a forquilha. Esqueceu o motivo." }),
+    tochas: magia("Tochas e Forquilhas", "🔥", 4, "Invoque um Aldeão Furioso 2/4. Cause 1 de dano a todos os inimigos. Reduza seu estresse em 1.", { ai: "sempre", fine: "Reunião de bairro, versão completa.", play: (g2) => {
+      g2.summon("aldeao_furioso");
+      todas3(g2, 1);
+      g2.damage(g2.foeHero, 1);
+      g2.stress(-1);
+    } }),
+    de_novo_nao: magia("De Novo Não", "🤦", 3, "Compre 2 cartas. Aumente seu estresse em 1.", { ai: "comprar", fine: "É a terceira cabeça só esta semana.", play: (g2) => {
+      g2.draw(2);
+      g2.stress(1);
+    } }),
+    pe_de_pano: magia("Pé de Pano", "🐎", 7, "Invoque três Cavalos das Trevas 4/1 com Investida.", { ai: "invocar", needsSpace: true, fine: "Costurado à mão. A mão era de outro.", play: (g2) => {
+      for (let i = 0; i < 3; i++) g2.summon("cavalo_trevas");
+    } }),
+    machado: magia("Machado Voador", "🪓", 3, "Cause 3 de dano a uma criatura. Se ela morrer, esta carta volta para a sua mão no fim do turno.", { fine: "Ele mira pelo barulho.", target: ["inimiga"], dmg: 3, ai: "remover", play: (g2) => {
+      const c = g2.theirs().find((x) => x.uid === g2.targets[0]);
+      g2.damage(g2.targets[0], 3);
+      if (c?.hp <= 0) g2.side.returning.push(g2.card);
+    } }),
     cabeca: equipamento("Cabeça Emprestada", "💀", 1, "+2/+1.", { fine: "Um número menor. Serve por hoje.", atk: 2, hp: 1, ai: "equipar" }),
     cartaz: campo("Cartaz de Procura-se", "📜", 2, "Por 3 turnos: na primeira vez em cada turno que uma criatura sua morre, compre 1 carta.", { fine: "Cabeça perdida. Responde pelo próprio nome.", ai: "campo", turns: 3, onAllyDeath: (g2) => {
       if (!g2.side.turn.cartaz) {
@@ -424,35 +588,79 @@
       const c = g2.mine().filter((x) => x.uid !== g2.self).sort((x, y) => g2.atk(y) - g2.atk(x))[0];
       if (c) g2.buff(c.uid, 1, 1);
     } }),
-    pintor: criatura("Pintor da Corte", "🎨", 3, 2, 4, { text: "Ao entrar: compre 1 carta.", fine: "Aprendeu cedo a não pintar o que vê.", onEnter: (g2) => g2.draw(1) }),
+    pintor: criatura("Pintor da Corte", "🎨", 3, 2, 4, { text: "Ao entrar: compre 2 cartas.", fine: "Aprendeu cedo a não pintar o que vê.", onEnter: (g2) => g2.draw(2) }),
     cavalo_escovado: criatura("Cavalo Escovado", "🐎", 3, 4, 2, { kw: ["Investida"], fine: "Cem escovadas por dia. Ele conta." }),
-    irmao_feio: criatura("Irmão Menos Bonito", "🛡️", 4, 4, 5, { fine: "Fez todas as missões. Não saiu em nenhum quadro." }),
-    estatua: criatura("Estátua de Si Mesmo", "🗿", 5, 5, 7, { fine: "Encomendada por ele. Inaugurada por ele. Aplaudida por ele." }),
+    irmao_feio: criatura("Irmão Menos Bonito", "🛡️", 4, 4, 5, { text: "Ao entrar: cause 2 de dano a uma criatura. Se ela morrer, compre 1 carta.", target: ["inimiga"], onEnter: (g2) => {
+      const c = g2.theirs().find((x) => x.uid === g2.targets[0]);
+      if (!c) return;
+      g2.damage(c.uid, 2);
+      if (c.hp <= 0) g2.draw(1);
+    }, fine: "Fez todas as missões. Não saiu em nenhum quadro." }),
+    estatua: criatura("Estátua de Si Mesmo", "🗿", 5, 5, 7, { text: "Ao morrer: invoque uma Estátua Feia 0/7.", onDeath: (g2) => g2.summon("estatua_feia"), fine: "Encomendada por ele. Inaugurada por ele. Aplaudida por ele." }),
+    estatua_feia: criatura("Estátua Feia", "🗿", 0, 0, 7, { token: true, fine: "O escultor cobrava por hora. Acabou a verba." }),
+    espelho_meu: criatura("Espelho Meu", "🪞", 3, 0, 5, { text: "Ao entrar: se o seu herói não sofreu dano no turno anterior, recebe +3 de ataque.", fine: "Existe alguém mais belo? Ele pediu para pensar.", onEnter: (g2) => {
+      if (!g2.side.lastHurt) g2.buff(g2.self, 3, 0);
+    } }),
+    irma_bela: criatura("Irmã Bela", "👸", 6, 2, 5, { text: "Ao entrar: invoque um Irmão Menos Bonito do seu baralho.", fine: "Ficou com o nariz da família. O irmão, com o resto.", onEnter: (g2) => g2.summonFromDeck("irmao_feio") }),
+    sacerdote: criatura("Sacerdote Envergonhado", "🙈", 2, 3, 5, { selfDamage: 3, text: "Ao entrar: cause 3 de dano ao seu herói.", fine: "Benzeu o espelho. Depois pediu perdão.", onEnter: (g2) => g2.damage(g2.hero, 3) }),
+    adoram: magia("Eles Me Adoram", "🛡️", 2, "Seu herói ganha um escudo, que anula o próximo dano.", { fine: "Só que não.", ai: "sempre", play: (g2) => {
+      g2.side.shield++;
+    } }),
     pose: magia("Pose Heroica", "💪", 2, "Suas criaturas recebem +1 de ataque neste turno.", { fine: "Queixo para cima. O vento é contratado.", ai: "grito", play: (g2) => g2.mine().forEach((c) => g2.temp(c.uid, 1)) }),
     jogada_cabelo: magia("Jogada de Cabelo", "💇", 3, "Cause 2 de dano a todas as criaturas inimigas.", { fine: "Em câmera lenta, segundo as vítimas.", ai: "varrer", dmg: 2, play: (g2) => g2.damageMany(g2.theirs().map((c) => c.uid), 2) }),
     autobiografia: magia("Autobiografia em Três Volumes", "📚", 3, "Compre 2 cartas.", { fine: "O primeiro volume é só o prefácio.", ai: "comprar", play: (g2) => g2.draw(2) }),
     // Feiticeira Indecisa
-    vassoura: criatura("Vassoura Perdida", "🧹", 1, 1, 1, { fine: "Ela pediu norte. Depois sul. Depois um lanche." }),
-    gato_discorda: criatura("Gato que Discorda", "🐈", 2, 1, 3, { fine: "Escolha o que escolher, ele preferia o outro." }),
+    vassoura: criatura("Vassoura Perdida", "🧹", 1, 1, 1, { text: "Ao entrar: coloque uma magia aleatória na mão.", onEnter: (g2) => g2.giveFeitico(), fine: "Ela pediu norte. Depois sul. Depois um lanche." }),
+    gato_discorda: criatura("Gato que Discorda", "🐈", 2, 1, 3, { text: "Ao morrer: anula a próxima magia do oponente.", onDeath: (g2) => g2.nullNext(), fine: "Escolha o que escolher, ele preferia o outro." }),
     aprendiz_confusa: criatura("Aprendiz Confusa", "📓", 2, 1, 4, { text: "Quando você lança uma magia, recebe +1 de ataque.", fine: "Anotou tudo. Inclusive as sete correções.", onSpell: (g2) => g2.buff(g2.self, 1, 0) }),
     coruja: criatura("Coruja Vira-Casaca", "🦉", 3, 2, 3, { kw: ["Esquivo"], text: "Ao entrar: compre 1 carta.", fine: "Vira a cabeça e, junto, a opinião.", onEnter: (g2) => g2.draw(1) }),
-    caldeirao: criatura("Caldeirão Andante", "🫕", 4, 3, 4, { fine: "Sopa ou veneno? Decide no caminho." }),
-    golem_rascunho: criatura("Golem de Rascunho", "📝", 5, 4, 5, { fine: "Versão final_2_agora_vai." }),
+    caldeirao: criatura("Caldeirão Andante", "🫕", 4, 3, 4, { text: "Ao entrar: coloque na mão uma criatura aleatória de qualquer lugar.", onEnter: (g2) => g2.giveCreature(), fine: "Sopa ou veneno? Decide no caminho." }),
+    golem_rascunho: criatura("Golem de Rascunho", "📝", 5, 4, 5, { text: "Ao entrar: coloque 2 magias aleatórias na mão.", onEnter: (g2) => {
+      g2.giveFeitico();
+      g2.giveFeitico();
+    }, fine: "Versão final_2_agora_vai." }),
+    mago_relogio: criatura("Mago do Relógio", "⏱️", 2, 1, 1, { text: "Ao entrar: jogue uma moeda. Cara: destrua uma criatura inimiga aleatória. Coroa: destrua esta.", fine: "Tem hora marcada. Só não sabe com quem.", onEnter: (g2) => {
+      if (g2.chance()) {
+        g2.announce("Cara!");
+        g2.destroy(g2.randomFoeCreature());
+      } else {
+        g2.announce("Coroa!");
+        g2.destroy(g2.self);
+      }
+    } }),
+    melhor_maga: magia("A Melhor Maga de Todas", "🏆", 2, "Lance uma magia aleatória.", { fine: "Segundo pesquisa feita por ela, com ela.", ai: "sempre", play: (g2) => g2.castRandom() }),
+    isekai_magia: magia("ISEKAI", "🚚", 2, "Invoque um Herói Atropelado 3/3.", { fine: "Um caminhão, um clarão e nenhum seguro.", ai: "invocar", needsSpace: true, play: (g2) => g2.summon("isekai") }),
+    escola_magia: magia("Escola de Magia", "🏰", 4, "Lance 3 magias aleatórias.", { fine: "Três aulas. Nenhuma presença.", ai: "sempre", play: (g2) => {
+      for (let i = 0; i < 3; i++) g2.castRandom();
+    } }),
+    quem_quer: campo("Quem Quer Feitiço?", "🎤", 3, "Por 3 turnos: no início do turno do dono, cada herói recebe uma magia aleatória na mão.", { fine: "Aviãozinho de pergaminho para a plateia.", ai: "campo", turns: 3, onStart: (g2) => {
+      g2.giveFeitico();
+      g2.foeGiveFeitico();
+    } }),
     cara_coroa: magia("Cara ou Coroa", "🪙", 2, "Sorteie: 3 de dano a uma criatura inimiga aleatória ou 2 ao herói inimigo.", { fine: "Melhor de três. De cinco. De sete.", ai: "sempre", play: (g2) => {
       const l = g2.theirs();
       if (l.length && g2.chance()) g2.damage(g2.randomFoeCreature(), 3);
       else g2.damage(g2.foeHero, 2);
     } }),
-    mais_uma: magia("Mais uma, Vai", "✨", 2, "Lance uma magia aleatória de qualquer classe em um alvo aleatório.", { fine: "A última foi só para testar a varinha.", ai: "sempre", play: (g2) => g2.castRandom() }),
+    mais_uma: magia("Mais uma, Vai", "✨", 2, "Lance uma magia aleatória em um alvo aleatório.", { fine: "A última foi só para testar a varinha.", ai: "sempre", play: (g2) => g2.castRandom() }),
     livro_sem: magia("Livro Sem Marcador", "📖", 3, "Compre 2 cartas.", { fine: "Já leu a página 12 quarenta vezes.", ai: "comprar", play: (g2) => g2.draw(2) }),
     // Arqueira Míope
     falcao: criatura("Falcão-Guia", "🦅", 1, 1, 1, { kw: ["Esquivo"], fine: 'Um pio é esquerda. Dois é "abaixa!".' }),
     catador: criatura("Catador de Flechas", "🧺", 2, 1, 3, { text: "Ao entrar: compre 1 carta.", fine: "Acha flecha em árvore, em vaca e em si mesmo.", onEnter: (g2) => g2.draw(1) }),
     alvo_palha: criatura("Alvo de Palha", "🎯", 2, 0, 6, { fine: "Vinte anos de serviço. Nenhum arranhão." }),
-    elfo_pe: criatura("Elfo Flechado no Pé", "🧝", 3, 3, 3, { fine: "Era aventureiro também. Aí veio o treino com ela." }),
-    cervo: criatura("Cervo Assustado", "🦌", 3, 2, 3, { kw: ["Investida"], fine: "Corre para o lado dela, o único lugar seguro." }),
+    elfo_pe: criatura("Elfo Flechado no Pé", "🧝", 3, 3, 3, { arrows: 1, text: "Em campo: a Arqueira atira 1 flecha a mais por turno.", fine: "Era aventureiro também. Aí veio o treino com ela." }),
+    cervo: criatura("Cervo Assustado", "🦌", 3, 2, 5, { kw: ["Investida"], fine: "Corre para o lado dela, o único lugar seguro." }),
     centauro: criatura("Centauro Instrutor", "🐎", 4, 2, 5, { arrows: 1, text: "Em campo: a Arqueira atira 1 flecha a mais por turno.", fine: 'Já desistiu do alvo. Agora ensina a gritar "cuidado".' }),
-    urso_flechas: criatura("Urso Cheio de Flechas", "🐻", 5, 4, 5, { fine: "Nenhuma era para ele." }),
+    urso_flechas: criatura("Urso Cheio de Flechas", "🐻", 5, 4, 5, { text: "Ao morrer: ative Atira Primeiro.", onDeath: (g2) => g2.volley(), fine: "Nenhuma era para ele." }),
+    elfo_charmoso: criatura("Elfo Charmoso", "😉", 2, 2, 2, { text: "Ao entrar: dispare 2 flechas de 2 de dano em inimigos aleatórios.", fine: "Errou o alvo. Acertou o coração.", onEnter: (g2) => g2.shoot(2, 2) }),
+    golem_flechas: criatura("Golem Cheio de Flechas", "🗿", 20, 6, 7, { saving: (side) => side.arrows, text: "Custa 1 a menos para cada flecha que você disparou nesta luta.", fine: "Ninguém mirou nele. Por isso mesmo." }),
+    competicao: campo("Competição de Tiro", "🏆", 2, "Por 3 turnos: na primeira vez em cada turno que uma flecha das suas passivas mata uma criatura, compre 1 carta.", { fine: "O prêmio é um par de óculos. Ninguém contou a ela.", ai: "campo", turns: 3, onPassiveKill: (g2) => {
+      if (!g2.side.turn.competicao) {
+        g2.side.turn.competicao = true;
+        g2.draw(1);
+      }
+    } }),
+    oculos_grau: campo("Óculos de Grau", "👓", 3, "Por 2 turnos: Atira Primeiro dispara uma só flecha, de 3 de dano, em um alvo aleatório. Cada flecha extra soma 1 de dano.", { fine: "Então aquilo nunca foi uma árvore.", ai: "campo", turns: 2, aim: true }),
     chuva_mira: magia("Chuva sem Mira", "🌧️", 3, "Dispare 4 flechas de 1 de dano em inimigos aleatórios.", { fine: "Se atirar bastante, uma delas chama de acerto.", ai: "sempre", play: (g2) => g2.shoot(4) }),
     aljava: magia("Aljava Nova", "🪶", 2, "Compre 2 cartas.", { fine: "Veio com manual. Letra miúda demais.", ai: "comprar", play: (g2) => g2.draw(2) })
   };
@@ -539,25 +747,27 @@
       mission: "Dedetizar o porão da taverna",
       client: '★★☆☆☆ "O último herói virou síndico."',
       tip: "Enche a mesa de ratos fracos.",
-      deck: { rato: 5, ratazana: 3, guardarato: 2, ninhada: 2 }
+      deck: { rato: 3, rato_ficha: 2, ratazana: 3, guardarato: 2, ninhada: 2 }
     },
     lobo: {
       round: 1,
       name: "Lobo Solitário",
       icon: "🐺",
       hp: 12,
+      passive: "sozinho",
       mission: "Buscar o lobo que late no condomínio",
       tip: "Bate forte e aguenta pouco.",
-      deck: { filhote: 4, lobocinza: 4, loboveloz: 2, uivo: 2 }
+      deck: { filhote: 3, lobocinza: 3, lobo_bolsa: 2, loboveloz: 2, uivo: 2 }
     },
     slime: {
       round: 1,
       name: "Slime de Esgoto",
       icon: "🟢",
       hp: 12,
+      passive: "divisao",
       mission: "Desentupir o esgoto real",
       tip: "Cria muros. Atropelar e Esquivo ajudam.",
-      deck: { gosminha: 7, slimemedio: 3, slimegordo: 2 }
+      deck: { gosminha: 3, gelatina: 3, slimemedio: 3, slime_fominha: 1, slimegordo: 2 }
     }
   };
 
@@ -568,27 +778,30 @@
       name: "Bando de Goblins",
       icon: "👺",
       hp: 17,
+      passive: "quintaserie",
       mission: "Cobrar a dívida dos goblins",
       tip: "Ladrões Esquivos ignoram sua mesa.",
-      deck: { batedor: 4, ladrao: 4, dinamite: 3, chefegoblin: 2, faca: 2 }
+      deck: { batedor: 3, ladrao: 3, goblin_ko: 2, dinamite: 3, chefegoblin: 2, faca: 2 }
     },
     esqueletos: {
       round: 2,
       name: "Esqueletos do Cemitério",
       icon: "💀",
       hp: 16,
+      passive: "ossoduro",
       mission: "Encerrar a festa no cemitério",
       tip: "Sacrificam os fracos para trazer cavaleiros.",
-      deck: { esqueleto: 5, arqueiro: 4, ossudo: 3, reerguer: 3 }
+      deck: { esqueleto: 3, arqueiro: 3, carregadores: 1, ossudo: 3, reerguer: 3, mexer_esqueleto: 2 }
     },
     cogumelo: {
       round: 2,
       name: "Cogumelo Tóxico",
       icon: "🍄",
       hp: 18,
+      passive: "oportunista",
       mission: "Vistoriar a horta suspeita",
       tip: "Enfraquece suas criaturas aos poucos.",
-      deck: { esporo: 5, cogumelao: 4, mofo: 3, nuvem: 3 }
+      deck: { esporo: 3, cogumelo_caverna: 2, cogumelao: 3, cogumelo_prado: 1, mofo: 3, nuvem: 3 }
     }
   };
 
@@ -602,7 +815,7 @@
       mission: "Entregar a intimação à bruxa",
       tip: "Usa muitas magias. Seja rápido.",
       passive: "bruxa",
-      deck: { sapo: 5, corvo: 4, golemlama: 3, raio: 4, virousapo: 2 }
+      deck: { sapo: 3, gato_preto: 2, corvo: 3, golemlama: 3, raio: 3, pessoa_amada: 1, virousapo: 2, maldicao_bruxa: 1 }
     },
     troll: {
       round: 3,
@@ -612,7 +825,7 @@
       mission: "Renegociar o pedágio da ponte",
       tip: "Limpe a mesa dele para impedir a cura.",
       passive: "troll",
-      deck: { cabra: 5, trollzinho: 4, trollpai: 4, pedregulho: 3, pedagio: 2 }
+      deck: { cabra: 3, trollzinho: 2, troll_demolidor: 2, ciclope_confuso: 2, trollpai: 2, pedregulho: 3, pedagio: 2, rebanho: 2 }
     },
     alfa: {
       round: 3,
@@ -622,7 +835,7 @@
       mission: "Multar a matilha sem coleira",
       tip: "Ataca no turno em que joga. Mantenha defesa.",
       passive: "alfa",
-      deck: { filhote: 5, lobocinza: 5, rastreador: 3, loboalfa: 3, uivo: 2 }
+      deck: { filhote_alfa: 3, lobocinza: 3, rastreador: 3, loba_alfa: 2, loboalfa: 3, uivo: 2, pretreino: 2 }
     }
   };
 
@@ -636,7 +849,7 @@
       mission: "Abrir o baú. É só abrir o baú.",
       tip: "Copia sua primeira criatura de cada turno.",
       passive: "mimico",
-      deck: { baujr: 5, cadeira: 4, portafalsa: 3, armario: 3, tapete: 3, liquidacao: 3 }
+      deck: { baujr: 3, cadeira: 2, portafalsa: 3, slime_acido: 2, armario: 3, loot: 2, tapete: 3, liquidacao: 3 }
     },
     disco: {
       round: 4,
@@ -646,7 +859,7 @@
       mission: "Devolver as vacas ao chão",
       tip: "Leva sua criatura mais forte a cada 3 turnos.",
       passive: "disco",
-      deck: { homenzinho: 5, vaca: 4, sonda: 4, androide: 3, trator: 3, circulo: 2 }
+      deck: { homenzinho: 3, vaca: 3, sonda: 3, androide: 3, mascarado: 1, trator: 3, laser: 2, circulo: 3 }
     },
     vampiro: {
       round: 4,
@@ -656,7 +869,7 @@
       mission: "Tirar o vampiro da praia antes do verão",
       tip: "Se cura ao ferir você. Mantenha a mesa cheia.",
       passive: "vampiro",
-      deck: { morcego: 5, banhista: 5, salvavidas: 4, conde: 2, protetor: 3, mare: 2 }
+      deck: { morcego: 3, banhista: 3, salvavidas: 3, conde: 2, protetor: 3, coconut: 1, mare: 2, hotel: 2, resort: 2 }
     }
   };
 
@@ -670,7 +883,7 @@
       mission: "Pedir para o urso abaixar o som",
       tip: "A pata de metal bate todo turno. Com metade da vida, ele chama a plateia.",
       passive: "silverpawn",
-      deck: { fagrade: 5, ursopunk: 5, polvo: 4, baixista: 3, distorcao: 3, volume: 2, voz: 2 }
+      deck: { fagrade: 3, ursopunk: 3, polvo: 3, baixista: 3, estrela_palco: 2, luxo: 2, moral: 1, distorcao: 3, volume: 2, voz: 2 }
     }
   };
 
@@ -684,7 +897,7 @@
       mission: "Pedir silêncio na festa da Medusa",
       tip: "Quando ela tira os óculos, atacar custa caro.",
       passives: ["medusa", "cobras"],
-      deck: { cobrinha: 6, convidado: 5, satiro: 4, gorgona: 3, ciclope: 3, olhar: 3, dor: 3, jarra: 3 }
+      deck: { cobrinha: 3, convidado: 3, satiro: 3, gorgona: 3, perseus: 3, minotauro_baladeiro: 1, ciclope: 3, olhar: 3, saida_francesa: 2, dor: 3, jarra: 3 }
     },
     flautista: {
       round: 6,
@@ -694,7 +907,7 @@
       mission: "Comprar a flauta. Qualquer preço.",
       tip: "Ele leva sua criatura mais fraca. Deixe uma isca.",
       passives: ["flautista", "praga"],
-      deck: { rato_coral: 6, aldeao: 5, alaude: 4, bobo: 3, carroca: 3, solo: 3, bis_ninguem: 3, vendedor: 3 }
+      deck: { rato_coral: 3, aldeao: 3, alaude: 3, bobo: 3, carroca: 3, solo: 3, turne_mundial: 2, rato_nao_para: 2, nota_desafinada: 1, nota_errada: 1, bis_ninguem: 3, vendedor: 3 }
     },
     semcabeca: {
       round: 6,
@@ -704,7 +917,7 @@
       mission: "Devolver uma cabeça perdida",
       tip: "Cada morte o irrita. Escolha quem matar e ataque o herói.",
       passives: ["semcabeca", "pavio"],
-      deck: { morcego_abobora: 6, escudeiro_assombrado: 5, cavalo_trevas: 4, carruagem: 3, abobora: 3, machado: 3, cabeca: 3, cartaz: 3 }
+      deck: { morcego_abobora: 3, escudeiro_assombrado: 3, cavalo_trevas: 3, carruagem: 3, abobora: 3, machado: 3, de_novo_nao: 2, tochas: 3, pe_de_pano: 1, cabeca: 3, cartaz: 3 }
     }
   };
 
@@ -718,7 +931,7 @@
       mission: "Elogiar o paladino até ele ir embora",
       tip: "Ele não suporta ser ignorado. Acerte-o todo turno.",
       passives: ["brilho", "olhempramim"],
-      deck: { escudeiro_espelho: 5, cabeleireiro: 5, pintor: 4, cavalo_escovado: 4, irmao_feio: 4, estatua: 3, pose: 3, jogada_cabelo: 3, autobiografia: 3 }
+      deck: { escudeiro_espelho: 3, cabeleireiro: 3, sacerdote: 2, pintor: 3, cavalo_escovado: 3, espelho_meu: 2, irmao_feio: 3, estatua: 3, irma_bela: 1, adoram: 2, pose: 3, jogada_cabelo: 3, autobiografia: 3 }
     },
     feiticeira: {
       round: 7,
@@ -728,7 +941,7 @@
       mission: "Ajudar a feiticeira a escolher uma varinha",
       tip: "Com metade da vida, ela dobra as magias. Prepare o golpe final.",
       passives: ["qualera", "asduas"],
-      deck: { vassoura: 5, gato_discorda: 5, aprendiz_confusa: 4, coruja: 4, caldeirao: 4, golem_rascunho: 3, cara_coroa: 3, mais_uma: 3, livro_sem: 3 }
+      deck: { vassoura: 3, gato_discorda: 3, aprendiz_confusa: 3, mago_relogio: 2, coruja: 3, caldeirao: 3, golem_rascunho: 3, cara_coroa: 3, mais_uma: 2, melhor_maga: 2, isekai_magia: 2, quem_quer: 1, escola_magia: 1, livro_sem: 3 }
     },
     arqueira: {
       round: 7,
@@ -738,7 +951,7 @@
       mission: "Encontrar os óculos da arqueira",
       tip: "Criaturas com bastante vida aguentam as flechas.",
       passives: ["atira", "acertei"],
-      deck: { falcao: 5, catador: 4, alvo_palha: 4, elfo_pe: 5, cervo: 4, centauro: 3, urso_flechas: 3, chuva_mira: 3, aljava: 3 }
+      deck: { falcao: 3, catador: 3, alvo_palha: 2, elfo_charmoso: 3, elfo_pe: 3, cervo: 3, centauro: 3, urso_flechas: 3, golem_flechas: 1, competicao: 3, oculos_grau: 1, chuva_mira: 3, aljava: 3 }
     }
   };
 
@@ -853,6 +1066,24 @@
         }
       }
     },
+    sozinho: { name: "Sozinho Me Deito, Sem Chifres Me Levanto", icon: "🐺", text: "No início do turno dele, se ele tiver só uma criatura em campo, ela ganha +1 de vida.", onTurnStart: (g2) => {
+      const l = g2.mine();
+      if (l.length === 1) g2.buff(l[0].uid, 0, 1);
+    } },
+    divisao: { name: "Divisão Celular", icon: "🫧", text: "A cada 3 criaturas que morrem, dos dois lados, ele invoca uma Gosmícula 0/1.", conta: (side) => `${side.tally % 3}/3`, onAnyDeath: (g2) => {
+      if (++g2.side.tally % 3 === 0) g2.summon("gosmicula");
+    } },
+    quintaserie: { name: "Quinta Série", icon: "👺", text: "A cada 5 goblins que entram do lado dele, todos os goblins dele em campo recebem +1/+1.", conta: (side) => `${side.tally % 5}/5`, onJoin: (g2, c) => {
+      if (g2.def(c).tribe !== "goblin" || ++g2.side.tally % 5) return;
+      g2.announce("Quinta Série!");
+      for (const x of g2.mine()) if (g2.def(x).tribe === "goblin") g2.buff(x.uid, 1, 1);
+    } },
+    ossoduro: { name: "Osso Duro de Roer", icon: "☠️", text: "A cada 3 turnos dele, recebe um Cavaleiro Ossudo na mão.", conta: (side) => `${side.turns % 3}/3`, onTurnStart: (g2) => {
+      if (g2.side.turns % 3 === 0) g2.give("ossudo");
+    } },
+    oportunista: { name: "Fungo Oportunista", icon: "🦠", text: "Quando uma criatura sua perde ataque por uma maldição dele, ele compra 1 carta.", onWeaken: (g2) => {
+      if (g2.side.deck.length) g2.draw(1);
+    } },
     bruxa: { name: "Praga", icon: "🤢", text: "No fim do turno, se jogou uma magia, causa 1 de dano a você.", onTurnEnd: (g2) => {
       if (g2.side.spellsPlayed > 0) g2.damage(g2.foeHero, 1);
     } },
@@ -876,7 +1107,7 @@
     silverpawn: {
       name: "Pata de Metal",
       icon: "🦾",
-      text: "No fim do turno dele, causa 1 de dano à sua criatura com mais vida, ou a você se a sua mesa estiver vazia. Bis: uma vez por luta, com metade da vida ou menos, ele chama dois Fãs Invasores 1/1.",
+      text: "No fim do turno dele, causa 1 de dano à sua criatura com mais vida, ou a você se a sua mesa estiver vazia. Bis: uma vez por luta, com metade da vida ou menos, ele chama dois Fãs Invasores 2/2.",
       onTurnStart: (g2) => {
         if (g2.side.encore || g2.side.hp > g2.side.maxHp / 2) return;
         g2.side.encore = true;
@@ -884,11 +1115,9 @@
         g2.summon("fa_ficha");
         g2.summon("fa_ficha");
       },
-      onTurnEnd: (g2) => {
-        const alvo2 = g2.theirs().sort((x, y) => y.hp - x.hp)[0], alvoId = alvo2 ? alvo2.uid : g2.foeHero;
-        g2.show("paw", { target: alvoId });
-        g2.damage(alvoId, 1);
-      }
+      paw: true,
+      conta: (side) => (side.pawBonus ? `+${side.pawBonus}` : "") + (side.pawKill ? "☠" : ""),
+      onTurnEnd: (g2) => g2.paw()
     },
     // Medusa: olhar ligado (side.glare) vale durante o turno seguinte do jogador.
     medusa: {
@@ -929,10 +1158,10 @@
     praga: { name: "Praga de Ratos", icon: "🐀", text: "No fim do turno dele, se tiver menos de 2 criaturas, invoca um Rato Fã 1/1.", onTurnEnd: (g2) => {
       if (g2.mine().length < 2) g2.summon("rato_fa");
     } },
-    semcabeca: { name: "Sem Pé nem Cabeça", icon: "🎃", text: "A primeira criatura dele que morre em cada turno volta para a mão dele.", onDeath: (g2) => {
-      if (!g2.side.turn.semcabeca && g2.inDiscard()) {
+    semcabeca: { name: "Sem Pé nem Cabeça", icon: "🎃", text: "Quando a primeira criatura dele morre em cada turno, a próxima que entrar do lado dele ganha +2 de vida.", conta: (side) => side.nextHp ? `+${side.nextHp}` : "", onDeath: (g2) => {
+      if (!g2.side.turn.semcabeca) {
         g2.side.turn.semcabeca = true;
-        g2.recall();
+        g2.side.nextHp += 2;
       }
     } },
     // Rodada 7
@@ -945,28 +1174,33 @@
         g2.damage(g2.foeHero, 3);
       }
     } },
-    qualera: { name: "Qual Era Mesmo?", icon: "🎩", text: "A partir do segundo turno dela, lança de graça uma magia aleatória de qualquer classe por turno, em um alvo aleatório.", onTurnStart: (g2) => {
+    qualera: { name: "Qual Era Mesmo?", icon: "🎩", text: "A partir do segundo turno dela, lança de graça uma magia aleatória do jogo inteiro por turno, em um alvo aleatório.", onTurnStart: (g2) => {
       if (g2.side.turns > 1) g2.castRandom();
     } },
     asduas: { name: "Na Dúvida, as Duas", icon: "🪄", text: "Com metade da vida ou menos, lança duas magias por turno.", onTurnStart: (g2) => {
       if (g2.side.hp <= g2.side.maxHp / 2) g2.castRandom();
     } },
-    atira: { name: "Atira Primeiro", icon: "🏹", text: "A partir do segundo turno dela, dispara 3 flechas de 1 de dano por turno em alvos aleatórios entre você e suas criaturas.", onTurnStart: (g2) => {
-      if (g2.side.turns > 1) g2.shoot(3 + g2.mine().reduce((n, c) => n + (g2.def(c).arrows || 0), 0));
-    } },
+    atira: {
+      name: "Atira Primeiro",
+      icon: "🏹",
+      text: "A partir do segundo turno dela, dispara 3 flechas de 1 de dano por turno em alvos aleatórios entre você e suas criaturas.",
+      onTurnStart: (g2) => {
+        if (g2.side.turns > 1) g2.volley();
+      },
+      // a rajada: também é ativada pelo Urso Cheio de Flechas; com os Óculos de Grau, vira uma flecha só, com o dano de todas
+      volley: (g2) => {
+        const n = 3 + g2.mine().reduce((t, c) => t + (g2.def(c).arrows || 0), 0), mira2 = g2.side.field && g2.def(g2.side.field).aim;
+        if (mira2) g2.shoot(1, n, { passiva: true });
+        else g2.shoot(n, 1, { passiva: true });
+      }
+    },
     acertei: { name: "Acertei?", icon: "🎯", text: "Na primeira vez em cada turno que uma flecha mata uma criatura, dispara outra de 3 de dano em um alvo aleatório.", onArrowKill: (g2) => {
       if (g2.side.turn.acertei) return;
       g2.side.turn.acertei = true;
       g2.announce("Acertei?");
-      g2.shoot(1, 3);
+      g2.shoot(1, 3, { passiva: true });
     } },
-    pavio: { name: "Pavio Curto", icon: "😤", text: "Cada criatura dele que morre dá 1 de estresse. Com 4, ele perde a cabeça: causa 2 de dano a todas as suas criaturas e volta a zero.", stressMax: 4, onDeath: (g2) => {
-      g2.side.stress++;
-      if (g2.side.stress < 4) return g2.show("stress");
-      g2.side.stress = 0;
-      g2.show("boom");
-      g2.damageMany(g2.theirs().map((c) => c.uid), 2);
-    } }
+    pavio: { name: "Pavio Curto", icon: "😤", text: "Cada criatura dele que morre dá 1 de estresse. Com 4, ele perde a cabeça: causa 2 de dano a todas as suas criaturas e volta a zero.", stressMax: 4, onDeath: (g2) => g2.stress(1) }
   };
 
   // src/data/passives/index.js
@@ -1035,17 +1269,19 @@
     const eq = c.equip && def(c.equip);
     if (eq && eq.setAtk !== void 0) return Math.max(0, eq.setAtk + c.tempAtk);
     const has = (kw) => hasKw(b2, c, kw);
-    let a = c.atk + c.tempAtk + (eq?.atk || 0) + (def(c).extraAtk?.(side) || 0);
+    let a = c.atk + c.tempAtk + (eq?.atk || 0) + (def(c).extraAtk?.(side, c) || 0);
     if (side.field) a += def(side.field).atkBonus?.(has) || 0;
+    const contra = b2.sides[other(c.owner)].field;
+    if (contra) a += def(contra).foeAtk || 0;
     for (const id of side.passives) a += PASSIVES[id].atkBonus?.(has) || 0;
     return Math.max(0, a);
   }
   function getCost(b2, s, card) {
     const side = b2.sides[s], d = def(card);
     let cost = d.cost;
-    if (d.type === "criatura") cost -= side.discount;
+    if (d.type === "criatura") cost -= side.discount + (d.saving?.(side) || 0);
     else {
-      cost -= side.spellDiscount;
+      cost -= side.spellDiscount + (d.type === "arma" ? 0 : side.hex);
       for (const src of [...side.board.map(def), ...side.passives.map((id) => PASSIVES[id])]) cost -= src.spellSaving?.(side) || 0;
     }
     const foeField = b2.sides[other(s)].field;
@@ -1080,7 +1316,7 @@
   }
   function attackTargets(b2, c) {
     const foe = other(c.owner), list = b2.sides[foe].board.map((x) => x.uid);
-    if (!list.length || hasKw(b2, c, "Esquivo")) list.push("hero:" + foe);
+    if (!c.noHero && (!list.length || hasKw(b2, c, "Esquivo"))) list.push("hero:" + foe);
     return list;
   }
   function whyNotPower(b2) {
@@ -1118,7 +1354,10 @@
       }
       for (const c of dead) {
         const s = c.home || c.owner, side = b2.sides[s], eq = equips.get(c), grupo = def(c).tribe;
-        if (grupo) side.fallen[grupo] = (side.fallen[grupo] || 0) + 1;
+        if (grupo) {
+          side.fallen[grupo] = (side.fallen[grupo] || 0) + 1;
+          side.graves.push(c.id);
+        }
         if (!side.diedThisTurn) {
           side.diedThisTurn = true;
           for (const id of side.passives) PASSIVES[id].onFirstDeath?.(ctx(b2, s));
@@ -1126,9 +1365,10 @@
         for (const id of side.passives) PASSIVES[id].onDeath?.(ctx(b2, s, { self: c.uid }), c);
         if (c.sacrificed) def(c).offer?.use(ctx(b2, s, { self: c.uid }));
         def(c).onDeath?.(ctx(b2, s, { self: c.uid, near: c.slot }));
-        if (eq) def(eq).onDeath?.(ctx(b2, s, { self: c.uid, near: c.slot }));
-        for (const ally of [...side.board]) if (!dead.includes(ally)) def(ally).onAllyDeath?.(ctx(b2, s, { self: ally.uid }));
+        if (eq) def(eq).onDeath?.(ctx(b2, s, { self: c.uid, near: c.slot, equip: eq }));
+        for (const ally of [...side.board]) if (!dead.includes(ally)) def(ally).onAllyDeath?.(ctx(b2, s, { self: ally.uid, near: c.slot }), c);
         if (side.field) def(side.field).onAllyDeath?.(ctx(b2, s));
+        for (const x of ["player", "enemy"]) for (const id of b2.sides[x].passives) PASSIVES[id].onAnyDeath?.(ctx(b2, x), c);
       }
     }
     checkEnd(b2);
@@ -1286,6 +1526,12 @@
   }
   function enter(b2, s, creature, slot) {
     creature.slot = slot;
+    const extra = b2.sides[s].nextHp;
+    if (extra) {
+      creature.hp += extra;
+      creature.maxHp += extra;
+      b2.sides[s].nextHp = 0;
+    }
     b2.sides[s].board.push(creature);
     b2.sides[s].board.sort((x, y) => x.slot - y.slot);
     syncHorda(b2);
@@ -1305,11 +1551,32 @@
   }
   function joined(b2, s, c) {
     for (const x of [...b2.sides[s].board]) if (x !== c) def(x).onAllyIn?.(ctx(b2, s, { self: x.uid }), c);
+    for (const id of b2.sides[s].passives) PASSIVES[id].onJoin?.(ctx(b2, s), c);
+  }
+  function attach(b2, s, c, card, extra = false) {
+    const antes = getAtk(b2, c), d = def(card);
+    removeEquip(b2, c);
+    c.equip = { uid: card.uid, id: card.id, by: s, extra };
+    if (d.hp) {
+      c.hp += d.hp;
+      c.maxHp += d.hp;
+    }
+    emit(b2, "buff", { target: c.uid, text2: d.icon });
+    if (c.owner !== s && getAtk(b2, c) < antes) for (const id of b2.sides[s].passives) PASSIVES[id].onWeaken?.(ctx(b2, s), c);
+  }
+  function revenge(b2, killer, victim) {
+    const id = def(victim).revenge;
+    if (id && victim.hp <= 0 && killer.hp > 0) attach(b2, victim.owner, killer, { uid: b2.nextUid++, id }, true);
   }
   function damageHero(b2, s, n) {
     if (n <= 0) return 0;
     if (b2.sides[s].immune) {
       emit(b2, "immune", { side: s }, `${b2.sides[s].name}: o dano não teve efeito.`);
+      return 0;
+    }
+    if (b2.sides[s].shield) {
+      b2.sides[s].shield--;
+      emit(b2, "block", { target: "hero:" + s }, `${b2.sides[s].name}: o escudo anulou o dano.`);
       return 0;
     }
     if (smokeBlocks(b2, s)) return 0;
@@ -1338,6 +1605,7 @@
       }
     }
     if (hits.length) emit(b2, "damage", { hits });
+    return hits.reduce((n, h) => n + h.n, 0);
   }
   function heal(b2, s, n) {
     const side = b2.sides[s], real = Math.min(n, side.maxHp - side.hp);
@@ -1368,8 +1636,10 @@
   function summon(b2, s, id, { card = null, near = null } = {}) {
     const side = b2.sides[s], open = openSlots(b2, s);
     if (!open.length) return false;
+    const nova = !card;
     card ??= { uid: b2.nextUid++, id };
     const c = newCreature(card, s);
+    if (nova) c.token = true;
     enter(b2, s, c, open.includes(near) ? near : autoSlot(b2, s, open));
     emit(b2, "summon", { uid: card.uid }, `${def(card).name} entrou em campo (${side.name}).`);
     joined(b2, s, c);
@@ -1391,8 +1661,9 @@
   function petrify(b2, who) {
     const hero = typeof who === "string", x = hero ? b2.sides[who.slice(5)] : find(b2, who);
     if (!x || !hero && x.hp <= 0) return;
-    if (hero) x.heroStone = 2;
-    else x.stone = 2;
+    const n = b2.active === (hero ? who.slice(5) : x.owner) ? 2 : 1;
+    if (hero) x.heroStone = Math.max(x.heroStone, n);
+    else x.stone = Math.max(x.stone || 0, n);
     emit(b2, "petrify", { target: who }, `${hero ? x.name : def(x).name} virou pedra.`);
   }
   function cross(b2, c, to, slot) {
@@ -1417,7 +1688,7 @@
     c.sick = false;
     c.attacks = 1;
     c.stone = 0;
-    emit(b2, "cross", { uid, lured: true }, `${def(c).name} seguiu a flauta.`);
+    emit(b2, "cross", { uid, lured: true }, `${def(c).name} mudou de lado.`);
   }
   function sendBack(b2, uid) {
     const c = find(b2, uid), open = c && openSlots(b2, c.home);
@@ -1438,24 +1709,57 @@
     if (!isToken(c)) (side.hand.length < HAND_LIMIT ? side.hand : side.discard).push({ uid: c.uid, id: c.id });
     emit(b2, "bounce", { uid }, `${def(c).name} saiu de campo.`);
   }
-  var FEITICOS = ["ping", "shuriken", "sobrecarga", "corrente", "responder", "mutirao", "clones_oferta", "pico", "telaazul"];
+  function stress(b2, s, n) {
+    const side = b2.sides[s], max = side.passives.map((id) => PASSIVES[id].stressMax).find(Boolean);
+    if (!max) return;
+    if (n < 0) {
+      if (side.stress) {
+        side.stress--;
+        emit(b2, "stress", {});
+      }
+      return;
+    }
+    if (++side.stress < max) return emit(b2, "stress", {});
+    side.stress = 0;
+    emit(b2, "boom", {});
+    damageMany(b2, b2.sides[other(s)].board.map((c) => c.uid), 2);
+  }
+  function intoDeck(b2, s, cards) {
+    b2.sides[s].deck = shuffle(b2, [...b2.sides[s].deck, ...cards]);
+  }
+  function transform(b2, uid, id) {
+    const c = find(b2, uid);
+    if (!c) return;
+    removeEquip(b2, c);
+    b2.sides[c.owner].board = b2.sides[c.owner].board.filter((x) => x !== c);
+    if (!isToken(c)) b2.sides[c.home || c.owner].discard.push({ uid: c.uid, id: c.id });
+    const n = newCreature({ uid: b2.nextUid++, id }, c.owner);
+    enter(b2, c.owner, n, c.slot);
+    emit(b2, "summon", { uid: n.uid }, `${def(c).name} virou ${def(n).name}.`);
+  }
+  var FEITICOS = Object.keys(CARDS).filter((id) => ["magia", "campo"].includes(CARDS[id].type) && !CARDS[id].token);
   function castRandom(b2, s) {
     if (b2.winner) return;
     const foes = b2.sides[other(s)].board.filter((c) => c.hp > 0).map((c) => c.uid), mine = b2.sides[s].board.filter((c) => c.hp > 0).map((c) => c.uid);
     const alvos = { inimigo: ["hero:" + other(s), ...foes], criatura: foes, inimiga: foes, aliada: mine };
     const pode = FEITICOS.filter((id2) => {
       const d = CARDS[id2];
-      return (d.target || []).every((t) => alvos[t].length) && !(d.needsSpace && !openSlots(b2, s).length) && !(id2 === "responder" && !foes.length);
+      return (d.target || []).every((t) => alvos[t].length) && !(d.needsSpace && !openSlots(b2, s).length) && !(d.needsSmoke && !b2.sides[s].smoke) && !(d.needsDead && !b2.sides[s].lastDead) && !(d.needsFoeHand && !b2.sides[other(s)].hand.length);
     });
     const id = pick(b2, pode), targets = (CARDS[id].target || []).map((t) => pick(b2, alvos[t]));
     emit(b2, "cast", { side: s, id, targets }, `${b2.sides[s].name} lançou ${CARDS[id].name}.`);
-    CARDS[id].play(ctx(b2, s, { targets, spell: true }));
+    if (CARDS[id].type === "campo") {
+      clearField(b2, s);
+      b2.sides[s].field = { uid: b2.nextUid++, id, turns: CARDS[id].turns ?? null };
+      emit(b2, "field", { side: s });
+    } else CARDS[id].play(ctx(b2, s, { targets, spell: true }));
     resolveDeaths(b2);
     for (const c of [...b2.sides[s].board]) if (!b2.winner && b2.sides[s].board.includes(c)) def(c).onSpell?.(ctx(b2, s, { self: c.uid }), CARDS[id]);
     resolveDeaths(b2);
   }
-  function shoot(b2, s, n, dano = 1) {
+  function shoot(b2, s, n, dano = 1, { passiva = false } = {}) {
     for (let i = 0; i < n && !b2.winner; i++) {
+      b2.sides[s].arrows++;
       const foe = other(s), t = pick(b2, ["hero:" + foe, ...b2.sides[foe].board.filter((c2) => c2.hp > 0).map((c2) => c2.uid)]);
       emit(b2, "arrow", { side: s, target: t, big: dano > 1 });
       if (typeof t === "string") damageHero(b2, foe, dano);
@@ -1463,8 +1767,10 @@
       const c = typeof t === "number" && find(b2, t), matou = c && c.hp <= 0;
       resolveDeaths(b2);
       if (matou && !b2.winner) for (const id of b2.sides[s].passives) PASSIVES[id].onArrowKill?.(ctx(b2, s));
+      if (matou && passiva && !b2.winner && b2.sides[s].field) def(b2.sides[s].field).onPassiveKill?.(ctx(b2, s));
     }
   }
+  var CRIATURAS = Object.keys(CARDS).filter((id) => CARDS[id].type === "criatura" && !CARDS[id].token && CARDS[id].cost <= 7 && id !== "ratazana_real");
   function randomSpell(b2) {
     const { deck, archetypes } = CLASSES[b2.cls];
     return pick(b2, Object.keys(CARDS).filter((id) => CARDS[id].type === "magia" && (deck.includes(id) || archetypes[CARDS[id].arch])));
@@ -1492,7 +1798,7 @@
   function removeEquip(b2, c) {
     if (!c.equip) return;
     const d = def(c.equip);
-    b2.sides[c.equip.by].discard.push({ uid: c.equip.uid, id: c.equip.id });
+    if (!c.equip.extra) b2.sides[c.equip.by].discard.push({ uid: c.equip.uid, id: c.equip.id });
     if (d.hp) {
       c.maxHp -= d.hp;
       c.hp = Math.min(c.hp, c.maxHp);
@@ -1506,7 +1812,7 @@
   }
   function ctx(b2, s, extra = {}) {
     const foe = other(s);
-    const plus = (n) => n + (extra.spell ? b2.sides[s].board.reduce((t, c) => t + (def(c).spellPower || 0), 0) : 0);
+    const plus = (n) => extra.spell ? Math.max(0, n + b2.sides[s].board.reduce((t, c) => t + (def(c).spellPower || 0), 0) - (extra.menos || 0)) : n;
     const g2 = {
       self: null,
       targets: [],
@@ -1537,8 +1843,86 @@
       },
       atk: (c) => getAtk(b2, c),
       copy: (c) => copyCreature(b2, s, c),
+      settle: () => resolveDeaths(b2),
+      // n alvos diferentes entre o herói e as criaturas inimigas
+      sampleFoes: (n) => {
+        const l = ["hero:" + foe, ...b2.sides[foe].board.filter((c) => c.hp > 0).map((c) => c.uid)], r2 = [];
+        while (r2.length < n && l.length && !b2.winner) {
+          const t = pick(b2, l);
+          l.splice(l.indexOf(t), 1);
+          r2.push(t);
+        }
+        return r2;
+      },
+      stress: (n) => stress(b2, s, n),
+      foeSummon: (id) => summon(b2, foe, id),
+      schedule: (id, turns) => {
+        b2.sides[s].agenda.push({ id, turns });
+      },
+      shuffleIn: (id, n) => intoDeck(b2, s, Array.from({ length: n }, () => ({ uid: b2.nextUid++, id }))),
+      foeHandToDeck: () => {
+        const side = b2.sides[foe], c = side.hand.length && pick(b2, side.hand);
+        if (!c) return;
+        side.hand = side.hand.filter((x) => x !== c);
+        intoDeck(b2, foe, [c]);
+        emit(b2, "banner", { text2: `${def(c).name} voltou para o baralho!`, side: s });
+      },
+      // criatura volta para o baralho do dono; ficha some
+      toDeck: (t) => {
+        const c = find(b2, t), dono = c && (c.home || c.owner);
+        if (!c) return;
+        removeEquip(b2, c);
+        b2.sides[c.owner].board = b2.sides[c.owner].board.filter((x) => x !== c);
+        syncHorda(b2);
+        if (!isToken(c)) intoDeck(b2, dono, [{ uid: c.uid, id: c.id }]);
+        emit(b2, "bounce", { uid: t }, `${def(c).name} voltou para o baralho.`);
+      },
+      // Pata de Metal: 1 de dano na criatura com mais vida, ou no herói. Os reforços valem só para o próximo golpe.
+      paw: () => {
+        const side = b2.sides[s];
+        if (b2.winner || !side.passives.some((id) => PASSIVES[id].paw)) return;
+        const c = b2.sides[foe].board.filter((x) => x.hp > 0).sort((x, y) => y.hp - x.hp)[0], alvo2 = c ? c.uid : "hero:" + foe, n = 1 + side.pawBonus, mata = side.pawKill;
+        side.pawBonus = 0;
+        side.pawKill = false;
+        emit(b2, "paw", { target: alvo2 });
+        if (!c) damageHero(b2, foe, n);
+        else if (damageMany(b2, [alvo2], n) && mata) c.doomed = true;
+      },
+      summonRandom: (ids) => summon(b2, s, pick(b2, ids), { near: extra.near }),
+      summonFallen: (grupo) => {
+        const l = b2.sides[s].graves.filter((id) => CARDS[id].tribe === grupo);
+        if (l.length) summon(b2, s, pick(b2, l));
+      },
+      copyFromDeck: () => {
+        const d = b2.sides[s].deck;
+        if (d.length) give(b2, s, pick(b2, d).id);
+      },
+      // o equipamento de quem morreu espera em uma criatura da mão, que entra com ele (ver playCard)
+      passEquip: () => {
+        const side = b2.sides[s], i = side.discard.findIndex((c) => c.uid === extra.equip?.uid), mao2 = side.hand.filter((c) => def(c).type === "criatura" && !c.gift);
+        if (i < 0 || !mao2.length) return;
+        const [eq] = side.discard.splice(i, 1);
+        pick(b2, mao2).gift = eq;
+        emit(b2, "banner", { text2: `${def(eq).name} passou adiante!`, side: s });
+      },
       castRandom: () => castRandom(b2, s),
-      shoot: (n, dano) => shoot(b2, s, n, dano),
+      shoot: (n, dano, op) => shoot(b2, s, n, dano, op),
+      volley: () => {
+        for (const id of b2.sides[s].passives) PASSIVES[id].volley?.(g2);
+      },
+      giveFeitico: () => give(b2, s, pick(b2, FEITICOS)),
+      foeGiveFeitico: () => give(b2, foe, pick(b2, FEITICOS)),
+      giveCreature: () => give(b2, s, pick(b2, CRIATURAS)),
+      nullNext: () => {
+        b2.sides[foe].spellNull++;
+      },
+      summonFromDeck: (id) => {
+        const d = b2.sides[s].deck, i = d.findIndex((c) => c.id === id);
+        if (i >= 0 && openSlots(b2, s).length) {
+          const [card] = d.splice(i, 1);
+          summon(b2, s, id, { card });
+        }
+      },
       foeDraw: (n) => draw(b2, foe, n),
       stealCopy: () => {
         const h = b2.sides[foe].hand;
@@ -1551,6 +1935,7 @@
       sendBack: (t) => sendBack(b2, t),
       inDiscard: () => b2.sides[s].discard.some((c) => c.uid === g2.self),
       bounce: (t) => bounce(b2, t),
+      transform: (t, id) => transform(b2, t, id),
       announce: (text2) => emit(b2, "banner", { text2 }),
       show: (type, data) => emit(b2, type, data),
       // só animação, sem efeito nas regras
@@ -1595,6 +1980,7 @@
         if (c) c.attacks += 1;
       },
       randomFoe: () => pick(b2, ["hero:" + foe, ...b2.sides[foe].board.filter((c) => c.hp > 0).map((c) => c.uid)]),
+      randomAlly: () => pick(b2, b2.sides[s].board.filter((c) => c.hp > 0 && !c.doomed).map((c) => c.uid)),
       randomFoeCreature: () => pick(b2, b2.sides[foe].board.filter((c) => c.hp > 0).map((c) => c.uid)),
       revive: () => {
         const side = b2.sides[s], i = side.discard.findIndex((c) => c.uid === side.lastDead);
@@ -1620,11 +2006,15 @@
     side.mana = side.maxMana + (side.turns === 1 ? side.passives.reduce((n, id) => n + (PASSIVES[id].firstTurnMana || 0), 0) : 0) + side.passives.filter((id) => side.turns <= (PASSIVES[id].earlyMana || 0)).length;
     side.mana = Math.max(0, side.mana - side.manaDebt);
     side.manaDebt = 0;
-    for (const x of ["player", "enemy"]) b2.sides[x].turn = {};
+    for (const x of ["player", "enemy"]) {
+      b2.sides[x].lastHurt = !!b2.sides[x].turn.hurt;
+      b2.sides[x].turn = {};
+    }
     side.cardsPlayed = side.creaturesPlayed = side.spellsPlayed = 0;
     b2.sides.player.diedThisTurn = b2.sides.enemy.diedThisTurn = false;
     b2.sides.player.guardUsed = b2.sides.enemy.guardUsed = false;
     for (const c of side.board) {
+      c.attacked = false;
       c.sick = false;
       c.attacks = c.stone ? 0 : 1;
     }
@@ -1632,8 +2022,13 @@
     weaponTurnStart(side);
     if (side.power?.cooldown > 0) side.power.cooldown--;
     emit(b2, "turn", { side: s }, s === "player" ? `Seu turno ${side.turns}` : `Turno de ${side.name}`);
+    const campo2 = side.field;
     for (const id of side.passives) PASSIVES[id].onTurnStart?.(ctx(b2, s));
-    if (side.field) {
+    side.agenda = side.agenda.filter((x) => {
+      x.turns = Math.max(0, x.turns - 1);
+      return x.turns || !summon(b2, s, x.id);
+    });
+    if (side.field && side.field === campo2) {
       def(side.field).onStart?.(ctx(b2, s));
       if (side.field.turns !== null && --side.field.turns <= 0) clearField(b2, s);
       resolveDeaths(b2);
@@ -1650,11 +2045,14 @@
     for (const x of ["player", "enemy"]) for (const c of b2.sides[x].board) {
       c.tempAtk = 0;
       c.tempKw = [];
+      c.noHero = false;
       if (x === s && c.stone) c.stone--;
     }
     if (side.heroStone) side.heroStone--;
     weaponTurnEnd(side);
     for (const id of side.passives) PASSIVES[id].onTurnEnd?.(ctx(b2, s));
+    for (const c of [...side.board]) if (c.home) sendBack(b2, c.uid);
+    if (side.field) def(side.field).onEnd?.(ctx(b2, s));
     for (const id of b2.sides[other(s)].passives) PASSIVES[id].onFoeTurnEnd?.(ctx(b2, other(s)));
     resolveDeaths(b2);
     if (!b2.winner) for (const x of ["player", "enemy"]) for (const uid of b2.sides[x].returning.splice(0)) ctx(b2, x, { self: uid }).recall();
@@ -1702,6 +2100,17 @@
       returning: [],
       manaDebt: 0,
       fallen: {},
+      graves: [],
+      tally: 0,
+      hex: 0,
+      pawBonus: 0,
+      pawKill: false,
+      nextHp: 0,
+      agenda: [],
+      shield: 0,
+      spellNull: 0,
+      arrows: 0,
+      lastHurt: false,
       power: null,
       ...weaponState()
     };
@@ -1739,6 +2148,7 @@
     if (why) throw new Error(why);
     const side = b2.sides[s], card = side.hand.find((c) => c.uid === uid), d = def(card);
     const isCreature = d.type === "criatura";
+    let menos = 0;
     if (new Set(tributes).size !== (d.tribute || 0) || tributes.some((t) => !side.board.some((c) => c.uid === t))) throw new Error("Tributo inválido.");
     (d.target || []).forEach((spec, i) => {
       const valid = validTargets(b2, s, spec);
@@ -1756,10 +2166,18 @@
     if (isCreature) side.discount = 0;
     else if (d.type !== "arma") {
       side.spellDiscount = 0;
+      menos = side.hex;
+      side.hex = 0;
       side.spellsPlayed++;
       countForPower(b2, s, "magia");
     }
     emit(b2, "play", { side: s, id: card.id, targets }, `${side.name}: ${d.name}.`);
+    if (side.spellNull && (d.type === "magia" || d.type === "campo")) {
+      side.spellNull--;
+      side.discard.push(card);
+      emit(b2, "banner", { text2: "Magia anulada!", side: other(s) }, `${d.name} foi anulada.`);
+      return;
+    }
     if (isCreature) {
       if (d.tribute) {
         side.reserved = slot;
@@ -1781,18 +2199,12 @@
       enter(b2, s, c, slot);
       emit(b2, "summon", { uid });
       joined(b2, s, c);
+      if (card.gift) attach(b2, s, c, card.gift);
       d.onEnter?.(ctx(b2, s, { self: uid, targets }));
       for (const id of b2.sides[other(s)].passives) PASSIVES[id].onFoeCreature?.(ctx(b2, other(s)), c, side.creaturesPlayed === 1);
       if (find(b2, uid)) for (const id of side.passives) PASSIVES[id].onCreatureIn?.(ctx(b2, s), c);
     } else if (d.type === "equipamento") {
-      const c = find(b2, targets[0]);
-      removeEquip(b2, c);
-      c.equip = { uid, id: card.id, by: s };
-      if (d.hp) {
-        c.hp += d.hp;
-        c.maxHp += d.hp;
-      }
-      emit(b2, "buff", { target: c.uid, text2: d.icon });
+      attach(b2, s, find(b2, targets[0]), card);
     } else if (d.type === "arma") {
       equipWeapon(b2, s, card.id, uid);
     } else if (d.type === "campo") {
@@ -1803,14 +2215,14 @@
       const byPower = side.copyNext && d.cost <= COPY_MAX_COST;
       const echo = !byPower && !side.once.echo && side.passives.some((id) => d.cost <= (PASSIVES[id].echo ?? -1));
       const twice = byPower || echo;
-      d.play(ctx(b2, s, { targets, spell: true }));
+      d.play(ctx(b2, s, { targets, spell: true, menos, card: uid }));
       if (twice) {
         if (echo) side.once.echo = true;
         else side.copyNext = false;
         resolveDeaths(b2);
         if (!b2.winner) {
           emit(b2, "copy", { side: s, id: card.id, targets }, `${d.name} fez efeito de novo.`);
-          d.play(ctx(b2, s, { targets, spell: true }));
+          d.play(ctx(b2, s, { targets, spell: true, menos, card: uid }));
         }
       }
       side.discard.push(card);
@@ -1832,7 +2244,31 @@
     if (!c || !canAttack(b2, c)) throw new Error("Esta criatura não pode atacar agora.");
     if (!attackTargets(b2, c).includes(target)) throw new Error("Alvo inválido.");
     c.attacks--;
-    const a = getAtk(b2, c), foe = other(c.owner);
+    const side = b2.sides[c.owner], resort = side.field && def(side.field).resort && !c.home;
+    if (resort) side.reserved = c.slot;
+    strike(b2, c, target);
+    if (!resort) return;
+    if (find(b2, uid)) {
+      c.doomed = true;
+      resolveDeaths(b2);
+    }
+    side.reserved = null;
+    const i = side.discard.findIndex((x) => x.uid === uid);
+    if (b2.winner || i < 0 && !isToken(c)) return;
+    const volta2 = newCreature(i < 0 ? { uid, id: c.id } : side.discard.splice(i, 1)[0], c.owner), foe = other(c.owner);
+    volta2.token = c.token;
+    volta2.attacks = 0;
+    enter(b2, c.owner, volta2, c.slot);
+    emit(b2, "summon", { uid });
+    joined(b2, c.owner, volta2);
+    strike(b2, volta2, pick(b2, ["hero:" + foe, ...b2.sides[foe].board.map((x) => x.uid)]));
+    if (!b2.winner && find(b2, uid)) {
+      volta2.doomed = true;
+      resolveDeaths(b2);
+    }
+  }
+  function strike(b2, c, target) {
+    const uid = c.uid, a = getAtk(b2, c), foe = other(c.owner);
     emit(b2, "attack", { uid, target }, `${def(c).name} atacou ${typeof target === "string" ? foe === "player" ? "você" : b2.sides[foe].name : def(find(b2, target)).name}.`);
     const feriu = (n) => {
       heroHit(b2, c.owner, n);
@@ -1848,7 +2284,14 @@
       const hits = dado ? [{ target, n: dado }] : [];
       if (back) hits.push({ target: uid, n: back });
       if (hits.length) emit(b2, "damage", { hits });
+      revenge(b2, c, t);
+      revenge(b2, t, c);
       if (excess > 0 && hasKw(b2, c, "Atropelar")) feriu(damageHero(b2, foe, excess));
+    }
+    c.attacked = true;
+    if (typeof target === "number") {
+      const t = find(b2, target);
+      if (t) def(t).onAttacked?.(ctx(b2, t.owner, { self: target }), uid);
     }
     foeAttacked(b2, c.owner, uid, target);
     resolveDeaths(b2);
@@ -1880,6 +2323,7 @@
     const foe = b2.sides[other(s)], hero = "hero:" + other(s);
     const face = ready.filter((c) => attackTargets(b2, c).includes(hero));
     if (face.length && face.reduce((n, c) => n + getAtk(b2, c), 0) >= foe.hp) return { t: "attack", uid: face[0].uid, target: hero };
+    const resort = b2.sides[s].field && def(b2.sides[s].field).resort;
     let best = null, bestScore = 0;
     for (const c of ready) for (const target of attackTargets(b2, c)) {
       const a = getAtk(b2, c);
@@ -1888,7 +2332,8 @@
       else {
         const t = find(b2, target), kills = combatDamage(t, a) >= t.hp, dies = combatDamage(c, getAtk(b2, t)) >= c.hp;
         const together = ready.reduce((n, x) => n + getAtk(b2, x), 0) >= t.hp;
-        if (kills && !dies) score = 10 + value(b2, t);
+        if (resort) score = kills ? 10 + value(b2, t) : 2;
+        else if (kills && !dies) score = 10 + value(b2, t);
         else if (kills) score = value(b2, t) - keep(b2, c) + 3;
         else if (!dies) score = 1;
         else if (c.home) score = 1;
@@ -1916,10 +2361,81 @@
     }
     return null;
   }
+  var FRACA = 3;
+  var FORTE = 4;
+  var USOS = {
+    ping: (x) => [x.mata(3) ?? x.hero],
+    sobrecarga: (x) => [x.mata(5) ?? x.hero],
+    satelite: (x) => [x.mata(8) ?? x.hero],
+    shuriken: (x) => x.um(x.mata(3)),
+    script: (x) => x.um(x.mata(1)),
+    corrente: (x) => x.um(x.mata(2) ?? x.foes[0]?.uid),
+    telaazul: (x) => x.um(x.foes.find((c) => value(x.b, c) >= FORTE + 1)?.uid),
+    rescisao: (x) => {
+      const m = x.fraca(), t = x.mata(3);
+      return m && t !== void 0 ? [m, t] : null;
+    },
+    vale: (x) => x.side.hand.length <= 4 && x.compra ? x.um(x.fraca()) : null,
+    pico: (x) => x.um(x.pronto),
+    cafe: (x) => x.um(x.pronto),
+    gemeo: (x) => x.um([...x.side.board].filter((c) => !c.home && value(x.b, c) >= FORTE).sort((p2, q) => value(x.b, q) - value(x.b, p2))[0]?.uid),
+    responder: (x) => x.se(x.foes.length >= 2 || x.mata(2) !== void 0),
+    chuva: (x) => x.se(x.foes.length > 0),
+    mineracao: (x) => x.se(!x.side.field),
+    mutirao: (x) => x.se(x.side.board.length <= 1),
+    clones_oferta: (x) => x.se(x.side.board.length <= 1),
+    revoada: (x) => x.se(x.side.board.length <= 1),
+    popup: (x) => x.se(x.side.board.length <= 1),
+    pocao: (x) => x.se(x.side.maxHp - x.side.hp >= 5),
+    fogueira: (x) => x.se(!x.side.field && x.side.maxHp - x.side.hp >= 4),
+    modo_deus: (x) => x.se(x.side.hp <= 10),
+    ram: (x) => x.se(x.compra),
+    abas: (x) => x.se(x.compra),
+    wifi: (x) => x.se(x.compra && x.side.hand.length <= 3),
+    manual: (x) => x.se(x.compra),
+    bola_cristal: (x) => x.se(x.compra && !x.side.field),
+    seguro: (x) => x.se(!x.side.field),
+    bandeirada: (x) => x.se(!x.side.field && x.side.board.some((c) => hasKw(x.b, c, "Investida") || hasKw(x.b, c, "Esquivo"))),
+    firewall: (x) => x.se(!x.side.field),
+    newsletter: (x) => x.se(!x.side.field),
+    maquina_fumaca: (x) => x.se(!x.side.field),
+    pirata: (x) => x.se(x.side.hand.length <= 6),
+    sumico: (x) => x.se(true),
+    bomba_fumaca: (x) => x.se(true),
+    botao: (x) => x.se(x.soma(x.foes) - x.soma(x.side.board) >= 5),
+    voltar_tempo: (x) => x.se(x.foes.length - x.side.board.length >= 2),
+    cheat: (x) => x.se(x.side.hand.some((c) => {
+      const n = getCost(x.b, x.s, c);
+      return n > x.side.mana && n <= x.side.mana + 3;
+    }))
+  };
+  function feiticoAction(b2, s, playable) {
+    const side = b2.sides[s], foes = [...b2.sides[other(s)].board].sort((p2, q) => value(b2, q) - value(b2, p2));
+    const x = {
+      b: b2,
+      s,
+      side,
+      foes,
+      hero: "hero:" + other(s),
+      compra: side.deck.length > 6 && side.hand.length <= 5,
+      um: (t) => t === void 0 ? null : [t],
+      se: (ok) => ok ? [] : null,
+      soma: (l) => l.reduce((n, c) => n + value(b2, c), 0),
+      mata: (n) => foes.find((c) => c.hp <= n && !c.block)?.uid,
+      fraca: () => side.board.filter((c) => c.home || value(b2, c) <= FRACA).sort((p2, q) => keep(b2, p2) - keep(b2, q))[0]?.uid,
+      pronto: side.board.filter((c) => canAttack(b2, c)).sort((p2, q) => q.hp - p2.hp)[0]?.uid
+    };
+    for (const card of playable) {
+      const targets = !def(card).ai && USOS[card.id]?.(x);
+      if (targets) return { t: "play", uid: card.uid, targets };
+    }
+    return null;
+  }
   function creatureAction(b2, s, cards) {
     const side = b2.sides[s];
     for (const card of cards) {
       const d = def(card);
+      if (d.selfDamage >= side.hp && !side.shield) continue;
       let tributes = [];
       if (d.tribute) {
         tributes = [...side.board].sort((x, y) => value(b2, x) - value(b2, y)).slice(0, d.tribute);
@@ -1941,6 +2457,8 @@
     if (lethal && typeof lethal.target === "string" && ready.reduce((n, c) => n + getAtk(b2, c), 0) >= foe.hp) return lethal;
     const removal = removalAction(b2, s, playable);
     if (removal) return removal;
+    const feitico = feiticoAction(b2, s, playable);
+    if (feitico) return feitico;
     const rush = side.passives.some((id) => PASSIVES[id].rushFirst) && side.creaturesPlayed === 0 ? creatures : creatures.filter((c) => def(c).kw.includes("Investida"));
     const rushed = creatureAction(b2, s, rush);
     if (rushed) return rushed;
@@ -1957,7 +2475,9 @@
     if (compra3 && side.hand.length <= 5 && side.deck.length > 6 && (!creature || side.board.length >= 2 || side.mana >= custo(creature) + custo(compra3))) return { t: "play", uid: compra3.uid };
     const solta3 = by("sempre");
     if (solta3 && (!creature || side.board.length >= 2 || side.mana >= custo(creature) + custo(solta3))) return { t: "play", uid: solta3.uid };
-    return creature || { t: "end" };
+    if (creature) return creature;
+    const sobra = playable.find((c) => ["magia", "campo"].includes(def(c).type) && !def(c).ai && !USOS[c.id] && !def(c).target && !(def(c).type === "campo" && side.field));
+    return sobra ? { t: "play", uid: sobra.uid } : { t: "end" };
   }
 
   // src/ui/battle/selection.js
@@ -2171,7 +2691,7 @@
   var r = (x, y, w, h, fill, rx = 2, o3 = "") => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${fill}" ${o3}/>`;
   var text = (x, y, size, t, fill = INK, o3 = "", w = 0) => `<text x="${x}" y="${y}" font-size="${size}" text-anchor="middle" font-weight="900" font-family="Barlow Semi Condensed, Arial Narrow, sans-serif" fill="${fill}" ${NS} ${o3} ${w ? `textLength="${w}" lengthAdjust="spacingAndGlyphs"` : ""}>${t}</text>`;
   var eyes = (body3) => `<g class="eyes">${body3}</g>`;
-  var g = (transform, body3) => `<g transform="${transform}">${body3}</g>`;
+  var g = (transform2, body3) => `<g transform="${transform2}">${body3}</g>`;
   var layer = (cls2, body3) => `<svg class="portrait ${cls2}" viewBox="0 0 120 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">${body3}</svg>`;
   var wrap = (back, body3) => layer("back", back) + layer("front", `<g class="fig" stroke="${INK}" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round">${body3}</g>`);
   var idPhoto = (bg, glow, body3) => wrap(`<rect width="120" height="120" fill="${bg}"/><circle cx="60" cy="54" r="48" fill="${glow}"/>`, body3);
@@ -2219,6 +2739,12 @@
     morcego_abobora: () => mugshot("#4a2a5a", "#633a76", [p("M34 66 Q18 30 -2 38 Q6 52 0 66 Q14 62 18 78 Q28 70 38 84Z M86 66 Q102 30 122 38 Q114 52 120 66 Q106 62 102 78 Q92 70 82 84Z", "#5a3f7a"), g("translate(18 20) scale(.7)", pumpkin()), p("M36 34 L28 12 L48 28Z M84 34 L92 12 L72 28Z", "#5a3f7a"), p("M52 94 V108 M68 94 V108", "none", 'stroke-width="5"')].join("")),
     escudeiro_assombrado: () => mugshot("#2a4a4a", "#3a6361", [p("M22 124 Q18 60 34 40 Q60 14 86 40 Q102 60 98 124 L86 114 L74 124 L60 114 L46 124 L34 114Z", "#d8f0e6"), flat("M97 122 Q100 62 86 42 L76 32 Q90 70 84 113Z", "#a6cdbd"), eyes(e(47, 62, 8, 11, INK, 'stroke="none"') + e(73, 62, 8, 11, INK, 'stroke="none"') + dot(49, 59, 2.6, "#8dffb8") + dot(75, 59, 2.6, "#8dffb8")), e(60, 84, 6, 8, INK, 'stroke="none"'), p("M30 44 Q30 10 60 8 Q90 10 90 44 Q60 32 30 44Z", "#8d98b0"), p("M36 30 Q60 20 84 30", "none", 'stroke-width="2.400"'), p("M60 8 V-2", "none", 'stroke-width="6"'), g("translate(76 74)", p("M4 0 Q18 -14 32 0", "none") + r(2, 2, 32, 38, "#ffd34d", 4) + r(8, 8, 20, 26, "#fff8c0", 2) + flame(18, 24, 0.6, "#ff8a2f"))].join("")),
     cavalo_trevas: () => mugshot("#4a1a2a", "#64283a", [p("M20 124 Q24 84 48 70 L82 74 Q104 92 104 124Z", "#2f2a4a"), p("M44 28 L38 2 L56 18Z M70 24 L78 0 L84 24Z", "#3d3660"), p("M38 38 Q42 16 64 16 Q90 18 92 44 L96 84 Q94 100 78 100 Q62 100 58 84 L52 74 Q34 64 38 38Z", "#3d3660"), flat("M90 46 L94 84 Q92 98 78 98 Q88 70 78 22 Q89 30 90 46Z", "#29234a"), p("M44 20 Q18 24 14 52 Q24 48 24 58 Q12 70 16 92 Q30 82 34 90 Q32 104 40 114 Q54 98 48 76 Q34 60 44 20Z", "#8dffb8"), p("M36 44 Q28 58 32 76", "none", 'stroke="#fff" stroke-width="4"'), eyes(e(70, 46, 8, 7, "#ff4f6b") + dot(72, 47, 2.6, "#fff")), p("M56 34 L80 41", "none", 'stroke-width="5"'), e(74, 86, 3, 4, INK), e(86, 85, 3, 4, INK), p("M100 78 Q112 72 108 62 M102 90 Q118 90 116 78", "none", 'stroke="#d8f0e6" stroke-width="4"'), p("M52 70 L94 66", "none", 'stroke="#c2314f" stroke-width="5"')].join("")),
+    cavalinho: () => mugshot("#3a2a5a", "#4e3a76", [e(26, 104, 13, 13, "#ffd34d"), dot(26, 104, 4), e(98, 104, 13, 13, "#ffd34d"), dot(98, 104, 4), p("M26 104 H98", "none", 'stroke-width="6"'), p("M34 112 Q34 82 58 78 L78 80 Q92 88 90 112Z", "#4a4070"), p("M38 34 L34 12 L50 24Z M74 24 L88 12 L86 34Z", "#5a4f86"), p("M30 48 Q30 20 62 20 Q94 20 94 48 Q94 60 88 68 Q88 90 62 90 Q36 90 36 68 Q30 60 30 48Z", "#5a4f86"), flat("M92 48 Q92 60 86 67 Q86 88 64 88 Q84 66 76 24 Q92 32 92 48Z", "#443a68"), p("M50 24 Q42 8 58 2 Q58 10 66 4 Q78 10 72 24 Q66 36 60 28 Q54 36 50 24Z", "#8dffb8"), eyes(e(47, 48, 9, 11, "#fff") + e(77, 48, 9, 11, "#fff") + dot(49, 50, 5, "#c2314f") + dot(75, 50, 5, "#c2314f") + dot(47, 47, 2, "#fff") + dot(73, 47, 2, "#fff")), e(62, 76, 17, 10, "#8a7fb8"), dot(56, 74, 2.2), dot(68, 74, 2.2), p("M55 80 Q62 86 69 80", "none", 'stroke-width="2.600"')].join("")),
+    aldeao_furioso: () => mugshot("#5a2f2a", "#743e36", [p("M12 124 Q16 94 44 88 H76 Q104 94 108 124Z", "#5a7a9a"), p("M46 88 L60 104 L74 88", "none", 'stroke-width="4"'), p("M34 50 Q34 26 60 26 Q86 26 86 50 Q86 84 60 92 Q34 84 34 50Z", "#f0a87a"), flat("M84 50 Q84 82 62 90 Q80 64 74 30 Q84 38 84 50Z", "#d0804f"), p("M28 34 Q30 6 60 6 Q90 6 92 34 Q60 24 28 34Z", "#7a4a34"), eyes(e(48, 52, 8, 8, "#fff") + e(72, 52, 8, 8, "#fff") + dot(50, 53, 3) + dot(70, 53, 3)), p("M37 40 L55 48 M83 40 L65 48", "none", 'stroke-width="6"'), p("M46 70 Q60 62 74 70 L70 82 H50Z", "#7a2a3f"), p("M50 70 H70", "none", 'stroke="#fff" stroke-width="4"'), p("M102 124 V40 M88 18 V32 Q88 42 102 42 Q116 42 116 32 V18 M102 42 V14", "none", 'stroke-width="9"'), p("M102 124 V40", "none", 'stroke="#a8673c" stroke-width="4"'), p("M88 18 V32 Q88 42 102 42 Q116 42 116 32 V18 M102 42 V14", "none", 'stroke="#d7dfec" stroke-width="4"'), p("M16 124 V58", "none", 'stroke-width="12"'), p("M16 124 V58", "none", 'stroke="#a8673c" stroke-width="6"'), flame(16, 48, 1.2, "#ff8a2f")].join("")),
+    tochas: () => prop("#4a2a3a", "#623a4e", [g("rotate(32 60 66)", p("M60 124 V34 M44 6 V24 Q44 36 60 36 Q76 36 76 24 V6 M60 36 V0", "none", 'stroke-width="11"') + p("M60 124 V38", "none", 'stroke="#c98a4a" stroke-width="5"') + p("M44 6 V24 Q44 36 60 36 Q76 36 76 24 V6 M60 36 V0", "none", 'stroke="#d7dfec" stroke-width="5"')), g("rotate(-32 60 66)", p("M54 124 L52 42 H68 L66 124Z", "#a8673c") + p("M50 42 H70 V54 H50Z", "#ecd6a6") + flame(60, 28, 1.7, "#ff8a2f")), dot(60, 16, 3, "#ffd34d"), dot(16, 74, 3, "#ffb347"), dot(104, 80, 3, "#ffb347")].join("")),
+    de_novo_nao: () => prop("#3a4a6a", "#4c5f86", [g("translate(24 42) rotate(24 36 36) scale(.62)", pumpkin({ mouth: "M40 88 Q60 66 80 88 Q60 80 40 88Z" })), p("M10 8 Q24 -4 38 8 Q52 22 40 34", "none", 'stroke="#fff" stroke-width="5" stroke-dasharray="8 8"'), p("M118 52 Q100 48 90 58 L80 54 Q72 58 80 64 L74 66 Q68 72 78 76 L76 80 Q74 88 84 88 L96 92 Q108 94 122 88Z", "#77819c"), p("M80 64 L92 68 M78 76 L90 78", "none", 'stroke-width="2.600"'), g("rotate(-10 30 30)", r(2, 14, 44, 24, "#ffe46b", 3) + text(24, 33, 18, "3ª VEZ", INK, "", 36)), p("M20 112 H92 M34 118 H78", "none", 'stroke="#8dffb8" stroke-width="4"')].join("")),
+    // cavalo de retalhos, com botão no lugar do olho
+    pe_de_pano: () => prop("#5a4a2a", "#74623a", [p("M24 124 Q26 88 46 74 L84 78 Q102 94 100 124Z", "#59a0a0"), p("M40 26 L36 2 L54 16Z M70 18 L82 0 L86 24Z", "#e0a63a"), p("M36 40 Q38 14 64 14 Q88 16 90 42 L98 80 Q96 98 78 98 Q62 98 56 82 L50 72 Q32 62 36 40Z", "#e8c98a"), p("M64 14 Q88 16 90 42 L92 52 L66 48Z", "#c2314f"), p("M56 82 L98 78 Q96 98 78 98 Q62 98 56 82Z", "#8a9ad0"), p("M34 96 L56 100 L52 124 H28Z", "#ffd34d"), p("M66 24 V44 M74 22 V46 M82 28 V48", "none", 'stroke="#fff" stroke-width="2.400"'), p("M60 48 L58 56 M68 49 L66 58 M76 50 L75 58 M84 51 L84 59 M64 78 L66 87 M74 76 L75 86 M86 75 L87 85", "none", 'stroke-width="2.600"'), p("M44 18 Q22 20 20 40 Q28 38 26 52 Q16 60 24 76 Q34 70 42 80 Q50 66 40 54 Q34 34 44 18Z", "#7a4a34"), e(58, 38, 8, 8, "#59c9b0"), dot(55.5, 36, 1.6), dot(60.5, 36, 1.6), dot(55.5, 41, 1.6), dot(60.5, 41, 1.6), dot(76, 88, 2.6), dot(88, 87, 2.6), p("M104 24 L118 10", "none", 'stroke="#fff" stroke-width="4"'), p("M118 10 Q108 46 100 60", "none", 'stroke="#ff4f6b" stroke-width="2.600"')].join("")),
     carruagem: () => mugshot("#2a2350", "#3b3270", [p("M22 28 Q60 2 98 28 L104 42 H16Z", "#c2314f"), p("M18 42 H102 L94 94 Q60 104 26 94Z", "#4a2f5a"), flat("M100 44 L92 93 Q84 96 74 97 L80 44Z", "#352042"), r(38, 50, 44, 28, "#8dffb8", 5), p("M60 50 V78", "none", 'stroke-width="3"'), eyes(e(50, 64, 5, 7, INK, 'stroke="none"') + e(70, 64, 5, 7, INK, 'stroke="none"')), p("M28 48 V88 M92 48 V88", "none", 'stroke="#ffd34d" stroke-width="4"'), [[28, 100], [92, 100]].map(([x, y]) => e(x, y, 21, 21, "#7a4a34") + e(x, y, 13, 13, "#2a2350") + p(`M${x - 17} ${y} H${x + 17} M${x} ${y - 17} V${y + 17} M${x - 12} ${y - 12} L${x + 12} ${y + 12} M${x + 12} ${y - 12} L${x - 12} ${y + 12}`, "none", 'stroke-width="3"') + dot(x, y, 5, "#ffd34d")).join(""), p("M16 28 V12 M104 28 V12", "none", 'stroke-width="5"'), flame(16, 6, 0.65), flame(104, 6, 0.65)].join("")),
     abobora: () => mugshot("#2f3f5a", "#415675", [g("translate(6 16) scale(.9)", pumpkin({ glow: "#ff4f6b" })), p("M66 22 Q74 4 92 12", "none", 'stroke-width="7"'), p("M66 22 Q74 4 92 12", "none", 'stroke="#ecd6a6" stroke-width="3"'), p("M94 0 L98 9 L108 6 L102 15 L110 22 L99 21 L94 31 L90 21 L80 22 L87 14 L82 5 L91 9Z", "#ffd34d"), p("M10 28 L22 36 M4 60 H14 M112 60 H104", "none", 'stroke="#ffd34d" stroke-width="4"')].join("")),
     machado: () => prop("#3d2a5a", "#523a76", [g("rotate(38 60 60)", r(55, 4, 11, 112, "#a8673c", 3) + p("M66 16 Q98 4 108 34 Q110 58 96 68 Q84 52 66 54Z", "#c8d0dd") + flat("M98 14 Q106 22 106 36 Q108 56 96 66 Q92 60 86 57 Q100 42 98 14Z", "#eef2fa") + p("M55 20 Q38 22 32 34 Q42 48 55 48Z", "#949fb6") + p("M55 92 H66 M55 100 H66", "none", 'stroke-width="3"') + eyes(e(80, 34, 5, 5.5, "#fff") + dot(81, 35, 2.4)) + p("M74 26 L87 30", "none", 'stroke-width="3"')), p("M14 40 Q6 70 24 98 M26 26 Q20 34 18 40", "none", 'stroke="#8dffb8" stroke-width="5"'), p("M106 84 Q100 104 80 114", "none", 'stroke="#8dffb8" stroke-width="5"')].join("")),
@@ -2264,6 +2790,10 @@
       e(46, 98, 8, 8, "#ffd2a6"),
       e(6, 84, 8, 9, "#ffd2a6")
     ].join("")),
+    elfo_charmoso: () => mugshot("#8a3f6a", "#a35382", [p("M16 124 Q20 96 46 90 H76 Q100 96 104 124Z", "#3f8f6a"), p("M46 90 L60 116 L76 90Z", "#ffe0c0"), p("M34 54 L4 38 Q6 62 34 68Z M86 54 L116 38 Q114 62 86 68Z", "#ffe0c0"), p("M34 50 Q34 22 60 22 Q86 22 86 50 L80 72 L64 88 H56 L40 72Z", "#ffe0c0"), flat("M84 50 L78 71 L64 86 H60 Q80 60 74 26 Q84 34 84 50Z", "#e8b890"), p("M32 56 Q22 10 62 10 Q106 8 88 56 Q88 40 78 32 Q58 44 40 34 Q36 42 32 56Z", "#5a3424"), p("M44 22 Q58 26 74 16", "none", 'stroke="#8a5534" stroke-width="4"'), eyes(e(47, 52, 8, 8, "#fff") + dot(49, 53, 3.6, "#2f9a5a") + p("M65 53 Q73 46 81 53", "none", 'stroke-width="4.200"')), p("M38 42 Q47 35 56 41 M65 38 Q74 33 82 39", "none", 'stroke-width="3.800"'), p("M60 54 L57 64 H62", "none", 'stroke-width="2.400"'), p("M48 72 Q62 80 74 69 Q68 84 58 82 Q51 80 48 72Z", "#fff", 'stroke-width="2.800"'), flecha(108, 88, -50, 0.8, "#ff4f6b"), p("M18 30 Q6 20 12 13 Q18 11 20 18 Q24 11 29 14 Q34 22 18 30Z", "#ff4f6b", 'stroke-width="2.800"'), p("M100 30 Q92 24 96 19 Q100 18 102 22 Q105 18 108 20 Q111 25 100 30Z", "#ff8ab8", 'stroke-width="2.600"')].join("")),
+    golem_flechas: () => mugshot("#5a6a4a", "#6f815c", [p("M4 124 L10 88 L36 78 H84 L110 88 L116 124Z", "#8f98a8"), flat("M114 124 L108 89 L84 80 L78 124Z", "#6c7588"), p("M28 80 L22 38 L44 20 H78 L98 38 L92 80 L76 90 H44Z", "#a9b2c2"), flat("M96 39 L90 79 L75 88 H62 Q82 60 74 22 H77Z", "#7f8899"), p("M24 40 Q34 30 48 34 Q56 24 66 22 M96 104 L84 112 L88 122", "none", 'stroke="#6fae5a" stroke-width="6"'), eyes(e(46, 52, 8, 7, "#ffe46b") + e(74, 52, 8, 7, "#ffe46b") + dot(46, 53, 3) + dot(74, 53, 3)), p("M34 41 L56 47 M86 41 L64 47", "none", 'stroke-width="5"'), p("M46 74 H74 M53 70 V78 M60 70 V78 M67 70 V78", "none", 'stroke-width="3"'), cravada(30, 30, 50, 0.85), cravada(58, 20, 84, 0.8, "#ffd34d"), cravada(88, 32, 128, 0.85, "#59c9ff"), cravada(22, 98, 14, 0.8, "#ffd34d"), cravada(40, 112, -24, 0.75), cravada(98, 96, 158, 0.85), cravada(84, 112, 204, 0.75, "#59c9ff")].join("")),
+    competicao: () => prop("#3f7a9a", "#5290b2", [p("M36 84 L22 122 M84 84 L98 122", "none", 'stroke-width="13"'), p("M36 84 L22 122 M84 84 L98 122", "none", 'stroke="#a8673c" stroke-width="6"'), alvo(60, 56, 1.05), cravada(24, 116, -40, 0.8), cravada(108, 34, 150, 0.8, "#59c9ff"), cravada(100, 100, 200, 0.8, "#ffd34d"), p("M-4 4 Q60 24 124 4", "none", 'stroke-width="3"'), ...[[8, 7, "#ff5f7a"], [28, 12, "#ffd34d"], [48, 14, "#59f0d0"], [68, 14, "#ff8ab8"], [88, 12, "#8fd6ff"], [106, 8, "#ffd34d"]].map(([x, y, c]) => p(`M${x} ${y} H${x + 13} L${x + 6.5} ${y + 14}Z`, c, 'stroke-width="2.400"')), p("M50 92 L44 118 L60 108 L76 118 L70 92Z", "#e23b4e"), e(60, 90, 16, 16, "#ffd34d"), p("M56 84 L61 81 V99 M55 99 H67", "none", 'stroke-width="3.400"')].join("")),
+    oculos_grau: () => prop("#e8743a", "#f28a52", [p("M12 50 L2 34 M108 50 L118 34", "none", 'stroke-width="12"'), p("M12 50 L2 34 M108 50 L118 34", "none", 'stroke="#7a4fc0" stroke-width="6"'), e(33, 62, 27, 27, "#7a4fc0"), e(87, 62, 27, 27, "#7a4fc0"), e(33, 62, 20, 20, "#d8f3ff"), e(87, 62, 20, 20, "#d8f3ff"), p("M56 56 Q60 50 64 56", "none", 'stroke-width="10"'), p("M56 56 Q60 50 64 56", "none", 'stroke="#7a4fc0" stroke-width="5"'), e(33, 62, 13, 13, "#e23b4e", 'stroke-width="2.400"') + e(33, 62, 7, 7, "#fffaf0", 'stroke-width="2.200"') + dot(33, 62, 2.6, "#e23b4e"), e(87, 62, 13, 13, "#e23b4e", 'stroke-width="2.400"') + e(87, 62, 7, 7, "#fffaf0", 'stroke-width="2.200"') + dot(87, 62, 2.6, "#e23b4e"), p("M20 52 L28 44 M74 52 L82 44", "none", 'stroke="#fff" stroke-width="4"'), p("M60 20 V8 M42 24 L36 14 M78 24 L84 14 M46 100 H74 M52 108 H68", "none", 'stroke="#fff3c8" stroke-width="5"')].join("")),
     falcao: () => mugshot("#5a8ab0", "#6d9dc2", [p("M30 124 Q22 82 46 70 L78 70 Q100 84 92 124Z", "#a8673c"), p("M46 124 Q42 90 60 86 Q78 90 76 124Z", "#fff3d8"), p("M52 100 L56 105 L60 100 M62 112 L66 117 L70 112", "none", 'stroke-width="2.4"'), p("M34 78 Q4 74 2 40 Q24 40 40 62Z M88 78 Q116 74 118 40 Q96 40 80 62Z", "#8a4f2f"), p("M8 50 L24 58 M112 50 L96 58", "none", 'stroke-width="2.6"'), p("M28 46 Q28 14 60 14 Q92 14 92 46 Q92 74 60 78 Q28 74 28 46Z", "#c98a4a"), flat("M90 46 Q90 72 62 76 Q84 54 76 17 Q90 26 90 46Z", "#a86f34"), p("M30 52 Q44 66 58 56 L60 76 Q34 74 30 52Z M90 52 Q76 66 62 56 L60 76 Q86 74 90 52Z", "#fff3d8", 'stroke-width="2.6"'), eyes(e(45, 44, 10, 10, "#ffe46b") + e(75, 44, 10, 10, "#ffe46b") + dot(46, 45, 4.4) + dot(74, 45, 4.4)), p("M32 30 L55 38 M88 30 L65 38", "none", 'stroke-width="6"'), p("M50 52 Q60 44 70 52 Q70 64 60 72 Q58 62 50 52Z", "#ffd34d"), p("M98 14 L112 8 M100 24 H116", "none", 'stroke="#fff" stroke-width="4"')].join("")),
     catador: () => mugshot("#7a6a3a", "#90804a", [flecha(30, 72, 104, 0.8), flecha(16, 74, 82, 0.8, "#ffd34d"), flecha(42, 74, 116, 0.75, "#59c9ff"), p("M2 74 H50 L44 118 H8Z", "#c98a4a"), p("M4 88 H48 M6 102 H46 M18 76 L20 116 M34 76 L32 116", "none", 'stroke-width="2.4"'), p("M40 124 Q42 100 62 94 L86 94 Q108 100 112 124Z", "#7a8f4a"), p("M48 58 Q48 32 74 32 Q100 32 100 58 Q100 86 74 94 Q48 86 48 58Z", "#f0b98a"), flat("M98 58 Q98 84 76 92 Q94 68 88 35 Q98 44 98 58Z", "#d0925f"), p("M44 50 Q40 20 74 18 Q108 20 104 50 Q92 40 74 42 Q56 40 44 50Z", "#a7abb8"), p("M74 18 V42", "none", 'stroke-width="3"'), cravada(86, 22, 118, 0.9), eyes(e(63, 60, 7, 8, "#fff") + e(86, 60, 7, 8, "#fff") + dot(61, 62, 3) + dot(84, 62, 3)), p("M54 48 L68 52 M94 48 L80 52", "none", 'stroke-width="3.2"'), p("M64 80 Q74 74 84 80", "none", 'stroke-width="3.2"'), p("M104 60 Q100 66 104 70 Q108 66 104 60Z", "#8fd6ff", 'stroke-width="2"'), p("M50 104 Q42 96 40 82", "none", 'stroke-width="12"'), p("M50 104 Q42 96 40 82", "none", 'stroke="#f0b98a" stroke-width="6"')].join("")),
     alvo_palha: () => mugshot("#6a8a4a", "#7e9f5c", [p("M34 88 L16 124 M86 88 L104 124", "none", 'stroke-width="13"'), p("M34 88 L16 124 M86 88 L104 124", "none", 'stroke="#a8673c" stroke-width="6"'), p("M10 40 L2 34 M8 62 L-2 64 M110 40 L118 34 M112 62 L122 64 M34 12 L28 2 M86 12 L92 2 M20 88 L10 94 M100 88 L110 94", "none", 'stroke="#ffcf5a" stroke-width="5"'), e(60, 54, 53, 51, "#ffcf5a"), alvo(60, 54, 1.08), eyes(e(44, 48, 9, 10, "#fff") + e(76, 48, 9, 10, "#fff") + dot(46, 49, 4) + dot(74, 49, 4)), p("M46 70 Q60 84 74 70", "none", 'stroke-width="4"'), cravada(14, 112, 20, 0.8), cravada(112, 104, 150, 0.8, "#ffd34d"), p("M18 22 L28 30 M22 18 L32 27", "none", 'stroke-width="2"')].join("")),
@@ -2294,8 +2824,30 @@
   // src/ui/art/characters/brejo.js
   var frog = (tie = "") => [p("M14 124 Q16 100 40 94 H80 Q104 100 106 124Z", "#5fae4a"), p("M42 98 Q60 108 78 98 L74 124 H46Z", "#e8f5b0"), e(38, 38, 17, 17, "#6fc257"), e(82, 38, 17, 17, "#6fc257"), p("M18 66 Q20 40 60 40 Q100 40 102 66 Q100 98 60 98 Q20 98 18 66Z", "#6fc257"), flat("M100 66 Q98 96 62 96 Q92 82 80 44 Q100 50 100 66Z", "#4a9238"), eyes(e(38, 37, 11, 11, "#fff") + e(82, 37, 11, 11, "#fff") + e(40, 38, 5.5, 4, INK) + e(80, 38, 5.5, 4, INK)), p("M24 72 Q60 92 96 72"), dot(55, 60, 1.8), dot(65, 60, 1.8), tie].join("");
   var brejo = {
+    // cartaz de poste
+    pessoa_amada: () => prop("#5a4a6a", "#70608a", [p("M54 -4 H66 V124 H54Z", "#7a5a44"), g("rotate(-5 60 60)", r(18, 14, 84, 92, "#fff3b8", 2) + text(60, 33, 17, "TRAGO A", "#a8243a", "", 62) + text(60, 49, 17, "PESSOA AMADA", "#a8243a", "", 74) + p("M60 88 Q34 72 40 60 Q48 52 60 64 Q72 52 80 60 Q86 72 60 88Z", "#ff4f6b") + p("M36 82 L88 58", "none", 'stroke-width="8"') + p("M36 82 L88 58", "none", 'stroke="#ffd34d" stroke-width="4"') + p("M84 52 L96 54 L88 64Z", "#ffd34d", 'stroke-width="2.600"') + [18, 32, 46, 60, 74, 88].map((x) => p(`M${x} 92 V106`, "none", 'stroke-width="2.200"')).join("")), dot(58, 17, 4, "#e23b4e"), p("M100 30 Q112 24 110 38 M8 50 Q0 44 6 36", "none", 'stroke="#8dffb8" stroke-width="4"')].join("")),
     heroi_bruxa: () => mugshot("#2a3f3a", "#3d5a52", g("translate(8.4 16.8) scale(.86)", [p("M8 124 Q12 96 40 90 H80 Q108 96 112 124Z", "#4a2f7a"), p("M34 44 Q14 74 20 108 L40 100 V60Z M86 44 Q106 74 100 108 L80 100 V60Z", "#ff7a2f"), p("M34 46 L36 70 Q44 94 60 100 Q76 94 84 70 L86 46Z", "#a5cf6b"), flat("M84 48 L82 70 Q75 92 62 97 Q76 76 74 48Z", "#7ea646"), eyes(e(48, 58, 7, 6.5, "#fff") + e(72, 58, 7, 6.5, "#fff") + dot(50, 59, 3) + dot(70, 59, 3)), p("M38 50 L55 54 M82 50 L65 54", "none", 'stroke-width="4.500"'), p("M60 58 Q48 74 54 78 Q62 80 64 72", "#a5cf6b"), dot(55, 73, 2.5, "#5f8a35"), p("M46 84 Q60 92 76 80"), flat("M56 86 H61 V92 H56Z", "#fff"), p("M6 48 Q60 30 114 48 Q108 58 60 50 Q12 58 6 48Z", "#4a2f7a"), p("M30 43 Q44 16 74 -6 Q92 -8 100 6 Q86 2 82 14 L90 43 Q60 36 30 43Z", "#5b3a96"), p("M34 38 Q60 28 88 37 L89 44 Q60 36 30 44Z", "#c8ff5c"), r(54, 32, 14, 12, "#ffd34d", 2), p("M88 60 Q96 76 74 86", "none", 'stroke-width="3"'), dot(74, 86, 3.5)].join(""))),
     sapo: () => mugshot("#3f6a7a", "#568495", frog(p("M60 104 L46 97 V113 L60 107 L74 113 V97Z", "#e23b4e"))),
+    sapo_ficha: () => mugshot("#5a7a4a", "#739660", [g("translate(17 34) scale(.72)", frog()), p("M60 88 Q58 112 82 108", "none", 'stroke-width="9"'), p("M60 88 Q58 112 82 108", "none", 'stroke="#ff8fa3" stroke-width="4.5"'), p("M42 46 L46 30 L54 40 L61 26 L68 40 L76 30 L80 46Z", "#ffd34d")].join("")),
+    gato_preto: () => mugshot("#5a2f5e", "#754279", [
+      p("M94 118 Q122 104 108 78 Q100 66 108 56", "none", 'stroke-width="17"'),
+      p("M94 118 Q122 104 108 78 Q100 66 108 56", "none", 'stroke="#2c2640" stroke-width="10"'),
+      p("M20 124 Q22 96 44 90 H76 Q98 96 100 124Z", "#2c2640"),
+      p("M26 54 L20 16 L50 34Z M94 54 L100 16 L70 34Z", "#332d4a"),
+      flat("M31 44 L28 27 L42 35Z M89 44 L92 27 L78 35Z", "#c2708f"),
+      p("M22 62 Q24 30 60 30 Q96 30 98 62 Q96 94 60 94 Q24 94 22 62Z", "#332d4a"),
+      flat("M96 62 Q94 92 62 92 Q86 72 76 33 Q94 40 96 62Z", "#221d36"),
+      eyes(e(43, 60, 12, 12, "#ffd34d") + e(77, 60, 12, 12, "#ffd34d") + e(43, 60, 3, 9, INK) + e(77, 60, 3, 9, INK)),
+      p("M30 48 L52 52 M90 48 L68 52", "none", 'stroke-width="5"'),
+      p("M55 74 H65 L60 80Z", "#c2708f"),
+      p("M60 80 V84 M50 86 Q55 90 60 84 Q65 90 70 86"),
+      p("M34 76 L12 72 M34 82 L13 87 M86 76 L108 72 M86 82 L107 87", "none", 'stroke="#fff" stroke-width="2"'),
+      p("M36 34 Q60 22 84 34 L80 26 L66 2 Q56 -4 50 6 L42 26Z", "#6b3fa8"),
+      p("M26 37 Q60 22 94 37 Q60 30 26 37Z", "#8352c4"),
+      p("M41 27 Q60 19 80 27", "none", 'stroke="#c8ff5c" stroke-width="4"')
+    ].join("")),
+    lama: () => prop("#5a5a3a", "#6f6f49", [p("M10 104 Q8 88 28 86 Q34 70 54 74 Q74 66 88 82 Q112 82 110 104 Q100 118 60 118 Q18 118 10 104Z", "#7a5230"), flat("M108 104 Q98 116 62 116 Q92 106 84 82 Q110 84 108 104Z", "#5a3a1e"), p("M40 82 L38 48 Q40 40 47 44 L50 60 L53 34 Q60 28 65 34 L66 58 L74 40 Q82 38 82 46 L76 84Z", "#96673e"), flat("M80 46 L74 84 H62 Q74 66 76 42Z", "#6f4826"), dot(50, 98, 5, INK), dot(72, 98, 5, INK), dot(50, 98, 2.2, "#ffb340"), dot(72, 98, 2.2, "#ffb340"), p("M54 108 Q61 104 68 108", "none", 'stroke-width="3"'), e(20, 62, 5, 6, "#7a5230"), e(98, 60, 6, 7, "#7a5230"), e(26, 38, 3.5, 4, "#7a5230")].join("")),
+    maldicao_bruxa: () => prop("#2a3f3a", "#38554d", [p("M18 66 H102 L96 104 Q60 126 24 104Z", "#3b3560"), flat("M100 67 L94 103 Q78 114 62 116 Q88 96 86 67Z", "#28223f"), e(60, 66, 46, 12, "#3b3560"), e(60, 66, 38, 8, "#a4ec6e"), g("translate(33 24) scale(.45)", frog()), p("M30 50 Q22 40 30 30 Q38 20 28 10 M92 50 Q100 40 92 30 Q84 20 94 10", "none", 'stroke="#c8ff5c" stroke-width="5"'), e(24, 62, 5, 5, "#c8ff5c", 'stroke-width="2.4"'), e(98, 60, 4, 4, "#c8ff5c", 'stroke-width="2.4"'), p("M46 88 L54 94 M54 88 L46 94 M66 88 L74 94 M74 88 L66 94 M52 104 Q60 98 68 104", "none", 'stroke="#c8ff5c" stroke-width="3.4"')].join("")),
     corvo: () => mugshot("#6a5a8a", "#8574a8", [p("M16 124 Q14 80 42 70 H78 Q106 80 104 124Z", "#332d4a"), p("M30 96 L38 110 L44 98 L52 114 L60 100 L68 114 L76 98 L82 110 L90 96", "none"), p("M28 54 Q26 22 60 20 Q94 22 92 54 Q90 86 60 86 Q30 86 28 54Z", "#443c63"), flat("M90 54 Q88 84 62 84 Q82 66 74 24 Q90 32 90 54Z", "#2c2640"), p("M46 24 L38 6 L52 14 L58 0 L64 14 L76 6 L72 24Z", "#443c63"), eyes(e(46, 48, 9, 10, "#fff") + e(74, 48, 9, 10, "#fff") + dot(49, 50, 3.6) + dot(71, 50, 3.6)), p("M36 38 L54 42 M84 38 L66 42", "none", 'stroke-width="4"'), p("M46 58 Q60 52 74 58 L62 84 Q60 87 58 84Z", "#ffb52e"), p("M49 66 L71 66"), p("M60 76 L78 92", "none", 'stroke="#ffd34d" stroke-width="5"'), e(83, 97, 7, 7, "none", 'stroke="#ffd34d" stroke-width="5"')].join("")),
     golemlama: () => mugshot("#5a5a3a", "#76764f", [p("M-2 124 Q0 84 34 80 H86 Q120 84 122 124Z", "#7a5230"), p("M30 44 Q26 22 50 22 Q62 14 76 22 Q96 24 92 46 Q100 70 86 86 Q60 100 34 86 Q20 68 30 44Z", "#96673e"), flat("M90 46 Q98 70 84 84 Q74 92 62 94 Q84 70 74 24 Q92 28 90 46Z", "#6f4826"), e(47, 54, 9, 8, INK), e(73, 54, 9, 8, INK), eyes(dot(47, 54, 4, "#ffb340") + dot(73, 54, 4, "#ffb340")), p("M42 74 Q50 68 58 75 T80 72", "none", 'stroke-width="5"'), p("M20 100 Q24 112 20 122 M96 98 Q92 110 98 122", "none", 'stroke="#5a3a1e" stroke-width="5"'), p("M44 24 L60 -10 L76 24Z", "#ff7a2f"), p("M51 9 L69 9 L73 17 H47Z", "#fff"), p("M36 26 H84", "none", 'stroke-width="7"'), p("M28 48 Q12 44 12 30 Q26 30 32 44Z", "#5fbf4f")].join("")),
     raio: () => prop("#1f3a5e", "#2b5078", [p("M70 2 L26 62 H52 L38 118 L96 46 H66 L88 2Z", "#8dff6b"), flat("M72 8 L82 6 L62 48 H88 L48 100 L60 56 H38Z", "#d8ffc0"), [[18, 30], [104, 76], [22, 96], [104, 22]].map(([x, y]) => p(`M${x} ${y - 7}V${y + 7}M${x - 7} ${y}H${x + 7}`, "none", 'stroke="#d8ffc0"')).join("")].join("")),
@@ -2694,6 +3246,12 @@
   var cogumelos = {
     heroi_cogumelo: () => mugshot("#3a2a4a", "#533d69", g("translate(8.4 16.8) scale(.86)", [mushroom({ cap: "#8d3fb8", capDark: "#642788", spot: "#c8ff5c", iris: "#c8ff5c" }), p("M44 88 Q60 82 76 88 L72 108 Q60 114 48 108Z", "#5c6478"), e(60, 98, 8, 8, "#98a2b8"), p("M55 98 H65 M60 93 V103", "none", 'stroke-width="2.200"'), p("M44 92 L32 84 M76 92 L88 84"), p("M44 12 L40 -4 L51 4 L60 -10 L69 4 L80 -4 L76 12 Q60 6 44 12Z", "#c8ff5c")].join(""))),
     esporo: () => mugshot("#5a7a6a", "#739685", g("translate(16 26) scale(.76)", mushroom({ cap: "#e8a34a", capDark: "#bd7a27", mood: "medo" }))),
+    cogumelo_caverna: () => mugshot("#1c2a3a", "#2a3d52", [p("M4 124 L14 84 L24 124Z M98 124 L108 78 L118 124Z", "#7a6ad0"), flat("M108 82 L116 122 H108Z M14 88 L22 122 H14Z", "#5746a8"), g("translate(9 12) scale(.85)", mushroom({ cap: "#2f7f9a", capDark: "#1f5a70", spot: "#8dffe0", stem: "#cfe0e6", iris: "#8dffe0" })), p("M22 60 Q18 72 24 78 M42 66 Q40 76 44 82 M98 60 Q102 70 97 76", "none", 'stroke="#7fae3a" stroke-width="5"'), dot(24, 82, 3.4, "#7fae3a"), dot(97, 81, 3.4, "#7fae3a")].join("")),
+    cogumelo_prado: () => mugshot("#5a8a3a", "#6fa24a", [
+      p("M-4 124 Q10 106 18 122 Q26 104 36 124 M84 124 Q94 104 102 122 Q110 106 124 124", "#4a7a2a"),
+      g("translate(9 12) scale(.85)", mushroom({ cap: "#f3d9a0", capDark: "#c9a45e", spot: "#fff8e6", mood: "calmo" }) + p("M22 40 Q40 18 60 22 Q82 18 98 40", "none", 'stroke="#5fae4a" stroke-width="6"')),
+      [[34, 40, "#ff8ab8"], [60, 28, "#fff"], [86, 40, "#8fd6ff"]].map(([x, y, c]) => [0, 72, 144, 216, 288].map((a) => g(`rotate(${a} ${x} ${y})`, e(x, y - 6, 4, 5, c, 'stroke-width="2"'))).join("") + dot(x, y, 3, "#ffd34d")).join("")
+    ].join("")),
     cogumelao: () => mugshot("#6a3a2a", "#8a5040", [mushroom({ cap: "#e23b4e", capDark: "#ac2236" }), p("M34 104 Q14 96 8 78 M86 104 Q106 96 112 78", "none", 'stroke-width="15"'), p("M34 104 Q14 96 8 78 M86 104 Q106 96 112 78", "none", 'stroke="#f3e6cd" stroke-width="8"')].join("")),
     mofo: () => prop("#3f5a24", "#527333", [e(60, 66, 50, 42, "#d8f0ff"), e(60, 60, 46, 36, "#f3fbff"), p("M34 58 Q28 40 46 40 Q52 26 66 36 Q86 32 84 50 Q98 62 82 72 Q74 88 58 78 Q36 84 34 58Z", "#7fae3a"), flat("M82 50 Q96 62 80 70 Q74 84 60 76 Q78 66 70 38 Q84 36 82 50Z", "#5a8424"), eyes(e(51, 56, 5, 6, "#fff") + e(68, 56, 5, 6, "#fff") + dot(52, 57, 2.4) + dot(67, 57, 2.4)), p("M52 68 Q60 64 68 68"), [[24, 50], [92, 40], [40, 88], [84, 84], [30, 74]].map(([x, y]) => dot(x, y, 3.5, "#7fae3a")).join("")].join("")),
     nuvem: () => prop("#1d6b41", "#2a8453", [p("M24 88 Q2 84 8 62 Q10 46 28 48 Q32 20 60 22 Q86 18 92 46 Q114 46 112 66 Q112 88 92 88Z", "#b98fd8"), flat("M92 48 Q112 48 110 66 Q110 86 92 86 H62 Q96 76 80 28 Q90 34 92 48Z", "#8f62b5"), e(46, 58, 9, 11, INK), e(74, 58, 9, 11, INK), dot(47, 58, 3.5, "#c8ff5c"), dot(73, 58, 3.5, "#c8ff5c"), p("M46 77 Q60 70 74 77"), [[26, 102], [50, 108], [74, 102], [96, 108], [38, 116], [86, 117]].map(([x, y]) => dot(x, y, 4, "#c8ff5c")).join("")].join(""))
@@ -2704,7 +3262,22 @@
     heroi_esqueletos: () => mugshot("#2f2450", "#463770", g("translate(8.4 16.8) scale(.86)", [ribs, p("M34 100 Q60 122 86 100", "none", 'stroke="#ff4f8b" stroke-width="7" stroke-dasharray="1 10"'), skull({ sockets: false }), p("M28 44 L40 38 L50 46 L60 44 L70 46 L80 38 L92 44 L88 62 Q76 70 64 58 H56 Q44 70 32 62Z", "#ff4f8b"), flat("M36 50 L52 52 Q44 64 37 58Z M68 52 L84 50 L83 58 Q76 64 68 52Z", "#59f0d0"), p("M38 24 L60 -14 L82 24 Q60 14 38 24Z", "#59f0d0"), p("M46 11 L74 16 M52 0 L68 4", "none", 'stroke="#ffd34d" stroke-width="5"'), dot(60, -13, 6, "#ffd34d"), p("M12 116 L20 78", "none", 'stroke-width="11"'), p("M12 116 L20 78", "none", 'stroke="#8dff6b" stroke-width="5"'), p("M44 90 L20 96", "none", 'stroke="#ffd34d" stroke-width="7"')].join(""))),
     esqueleto: () => mugshot("#4a5a6e", "#62748c", [ribs, skull({ glow: "#8fdcff" }), p("M66 18 L62 28 L69 32 L64 40", "none", 'stroke-width="2.800"'), p("M30 34 Q18 28 16 14 M16 14 L10 18 M16 14 L22 12", "none", 'stroke="#f3ead3"')].join("")),
     arqueiro: () => mugshot("#3f5a3a", "#567550", [ribs, p("M10 124 Q18 92 36 84 Q22 30 60 6 Q98 30 84 84 Q102 92 110 124 H80 L78 90 H42 L40 124Z", "#4f7a35"), g("translate(9 12) scale(.85)", skull({ glow: "#ff6b5e" })), p("M24 38 Q32 16 60 6 Q88 16 96 38 Q60 18 24 38Z", "#3b5e27"), p("M106 18 Q130 66 100 118", "none", 'stroke-width="9"'), p("M106 18 Q130 66 100 118", "none", 'stroke="#c98a4b" stroke-width="4"'), p("M106 18 L88 70 L100 118", "none", 'stroke="#fff" stroke-width="2"'), p("M66 72 L120 66", "none", 'stroke-width="5"')].join("")),
+    carregadores: () => mugshot("#5a3a5a", "#724c72", [g("rotate(-7 60 34)", p("M-4 26 L14 14 H110 L128 24 V44 L110 50 H14 L-4 42Z", "#8a4f2f") + flat("M14 40 H112 L128 38 V44 L110 50 H14Z", "#6a3a22") + p("M56 20 V42 M46 28 H66", "none", 'stroke="#ffd34d" stroke-width="5"') + p("M88 16 V48 M24 16 V48", "none", 'stroke="#ffd34d" stroke-width="3"')), ...[[4, 50], [62, 44]].map(([x, y]) => g(`translate(${x} ${y}) scale(.46)`, p("M10 170 Q12 112 44 104 H76 Q108 112 110 170Z", "#2c2440", 'stroke-width="6"') + p("M44 104 L60 150 L76 104Z", "#fffaf0", 'stroke-width="5"') + p("M46 112 L60 120 L74 112 V128 L60 120 L46 128Z", "#c2314f", 'stroke-width="5"') + skull({ glow: "#ffd34d" }) + p("M22 40 H98 V56 Q80 66 64 48 H56 Q40 66 22 56Z", INK) + p("M30 45 L40 52 M74 45 L84 52", "none", 'stroke="#fff" stroke-width="6"'))), p("M8 76 V50 M112 70 V44", "none", 'stroke-width="10"'), p("M8 76 V50 M112 70 V44", "none", 'stroke="#f3ead3" stroke-width="5"')].join("")),
     ossudo: () => mugshot("#4a1f2b", "#69303f", [p("M0 124 Q4 90 36 86 H84 Q116 90 120 124Z", "#3a3650"), e(22, 100, 17, 13, "#57527a"), e(98, 100, 17, 13, "#57527a"), skull({ glow: "#ff4f4f" }), p("M28 34 Q2 26 6 0 Q20 16 40 16Z M92 34 Q118 26 114 0 Q100 16 80 16Z", "#e8dcc0"), p("M24 60 Q20 12 60 10 Q100 12 96 60 L86 72 L84 44 L64 40 L60 62 L56 40 L36 44 L34 72Z", "#57527a"), flat("M94 58 L88 66 L86 42 L72 38 Q84 28 74 14 Q96 22 94 58Z", "#3a3650"), p("M60 10 V40", "none", 'stroke="#d9a441" stroke-width="5"')].join("")),
+    mexer_esqueleto: () => prop("#4a1f6a", "#622d88", [
+      p("M60 -4 V14", "none", 'stroke-width="4"'),
+      e(60, 26, 15, 15, "#c8d0dd"),
+      p("M46 22 H74 M45 30 H75 M54 12 Q48 26 54 40 M66 12 Q72 26 66 40", "none", 'stroke-width="2"'),
+      p("M42 34 L14 60 M78 34 L106 60 M44 20 L20 8 M76 20 L100 8", "none", 'stroke="#ffd34d" stroke-width="3.4" stroke-dasharray="6 6"'),
+      g("translate(30 40) scale(.5)", skull({ glow: "#ff6fb0" })),
+      p("M60 88 V108 M48 94 Q60 90 72 94 M49 101 Q60 97 71 101 M48 94 L28 84 L20 62 M72 94 L92 104 L104 92 M60 108 L46 122 M60 108 L78 122", "none", 'stroke-width="10"'),
+      p("M60 88 V108 M48 94 Q60 90 72 94 M49 101 Q60 97 71 101 M48 94 L28 84 L20 62 M72 94 L92 104 L104 92 M60 108 L46 122 M60 108 L78 122", "none", 'stroke="#f3ead3" stroke-width="5"'),
+      p("M98 34 V52 M98 34 L110 30 V48", "none", 'stroke-width="3.4"'),
+      dot(95, 53, 4),
+      dot(107, 49, 4),
+      p("M8 96 V110", "none", 'stroke-width="3.4"'),
+      dot(5, 111, 4)
+    ].join("")),
     reerguer: () => prop("#1f4a5e", "#2b6078", [p("M22 104 V44 Q22 8 60 8 Q98 8 98 44 V104Z", "#a9b0c0"), flat("M96 44 V104 H80 Q88 50 70 10 Q96 14 96 44Z", "#7f879c"), text(60, 42, 18, "R.I.P.", INK, "", 38), text(60, 58, 10, "volta já", INK, "", 32), p("M4 104 Q30 90 60 100 Q90 90 116 104 V122 H4Z", "#7a4f2f"), p("M50 104 V80 M50 84 L38 72 M50 80 L46 64 M52 80 L56 64 M54 82 L66 70", "none", 'stroke-width="11"'), p("M50 104 V80 M50 84 L38 72 M50 80 L46 64 M52 80 L56 64 M54 82 L66 70", "none", 'stroke="#f3ead3" stroke-width="5"'), p("M94 22 L84 40 H94 L86 58", "none", 'stroke="#ffd34d" stroke-width="6"')].join(""))
   };
 
@@ -2713,6 +3286,28 @@
   var goblins = {
     heroi_goblins: () => mugshot("#4a3a1f", "#65512d", [shirt("#c2314f"), p("M44 92 L60 116 L76 92", "#fff27a"), p("M40 96 Q60 124 80 96", "none", 'stroke-width="9"'), p("M40 96 Q60 124 80 96", "none", 'stroke="#ffd34d" stroke-width="4.500"'), e(60, 113, 9, 9, "#ffd34d"), text(60, 118, 13, "$"), goblin2({ look: false, mouth: "M40 74 Q60 80 82 72 Q76 92 60 92 Q46 91 40 74Z" }), r(50, 77, 9, 8, "#ffd34d", 1, 'stroke-width="2"'), p("M30 46 H57 L55 60 Q46 66 34 60Z M63 46 H90 L86 60 Q74 66 65 60Z", INK), p("M57 49 H63"), text(44, 60, 14, "$", "#ffd34d"), text(76, 60, 14, "$", "#ffd34d"), p("M30 36 Q34 8 60 8 Q88 8 90 36 Q60 26 30 36Z", "#7443b5"), p("M20 40 Q60 22 100 40 L96 32 Q60 16 24 32Z", "#5b2f94"), p("M84 22 Q104 0 110 14 Q104 30 88 28Z", "#59f0d0")].join("")),
     batedor: () => mugshot("#5a7a4a", "#73965f", [shirt("#7a5a35"), goblin2({ look: false, mouth: "M50 82 Q60 78 70 82" }), p("M32 34 Q40 14 60 14 Q80 14 88 34 Q60 24 32 34Z", "#4f7a35"), r(29, 44, 28, 24, INK, 6), r(63, 44, 28, 24, INK, 6), r(54, 48, 12, 10, "#55506b", 2), e(43, 56, 10, 9, "#8fdcff"), e(77, 56, 10, 9, "#8fdcff"), dot(43, 57, 4), dot(77, 57, 4), p("M12 88 Q18 72 30 66 M108 88 Q102 72 90 66", "none", 'stroke="#241a2e" stroke-width="12"'), p("M12 88 Q18 72 30 66 M108 88 Q102 72 90 66", "none", 'stroke="#7cc24a" stroke-width="6"')].join("")),
+    goblin_ko: () => mugshot("#7a2a35", "#983d49", [
+      p("M16 124 Q20 98 42 91 H78 Q100 98 104 124Z", "#7cc24a"),
+      p("M44 92 L48 124 H72 L76 92 L68 88 H52Z", "#27304f"),
+      goblin2({ look: false, mouth: "M44 74 Q60 82 78 72 Q74 88 60 88 Q48 88 44 74Z" }),
+      r(53, 77, 7, 7, "#fff", 1, 'stroke-width="2"'),
+      e(47, 55, 9, 9, "#ffe98a"),
+      dot(49, 56, 3.4),
+      p("M36 45 L55 51", "none", 'stroke-width="5"'),
+      e(74, 55, 13, 11, "#6d4a9c"),
+      p("M65 57 Q74 52 83 57", "none", 'stroke-width="4"'),
+      p("M29 44 Q28 14 60 14 Q92 14 91 44 Q84 34 74 34 H46 Q36 34 29 44Z", "#e23b4e"),
+      text(60, 30, 13, "K.O.", "#fff", "", 26),
+      e(20, 98, 19, 18, "#e23b4e"),
+      p("M34 88 Q42 90 38 100", "#e23b4e"),
+      r(10, 112, 22, 10, "#fff", 3),
+      e(100, 98, 19, 18, "#e23b4e"),
+      p("M86 88 Q78 90 82 100", "#e23b4e"),
+      r(88, 112, 22, 10, "#fff", 3),
+      p("M12 90 Q16 84 24 86 M92 88 Q96 83 104 86", "none", 'stroke="#ff9aa5" stroke-width="3.4"')
+    ].join("")),
+    goblin_ficha: () => mugshot("#8a6a35", "#a5834a", [p("M2 60 H16 M-2 78 H14 M2 96 H16", "none", 'stroke="#fff" stroke-width="4"'), g("translate(10 14) scale(.86)", [shirt("#c98a4b"), p("M42 91 L60 106 L78 91", "none"), goblin2({ skin: "#8fd45c", dark: "#6bab3f", mouth: "M42 72 Q60 78 80 70 Q78 92 60 92 Q44 92 42 72Z" }), flat("M48 75 H74 L72 80 H50Z", "#fff"), p("M31 44 Q60 32 89 44 L88 35 Q60 22 32 35Z", "#59c9f0"), p("M96 20 Q108 30 100 34 Q92 34 96 20Z", "#8fdcff", 'stroke-width="2.6"')].join(""))].join("")),
+    caixa: () => mugshot("#5a5a6e", "#737388", [p("M16 58 L60 46 L104 58 V112 L60 122 L16 112Z", "#d39a5a"), p("M16 58 L60 70 L104 58 M60 70 V122", "none"), flat("M62 72 L102 61 V110 L62 119Z", "#b57c40"), p("M16 58 L4 44 L46 34 L60 46Z M104 58 L116 44 L74 34 L60 46Z", "#e4b073"), p("M36 63 V84 L44 87 V65", "#f3e2bd", 'stroke-width="2.6"'), g("rotate(-9 82 94)", r(67, 82, 32, 17, "#fff", 1, 'stroke-width="2.6"') + text(83, 95, 11, "FRÁGIL", "#e23b4e", "", 27)), e(30, 98, 4.5, 6, "#ffe98a", 'stroke-width="2.4"'), e(44, 101, 4.5, 6, "#ffe98a", 'stroke-width="2.4"'), dot(31, 99, 2), dot(45, 102, 2)].join("")),
     ladrao: () => mugshot("#3f3a5e", "#575180", [p("M74 62 Q118 60 116 96 Q114 122 84 122 Q60 110 74 62Z", "#c9a06a"), text(96, 104, 26, "$"), p("M72 66 Q84 56 98 62", "none", 'stroke-width="6"'), shirt("#e9e4f5"), p("M22 106 H98 M19 117 H101", "none", 'stroke-width="6"'), goblin2({ mood: "calmo" }), p("M28 50 Q46 42 60 50 Q74 42 92 50 L88 64 Q74 68 60 60 Q46 68 32 64Z", INK), e(46, 56, 6, 5, "#ffe98a"), e(74, 56, 6, 5, "#ffe98a"), dot(49, 56, 2.6), dot(77, 56, 2.6), p("M30 40 Q32 12 60 12 Q88 12 90 40 Q60 30 30 40Z", "#4a4560"), p("M30 40 Q60 30 90 40", "none", 'stroke-width="7"')].join("")),
     dinamite: () => mugshot("#8a3a24", "#ab5034", [shirt("#4a4560"), [30, 48, 66].map((x) => r(x, 92, 16, 34, "#e23b4e", 4)).join(""), p("M28 106 H84", "none", 'stroke="#ffd34d" stroke-width="6"'), goblin2({ mood: "medo", mouth: "M38 72 Q60 78 84 70 Q80 94 60 94 Q42 92 38 72Z" }), flat("M44 75 H76 L74 81 H46Z", "#fff"), r(50, 4, 20, 32, "#e23b4e", 4), p("M50 14 H70 M50 26 H70", "none", 'stroke="#ffd34d" stroke-width="4"'), p("M60 4 Q64 -8 78 0", "none", 'stroke="#f3e2bd"'), p("M80 0 L76 -8 L83 -4 L90 -8 L87 0 L92 7 L84 6 L78 10Z", "#ffd34d", 'class="spark"')].join("")),
     chefegoblin: () => mugshot("#5a2a4a", "#793d65", [p("M4 124 Q8 94 40 88 H80 Q112 94 116 124Z", "#27304f"), p("M46 90 L60 106 L74 90 L70 124 H50Z", "#fff"), p("M56 102 H64 L68 124 H52Z", "#e23b4e"), goblin2({ skin: "#5fa53f", dark: "#40782a" }), p("M32 38 L24 10 L30 10 L36 20 L38 4 H44 L47 20 L56 2 H64 L73 20 L76 4 H82 L84 20 L90 10 L96 10 L88 38 Q60 28 32 38Z", "#ffd34d"), dot(60, 24, 5, "#e23b4e"), p("M74 78 L98 84", "none", 'stroke="#fff8e6" stroke-width="7"'), p("M96 83 L102 85", "none", 'stroke="#ff7a2f" stroke-width="7"')].join("")),
@@ -2790,8 +3385,11 @@
   var gosmas = {
     heroi_slime: () => mugshot("#3d4a3a", "#52624c", [slime({ ...green2, mood: "bravo", inside: g("translate(20 104) rotate(-14)", p("M4 0H26M9-6V6M15-7V7M21-5V5", "none", 'stroke="#e9ffd8" stroke-width="3"') + p("M26-6 L38 0 L26 6Z", "#e9ffd8", 'stroke="#e9ffd8"')) + g("translate(78 92) rotate(12)", p("M0 0 H12 V14 L22 18 V24 H0Z", "#8d5a35")), mouth: "M42 88 Q60 84 78 88 Q74 104 60 104 Q46 104 42 88Z" }), flat("M52 89 L56 96 L60 89Z M66 89 L70 96 L73 90Z", "#fff"), e(60, 36, 42, 10, "#5c6478"), e(60, 31, 42, 10, "#98a2b8"), p("M36 31 H84 M46 26 H74 M46 36 H74", "none", 'stroke-width="2.600"'), p("M22 34 Q18 50 22 56 Q28 52 27 38 M94 36 Q92 48 96 52 Q101 48 99 34", "#7ed348")].join("")),
     gosminha: () => mugshot("#5a6b8a", "#7385a6", g("translate(12 30) scale(.8)", slime({ ...green2, mood: "medo", mouth: "M54 90 Q60 86 66 90" }))),
+    gelatina: () => mugshot("#7a5a3a", "#96724c", [e(60, 108, 52, 9, "#d7dfec"), p("M26 106 Q24 84 32 56 Q34 42 44 40 H76 Q86 42 88 56 Q96 84 94 106 Q60 114 26 106Z", "#ff6f7f"), flat("M92 104 Q82 108 72 109 Q82 74 74 42 Q84 44 86 56 Q94 84 92 104Z", "#d9485c"), p("M44 46 Q38 74 40 104 M60 42 V54 M76 46 Q82 74 80 104", "none", 'stroke="#ffb3bb" stroke-width="4"'), e(48, 74, 9, 10, "#fff"), e(72, 74, 9, 10, "#fff"), dot(50, 76, 4), dot(74, 76, 4), p("M50 92 Q60 100 70 92", "none", 'stroke-width="3.400"'), p("M56 40 V22 H64 V40Z", "#fffaf0"), p("M56 34 L64 28", "none", 'stroke="#59a0f0" stroke-width="3"'), p("M60 20 Q52 14 60 4 Q68 14 60 20Z", "#ffd34d"), dot(14, 40, 4, "#59f0d0"), dot(104, 34, 4, "#ffd34d"), dot(100, 60, 3, "#ff8ab8"), dot(18, 66, 3, "#8fd6ff")].join("")),
+    slime_fominha: () => mugshot("#4a3a6a", "#5f4b86", g("translate(9 18) scale(.85)", [slime({ c: "#b58ae8", dark: "#8a5fc0", light: "#ecdcff", w: 1.1, mood: "bravo", mouth: "M30 82 Q60 74 90 82 Q90 112 60 114 Q30 112 30 82Z" }), flat("M36 83 L42 92 L48 81Z M52 80 L58 90 L64 80Z M70 81 L77 92 L84 83Z", "#fff"), g("translate(48 96)", p("M0 12 Q0 0 12 0 Q24 0 24 12Z", "#a4ec6e", 'stroke-width="2.600"') + dot(8, 7, 2) + dot(16, 7, 2)), p("M8 44 V20 M2 20 V34 Q2 42 8 42 Q14 42 14 34 V20", "none", 'stroke-width="8"'), p("M8 100 V20 M2 20 V34 Q2 42 8 42 Q14 42 14 34 V20", "none", 'stroke="#d7dfec" stroke-width="3.600"'), p("M112 100 V60", "none", 'stroke-width="8"'), p("M112 100 V60", "none", 'stroke="#d7dfec" stroke-width="3.600"'), p("M107 64 V18 Q120 26 118 64Z", "#d7dfec")].join(""))),
     slimemedio: () => mugshot("#6b5a8a", "#8573a6", slime({ c: "#4fc4b0", dark: "#319484", light: "#cffff4", inside: g("translate(70 96)", p("M0 10 Q-4-2 10-2 Q10-14 20-14 Q30-12 27-2 L34 1 L27 5 Q28 16 12 16 Q2 16 0 10Z", "#ffd34d", 'stroke-width="2.600"') + dot(21, -7, 2)) })),
     slimegordo: () => mugshot("#7a3f55", "#99556d", [slime({ c: "#e87ab0", dark: "#bd4f86", light: "#ffe0ef", w: 1.12, inside: g("translate(74 100)", p("M0 0 Q2-12 15-12 Q28-12 30 0Z", "#e8a34a") + p("M-2 0 H32 V5 H-2Z", "#5fbf4f") + p("M0 5 H30 V9 Q28 13 15 13 Q2 13 0 9Z", "#e8a34a")), mouth: "M50 88 Q60 92 70 88" }), p("M40 100 Q60 110 80 100 M34 111 Q60 122 86 111", "none", 'stroke="#a53f73"')].join("")),
+    gosmicula: () => mugshot("#5a7a5e", "#739677", [e(60, 112, 40, 9, "#58a72c"), p("M34 108 Q30 72 60 70 Q90 72 86 108 Q74 118 60 116 Q44 118 34 108Z", "#a4ec6e"), flat("M84 106 Q74 116 62 114 Q80 100 72 74 Q88 82 84 106Z", "#7ed348"), e(58, 90, 11, 12, "#fff"), dot(60, 92, 5), dot(57, 88, 1.8, "#fff"), p("M53 107 Q58 110 63 107"), e(96, 88, 6, 6, "#a4ec6e", 'stroke-width="2.6"'), e(24, 98, 4.5, 4.5, "#a4ec6e", 'stroke-width="2.6"')].join("")),
     gosma_ficha: () => mugshot("#4a7a96", "#6397b5", [p("M60 26 Q92 66 90 88 Q88 116 60 116 Q32 116 30 88 Q28 66 60 26Z", "#8fe05a"), flat("M88 88 Q86 114 62 114 Q82 98 70 42 Q90 70 88 88Z", "#61b234"), e(49, 84, 7, 8, "#fff"), e(71, 84, 7, 8, "#fff"), dot(50, 85, 3.2), dot(70, 85, 3.2), p("M55 101 Q60 105 65 101"), p("M42 74 Q46 62 52 56", "none", 'stroke="#e4ffc8" stroke-width="5"')].join(""))
   };
 
@@ -2845,6 +3443,7 @@
     ].join("")),
     filhote: () => mugshot("#5f7a9a", "#7a96b8", g("translate(10 16) scale(.84)", body("#a9a0b8", "#fff") + wolf({ fur: "#b5abc4", dark: "#9187a3", muzzle: "#fff", mood: "medo", iris: "#fff", fangs: false }) + e(60, 84, 13, 10, "#ff8fb5") + e(60, 84, 6, 5, "#fff") + p("M34 100 Q60 112 86 100", "none", 'stroke="#e23b4e" stroke-width="7"') + e(60, 110, 7, 7, "#ffd34d"))),
     lobocinza: () => mugshot("#4a566e", "#61708c", [body("#6b7389", "#dfe3ec"), wolf(grey), p("M36 98 Q60 114 84 98", "none", 'stroke-width="10"'), p("M36 98 Q60 114 84 98", "none", 'stroke="#a5703f" stroke-width="5"'), g("rotate(-4 60 113)", r(38, 104, 44, 16, "#ffd34d", 3) + text(60, 116, 11, "SEM DONO", INK, "", 38)), p("M84 36 L92 48 M89 33 L97 45", "none", 'stroke="#e79a9a" stroke-width="2.600"')].join("")),
+    lobo_bolsa: () => mugshot("#2f5a4a", "#3d725e", [p("M4 104 L22 86 L34 96 L58 60 L72 70 L112 14", "none", 'stroke="#59f0a0" stroke-width="5"'), p("M98 14 H114 V30", "none", 'stroke="#59f0a0" stroke-width="5"'), g("translate(8 14) scale(.87)", [p("M8 128 Q10 96 38 88 H82 Q110 96 112 128Z", "#2f3a5f"), p("M42 88 L60 122 L78 88Z", "#fffaf0"), p("M54 98 H66 L64 106 L69 126 H51 L56 106Z", "#e23b4e"), wolf({ ...grey, brow: INK }), p("M36 24 Q60 2 84 24 Q72 18 60 22 Q48 18 36 24Z", "#4a5068"), r(30, 44, 25, 18, "none", 3, 'stroke="#ffd34d" stroke-width="4"'), r(65, 44, 25, 18, "none", 3, 'stroke="#ffd34d" stroke-width="4"'), p("M55 50 H65", "none", 'stroke="#ffd34d" stroke-width="4"')].join("")), e(100, 92, 14, 14, "#ffd34d"), text(100, 99, 19, "$", INK)].join("")),
     loboveloz: () => mugshot("#a55a24", "#c4742f", [p("M0 26 H14 M0 50 H8 M0 92 H16", "none", 'stroke="#fff" stroke-width="4"'), body("#7a5038", "#f1dcb8"), p("M40 92 Q14 84 2 98 L8 106 Q24 100 44 104Z", "#e23b4e"), wolf({ fur: "#b9784a", dark: "#92552d", muzzle: "#f1dcb8" }), p("M24 44 Q60 26 96 44 L96 50 Q60 34 24 50Z", INK), r(29, 43, 28, 21, "#8fdcff", 9), r(63, 43, 28, 21, "#8fdcff", 9), dot(45, 55, 4), dot(75, 55, 4), p("M57 52 H63"), p("M34 48 L40 46 M68 48 L74 46", "none", 'stroke="#fff"')].join("")),
     uivo: () => prop("#1f2650", "#2c3569", [e(66, 46, 40, 40, "#ffe9a3"), dot(80, 32, 7, "#e8c86a"), dot(56, 60, 5, "#e8c86a"), dot(84, 60, 4, "#e8c86a"), p("M20 122 Q24 86 42 74 L36 52 L48 58 L70 26 L74 40 Q70 58 62 66 L70 84 Q74 104 78 122Z", "#4a4560"), p("M56 50 L62 48", "none", 'stroke="#fff"'), p("M82 22 Q90 18 92 10 M90 32 Q100 28 104 18", "none", 'stroke="#59f0d0" stroke-width="4"')].join("")),
     // Versões da luta do Alfa. O Filhote e o Lobo Cinzento normais continuam na luta do Lobo Solitário.
@@ -2876,6 +3475,28 @@
       r(42, 105, 36, 14, INK, 4),
       text(60, 116, 11, "GPS ON", "#59f0a0", "", 28)
     ].join("")),
+    filhote_alfa: () => lobos.filhote_chad(),
+    loba_alfa: () => mugshot("#5a2a5e", "#743d79", [
+      p("M8 124 Q10 98 38 88 H82 Q110 98 112 124Z", "#e8547a"),
+      p("M42 88 Q60 108 78 88 L74 98 Q60 112 46 98Z", "#dcc6cf"),
+      orelhas("#8a6a86"),
+      p("M92 12 L99 26 M90 18 L96 14", "none", 'stroke="#ffd34d" stroke-width="3.4"'),
+      p("M32 46 Q34 24 60 24 Q86 24 88 46 L96 64 L88 70 L84 82 L72 96 H48 L36 82 L32 70 L24 64Z", "#8a6a86"),
+      flat("M86 46 L93 63 L86 69 L82 81 L71 94 H62 Q82 74 76 28 Q86 34 86 46Z", "#6b4e68"),
+      p("M46 66 Q60 54 74 66 L70 86 Q60 96 50 86Z", "#eadbe2"),
+      p("M52 63 Q60 58 68 63 Q66 71 60 72 Q54 71 52 63Z", INK),
+      dot(57, 64, 1.8, "#fff"),
+      p("M49 80 Q60 88 71 78"),
+      flat("M66 82 L71 79 L70 87Z", "#fff"),
+      eyes(p("M35 54 Q44 44 54 55 Q44 62 35 54Z M85 54 Q76 44 66 55 Q76 62 85 54Z", "#ffe98a", 'stroke-width="2.6"') + dot(46, 54, 3) + dot(74, 54, 3)),
+      p("M35 54 L29 49 M38 49 L33 43 M85 54 L91 49 M82 49 L87 43", "none", 'stroke-width="2.8"'),
+      p("M36 42 L53 46 M84 42 L67 46", "none", 'stroke-width="4.5"'),
+      p("M36 32 Q40 6 66 8 Q88 10 86 34 Q78 22 64 24 Q52 40 36 32Z", "#f4e6d2"),
+      flat("M84 30 Q82 14 66 11 Q74 18 74 23 Q80 24 84 30Z", "#cdb48f"),
+      corrente,
+      e(60, 115, 6.5, 6.5, "#ffd34d", 'stroke-width="2.6"')
+    ].join("")),
+    pretreino: () => prop("#8a1f3a", "#a62c4a", [p("M34 34 H86 L80 116 H40Z", "#59f0a0"), flat("M84 35 L79 115 H64 Q76 80 72 35Z", "#2fbf77"), p("M30 22 H90 V36 H30Z", INK), p("M52 22 V10 H68 V22Z", "#4a4560"), r(38, 58, 44, 34, "#fff", 3), text(60, 73, 13, "PRÉ", "#e23b4e", "", 26), text(60, 87, 12, "TREINO", INK, "", 36), p("M16 30 L26 38 M8 58 H20 M14 88 L25 80 M104 30 L94 38 M112 58 H100 M106 88 L95 80", "none", 'stroke="#ffd34d" stroke-width="5"'), p("M42 44 V52 M50 42 V52", "none", 'stroke="#d8ffe8" stroke-width="3.4"')].join("")),
     loboalfa: () => mugshot("#3a1f2b", "#55303f", [
       p("M-8 124 Q-10 92 14 88 L34 78 H86 L106 88 Q130 92 128 124Z", "#332f47"),
       p("M2 104 L16 88 L22 102 L36 90 L44 108 L60 98 L76 108 L84 90 L98 102 L104 88 L118 104", "#4a4560"),
@@ -2940,6 +3561,34 @@
     vaca: () => mugshot("#2f5a7a", "#43749a", [p("M12 124 Q16 98 40 94 H80 Q104 98 108 124Z", "#fffaf0"), p("M76 95 Q104 98 107 122 H86 Q92 108 76 95Z", INK), p("M34 30 Q18 26 18 8 Q34 8 44 24Z M86 30 Q102 26 102 8 Q86 8 76 24Z", "#ecd6a6"), p("M32 42 L6 34 Q8 56 32 56Z M88 42 L114 34 Q112 56 88 56Z", "#fffaf0"), p("M32 40 Q34 20 60 20 Q86 20 88 40 L84 72 Q60 84 36 72Z", "#fffaf0"), p("M62 20 Q88 20 88 42 L86 58 Q66 58 62 20Z", INK), eyes(e(46, 46, 9, 10, "#fff") + e(74, 46, 9, 10, "#fff") + dot(46, 46, 2.5) + dot(74, 46, 2.5)), p("M30 74 Q34 60 60 60 Q86 60 90 74 Q88 94 60 94 Q32 94 30 74Z", "#ffb0c0"), e(48, 74, 4, 5, INK, 'stroke="none"'), e(72, 74, 4, 5, INK, 'stroke="none"'), p("M50 86 Q60 82 70 86"), p("M36 100 Q60 112 84 100", "none", 'stroke="#8dffb8" stroke-width="6"'), e(60, 111, 8, 8, "#8dffb8"), p("M14 12 Q60 -6 106 12", "none", 'stroke="#fff27a" stroke-width="4" stroke-dasharray="7 8"')].join("")),
     sonda: () => mugshot("#5a2a4a", "#763a62", [p("M60 26 V8 M60 90 V112 M34 84 L20 108 M86 84 L100 108", "none", 'stroke-width="7"'), dot(60, 7, 7, INK), dot(60, 7, 4, "#ff4f6b"), r(0, 44, 24, 30, "#5b7fe0", 2), r(96, 44, 24, 30, "#5b7fe0", 2), p("M12 44 V74 M0 59 H24 M108 44 V74 M96 59 H120", "none", 'stroke-width="2.400"'), e(60, 58, 38, 36, "#c8d0dd"), flat("M96 58 Q94 90 62 93 Q88 70 76 26 Q96 38 96 58Z", "#949fb6"), e(60, 58, 24, 24, "#fff"), eyes(e(64, 60, 14, 14, "#3fae9b") + dot(66, 61, 7) + dot(61, 55, 3.5, "#fff")), p("M34 40 Q60 22 86 40", "none", 'stroke-width="5"'), g("rotate(-20 100 106)", e(100, 100, 11, 11, "#8fe3ff") + p("M107 108 L116 118", "none", 'stroke-width="6"'))].join("")),
     androide: () => mugshot("#2a5a58", "#3a7673", [p("M8 124 Q12 96 40 92 H80 Q108 96 112 124Z", "#27304f"), p("M48 92 L60 112 L72 92Z", "#fff"), p("M60 104 L46 97 V112Z M60 104 L74 97 V112Z", "#e23b4e"), r(48, 84, 24, 12, "#7f8bab"), r(26, 30, 68, 58, "#d5dcea", 16), flat("M92 46 V74 Q92 86 80 86 H66 Q84 74 78 32 Q92 34 92 46Z", "#a3aec6"), r(34, 44, 52, 22, INK, 10), eyes(p("M42 57 Q48 50 54 57 M66 57 Q72 50 78 57", "none", 'stroke="#59f0d0" stroke-width="4.500"')), p("M48 76 H72 M54 73 V79 M60 73 V79 M66 73 V79", "none", 'stroke-width="2.600"'), r(16, 48, 11, 22, "#e23b4e", 4), r(93, 48, 11, 22, "#e23b4e", 4), p("M34 30 V6 H82 V30Z", "#27304f"), p("M22 30 H98", "none", 'stroke-width="9"'), p("M35 23 H81", "none", 'stroke="#e23b4e" stroke-width="6"'), g("rotate(10 96 104)", r(72, 96, 46, 19, "#fffaf0", 3) + text(95, 110, 11, "COM LICENÇA", INK, "", 38))].join("")),
+    // Jogador de hóquei perdido no espaço: traje de astronauta, máscara pintada como careta e taco.
+    mascarado: () => mugshot("#14183a", "#1f2550", [
+      [[12, 20], [104, 34], [20, 72], [110, 78], [96, 14]].map(([x, y]) => dot(x, y, 2, "#fff")).join(""),
+      p("M112 4 L90 124", "none", 'stroke-width="12"'),
+      p("M112 4 L90 124", "none", 'stroke="#d9a35c" stroke-width="6"'),
+      p("M110 14 L112 4 M107 26 L109 18", "none", 'stroke="#27304f" stroke-width="6"'),
+      p("M2 124 Q2 98 28 92 H92 Q118 98 118 124Z", "#ff8a3a"),
+      flat("M116 122 Q114 100 92 94 Q100 108 98 124Z", "#d0631c"),
+      r(42, 100, 36, 24, "#eef3fb", 4),
+      dot(51, 109, 3.4, "#e23b4e"),
+      dot(61, 109, 3.4, "#ffd34d"),
+      dot(71, 109, 3.4, "#59f0a0"),
+      p("M22 98 V124", "none", 'stroke="#fff" stroke-width="5"'),
+      e(60, 54, 45, 43, "#3b4a86"),
+      e(60, 54, 45, 43, "#8fe3ff", 'fill-opacity=".28"'),
+      p("M32 34 Q60 16 88 34 L92 58 L78 84 L60 92 L42 84 L28 58Z", "#e2323f"),
+      flat("M87 36 L90 58 L77 82 L62 90 Q82 66 74 28Z", "#a81f30"),
+      p("M60 24 L66 40 L60 50 L54 40Z", "#fff", 'stroke-width="2.4"'),
+      p("M36 46 L56 54 L52 62 L38 58Z M84 46 L64 54 L68 62 L82 58Z", INK),
+      dot(48, 56, 2.6, "#ffe98a"),
+      dot(72, 56, 2.6, "#ffe98a"),
+      p("M38 68 Q60 76 82 68 L74 82 Q60 87 46 82Z", "#fff"),
+      p("M46 71 L49 77 L53 73 L57 79 L60 74 L63 79 L67 73 L71 77 L74 71", "none", 'stroke-width="2.4"'),
+      p("M24 42 Q30 22 48 16", "none", 'stroke="#fff" stroke-width="5"'),
+      p("M22 90 Q60 106 98 90", "none", 'stroke-width="11"'),
+      p("M22 90 Q60 106 98 90", "none", 'stroke="#c8d0dd" stroke-width="5"')
+    ].join("")),
+    laser: () => prop("#1d2350", "#2a3270", [p("M46 62 L124 12 M46 70 L124 84", "none", 'stroke-width="13"'), p("M46 62 L124 12 M46 70 L124 84", "none", 'stroke="#ff4f8b" stroke-width="7"'), p("M46 62 L124 12 M46 70 L124 84", "none", 'stroke="#ffd0e2" stroke-width="2.4"'), p("M4 56 H40 L52 60 V74 L40 78 H28 L22 104 H6 L10 76 L4 74Z", "#8fe36a"), flat("M6 72 H48 V73 L39 76 H26 L21 102 H15 L20 76Z", "#5fb344"), e(48, 67, 7, 10, "#ffd34d"), p("M14 56 V44 H30 V56", "#c3a9ef"), dot(18, 66, 3), dot(28, 66, 3), p("M92 24 l3 -12 l4 9 l9 -3 l-5 9 l9 5 l-11 1Z M98 86 l6 9 l-11 1 l3 10 l-9 -6", "#fff27a", 'stroke-width="2.6"')].join("")),
     trator: () => prop("#2a2358", "#3a3178", [p("M42 48 L12 118 H108 L78 48Z", "#fff27a", 'opacity=".9"'), p("M46 60 H74 M38 78 H82 M28 98 H92", "none", 'stroke="#fff" stroke-width="4"'), g("translate(18 -6) scale(.7)", saucer()), g("rotate(18 60 92)", p("M48 76 Q48 66 60 66 Q72 66 72 76 L74 84 H46Z", "#98a2b8") + r(47, 84, 26, 22, "#eab690", 6) + dot(54, 94, 2.6) + dot(66, 94, 2.6) + e(60, 101, 3.5, 3, INK) + p("M46 86 L32 78 M74 86 L88 76", "none", 'stroke-width="6"')), p("M60 58 V46 M53 52 L60 44 L67 52", "none", 'stroke-width="4"')].join("")),
     circulo: () => prop("#b58a2a", "#cda23a", [e(60, 66, 54, 44, "#e8c453"), e(60, 66, 42, 33, "#8a9a3a"), e(60, 66, 31, 24, "#e8c453"), e(60, 66, 19, 14, "#8a9a3a"), eyes(p("M48 62 Q58 60 59 69 Q50 73 48 62Z M72 62 Q62 60 61 69 Q70 73 72 62Z", INK)), [[12, 30], [108, 30], [14, 104], [106, 104]].map(([x, y]) => e(x, y, 10, 9, "#8a9a3a") + e(x, y, 4, 4, "#e8c453")).join(""), p("M20 36 L32 46 M100 36 L88 46 M22 98 L32 90 M98 98 L88 90", "none", 'stroke="#8a9a3a" stroke-width="7"'), g("translate(74 4) scale(.34)", saucer())].join(""))
   };
@@ -3118,6 +3767,65 @@
     olhar ? p("M48 79 Q60 72 72 79", "none", 'stroke-width="3"') : p("M48 75 Q54 70 60 74 Q66 77 73 72", "none", 'stroke-width="3"') + p("M40 68 Q37 73 40 76 Q44 73 40 68Z", "#8fd6ff", 'stroke-width="2"')
   ].join("");
   var medusa = {
+    minotauro_baladeiro: () => mugshot("#3a1f5a", "#5a2f86", [g("translate(5 9) scale(.92)", [
+      p("M2 124 Q8 88 40 82 H80 Q112 88 118 124Z", "#2c2440"),
+      p("M42 82 L60 116 L78 82Z", "#ff5fa8"),
+      p("M46 92 Q60 108 74 92", "none", 'stroke="#ffd34d" stroke-width="5"'),
+      p("M34 32 Q8 34 6 6 Q18 20 42 18Z M86 32 Q112 34 114 6 Q102 20 78 18Z", "#f3e3c0"),
+      p("M32 44 L10 40 Q14 56 32 56Z M88 44 L110 40 Q106 56 88 56Z", "#8a5534"),
+      p("M32 42 Q32 14 60 14 Q88 14 88 42 L82 80 Q60 96 38 80Z", "#a8673c"),
+      flat("M86 42 L80 79 Q72 86 62 87 Q82 60 74 18 Q86 26 86 42Z", "#84492a"),
+      p("M44 18 Q50 2 60 10 Q70 0 76 18 Q60 26 44 18Z", "#ff5fa8"),
+      p("M28 38 H92 L88 56 Q74 62 64 48 H56 Q46 62 32 56Z", INK),
+      p("M36 44 L46 52 M72 44 L82 52", "none", 'stroke="#59f0d0" stroke-width="4"'),
+      e(60, 74, 21, 13, "#e0b48c"),
+      e(52, 72, 3.5, 4.5, INK),
+      e(68, 72, 3.5, 4.5, INK),
+      p("M52 80 Q60 96 68 80", "none", 'stroke="#ffd34d" stroke-width="4"')
+    ].join("")), dot(12, 66, 4, "#59f0d0"), dot(108, 72, 5, "#ffd34d"), dot(20, 88, 3, "#ff5fa8")].join("")),
+    perseus: () => mugshot("#2f5a7a", "#3f7296", [
+      p("M20 124 Q22 92 44 84 H76 Q98 92 100 124Z", "#fffaf0"),
+      p("M42 86 Q70 100 92 124 H72 Q56 104 36 96Z", "#c2314f"),
+      p("M50 72 V88 Q60 94 70 88 V72Z", "#d9a06c"),
+      p("M36 44 Q36 26 60 26 Q84 26 84 44 Q84 72 60 82 Q36 72 36 44Z", "#f0bd8a"),
+      flat("M82 44 Q82 70 62 80 Q78 60 72 30 Q82 34 82 44Z", "#d0925f"),
+      p("M34 48 Q26 14 60 12 Q94 14 86 48 L76 40 Q60 32 44 40Z", "#e0a63a"),
+      p("M56 14 Q50 -4 28 0 Q36 6 34 18 Q46 12 56 22Z", "#c2314f"),
+      p("M60 34 V52", "none", 'stroke="#e0a63a" stroke-width="6"'),
+      eyes(e(48, 50, 6, 7, "#fff") + e(72, 50, 6, 7, "#fff") + dot(51, 51, 2.8) + dot(75, 51, 2.8)),
+      p("M40 40 L54 43 M80 38 L66 43", "none", 'stroke-width="3.600"'),
+      e(60, 68, 5, 5, "#7a2a3f"),
+      e(26, 94, 25, 25, "#c98a2f"),
+      e(26, 94, 18, 18, "#cfeffa"),
+      flat("M14 102 L32 80 L38 86 L20 108Z", "#fff"),
+      p("M26 84 Q34 88 26 94 V98", "none", 'stroke-width="3.600"'),
+      dot(26, 104, 2.2),
+      p("M98 124 L108 56", "none", 'stroke-width="9"'),
+      p("M98 124 L108 56", "none", 'stroke="#d7dfec" stroke-width="4"'),
+      p("M94 96 L112 99", "none", 'stroke-width="7"')
+    ].join("")),
+    atena: () => mugshot("#5a5a9a", "#7272b4", [
+      p("M16 124 Q20 92 46 86 H74 Q100 92 104 124Z", "#fffaf0"),
+      p("M34 92 Q60 116 86 92", "none", 'stroke="#e0a63a" stroke-width="6"'),
+      p("M34 54 Q22 84 36 98 M86 54 Q98 84 84 98", "none", 'stroke-width="14"'),
+      p("M34 54 Q22 84 36 98 M86 54 Q98 84 84 98", "none", 'stroke="#6a3f2f" stroke-width="8"'),
+      p("M50 74 V90 Q60 96 70 90 V74Z", "#c98a5a"),
+      p("M36 46 Q36 28 60 28 Q84 28 84 46 Q84 74 60 84 Q36 74 36 46Z", "#e8ad7c"),
+      flat("M82 46 Q82 72 62 82 Q78 60 72 32 Q82 36 82 46Z", "#c9875a"),
+      p("M22 30 Q26 -6 66 0 Q98 4 98 34 Q84 14 60 16 Q38 16 22 30Z", "#59a0f0"),
+      p("M34 46 Q30 14 60 14 Q90 14 86 46 L74 36 H46Z", "#d7dfec"),
+      p("M60 14 V34", "none", 'stroke-width="2.600"'),
+      eyes(p("M43 51 Q49 45 55 51 M65 51 Q71 45 77 51", "none", 'stroke-width="4"')),
+      p("M52 68 Q60 74 69 67", "none", 'stroke-width="3"'),
+      p("M60 53 L57 61 H62", "none", 'stroke-width="2.400"'),
+      p("M84 78 L88 70 L95 76 L102 70 L107 78 Q112 104 95 108 Q80 104 84 78Z", "#a8764a"),
+      e(91, 84, 5.5, 5.5, "#fff"),
+      e(101, 84, 5.5, 5.5, "#fff"),
+      dot(91, 84, 2.4),
+      dot(101, 84, 2.4),
+      p("M96 89 L93 94 H99Z", "#ffb347", 'stroke-width="2"')
+    ].join("")),
+    saida_francesa: () => prop("#2a3a6a", "#384c86", [r(24, 8, 72, 108, "#7a4a34", 2), r(33, 17, 54, 99, "#ffe9a0", 1), p("M87 17 L58 26 V122 L87 116Z", "#c2314f"), dot(65, 74, 3.5, "#ffd34d"), p("M38 116 L36 84 Q36 60 48 58 L56 62 V116Z", "#4f9a78"), p("M56 40 Q38 36 38 50 Q40 62 56 60Z", "#f0bd8a"), p("M56 32 Q34 28 32 42 Q44 48 56 42Z", INK), p("M44 32 V26", "none", 'stroke-width="4"'), dot(48, 51, 2.4), p("M36 76 L20 70", "none", 'stroke-width="10"'), p("M36 76 L20 70", "none", 'stroke="#f0bd8a" stroke-width="5"'), p("M10 60 L4 52 M8 72 H-2 M12 82 L4 88", "none", 'stroke="#fff" stroke-width="4"'), p("M100 40 Q110 36 108 48 M104 62 Q116 58 114 72", "none", 'stroke="#8fd6ff" stroke-width="4"')].join("")),
     heroi_medusa: () => mugshot("#4a3a6a", "#5d4a82", corpoMedusa(false) + g("translate(82 84) rotate(8)", p("M0 0 H26 L22 36 H4Z", "#cfeffa") + flat("M3 12 H23 L21 34 H5Z", "#8fd6ff") + e(15, 20, 6, 3, "#fff", 'stroke-width="2"') + dot(10, 10, 2, "#fff") + dot(17, 7, 1.6, "#fff")) + p("M118 118 Q108 122 100 114 M118 106 Q108 110 101 104", "none", 'stroke-width="12"') + p("M118 118 Q108 122 100 114 M118 106 Q108 110 101 104", "none", 'stroke="#a4d6a0" stroke-width="6"')),
     heroi_medusa_olhar: () => mugshot("#7a2a3f", "#96384f", `<circle cx="60" cy="48" r="52" fill="#ffe46b" opacity=".22" stroke="none"/>` + corpoMedusa(true)),
     cobrinha: () => mugshot("#3f5a4a", "#50705c", [
@@ -3255,6 +3963,9 @@
     cadeira: () => mugshot("#5a2f3a", "#74404d", [p("M30 124 L34 92 M90 124 L86 92", "none", 'stroke-width="17"'), p("M30 124 L34 92 M90 124 L86 92", "none", 'stroke="#c98a4b" stroke-width="9"'), p("M24 14 Q60 2 96 14 L90 72 H30Z", "#c98a4b"), p("M34 22 Q60 13 86 22 L82 62 H38Z", "#3fae9b"), flat("M84 23 L81 61 H66 Q78 42 72 18Z", "#2b8576"), eyes(zoio(48, 36, 0.95, "#ffe98a") + zoio(72, 36, 0.95, "#ffe98a", -2)), p("M36 25 L54 32 M84 25 L66 32", "none", 'stroke-width="5"'), p("M14 70 Q60 58 106 70 L102 100 Q60 108 18 100Z", "#4b1c22"), teeth(70, 7, 1, 20, 100, 13), teeth(100, 6, -1, 24, 96, 11), p("M14 68 Q60 54 106 68 L106 76 Q60 62 14 76Z", "#a86a32")].join("")),
     portafalsa: () => mugshot("#31506a", "#426785", [r(18, 4, 84, 120, "#6b4a34", 3), r(28, 12, 64, 112, "#b5743f", 2), flat("M78 13 H91 V124 H78Z", "#8c5429"), r(37, 60, 46, 24, "#4b1c22", 4), teeth(61, 5, 1, 38, 82, 10), teeth(84, 5, -1, 38, 82, 9), r(38, 22, 44, 28, "#ffe98a", 3), p("M60 22 V50", "none"), eyes(dot(51, 37, 5) + dot(69, 37, 5)), p("M36 18 L56 27 M84 18 L64 27", "none", 'stroke-width="5"'), e(84, 98, 6, 6, "#ffd34d"), g("rotate(-8 56 104)", r(32, 94, 42, 17, "#fffaf0", 2) + text(53, 106.5, 11, "ENTRE", INK, "", 30)), p("M4 52 Q18 48 26 56 M116 52 Q104 48 94 56", "none", 'stroke-width="9"')].join("")),
     armario: () => mugshot("#2f4a3e", "#416554", [p("M14 16 L24 4 H96 L106 16Z", "#8a5230"), r(12, 14, 96, 110, "#a8673c", 3), p("M30 24 H90 V124 H30Z", "#241a2e"), p("M12 14 L34 26 V124 H12Z M108 14 L86 26 V124 H108Z", "#c98a4b"), flat("M106 16 L88 27 V124 H106Z", "#9a6430"), eyes(e(48, 48, 9, 10, "#ffe98a") + e(72, 48, 9, 10, "#ffe98a") + dot(50, 49, 4) + dot(70, 49, 4)), p("M36 34 L54 42 M84 34 L66 42", "none", 'stroke="#ffd34d" stroke-width="4"'), teeth(68, 5, 1, 35, 85, 14), p("M46 124 Q44 96 60 96 Q78 98 74 124Z", "#ff6f8f"), p("M44 108 Q30 104 24 112 M76 108 Q92 102 98 110", "none", 'stroke="#6fb7e8" stroke-width="7"'), dot(28, 72, 3.6), dot(92, 72, 3.6)].join("")),
+    slime_acido: () => mugshot("#3a4a1f", "#50642c", [slime({ c: "#c8f03a", dark: "#93b81c", light: "#f4ffb8", mood: "bravo", inside: g("translate(74 98) rotate(-18)", p("M0 4 H22 M2 0 Q-4 -4 -5 2 Q-9 6 -3 8 Q0 12 2 8 M20 0 Q26 -4 27 2 Q31 6 25 8 Q22 12 20 8", "#fff4d8", 'stroke-width="2.6"')) + e(28, 104, 5, 5, "#f4ffb8", 'stroke-width="2.4"') + e(40, 112, 3.4, 3.4, "#f4ffb8", 'stroke-width="2.4"'), mouth: "M44 88 Q60 82 76 88 Q72 100 60 100 Q48 100 44 88Z" }), p("M40 40 Q36 28 42 20 M60 36 Q56 22 62 12 M80 42 Q78 30 84 22", "none", 'stroke="#e6ff8a" stroke-width="4"')].join("")),
+    loot: () => prop("#5a3a7a", "#704a94", [e(60, 108, 50, 11, "#ffd34d"), p("M70 88 L98 18 L106 12 L108 22 L82 92Z", "#dfe5ee"), p("M62 80 L90 94", "none", 'stroke-width="9"'), p("M62 80 L90 94", "none", 'stroke="#ffd34d" stroke-width="4"'), p("M10 62 Q8 32 38 32 Q68 32 66 62 L64 86 Q52 98 38 98 Q24 98 12 86Z", "#a9b3c4"), flat("M64 62 L62 85 Q52 95 42 96 Q58 72 48 35 Q66 40 64 62Z", "#7f8a9f"), p("M16 60 H34 V84 M60 60 H42 V84 M34 60 V52 H42 V60", "none", 'stroke-width="6"'), p("M18 74 H26 M18 82 H26 M50 74 H58 M50 82 H58", "none", 'stroke-width="2.6"'), p("M40 34 Q44 14 64 18 Q56 26 50 36Z", "#e23b4e"), e(24, 104, 8, 5, "#ffe98a", 'stroke-width="2.4"'), e(52, 108, 8, 5, "#ffe98a", 'stroke-width="2.4"'), e(92, 108, 8, 5, "#ffe98a", 'stroke-width="2.4"'), p("M38 100 L42 92 L46 100 L42 106Z", "#59f0d0", 'stroke-width="2.4"')].join("")),
+    espada_ficha: () => mugshot("#4a3f6a", "#5f5284", g("translate(12 16) scale(.8)", [p("M44 82 V22 L60 -2 L76 22 V82Z", "#e6ecf7"), flat("M61 2 L75 23 V81 H61Z", "#aeb7cc"), p("M22 80 Q60 92 98 80 L96 94 Q60 104 24 94Z", "#ffd34d"), r(51, 96, 18, 22, "#8a4f3c", 3), p("M52 104 H68 M52 111 H68", "none", 'stroke-width="2.4"'), e(60, 121, 9, 6, "#ffd34d"), eyes(e(52, 42, 7, 8, "#fff", 'stroke-width="2.6"') + e(69, 42, 7, 8, "#fff", 'stroke-width="2.6"') + dot(53, 44, 3) + dot(68, 44, 3)), p("M44 32 L56 37 M77 32 L65 37", "none", 'stroke-width="4"'), p("M52 60 Q60 56 69 60", "none", 'stroke-width="3"'), p("M44 70 L52 74 M76 24 L69 27", "none", 'stroke-width="2.4"')].join(""))),
     tapete: () => prop("#6a2f7a", "#83409a", [p("M8 88 Q4 60 24 50 Q50 36 72 48 Q96 58 112 38 L114 74 Q98 98 72 88 Q46 78 34 94 Q18 108 8 88Z", "#e23b4e"), p("M18 86 Q16 68 30 60 Q50 50 70 60 Q92 70 106 56 L106 70 Q92 84 70 76 Q46 66 32 80 Q24 90 18 86Z", "#ffd34d"), p("M30 78 Q36 64 52 66 Q70 72 92 72", "none", 'stroke="#3fae9b" stroke-width="5"'), p("M112 40 l8-6 M113 50 l8-4 M114 62 l8-1 M8 78 l-8-2 M9 88 l-8 2 M16 98 l-6 6", "none", 'stroke="#ffd34d" stroke-width="3.4"'), eyes(e(44, 40, 9, 10, "#fff") + e(66, 40, 9, 10, "#fff") + dot(46, 42, 4) + dot(64, 42, 4)), p("M34 27 L50 33 M76 27 L60 33", "none", 'stroke-width="4.5"'), g("rotate(20 84 100)", p("M74 92 h16 l4 14 q14 0 14 9 h-34Z", "#7a4a34") + p("M74 98 h17", "none", 'stroke-width="2.4"'))].join("")),
     liquidacao: () => prop("#1f5f63", "#2c777b", [e(60, 106, 54, 13, "#ffd34d"), g("translate(-4 34) scale(.6)", chest({ tongue: false }) + base() + eyes(zoio(46, 42, 1.3, "#fff") + zoio(78, 42, 1.3, "#fff"))), g("translate(52 40) scale(.6)", chest({ wood: "#b5523a", dark: "#86331f", tongue: false }) + base({ wood: "#b5523a", dark: "#86331f" }) + eyes(zoio(40, 42, 1.3, "#fff", -3) + zoio(72, 42, 1.3, "#fff", -3))), p("M60 6 L64 18 L76 22 L64 26 L60 38 L56 26 L44 22 L56 18Z", "#fff8c0"), e(56, 112, 8, 5, "#ffe98a"), e(30, 114, 8, 5, "#ffe98a"), e(86, 114, 8, 5, "#ffe98a")].join(""))
   };
@@ -3514,6 +4225,62 @@
       brilho(20, 60, 0.6),
       p("M28 14 Q34 8 40 12 Q36 18 28 14Z", "#fffaf0", 'stroke-width="2.4"')
     ].join("")),
+    estatua_feia: () => mugshot("#6a8a9a", "#7f9fae", [
+      r(12, 104, 96, 20, "#a7abb8", 3),
+      text(60, 119, 12, "EU?", "#4b4f60"),
+      p("M26 108 Q26 84 44 76 H76 Q94 84 94 108Z", "#dcd6c8"),
+      flat("M92 108 Q92 86 76 78 L68 108Z", "#b9b2a2"),
+      p("M92 90 Q114 84 104 58", "none", 'stroke-width="17"'),
+      p("M92 90 Q114 84 104 58", "none", 'stroke="#dcd6c8" stroke-width="10"'),
+      p("M98 52 L92 38 M104 50 V34 M110 54 L118 42", "none", 'stroke-width="6"'),
+      p("M28 50 Q22 18 58 16 Q100 12 94 48 Q96 80 62 82 Q32 82 28 50Z", "#e8e4da"),
+      flat("M92 48 Q94 78 64 80 Q86 56 78 18 Q94 26 92 48Z", "#c3bdae"),
+      p("M26 42 Q18 8 56 12 Q100 2 96 36 L82 28 L72 36 L60 26 L48 36 L38 28Z", "#c9c2b2"),
+      eyes(e(46, 46, 11, 13, "#fff") + e(78, 52, 7, 6, "#fff") + dot(50, 42, 2.6) + dot(76, 55, 2.6)),
+      p("M34 30 L56 36 M70 44 L88 38", "none", 'stroke-width="4"'),
+      p("M60 48 Q48 62 58 66 Q72 68 68 56", "#dcd6c8", 'stroke-width="3"'),
+      p("M42 72 Q58 62 82 74 L78 66", "none", 'stroke-width="3.600"'),
+      r(58, 68, 6, 7, "#fff", 1, 'stroke-width="2.200"'),
+      p("M88 18 L80 30 L88 38 M34 90 L44 98 L40 108", "none", 'stroke-width="2.600"')
+    ].join("")),
+    espelho_meu: () => mugshot("#4a2f5a", "#5f3f74", [p("M36 108 H84 L92 124 H28Z", "#e0a63a"), e(60, 60, 46, 54, "#ffd34d"), e(60, 60, 35, 43, "#bfe9ff"), flat("M92 60 Q92 98 62 102 Q84 74 74 22 Q92 36 92 60Z", "#94cdea"), p("M34 48 L56 24 M36 62 L70 26", "none", 'stroke="#fff" stroke-width="5"'), eyes(e(47, 62, 9, 10, "#fff") + e(73, 62, 9, 10, "#fff") + dot(47, 59, 4) + dot(73, 59, 4)), p("M37 49 Q46 42 55 48 M65 46 L83 44", "none", 'stroke-width="4"'), p("M52 82 Q58 78 68 83", "none", 'stroke-width="3.400"'), p("M60 -2 L66 8 L60 18 L54 8Z", "#ff5f7a", 'stroke-width="3"'), dot(13, 60, 4, "#c2314f"), dot(107, 60, 4, "#c2314f"), brilho(94, 24, 0.8), brilho(24, 100, 0.7)].join("")),
+    irma_bela: () => mugshot("#8a4a6a", "#a35c80", [
+      p("M14 124 Q18 96 44 90 H76 Q102 96 106 124Z", "#c2314f"),
+      p("M40 92 Q60 114 80 92", "none", 'stroke="#ffd34d" stroke-width="6"'),
+      p("M30 40 Q10 76 22 112 Q34 104 40 84 L38 44Z M90 40 Q110 76 98 112 Q86 104 80 84 L82 44Z", "#ffcf4a"),
+      p("M50 74 V92 Q60 98 70 92 V74Z", "#e5a56c"),
+      p("M35 50 Q35 26 60 26 Q85 26 85 50 Q85 76 60 88 Q35 76 35 50Z", "#ffd7ae"),
+      flat("M83 50 Q83 74 62 86 Q80 62 73 30 Q83 38 83 50Z", "#eab07c"),
+      p("M32 54 Q26 18 60 18 Q94 18 88 54 Q82 36 62 34 Q46 36 32 54Z", "#ffdf6b"),
+      p("M40 20 L36 0 L50 10 L60 -4 L70 10 L84 0 L80 20 Q60 14 40 20Z", "#ffd34d"),
+      dot(60, 10, 4, "#59c9ff"),
+      eyes(p("M41 53 Q48 45 55 52 Q48 58 41 53Z M65 52 Q72 45 79 53 Q72 58 65 52Z", "#fff", 'stroke-width="3"') + dot(48, 52, 3, "#2f7fd6") + dot(72, 52, 3, "#2f7fd6")),
+      p("M40 50 L34 45 M80 50 L86 45 M42 41 Q48 37 54 41 M66 41 Q72 37 78 41", "none", 'stroke-width="2.800"'),
+      p("M60 55 L57 64 H62", "none", 'stroke-width="2.400"'),
+      p("M51 72 Q56 68 60 71 Q64 68 69 72 Q60 81 51 72Z", "#e23b4e", 'stroke-width="2.600"'),
+      dot(76, 67, 1.8),
+      brilho(20, 28, 0.9),
+      brilho(102, 26, 0.7)
+    ].join("")),
+    sacerdote: () => mugshot("#5a5a7a", "#6f6f92", [
+      p("M12 124 Q16 94 44 88 H76 Q104 94 108 124Z", "#fffaf0"),
+      p("M46 88 L50 124 M74 88 L70 124", "none", 'stroke="#e0a63a" stroke-width="8"'),
+      p("M34 50 Q34 24 60 24 Q86 24 86 50 Q86 80 60 90 Q34 80 34 50Z", "#f0b08a"),
+      flat("M84 50 Q84 78 62 88 Q80 62 74 28 Q84 36 84 50Z", "#d08a60"),
+      p("M32 46 Q28 28 40 26 L44 38Z M88 46 Q92 28 80 26 L76 38Z", "#a8743a"),
+      p("M36 30 Q38 -8 60 -10 Q82 -8 84 30 Q60 20 36 30Z", "#fffaf0"),
+      p("M60 -6 V22 M50 6 H70", "none", 'stroke="#ffd34d" stroke-width="5"'),
+      dot(42, 66, 7, "#ff7a6b"),
+      dot(78, 66, 7, "#ff7a6b"),
+      eyes(e(72, 52, 7, 8, "#fff") + dot(76, 54, 3)),
+      p("M64 42 L82 38", "none", 'stroke-width="3.400"'),
+      p("M50 78 Q60 72 70 78", "none", 'stroke-width="3.200"'),
+      p("M94 30 Q88 38 94 42 Q100 38 94 30Z", "#8fd6ff", 'stroke-width="2"'),
+      p("M22 124 Q14 96 34 72", "none", 'stroke-width="19"'),
+      p("M22 124 Q14 96 34 72", "none", 'stroke="#fffaf0" stroke-width="12"'),
+      p("M28 74 Q26 48 32 44 Q38 44 38 54 Q38 38 45 38 Q51 40 49 54 Q54 42 59 46 Q62 52 56 68 Q48 84 28 74Z", "#f0b08a", 'stroke-width="3"')
+    ].join("")),
+    adoram: () => prop("#7a4fa0", "#8f62b8", [p("M60 10 L98 24 V56 Q96 88 60 104 Q24 88 22 56 V24Z", "#ffd34d"), p("M60 20 L89 31 V56 Q87 80 60 93 Q33 80 31 56 V31Z", "#8fe3ff"), p("M60 76 Q38 62 44 48 Q52 40 60 52 Q68 40 76 48 Q82 62 60 76Z", "#ff4f6b"), p("M38 58 L52 36", "none", 'stroke="#fff" stroke-width="5"'), p("M10 104 Q6 92 14 90 Q22 90 22 102 Q22 112 14 112 Q10 110 10 104Z M104 100 Q100 88 108 86 Q116 88 114 98 Q112 108 106 106Z", "#e23b4e", 'stroke-width="2.800"'), p("M16 90 L20 84 M108 86 L112 80", "none", 'stroke="#6fb84f" stroke-width="4"'), p("M4 78 L10 84 M26 116 L32 110 M96 112 L92 106", "none", 'stroke="#ff8a7a" stroke-width="4"'), brilho(96, 14, 0.8)].join("")),
     pose: () => prop("#c98a2f", "#dda24a", [p("M20 124 Q18 92 44 84 L78 84 Q102 92 100 124Z", "#e6ecf7"), p("M30 96 Q4 86 14 52 L30 34", "none", 'stroke-width="25"'), p("M30 96 Q4 86 14 52 L30 34", "none", 'stroke="#ffd7ae" stroke-width="18"'), p("M90 96 Q116 86 106 52 L90 34", "none", 'stroke-width="25"'), p("M90 96 Q116 86 106 52 L90 34", "none", 'stroke="#ffd7ae" stroke-width="18"'), e(12, 68, 10, 12, "#ffd7ae", 'stroke-width="2.6"'), e(108, 68, 10, 12, "#ffd7ae", 'stroke-width="2.6"'), dot(32, 30, 11, "#ffd34d"), dot(88, 30, 11, "#ffd34d"), p("M42 52 Q42 30 60 30 Q78 30 78 52 Q78 74 60 82 Q42 74 42 52Z", "#ffd7ae"), p("M38 52 Q34 20 62 20 Q90 20 82 52 Q76 36 60 38 Q44 36 38 52Z", "#ffdf6b"), eyes(p("M48 54 Q52 49 57 54 M64 54 Q68 49 73 54", "none", 'stroke-width="3.4"')), p("M50 66 Q60 74 70 66 Q66 76 60 75 Q53 75 50 66Z", "#fff", 'stroke-width="2.6"'), p("M48 96 L60 106 L72 96", "none", 'stroke-width="3"'), brilho(60, 8, 1), brilho(102, 14, 0.7), brilho(18, 14, 0.7)].join("")),
     jogada_cabelo: () => prop("#5b7fe0", "#7293ea", [p("M6 104 Q30 112 44 84 Q58 34 104 14 Q84 34 84 46 Q104 34 116 38 Q96 48 92 60 Q108 56 116 64 Q92 68 82 84 Q64 116 30 118 Q14 118 6 104Z", "#ffdf6b"), p("M20 108 Q48 108 58 80 Q68 48 90 30 M36 112 Q62 106 72 78 Q78 62 96 50", "none", 'stroke="#e0a63a" stroke-width="4"'), p("M10 24 Q30 14 46 24 M4 44 Q22 36 38 44 M8 64 Q22 58 32 64", "none", 'stroke="#fff" stroke-width="5"'), brilho(74, 22, 1.1), brilho(104, 92, 0.9), brilho(52, 56, 0.7)].join("")),
     autobiografia: () => prop("#4b3a78", "#5d4a90", [g("rotate(-5 60 98)", r(12, 82, 96, 26, "#c2314f", 4) + r(100, 86, 10, 18, "#fffaf0", 1) + text(56, 101, 15, "EU, VOL. 1", "#ffd34d", "", 74)), g("rotate(4 60 72)", r(16, 58, 88, 25, "#3f8f6a", 4) + r(96, 62, 10, 17, "#fffaf0", 1) + text(56, 76, 15, "EU, VOL. 2", "#ffd34d", "", 68)), g("rotate(-3 60 46)", r(20, 34, 80, 25, "#2f7fd6", 4) + r(92, 38, 10, 17, "#fffaf0", 1) + text(56, 52, 15, "EU, VOL. 3", "#ffd34d", "", 62)), p("M44 32 Q40 10 62 6 Q84 4 80 32Z", "#ffdf6b"), p("M50 32 Q50 16 62 16 Q74 16 74 32Z", "#ffd7ae"), eyes(p("M54 25 Q57 22 60 25 M65 25 Q68 22 71 25", "none", 'stroke-width="2.6"')), brilho(98, 18, 0.9), brilho(20, 22, 0.8)].join("")),
@@ -3593,6 +4360,27 @@
     coruja: () => mugshot("#2f3f6a", "#3f5282", [p("M18 124 Q8 84 34 74 L86 74 Q112 84 102 124Z", "#a8673c"), p("M34 124 Q34 92 60 90 Q86 92 86 124Z", "#f0d8a8"), p("M46 100 Q50 106 54 100 M62 100 Q66 106 70 100 M54 112 Q58 118 62 112", "none", 'stroke-width="2.6"'), p("M60 80 V120 L100 124 Q110 86 86 76Z", "#4a6fb8"), g("rotate(-9 60 50)", p("M24 34 L18 4 L46 18Z M96 34 L102 4 L74 18Z", "#8a4f2f") + p("M20 50 Q20 14 60 14 Q100 14 100 50 Q100 84 60 86 Q20 84 20 50Z", "#c98a4a") + flat("M98 50 Q98 82 62 84 Q88 58 80 18 Q98 28 98 50Z", "#a86f34") + eyes(e(42, 48, 17, 17, "#fffaf0") + e(78, 48, 17, 17, "#fffaf0") + dot(42, 48, 9, "#ffb347") + dot(78, 48, 9, "#ffb347") + dot(36, 48, 4.6) + dot(84, 48, 4.6)) + p("M54 58 H66 L60 72Z", "#ffd34d") + p("M24 28 L52 34 M96 28 L68 34", "none", 'stroke-width="5"')), p("M8 30 Q2 50 10 66 M4 62 L10 68 L16 60 M112 66 Q118 48 110 32 M104 38 L110 31 L116 39", "none", 'stroke="#fff3c8" stroke-width="4"')].join("")),
     caldeirao: () => mugshot("#4a6a3f", "#5c8050", [p("M34 104 L24 122 M60 110 V124 M86 104 L98 122", "none", 'stroke-width="12"'), e(22, 122, 10, 5, "#4b4468"), e(98, 122, 10, 5, "#4b4468"), p("M10 50 Q4 108 60 110 Q116 108 110 50Z", "#5a5470"), flat("M108 54 Q110 106 62 108 Q94 88 92 54Z", "#403a56"), e(60, 48, 54, 15, "#6d6786"), e(60, 47, 44, 10, "#8dff7a"), p("M12 66 Q-4 66 0 82 M108 66 Q124 66 120 82", "none", 'stroke-width="6"'), e(40, 34, 10, 10, "#b8ff9a"), e(66, 24, 13, 13, "#8dff7a"), e(84, 38, 7, 7, "#b8ff9a"), dot(62, 20, 3, "#fff"), dot(37, 31, 2.6, "#fff"), eyes(e(42, 74, 10, 10, "#fff") + e(78, 74, 10, 10, "#fff") + dot(39, 76, 4) + dot(82, 72, 4)), p("M30 62 L52 64 M90 58 L70 64", "none", 'stroke-width="4.6"'), p("M44 92 Q52 86 60 92 Q68 98 78 90", "none", 'stroke-width="4"'), p("M96 44 L112 12", "none", 'stroke-width="10"'), p("M96 44 L112 12", "none", 'stroke="#c98a4a" stroke-width="5"')].join("")),
     golem_rascunho: () => mugshot("#7a6a5a", "#8f7e6c", [p("M4 124 L10 84 L38 76 L82 78 L110 86 L116 124Z", "#fffaf0"), p("M24 96 H50 M22 106 H44 M72 98 H98 M76 108 H94", "none", 'stroke="#8fa8ee" stroke-width="3"'), p("M28 78 L22 30 L54 14 L94 22 L98 66 L78 84 L46 86Z", "#fff8e6"), flat("M96 65 L77 82 L62 83 L78 22 L92 24Z", "#ddd2bd"), p("M54 14 L62 26 L94 22", "none", 'stroke-width="3"'), p("M30 34 L48 30 M34 74 L52 78", "none", 'stroke="#8fa8ee" stroke-width="3"'), eyes(e(46, 50, 10, 10, "#fff", 'stroke-dasharray="5 3"') + e(76, 48, 10, 10, "#fff") + dot(47, 51, 4) + dot(76, 49, 4)), p("M34 38 L56 42 M88 34 L68 40", "none", 'stroke-width="4.6"'), p("M46 70 L54 66 L60 71 L68 65 L76 69", "none", 'stroke-width="3.8"'), p("M28 60 L40 66 M40 58 L28 68", "none", 'stroke="#ff4f6b" stroke-width="4"'), p("M10 86 Q-4 96 4 116 M110 88 Q124 98 116 116", "none", 'stroke-width="7"'), g("translate(102 26) rotate(34)", r(-6, -26, 12, 42, "#ffd34d", 1) + p("M-6 16 L0 28 L6 16Z", "#ffd7ae") + r(-6, -34, 12, 9, "#ff8ab8", 2)), g("rotate(-9 60 114)", text(60, 118, 14, "v.27", "#c2314f"))].join("")),
+    mago_relogio: () => mugshot("#2f4a5a", "#3f6074", [
+      p("M14 124 Q18 96 44 90 H76 Q102 96 106 124Z", "#4a3f9a"),
+      p("M34 54 Q34 34 60 34 Q86 34 86 54 Q86 80 60 88 Q34 80 34 54Z", "#f0c9a0"),
+      flat("M84 54 Q84 78 62 86 Q80 64 74 38 Q84 44 84 54Z", "#d0a070"),
+      p("M32 62 Q30 104 60 118 Q90 104 88 62 Q80 72 70 68 Q60 62 50 68 Q40 72 32 62Z", "#fffaf0"),
+      p("M52 78 Q60 84 68 78 Q60 74 52 78Z", "#7a2a3f", 'stroke-width="2.600"'),
+      p("M36 36 Q40 4 66 -10 Q80 -4 74 6 Q80 18 86 36Z", "#4a3f9a"),
+      p("M18 40 Q60 22 102 40 Q92 50 60 48 Q28 50 18 40Z", "#4a3f9a"),
+      p("M36 34 Q60 26 85 34", "none", 'stroke="#ffd34d" stroke-width="6"'),
+      eyes(e(47, 57, 8, 8, "#fff") + e(74, 57, 12, 12, "#ffd34d") + e(74, 57, 8, 8, "#fff", 'stroke-width="2.400"') + dot(48, 58, 3) + p("M74 57 V51 M74 57 L78 59", "none", 'stroke-width="2.400"')),
+      p("M38 48 L55 50", "none", 'stroke-width="3.400"'),
+      e(96, 92, 20, 20, "#ffd34d"),
+      e(96, 92, 14, 14, "#fffaf0", 'stroke-width="2.600"'),
+      p("M96 92 V82 M96 92 L103 96", "none", 'stroke-width="3.400"'),
+      p("M91 72 H101 V66 H91Z", "#ffd34d", 'stroke-width="2.800"'),
+      p("M14 60 Q6 70 14 80 M22 64 Q16 70 22 77", "none", 'stroke="#8fe3ff" stroke-width="4"')
+    ].join("")),
+    melhor_maga: () => prop("#c98a2f", "#dda24a", [p("M20 100 H100 V122 H20Z", "#7a4a34"), text(60, 117, 17, "Nº 1", "#ffd34d"), p("M44 86 H76 L82 100 H38Z", "#e0a63a"), p("M54 66 H66 V88 H54Z", "#e0a63a"), p("M30 26 Q8 26 14 44 Q20 58 38 56 M90 26 Q112 26 106 44 Q100 58 82 56", "none", 'stroke-width="12"'), p("M30 26 Q8 26 14 44 Q20 58 38 56 M90 26 Q112 26 106 44 Q100 58 82 56", "none", 'stroke="#ffd34d" stroke-width="5"'), p("M28 20 H92 Q92 66 60 72 Q28 66 28 20Z", "#ffd34d"), flat("M90 22 Q90 62 64 70 Q80 50 78 22Z", "#e0a63a"), chapeu(60, 22, -8, 0.72, "#7a4fc0", "#ff8ab8"), estrela3(58, 46, 1.3, "#fffaf0"), estrela3(14, 76, 0.9, "#ff8ab8"), estrela3(106, 74, 0.9, "#59f0d0")].join("")),
+    isekai_magia: () => prop("#5a3fa0", "#7455c0", [e(60, 56, 52, 50, "#8fe3ff"), e(60, 56, 41, 39, "#c79bff"), e(60, 56, 30, 28, "#fffaf0", 'stroke-width="2.600"'), p("M28 44 H92 V98 H28Z", "#e23b4e"), p("M36 50 H84 L82 70 H38Z", "#bfe9ff"), p("M42 66 L52 52 M50 67 L60 53", "none", 'stroke="#fff" stroke-width="3.400"'), p("M48 80 H72 M48 87 H72", "none", 'stroke-width="3.400"'), e(37, 84, 7, 7, "#ffe46b"), e(83, 84, 7, 7, "#ffe46b"), r(24, 94, 72, 10, "#c8d0dd", 2), r(32, 104, 14, 12, "#3a3450", 2), r(74, 104, 14, 12, "#3a3450", 2), r(22, 30, 76, 15, "#fffaf0", 3), text(60, 42, 13, "ISEKAI", "#c2314f", "", 54), p("M8 92 L-2 98 M112 92 L122 98 M10 78 H0 M110 78 H120", "none", 'stroke="#ffe46b" stroke-width="5"')].join("")),
+    escola_magia: () => prop("#2f3f7a", "#3f5296", [p("M8 120 V62 H30 V120Z M90 120 V62 H112 V120Z", "#8f94b0"), p("M4 62 L19 30 L34 62Z M86 62 L101 30 L116 62Z", "#7a4fc0"), p("M28 120 V56 H92 V120Z", "#b0b5cc"), flat("M90 118 V58 H76 V118Z", "#8f94b0"), p("M44 56 V32 H76 V56Z", "#b0b5cc"), p("M38 32 L60 0 L82 32Z", "#2f9a8a"), p("M60 0 V-6 L74 -2 L60 4", "#ffd34d", 'stroke-width="2.600"'), p("M48 120 V94 Q48 80 60 80 Q72 80 72 94 V120Z", "#7a4a34"), dot(67, 102, 2.4, "#ffd34d"), r(13, 74, 11, 14, "#ffe46b", 5, 'stroke-width="2.600"'), r(96, 74, 11, 14, "#ffe46b", 5, 'stroke-width="2.600"'), e(60, 45, 8, 8, "#fffaf0", 'stroke-width="2.600"'), p("M60 45 V40 M60 45 H64", "none", 'stroke-width="2.200"'), text(60, 73, 13, "ESCOLA", "#4a3f9a", "", 46), estrela3(16, 14, 0.9), estrela3(102, 14, 0.8, "#ff8ab8"), estrela3(38, 14, 0.5, "#8fe3ff")].join("")),
+    quem_quer: () => prop("#c23f80", "#d65a96", [g("translate(26 74) rotate(-24)", r(-8, 4, 16, 46, "#3a3450", 5) + e(0, -8, 16, 17, "#c8d0dd") + p("M-13 -14 H13 M-15 -6 H15 M-13 2 H13 M-5 -23 V8 M5 -23 V8", "none", 'stroke-width="2"')), ...[[82, 28, -14, 1], [98, 66, 8, 0.8], [58, 48, -22, 0.7]].map(([x, y, a, s]) => g(`translate(${x} ${y}) rotate(${a}) scale(${s})`, p("M-34 4 L30 -18 L4 20 L-6 8Z", "#fff3c8") + p("M30 -18 L-6 8 L-8 22 L4 12", "#ecd6a6", 'stroke-width="2.800"'))), estrela3(70, 98, 1.2), estrela3(104, 100, 0.8, "#59f0d0"), estrela3(30, 24, 0.9, "#8fe3ff"), text(94, 118, 20, "?", "#fff3c8")].join("")),
     cara_coroa: () => prop("#2f7f8a", "#43959f", [p("M18 100 Q8 60 30 26 M102 100 Q112 60 90 26", "none", 'stroke="#fff" stroke-width="4"'), g("rotate(-12 60 54)", e(66, 57, 38, 40, "#c98a2f") + e(60, 54, 38, 40, "#ffd34d") + e(60, 54, 29, 31, "#ffe99a", 'stroke-width="2.6"') + p("M60 24 V84", "none", 'stroke-width="3"') + eyes(dot(47, 48, 4)) + p("M42 62 Q50 70 58 66", "none", 'stroke-width="3.4"') + p("M64 64 V46 L70 54 L76 42 L80 54 L86 48 V64Z", "#c2314f", 'stroke-width="2.6"'))].join("")),
     mais_uma: () => prop("#7a4fc0", "#8f66d2", [g("translate(40 88) rotate(38) scale(1.500)", r(-3, -30, 6, 50, "#7a4a34", 2) + r(-3, -30, 6, 7, "#fffaf0", 1)), estrela3(74, 40, 2.3), estrela3(30, 26, 1.1, "#ff8ab8"), estrela3(102, 80, 1.2, "#59f0d0"), estrela3(100, 16, 0.9, "#8fe3ff"), p("M56 20 L50 8 M90 54 L104 58 M54 54 L42 58", "none", 'stroke="#fff3c8" stroke-width="5"'), text(28, 68, 32, "+1", "#fff")].join("")),
     livro_sem: () => prop("#a8573c", "#bd6d50", [p("M4 34 Q34 20 60 36 Q86 20 116 34 V104 Q86 92 60 108 Q34 92 4 104Z", "#3f3a8a"), p("M10 28 Q36 16 60 32 V100 Q36 86 10 96Z", "#fffaf0"), p("M110 28 Q84 16 60 32 V100 Q84 86 110 96Z", "#f0e6d2"), p("M20 40 Q34 34 50 42 M20 52 Q34 46 50 54 M20 64 Q34 58 50 66 M70 42 Q86 34 100 40 M70 54 Q86 46 100 52", "none", 'stroke="#8a7fb0" stroke-width="3.400"'), text(84, 82, 26, "12", "#c2314f"), text(34, 86, 22, "12", "#c2314f"), p("M60 30 Q72 6 96 8 Q88 20 60 32 M60 32 Q44 4 24 8 Q34 22 60 32", "#fffaf0", 'stroke-width="3"')].join("")),
@@ -3639,7 +4427,25 @@
     rato_fa: () => mugshot("#6f7f63", "#8a9b7c", [p("M24 124 Q26 98 60 96 Q94 98 96 124Z", "#fffaf0"), p("M60 118 Q46 108 52 103 Q58 101 60 107 Q62 101 68 103 Q74 108 60 118Z", "#ff4f6b", 'stroke-width="2.6"'), cabecaRato(), eyes(p("M46 48 L49 54 L56 55 L51 59 L52 66 L46 62 L40 66 L41 59 L36 55 L43 54Z M74 48 L77 54 L84 55 L79 59 L80 66 L74 62 L68 66 L69 59 L64 55 L71 54Z", "#ffe46b", 'stroke-width="2.4"')), e(60, 73, 6, 5, "#ff8ab8"), p("M50 80 Q60 90 71 80", "none", 'stroke-width="3"'), p("M34 72 H14 M34 78 L16 84 M86 72 H106 M86 78 L104 84", "none", 'stroke-width="2.4"'), p("M14 118 V84", "none", 'stroke-width="6"'), g("rotate(-10 18 74)", r(-2, 60, 40, 22, "#59f0a0", 3) + text(18, 77, 16, "BIS", INK))].join("")),
     rato_coral: () => mugshot("#5a4a7a", "#6f5d92", [p("M18 124 Q22 92 60 90 Q98 92 102 124Z", "#e23b4e"), p("M40 92 L60 112 L80 92 L74 88 H46Z", "#fffaf0"), cabecaRato(-6), eyes(p("M38 52 Q45 44 52 52 M68 52 Q75 44 82 52", "none", 'stroke-width="4"')), p("M38 40 L52 36 M68 36 L82 40", "none", 'stroke-width="3"'), e(60, 60, 5, 4, "#ff8ab8"), e(60, 76, 10, 11, "#7a2a3f"), p("M55 66 H65 V71 H55Z", "#fff", 'stroke-width="2"'), p("M34 66 H16 M86 66 H104", "none", 'stroke-width="2.4"'), g("rotate(-4 60 112)", p("M34 100 L60 105 L86 100 V122 L60 126 L34 122Z", "#ffd34d") + p("M60 105 V126", "none", 'stroke-width="2.6"')), nota(98, 34, 0.8, "#59f0d0", 12), nota(14, 40, 0.65, "#ffd34d", -14)].join("")),
     aldeao: () => mugshot("#4a6a5a", "#5c8270", [p("M10 124 Q14 94 44 88 L76 88 Q106 94 110 124Z", "#7a8f4a"), p("M46 88 L60 104 L74 88", "none", 'stroke-width="4"'), p("M34 48 Q34 24 60 24 Q86 24 86 48 Q86 82 60 90 Q34 82 34 48Z", "#f0b98a"), flat("M84 48 Q84 80 60 88 Q80 62 74 27 Q84 34 84 48Z", "#d0925f"), p("M10 32 Q30 22 34 12 Q60 -4 86 12 Q90 22 110 32 Q60 44 10 32Z", "#e6c06a"), p("M34 24 Q60 32 86 24", "none", 'stroke="#a8673c" stroke-width="5"'), p("M34 54 L18 48 V62Z M86 54 L102 48 V62Z", "#ff8a2f"), r(8, 46, 14, 18, "#ffb347", 5), r(98, 46, 14, 18, "#ffb347", 5), eyes(p("M42 52 L55 56 M78 52 L65 56", "none", 'stroke-width="4.600"')), p("M40 44 L55 49 M80 44 L65 49", "none", 'stroke-width="3.600"'), p("M60 54 L56 66 H63", "none", 'stroke-width="2.800"'), r(47, 72, 26, 9, "#fff", 3), p("M53 72 V81 M60 72 V81 M67 72 V81", "none", 'stroke-width="2.200"'), g("translate(94 96)", e(8, 16, 17, 15, "#a8673c") + p("M-3 4 Q8 -4 19 4 L15 -6 H1Z", "#c98a4a") + e(8, 17, 7, 7, "#ffd34d", 'stroke-width="2.400"'))].join("")),
-    alaude: () => mugshot("#6a3f2f", "#84513e", [p("M52 -4 H68 L70 44 H50Z", "#8a4f2f"), p("M44 6 H52 M44 18 H52 M68 6 H76 M68 18 H76", "none", 'stroke-width="6"'), p("M60 34 Q104 40 104 80 Q102 116 60 118 Q18 116 16 80 Q16 40 60 34Z", "#d9924a"), flat("M102 80 Q100 114 60 116 Q92 90 82 41 Q102 52 102 80Z", "#b06f30"), e(60, 92, 17, 12, INK), p("M46 92 Q60 82 74 92", "none", 'stroke="#ff8a6b" stroke-width="3"'), p("M53 0 V82 M60 0 V80 M67 0 V82", "none", 'stroke="#fff3c8" stroke-width="2"'), eyes(e(40, 66, 9, 9, "#fff") + e(80, 66, 9, 9, "#fff") + dot(43, 67, 4) + dot(77, 67, 4)), p("M28 50 L52 60 M92 50 L68 60", "none", 'stroke-width="6"'), p("M30 78 Q38 82 46 78 M74 78 Q82 82 90 78", "none", 'stroke-width="2.600"'), p("M16 90 L-2 78 M104 90 L122 78", "none", 'stroke-width="7"'), p("M100 30 L110 22 M104 38 H116 M94 24 L98 12", "none", 'stroke="#ffe46b" stroke-width="4"')].join("")),
+    // a tartaruga usa o alaúde como casco
+    alaude: () => mugshot("#3f6a5a", "#528672", [
+      g("rotate(24 70 66)", r(63, -22, 14, 46, "#8a4f2f", 2) + p("M56 -14 H63 M56 -3 H63 M77 -14 H84 M77 -3 H84", "none", 'stroke-width="6"') + p("M70 18 Q112 26 112 66 Q110 100 70 102 Q30 100 28 66 Q28 26 70 18Z", "#d9924a") + flat("M110 66 Q108 98 70 100 Q100 78 90 25 Q110 38 110 66Z", "#b06f30") + e(74, 56, 14, 14, INK) + p("M66 -18 V88 M74 -18 V88", "none", 'stroke="#fff3c8" stroke-width="2.200"') + r(58, 86, 26, 6, "#6a3a22", 1, 'stroke-width="2.400"')),
+      p("M42 108 Q34 124 54 122 L62 106Z M88 108 Q98 124 80 122 L74 106Z", "#8fbf6a"),
+      p("M46 96 Q34 92 34 78", "none", 'stroke-width="24"'),
+      p("M46 96 Q34 92 34 78", "none", 'stroke="#8fbf6a" stroke-width="17"'),
+      p("M8 66 Q8 42 34 42 Q60 42 58 66 Q56 88 34 88 Q10 88 8 66Z", "#a9d67f"),
+      flat("M56 66 Q54 86 36 86 Q52 70 46 46 Q56 52 56 66Z", "#7dab57"),
+      eyes(e(23, 60, 8, 9, "#fff") + e(43, 60, 8, 9, "#fff") + p("M14 59 Q23 50 32 59 V49 H14Z M34 59 Q43 50 52 59 V49 H34Z", "#a9d67f", 'stroke-width="2.600"') + dot(24, 63, 3.2) + dot(42, 63, 3.2)),
+      p("M24 76 Q33 71 42 76", "none", 'stroke-width="3"'),
+      nota(16, 32, 0.8, "#ffd34d", -12),
+      nota(104, 112, 0.7, "#59f0d0", 14)
+    ].join("")),
+    tartaruguinha: () => mugshot("#6a5a8a", "#8070a4", [p("M20 98 Q18 52 60 50 Q102 52 100 98Z", "#c98a4a"), p("M40 56 L48 76 L36 96 M80 56 L72 76 L84 96 M48 76 H72", "none", 'stroke-width="3"'), p("M14 96 H106 Q104 108 92 108 H28 Q16 108 14 96Z", "#e6c06a"), p("M24 106 Q18 122 36 120 L42 108Z M96 106 Q102 122 84 120 L78 108Z", "#8fbf6a"), p("M32 58 Q32 28 60 28 Q88 28 88 58 Q86 82 60 82 Q34 82 32 58Z", "#a9d67f"), flat("M86 58 Q84 80 62 80 Q80 62 74 32 Q86 40 86 58Z", "#7dab57"), eyes(e(48, 54, 9, 11, "#fff") + e(72, 54, 9, 11, "#fff") + dot(50, 56, 4.6) + dot(74, 56, 4.6) + dot(48, 53, 1.8, "#fff") + dot(72, 53, 1.8, "#fff")), p("M52 70 Q60 77 68 70", "none", 'stroke-width="3"'), p("M46 30 L60 2 L74 30 Q60 24 46 30Z", "#ff5f7a"), p("M53 17 L67 19", "none", 'stroke="#ffd34d" stroke-width="4"'), dot(60, 2, 5, "#ffd34d"), p("M70 72 L98 78", "none", 'stroke-width="8"'), p("M70 72 L98 78", "none", 'stroke="#59c9b0" stroke-width="4"')].join("")),
+    ratinho: () => mugshot("#7a6a4a", "#94825e", [g("translate(18 26) scale(.7)", p("M16 134 Q20 96 60 94 Q100 96 104 134Z", "#fffaf0") + p("M36 96 Q60 112 84 96", "none", 'stroke="#e23b4e" stroke-width="9"') + cabecaRato() + eyes(e(47, 56, 9, 10, "#fff") + e(73, 56, 9, 10, "#fff") + dot(52, 57, 4.5) + dot(78, 57, 4.5)) + e(60, 70, 5, 4, "#ff8ab8") + e(60, 82, 4, 5, "#7a2a3f") + p("M34 72 H14 M86 72 H106", "none", 'stroke-width="2.600"')), nota(98, 40, 0.6, "#59f0d0", 14), nota(18, 44, 0.5, "#ffd34d", -14)].join("")),
+    turne_mundial: () => prop("#2f4a7a", "#3d5c94", [e(60, 58, 42, 42, "#59a0f0"), p("M34 32 Q50 18 60 26 Q58 40 44 42 Q40 54 28 52 Q24 42 34 32Z M72 44 Q92 38 98 54 Q96 72 82 78 Q72 66 72 44Z M44 72 Q58 66 60 80 Q56 94 46 94 Q36 86 44 72Z", "#6fb84f", 'stroke-width="2.600"'), p("M24 40 Q44 60 62 40 T98 72", "none", 'stroke="#fff" stroke-width="4" stroke-dasharray="7 7"'), p("M4 84 L20 78 V104 L4 110 L10 97Z M116 84 L100 78 V104 L116 110 L110 97Z", "#a8243a"), r(14, 78, 92, 26, "#e23b4e", 2), text(60, 97, 19, "TURNÊ", "#fff", "", 66), nota(98, 26, 0.9, "#ffd34d", 14), nota(18, 30, 0.8, "#59f0a0", -14)].join("")),
+    rato_nao_para: () => prop("#6a4a3a", "#82604c", [p("M20 120 V52 Q20 12 60 12 Q100 12 100 52 V120Z", "#3a2a22"), p("M20 60 V52 Q20 12 60 12 Q100 12 100 52 V60", "none", 'stroke="#c98a4a" stroke-width="7"'), ...[[42, 20, 0.42], [16, 42, 0.5], [62, 40, 0.5], [34, 66, 0.58]].map(([x, y, s]) => g(`translate(${x} ${y}) scale(${s})`, cabecaRato() + eyes(dot(47, 56, 6) + dot(73, 56, 6)) + e(60, 74, 6, 5, "#ff8ab8") + p("M50 82 Q60 90 70 82", "none", 'stroke-width="4"'))), nota(108, 40, 0.8, "#ffd34d", 12), nota(12, 34, 0.7, "#59f0d0", -12)].join("")),
+    nota_desafinada: () => prop("#5a3a7a", "#724c96", [g("rotate(-12 34 66)", r(12, 38, 40, 58, "#fffaf0", 4) + r(18, 45, 28, 24, "#8fd6ff", 2) + p("M20 78 H44 M20 86 H38", "none", 'stroke-width="3"')), p("M56 98 Q84 112 98 92", "none", 'stroke-width="12"'), p("M56 98 Q84 112 98 92", "none", 'stroke="#ffd34d" stroke-width="6"'), p("M88 94 L104 78 L110 98Z", "#ffd34d"), g("rotate(10 82 42)", p("M78 62 V16 L108 24 V38 L84 31 V62", "#59f0a0") + e(74, 64, 14, 10, "#59f0a0") + eyes(p("M66 61 L71 64 M81 61 L76 64", "none", 'stroke-width="3"')) + p("M69 70 Q74 66 79 70", "none", 'stroke-width="2.600"')), p("M54 20 L46 12 M60 12 L58 2 M48 30 L38 28", "none", 'stroke="#ff4f6b" stroke-width="5"')].join("")),
+    nota_errada: () => prop("#7a3a3a", "#964c4c", [p("M-4 34 H124 M-4 50 H124 M-4 66 H124 M-4 82 H124", "none", 'stroke="#fff3d8" stroke-width="3"'), nota(24, 72, 1.2, "#8fd6ff"), nota(98, 56, 1.2, "#8fd6ff"), p("M58 78 V18 L84 26 V42 L66 36 V78", "#ff4f6b"), e(50, 80, 18, 14, "#ff4f6b"), eyes(e(44, 78, 4.5, 5, "#fff") + e(57, 78, 4.5, 5, "#fff") + dot(45, 79, 2) + dot(56, 79, 2)), p("M45 88 Q51 84 57 88", "none", 'stroke-width="2.600"'), p("M86 78 L102 94 M102 78 L86 94", "none", 'stroke-width="13"'), p("M86 78 L102 94 M102 78 L86 94", "none", 'stroke="#ffd34d" stroke-width="7"'), p("M34 60 L28 54", "none", 'stroke="#fff" stroke-width="4"')].join("")),
     bobo: () => mugshot("#3a3a7a", "#4a4a96", [p("M12 124 Q14 96 44 90 L76 90 Q106 96 108 124Z", "#e23b4e"), p("M60 92 V124 H108 Q106 96 76 90Z", "#59c9b0"), p("M24 96 L38 110 L50 96 L60 112 L70 96 L82 110 L96 96 Q60 82 24 96Z", "#ffd34d"), p("M34 50 Q34 26 60 26 Q86 26 86 50 Q86 84 60 90 Q34 84 34 50Z", "#fff3e6"), flat("M84 50 Q84 82 60 88 Q80 62 74 30 Q84 38 84 50Z", "#d9c6b8"), p("M32 44 Q26 20 4 34 Q4 4 40 10 Q56 14 60 36 Q46 32 32 44Z", "#e23b4e"), p("M88 44 Q94 20 116 34 Q116 4 80 10 Q64 14 60 36 Q74 32 88 44Z", "#59c9b0"), e(5, 38, 7, 7, "#ffd34d"), e(115, 38, 7, 7, "#ffd34d"), eyes(p("M40 54 L50 48 L54 58Z M80 54 L70 48 L66 58Z", "#fff", 'stroke-width="3"') + dot(49, 53, 2.8) + dot(71, 53, 2.8)), p("M40 60 L44 70 L48 60 M72 60 L76 70 L80 60", "#8a5ac0", 'stroke-width="2"'), e(60, 64, 5, 5, "#ff4f6b"), p("M42 70 Q60 92 78 70 Q60 78 42 70Z", "#7a2a3f"), p("M46 72 L74 72 Q60 79 46 72Z", "#fff", 'stroke-width="2"')].join("")),
     carroca: () => mugshot("#4a5a7a", "#5c6e92", [p("M10 60 Q8 12 60 10 Q112 12 110 60Z", "#fff3d8"), flat("M108 60 Q110 16 70 12 Q90 30 90 60Z", "#d9c6a4"), p("M34 60 Q32 22 44 12 M86 60 Q88 22 76 12", "none", 'stroke-width="2.600"'), p("M22 34 L92 22 L96 40 L26 52Z", "#e23b4e"), text(59, 43, 16, "TURNÊ", "#fff", 'transform="rotate(-10 59 38)"', 58), p("M4 60 H116 L108 90 H12Z", "#a8673c"), flat("M114 62 L107 88 H90 L94 62Z", "#7d4a28"), p("M8 74 H112", "none", 'stroke-width="3"'), [[30, 98], [90, 98]].map(([x, y]) => e(x, y, 20, 20, "#c98a4a") + e(x, y, 12, 12, "#4a5a7a") + p(`M${x - 16} ${y} H${x + 16} M${x} ${y - 16} V${y + 16}`, "none", 'stroke-width="4"') + dot(x, y, 5, "#ffd34d")).join(""), eyes(e(48, 73, 7, 6, "#fff") + e(72, 73, 7, 6, "#fff") + dot(50, 74, 2.8) + dot(74, 74, 2.8)), p("M40 64 L55 67 M80 64 L65 67", "none", 'stroke-width="4"'), e(104, 58, 9, 7, "#e23b4e"), p("M104 51 Q108 46 112 48", "none"), nota(16, 16, 0.7, "#59f0a0", -10)].join("")),
     solo: () => prop("#8a2f5a", "#a8406f", [p("M-4 30 Q30 10 60 32 T124 28 M-4 46 Q30 26 60 48 T124 44 M-4 62 Q30 42 60 64 T124 60", "none", 'stroke="#fff3d8" stroke-width="3"'), g("translate(8 78) rotate(-18) scale(1.150)", flauta("#e0a63a")), nota(28, 44, 1.25, "#59f0a0", -16), nota(66, 38, 1.45, "#ffd34d", 10), nota(100, 52, 1.15, "#8fd6ff", 22), p("M14 92 L26 104 M26 92 L14 104 M92 84 L104 96 M104 84 L92 96", "none", 'stroke="#ff4f6b" stroke-width="5"')].join("")),
@@ -4029,13 +4835,71 @@
     fa_ficha: () => mugshot("#2f4a7a", "#3d5f98", [p("M22 124 Q24 104 44 98 H76 Q96 104 98 124Z", "#ff4f8b"), p("M28 116 L14 62 M92 116 L106 62", "none", 'stroke-width="16"'), p("M28 116 L14 62 M92 116 L106 62", "none", 'stroke="#a8673c" stroke-width="9"'), g("rotate(-4 60 26)", r(4, 8, 112, 38, "#ffe46b", 3) + text(60, 38, 31, "BIS!", "#e23b4e", "", 72)), p("M36 72 Q36 104 60 106 Q84 104 84 72 Q82 52 60 52 Q38 52 36 72Z", "#a8673c"), flat("M82 74 Q80 102 62 104 Q78 86 72 55 Q82 60 82 74Z", "#7d4527"), p("M33 74 Q30 48 60 48 Q90 48 87 74 Q78 58 60 60 Q42 58 33 74Z", "#241a2e"), eyes(e(49, 76, 6.5, 7, "#fff") + e(71, 76, 6.5, 7, "#fff") + dot(50, 77, 3) + dot(70, 77, 3)), p("M48 88 Q60 86 72 88 Q70 101 60 101 Q50 101 48 88Z", "#4b1c22"), star(60, 114, 8, "#ffd34d")].join("")),
     ursopunk: () => mugshot("#2f5a3a", "#40764e", [p("M8 124 Q12 98 40 92 H80 Q108 98 112 124Z", "#27304f"), p("M40 92 L60 116 L80 92 L88 98 L66 124 H54 L32 98Z", "#3d4a75"), p("M42 26 L36 -4 L50 10 L56 -8 L64 8 L74 -6 L74 10 L88 -2 L78 26Z", "#ff4f8b"), bear({ fur: "#5a5470", dark: "#3f3a52", muzzle: "#b9b0d3", mouth: "M46 84 Q60 78 74 84" }), p("M34 95 Q60 108 86 95", "none", 'stroke="#241a2e" stroke-width="11"'), [40, 50, 60, 70, 80].map((x, i) => p(`M${x - 3.5} ${99 + [0, 2, 3, 2, 0][i]} l3.500 -8 l3.500 8Z`, "#c8d0dd", 'stroke-width="2"')).join(""), p("M96 34 a5 5 0 1 1 -2 8", "none", 'stroke="#ffd34d" stroke-width="3.400"'), p("M76 58 L88 70 M78 68 L86 60", "none", 'stroke-width="2.600"')].join("")),
     polvo: () => mugshot("#1f5a7a", "#2f7598", [e(18, 106, 20, 9, "#ffd34d"), e(102, 106, 20, 9, "#ffd34d"), r(34, 94, 52, 30, "#e23b4e", 3), p("M34 100 H86", "none", 'stroke="#fff" stroke-width="5"'), p("M38 78 Q20 84 14 66 M44 84 Q30 104 18 88 M82 78 Q100 84 106 66 M76 84 Q90 104 102 88", "none", 'stroke-width="17"'), p("M38 78 Q20 84 14 66 M44 84 Q30 104 18 88 M82 78 Q100 84 106 66 M76 84 Q90 104 102 88", "none", 'stroke="#ff8a5a" stroke-width="10"'), p("M14 66 L2 38 M106 66 L118 38 M18 88 L4 80 M102 88 L116 80", "none", 'stroke-width="8"'), p("M14 66 L2 38 M106 66 L118 38 M18 88 L4 80 M102 88 L116 80", "none", 'stroke="#ecd6a6" stroke-width="3.400"'), p("M28 48 Q26 10 60 10 Q94 10 92 48 Q92 66 84 76 Q86 94 72 92 H48 Q34 94 36 76 Q28 66 28 48Z", "#ff8a5a"), flat("M90 48 Q90 64 82 75 Q84 91 72 90 H64 Q82 62 74 15 Q90 24 90 48Z", "#d9623a"), eyes(e(46, 50, 10, 11, "#fff") + e(74, 50, 10, 11, "#fff") + dot(44, 48, 4) + dot(77, 53, 4)), p("M48 72 Q60 80 72 72 Q66 88 58 84Z", "#4b1c22"), p("M27 34 Q60 24 93 34", "none", 'stroke="#241a2e" stroke-width="12"'), p("M28 34 Q60 24 92 34", "none", 'stroke="#59f0d0" stroke-width="6"'), dot(40, 20, 3, "#ffc2a0"), dot(50, 16, 2, "#ffc2a0")].join("")),
-    baixista: () => mugshot("#5a3a2a", "#76503c", [p("M8 124 Q12 98 40 92 H80 Q108 98 112 124Z", "#4d6f94"), bear({ fur: "#c98a4b", dark: "#9a6430", muzzle: "#f3e3b4", look: false, mouth: "M50 84 H70" }), p("M22 48 Q18 10 60 12 Q102 10 98 48 L104 96 L90 92 L86 44 Q60 34 34 44 L30 92 L16 96Z", "#3f2a1f"), eyes(e(44, 54, 8, 7, "#fff") + e(76, 54, 8, 7, "#fff") + dot(44, 56, 3) + dot(76, 56, 3)), p("M35 52 H53 M67 52 H85", "none", 'stroke-width="5"'), g("rotate(-32 70 104)", r(-8, 100, 92, 9, "#7a4a34", 2) + p("M74 92 Q92 84 104 94 Q98 104 106 116 Q92 124 78 116 Q66 104 74 92Z", "#e23b4e") + p("M-6 102.500 H96 M-6 106.500 H96", "none", 'stroke="#fff8e6" stroke-width="1.600"') + [2, 16, 30, 44, 58].map((x) => p(`M${x} 100 V109`, "none", 'stroke-width="1.800"')).join("")), bolt(100, 10, 0.8)].join("")),
+    baixista: () => mugshot("#5a3a2a", "#76503c", g("translate(7 22) scale(.88)", [
+      p("M8 124 Q12 98 40 92 H80 Q108 98 112 124Z", "#4d6f94"),
+      p("M42 92 L60 110 L78 92", "#fff", 'stroke-width="3"'),
+      p("M46 34 L38 10 L50 14 L46 -10 L58 0 L60 -18 L68 -2 L80 -14 L78 4 L92 -2 L84 16 L94 18 L76 36 Q60 28 46 34Z", "#ff4f8b"),
+      flat("M76 34 L92 19 L82 17 L89 1 L77 6 L78 -10 L70 2 Q76 18 68 31Z", "#c22f68"),
+      bear({ fur: "#c98a4b", dark: "#9a6430", muzzle: "#f3e3b4", look: false, mouth: "M60 82 V83" }),
+      p("M30 40 L36 34 M28 47 L34 42 M90 40 L84 34 M92 47 L86 42", "none", 'stroke="#9a6430" stroke-width="2.6"'),
+      flat("M34 52 Q36 43 45 43 Q54 44 55 53Z M86 52 Q84 43 75 43 Q66 44 65 53Z", "#8f6ae0"),
+      eyes(e(45, 55, 8, 7.5, "#fff") + e(75, 55, 8, 7.5, "#fff") + dot(46, 56, 3.4) + dot(74, 56, 3.4)),
+      p("M36 52 Q45 45 55 52 M84 52 Q75 45 65 52", "none", 'stroke-width="4"'),
+      p("M37 51 L29 46 M40 48 L34 41 M83 51 L91 46 M80 48 L86 41", "none", 'stroke-width="3"'),
+      p("M50 83 Q55 78 60 81 Q65 78 70 83 Q60 91 50 83Z", "#e23b4e", 'stroke-width="2.4"'),
+      e(17, 48, 6, 7, "none", 'stroke="#ffd34d" stroke-width="3.4"'),
+      e(103, 48, 6, 7, "none", 'stroke="#ffd34d" stroke-width="3.4"'),
+      g("rotate(-32 70 104)", r(-8, 100, 92, 9, "#7a4a34", 2) + p("M74 92 Q92 84 104 94 Q98 104 106 116 Q92 124 78 116 Q66 104 74 92Z", "#e23b4e") + p("M-6 102.500 H96 M-6 106.500 H96", "none", 'stroke="#fff8e6" stroke-width="1.600"') + [2, 16, 30, 44, 58].map((x) => p(`M${x} 100 V109`, "none", 'stroke-width="1.800"')).join(""))
+    ].join(""))),
+    estrela_palco: () => mugshot("#5a1f6a", "#742d88", [
+      p("M60 -10 L4 124 H116Z", "#fff27a", 'opacity=".35" stroke="none"'),
+      p("M8 124 Q12 98 40 92 H80 Q108 98 112 124Z", "#ffd34d"),
+      flat("M110 122 Q106 100 82 94 Q94 106 92 124Z", "#d99a1c"),
+      p("M42 92 L60 118 L78 92", "#27304f"),
+      [[22, 112], [32, 104], [90, 106], [100, 114], [26, 120]].map(([x, y]) => dot(x, y, 2.6, "#fff")).join(""),
+      bear({ fur: "#fffdf6", dark: "#d3d6e2", muzzle: "#fffdf6", look: false, mouth: "M46 80 Q60 92 74 80" }),
+      e(30, 30, 15, 15, "#2c2640"),
+      e(90, 30, 15, 15, "#2c2640"),
+      p("M22 50 Q24 40 34 38 L30 48Z M98 50 Q96 40 86 38 L90 48Z", "#fffdf6", 'stroke="none"'),
+      e(42, 54, 14, 13, "#2c2640", 'transform="rotate(-20 42 54)"'),
+      e(78, 54, 14, 13, "#2c2640", 'transform="rotate(20 78 54)"'),
+      eyes(star(43, 53, 9, "#ffd34d") + star(77, 53, 9, "#ffd34d")),
+      dot(36, 74, 4, "#ff9ec4"),
+      dot(84, 74, 4, "#ff9ec4"),
+      p("M100 118 L92 92", "none", 'stroke-width="10"'),
+      p("M100 118 L92 92", "none", 'stroke="#4a4560" stroke-width="4"'),
+      e(90, 86, 9, 10, "#c8d0dd"),
+      p("M83 84 H97 M84 90 H96", "none", 'stroke-width="2"')
+    ].join("")),
+    luxo: () => prop("#7a1f4c", "#962c62", [
+      star(60, 62, 48, "#ffd34d"),
+      flat("M60 14 L74 45 L106 47 L82 67 L90 101 L60 84Z", "#d99a1c"),
+      p("M32 52 H88 L85 66 Q74 72 65 60 H55 Q46 72 35 66Z", INK),
+      p("M40 57 H50 M70 57 H80", "none", 'stroke="#59f0d0" stroke-width="3.4"'),
+      p("M50 76 Q60 84 72 74", "none", 'stroke-width="3.6"'),
+      [[20, 24, 1], [100, 26, 0.8], [16, 100, 0.7], [104, 100, 1]].map(([x, y, k]) => g(`translate(${x} ${y}) scale(${k})`, p("M-12 -5 L-6 -12 H6 L12 -5 L0 11Z", "#8fe3ff") + p("M-12 -5 H12 M-5 -5 L0 11 L5 -5", "none", 'stroke-width="2"'))).join(""),
+      p("M60 2 V-4 M36 10 L32 4 M84 10 L88 4", "none", 'stroke="#fff" stroke-width="4"')
+    ].join("")),
+    moral: () => prop("#1f5f63", "#2c777b", [
+      p("M52 86 Q8 60 14 34 Q18 14 38 16 Q50 18 56 32 Q64 18 78 18 Q96 20 96 40 Q96 64 52 86Z", "#ff4f6b"),
+      flat("M94 40 Q94 62 54 84 Q78 56 80 20 Q94 24 94 40Z", "#c92f4c"),
+      p("M26 38 Q28 26 38 26", "none", 'stroke="#fff" stroke-width="5"'),
+      eyes(dot(42, 46, 4) + dot(66, 46, 4)),
+      p("M44 58 Q54 68 66 57", "none", 'stroke-width="3.6"'),
+      p("M52 86 Q52 108 74 106", "none", 'stroke-width="8"'),
+      p("M52 86 Q52 108 74 106", "none", 'stroke="#ffd34d" stroke-width="3.4"'),
+      r(76, 84, 24, 32, "#c8d0dd", 4),
+      r(70, 112, 36, 8, "#4a4560", 3),
+      p("M88 84 V64 M74 62 H102", "none", 'stroke-width="8"'),
+      p("M88 82 V66 M76 62 H100", "none", 'stroke="#8d98b0" stroke-width="3"'),
+      p("M108 74 V92 M103 87 L108 93 L113 87", "none", 'stroke="#fff" stroke-width="3.6"')
+    ].join("")),
     distorcao: () => prop("#7a1f3a", "#9a2f50", [r(20, 26, 80, 88, "#27304f", 6), r(28, 34, 64, 14, "#c8d0dd", 3), [36, 48, 60, 72, 84].map((x) => dot(x, 41, 3.6, INK)).join(""), e(60, 80, 27, 27, "#5a5470"), e(60, 80, 17, 17, "#3f3a52"), dot(60, 80, 7, "#ff7a3a"), p("M14 60 L4 54 L10 72 L0 78 M106 60 L116 54 L110 72 L120 78", "none", 'stroke="#ffd34d" stroke-width="5"'), p("M40 62 L56 78 L50 84 L70 104 M78 58 L68 74", "none", 'stroke="#fff" stroke-width="3.400"'), p("M36 26 Q38 10 60 10 Q82 10 84 26", "none", 'stroke-width="7"'), bolt(18, 2, 0.7), bolt(96, 0, 0.7)].join("")),
     volume: () => prop("#1f5f63", "#2c777b", [e(60, 64, 48, 48, "#27304f"), Array.from({ length: 11 }, (_, i) => {
       const a = Math.PI * (0.8 + i * 0.14);
       return dot(60 + 40 * Math.cos(a), 64 + 40 * Math.sin(a), i === 10 ? 6 : 3.2, i === 10 ? "#ff4f6b" : "#ffd34d");
     }).join(""), e(60, 64, 28, 28, "#c8d0dd"), flat("M86 64 Q86 88 62 90 Q80 74 74 40 Q86 48 86 64Z", "#949fb6"), p("M60 64 L84 74", "none", 'stroke="#e23b4e" stroke-width="7"'), g("rotate(8 88 104)", r(66, 92, 46, 24, "#ffe46b", 3) + text(89, 111, 21, "11!", "#e23b4e", "", 28)), p("M6 30 L16 38 M114 30 L104 38 M60 2 V10", "none", 'stroke="#fff" stroke-width="5"')].join("")),
-    voz: () => prop("#2a2358", "#3a3178", [p("M26 124 Q28 100 34 94 Q14 78 18 50 Q24 16 60 16 Q94 16 98 48 L106 66 L97 70 L96 86 Q92 94 78 90 L78 124Z", "#eab690"), flat("M78 124 V90 Q92 92 94 84 L95 69 L104 65 L96 48 Q94 30 82 22 Q90 60 66 88 L66 124Z", "#cb9069"), p("M30 54 Q28 26 56 24 Q84 24 84 50 Q84 72 58 74 Q32 74 30 54Z", "#59f0d0"), g("translate(33 24) scale(.42)", bear({ fur: "#8fe3ff", dark: "#5bb7dd", muzzle: "#d8f6ff" })), p("M88 58 h5", "none", 'stroke-width="5"'), p("M88 78 Q92 76 96 78"), p("M8 22 L18 30 M2 48 H12 M102 14 L94 22", "none", 'stroke="#ff4f8b" stroke-width="5"')].join(""))
+    voz: () => prop("#2a2358", "#3a3178", [p("M26 124 Q28 100 34 94 Q14 78 18 50 Q24 16 60 16 Q94 16 98 48 L106 66 L97 70 L96 86 Q92 94 78 90 L78 124Z", "#eab690"), flat("M78 124 V90 Q92 92 94 84 L95 69 L104 65 L96 48 Q94 30 82 22 Q90 60 66 88 L66 124Z", "#cb9069"), p("M30 54 Q28 26 56 24 Q84 24 84 50 Q84 72 58 74 Q32 74 30 54Z", "#59f0d0"), g("translate(33 24) scale(.42)", bear() + p("M34 34 Q28 10 50 14 Q50 -4 68 6 Q84 -6 88 12 Q102 14 90 34 Q78 24 64 30 Q48 24 34 34Z", "#1fb5a4")), p("M88 58 h5", "none", 'stroke-width="5"'), p("M88 78 Q92 76 96 78"), p("M8 22 L18 30 M2 48 H12 M102 14 L94 22", "none", 'stroke="#ff4f8b" stroke-width="5"')].join(""))
   };
 
   // src/ui/art/characters/trolls.js
@@ -4044,7 +4908,22 @@
     heroi_troll: () => mugshot("#2f4a5e", "#446379", [body2("#ff8a2f"), p("M30 92 L36 124 M90 92 L84 124", "none", 'stroke="#fff27a" stroke-width="8"'), troll({}), p("M28 34 Q26 4 60 2 Q94 4 92 34Z", "#27304f"), p("M20 34 Q60 22 104 36 Q108 44 98 44 Q60 30 24 42Z", "#1a2038"), r(38, 11, 44, 15, "#ffd34d", 2), text(60, 23, 12, "PEDÁGIO", INK, "", 38), g("rotate(-9 22 98)", r(4, 74, 34, 48, "#4a4560", 5) + flat("M9 79 H33 V92 H9Z", "#8dffb8") + text(21, 89.5, 9, "R$ 40", INK, "", 20) + [0, 1, 2].map((i) => [0, 1].map((j) => dot(13 + i * 8, 100 + j * 9, 2.8, "#fff")).join("")).join("")), p("M26 68 Q34 62 40 66 M22 62 Q34 54 44 60", "none", 'stroke="#8dffb8" stroke-width="3"')].join("")),
     cabra: () => mugshot("#7a8a5a", "#94a672", [p("M16 124 Q20 98 42 92 H78 Q100 98 104 124Z", "#e8e0cf"), p("M40 32 Q24 22 28 0 Q42 6 52 26Z M80 32 Q96 22 92 0 Q78 6 68 26Z", "#b99a6b"), p("M34 44 L8 42 Q14 60 36 58Z M86 44 L112 42 Q106 60 84 58Z", "#d8ccb5"), p("M34 44 Q36 24 60 24 Q84 24 86 44 L78 80 Q72 94 60 94 Q48 94 42 80Z", "#fffaf0"), flat("M84 44 L76 80 Q71 92 62 92 Q76 70 72 27 Q84 32 84 44Z", "#d3c7b0"), e(45, 50, 8, 7, "#ffe98a"), e(75, 50, 8, 7, "#ffe98a"), p("M40 50 H50 M70 50 H80", "none", 'stroke-width="4"'), p("M54 70 L57 73 M66 70 L63 73"), p("M52 92 Q60 116 68 92Z", "#d8ccb5"), p("M46 82 Q60 88 74 82"), g("rotate(-10 84 86)", r(66, 78, 38, 18, "#ffe46b", 1) + text(86, 91, 11, "MULTA", INK, "", 28)), p("M50 26 Q60 38 70 26 Q66 16 60 20 Q54 16 50 26Z", "#d8ccb5")].join("")),
     trollzinho: () => mugshot("#6a4a7a", "#866298", g("translate(12 22) scale(.8)", body2("#e8b63a") + troll({ skin: "#8fb87a", dark: "#6a9455", hair: "#ff4f8b", mood: "medo" }) + e(98, 74, 16, 16, "#ff8fb5") + p("M98 74 q0-6 6-4 q6 6-4 11 q-12 2-13-9", "none", 'stroke="#fff" stroke-width="3"') + p("M98 90 V122", "none", 'stroke="#fff" stroke-width="5"'))),
-    trollpai: () => mugshot("#4a3a2a", "#66513d", [body2("#c2314f"), p("M20 106 H100 M36 90 V124 M60 96 V124 M84 90 V124", "none", 'stroke="#7a1830" stroke-width="5"'), troll({ skin: "#5c7fa5", dark: "#3f5f82", hair: "#6b3a1f" }), p("M60 80 Q40 74 26 88 Q44 98 60 88 Q76 98 94 88 Q80 74 60 80Z", "#6b3a1f"), p("M26 34 Q26 4 60 4 Q94 4 94 34Z", "#ffd34d"), flat("M92 32 Q92 8 68 6 Q80 18 79 32Z", "#d99a1c"), p("M18 34 H102", "none", 'stroke-width="8"'), p("M20 34 H100", "none", 'stroke="#ffe08a" stroke-width="3.500"'), text(56, 25, 14, "PAI", INK, "", 20)].join("")),
+    troll_demolidor: () => mugshot("#7a4a24", "#96602f", [p("M96 124 L104 22", "none", 'stroke-width="12"'), p("M96 124 L104 22", "none", 'stroke="#a5703f" stroke-width="6"'), g("rotate(5 104 22)", r(82, 6, 40, 28, "#98a2b8", 4) + flat("M108 8 H120 V32 H108Z", "#6f7a92")), body2("#ffb02e"), p("M34 90 L40 124 M86 90 L80 124", "none", 'stroke="#fff27a" stroke-width="8"'), troll({ skin: "#a08a78", dark: "#7a6656", hair: "#4a2f22" }), r(29, 43, 28, 18, "#8fe3ff", 8), r(63, 43, 28, 18, "#8fe3ff", 8), dot(45, 53, 3), dot(75, 53, 3), p("M57 51 H63"), p("M36 30 L42 36 M80 28 L74 35", "none", 'stroke="#fff" stroke-width="3"'), e(100, 96, 9, 9, "#a08a78")].join("")),
+    ciclope_confuso: () => mugshot("#3f5a6a", "#55758a", [
+      p("M-2 124 Q2 92 34 86 H86 Q118 92 122 124Z", "#c98a4b"),
+      p("M34 88 L60 112 L86 88", "none"),
+      p("M22 56 Q18 14 60 12 Q102 14 98 56 L100 78 Q92 100 60 100 Q28 100 20 78Z", "#e0a070"),
+      flat("M96 56 L98 78 Q90 98 62 98 Q86 74 80 20 Q98 30 96 56Z", "#b87a4c"),
+      p("M22 60 L8 54 Q8 72 23 74Z M98 60 L112 54 Q112 72 97 74Z", "#e0a070"),
+      eyes(e(60, 50, 24, 22, "#fff") + p("M60 50 m-12 0 a12 12 0 1 1 12 12 a8 8 0 1 1 6 -13 a4 4 0 1 1 -5 5", "none", 'stroke="#6b4fd0" stroke-width="3.6"')),
+      p("M34 28 Q48 18 60 26 M66 20 Q78 14 88 26", "none", 'stroke-width="6"'),
+      p("M44 84 Q50 78 56 84 T68 84 T78 82", "none", 'stroke-width="4"'),
+      p("M52 12 L60 -8 L70 12Z", "#fff4d8"),
+      text(16, 34, 24, "?", "#ffd34d", `style="paint-order:stroke;stroke:${INK};stroke-width:6px"`),
+      text(106, 26, 18, "?", "#ffd34d", `style="paint-order:stroke;stroke:${INK};stroke-width:5px"`)
+    ].join("")),
+    rebanho: () => prop("#4a7a3a", "#5a9147", [p("M0 100 Q60 84 120 100 V124 H0Z", "#7fae4a"), [[8, 8, 0.62], [52, 24, 0.7]].map(([x, y, s]) => g(`translate(${x} ${y}) scale(${s})`, p("M16 124 Q14 96 40 90 H80 Q106 96 104 124Z", "#fffaf0") + p("M40 32 Q24 22 28 0 Q42 6 52 26Z M80 32 Q96 22 92 0 Q78 6 68 26Z", "#b99a6b") + p("M34 44 L8 42 Q14 60 36 58Z M86 44 L112 42 Q106 60 84 58Z", "#d8ccb5") + p("M34 44 Q36 24 60 24 Q84 24 86 44 L78 80 Q72 94 60 94 Q48 94 42 80Z", "#fffaf0") + e(45, 50, 8, 7, "#ffe98a") + e(75, 50, 8, 7, "#ffe98a") + p("M40 50 H50 M70 50 H80", "none", 'stroke-width="4"') + p("M36 38 L52 43 M84 38 L68 43", "none", 'stroke-width="4.5"') + p("M52 92 Q60 116 68 92Z", "#d8ccb5") + p("M46 82 Q60 88 74 82"))).join(""), p("M2 60 H12 M0 76 H10", "none", 'stroke="#fff" stroke-width="4"')].join("")),
+    trollpai: () => mugshot("#4a3a2a", "#66513d", [body2("#c2314f"), p("M20 106 H100 M36 90 V124 M60 96 V124 M84 90 V124", "none", 'stroke="#7a1830" stroke-width="5"'), troll({ skin: "#5c7fa5", dark: "#3f5f82", hair: "#6b3a1f" }), p("M60 80 Q40 74 26 88 Q44 98 60 88 Q76 98 94 88 Q80 74 60 80Z", "#6b3a1f"), p("M26 34 Q26 4 60 4 Q94 4 94 34Z", "#ffd34d"), flat("M92 32 Q92 8 68 6 Q80 18 79 32Z", "#d99a1c"), p("M18 34 H102", "none", 'stroke-width="8"'), p("M20 34 H100", "none", 'stroke="#ffe08a" stroke-width="3.500"'), text(56, 25, 13, "ENG.", INK, "", 24)].join("")),
     pedregulho: () => prop("#2c4b9c", "#3a60bd", [p("M14 88 L20 46 L46 16 L84 18 L108 52 L104 92 L76 110 L36 108Z", "#98a2b8"), flat("M106 52 L102 91 L76 108 L62 107 L84 66 L78 20 L83 20Z", "#6f7a92"), p("M46 16 L56 44 L20 46 M56 44 L84 66 L108 52 M84 66 L76 110 M56 44 L48 82 L36 108", "none", 'stroke-width="2.600"'), g("rotate(-10 58 70)", r(12, 60, 92, 20, "#fff", 1) + text(58, 76, 16, "FRÁGIL", "#e23b4e", "", 62))].join("")),
     pedagio: () => prop("#1d6b41", "#2a8453", [r(14, 46, 34, 70, "#ffcb45", 4), r(20, 54, 22, 18, "#8fdcff", 2), text(31, 90, 11, "PARE", INK, "", 22), dot(31, 104, 5, "#e23b4e"), g("rotate(-9 40 40)", r(26, 26, 92, 15, "#fff", 3) + [36, 62, 88].map((x) => flat(`M${x} 27.500 h13 l-6 12 h-13Z`, "#e23b4e")).join("")), e(32, 36, 10, 10, "#4a4560"), e(86, 82, 21, 21, "#e23b4e"), e(86, 82, 15, 15, "#fff"), text(86, 88, 17, "R$", INK, "", 20), p("M86 103 V118", "none", 'stroke-width="7"')].join(""))
   };
@@ -4079,6 +4958,9 @@
     salvavidas: () => mugshot("#2a7a9a", "#3c94b6", [p("M12 124 Q16 98 44 92 H76 Q104 98 108 124Z", "#e23b4e"), p("M36 94 L50 124 M84 94 L70 124", "none", 'stroke="#fff" stroke-width="7"'), r(49, 74, 22, 26, "#cdbf9f", 3), g("translate(12 6) scale(.8)", p("M27 52 Q25 17 60 17 Q95 17 93 52 Q93 66 82 70 L80 92 Q60 100 40 92 L38 70 Q27 66 27 52Z", "#f3ead3") + flat("M91 52 Q91 64 80 69 L78 91 Q72 94 66 95 Q78 60 74 19 Q93 26 91 52Z", "#cdbf9f") + p("M60 62 L55 72 H65Z", INK) + p("M43 80 Q60 85 77 80 M50 77 V88 M60 78 V90 M70 77 V88", "none", 'stroke-width="2.800"') + p("M30 42 H90 L86 60 Q74 66 64 52 H56 Q46 66 34 60Z", INK) + p("M38 48 H50 M70 48 H82", "none", 'stroke="#59f0d0" stroke-width="4"')), p("M30 28 Q32 4 60 4 Q88 4 90 28Z", "#e23b4e"), p("M22 28 Q60 18 102 30 Q82 36 60 32 Q38 32 22 28Z", "#b8263a"), text(60, 23, 13, "SOS", "#fff", "", 26), e(98, 100, 20, 20, "#fff"), p("M98 80 A20 20 0 0 1 118 100 H109 A11 11 0 0 0 98 89Z M98 120 A20 20 0 0 1 78 100 H87 A11 11 0 0 0 98 111Z", "#e23b4e"), e(98, 100, 10, 10, "#2a7a9a")].join("")),
     conde: () => mugshot("#5a1f3a", "#782d50", [p("M6 124 Q8 96 44 90 H76 Q112 96 114 124Z", "#fff8e6"), p("M22 124 L44 90 L60 118 L76 90 L98 124Z", "#27184a"), p("M50 96 L60 102 L70 96 V110 L60 104 L50 110Z", "#e23b4e"), vamp({ hair: "#c8d0dd", skin: "#c9cdea" }), p("M44 77 Q52 70 60 76 Q68 70 76 77 Q86 74 88 66 Q78 70 74 68 Q66 66 60 72 Q54 66 46 68 Q42 70 32 66 Q34 74 44 77Z", "#c8d0dd"), p("M12 22 Q60 -10 108 22 Q60 12 12 22Z", "#ffd34d"), [30, 46, 62, 78, 92].map((x, i) => p(`M${x} ${17 - (i === 0 || i === 4 ? 0 : 3)} l5 9`, "none", 'stroke="#d99a1c" stroke-width="3"')).join(""), g("rotate(-10 20 100)", p("M4 84 H34 L22 102 V116 H30 M22 116 H10", "none") + p("M4 84 H34 L20 104Z", "#e23b4e") + p("M20 104 V118 M10 119 H30", "none", 'stroke-width="4"') + e(32, 82, 7, 7, "#ff8a2f"))].join("")),
     protetor: () => prop("#d8622f", "#ec7d48", [p("M34 36 H86 L92 112 Q60 120 28 112Z", "#fff8e6"), flat("M76 37 H85 L90 111 Q80 115 72 115Z", "#ddd0b4"), r(42, 14, 36, 24, "#ffd34d", 4), p("M50 15 V37 M60 15 V37 M70 15 V37", "none", 'stroke-width="2"'), p("M31 58 H88 L91 98 H29Z", "#ff8a2f"), text(60, 74, 12, "FATOR", "#fff", "", 32), text(60, 92, 19, "5000", "#fff", "", 44), p("M46 48 Q60 40 74 48 Q70 54 66 50 L60 55 L54 50 Q50 54 46 48Z", INK), p("M104 44 Q114 58 112 64 A9 9 0 0 1 95 62 Q96 54 104 44Z", "#fff"), p("M10 28 L20 36 M4 52 H16 M108 20 L100 28", "none", 'stroke="#ffe46b" stroke-width="5"')].join("")),
+    hotel: () => prop("#4a5a7a", "#5b6e92", [r(26, 18, 68, 98, "#d8b48a", 2), flat("M80 20 H92 V114 H80Z", "#b08c62"), [[34, 44], [54, 44], [74, 44], [34, 66], [54, 66], [74, 66]].map(([x, y], i) => r(x, y, 13, 14, i === 1 || i === 5 ? "#ffe46b" : "#3b3560", 1, 'stroke-width="2.8"')).join(""), p("M74 44 L87 58 M87 44 L74 58", "none", 'stroke="#8a4f3c" stroke-width="4"'), r(50, 90, 20, 26, "#8a4f3c", 2), dot(65, 104, 2, "#ffd34d"), p("M30 86 L26 96 M88 34 L82 42 L88 48", "none", 'stroke-width="2.4"'), g("rotate(-7 60 20)", r(18, 8, 84, 24, "#e23b4e", 3) + text(54, 26, 19, "HOTE", "#fff", "", 46)), g("rotate(28 94 30)", text(94, 34, 19, "L", "#fff", `style="paint-order:stroke;stroke:${INK};stroke-width:4px"`)), p("M6 116 H114", "none", 'stroke-width="5"'), e(18, 110, 7, 5, "#8a8296"), p("M23 107 L27 103", "none", 'stroke-width="3"')].join("")),
+    resort: () => prop("#1f8a9a", "#2aa3b3", [e(92, 24, 16, 16, "#ffe46b"), p("M0 92 Q30 84 60 92 T120 90 V124 H0Z", "#f0d090"), p("M0 80 Q30 72 60 80 T120 78 V92 Q90 98 60 92 T0 94Z", "#2f6fe0"), p("M30 104 Q34 70 26 46", "none", 'stroke-width="12"'), p("M30 104 Q34 70 26 46", "none", 'stroke="#a5703f" stroke-width="6"'), p("M26 46 Q8 30 -2 46 Q12 44 24 50 Q6 54 6 70 Q18 56 28 50 Q40 60 52 58 Q44 46 30 46 Q42 34 54 38 Q46 24 28 42 Q24 24 10 22 Q22 34 26 46Z", "#3fae5a"), p("M50 112 L58 86 Q60 78 72 78 H100 Q112 78 114 88 V112Z", "#6b2f4a"), flat("M112 88 V110 H98 V80 H100 Q110 80 112 88Z", "#4c1f34"), p("M82 84 V104 M74 91 H90", "none", 'stroke="#ffd34d" stroke-width="4.5"'), p("M58 78 L84 40 L110 78Z", "#e23b4e"), p("M75 53 L70 78 M93 53 L98 78", "none", 'stroke="#fff" stroke-width="6"'), p("M84 40 V34", "none", 'stroke-width="4"')].join("")),
+    coconut: () => prop("#2f9a7a", "#3fb08d", [p("M14 66 Q14 24 60 24 Q106 24 106 66 Q106 110 60 112 Q14 110 14 66Z", "#7a4a2a"), flat("M104 66 Q104 108 62 110 Q92 88 82 30 Q104 40 104 66Z", "#5a3319"), p("M24 50 l7 4 M30 88 l6 -5 M52 100 l2 -7 M90 92 l-6 -5 M96 60 l-7 1 M40 34 l3 7", "none", 'stroke="#a5703f" stroke-width="3"'), p("M30 58 H90 L87 73 Q76 82 65 68 H55 Q44 82 33 73Z", INK), p("M38 64 H52 M70 64 H83", "none", 'stroke="#59f0d0" stroke-width="3.6"'), p("M44 90 Q60 102 78 88", "none", 'stroke-width="4"'), p("M66 28 L84 -4", "none", 'stroke-width="9"'), p("M66 28 L84 -4", "none", 'stroke="#ff6fb0" stroke-width="4"'), p("M22 34 Q34 4 58 20 Q40 22 38 40Z", "#ffd34d"), p("M36 18 V30", "none", 'stroke="#e23b4e" stroke-width="3"')].join("")),
     mare: () => prop("#1f4a7a", "#2c5f96", [p("M0 124 V74 Q14 24 56 20 Q98 18 104 50 Q104 70 86 70 Q74 68 76 56 Q58 48 50 70 Q46 96 84 100 Q106 100 120 92 V124Z", "#c2314f"), flat("M0 122 V96 Q30 112 60 108 Q92 114 120 104 V122Z", "#8f1f3a"), p("M16 80 Q24 42 56 34 M30 88 Q32 60 48 48", "none", 'stroke="#ff8a9c" stroke-width="5"'), p("M56 20 Q50 8 40 10 M76 20 Q78 6 90 8 M96 32 Q108 24 114 32", "none", 'stroke="#ff8a9c" stroke-width="5"'), g("rotate(14 92 84)", p("M92 116 V62", "none", 'stroke-width="6"') + p("M92 60 L116 68 L92 80Z", "#ffe46b")), eyes(e(24, 100, 6, 7, "#fff") + e(42, 102, 6, 7, "#fff") + dot(26, 101, 2.6) + dot(44, 103, 2.6))].join(""))
   };
 
@@ -4786,6 +5668,8 @@ ${pilha(2, 167, 8, 0)}${pilha(206, 167, 9, 3)}
     // Goblins, orcs e trolls
     estagiario: ["goblin", 1.1],
     batedor: ["goblin", 1],
+    goblin_ko: ["goblin", 0.9],
+    goblin_ficha: ["goblin", 1.2],
     ladrao: ["goblin_ladrao", 1],
     dinamite: ["goblin_dinamite", 1],
     chefegoblin: ["goblin_chefe", 1],
@@ -4795,6 +5679,8 @@ ${pilha(2, 167, 8, 0)}${pilha(206, 167, 9, 3)}
     ogro: ["ogro", 0.9],
     trollzinho: ["troll", 1.35],
     trollpai: ["troll", 0.9],
+    troll_demolidor: ["troll", 0.75],
+    ciclope_confuso: ["ogro", 0.8],
     minotauro: ["minotauro", 1],
     golemlama: ["golem", 1],
     // Gente
@@ -4831,6 +5717,9 @@ ${pilha(2, 167, 8, 0)}${pilha(206, 167, 9, 3)}
     rato: ["rato", 1],
     rato_ficha: ["rato", 1.2],
     ratazana: ["rato", 0.75],
+    gato_preto: ["gato", 0.85],
+    filhote_alfa: ["filhote", 1],
+    loba_alfa: ["uivo", 1.15],
     ratazana_real: ["rato", 0.55],
     guardarato: ["rato_guarda", 1],
     filhote: ["filhote", 1],
@@ -4856,8 +5745,19 @@ ${pilha(2, 167, 8, 0)}${pilha(206, 167, 9, 3)}
     cavalo_troia: ["cavalo_madeira", 1],
     origami: ["origami", 1],
     // Gosmas e cogumelos
+    lobo_bolsa: ["lobo", 1.1],
+    gelatina: ["gosma", 1.2],
+    slime_fominha: ["gosma", 0.7],
+    carregadores: ["ossos", 0.9],
     gosminha: ["gosma", 1.1],
     gosma_ficha: ["gosma", 1.35],
+    gosmicula: ["gosma", 1.55],
+    slime_acido: ["gosma", 0.85],
+    sapo_ficha: ["sapo", 1.25],
+    espada_ficha: ["armadura", 1.25],
+    mascarado: ["armadura", 0.85],
+    cogumelo_caverna: ["cogumelo", 1],
+    cogumelo_prado: ["cogumelo", 0.9],
     slimemedio: ["gosma", 0.95],
     slimegordo: ["gosma", 0.75],
     esporo: ["cogumelo", 1.25],
@@ -4893,6 +5793,12 @@ ${pilha(2, 167, 8, 0)}${pilha(206, 167, 9, 3)}
     fagrade: ["fa", 1],
     fa_ficha: ["fa", 1.15],
     ursopunk: ["urso", 1],
+    minotauro_baladeiro: ["minotauro", 1.1],
+    tartaruguinha: ["tartaruga", 1.25],
+    ratinho: ["rato", 1.5],
+    aldeao_furioso: ["pop_gente", 0.85],
+    perseus: ["armadura", 1.1],
+    estrela_palco: ["urso", 0.85],
     polvo: ["bateria", 1],
     baixista: ["baixo", 1],
     // Rodada 6: festa de pedra, turnê e abóbora
@@ -4933,6 +5839,13 @@ ${pilha(2, 167, 8, 0)}${pilha(206, 167, 9, 3)}
     cervo: ["cervo", 1],
     centauro: ["centauro", 1],
     urso_flechas: ["urso", 0.85],
+    espelho_meu: ["espelho", 0.85],
+    irma_bela: ["pop_gente", 1.1],
+    sacerdote: ["velho", 1.1],
+    estatua_feia: ["estatua_cinzel", 0.8],
+    mago_relogio: ["necromante", 1.15],
+    elfo_charmoso: ["elfo", 1.1],
+    golem_flechas: ["golem", 0.9],
     // Neutras e de classe que vieram depois
     estatua_viva: ["estatua_viva", 1],
     bardo: ["bardo", 1],
@@ -5203,7 +6116,7 @@ ${pilha(2, 167, 8, 0)}${pilha(206, 167, 9, 3)}
       }
       if (l.field) E.querySelector(".num").textContent = l.field.turns ?? "";
     }
-    $("#estado").innerHTML = [p2.copyNext && "Próxima magia em dobro", p2.stepped && "Arma alcança o chefe", p2.immune && "Imune a dano", p2.heroStone && "Seu herói virou pedra", e2.glare && "Sem óculos: quem atacar vira pedra", s.active === "player" && mostra && e2.turns > 0 && !e2.turn.hurt && e2.passives.includes("olhempramim") && "Ele quer atenção: cause dano a ele ou sofra 3", p2.nextBuff && `Próxima criatura +${p2.nextBuff.atk}/+${p2.nextBuff.hp}`, p2.fatigue && `Quebra-Galho ${p2.fatigue} de ${FATIGUE_LIMIT}`].filter(Boolean).map((t) => `<span>${t}</span>`).join("");
+    $("#estado").innerHTML = [p2.copyNext && "Próxima magia em dobro", p2.stepped && "Arma alcança o chefe", p2.immune && "Imune a dano", p2.heroStone && "Seu herói virou pedra", e2.glare && "Sem óculos: quem atacar vira pedra", s.active === "player" && mostra && e2.turns > 0 && !e2.turn.hurt && e2.passives.includes("olhempramim") && "Ele quer atenção: cause dano a ele ou sofra 3", e2.shield && `Escudo dele: anula ${e2.shield > 1 ? `os próximos ${e2.shield} danos` : "o próximo dano"}`, p2.shield && "Seu escudo anula o próximo dano", p2.spellNull && `Sua${p2.spellNull > 1 ? `s próximas ${p2.spellNull} magias serão anuladas` : " próxima magia será anulada"}`, ...e2.agenda.map((x) => `${CARDS[x.id].name} dele chega em ${x.turns || 1} ${x.turns > 1 ? "turnos" : "turno"}`), ...p2.agenda.map((x) => `Sua ${CARDS[x.id].name} chega em ${x.turns || 1} ${x.turns > 1 ? "turnos" : "turno"}`), p2.nextBuff && `Próxima criatura +${p2.nextBuff.atk}/+${p2.nextBuff.hp}`, p2.fatigue && `Quebra-Galho ${p2.fatigue} de ${FATIGUE_LIMIT}`].filter(Boolean).map((t) => `<span>${t}</span>`).join("");
     const jeito = e2.glare ? "_olhar" : e2.stress ? "_" + e2.stress : "";
     if (jeito !== figura) {
       figura = jeito;
@@ -5955,7 +6868,7 @@ ${pilha(2, 167, 8, 0)}${pilha(206, 167, 9, 3)}
           if (g2 !== ger) return;
           const e2 = document.createElement("div");
           e2.className = "num notinha";
-          e2.textContent = i % 2 ? "♪" : "♫";
+          e2.textContent = b.enemyId !== "flautista" ? "♥" : i % 2 ? "♪" : "♫";
           e2.style.color = ["#ffd34d", "#8dffb8", "#ff8ab8"][i % 3];
           st.append(e2);
           await an(e2, [{ transform: "translate(960px,190px) scale(.5)", opacity: 0 }, { transform: `translate(${(960 + A.x) / 2 + (i % 2 ? 90 : -90)}px,${(190 + A.y) / 2}px) scale(1.3) rotate(${i % 2 ? 20 : -20}deg)`, opacity: 1, offset: 0.55 }, { transform: `translate(${A.x + (i - 2.5) * 30}px,${A.y - 40}px) scale(.8)`, opacity: 0 }], { duration: 700, easing: "ease-in-out" });
@@ -5966,7 +6879,7 @@ ${pilha(2, 167, 8, 0)}${pilha(206, 167, 9, 3)}
       F.style.zIndex = 62;
       await an(F, [0, 0.25, 0.5, 0.75, 1].map((t, i) => ({ transform: `translate(${dx * (1 - t)}px,${dy * (1 - t) - (i % 2 ? 34 : 0)}px) rotate(${i % 2 ? i > 2 ? -7 : 7 : 0}deg)`, offset: t })), { duration: ev.lured ? 900 : 560, easing: "ease-in-out" });
       F.style.zIndex = "";
-      if (ev.lured) await faixa(`${CARDS[U.get(ev.uid)?.id]?.name || "Criatura"} seguiu a flauta!`, 620);
+      if (ev.lured) await faixa(`${CARDS[U.get(ev.uid)?.id]?.name || "Criatura"} ${b.enemyId === "flautista" ? "seguiu a flauta" : "mudou de lado"}!`, 620);
     },
     async stress(ev) {
       desenha(ev.snap);
@@ -5996,7 +6909,7 @@ ${pilha(2, 167, 8, 0)}${pilha(206, 167, 9, 3)}
       const p2 = lugar(ev.target);
       salto(p2, "Bloqueou!", "#ffe6a3");
       papeis(p2.x, p2.y, ["#ffe46b", "#fffaf0", "#8fe3ff"], 10);
-      await an(U.get(ev.target)?.el.querySelector(".fig"), [{ transform: "none" }, { transform: "scale(1.1,.94)", offset: 0.3 }, { transform: "none" }], { duration: 300 });
+      await an(ev.target === "hero:enemy" ? $("#rival .figc") : ev.target === "hero:player" ? $("#eu .figh") : U.get(ev.target)?.el.querySelector(".fig"), [{ transform: "none" }, { transform: "scale(1.1,.94)", offset: 0.3 }, { transform: "none" }], { duration: 300 });
     },
     // O paladino foi ignorado: o reflexo do espelho cega o jogador.
     async vain(ev) {
@@ -6063,11 +6976,11 @@ ${pilha(2, 167, 8, 0)}${pilha(206, 167, 9, 3)}
   };
   var CH = {
     ratos: ["ratazana_real", "Ninhada em Fúria", "Depois que 6 ratos morrem, ele recebe a Ratazana Real 10/10.", "porao"],
-    lobo: ["loboveloz", "Ataque rápido", "Bate forte, mas aguenta pouco.", "patio"],
-    slime: ["slimemedio", "Muro de gosma", "Enche a mesa de corpos que se dividem ao morrer.", "esgoto"],
-    goblins: ["ladrao", "Ladrões esquivos", "Atacam você mesmo com a sua mesa cheia.", "penhor"],
-    esqueletos: ["ossudo", "Sacrifício", "Troca os fracos por cavaleiros fortes.", "cemiterio"],
-    cogumelo: ["mofo", "Esporos", "Enfraquece suas criaturas aos poucos.", "horta"],
+    lobo: ["lobocinza", "Sozinho Me Deito, Sem Chifres Me Levanto", "Se tiver só uma criatura, ela ganha +1 de vida por turno.", "patio"],
+    slime: ["gosmicula", "Divisão Celular", "A cada 3 criaturas que morrem, dos dois lados, invoca uma Gosmícula 0/1.", "esgoto"],
+    goblins: ["goblin_ko", "Quinta Série", "A cada 5 goblins que entram, todos os goblins dele recebem +1/+1.", "penhor"],
+    esqueletos: ["ossudo", "Osso Duro de Roer", "A cada 3 turnos, recebe um Cavaleiro Ossudo.", "cemiterio"],
+    cogumelo: ["mofo", "Fungo Oportunista", "Compra 1 carta quando uma maldição tira ataque da sua criatura.", "horta"],
     bruxa: ["raio", "Praga", "Causa 1 de dano a você no fim do turno em que usar magia.", "brejo"],
     troll: ["trollzinho", "Regeneração", "Recupera 2 de vida por turno se tiver uma criatura em campo.", "ponte"],
     alfa: ["loboalfa", "Instinto", "A primeira criatura que joga em cada turno já ataca.", "bosque"],
@@ -6077,9 +6990,9 @@ ${pilha(2, 167, 8, 0)}${pilha(206, 167, 9, 3)}
     silverpawn: ["p_pata", "Pata de Metal", "Bate no fim de todo turno dele. Com metade da vida, chama a plateia para o palco.", "palco"],
     medusa: ["oculos", "Quem Acendeu a Luz?", "A cada 2 turnos ela tira os óculos. No seu turno seguinte, quem atacar vira pedra e não ataca no próximo.", "festa", "cobrinha", "Cobras no Cabelo", "Quem ataca a Medusa diretamente sofre 1 de dano."],
     flautista: ["flauta", "Nota Errada", "A cada 2 turnos, leva sua criatura mais fraca para lutar por ele. No fim do turno, ela volta.", "praca", "rato_ficha", "Praga de Ratos", "Com menos de 2 criaturas, ele invoca um Rato Fã 1/1."],
-    semcabeca: ["abobora", "Sem Pé nem Cabeça", "A primeira criatura dele que morre em cada turno volta para a mão.", "abobora", "cha", "Pavio Curto", "A cada 4 mortes dele, perde a cabeça: 2 de dano a todas as suas criaturas."],
+    semcabeca: ["abobora", "Sem Pé nem Cabeça", "A primeira morte dele em cada turno dá +2 de vida à próxima criatura que entrar.", "abobora", "cha", "Pavio Curto", "A cada 4 mortes dele, perde a cabeça: 2 de dano a todas as suas criaturas."],
     paladino: ["brilho", "Brilho Próprio", "A primeira criatura que ele joga em cada turno bloqueia o primeiro dano.", "salao", "espelho", "Olhem pra Mim!", "Se ele não sofrer dano no seu turno, causa 3 de dano a você. Não vale no seu primeiro turno."],
-    feiticeira: ["chapeus", "Qual Era Mesmo?", "Do segundo turno dela em diante, lança uma magia aleatória de qualquer classe por turno.", "torre", "duas_varinhas", "Na Dúvida, as Duas", "Com metade da vida ou menos, lança duas por turno."],
+    feiticeira: ["chapeus", "Qual Era Mesmo?", "Do segundo turno dela em diante, lança uma magia aleatória do jogo inteiro por turno.", "torre", "duas_varinhas", "Na Dúvida, as Duas", "Com metade da vida ou menos, lança duas por turno."],
     arqueira: ["flechas", "Atira Primeiro", "Do segundo turno dela em diante, dispara 3 flechas de 1 em você e nas suas criaturas, ao acaso.", "clareira", "acertei", "Acertei?", "A primeira flecha que mata uma criatura no turno rende outra, de 3 de dano."]
   };
   var chefe = (id, at = "") => id === "ratos" ? `<img class="novo" src="${che_ratos_default}" alt="" draggable="false" ${at}>` : img("heroi_" + id, 1, at);
@@ -6341,7 +7254,7 @@ ${novo ? `<div class="chao" style="left:120px;top:950px;width:700px;height:90px"
     const ids = Object.keys(q).sort((x, y) => CARDS[x].cost - CARDS[y].cost || CARDS[x].name.localeCompare(CARDS[y].name)), s = ids.length > 14 ? 0.48 : ids.length > 7 ? 0.6 : 0.66;
     return `<div class="grade" ${s === 0.6 ? 'style="padding:0 90px"' : ""}>${ids.map((id) => mini(id, s, rem ? `data-a="${acao}" data-v="${id}"` : "", q[id])).join("")}</div>`;
   }
-  var invocadas = (id) => ({ ratos: ["rato_ficha", "ratazana_real"], slime: ["gosma_ficha"], mimico: ["bau_ficha"], disco: ["homenzinho_ficha"], silverpawn: ["fa_ficha"], flautista: ["rato_fa"] }[id] || []).filter((c) => CARDS[c] && !ENEMIES[id].deck[c]);
+  var invocadas = (id) => ({ ratos: ["rato_ficha", "ratazana_real"], slime: ["gosma_ficha", "gosmicula"], goblins: ["caixa", "goblin_ficha"], bruxa: ["lama", "sapo_ficha"], mimico: ["bau_ficha", "espada_ficha"], disco: ["homenzinho_ficha"], silverpawn: ["fa_ficha"], medusa: ["atena"], flautista: ["rato_fa", "ratinho", "tartaruguinha"], semcabeca: ["cavalinho", "aldeao_furioso"], paladino: ["estatua_feia"] }[id] || []).filter((c) => CARDS[c] && !ENEMIES[id].deck[c]);
   var livro = { aba: "cacador", sub: 0, ini: 0 };
   var semFicha = (l) => l.sort((x, y) => !!CARDS[x].token - !!CARDS[y].token || CARDS[x].cost - CARDS[y].cost || CARDS[x].name.localeCompare(CARDS[y].name));
   function gruposDe(aba) {

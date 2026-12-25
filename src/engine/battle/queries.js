@@ -26,17 +26,19 @@ export function getAtk(b, c) {
   const eq = c.equip && def(c.equip);
   if (eq && eq.setAtk !== undefined) return Math.max(0, eq.setAtk + c.tempAtk);
   const has = kw => hasKw(b, c, kw);
-  let a = c.atk + c.tempAtk + (eq?.atk || 0) + (def(c).extraAtk?.(side) || 0);
+  let a = c.atk + c.tempAtk + (eq?.atk || 0) + (def(c).extraAtk?.(side, c) || 0);
   if (side.field) a += def(side.field).atkBonus?.(has) || 0;
+  const contra = b.sides[other(c.owner)].field;
+  if (contra) a += def(contra).foeAtk || 0;
   for (const id of side.passives) a += PASSIVES[id].atkBonus?.(has) || 0;
   return Math.max(0, a);
 }
 export function getCost(b, s, card) {
   const side = b.sides[s], d = def(card);
   let cost = d.cost;
-  if (d.type === 'criatura') cost -= side.discount;
+  if (d.type === 'criatura') cost -= side.discount + (d.saving?.(side) || 0);
   else {
-    cost -= side.spellDiscount;
+    cost -= side.spellDiscount + (d.type === 'arma' ? 0 : side.hex);
     for (const src of [...side.board.map(def), ...side.passives.map(id => PASSIVES[id])]) cost -= src.spellSaving?.(side) || 0;
   }
   const foeField = b.sides[other(s)].field;
@@ -72,7 +74,7 @@ export function canAttack(b, c) {
 }
 export function attackTargets(b, c) {
   const foe = other(c.owner), list = b.sides[foe].board.map(x => x.uid);
-  if (!list.length || hasKw(b, c, 'Esquivo')) list.push('hero:' + foe);
+  if (!c.noHero && (!list.length || hasKw(b, c, 'Esquivo'))) list.push('hero:' + foe);
   return list;
 }
 export function whyNotPower(b) {

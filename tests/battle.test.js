@@ -149,8 +149,9 @@ test('cartas nunca se perdem nem se duplicam durante lutas completas', () => {
     const run = newRun(seed); takePack(run, (run.offer = makePacks(run), 0));
     const b = B.createBattle({ deck: run.deck, enemyId, seed });
     B.mulligan(b, []);
-    const count = s => { const x = b.sides[s]; const eq = [...b.sides.player.board, ...b.sides.enemy.board].filter(c => c.equip?.by === s).length;
-      return x.deck.length + [...x.hand, ...x.discard, ...x.board.filter(c => !c.home), ...b.sides[s === 'player' ? 'enemy' : 'player'].board.filter(c => c.home)].filter(c => !c.token && !CARDS[c.id].token && c.id !== 'ratazana_real').length + (x.field ? 1 : 0) + eq; };
+    const novas = b.nextUid; // cartas criadas durante a luta não contam
+    const count = s => { const x = b.sides[s]; const eq = [...b.sides.player.board, ...b.sides.enemy.board].filter(c => c.equip?.by === s && c.equip.uid < novas).length;
+      return x.hand.filter(c => c.gift?.uid < novas).length + x.deck.filter(c => c.uid < novas).length + [...x.hand, ...x.discard, ...x.board.filter(c => !c.home), ...b.sides[s === 'player' ? 'enemy' : 'player'].board.filter(c => c.home)].filter(c => !c.token && !CARDS[c.id].token && c.uid < novas).length + (x.field?.uid < novas ? 1 : 0) + eq; };
     const total = { player: count('player'), enemy: count('enemy') };
     for (let i = 0; i < 80 && !b.winner; i++) {
       if (b.active === 'enemy') enemyTurn(b);
@@ -310,4 +311,55 @@ test('Ratazana Real: vem no sexto rato morto, uma vez, e sofre o dobro de criatu
   mata(); assert.equal(e.hand.filter(c => c.id === 'ratazana_real').length, 1);
   B.endTurn(b); mata(); assert.equal(e.hand.filter(c => c.id === 'ratazana_real').length, 1); B.endTurn(b);
   const real = poe('ratazana_real'); m[0].hp = 99; B.attack(b, m[0].uid, real.uid); assert.equal(real.hp, 6, 'o cavaleiro tem 2 de ataque'); assert.equal(m[0].hp, 89);
+});
+
+test('Lobo Solitário: Filhote fere, Cinzento em dupla e +1 de vida para quem está sozinho', () => {
+  const { b, e, p, f, m } = setup({ enemy: 'lobo', foes: ['lobocinza'], mine: ['cavaleiro'] });
+  assert.equal(B.getAtk(b, f[0]), 3); e.hand = []; B.endTurn(b); assert.equal(f[0].hp, 3);
+  e.mana = 9; e.hand = [{ uid: 900, id: 'filhote' }]; B.playCard(b, 'enemy', 900, { targets: [m[0].uid] });
+  assert.equal(m[0].hp, 2); assert.equal(B.getAtk(b, f[0]), 4); B.endTurn(b); e.hand = []; B.endTurn(b); assert.equal(f[0].hp, 3, 'com duas criaturas, nada');
+});
+test('Slime de Esgoto: Gosmícula ao entrar, Slime Médio ao morrer e a cada 3 mortes', () => {
+  const { b, e, f, m } = setup({ enemy: 'slime', foes: ['slimegordo'], mine: ['orc', 'cavaleiro'] }), nomes = () => e.board.map(c => c.id).sort();
+  B.attack(b, m[0].uid, f[0].uid); assert.deepEqual(nomes(), ['slimemedio']); assert.equal(e.tally, 1);
+  B.attack(b, m[1].uid, e.board[0].uid); assert.deepEqual(nomes(), ['gosma_ficha']); assert.equal(e.discard.filter(c => c.id === 'slimemedio').length, 0);
+  m[0].attacks = 1; B.attack(b, m[0].uid, e.board[0].uid); assert.deepEqual(nomes(), ['gosmicula']);
+  B.endTurn(b); e.mana = 9; e.hand = [{ uid: 900, id: 'gosminha' }]; B.playCard(b, 'enemy', 900); assert.deepEqual(nomes(), ['gosmicula', 'gosmicula', 'gosminha']);
+});
+test('Bando de Goblins: Caixa, Goblin K.O. e Quinta Série', () => {
+  const { b, e, f, m } = setup({ enemy: 'goblins', foes: ['goblin_ko', 'ladrao'], mine: ['cavaleiro'] });
+  B.attack(b, m[0].uid, f[1].uid); assert.deepEqual(e.board.map(c => c.id), ['goblin_ko', 'goblin_ficha']); assert.equal(e.tally, 1);
+  B.endTurn(b); e.tally = 4; e.mana = 9; e.hand = [{ uid: 900, id: 'batedor' }]; e.board.pop(); B.playCard(b, 'enemy', 900);
+  assert.deepEqual(e.board.map(c => [c.id, c.atk, c.hp]).sort(), [['batedor', 3, 2], ['caixa', 0, 1], ['goblin_ko', 3, 2]]);
+});
+test('Esqueletos: um Cavaleiro Ossudo a cada 3 turnos', () => {
+  const { b, e } = setup({ enemy: 'esqueletos' }); e.deck = Array.from({ length: 9 }, () => ({ uid: b.nextUid++, id: 'esqueleto' })); e.hand = [];
+  for (let i = 1; i <= 6; i++) { B.endTurn(b); assert.equal(e.hand.filter(c => c.id === 'ossudo').length, Math.floor(i / 3)); B.endTurn(b); }
+});
+test('Cogumelo Tóxico: quem mata o da Caverna leva Mofo, e ele compra', () => {
+  const { b, e, p, f, m } = setup({ enemy: 'cogumelo', foes: ['cogumelo_caverna', 'cogumelo_caverna'], mine: ['orc', 'entregadora'] }); let n = e.hand.length;
+  B.attack(b, m[0].uid, f[0].uid); assert.equal(m[0].equip.id, 'mofo'); assert.equal(B.getAtk(b, m[0]), 4); assert.equal(e.hand.length, n + 1);
+  B.attack(b, m[1].uid, f[1].uid); assert.equal(e.hand.length, n + 1, 'os dois morreram: sem Mofo'); assert.equal(e.discard.filter(c => c.id === 'mofo').length, 0);
+  B.endTurn(b); n = e.hand.length; e.mana = 9; e.hand.push({ uid: 900, id: 'mofo' }); m[0].equip = null; B.playCard(b, 'enemy', 900, { targets: [m[0].uid] }); assert.equal(e.hand.length, n + 1);
+});
+
+test('Cogumelo do Prado traz de volta um cogumelo morto; sem mortos, entra sozinho', () => {
+  const { b, e, f, m } = setup({ enemy: 'cogumelo', foes: ['esporo'], mine: ['orc'] }); e.passives = [];
+  B.endTurn(b); e.mana = 9; e.hand = [{ uid: 900, id: 'cogumelo_prado' }, { uid: 901, id: 'cogumelo_prado' }]; B.playCard(b, 'enemy', 900); assert.equal(e.board.length, 2);
+  B.endTurn(b); m[0].hp = 9; B.attack(b, m[0].uid, f[0].uid); B.endTurn(b); e.mana = 9; B.playCard(b, 'enemy', 901); assert.deepEqual(e.board.map(c => c.id).sort(), ['cogumelo_prado', 'cogumelo_prado', 'esporo']);
+});
+test('Mexer o Esqueleto: um esqueleto no fim de cada um dos 4 turnos', () => {
+  const { b, e, p } = setup({ enemy: 'esqueletos' }); e.passives = []; p.hp = 99; B.endTurn(b); e.mana = 9; e.hand = [{ uid: 900, id: 'mexer_esqueleto' }]; B.playCard(b, 'enemy', 900);
+  for (let i = 1; i <= 5; i++) { e.board = []; B.endTurn(b); assert.equal(e.board.length, i <= 4 ? 1 : 0, 'turno ' + i); if (i <= 4) assert.ok(['esqueleto', 'arqueiro', 'ossudo'].includes(e.board[0].id)); B.endTurn(b); }
+});
+test('nenhum inimigo tem mais de 3 cópias da mesma carta', () => {
+  for (const e of Object.values(ENEMIES)) assert.ok(Object.values(e.deck).every(n => n <= 3), e.name);
+});
+test('Lobo da Bolsa, Gelatina, Fominha, Carregadores e Pessoa Amada', () => {
+  const vez = (o, hand) => { const x = setup(o); x.e.passives = []; B.endTurn(x.b); x.e.mana = 9; x.e.hand = hand.map((id, i) => ({ uid: 900 + i, id })); return x; };
+  let x = vez({}, ['lobo_bolsa', 'lobo_bolsa']); B.playCard(x.b, 'enemy', 900); B.playCard(x.b, 'enemy', 901); assert.deepEqual(x.e.board.map(c => c.hp).sort(), [2, 3]);
+  x = setup({ foes: ['gelatina', 'gosminha'], mine: ['orc'] }); x.e.passives = []; B.attack(x.b, x.m[0].uid, x.f[0].uid); assert.deepEqual(x.e.board.map(c => [c.id, c.atk, c.hp]), [['gosminha', 2, 2]]);
+  x = vez({ foes: ['gosminha', 'gosminha'] }, ['slime_fominha']); B.playCard(x.b, 'enemy', 900); assert.deepEqual(x.e.board.map(c => [c.id, c.atk, c.hp]), [['slime_fominha', 6, 6]]);
+  x = setup({ foes: ['carregadores'], mine: ['orc'] }); x.e.passives = []; B.attack(x.b, x.m[0].uid, x.f[0].uid); assert.equal(x.e.board.length, 1); assert.ok(['esqueleto', 'arqueiro', 'ossudo'].includes(x.e.board[0].id));
+  x = vez({ mine: ['orc', 'cavaleiro'] }, ['pessoa_amada']); B.playCard(x.b, 'enemy', 900, { targets: [x.m[0].uid] }); assert.equal(x.m[0].owner, 'enemy'); assert.ok(B.canAttack(x.b, x.m[0])); B.attack(x.b, x.m[0].uid, x.m[1].uid); B.endTurn(x.b); assert.deepEqual(x.p.board.map(c => c.id), ['orc']); assert.equal(x.e.board.length, 0);
 });

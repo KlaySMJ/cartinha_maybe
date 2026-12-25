@@ -76,7 +76,7 @@ test('Ctrl+V sem uso se perde no fim do turno', () => {
 });
 
 test('Firewall reduz 2 só no primeiro ataque direto de cada turno e dura 3 turnos', () => {
-  const { b, p, h, f } = setup({ hand: ['firewall'], foes: ['trollpai', 'cabra'] });
+  const { b, p, h, f } = setup({ hand: ['firewall'], foes: ['trollpai', 'sapo'] });
   B.playCard(b, 'player', h[0]);
   B.endTurn(b);
   const hp = p.hp;
