@@ -4,6 +4,7 @@
 // onArrowKill (uma flecha matou uma criatura), onJoin (qualquer criatura entrou do seu lado),
 // onAnyDeath (cada morte, dos dois lados), onWeaken (uma maldição sua tirou ataque de uma criatura inimiga),
 // onFoeAttack (o oponente atacou: quem, alvo) e onFoeTurnEnd.
+// onCardKill (uma carta sua que chama g.cardKill matou uma criatura: id da carta).
 // volley: a rajada da Arqueira, chamada por g.volley().
 // Valores diretos: extraHp, extraCards, firstTurnMana, earlyMana, secondLife, echo.
 import { cacador } from './cacador.js';

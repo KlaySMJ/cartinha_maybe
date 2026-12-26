@@ -10,7 +10,7 @@ export const rodada2 = {
   faca: equipamento('Faca Enferrujada', '🔪', 1, '+2 de ataque.', { atk: 2, ai: 'equipar' }),
   esqueleto: criatura('Esqueleto', '💀', 1, 1, 3),
   arqueiro: criatura('Arqueiro Esqueleto', '🏹', 2, 2, 2, { text: 'Ao entrar: cause 1 de dano a uma criatura.', target: ['inimiga'], onEnter: g => g.damage(g.targets[0], 1) }),
-  ossudo: criatura('Cavaleiro Ossudo', '☠️', 3, 5, 4, { tribute: 1 }),
+  ossudo: criatura('Cavaleiro Ossudo', '☠️', 3, 4, 3, { tribute: 1 }),
   carregadores: criatura('Carregadores de Caixão', '⚰️', 3, 2, 3, { text: 'Ao morrer: invoque um esqueleto aleatório.', fine: 'Eles dançam. Você paga o velório.', onDeath: g => g.summonRandom(['esqueleto', 'arqueiro', 'ossudo']) }),
   mexer_esqueleto: campo('Mexer o Esqueleto', '🪩', 2, 'Por 4 turnos: no fim do seu turno, invoque um esqueleto aleatório.', { ai: 'campo', turns: 4, fine: 'O corpo foi. O ritmo ficou.', onEnd: g => g.summonRandom(['esqueleto', 'arqueiro', 'ossudo']) }),
   reerguer: magia('Reerguer', '🪦', 2, 'Invoque a última criatura sua que morreu, exceto fichas.', { ai: 'invocar', needsSpace: true, needsDead: true, play: g => g.revive() }),

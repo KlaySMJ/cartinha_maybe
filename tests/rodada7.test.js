@@ -25,8 +25,10 @@ test('Bloqueio anula só o primeiro dano, em ataque, magia e Atropelar', () => {
   assert.equal(x.f[0].hp, 3); assert.equal(x.f[0].block, false); assert.equal(x.e.hp, vida, 'Atropelar não passa pelo bloqueio');
   play(x, 0, { targets: [x.f[0].uid] }); assert.equal(x.e.board.length, 0);
 });
-test('Brilho Próprio: só a primeira criatura do turno bloqueia', () => {
+test('Brilho Próprio: a cada 2 turnos, só a primeira criatura bloqueia', () => {
   const x = setup({ enemy: 'paladino' }); B.endTurn(x.b);
+  x.e.mana = 7; x.e.hand = [{ uid: 900, id: 'escudeiro_espelho' }]; B.playCard(x.b, 'enemy', 900); assert.ok(!x.e.board[0].block, 'turno ímpar: sem brilho');
+  B.endTurn(x.b); B.endTurn(x.b); x.e.board = [];
   x.e.mana = 7; x.e.hand = ['escudeiro_espelho', 'escudeiro_espelho'].map(id => ({ uid: x.b.nextUid++, id }));
   for (const c of [...x.e.hand]) B.playCard(x.b, 'enemy', c.uid);
   assert.deepEqual(x.e.board.sort((a, b) => a.uid - b.uid).map(c => !!c.block), [true, false]);
@@ -47,11 +49,11 @@ test('toda magia sorteada funciona sozinha, com a mesa vazia ou cheia', () => {
   assert.ok(['ping', 'fita', 'pocao', 'botao', 'uivo', 'escola_magia', 'nuvem'].every(id => FEITICOS.includes(id)));
   for (let seed = 1; seed < 60; seed++) { const x = setup({ enemy: 'feiticeira', seed, mine: seed % 2 ? ['cavaleiro', 'orc'] : [], foes: seed % 3 ? ['caldeirao'] : [] }); x.p.hp = 99; for (let i = 0; i < 6 && !x.b.winner; i++) { B.endTurn(x.b); if (!x.b.winner) enemyTurn(x.b); } }
 });
-test('Arqueira: 3 flechas, mais 1 com o Centauro, e uma de 3 na primeira morte', () => {
+test('Arqueira: 2 flechas, mais 1 com o Centauro, e uma de 3 na primeira morte', () => {
   const x = setup({ enemy: 'arqueira' }); x.p.hp = 50;
   B.endTurn(x.b); assert.equal(x.p.hp, 50); B.endTurn(x.b);
-  B.endTurn(x.b); assert.equal(x.p.hp, 47, 'mesa vazia: tudo no herói'); B.endTurn(x.b);
-  const y = setup({ enemy: 'arqueira', foes: ['centauro'] }); y.p.hp = 50; y.e.turns = 1; B.endTurn(y.b); assert.equal(y.p.hp, 46);
+  B.endTurn(x.b); assert.equal(x.p.hp, 48, 'mesa vazia: tudo no herói'); B.endTurn(x.b);
+  const y = setup({ enemy: 'arqueira', foes: ['centauro'] }); y.p.hp = 50; y.e.turns = 1; B.endTurn(y.b); assert.equal(y.p.hp, 47);
   let viu = 0;
   for (let seed = 1; seed < 40; seed++) { const z = setup({ enemy: 'arqueira', seed, mine: ['substituto', 'substituto', 'substituto'] }); z.p.hp = 50; z.e.turns = 1; B.endTurn(z.b); const f = tipos(z, 'arrow'), g = f.filter(e => e.big).length; assert.ok(g <= 1); if (tipos(z, 'death').length) { assert.equal(g, 1); viu++; } }
   assert.ok(viu > 5);
@@ -95,9 +97,9 @@ test('Feiticeira: cartas novas', () => {
 });
 test('Arqueira: cartas novas', () => {
   const p = ['atira', 'acertei'];
-  let x = setup({ enemy: 'arqueira', foes: ['elfo_pe', 'centauro'] }); x.p.hp = 50; x.e.turns = 1; B.endTurn(x.b); assert.equal(x.p.hp, 45); assert.equal(x.e.arrows, 5); assert.equal(B.getCost(x.b, 'enemy', { uid: 1, id: 'golem_flechas' }), 15);
-  x = setup({ enemy: 'arqueira', mine: ['orc'], foes: ['urso_flechas'] }); x.p.hp = 50; x.f[0].hp = 1; B.attack(x.b, x.m[0].uid, x.f[0].uid); assert.equal(tipos(x, 'arrow').length >= 3, true);
-  x = vez('arqueira', ['elfo_charmoso']); x.p.hp = 50; x.joga(0); assert.equal(x.p.hp, 46);
+  let x = setup({ enemy: 'arqueira', foes: ['elfo_pe', 'centauro'] }); x.p.hp = 50; x.e.turns = 1; B.endTurn(x.b); assert.equal(x.p.hp, 46); assert.equal(x.e.arrows, 4); assert.equal(B.getCost(x.b, 'enemy', { uid: 1, id: 'golem_flechas' }), 16);
+  x = setup({ enemy: 'arqueira', mine: ['orc'], foes: ['urso_flechas'] }); x.p.hp = 50; x.f[0].hp = 1; B.attack(x.b, x.m[0].uid, x.f[0].uid); assert.equal(tipos(x, 'arrow').length >= 2, true);
+  x = vez('arqueira', ['elfo_charmoso']); x.p.hp = 50; x.joga(0); assert.equal(x.p.hp, 48);
   // Óculos: uma flecha só, de 3 de dano, por dois turnos; o alvo é sorteado
   const alvos = new Set();
   for (let seed = 1; seed < 20; seed++) { x = vez('arqueira', ['oculos_grau'], { passives: ['atira'], mine: ['orc'], seed }); x.p.hp = 50; x.m[0].hp = 30; x.e.turns = 1; x.joga(0); for (let i = 1; i <= 2; i++) { x.e.hand = []; B.endTurn(x.b); x.b.events = []; B.endTurn(x.b); assert.equal(tipos(x, 'arrow').length, 1); alvos.add(typeof tipos(x, 'arrow')[0].target); assert.equal(x.p.hp + x.m[0].hp, 80 - 3 * i); } assert.equal(x.e.field, null); }

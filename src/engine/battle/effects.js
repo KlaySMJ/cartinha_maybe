@@ -321,6 +321,7 @@ export function ctx(b, s, extra = {}) {
       emit(b, 'banner', { text2: `${def(eq).name} passou adiante!`, side: s });
     },
     castRandom: () => castRandom(b, s), shoot: (n, dano, op) => shoot(b, s, n, dano, op),
+    cardKill: id => { for (const p of b.sides[s].passives) PASSIVES[p].onCardKill?.(g, id); },
     volley: () => { for (const id of b.sides[s].passives) PASSIVES[id].volley?.(g); },
     giveFeitico: () => give(b, s, pick(b, FEITICOS)), foeGiveFeitico: () => give(b, foe, pick(b, FEITICOS)),
     giveCreature: () => give(b, s, pick(b, CRIATURAS)),
@@ -356,6 +357,8 @@ export function ctx(b, s, extra = {}) {
     give: id => give(b, s, id),
     buff: (t, a, h) => buff(b, t, a, h),
     buffNext: (a, h) => { const x = b.sides[s].nextBuff || { atk: 0, hp: 0 }; b.sides[s].nextBuff = { atk: x.atk + a, hp: x.hp + h }; },
+    // ataque a mais para a próxima criatura desse grupo jogada da mão; acumula
+    buffNextOf: (grupo, n) => { b.sides[s].nextOf[grupo] = (b.sides[s].nextOf[grupo] || 0) + n; },
     temp: (t, a, kw) => { const c = find(b, t); if (c) { c.tempAtk += a; if (kw) c.tempKw.push(kw); emit(b, 'buff', { target: t, text2: `+${a}` }); } },
     extraAttack: t => { const c = find(b, t); if (c) c.attacks += 1; },
     randomFoe: () => pick(b, ['hero:' + foe, ...b.sides[foe].board.filter(c => c.hp > 0).map(c => c.uid)]),

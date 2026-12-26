@@ -43,7 +43,7 @@ function removalAction(b, s, playable) {
     const d = def(card);
     let t = null;
     if (d.ai === 'varrer' && bom(d)) return { t: 'play', uid: card.uid };
-    if (d.ai === 'remover') t = foes.find(c => c.hp <= d.dmg && value(b, c) >= 4) || foes.find(c => value(b, c) >= 7);
+    if (d.ai === 'remover') t = foes.find(c => c.hp <= d.dmg && value(b, c) >= 4) || (!d.cost && foes.find(c => c.hp <= d.dmg)) || foes.find(c => value(b, c) >= 7);
     if (d.ai === 'maldicao') t = foes.filter(c => !c.equip || (def(c.equip).atk || 0) > 0).sort((x, y) => getAtk(b, y) - getAtk(b, x)).find(c => getAtk(b, c) >= (d.setAtk !== undefined ? 3 : 2));
     if (t) return { t: 'play', uid: card.uid, targets: [t.uid] };
   }
@@ -54,7 +54,7 @@ function removalAction(b, s, playable) {
 // Devolve os alvos, ou null para esperar. As que dependem de arma não estão na lista e saem só com a mana que sobrar.
 const FRACA = 3, FORTE = 4;
 const USOS = {
-  ping: x => [x.mata(3) ?? x.hero], sobrecarga: x => [x.mata(5) ?? x.hero], satelite: x => [x.mata(8) ?? x.hero],
+  ping: x => [x.mata(3) ?? x.hero], sobrecarga: x => [x.mata(6) ?? x.hero], satelite: x => [x.mata(8) ?? x.hero],
   shuriken: x => x.um(x.mata(3)), script: x => x.um(x.mata(1)), corrente: x => x.um(x.mata(2) ?? x.foes[0]?.uid),
   telaazul: x => x.um(x.foes.find(c => value(x.b, c) >= FORTE + 1)?.uid),
   rescisao: x => { const m = x.fraca(), t = x.mata(3); return m && t !== undefined ? [m, t] : null; },
@@ -116,7 +116,7 @@ export function enemyAction(b) {
   const feitico = feiticoAction(b, s, playable);
   if (feitico) return feitico;
 
-  const rush = side.passives.some(id => PASSIVES[id].rushFirst) && side.creaturesPlayed === 0 ? creatures : creatures.filter(c => def(c).kw.includes('Investida'));
+  const rush = side.passives.some(id => PASSIVES[id].rushFirst?.(side)) && side.creaturesPlayed === 0 ? creatures : creatures.filter(c => def(c).kw.includes('Investida'));
   const rushed = creatureAction(b, s, rush);
   if (rushed) return rushed;
 

@@ -76,7 +76,7 @@ test('Ctrl+V sem uso se perde no fim do turno', () => {
 });
 
 test('Firewall reduz 2 só no primeiro ataque direto de cada turno e dura 3 turnos', () => {
-  const { b, p, h, f } = setup({ hand: ['firewall'], foes: ['trollpai', 'sapo'] });
+  const { b, p, h, f } = setup({ hand: ['firewall'], foes: ['trollpai', 'sapo'] }); f[0].atk = 5;
   B.playCard(b, 'player', h[0]);
   B.endTurn(b);
   const hp = p.hp;
@@ -103,6 +103,7 @@ test('Drone de Café ganha ataque a cada magia, até o fim do turno', () => {
   B.playCard(b, 'player', h[0], { targets: [HERO] });
   B.playCard(b, 'player', h[1]);
   assert.equal(b.sides.player.hand.at(-1).id, 'script', 'Baixar Mais RAM dá um Script Pronto');
+  assert.equal(b.sides.player.deck.filter(c => c.id === 'script').length, 2, 'e embaralha dois no baralho');
   assert.equal(B.getAtk(b, m[0]), CARDS.drone.atk + 2);
   B.endTurn(b);
   assert.equal(B.getAtk(b, m[0]), CARDS.drone.atk);

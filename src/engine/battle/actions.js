@@ -55,6 +55,7 @@ export function playCard(b, s, uid, { tributes = [], targets = [], slot } = {}) 
     }
     const c = newCreature(card, s);
     if (side.nextBuff) { c.atk += side.nextBuff.atk; c.hp += side.nextBuff.hp; c.maxHp += side.nextBuff.hp; side.nextBuff = null; }
+    if (d.tribe && side.nextOf[d.tribe]) { c.atk += side.nextOf[d.tribe]; side.nextOf[d.tribe] = 0; }
     for (const id of side.passives) PASSIVES[id].onPlayCreature?.(ctx(b, s), c);
     side.creaturesPlayed++;
     enter(b, s, c, slot);

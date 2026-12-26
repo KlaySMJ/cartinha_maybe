@@ -8,8 +8,8 @@ export const hacker = {
   // Deck inicial
   ping: magia('Ping', '📡', 1, 'Cause 3 de dano a um inimigo.', { fine: 'Tem alguém aí? Agora tem menos.', target: ['inimigo'], play: g => g.damage(g.targets[0], 3) }),
   script: magia('Script Pronto', '📜', 0, 'Cause 1 de dano a uma criatura.', { fine: 'Copiado de um fórum. Ninguém sabe por que funciona.', target: ['criatura'], play: g => g.damage(g.targets[0], 1) }),
-  ram: magia('Baixar Mais RAM', '💾', 2, 'Compre 1 carta. Coloque um Script Pronto na sua mão.', { fine: 'Grátis, seguro e sem pegadinha. Confia.', play: g => { g.draw(1); g.give('script'); } }),
-  sobrecarga: magia('Sobrecarga', '🔌', 3, 'Cause 5 de dano a um inimigo.', { fine: 'Sete réguas em uma tomada só.', target: ['inimigo'], play: g => g.damage(g.targets[0], 5) }),
+  ram: magia('Baixar Mais RAM', '💾', 2, 'Compre 1 carta. Coloque um Script Pronto na sua mão e embaralhe 2 no seu baralho.', { fine: 'Grátis, seguro e sem pegadinha. Confia.', play: g => { g.draw(1); g.give('script'); g.shuffleIn('script', 2); } }),
+  sobrecarga: magia('Sobrecarga', '🔌', 3, 'Cause 6 de dano a um inimigo.', { fine: 'Sete réguas em uma tomada só.', target: ['inimigo'], play: g => g.damage(g.targets[0], 6) }),
   firewall: campo('Firewall', '🧱', 1, 'Por 3 turnos: a primeira criatura que atacar você em cada turno causa 2 de dano a menos.', { fine: 'É literalmente uma parede pegando fogo.', turns: 3, guard: 2 }),
   aspirador: criatura('Robô Aspirador', '🤖', 1, 2, 2, { fine: 'Já mapeou a casa. Está planejando algo.' }),
   drone: criatura('Drone de Café', '🚁', 2, 2, 3, { fine: 'Entrega quente. Às vezes na cabeça.', text: 'Ao jogar uma magia, recebe +1 de ataque neste turno.', onSpell: g => g.temp(g.self, 1) }),

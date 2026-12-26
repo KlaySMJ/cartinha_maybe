@@ -52,13 +52,14 @@ export function nota(b) {
   if (p.board.length) n += w.defendido; if (!e.board.length) n += w.aberto; // mesa vazia deixa o herói exposto
   if (p.weapon) n += getWeaponAtk(b, 'player') * Math.min(3, p.weapon.dur) * w.arma;
   n += p.smoke * w.fumaca + ((p.field ? 1 : 0) - (e.field ? 1 : 0)) * w.campo - p.fatigue * w.fadiga;
+  n += (p.shield - e.shield) * 3 * w.vida; // escudo: vale mais ou menos um golpe
   if (p.power) n += (p.power.progress / CLASSES[b.cls].power.req - p.power.cooldown * .2) * w.poder;
   return n;
 }
 
-const chave = b => { const lado = s => [s.hp, s.mana, s.smoke, s.discount, s.spellsPlayed, s.fatigue, s.hand.map(c => c.id).sort().join(), s.board.map(c => [c.id, c.atk, c.hp, c.tempAtk, c.attacks, c.sick, c.stone, c.block, c.equip?.id].join()).sort().join('|'), s.weapon && [s.weapon.id, s.weapon.atk, s.weapon.dur, s.weapon.attacks].join(), s.field?.id, s.power?.cooldown, s.copyNext, s.offered, s.stepped, JSON.stringify([s.once, s.turn, s.glare, s.stress, s.heroStone])].join(';'); return lado(b.sides.player) + '#' + lado(b.sides.enemy) + b.winner; };
+const chave = b => { const lado = s => [s.hp, s.mana, s.smoke, s.discount, s.spellsPlayed, s.fatigue, s.hand.map(c => c.id).sort().join(), s.board.map(c => [c.id, c.atk, c.hp, c.tempAtk, c.attacks, c.sick, c.stone, c.block, c.equip?.id].join()).sort().join('|'), s.weapon && [s.weapon.id, s.weapon.atk, s.weapon.dur, s.weapon.attacks].join(), s.field?.id, s.power?.cooldown, s.copyNext, s.offered, s.stepped, JSON.stringify([s.once, s.turn, s.glare, s.stress, s.heroStone, s.shield, s.spellNull, s.nextHp, s.nextOf, s.hex, s.manaDebt, s.pawBonus, s.pawKill, s.arrows, s.agenda])].join(';'); return lado(b.sides.player) + '#' + lado(b.sides.enemy) + b.winner; };
 
-const mesas = b => ['player', 'enemy'].map(s => b.sides[s].board.map(c => c.uid + ':' + c.id + c.hp).join()).join('/') + '~' + b.sides.player.hand.map(c => c.uid).join(); // para conferir se saiu como previsto
+const mesas = b => ['player', 'enemy'].map(s => b.sides[s].board.map(c => c.uid + ':' + c.id + c.hp).join()).join('/') + '~' + b.sides.player.hand.map(c => c.uid + c.id).join(); // para conferir se saiu como previsto
 
 let semente = 1;
 // Troca o que o jogador não pode saber: ordem dos baralhos, mão do inimigo e sorte futura.

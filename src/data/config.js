@@ -1,6 +1,6 @@
 // Números gerais do jogo, reunidos para facilitar o ajuste de equilíbrio.
 // A vida do jogador cresce com a run, como a dos inimigos: base + porRodada × rodada.
-export const PLAYER_HP = { base: 10, porRodada: 2 };
+export const PLAYER_HP = { base: 16, porRodada: 2 };
 export const playerHp = round => PLAYER_HP.base + PLAYER_HP.porRodada * round;
 export const SLOTS = 3;
 export const START_HAND = 3;

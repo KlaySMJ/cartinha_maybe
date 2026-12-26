@@ -1,24 +1,24 @@
 // Junta src/ em dist/jogo.js e dist/jogo-estilo.css, que o index.html abre sem servidor.
-// As imagens ficam soltas em dist/arte e a trilha em dist/musica.js: só carregam quando o jogo precisa.
+// As imagens ficam soltas em dist/arte e as músicas em dist/musica*.js: só carregam quando o jogo precisa.
 // Uso: npm run montar  |  npm run dev (remonta sozinho a cada arquivo salvo)
 import { context } from 'esbuild';
 import { fileURLToPath } from 'node:url';
 import { mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 
 const watch = process.argv.includes('--observar');
-// Junta todo .mp3 de src/ui/sons, sem precisar listar um por um. A trilha é grande e sai em arquivo próprio;
-// com ela, o ruído de escritório não toca e fica de fora.
+// Junta todo .mp3 de src/ui/sons, sem precisar listar um por um. As músicas (musica*.mp3) são grandes e saem
+// cada uma em arquivo próprio; com elas, o ruído de escritório não toca e fica de fora.
 const pastaSons = fileURLToPath(new URL('../src/ui/sons', import.meta.url));
 const dist = fileURLToPath(new URL('../dist', import.meta.url));
 const sons = { name: 'sons', setup(b) {
   b.onResolve({ filter: /^sons:arquivos$/ }, () => ({ path: 'arquivos', namespace: 'sons' }));
   b.onLoad({ filter: /.*/, namespace: 'sons' }, () => {
     let l = []; try { l = readdirSync(pastaSons).filter(f => f.endsWith('.mp3')).sort(); } catch { /* pasta ainda sem sons */ }
-    const trilha = l.includes('musica.mp3'); if (trilha) l = l.filter(f => f !== 'musica.mp3' && f !== 'escritorio.mp3');
-    return { contents: l.map((f, i) => `import s${i} from './${f}';`).join('') + `export default {${l.map((f, i) => `${JSON.stringify(f.slice(0, -4))}:s${i}`)}};export const trilha = ${trilha};`, resolveDir: pastaSons, watchDirs: [pastaSons] };
+    const trilhas = l.filter(f => /^musica.*\.mp3$/.test(f)).map(f => f.slice(0, -4)); l = l.filter(f => !trilhas.includes(f.slice(0, -4)) && !(trilhas.length && f === 'escritorio.mp3'));
+    return { contents: l.map((f, i) => `import s${i} from './${f}';`).join('') + `export default {${l.map((f, i) => `${JSON.stringify(f.slice(0, -4))}:s${i}`)}};export const trilhas = ${JSON.stringify(trilhas)};`, resolveDir: pastaSons, watchDirs: [pastaSons] };
   });
   // Vai como script, e não como .mp3, porque o navegador não deixa ler arquivos quando o jogo abre com dois cliques.
-  b.onEnd(() => { try { const m = readFileSync(pastaSons + '/musica.mp3'); mkdirSync(dist, { recursive: true }); writeFileSync(dist + '/musica.js', `// Gerado por "npm run montar".\nwindow.TRILHA="${m.toString('base64')}";`); } catch { /* ainda sem trilha */ } });
+  b.onEnd(() => { try { for (const f of readdirSync(pastaSons).filter(f => /^musica.*\.mp3$/.test(f))) { mkdirSync(dist, { recursive: true }); writeFileSync(`${dist}/${f.slice(0, -4)}.js`, `// Gerado por "npm run montar".\nwindow.TRILHA="${readFileSync(`${pastaSons}/${f}`).toString('base64')}";`); } } catch { /* ainda sem trilha */ } });
 } };
 const ctx = await context({
   absWorkingDir: fileURLToPath(new URL('..', import.meta.url)),

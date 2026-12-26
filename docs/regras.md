@@ -16,7 +16,7 @@ Uma guilda de fantasia medieval tentou invocar heróis lendários e errou. Viera
 
 ## 1.1 Objetivo e preparação
 
-- Vence quem zerar a vida do oponente. A vida do jogador cresce com a run: 12 na rodada 1 e mais 2 por rodada, até 30 no boss. **[S44]**
+- Vence quem zerar a vida do oponente. A vida do jogador cresce com a run: 18 na rodada 1 e mais 2 por rodada, até 36 no boss. **[S44]**
 - Vida, mana, deck, arma e todos os efeitos voltam ao estado inicial a cada luta. As cartas usadas ou destruídas voltam ao deck.
 - Cada lado começa com 3 cartas. O jogador pode trocar quantas quiser, uma única vez. As trocadas voltam ao deck, que é embaralhado.
 - O inimigo não troca cartas. **[S1]**
@@ -133,16 +133,16 @@ São 10 rodadas, com inimigo sorteado entre pelo menos 3 variações. Perder rei
 
 | Rodada | Pacote de cartas | Extra ao vencer | Deck ao entrar* | Sua vida [S44] | Vida do inimigo [S26] | Meta de vitória [S27] |
 |---|---|---|---|---|---|---|
-| 1 | 3 cartas | | 10 | 12 | 12 a 14 | 98% |
-| 2 | 3 cartas | Passiva | 13 | 14 | 16 a 18 | 97% |
-| 3 | 3 cartas | Carta especial | 16 | 16 | 20 a 22 | 95% |
-| 4 | 3 cartas | | 20 | 18 | 22 a 24 | 94% |
-| **5 (miniboss)** | 2 cartas | Passiva e loja | 23 | 20 | 26 | 85% |
-| 6 | 2 cartas | Carta especial | 25 | 22 | 24 a 28 | 94% |
-| 7 | 2 cartas | | 28 | 24 | 20 a 24 | 83% |
-| 8 | 2 cartas | | 30 | 26 | 36 | 90% |
-| 9 | 2 cartas | Carta especial | 32 | 28 | 40 | 88% |
-| **10 (boss)** | | Fim da run | 35 | 30 | 50 | 68% |
+| 1 | 3 cartas | | 10 | 18 | 12 a 14 | 98% |
+| 2 | 3 cartas | Passiva | 13 | 20 | 16 a 18 | 97% |
+| 3 | 3 cartas | Carta especial | 16 | 22 | 20 a 22 | 95% |
+| 4 | 3 cartas | | 20 | 24 | 22 a 24 | 94% |
+| **5 (miniboss)** | 2 cartas | Passiva e loja | 23 | 26 | 26 | 85% |
+| 6 | 2 cartas | Carta especial | 25 | 28 | 24 a 28 | 94% |
+| 7 | 2 cartas | | 28 | 30 | 20 a 24 | 83% |
+| 8 | 2 cartas | | 30 | 32 | 36 | 90% |
+| 9 | 2 cartas | Carta especial | 32 | 34 | 40 | 88% |
+| **10 (boss)** | | Fim da run | 35 | 36 | 50 | 68% |
 
 \* Aceitando todos os pacotes e sem usar a loja. As metas multiplicadas dão cerca de 34%, ou 1 vitória em 3 runs.
 
@@ -219,9 +219,9 @@ Um ninja dramático de um clã que perdeu espaço para câmeras de segurança. *
 | Qtd. | Carta | Tipo | Custo | Atributos e texto |
 |---|---|---|---|---|
 | 2 | Aprendiz do Clã | Criatura | 1 | 2/2. Oferenda: +2 de ataque. |
-| 2 | Ferreira Aposentada | Criatura | 2 | 2/3. Em campo: +1 de ataque. Oferenda: +1 de ataque e +1 de durabilidade. |
+| 2 | Ferreira Aposentada | Criatura | 2 | 2/4. Em campo: +1 de ataque. Oferenda: +1 de ataque e +1 de durabilidade. |
 | 1 | Clone Malfeito | Criatura | 2 | 3/2. Ao entrar: ganhe 1 Fumaça. Oferenda: +2 de ataque. |
-| 1 | Sapo Burocrata | Criatura | 3 | 3/4. Em campo: +1 de ataque. Oferenda: +1 de ataque e Atropelar. |
+| 1 | Sapo Burocrata | Criatura | 3 | 3/5. Em campo: +1 de ataque. Oferenda: +1 de ataque e Atropelar. |
 | 1 | Espada de Segunda Mão | Arma | 2 | 3 de ataque, 2 de durabilidade. |
 | 1 | Katana da Família | Arma | 3 | 4 de ataque, 2 de durabilidade. |
 | 1 | Bomba de Fumaça | Magia comum | 1 | Ganhe 1 Fumaça. Sua arma recebe +1 de ataque. |
@@ -247,8 +247,8 @@ Um gênio de pijama que veio de outro mundo por engano. **Transforma várias mag
 |---|---|---|---|---|
 | 2 | Ping | Magia comum | 1 | Cause 3 de dano a um inimigo. |
 | 1 | Script Pronto | Magia comum | 0 | Cause 1 de dano a uma criatura. |
-| 1 | Baixar Mais RAM | Magia comum | 2 | Compre 1 carta. Coloque um Script Pronto na sua mão. |
-| 1 | Sobrecarga | Magia comum | 3 | Cause 5 de dano a um inimigo. |
+| 1 | Baixar Mais RAM | Magia comum | 2 | Compre 1 carta. Coloque um Script Pronto na sua mão e embaralhe 2 no seu baralho. |
+| 1 | Sobrecarga | Magia comum | 3 | Cause 6 de dano a um inimigo. |
 | 1 | Firewall | Magia de campo | 1 | Por 3 turnos: a primeira criatura que atacar você em cada turno causa 2 de dano a menos. |
 | 1 | Robô Aspirador | Criatura | 1 | 2/2 |
 | 2 | Drone de Café | Criatura | 2 | 2/3. Ao jogar uma magia, recebe +1 de ataque neste turno. |
@@ -277,9 +277,9 @@ Todos são sugestões. **[S39]** Cada um ensina uma parte do jogo.
 |---|---|---|---|
 | 3 | Rato de Porão | 1 | 1/1. Quando outro rato entra do seu lado, recebe +1 de ataque. |
 | 3 | Ratazana | 2 | 2/2. Tem +1 de ataque para cada rato do seu lado que morreu nesta luta. |
-| 2 | Guarda Rato | 3 | 3/3. Ao entrar: bloqueia o primeiro dano que sofrer. |
-| 2 | Ninhada (magia) | 2 | Invoque dois Ratos. |
-| 2 | Rato | 2 | 1/1. Tem +1/+1 para cada outro rato do seu lado. Perder esse bônus não mata. A Ninhada invoca esta mesma criatura, como ficha. |
+| 2 | Guarda Rato | 3 | 3/3. Ao morrer: o próximo rato que ele jogar recebe +1 de ataque. Acumula; rato invocado não conta. |
+| 2 | Ninhada (magia) | 3 | Invoque dois Ratos. |
+| 2 | Rato | 2 | 1/1. Ao entrar: recebe +1 de ataque para cada outro rato do seu lado, e o bônus fica. A Ninhada invoca esta mesma criatura como ficha, sem o bônus. |
 | passiva | Ratazana Real | 5 | 10/10. Sofre o dobro do dano ao lutar com criaturas. Arma e magia causam dano normal. |
 
 **Lobo Solitário (12 de vida).** Ensina a se defender de pressão. *Sozinho Me Deito, Sem Chifres Me Levanto:* No início do turno dele, se ele tiver só uma criatura em campo, ela ganha +1 de vida, que fica até o fim da luta.
@@ -322,7 +322,7 @@ Todos são sugestões. **[S39]** Cada um ensina uma parte do jogo.
 | 3 | Esqueleto | 1 | 1/3 |
 | 3 | Arqueiro Esqueleto | 2 | 2/2. Ao entrar: cause 1 de dano a uma criatura. |
 | 1 | Carregadores de Caixão | 3 | 2/3. Ao morrer: invoque um Esqueleto, Arqueiro Esqueleto ou Cavaleiro Ossudo aleatório. |
-| 3 | Cavaleiro Ossudo | 3 | 5/4. Tributo 1. |
+| 3 | Cavaleiro Ossudo | 3 | 4/3. Tributo 1. |
 | 2 | Mexer o Esqueleto (campo) | 2 | Por 4 turnos: no fim do turno do dono, invoque um Esqueleto, Arqueiro Esqueleto ou Cavaleiro Ossudo aleatório. |
 | 3 | Reerguer (magia) | 2 | Invoque a última criatura sua que morreu, exceto fichas. |
 
@@ -353,26 +353,27 @@ Todos são sugestões. **[S39]** Cada um ensina uma parte do jogo.
 | 2 | Virou Sapo (maldição) | 3 | O ataque da criatura passa a ser 1. |
 | 1 | Maldição da Bruxa (magia) | 4 | Transforme uma criatura inimiga em um Sapinho 1/1. A carta original vai para o descarte, sem ativar Ao morrer. |
 
-**Troll da Ponte (22 de vida).** *Passiva:* no início do turno dele, recupera 2 de vida se tiver uma criatura em campo.
+**Troll da Ponte (22 de vida).** *Regeneração:* Quando um Pedregulho dele mata uma criatura, recupera 1 de vida.
 
 | Qtd. | Carta | Custo | Texto |
 |---|---|---|---|
-| 3 | Cabra | 1 | 2/2. Atropelar. |
+| 3 | Cabra | 1 | 2/1. Atropelar. |
 | 2 | Trollzinho | 2 | 2/3. Ao entrar: compre 1 carta. |
-| 2 | Troll Demolidor | 2 | 1/4. Ao entrar: coloque um Pedregulho na mão. |
-| 2 | Ciclope Confuso | 4 | 3/3. Ao entrar: cause 4 de dano a uma criatura. |
-| 2 | Troll Engenheiro | 5 | 5/6. Atropelar. |
-| 2 | Rebanho (magia) | 3 | Invoque duas Cabras 2/2 com Atropelar. |
-| 3 | Pedregulho (magia) | 3 | Cause 4 de dano a uma criatura. |
+| 2 | Troll Demolidor | 2 | 1/4. Ao entrar: coloque uma Pedrinha na mão. |
+| gerada | Pedrinha (magia) | 0 | Cause 1 de dano a uma criatura. Não ativa a cura dele. |
+| 2 | Ciclope Confuso | 4 | 3/3. Ao entrar: cause 3 de dano a uma criatura. |
+| 2 | Troll Engenheiro | 5 | 4/4. Atropelar. |
+| 2 | Rebanho (magia) | 4 | Invoque duas Cabras 2/1 com Atropelar. |
+| 3 | Pedregulho (magia) | 3 | Cause 3 de dano a uma criatura. |
 | 2 | Pedágio (campo) | 2 | Por 2 turnos: a primeira carta do jogador em cada turno custa 1 a mais. |
 
-**Alfa da Matilha (21 de vida).** *Passiva:* a primeira criatura que ele joga em cada turno recebe Investida.
+**Alfa da Matilha (21 de vida).** *Instinto:* A cada 2 turnos dele, a primeira criatura que joga recebe Investida.
 
 | Qtd. | Carta | Custo | Texto |
 |---|---|---|---|
 | 3 | Filhote | 1 | 2/1. Esquivo. Ao entrar: cause 1 de dano a uma criatura. É uma versão só do Alfa: o do Lobo Solitário não tem Esquivo. |
 | 3 | Lobo Cinzento | 2 | 3/2. Tem +1 de ataque se houver outra criatura do seu lado. |
-| 2 | Loba Alfa | 3 | 4/2. Ao morrer: invoque dois Filhotes. |
+| 2 | Loba Alfa | 3 | 4/2. Ao morrer: invoque um Filhote. |
 | 2 | Pré-Treino (campo) | 3 | Por 3 turnos: suas criaturas têm +2 de ataque. |
 | 3 | Rastreador | 3 | 3/3 |
 | 3 | Lobo Alfa | 4 | 6/5. Tributo 1. Atropelar. |
@@ -422,16 +423,16 @@ Todos são sugestões. **[S39]** Cada um ensina uma parte do jogo.
 
 ## Rodada 5 (miniboss): decks de 24 cartas, com passiva
 
-**Silverpawn (26 de vida).** *Pata de Metal:* No fim do turno dele, causa 1 de dano à sua criatura com mais vida, ou a você se a sua mesa estiver vazia. *Bis:* uma vez por luta, no início do turno dele com metade da vida ou menos, chama dois Fãs Invasores 2/2. Os reforços da Pata somam e valem só para o próximo golpe, mesmo que ele acerte o herói.
+**Silverpawn (26 de vida).** *Pata de Metal:* A cada 2 turnos dele, no fim do turno, causa 1 de dano à sua criatura com mais vida, ou a você se a sua mesa estiver vazia. Depois que ele chega à metade da vida, bate em todo turno até o fim da luta, mesmo que se cure. *Bis:* uma vez por luta, no início do turno dele com metade da vida ou menos, chama dois Fãs Invasores 2/2. Os reforços da Pata somam e valem só para o próximo golpe, mesmo que ele acerte o herói.
 
 | Qtd. | Carta | Custo | Texto |
 |---|---|---|---|
 | 3 | Fã da Grade | 1 | 2/1. Ao entrar: a próxima Pata de Metal causa +1 de dano. |
 | 3 | Urso Punk | 2 | 2/2. Ao entrar: ativa a Pata de Metal. |
 | 3 | Polvo Baterista | 3 | 2/3. Ao entrar: cause 1 de dano a todas as criaturas inimigas. |
-| 3 | Ex-Baixista | 4 | 4/3. Investida. |
-| 2 | Estrela do Palco | 5 | 4/5. Ao entrar: a próxima Pata de Metal destrói a criatura que acertar. |
-| 2 | Luxo e Fama (magia) | 3 | Cause 1 de dano a todos os inimigos, herói incluso. A próxima Pata de Metal causa +1 de dano. |
+| 3 | Ex-Baixista | 4 | 3/3. Investida. |
+| 2 | Estrela do Palco | 5 | 4/5. Ao entrar: ativa a Pata de Metal. |
+| 2 | Luxo e Fama (magia) | 3 | Cause 1 de dano a 2 inimigos aleatórios, herói incluso. A próxima Pata de Metal causa +1 de dano. |
 | 1 | Encher o Moral (magia) | 3 | Recupere 5 de vida e ative a Pata de Metal. |
 | 3 | Distorção (magia) | 4 | Cause 2 de dano a todas as criaturas inimigas. |
 | 2 | Volume no 11 (campo) | 2 | Por 3 turnos: as criaturas do dono têm +1 de ataque. |
@@ -492,13 +493,13 @@ A partir desta rodada, todo inimigo tem duas passivas.
 
 ## Rodada 7: decks de 34 cartas, com duas passivas
 
-**Paladino Vaidoso (24 de vida).** *Brilho Próprio:* A primeira criatura que ele joga em cada turno bloqueia o primeiro dano que sofrer. *Olhem pra Mim!:* Se ele não sofrer dano no seu turno, causa 3 de dano a você. Não vale no seu primeiro turno.
+**Paladino Vaidoso (24 de vida).** *Brilho Próprio:* A cada 2 turnos dele, a primeira criatura que joga bloqueia o primeiro dano que sofrer. *Olhem pra Mim!:* Se ele não sofrer dano no seu turno, causa 3 de dano a você. Não vale no seu primeiro turno.
 
 | Qtd. | Carta | Custo | Texto |
 |---|---|---|---|
 | 3 | Escudeiro do Espelho | 1 | 1/3. |
 | 3 | Cabeleireiro Real | 2 | 2/3. Ao entrar: outra criatura sua recebe +1/+1. |
-| 2 | Sacerdote Envergonhado | 2 | 3/5. Ao entrar: cause 3 de dano ao próprio herói. Ele não o joga se for morrer disso. |
+| 2 | Sacerdote Envergonhado | 2 | 3/3. Ao entrar: cause 3 de dano ao próprio herói. Ele não o joga se for morrer disso. |
 | 3 | Pintor da Corte | 3 | 2/4. Ao entrar: compre 2 cartas. |
 | 3 | Cavalo Escovado | 3 | 4/2. Investida. |
 | 2 | Espelho Meu | 3 | 0/5. Ao entrar: se o herói dele não sofreu dano no turno anterior, recebe +3 de ataque. |
@@ -529,14 +530,14 @@ A partir desta rodada, todo inimigo tem duas passivas.
 | 1 | Escola de Magia (magia) | 4 | Lance 3 magias aleatórias. |
 | 3 | Livro Sem Marcador (magia) | 3 | Compre 2 cartas. |
 
-**Arqueira Míope (20 de vida).** *Atira Primeiro:* A partir do segundo turno dela, dispara 3 flechas de 1 de dano por turno em alvos aleatórios entre você e suas criaturas. *Acertei?:* Na primeira vez em cada turno que uma flecha mata uma criatura, dispara outra de 3 de dano em um alvo aleatório.
+**Arqueira Míope (20 de vida).** *Atira Primeiro:* A partir do segundo turno dela, dispara 2 flechas de 1 de dano por turno em alvos aleatórios entre você e suas criaturas. *Acertei?:* Na primeira vez em cada turno que uma flecha mata uma criatura, dispara outra de 3 de dano em um alvo aleatório.
 
 | Qtd. | Carta | Custo | Texto |
 |---|---|---|---|
 | 3 | Falcão-Guia | 1 | 1/1. Esquivo. |
 | 3 | Catador de Flechas | 2 | 1/3. Ao entrar: compre 1 carta. |
 | 2 | Alvo de Palha | 2 | 0/6. |
-| 3 | Elfo Charmoso | 2 | 2/2. Ao entrar: dispare 2 flechas de 2 de dano em inimigos aleatórios. |
+| 3 | Elfo Charmoso | 2 | 2/2. Ao entrar: dispare 2 flechas de 1 de dano em inimigos aleatórios. |
 | 3 | Elfo Flechado no Pé | 3 | 3/3. Em campo: a Arqueira atira 1 flecha a mais por turno. |
 | 3 | Cervo Assustado | 3 | 2/5. Investida. |
 | 3 | Centauro Instrutor | 4 | 2/5. Em campo: a Arqueira atira 1 flecha a mais por turno. |

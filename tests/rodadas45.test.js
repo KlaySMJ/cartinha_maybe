@@ -95,13 +95,16 @@ test('Vampiro se cura com o dano que as criaturas dele causam ao herói', () => 
   x.e.hp = 10; B.endTurn(x.b); B.attack(x.b, x.f[0].uid, 'hero:player');
   assert.equal(x.e.hp, 13);
 });
-test('Pata de Metal: criatura com mais vida ou herói, sempre com 1 de dano', () => {
-  const x = setup({ enemy: 'silverpawn', mine: ['cavaleiro', 'orc'] });
-  B.endTurn(x.b); B.endTurn(x.b);
+test('Pata de Metal: a cada 2 turnos, e em todos depois da metade da vida', () => {
+  const x = setup({ enemy: 'silverpawn', mine: ['cavaleiro', 'orc'] }), conta = () => PASSIVES.silverpawn.conta(x.e);
+  B.endTurn(x.b); B.endTurn(x.b); assert.equal(x.m[1].hp, 5, 'turno 1: não bate'); assert.equal(conta(), '1');
+  B.endTurn(x.b); B.endTurn(x.b); assert.equal(conta(), '2');
   assert.equal(x.m[1].hp, 4); assert.equal(x.m[0].hp, 3);
   x.p.board = []; x.e.hp = 5; const hp = x.p.hp;
   B.endTurn(x.b); B.endTurn(x.b);
-  assert.equal(x.p.hp, hp - 1);
+  assert.equal(x.p.hp, hp - 1); assert.equal(conta(), '');
+  x.e.board = []; B.endTurn(x.b); x.e.hp = 20; B.endTurn(x.b); assert.equal(x.p.hp, hp - 2, 'turno par');
+  B.endTurn(x.b); B.endTurn(x.b); assert.equal(x.p.hp, hp - 3, 'curado, continua em todo turno');
 });
 test('Bis: com metade da vida, chama dois fãs uma única vez', () => {
   const x = setup({ enemy: 'silverpawn' });
@@ -111,7 +114,7 @@ test('Bis: com metade da vida, chama dois fãs uma única vez', () => {
   B.endTurn(x.b); x.e.board = []; B.endTurn(x.b); assert.equal(x.e.board.length, 0);
 });
 test('Pata de Metal pode matar e ativa Ao morrer', () => {
-  const x = setup({ enemy: 'silverpawn', mine: ['estagiario'] });
+  const x = setup({ enemy: 'silverpawn', mine: ['estagiario'] }); x.e.turns = 1;
   B.endTurn(x.b); B.endTurn(x.b);
   assert.deepEqual(ids(x.p), ['substituto']);
 });
@@ -156,7 +159,7 @@ test('especiais do Hacker', () => {
   assert.equal(x.p.mana, 10); assert.equal(x.p.board.length, 3); assert.equal(x.p.hand.length, 2); assert.equal(CARDS[x.p.hand[1].id].type, 'magia');
   B.endTurn(x.b); B.endTurn(x.b); assert.equal(x.p.mana, x.p.maxMana - 2, 'Cheat cobra 2 no turno seguinte'); B.endTurn(x.b); B.endTurn(x.b); assert.equal(x.p.mana, x.p.maxMana, 'e só nele');
   x = setup({ cls: 'hacker', hand: ['satelite'], foes: ['golemlama', 'trollpai'] }); play(x, 0, { targets: [x.f[0].uid] });
-  assert.deepEqual(x.e.board.map(c => c.hp), [4]);
+  assert.deepEqual(x.e.board.map(c => c.hp), [2]);
 });
 test('Testar luta chega em qualquer inimigo com o baralho da rodada', () => {
   for (const id of Object.keys(ENEMIES)) { const run = debugRun(9, 'shinobi', id); assert.equal(enemyOf(run), id); assert.equal(run.stage, 'missao'); }
@@ -274,11 +277,16 @@ test('Bruxa: Gato Preto, Golem com Lama, Sapo com Raio e Maldição', () => {
   x = setup({ enemy: 'bruxa', mine: ['orc'], foes: ['sapo'] }); B.attack(x.b, x.m[0].uid, x.f[0].uid); assert.deepEqual(mao(x), ['raio']);
 });
 test('Troll: Demolidor, Trollzinho, Ciclope e Rebanho', () => {
-  let x = vez('troll', ['troll_demolidor', 'trollzinho', 'ciclope_confuso'], { mine: ['orc'] }); x.joga(0); x.joga(1); x.joga(2, { targets: [x.m[0].uid] }); assert.deepEqual(mao(x), ['pedregulho', 'sapo']); assert.equal(x.m[0].hp, 1);
+  let x = vez('troll', ['troll_demolidor', 'trollzinho', 'ciclope_confuso'], { mine: ['orc'] }); x.joga(0); x.joga(1); x.joga(2, { targets: [x.m[0].uid] }); assert.deepEqual(mao(x), ['pedrinha', 'sapo']); assert.equal(x.m[0].hp, 2);
   x = vez('troll', ['rebanho']); x.joga(0); assert.deepEqual(ids(x.e), ['cabra', 'cabra']);
 });
-test('Alfa: Loba Alfa deixa dois Filhotes e o Pré-Treino dá +2', () => {
-  const x = setup({ enemy: 'alfa', mine: ['orc'], foes: ['loba_alfa'] }); x.e.passives = []; B.attack(x.b, x.m[0].uid, x.f[0].uid); assert.deepEqual(ids(x.e), ['filhote_alfa', 'filhote_alfa']);
+test('Troll: só se cura quando o Pedregulho mata', () => {
+  const x = setup({ enemy: 'troll', mine: ['orc', 'cavaleiro'], foes: ['cabra'] }); x.e.hp = 10; B.endTurn(x.b); assert.equal(x.e.hp, 10, 'sem cura por turno');
+  x.e.mana = 9; x.e.hand = [0, 1].map(i => ({ uid: 900 + i, id: 'pedregulho' })); B.playCard(x.b, 'enemy', 900, { targets: [x.m[0].uid] }); assert.equal(x.m[0].hp, 2); assert.equal(x.e.hp, 10);
+  B.playCard(x.b, 'enemy', 901, { targets: [x.m[1].uid] }); assert.deepEqual(ids(x.p), ['orc']); assert.equal(x.e.hp, 11);
+});
+test('Alfa: Loba Alfa deixa um Filhote e o Pré-Treino dá +2', () => {
+  const x = setup({ enemy: 'alfa', mine: ['orc'], foes: ['loba_alfa'] }); x.e.passives = []; B.attack(x.b, x.m[0].uid, x.f[0].uid); assert.deepEqual(ids(x.e), ['filhote_alfa']);
   x.e.field = { uid: 950, id: 'pretreino', turns: 3 }; assert.equal(B.getAtk(x.b, x.e.board[0]), 4);
 });
 test('Mímico: Loot vira Espada, Ácido destrói e Porta bloqueia', () => {
@@ -301,9 +309,13 @@ test('Vampiro: Conde, Maré, Hotel, Coconut e Resort', () => {
   assert.equal(x.p.hp, hp - 6, 'ataca, volta e ataca de novo'); assert.equal(x.e.board.length, 0); assert.equal(x.e.discard.filter(c => c.id === 'banhista').length, 1);
 });
 
-test('Silverpawn: Urso Punk ativa a pata, Fã e Luxo reforçam, a Estrela mata e o Moral cura', () => {
+test('Silverpawn: Urso Punk ativa a pata, Fã e Luxo reforçam, Estrela ativa e o Moral cura', () => {
   const x = setup({ enemy: 'silverpawn', mine: ['trex', 'cavaleiro'] }), p = i => B.playCard(x.b, 'enemy', 900 + i); x.p.hp = 40; x.e.deck = Array.from({ length: 9 }, () => ({ uid: x.b.nextUid++, id: 'polvo' }));
   B.endTurn(x.b); x.e.mana = 40; x.e.hand = ['fagrade', 'luxo', 'ursopunk', 'estrela_palco', 'moral'].map((id, i) => ({ uid: 900 + i, id }));
-  p(0); p(1); assert.deepEqual([x.m[0].hp, x.m[1].hp, x.p.hp], [8, 2, 39]); p(2); assert.equal(x.m[0].hp, 5, 'pata 1 + 2'); assert.equal(x.e.pawBonus, 0);
-  p(3); x.e.hp = 20; p(4); assert.equal(x.e.hp, 25); assert.deepEqual(ids(x.p), ['cavaleiro'], 'a Estrela faz a pata destruir'); B.endTurn(x.b); assert.equal(x.m[1].hp, 1, 'volta ao normal');
+  p(0); p(1); assert.equal(x.m[0].hp + x.m[1].hp + x.p.hp, 50, 'Luxo: 1 de dano em 2 inimigos'); assert.ok(x.m[0].hp >= 8 && x.m[1].hp >= 2 && x.p.hp >= 39); x.m[0].hp = 9; p(2); assert.equal(x.m[0].hp, 6, 'pata 1 + 2'); assert.equal(x.e.pawBonus, 0);
+  p(3); assert.equal(x.m[0].hp, 5, 'Estrela ativa a pata, já sem reforço'); x.e.hp = 20; p(4); assert.equal(x.e.hp, 25); assert.equal(x.m[0].hp, 4);
+});
+test('Alfa: Instinto só nos turnos pares dele, e só na primeira criatura', () => {
+  const x = setup({ enemy: 'alfa' }); x.p.hp = 60;
+  for (let t = 1; t <= 4; t++) { x.e.board = []; x.e.hand = []; B.endTurn(x.b); x.e.mana = 9; x.e.hand = [0, 1].map(i => ({ uid: 900 + t * 10 + i, id: 'rastreador' })); for (const c of [...x.e.hand]) B.playCard(x.b, 'enemy', c.uid); assert.equal(x.e.board.filter(c => B.canAttack(x.b, c)).length, t % 2 ? 0 : 1); B.endTurn(x.b); }
 });

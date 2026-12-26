@@ -261,11 +261,11 @@ test('ficha de Ao morrer surge na coluna de quem morreu', () => {
   assert.deepEqual(layout(p), [null, 'cavaleiro', 'substituto']);
 });
 
-test('a vida do jogador cresce a cada rodada: 12, 14, 16', () => {
+test('a vida do jogador cresce a cada rodada: 18, 20, 22', () => {
   for (const [enemyId, e] of Object.entries(ENEMIES)) {
     const hp = passives => B.createBattle({ deck: CLASSES.cacador.deck, enemyId, passives }).sides.player.hp;
-    assert.equal(hp([]), 10 + 2 * e.round);
-    assert.equal(hp(['colete']), 15 + 2 * e.round);
+    assert.equal(hp([]), 16 + 2 * e.round);
+    assert.equal(hp(['colete']), 21 + 2 * e.round);
   }
 });
 
@@ -283,7 +283,7 @@ test('inimigo sorteia a coluna ao jogar e ao invocar', () => {
     for (let seed = 1; seed <= 40; seed++) {
       const b = B.createBattle({ deck: CLASSES.cacador.deck, enemyId: 'ratos', seed });
       B.mulligan(b, []); B.endTurn(b);
-      b.sides.enemy.hand = [{ uid: 900, id }]; b.sides.enemy.board = [];
+      b.sides.enemy.hand = [{ uid: 900, id }]; b.sides.enemy.board = []; b.sides.enemy.mana = 9;
       B.playCard(b, 'enemy', 900);
       const slots = b.sides.enemy.board.map(c => c.slot);
       assert.deepEqual(slots, [...slots].sort());
@@ -293,15 +293,23 @@ test('inimigo sorteia a coluna ao jogar e ao invocar', () => {
   }
 });
 
-test('Rei dos Ratos: horda, Rato de Porão, Ratazana e Guarda Rato', () => {
+test('Rei dos Ratos: Rato, Rato de Porão, Ratazana e Guarda Rato', () => {
   const { b, e, f, m } = setup({ enemy: 'ratos', foes: ['rato'], mine: ['orc'] }), a = c => [B.getAtk(b, c), c.hp];
   B.endTurn(b); e.mana = 9; e.hand = [{ uid: 900, id: 'ninhada' }]; B.playCard(b, 'enemy', 900);
   const [r1, r2] = e.board.filter(c => c.id === 'rato_ficha');
-  assert.deepEqual([a(f[0]), a(r1), a(r2)], [[3, 1], [3, 3], [3, 3]]);
+  assert.deepEqual([a(f[0]), a(r1), a(r2)], [[3, 1], [1, 1], [1, 1]], 'invocado, o Rato não ativa Ao entrar');
   B.endTurn(b); B.attack(b, m[0].uid, r1.uid);
-  assert.deepEqual(a(r2), [2, 2], 'perde o bônus de quem morreu'); assert.equal(e.fallen.rato, 1);
+  assert.equal(e.fallen.rato, 1);
+  B.endTurn(b); e.mana = 9; e.hand = [{ uid: 903, id: 'rato_ficha' }]; B.playCard(b, 'enemy', 903); const novo = e.board.find(c => c.uid === 903); assert.deepEqual(a(novo), [3, 1]);
+  B.endTurn(b); m[0].attacks = 1; B.attack(b, m[0].uid, r2.uid); assert.deepEqual(a(novo), [3, 1], 'o bônus fica');
   B.endTurn(b); e.mana = 9; e.board = []; e.hand = [{ uid: 901, id: 'ratazana' }, { uid: 902, id: 'guardarato' }]; B.playCard(b, 'enemy', 901); B.playCard(b, 'enemy', 902);
-  assert.deepEqual(a(e.board.find(c => c.uid === 901)), [3, 2]); assert.ok(e.board.find(c => c.uid === 902).block);
+  assert.deepEqual(a(e.board.find(c => c.uid === 901)), [4, 2]); assert.ok(!e.board.find(c => c.uid === 902).block);
+});
+test('Guarda Rato: ao morrer, o próximo rato jogado ganha +1 de ataque; invocado não gasta o bônus', () => {
+  const { b, e, f, m } = setup({ enemy: 'ratos', foes: ['guardarato', 'guardarato'], mine: ['orc', 'orc'] }); m.forEach(c => { c.hp = 9; });
+  B.attack(b, m[0].uid, f[0].uid); B.attack(b, m[1].uid, f[1].uid); assert.equal(e.nextOf.rato, 2, 'acumula');
+  B.endTurn(b); e.mana = 9; e.hand = ['ninhada', 'rato', 'rato'].map((id, i) => ({ uid: 900 + i, id })); B.playCard(b, 'enemy', 900); assert.equal(e.nextOf.rato, 2); e.board = [];
+  B.playCard(b, 'enemy', 901); B.playCard(b, 'enemy', 902); assert.deepEqual([901, 902].map(u => B.getAtk(b, e.board.find(c => c.uid === u))), [4, 1]);
 });
 test('Ratazana Real: vem no sexto rato morto, uma vez, e sofre o dobro de criaturas', () => {
   const { b, e, p, m } = setup({ enemy: 'ratos', mine: ['cavaleiro'] });
