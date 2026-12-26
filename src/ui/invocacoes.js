@@ -31,6 +31,10 @@ export const VOZES = {
   // Rodada 7: corte do espelho, bruxa e arqueira
   escudeiro_espelho: ['espelho', 1], cabeleireiro: ['tesoura', 1], pintor: ['pincel', 1], cavalo_escovado: ['cavalo_escovado', 1], irmao_feio: ['irmao', 1], estatua: ['estatua_cinzel', 1], vassoura: ['vassoura', 1], gato_discorda: ['gato', 1.1], aprendiz_confusa: ['caderno', 1], coruja: ['coruja', 1], caldeirao: ['caldeirao', 1], golem_rascunho: ['rascunho', 1], falcao: ['falcao', 1], catador: ['flechas', 1], alvo_palha: ['palha', 1], elfo_pe: ['elfo', 1], cervo: ['cervo', 1], centauro: ['centauro', 1], urso_flechas: ['urso', .85],
   espelho_meu: ['espelho', .85], irma_bela: ['pop_gente', 1.1], sacerdote: ['velho', 1.1], estatua_feia: ['estatua_cinzel', .8], mago_relogio: ['necromante', 1.15], elfo_charmoso: ['elfo', 1.1], golem_flechas: ['golem', .9],
+  // Quarto grupo de cada classe
+  colecionador: ['armadura', 1.1], anao: ['velho', 1.2], emprestada: ['armadura', .8], colecionadora: ['ninja', 1.2], malabarista: ['bobo', 1.1], sonambula: ['assistente', 1.15], nuvenzinha: ['fantasma', 1.3], dragao_dados: ['dragao', .85],
+  // Fichas
+  caixa: ['bau', 1.4], atena: ['coruja', .85], cavalinho: ['cavalo_trevas', 1.35],
   // Neutras e de classe que vieram depois
   estatua_viva: ['estatua_viva', 1], bardo: ['bardo', 1], isekai: ['caminhao', 1], taverneira: ['taverneira', 1], olheiro: ['luneta', 1], carteiro: ['carteiro', 1], espia: ['espia', 1], assistente: ['assistente', 1],
 };

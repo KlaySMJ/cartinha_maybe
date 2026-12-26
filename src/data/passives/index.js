@@ -6,7 +6,8 @@
 // onFoeAttack (o oponente atacou: quem, alvo) e onFoeTurnEnd.
 // onCardKill (uma carta sua que chama g.cardKill matou uma criatura: id da carta).
 // volley: a rajada da Arqueira, chamada por g.volley().
-// Valores diretos: extraHp, extraCards, firstTurnMana, earlyMana, secondLife, echo.
+// onEquipped (uma criatura sua recebeu equipamento seu).
+// Valores diretos: coupon (desconto na primeira carta cara), rescue (cura com pouca vida), calmAttack, throwBonus, extraHp, extraCards, firstTurnMana, earlyMana, secondLife, echo.
 import { cacador } from './cacador.js';
 import { hacker } from './hacker.js';
 import { shinobi } from './shinobi.js';

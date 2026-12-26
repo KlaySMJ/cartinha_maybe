@@ -17,7 +17,7 @@ function makeSide(b, id, name, baseHp, ids, passives) {
     id, name, hp, maxHp: hp, mana: 0, maxMana: 0, turns: 0, fatigue: 0,
     hand: deck.splice(0, START_HAND + sum('extraCards')), deck, board: [], discard: [], field: null, passives: [...passives],
     discount: 0, spellDiscount: 0, copyNext: false, immune: false, encore: false, once: {}, turn: {}, glare: false, stress: 0, heroStone: 0, guardUsed: false, nextBuff: null, reserved: null, diedThisTurn: false,
-    cardsPlayed: 0, creaturesPlayed: 0, spellsPlayed: 0, lastDead: null, returning: [], manaDebt: 0, fallen: {}, graves: [], tally: 0, hex: 0, pawBonus: 0, pawKill: false, nextHp: 0, nextOf: {}, agenda: [], shield: 0, spellNull: 0, arrows: 0, lastHurt: false, power: null,
+    cardsPlayed: 0, creaturesPlayed: 0, spellsPlayed: 0, lastDead: null, returning: [], manaDebt: 0, fallen: {}, graves: [], tally: 0, hex: 0, pawBonus: 0, pawKill: false, nextHp: 0, nextOf: {}, agenda: [], shield: 0, spellNull: 0, arrows: 0, scripts: 0, lastHurt: false, power: null,
     ...weaponState(),
   };
 }

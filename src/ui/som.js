@@ -1,5 +1,5 @@
 // Toca os sons de src/ui/sons. O nome do arquivo, sem .mp3, é o nome do som. Som sem arquivo é ignorado.
-import ARQ, { trilhas } from 'sons:arquivos';
+import ARQ, { trilhas, vozes } from 'sons:arquivos';
 const VOL = { carimbo: .7, caneta: .35, papel: .4, pasta: .45, teclas: .5, baque: .75, gaveta: .55, sineta: .6, senha: .4, altofalante: .5, faca: .5, spray: .5, cafe: .5, grampo: .5, maquina: .5, lampada: .5, escritorio: .1, musica: .2, musica_luta: .18, musica_silverpawn: .13, pata: .8, bis: .6, vitoria: .7, poder_cacador: .7, poder_shinobi: .7, poder_hacker: .6 };
 // As músicas substituem o ruído de escritório assim que src/ui/sons/musica.mp3 existir. Cada uma vem de dist/musica*.js,
 // quando a tela pede, depois do primeiro toque e só com o som ligado, para o jogo abrir leve.
@@ -34,6 +34,16 @@ async function ligaFundo(espera = 0) {
 }
 // Troca a música de fundo. `espera` segura a entrada da nova, para um som de vitória aparecer sozinho.
 export function musica(k, espera = 0) { pedida = trilhas.includes(k) ? k : FUNDO; ligaFundo(espera); }
+// Vozes das criaturas: cada uma vem de dist/vozes na primeira vez que é pedida e depois fica na memória.
+const voz = {}, espera = 350; let fila = [], buscando = 0;
+const carregaVoz = k => (voz[k] ??= new Promise((ok, no) => {
+  const s = document.createElement('script'); s.src = `dist/vozes/${k}.js`;
+  s.onload = () => { const u = window.VOZ?.[k]; s.remove(); if (!u) return no(new Error(k)); delete window.VOZ[k]; abre(u).then(ok, no); };
+  s.onerror = () => { s.remove(); no(new Error(k)); }; document.head.append(s);
+}).then(async b => { ajuste[k] = await mede(b); return b; }).catch(() => { delete voz[k]; return null; }));
+// Busca antes, em segundo plano e duas por vez, as vozes que a luta pode usar. Sem som ligado, a fila espera.
+export function preparaVozes(ks) { fila = [...new Set(ks)].filter(k => vozes.includes(k) && !voz[k]); buscaVozes(); }
+function buscaVozes() { if (!cx || mudo) return; while (buscando < 2 && fila.length) { buscando++; carregaVoz(fila.shift()).then(() => { buscando--; buscaVozes(); }); } }
 // O navegador só libera áudio depois de um clique ou tecla. No toque, isso só vale quando o dedo sai da tela,
 // e o celular pode pausar o áudio sozinho: por isso cada toque confere se ele está rodando.
 function liga() {
@@ -41,7 +51,7 @@ function liga() {
   if (cx) { if (cx.state !== 'running') cx.resume().catch(() => {}); return; }
   cx = new (window.AudioContext || window.webkitAudioContext)(); if (cx.state !== 'running') cx.resume().catch(() => {}); geral = cx.createGain(); geral.gain.value = mudo ? 0 : 1; geral.connect(cx.destination);
   for (const k in ARQ) buf[k] = abre(ARQ[k]).then(async b => { ajuste[k] = await mede(b); return (buf[k] = b); }).catch(() => (buf[k] = null));
-  ligaFundo();
+  ligaFundo(); buscaVozes();
 }
 for (const t of ['pointerdown', 'pointerup', 'touchend', 'click', 'keydown']) addEventListener(t, liga, { capture: true, passive: true });
 document.addEventListener('visibilitychange', () => { if (cx) document.hidden ? cx.suspend() : cx.resume(); });
@@ -56,14 +66,16 @@ async function mede(b) {
 function solta(k, b, ritmo, laco, forca = 1, quando = 0, de = 0) {
   const s = cx.createBufferSource(), g = cx.createGain(), L = LACO[k]; s.buffer = b; s.loop = !!laco; if (laco && b.duration > L + COMECO && b.duration < L + 1) { s.loopStart = COMECO; s.loopEnd = COMECO + L; } s.playbackRate.value = ritmo; g.gain.value = (VOL[k] ?? .5) * ajuste[k].ganho * forca; s.connect(g).connect(geral); s.start(quando, laco ? de : ajuste[k].inicio); return { s, g };
 }
-export const existe = k => k in ARQ;
+export const existe = k => k in ARQ || vozes.includes(k);
 export const temMusica = k => trilhas.includes(k);
 export function som(k, tom = 1, forca = 1) {
-  if (!cx || mudo || !buf[k]) return; const t = cx.currentTime; if (t - (ult[k] ?? -1) < .06) return; ult[k] = t;
+  const fala = vozes.includes(k); if (!cx || mudo || !(fala || buf[k])) return; const t = cx.currentTime; if (t - (ult[k] ?? -1) < .06) return; ult[k] = t;
+  // Voz que falha ou demora mais que `espera` dá lugar ao carimbo, para o som não chegar atrasado.
+  if (fala) { Promise.race([carregaVoz(k), new Promise(r => setTimeout(r, espera, null))]).then(b => { b ? solta(k, b, tom * (.95 + Math.random() * .1), false, forca) : som('carimbo'); }); return; }
   // Varia um pouco o tom para a repetição não cansar.
   Promise.resolve(buf[k]).then(b => { if (b) solta(k, b, tom * (.95 + Math.random() * .1), false, forca); });
 }
 export function alternaSom() {
-  mudo = !mudo; if (geral) geral.gain.setTargetAtTime(mudo ? 0 : 1, cx.currentTime, .03); ligaFundo();
+  mudo = !mudo; if (geral) geral.gain.setTargetAtTime(mudo ? 0 : 1, cx.currentTime, .03); ligaFundo(); buscaVozes();
   try { localStorage.setItem(KEY, mudo ? 'mudo' : 'ligado'); } catch { /* sem salvamento */ } return mudo;
 }

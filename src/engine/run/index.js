@@ -1,7 +1,7 @@
 // A run: rodadas, etapas e o que é salvo entre sessões.
 import { CLASSES } from '../../data/classes/index.js';
 import { ENEMIES } from '../../data/enemies/index.js';
-import { BOSS_ROUNDS, LAST_ROUND, MIN_DECK, PASSIVE_ROUNDS, packSize, SPECIAL_ROUNDS } from '../../data/config.js';
+import { BOSS_ROUNDS, LAST_ROUND, MIN_DECK, PASSIVE_ROUNDS, packSize, SHOP_COINS, SPECIAL_ROUNDS } from '../../data/config.js';
 import { pick } from '../rng.js';
 import { makeBossPassives, makePacks, makePassives, makeSpecials } from './rewards.js';
 import { makeShop } from './shop.js';
@@ -38,7 +38,7 @@ function afterPassive(run) {
   if (SPECIAL_ROUNDS.includes(run.round)) { run.stage = 'especial'; run.offer = makeSpecials(run); } else afterSpecial(run);
 }
 function afterSpecial(run) {
-  if (BOSS_ROUNDS.includes(run.round)) { run.stage = 'loja'; run.offer = makeShop(run); } else nextRound(run);
+  if (SHOP_COINS[run.round]) { run.stage = 'loja'; run.offer = makeShop(run); } else nextRound(run);
 }
 function nextRound(run) { run.round++; run.stage = 'missao'; run.offer = null; }
 export function takePack(run, i) { run.deck.push(...run.offer[i].cards); afterPack(run); }

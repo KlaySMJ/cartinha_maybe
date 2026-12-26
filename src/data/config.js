@@ -13,8 +13,8 @@ export const LAST_ROUND = 7; // 10 na versão completa
 export const MIN_DECK = 8;
 export const PASSIVE_ROUNDS = [2, 5];
 export const SPECIAL_ROUNDS = [3, 6];
-export const BOSS_ROUNDS = [5]; // depois delas: passivas de boss na oferta e loja
-export const SHOP_POINTS = 3;
+export const BOSS_ROUNDS = [5]; // depois delas: passivas de boss na oferta
+export const SHOP_COINS = { 3: 2, 5: 3, 9: 4 }; // loja depois da rodada: moedas da visita. A da 9 passa a valer quando a run chegar lá
 export const SHOP_OPTIONS = 3; // quantas opções aparecem por visita, sorteadas das que existem em engine/run/shop.js
 export const SHOP_HP = 3; // vida máxima da Marmita
 export const packSize = round => (round <= 4 ? 3 : 2);

@@ -53,7 +53,7 @@ A primeira versão, recusada por ser forte demais, tinha os mesmos nomes com efe
 
 ## Feito: loja
 
-Refeita em 25/12: 3 moedas e 3 opções sorteadas entre 7, cada uma usável uma vez. Tabela na seção 1.11 de `docs/regras.md`. A ideia de uma segunda loja, menor, depois da rodada 3 ainda não teve resposta.
+Refeita em 25/12: 3 moedas e 3 opções sorteadas entre 7, cada uma usável uma vez. Tabela na seção 1.11 de `docs/regras.md`. Em 26/12 K aprovou mais duas: depois da rodada 3, com 2 moedas, e depois da rodada 9, com 4.
 
 ## Feito: rodada 6
 
@@ -92,6 +92,8 @@ Nenhuma foi aprovada. São anteriores à receita atual dos inimigos (ver `docs/m
 | 9 | Zumbi Influencer | A primeira criatura sua que morre em cada turno passa para o lado dele, 1/1. |
 | 9 | O Narrador | A cada 3 turnos, anuncia uma regra nova que vale para os dois. |
 | 10 | Dragão Credor | Cada carta que você joga põe uma moeda no tesouro. Com 6, ele leva sua criatura mais forte. Com metade da vida, põe duas Pilhas de Ouro 0/4 em campo. |
+| A definir | Cobra no Barril (paródia de Solid Snake) | Turno sim, turno não, se esconde no barril e não pode ser atacada. Atacar o barril errado dá o alarme e chama guardas. |
+| A definir | Lince (paródia de Link, de Zelda). Gostou, mas a ideia precisa melhorar | Sem passiva ainda. A piada: um lince de túnica verde que nunca fala, entra, quebra todos os seus vasos e sai. |
 
 A Capivara Suprema (se você não atacar, ela também não ataca) ficou de reserva.
 

@@ -7,11 +7,15 @@
 //   tribe:   grupo da criatura ('rato'); side.fallen conta as mortes de cada grupo na luta, e side.graves guarda quem morreu
 //   onEnd (campo): no fim do turno de quem jogou
 //   horda:   recebe +1/+1 para cada outra criatura desse grupo do mesmo lado
+//   burn (campo): dano na primeira criatura inimiga que ataca em cada turno; guard (campo): quanto ela causa a menos no herói
 //   foeAtk (campo): muda o ataque das criaturas do oponente · resort (campo): ver attack, em actions.js
 //   revenge: maldição que gruda em quem matar esta criatura em combate
 //   extraAtk(side, c): ataque que varia com o estado da luta · frail: sofre o dobro no combate com criaturas
 //   saving(side): desconto no custo desta carta; selfDamage: dano que ela causa ao próprio herói (o inimigo não a joga se for morrer)
 //   onPassiveKill(g): campo; uma flecha de passiva matou uma criatura; aim: campo; a rajada vira uma flecha só, mais forte
+//   onEquipped(g): recebeu um equipamento do próprio lado; onAttach(g) (equipamento): acabou de ser preso à criatura
+//   onThrow(g): você fez um Arremesso (g.throwAt); onBreak(g): sua arma quebrou; scriptPower: dano a mais dos seus Scripts
+//   needsDeck: só pode ser jogada se houver essa carta no baralho; needsScripts: só depois de um Script nesta luta
 //   onAttacked(g, quem): uma criatura atacou esta
 //   onAllyIn(g, c): outra criatura entrou do mesmo lado
 export const criatura = (name, icon, cost, atk, hp, extra = {}) => ({ type: 'criatura', name, icon, cost, atk, hp, kw: [], text: '', ...extra });

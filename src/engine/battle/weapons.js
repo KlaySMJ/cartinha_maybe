@@ -35,6 +35,24 @@ function dropWeapon(b, s) {
   if (w && !def(w).token) side.discard.push({ uid: w.uid, id: w.id });
   side.weapon = null; // as melhorias somem com a arma
 }
+// A arma quebrou: avisa passivas e criaturas. A do deck vai para o descarte.
+function breakWeapon(b, s) {
+  const name = def(b.sides[s].weapon).name;
+  dropWeapon(b, s);
+  emit(b, 'weapon', { side: s }, `${name} quebrou.`);
+  for (const p of b.sides[s].passives) PASSIVES[p].onBreak?.(ctx(b, s));
+  for (const c of [...b.sides[s].board]) if (c.hp > 0 && !c.doomed) def(c).onBreak?.(ctx(b, s, { self: c.uid }));
+}
+const wear = (b, s) => { const side = b.sides[s]; if (!(side.field && def(side.field).keepsWeapon) && --side.weapon.dur <= 0) breakWeapon(b, s); };
+// Arremesso: gasta 1 de durabilidade (ou quebra a arma) e devolve o dano. Sem arma, é uma Kunai de 1, que não conta como arma.
+// kunai: arremessa uma Kunai avulsa, sem gastar a arma.
+export function throwPower(b, s, { quebra = false, kunai = false } = {}) {
+  const side = b.sides[s], bonus = side.passives.reduce((n, p) => n + (PASSIVES[p].throwBonus || 0), 0);
+  if (kunai || !side.weapon) return 1 + bonus;
+  const n = getWeaponAtk(b, s);
+  if (quebra) breakWeapon(b, s); else wear(b, s);
+  return n + bonus;
+}
 export function equipWeapon(b, s, id, uid = b.nextUid++) {
   const side = b.sides[s], d = def({ id });
   dropWeapon(b, s);
@@ -67,7 +85,9 @@ export function heroAttack(b, target) {
   emit(b, 'attack', { uid: 'hero:' + s, target }, `${side.name}: ataque com ${name} em ${typeof target === 'string' ? b.sides[foe].name : def(find(b, target)).name}.`);
   if (typeof target === 'string') damageHero(b, foe, a);
   else {
-    const t = find(b, target), back = getAtk(b, t), dado = soak(b, t, a), excess = dado - t.hp;
+    const calmo = !side.once.calmo && side.passives.some(p => PASSIVES[p].calmAttack);
+    if (calmo) side.once.calmo = true;
+    const t = find(b, target), back = calmo ? 0 : getAtk(b, t), dado = soak(b, t, a), excess = dado - t.hp;
     t.hp -= dado; if (dado > 0) t.hurt = true;
     if (dado) emit(b, 'damage', { hits: [{ target, n: dado }] });
     damageHero(b, s, back);
@@ -75,11 +95,7 @@ export function heroAttack(b, target) {
   }
   foeAttacked(b, s, 'hero:' + s, target);
   if (def(w).growth) { w.atk += def(w).growth; emit(b, 'weapon', { side: s }, `${name}: +${def(w).growth} de ataque.`); }
-  if (!(side.field && def(side.field).keepsWeapon) && --w.dur <= 0) {
-    dropWeapon(b, s);
-    emit(b, 'weapon', { side: s }, `${name} quebrou.`);
-    for (const p of side.passives) PASSIVES[p].onBreak?.(ctx(b, s));
-  }
+  if (side.weapon === w) wear(b, s);
   resolveDeaths(b);
 }
 

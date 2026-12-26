@@ -7,5 +7,6 @@ export const KEYWORDS = {
   'Ao morrer': 'Ativa quando a criatura morre, inclusive por tributo.',
   Oferenda: 'Ativa quando a criatura é sacrificada. Uma vez por turno, você pode sacrificar de graça uma criatura com Oferenda. Tributar também ativa.',
   'Em campo': 'Vale enquanto a criatura estiver viva na mesa.',
+  Arremesso: 'Gasta 1 de durabilidade da sua arma e causa o ataque dela, sem levar dano de volta. Sem arma, causa 1.',
   Fumaça: 'Cada carga anula o próximo dano que seu herói receberia. Máximo de 3.',
 };

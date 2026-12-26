@@ -1,6 +1,6 @@
 // Mortes, efeitos de "Ao morrer" e fim da luta.
 import { PASSIVES } from '../../data/passives/index.js';
-import { ctx, removeEquip, syncHorda } from './effects.js';
+import { ctx, heal, removeEquip, syncHorda } from './effects.js';
 import { emit } from './events.js';
 import { def, isToken, other } from './queries.js';
 
@@ -47,6 +47,8 @@ export function checkEnd(b) {
     p.once.secondLife = true; p.hp = life;
     emit(b, 'banner', { text2: 'Segunda chance!', side: 'player' }, `Você: voltou com ${life} de vida.`);
   }
+  const kit = p.passives.map(id => PASSIVES[id].rescue).find(Boolean);
+  if (kit && p.hp > 0 && p.hp <= kit.ate && !p.once.kit) { p.once.kit = true; heal(b, 'player', kit.cura); }
   if (b.sides.player.hp <= 0) finish(b, 'enemy', 'vida'); // empate também é derrota
   else if (b.sides.enemy.hp <= 0) finish(b, 'player', 'vida');
 }

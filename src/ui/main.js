@@ -11,9 +11,9 @@ import { CLASSES } from '../data/classes/index.js';
 import { ENEMIES } from '../data/enemies/index.js';
 import { PASSIVES } from '../data/passives/index.js';
 import { KEYWORDS } from '../data/keywords.js';
-import { playerHp, MIN_DECK, LAST_ROUND, FATIGUE_LIMIT, DEBUG, SHOP_POINTS } from '../data/config.js';
+import { playerHp, MIN_DECK, LAST_ROUND, FATIGUE_LIMIT, DEBUG, SHOP_COINS } from '../data/config.js';
 import { drawn, portrait } from './art/index.js';
-import { loadRun, saveRun } from './lib/storage.js';
+import { lembraPassivas, loadRun, passivasVistas, saveRun } from './lib/storage.js';
 import { FRASES, TITULOS } from './textos.js';
 import GOB from './arte/spr_estagiario.webp';
 import { FUNDO_ESTAGIARIO } from './art/fundos.js';
@@ -21,7 +21,7 @@ import HER from './arte/her_cacador_neutro.webp';
 import RATOS from './arte/che_ratos.webp';
 import CENA from './arte/cen_ratos.webp';
 import { cena } from './cenas.js';
-import { som, musica, temMusica, existe, temSom, estaMudo, alternaSom } from './som.js';
+import { som, musica, temMusica, existe, preparaVozes, temSom, estaMudo, alternaSom } from './som.js';
 import { VOZES } from './invocacoes.js';
 
 const $ = s => document.querySelector(s), calma = matchMedia('(prefers-reduced-motion:reduce)').matches, st = $('#stage');
@@ -134,6 +134,13 @@ function desenha(s) {
   $('#eu').classList.toggle('pedra', !!p.heroStone); for (const [i, B] of selos) { const n = PASSIVES[i].conta ? PASSIVES[i].conta(e) : PASSIVES[i].stressMax ? `${e.stress}/${PASSIVES[i].stressMax}` : ['medusa', 'flautista'].includes(i) ? 2 - e.turns % 2 : ''; if (B.textContent !== String(n)) { B.textContent = n; pulo(B); } }
   st.classList.toggle('vez-rival', s.active === 'enemy' && mostra); marcas(); mao();
 }
+// O estouro do poder heroico toca uma vez por carga, quando ele fica pronto. O brilho contínuo é do CSS (.livre).
+let carregado = false;
+function tchan(pw) {
+  const q = V.sides.player.power;
+  if (q.cooldown > 0 || q.progress < CLASSES[V.cls].power.req) { carregado = false; return; }
+  if (!pw || carregado) return; carregado = true; const P = $('#poder'); P.classList.remove('tchan'); void P.offsetWidth; P.classList.add('tchan'); an(P, [{ transform: 'scale(1)' }, { transform: 'scale(1.42) rotate(-10deg)', offset: .4 }, { transform: 'scale(.94) rotate(4deg)', offset: .7 }, { transform: 'none' }], { duration: 620, easing: 'ease-out' });
+}
 function marcas() {
   if (!V) return; const on = vivo(), step = on && sel && !(sel.kind === 'card' && !sel.arr && !sel.fixo) ? nextStep(b, sel) : null; let algo = false;
   const alvos = new Set(step && step.kind !== 'slot' ? step.valid : []), esc = new Set(sel ? [sel.uid, ...(sel.tributes || []), ...(sel.targets || [])] : []);
@@ -142,7 +149,7 @@ function marcas() {
     k.toggle('pronta', pode && !sel); k.toggle('dorme', m && c.sick && !canAttack(V, c)); k.toggle('pedra', !!c.stone); k.toggle('bloqueio', !!c.block); k.toggle('encantada', !!c.home); k.toggle('cansada', m && !c.sick && c.attacks < 1 && V.active === 'player'); k.toggle('valida', alvos.has(uid)); k.toggle('escol', !!step && esc.has(uid)); if (of) of.hidden = !(on && !sel && canOffer(b, c)); }
   for (const [uid, c] of M) { const h = V.sides.player.hand.find(x => x.uid === uid); if (!h) continue; const cu = getCost(V, 'player', h), d = CARDS[h.id], ok = on && !whyNotPlay(b, 'player', uid); if (ok) algo = true; const k = c.el.classList; k.toggle('ok', ok); k.toggle('nao', on && !ok); k.toggle('menos', cu < d.cost); k.toggle('falta', cu > d.cost || cu > V.sides.player.mana); c.el.querySelector('.custo .num').textContent = cu; c.el.setAttribute('aria-label', `${d.name}, custo ${cu}`); }
   const arma = on && canHeroAttack(b, 'player'), pw = on && !whyNotPower(b); if (arma || pw) algo = true;
-  $('#arma').classList.toggle('pronta', arma && !sel); $('#eu').classList.toggle('pronta', arma && !sel); $('#poder').classList.toggle('livre', pw); $('#rival').classList.toggle('valida', alvos.has('hero:enemy'));
+  $('#arma').classList.toggle('pronta', arma && !sel); $('#eu').classList.toggle('pronta', arma && !sel); $('#poder').classList.toggle('livre', pw); tchan(pw); $('#rival').classList.toggle('valida', alvos.has('hero:enemy'));
   document.querySelectorAll('.vaga').forEach((v, i) => v.classList.toggle('on', !!step && (step.kind === 'slot' ? step.valid.includes(i) : step.kind === 'confirm' && sel.kind === 'card' && !!CARDS[M.get(sel.uid)?.id]?.needsSpace && openSlots(b, 'player').includes(i))));
   const S = $('#sineta'); S.disabled = !on; S.classList.toggle('fim', on && !algo); S.querySelector('.plaq2').textContent = V.active === 'player' ? 'Encerrar turno' : 'Turno rival';
   if (step) dica(step.kind === 'attack' || step.kind === 'heroAttack' ? (alvos.has('hero:enemy') ? 'Escolha o alvo ou ataque direto o chefe.' : 'Escolha o alvo. O chefe só pode ser atacado com a mesa vazia.') : step.hint);
@@ -243,11 +250,10 @@ async function toca(g) { const L = b.events.splice(0); for (const [i, ev] of L.e
 let golpe = null, jaJogouCriatura = false;
 // Acende a habilidade do chefe quando ela acontece: pisca o ícone da primeira passiva dele.
 function usaHab() { const h = $('#passivas .ri'); if (!h) return; h.classList.remove('usa'); void h.offsetWidth; h.classList.add('usa'); }
-// O golpe no jogador vem de frente: marca a tela, não o retrato.
-function acertaTela(n, garra) {
-  $('#golpe').animate([{ opacity: 0 }, { opacity: Math.min(1, .55 + n * .1), offset: .12 }, { opacity: 0 }], { duration: 620, easing: 'ease-out' }); treme(Math.min(22, 9 + n * 2)); pulo($('#eu .vida'));
-  if (!garra) return; const R = $('#rasgo'); R.innerHTML = [0, 1, 2].map(i => { const d = `M${250 + i * 150} ${40 + i * 14}Q${330 + i * 120} ${250} ${190 + i * 150} ${500 - i * 14}`; return `<path pathLength="100" d="${d}" stroke="#1a1020" stroke-width="40"/><path pathLength="100" d="${d}" stroke="#ff8a70" stroke-width="24"/><path pathLength="100" d="${d}" stroke="#fff3e0" stroke-width="9"/>`; }).join('');
-  [...R.children].forEach((x, i) => x.animate([{ strokeDashoffset: 100, opacity: 1 }, { strokeDashoffset: 0, offset: .3 }, { strokeDashoffset: 0, opacity: 1, offset: .6 }, { strokeDashoffset: -100, opacity: 0 }], { duration: 520, delay: Math.floor(i / 3) * 45, easing: 'ease-out' }));
+// Dano no jogador: a tela inteira treme, mais forte quanto maior o golpe. Sem garra e sem clarão, a pedido de K.
+function acertaTela(n) {
+  const f = Math.min(26, 11 + n * 2.5); pulo($('#eu .vida'));
+  if (!calma) st.animate([0, 1, -1, .7, -.5, .25, 0].map(y => ({ translate: `${y * f * .5}px ${y * f}px` })), { duration: 340, easing: 'ease-out' });
 }
 function recolhe() { const { el, dx, dy, r, z = 1, fim } = golpe; golpe = null; el.getAnimations().forEach(a => a.cancel()); an(el, [{ transform: `translate(${dx}px,${dy}px) rotate(${r}deg) scale(${z})` }, { transform: 'none' }], { duration: z > 1 ? 380 : 280, easing: SAI }).then(() => { el.style.zIndex = ''; fim?.(); }); }
 function salto(p, t, c) { const e = document.createElement('div'); e.className = 'num salto'; e.textContent = t; e.style.cssText = `left:${p.x}px;top:${p.y - 80}px;color:${c}`; st.append(e); e.animate([{ transform: 'scale(.5)', opacity: 0 }, { transform: 'scale(1.4)', opacity: 1, offset: .22 }, { transform: 'scale(1) translateY(-16px)', opacity: 1, offset: .7 }, { transform: 'translateY(-56px)', opacity: 0 }], { duration: 950, easing: 'ease-out' }).finished.then(() => e.remove()); }
@@ -293,7 +299,7 @@ const MOSTRA = {
     }
     desenha(ev.snap); await apresenta(ev, 'translate(610px,20px) scale(.36) rotateY(180deg)');
   },
-  async summon(ev) { desenha(ev.snap); const o = U.get(ev.uid); if (!o) return; const f = o.el.querySelector('.fig'), G = CARDS[o.id].tribute || CARDS[o.id].cost > 3, p = an(f, [{ transform: 'translateY(-190px) scale(.4) rotate(-6deg)', easing: 'cubic-bezier(.55,0,1,.45)' }, { transform: 'translateY(0) scale(1.04,1.06)', offset: .45 }, { transform: 'scale(1.13,.86)', offset: .58 }, { transform: 'scale(.97,1.05)', offset: .78 }, { transform: 'none' }], { duration: 560 }); await esp(250); const [voz, tom] = VOZES[o.id] ?? [], fala = existe('inv_' + voz); som('carimbo', 1, fala ? .4 : 1); if (fala) som('inv_' + voz, tom, 1.3); treme(G ? 8 : 3); papeis(XS[o.l][o.slot], YS[o.l], ['#b9a6c4', '#d8d3e3'], 8); await p; },
+  async summon(ev) { desenha(ev.snap); const o = U.get(ev.uid); if (!o) return; const f = o.el.querySelector('.fig'), G = CARDS[o.id].tribute || CARDS[o.id].cost > 3, p = an(f, [{ transform: 'translateY(-190px) scale(.4) rotate(-6deg)', easing: 'cubic-bezier(.55,0,1,.45)' }, { transform: 'translateY(0) scale(1.04,1.06)', offset: .45 }, { transform: 'scale(1.13,.86)', offset: .58 }, { transform: 'scale(.97,1.05)', offset: .78 }, { transform: 'none' }], { duration: 560 }); await esp(250); const [voz, tom] = VOZES[o.id] ?? [], fala = existe('inv_' + voz); fala ? som('inv_' + voz, tom, 1.3) : som('carimbo'); treme(G ? 8 : 3); papeis(XS[o.l][o.slot], YS[o.l], ['#b9a6c4', '#d8d3e3'], 8); await p; },
   async attack(ev) {
     desenha(ev.snap); const h = ev.uid === 'hero:player', A = lugar(ev.uid), B = lugar(ev.target); let el;
     if (h) return avancaHeroi(ev, A, B); el = U.get(ev.uid)?.el; if (!el) return;
@@ -306,7 +312,7 @@ const MOSTRA = {
   },
   async damage(ev) {
     som('baque'); desenha(ev.snap); const g = golpe, forte = Math.max(...ev.hits.map(h => h.n)); treme(forte > 3 ? 8 : 4);
-    const l = ev.hits.map(h => { if (h.target === 'hero:player') { acertaTela(h.n, !!g); salto({ x: 960, y: 640 }, '-' + h.n, '#ff8a70'); salto({ x: 960, y: 330 }, 'Ha!', '#f4be3f'); return esp(420); } const p = lugar(h.target), heroi = typeof h.target === 'string'; salto(p, '-' + h.n, '#ff8a70'); if (g?.corte && h.target !== g.uid) corte(p, g.dx, g.dy, h.n); if (!g || h.target !== g.uid) papeis(p.x, p.y, ['#ffe6a3', '#ffb347', '#f3f0e6'], 8);
+    const l = ev.hits.map(h => { if (h.target === 'hero:player') { acertaTela(h.n); salto({ x: 960, y: 640 }, '-' + h.n, '#ff8a70'); salto({ x: 960, y: 330 }, 'Ha!', '#f4be3f'); return esp(420); } const p = lugar(h.target), heroi = typeof h.target === 'string'; salto(p, '-' + h.n, '#ff8a70'); if (g?.corte && h.target !== g.uid) corte(p, g.dx, g.dy, h.n); if (!g || h.target !== g.uid) papeis(p.x, p.y, ['#ffe6a3', '#ffb347', '#f3f0e6'], 8);
       const el = heroi ? (h.target === 'hero:enemy' ? $('#rival .figc') : $('#eu')) : U.get(h.target)?.el.querySelector('.fig'), s = h.target === 'hero:enemy' || U.get(h.target)?.l === 'enemy' ? 1 : -1;
       return an(el, [{ transform: 'none', filter: 'brightness(2.6) saturate(.2)' }, { transform: `translateX(${18 * s}px) rotate(${6 * s}deg) scale(.95)`, offset: .3 }, { transform: 'none' }], { duration: 400, easing: SAI }); });
     if (g) { await esp(90); if (golpe) recolhe(); } await Promise.all(l); if (calma) await esp(200);
@@ -373,7 +379,7 @@ const MOSTRA = {
     await apresenta(ev, `translate(${x}px,${y}px) scale(.1) rotate(-200deg)`);
   },
   async arrow(ev) {
-    desenha(ev.snap); const A = ev.side === 'player' ? { x: 230, y: 660 } : { x: 960, y: 170 }, B = lugar(ev.target), e = document.createElement('div'), r = Math.atan2(B.y - A.y, B.x - A.x) * 180 / Math.PI, k = ev.big ? 1.7 : 1; e.className = 'flecha'; e.innerHTML = '<svg viewBox="0 0 120 30"><path class="o" d="M14 15H96" style="stroke-width:11"/><path d="M14 15H96" stroke="#c98a4a" stroke-width="5"/><path class="o" fill="#e6ecf7" d="M92 3l26 12-26 12 6-12z"/><path class="o" fill="#ff7a6b" d="M24 15L10 3H0l9 12-9 12h10z"/></svg>'; st.append(e); som('faca');
+    desenha(ev.snap); const A = ev.side === 'player' ? { x: 230, y: 660 } : { x: 960, y: 170 }, B = lugar(ev.target), e = document.createElement('div'), r = Math.atan2(B.y - A.y, B.x - A.x) * 180 / Math.PI, k = ev.big ? 1.7 : 1; e.className = 'flecha'; e.innerHTML = ev.kunai ? '<svg viewBox="0 0 120 30"><path class="o" fill="#e23b4e" d="M30 11h26v8H30z"/><circle class="o" cx="22" cy="15" r="7" fill="none" style="stroke-width:4"/><path class="o" fill="#dfe5ee" d="M56 15L74 4l40 11-40 11z"/></svg>' : '<svg viewBox="0 0 120 30"><path class="o" d="M14 15H96" style="stroke-width:11"/><path d="M14 15H96" stroke="#c98a4a" stroke-width="5"/><path class="o" fill="#e6ecf7" d="M92 3l26 12-26 12 6-12z"/><path class="o" fill="#ff7a6b" d="M24 15L10 3H0l9 12-9 12h10z"/></svg>'; st.append(e); som('faca');
     if (ev.side === 'enemy') an($('#rival .figc'), [{ transform: 'none' }, { transform: 'translateY(-8px) scale(1.03)' }, { transform: 'none' }], { duration: 200 });
     await an(e, [{ transform: `translate(${A.x}px,${A.y}px) rotate(${r}deg) scale(${k})` }, { transform: `translate(${B.x}px,${B.y}px) rotate(${r}deg) scale(${k})` }], { duration: ev.big ? 340 : 210, easing: 'cubic-bezier(.5,0,.9,.6)' }); e.remove();
   },
@@ -397,11 +403,12 @@ function comeca() {
   ger++; const g = ger, id = enemyOf(run), E = ENEMIES[id]; b = createBattle({ deck: run.deck, enemyId: id, passives: run.passives, bonusHp: run.bonusHp, cls: run.cls, seed: battleSeed(run), record: true }); if (run.debug?.half) b.sides.enemy.hp = Math.floor(b.sides.enemy.maxHp / 2);
   golpe?.fim?.(); $('#eu').classList.remove('avanca'); sel = null; golpe = null; vagaJogada = null; busy = true; foco(null); dica(''); for (const k of [...U.keys()]) tiraU(k); for (const c of M.values()) c.el.remove(); M.clear(); document.querySelectorAll('.salto,.pap,.vaga,.faixa,.corte-golpe,.pata-golpe,.holofotes,.notinha,.clarao,.mostra,.aponta').forEach(e => e.remove());
   $('#cena').innerHTML = paisagem(CH[id][3]); $('#prog h1').textContent = TITULOS[id]; $('#pedido').textContent = E.mission; $('#rplaca').textContent = E.name; $('#rival .figc').innerHTML = chefe(id); $('#rival').classList.toggle('inteiro', id === 'ratos'); $('#rival').setAttribute('aria-label', E.name);
-  $('#eu .plaq').textContent = CLASSES[run.cls].name; $('#eu .figh').innerHTML = run.cls === 'cacador' ? `<div class="corte"><img src="${HER}" alt="" draggable="false"></div>` : img('heroi_' + run.cls); $('#poder .ic').innerHTML = ICP[run.cls]; $('#arma').dataset.uid = $('#campo-eu').dataset.uid = $('#campo-ri').dataset.uid = ''; jaJogouCriatura = false;
+  $('#eu .plaq').textContent = CLASSES[run.cls].name; $('#eu .figh').innerHTML = run.cls === 'cacador' ? `<div class="corte"><img src="${HER}" alt="" draggable="false"></div>` : img('heroi_' + run.cls); $('#poder .ic').innerHTML = ICP[run.cls]; carregado = false; $('#poder').classList.remove('tchan'); $('#arma').dataset.uid = $('#campo-eu').dataset.uid = $('#campo-ri').dataset.uid = ''; jaJogouCriatura = false;
   const P = $('#passivas'); P.innerHTML = ''; const add = (i, x, y, ri) => { const e = document.createElement('button'); e.className = ri ? 'extra ri' : 'extra'; e.style.cssText = `left:${x}px;top:${y}px`; e.innerHTML = ri ? quadro(ri) : quadro('p_' + i); e.setAttribute('aria-label', PASSIVES[i].name); P.append(e); dicaObj(e, () => [PASSIVES[i].name, PASSIVES[i].text, ri ? 1560 : x, ri ? 206 : 740]); };
   [CLASSES[run.cls].passive, ...run.passives].forEach((i, k) => add(i, 92 + k * 70, 886)); figura = ''; selos.clear(); b.sides.enemy.passives.forEach((i, k) => { const x = 1752 - k * 76; add(i, x, 100, CH[id][k ? 4 : 0]); const s = document.createElement('b'); s.className = 'num conta'; s.style.cssText = `left:${x + 30}px;top:164px`; P.append(s); selos.set(i, s); });
   for (let i = 0; i < 3; i++) { const v = document.createElement('button'); v.className = 'vaga'; v.style.cssText = `left:${XS.player[i] - 125}px;top:${YS.player - 52}px`; v.setAttribute('aria-label', 'Coluna ' + (i + 1)); v.onclick = e => { if (e.detail === 0 && sel) solta({ vaga: i }); }; st.append(v); }
   desenha(foto()); const troca = new Set(), H = b.sides.player.hand, T = $('#troca');
+  preparaVozes([...H.map(c => c.id), ...Object.keys(E.deck), ...invocadas(id), ...run.deck].map(c => 'inv_' + VOZES[c]?.[0]));
   T.innerHTML = `<div class="cx"><h2>Sua mão inicial</h2><p>Clique nas cartas que quer trocar. Só dá para trocar uma vez.</p><div class="grade">${H.map(c => mini(c.id, H.length > 4 ? .8 : .95, `data-u="${c.uid}" aria-pressed="false"`)).join('')}</div><button class="btn">Começar a luta</button></div>`; T.className = 'on'; T.querySelector('.btn').focus({ preventScroll: true });
   T.onclick = async e => { const c = e.target.closest('.mc'); if (c) { const u = +c.dataset.u; troca.has(u) ? troca.delete(u) : troca.add(u); c.classList.toggle('vai'); c.setAttribute('aria-pressed', troca.has(u)); T.querySelector('.btn').textContent = troca.size ? `Trocar ${troca.size} e começar` : 'Começar a luta'; return; }
     if (!e.target.closest('.btn')) return; T.className = ''; T.onclick = null; mulligan(b, [...troca]); desenha(b.events[0].snap); const l = [...M.values()]; l.forEach(c => { c.el.style.opacity = 0; }); for (const c of l) { if (g !== ger) return; c.el.style.opacity = ''; som('papel'); compra(c); await esp(110); } await esp(300); if (g === ger) faz(() => {}); };
@@ -409,7 +416,7 @@ function comeca() {
 function fim() { const g = ger, p = b.sides.player, won = b.winner === 'player'; busy = true; marcas(); (won ? winBattle : loseBattle)(run, { enemyId: b.enemyId, won, turns: p.turns, hp: Math.max(0, p.hp), reason: b.endReason }); salva(); setTimeout(() => g === ger && vai(won ? (run.stage === 'vitoria' ? 'final' : 'vitoria') : 'derrota'), calma ? 50 : 700); }
 
 /* ---------- salvamento ---------- */
-const salva = () => { if (!run.debug) saveRun(run); }, salvaRun = loadRun;
+const salva = () => { if (run.debug) return; if (run.stage === 'passiva' && !run.passives.length) lembraPassivas(run.cls, run.offer); saveRun(run); }, salvaRun = loadRun;
 const jaJogou = () => { try { return !!localStorage.getItem('guild-for-hire.run'); } catch { return false; } };
 
 /* ---------- telas ---------- */
@@ -437,8 +444,8 @@ ${novo ? `<div class="chao" style="left:120px;top:950px;width:700px;height:90px"
   final: () => desfecho('Sete serviços cumpridos!', 'Faltam três para quitar a dívida da guilda, mas o protótipo termina aqui.', 'Voltar ao balcão', 'menu'),
   pacotes: () => `${fundo('guilda')}<h1 style="left:0;right:0;top:60px;text-align:center">Escolha seu pagamento</h1>${run.offer.map((p, i) => `<div class="pac" style="left:${70 + i * 610}px"><div class="env"></div><div class="leq">${p.cards.map((id, j) => mini(id, .6, `data-j="${j}"`).replace('style="', `style="left:${j * 178 + 12}px;top:${j === 1 ? 112 : 134}px;transform:rotate(${(j - 1) * 4}deg);`)).join('')}</div><div class="plaq">${CLASSES[run.cls].archetypes[p.arch]}</div><button class="btn" data-a="leva" data-v="${i}">Levar este</button></div>`).join('')}<button class="btn sec men" data-a="recusa" style="left:960px;top:930px;translate:-50% 0;white-space:nowrap">${run.deck.length > MIN_DECK ? 'Recusar e remover 1 carta do baralho' : 'Recusar os três'}</button>`,
   passiva: () => `${fundo('guilda')}<h1 style="left:0;right:0;top:60px;text-align:center">${run.offer.some(k => PASSIVES[k].boss) ? 'O prêmio do boss' : 'Escolha uma passiva'}</h1><p style="left:0;right:0;top:142px;text-align:center">${run.offer.some(k => PASSIVES[k].boss) ? 'Escolha uma. ' : ''}Vale até o fim da run.</p>${run.offer.map((k, i) => `<button class="rel ${PASSIVES[k].boss ? 'boss' : ''}" data-a="pass" data-v="${i}" style="left:${205 + i * 540}px"><div class="obj">${quadro('p_' + k)}</div><b>${PASSIVES[k].name}</b><span>${PASSIVES[k].text}</span></button>`).join('')}`,
-  loja: () => { const { points: n, bought: l, options, used } = run.offer, moeda = (q, x = '') => `<i class="moeda ${x}"></i>`.repeat(q);
-    return `${fundo('guilda')}<h1 style="left:70px;top:50px">Loja da guilda</h1><div class="bolsa" aria-label="${n} de ${SHOP_POINTS} moedas">${moeda(n)}${moeda(SHOP_POINTS - n, 'gasto')}<span>${n ? 'O que sobrar se perde.' : 'Suas moedas acabaram.'}</span></div>
+  loja: () => { const { points: n, bought: l, options, used, total = 3 } = run.offer, moeda = (q, x = '') => `<i class="moeda ${x}"></i>`.repeat(q);
+    return `${fundo('guilda')}<h1 style="left:70px;top:50px">Loja da guilda</h1><div class="bolsa" aria-label="${n} de ${total} moedas">${moeda(n)}${moeda(total - n, 'gasto')}<span>${n ? 'O que sobrar se perde.' : 'Suas moedas acabaram.'}</span></div>
 <div class="prateleira">${options.map(id => { const o = SHOP[id], nao = whyNotShop(run, id); return `<button class="prod ${nao === 'Esgotado' ? 'foi' : ''}" data-a="prod" data-v="${id}" ${nao ? 'disabled' : ''}><div class="viu">${quadro('loja_' + id)}</div><b>${o.name}</b><span>${o.text}</span><em aria-label="${o.cost} ${o.cost > 1 ? 'moedas' : 'moeda'}">${nao && nao !== 'Esgotado' ? nao : moeda(o.cost)}</em>${nao === 'Esgotado' ? '<u>Esgotado</u>' : ''}</button>`; }).join('')}</div>
 <div class="balcao"></div><div class="vende">${img('loja_atendente')}</div><div class="fala">${falaLoja || FALAS.oi}</div><div class="sacola">${l.map(id => mini(id, .42)).join('')}</div>
 <button class="btn" data-a="sai" style="left:645px;top:950px;translate:-50% 0;white-space:nowrap">Seguir viagem</button>${run.debug ? '<button class="btn sec men" data-a="outraLoja" style="left:70px;top:958px">Outra loja (teste)</button>' : ''}`; },
@@ -488,7 +495,7 @@ let sai = 0; // passiva que volta para a loja
 const teste = { cls: 'cacador', ini: 'silverpawn', half: false };
 const ACT = {
   nova() { cls = 'cacador'; vai('heroi'); }, continua() { run = salvaRun(); segue(); }, menu: () => vai('menu'), ver(v) { cls = v; T_.innerHTML = `<div class="pal">${TELA.heroi()}</div>`; T_.querySelector('.nicho.sim').focus({ preventScroll: true }); },
-  contrata() { const primeira = !jaJogou(); run = newRun(Math.floor(Math.random() * 2 ** 31), cls); if (primeira) run.enemies[0] = 'ratos'; salva(); segue(); },
+  contrata() { const primeira = !jaJogou(); run = newRun(Math.floor(Math.random() * 2 ** 31), cls); if (primeira) run.enemies[0] = 'ratos'; run.evita = passivasVistas(cls); salva(); segue(); },
   larga() { ger++; busy = true; sel = null; fechaCartas(); vai('menu'); }, luta: () => vai('luta'), segue, leva(i) { takePack(run, +i); salva(); segue(); }, recusa() { if (run.deck.length > MIN_DECK) abre('Remover 1 carta', 'Clique na carta que sai do baralho até o fim da run.', grade(run.deck, true), 'Voltar aos pagamentos'); else { refusePack(run, null); salva(); segue(); } },
   prod(id) {
     const m = run.offer.show[id], tres = a => `<div class="grade">${m.map((c, i) => mini(c, .8, `data-a="${a}" data-v="${i}"`)).join('')}</div>`;
@@ -501,11 +508,11 @@ const ACT = {
   },
   copia(id) { usaLoja('xerox', run.deck.indexOf(id)); }, vitrine(i) { usaLoja('vitrine', +i); }, balcao(i) { usaLoja('especial', +i); },
   devolve(i) { sai = +i; abre('Qual você quer no lugar?', `Você devolve ${PASSIVES[run.passives[sai]].name}.`, fichas3(run.offer.show.passiva, 'recebe'), 'Voltar à loja'); }, recebe(i) { usaLoja('passiva', { sai, entra: +i }); },
-  dloja() { run = debugRun(Math.floor(Math.random() * 2 ** 31), teste.cls, 'medusa', false, true); falaLoja = ''; fechaCartas(); vai('loja'); }, outraLoja: () => { run.offer = makeShop(run); falaLoja = ''; repinta('loja'); },
+  dloja(r) { run = debugRun(Math.floor(Math.random() * 2 ** 31), teste.cls, Object.keys(ENEMIES).find(k => ENEMIES[k].round === +r + 1), false, +r); falaLoja = ''; fechaCartas(); vai('loja'); }, outraLoja: () => { run.offer = makeShop(run); falaLoja = ''; repinta('loja'); },
   sai() { falaLoja = ''; if (run.debug) return vai('menu'); leaveShop(run); salva(); segue(); },
   tira(id) { if (run.stage === 'loja') return usaLoja('remover', run.deck.indexOf(id)); refusePack(run, run.deck.indexOf(id)); salva(); fechaCartas(); segue(); }, pass(i) { takePassive(run, +i); salva(); segue(); }, especial(i) { takeSpecial(run, +i); salva(); segue(); },
   baralho() { const d = T_.querySelector('.nicho') ? CLASSES[cls].deck : run.deck; abre(T_.querySelector('.nicho') ? `Baralho inicial: ${CLASSES[cls].name}` : 'Seu baralho', `${d.length} cartas. Clique em uma para ver de perto.`, grade(d)); }, fecha: fechaCartas,
-  debug() { const o = (a, v, t, on) => `<button class="btn men ${on ? '' : 'sec'}" data-a="${a}" data-v="${v}" aria-pressed="${on}">${t}</button>`; abre('Testar luta', 'O baralho é sorteado como numa run até essa rodada. Não mexe na run salva.', `<div class="debug"><div>${Object.keys(CLASSES).map(k => o('dcls', k, CLASSES[k].name, k === teste.cls)).join('')}</div><div>${Object.keys(ENEMIES).reverse().map(k => o('dini', k, `${ENEMIES[k].round}. ${ENEMIES[k].name}`, k === teste.ini)).join('')}</div><div>${o('dmeia', '', `Chefe com metade da vida: ${teste.half ? 'sim' : 'não'}`, teste.half)}</div><div><button class="btn gr" data-a="dvai">Lutar</button> <button class="btn sec" data-a="dloja">Abrir a loja</button></div></div>`); },
+  debug() { const o = (a, v, t, on) => `<button class="btn men ${on ? '' : 'sec'}" data-a="${a}" data-v="${v}" aria-pressed="${on}">${t}</button>`; abre('Testar luta', 'O baralho é sorteado como numa run até essa rodada. Não mexe na run salva.', `<div class="debug"><div>${Object.keys(CLASSES).map(k => o('dcls', k, CLASSES[k].name, k === teste.cls)).join('')}</div><div>${Object.keys(ENEMIES).reverse().map(k => o('dini', k, `${ENEMIES[k].round}. ${ENEMIES[k].name}`, k === teste.ini)).join('')}</div><div>${o('dmeia', '', `Chefe com metade da vida: ${teste.half ? 'sim' : 'não'}`, teste.half)}</div><div><button class="btn gr" data-a="dvai">Lutar</button> ${Object.keys(SHOP_COINS).filter(r => r < LAST_ROUND).map(r => `<button class="btn sec" data-a="dloja" data-v="${r}">Loja da rodada ${r}</button>`).join(' ')}</div></div>`); },
   dcls(v) { teste.cls = v; ACT.debug(); }, dini(v) { teste.ini = v; ACT.debug(); }, dmeia() { teste.half = !teste.half; ACT.debug(); }, denovo: () => ACT.dvai(),
   dvai() { fechaCartas(); run = debugRun(Math.floor(Math.random() * 2 ** 31), teste.cls, teste.ini, teste.half); vai('luta'); },
   livro() {

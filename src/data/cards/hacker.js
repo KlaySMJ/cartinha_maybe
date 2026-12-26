@@ -7,10 +7,10 @@ export const hacker = {
 
   // Deck inicial
   ping: magia('Ping', '📡', 1, 'Cause 3 de dano a um inimigo.', { fine: 'Tem alguém aí? Agora tem menos.', target: ['inimigo'], play: g => g.damage(g.targets[0], 3) }),
-  script: magia('Script Pronto', '📜', 0, 'Cause 1 de dano a uma criatura.', { fine: 'Copiado de um fórum. Ninguém sabe por que funciona.', target: ['criatura'], play: g => g.damage(g.targets[0], 1) }),
+  script: magia('Script Pronto', '📜', 0, 'Cause 1 de dano a uma criatura.', { fine: 'Copiado de um fórum. Ninguém sabe por que funciona.', target: ['criatura'], play: g => g.damage(g.targets[0], 1 + g.mine().reduce((n, c) => n + (g.def(c).scriptPower || 0), 0)) }),
   ram: magia('Baixar Mais RAM', '💾', 2, 'Compre 1 carta. Coloque um Script Pronto na sua mão e embaralhe 2 no seu baralho.', { fine: 'Grátis, seguro e sem pegadinha. Confia.', play: g => { g.draw(1); g.give('script'); g.shuffleIn('script', 2); } }),
   sobrecarga: magia('Sobrecarga', '🔌', 3, 'Cause 6 de dano a um inimigo.', { fine: 'Sete réguas em uma tomada só.', target: ['inimigo'], play: g => g.damage(g.targets[0], 6) }),
-  firewall: campo('Firewall', '🧱', 1, 'Por 3 turnos: a primeira criatura que atacar você em cada turno causa 2 de dano a menos.', { fine: 'É literalmente uma parede pegando fogo.', turns: 3, guard: 2 }),
+  firewall: campo('Firewall', '🧱', 1, 'Por 3 turnos: a primeira criatura inimiga que atacar em cada turno sofre 2 de dano. Se atacar você, causa 2 a menos.', { arch: 'malware', fine: 'É literalmente uma parede pegando fogo.', turns: 3, guard: 2, burn: 2 }),
   aspirador: criatura('Robô Aspirador', '🤖', 1, 2, 2, { fine: 'Já mapeou a casa. Está planejando algo.' }),
   drone: criatura('Drone de Café', '🚁', 2, 2, 3, { fine: 'Entrega quente. Às vezes na cabeça.', text: 'Ao jogar uma magia, recebe +1 de ataque neste turno.', onSpell: g => g.temp(g.self, 1) }),
   suporte: criatura('Suporte Técnico', '🎧', 3, 3, 4, { fine: 'Já tentou desligar o dragão e ligar de novo?', text: 'Ao entrar: sua próxima magia neste turno custa 2 a menos.', onEnter: g => { g.side.spellDiscount += 2; } }),
@@ -41,4 +41,11 @@ export const hacker = {
   assistente: criatura('Assistente de Voz', '🔊', 3, 2, 4, { arch: 'bots', fine: 'Pediu silêncio? Tocando "Silêncio", ao vivo.', text: 'Ao jogar sua segunda magia no turno, compre 1 carta.', onSpell: g => { if (g.side.spellsPlayed === 2) g.draw(1); } }),
   wifi: magia('Wi-Fi Aberto', '📶', 0, 'Os dois jogadores compram 2 cartas.', { arch: 'malware', fine: 'A senha era "dragao123". Agora nem isso.', play: g => { g.draw(2); g.foeDraw(2); } }),
   pirata: magia('Cópia Pirata', '🏴‍☠️', 1, 'Coloque na sua mão uma cópia de uma carta aleatória da mão do inimigo.', { arch: 'malware', fine: 'Você não roubaria um feitiço. Baixar, talvez.', needsFoeHand: true, play: g => g.stealCopy() }),
+  // Nuvem: enche o próprio baralho de Scripts e ganha com isso
+  torrent: magia('Torrent Suspeito', '🧲', 1, 'Embaralhe 3 Scripts Prontos no seu baralho. Compre 1 carta.', { arch: 'nuvem', fine: 'Baixou o filme. Veio uma aula de tricô.', play: g => { g.shuffleIn('script', 3); g.draw(1); } }),
+  sincronizar: magia('Sincronizando 99%', '🔄', 1, 'Coloque na sua mão até 2 Scripts Prontos do seu baralho.', { arch: 'nuvem', needsDeck: 'script', fine: 'Falta 1% desde o reinado passado.', play: g => g.fetch('script', 2) }),
+  sonambula: criatura('Programadora Sonâmbula', '😴', 3, 2, 4, { arch: 'nuvem', scriptPower: 1, text: 'Seus Scripts Prontos causam +1 de dano.', fine: 'O código dela só funciona enquanto ela dorme.' }),
+  nuvenzinha: criatura('Nuvenzinha Carregada', '⛈️', 3, 2, 4, { arch: 'nuvem', text: 'Uma vez por turno, ao jogar um Script Pronto, compre 1 carta.', fine: 'Guarda suas fotos, seus segredos e um raio.', onSpell: (g, d) => { if (d === hacker.script && g.once()) g.draw(1); } }),
+  zip: magia('Zip Bomba', '🗜️', 3, 'Cause 1 de dano a um inimigo aleatório para cada Script Pronto que você jogou nesta luta, até 8.', { arch: 'nuvem', needsScripts: true, fine: 'Não descompacte dentro de casa.', play: g => { for (let i = Math.min(8, g.side.scripts); i > 0; i--) g.damage(g.randomFoe(), 1); } }),
+  dragao_dados: criatura('Dragão de Dados', '🐲', 5, 4, 4, { arch: 'nuvem', text: 'Ao entrar: recebe +1/+1 para cada 2 Scripts Prontos que você jogou nesta luta, até +4/+4.', fine: 'Dorme em cima de um tesouro de 40 terabytes.', onEnter: g => { const n = Math.min(4, Math.floor(g.side.scripts / 2)); if (n) g.buff(g.self, n, n); } }),
 };

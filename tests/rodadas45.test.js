@@ -44,7 +44,15 @@ test('loja: 3 opções sorteadas, uma vez cada, com troco sempre útil', () => {
   run.offer = { points: 3, bought: [] }; drawEnemies(run); assert.equal(run.offer.options.length, 3); // run salva na loja antiga
 });
 
-test('a run vai até a rodada 7, com Silverpawn na 5 e passiva e loja depois dele', () => {
+test('lojas: 2 moedas depois da rodada 3, 3 depois da 5 e 4 depois da 9', () => {
+  for (const [round, moedas] of [[3, 2], [5, 3], [9, 4]]) for (let i = 0; i < 200; i++) {
+    const run = newRun(i, Object.keys(CLASSES)[i % 3]); run.round = round; run.passives = ['colete']; run.offer = makeShop(run); const { options, points, total, show } = run.offer;
+    assert.equal(points, moedas); assert.equal(total, moedas); assert.equal(new Set(options).size, 3); assert.ok(options.every(id => SHOP[id].cost <= moedas)); assert.ok(options.some(id => SHOP[id].cost === 1));
+    if (show.passiva) { assert.equal(new Set(show.passiva).size, 3); assert.equal(show.passiva.some(id => PASSIVES[id].boss), round > 3); assert.ok(!show.passiva.includes('colete')); }
+  }
+});
+
+test('a run vai até a rodada 7, com Silverpawn na 5, passiva depois dele e loja na 3 e na 5', () => {
   for (const cls of Object.keys(CLASSES)) {
     const run = newRun(11, cls), etapas = [];
     while (run.stage !== 'vitoria') {
@@ -55,7 +63,7 @@ test('a run vai até a rodada 7, com Silverpawn na 5 e passiva e loja depois del
       else if (run.stage === 'loja') leaveShop(run);
       else { assert.equal(new Set(run.offer).size, 3); assert.ok(run.offer.every(id => CARDS[id].special === cls)); takeSpecial(run, 1); }
     }
-    assert.deepEqual(etapas, ['missao1', 'pacote1', 'missao2', 'pacote2', 'passiva2', 'missao3', 'pacote3', 'especial3', 'missao4', 'pacote4', 'missao5', 'pacote5', 'passiva5', 'loja5', 'missao6', 'pacote6', 'especial6', 'missao7']);
+    assert.deepEqual(etapas, ['missao1', 'pacote1', 'missao2', 'pacote2', 'passiva2', 'missao3', 'pacote3', 'especial3', 'loja3', 'missao4', 'pacote4', 'missao5', 'pacote5', 'passiva5', 'loja5', 'missao6', 'pacote6', 'especial6', 'missao7']);
     assert.equal(run.enemies[4], 'silverpawn');
     assert.equal(run.deck.length, 10 + 12 + 1 + 2 + 2 + 1);
   }
@@ -169,7 +177,7 @@ test('Testar luta chega em qualquer inimigo com o baralho da rodada', () => {
 test('oferta depois do boss varia e nunca repete o que você já tem', () => {
   const vistas = new Set();
   for (let s = 1; s < 300; s++) { const run = newRun(s, 'shinobi'); run.passives = ['colete']; const o = makeBossPassives(run); assert.equal(new Set(o).size, 3); assert.ok(o.some(id => PASSIVES[id].boss)); assert.ok(!o.includes('colete')); o.forEach(id => vistas.add(id)); }
-  assert.equal(vistas.size, 12);
+  assert.equal(vistas.size, 18);
 });
 test('Medusa: com os óculos fora, quem ataca vira pedra por um turno, inclusive o herói', () => {
   const x = setup({ enemy: 'medusa', mine: ['cavaleiro', 'orc'], cls: 'shinobi', hand: ['espada_usada'] }); x.e.deck = Array.from({ length: 9 }, () => ({ uid: x.b.nextUid++, id: 'ciclope' }));

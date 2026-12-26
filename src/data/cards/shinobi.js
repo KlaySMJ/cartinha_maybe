@@ -34,11 +34,18 @@ export const shinobi = {
   // Sombras
   gato_sombra: criatura('Gato das Sombras', '🐈‍⬛', 2, 1, 2, { arch: 'sombras', kw: ['Esquivo'], text: 'Ao entrar: ganhe 1 Fumaça.', fine: 'Derruba copos e regimes.', onEnter: g => g.smoke(1) }),
   assassina: criatura('Assassina de Agenda Cheia', '📅', 3, 3, 3, { arch: 'sombras', text: 'Ao entrar: para cada Fumaça sua, cause 1 de dano a um inimigo aleatório.', fine: 'Só tem horário quinta às 15h.', onEnter: g => { for (let i = g.side.smoke; i > 0; i--) g.damage(g.randomFoe(), 1); } }),
-  sumico: magia('Sumiço Dramático', '💨', 2, 'Gaste toda a sua Fumaça. Cause 2 de dano ao herói inimigo para cada carga.', { arch: 'sombras', needsSmoke: true, fine: 'Saiu sem pagar a conta.', play: g => g.damage(g.foeHero, 2 * g.spendSmoke(3)) }),
+  sumico: magia('Sumiço Dramático', '💨', 2, 'Ganhe 1 Fumaça e gaste toda a sua Fumaça. Cause 3 de dano ao herói inimigo para cada carga.', { arch: 'sombras', fine: 'Saiu sem pagar a conta.', play: g => { g.smoke(1); g.damage(g.foeHero, 3 * g.spendSmoke(3)); } }),
   maquina_fumaca: campo('Máquina de Fumaça', '🌫️', 2, 'Por 3 turnos: no início do seu turno, ganhe 1 Fumaça.', { arch: 'sombras', turns: 3, fine: 'Alugada de uma banda de casamento.', onStart: g => g.smoke(1) }),
   adaga: arma('Adaga Discreta', '🗡️', 3, 3, 2, { arch: 'sombras', kw: ['Esquivo'], fine: 'Acompanha capinha de guarda-chuva.' }),
 
   // Compra de cartas
   espia: criatura('Espiã do Telhado', '🏮', 2, 2, 2, { arch: 'sombras', text: 'Ao entrar: gaste 1 Fumaça para comprar 2 cartas.', fine: 'Sabe de tudo. Só não sabe descer.', onEnter: g => { if (g.spendSmoke(1)) g.draw(2); } }),
   manual: magia('Manual de Instruções', '📖', 1, 'Sua arma recebe +1 de durabilidade. Compre 1 carta.', { arch: 'forja', fine: 'Passo 1: não segurar por este lado.', play: g => { g.improve({ dur: 1 }); g.draw(1); } }),
+  // Arremesso: gasta a arma para bater de longe, sem levar dano de volta
+  bumerangue: magia('Bumerangue Duvidoso', '🪃', 1, 'Arremesso em uma criatura.', { arch: 'arremesso', target: ['criatura'], fine: 'Volta sempre. Nem sempre para você.', play: g => { g.throwAt(g.targets[0]); } }),
+  acertou: magia('Acertou, Ganhou', '🎯', 2, 'Arremesso em uma criatura. Se ela morrer, compre 2 cartas.', { arch: 'arremesso', target: ['criatura'], fine: 'O urso de pelúcia do prêmio é mais caro que a barraca.', play: g => { if (g.throwAt(g.targets[0])) g.draw(2); } }),
+  jogar_fora: magia('Jogar a Arma Fora', '🚮', 2, 'Quebre sua arma. Cause o ataque dela +2 a uma criatura inimiga. O dano que sobrar atinge o herói inimigo.', { arch: 'arremesso', target: ['inimiga'], fine: 'Funciona melhor em filme do que na garantia.', play: g => { g.throwAt(g.targets[0], { quebra: true, extra: 2, sobra: true }); } }),
+  colecionadora: criatura('Colecionadora de Kunais', '🎒', 2, 2, 3, { arch: 'arremesso', text: 'Uma vez por turno, quando sua arma quebrar, equipe uma Kunai 1/1.', fine: 'Tem todas. Menos a dourada, e disso não se fala.', onBreak: g => { if (!g.side.weapon && g.once()) g.equipWeapon('kunai'); } }),
+  malabarista: criatura('Malabarista de Facas', '🤹', 3, 3, 3, { arch: 'arremesso', text: 'Quando você faz um Arremesso, cause 1 de dano a um inimigo aleatório.', fine: 'Começou com dez facas e dez dedos. Ainda tem as facas.', onThrow: g => g.damage(g.randomFoe(), 1) }),
+  caixa_kunais: campo('Caixa de Kunais', '🧰', 2, 'Por 3 turnos: no início do seu turno, arremesse uma Kunai em um inimigo aleatório. Ela causa 1 de dano e não gasta sua arma.', { arch: 'arremesso', turns: 3, fine: 'Contém 12 unidades. Contou 11? Olhe para trás.', onStart: g => { g.throwAt(g.randomFoe(), { kunai: true }); } }),
 };

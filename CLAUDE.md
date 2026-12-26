@@ -62,7 +62,10 @@ O chão de tábuas com faixas parecia uma esteira parada. K escolheu trocar por 
 - **Regra de K:** 7 opções no total, só 3 aparecem por visita, sorteadas, e cada uma só pode ser usada uma vez. Preços e efeitos em `docs/regras.md`, seção 1.11.
 - **Código:** `src/engine/run/shop.js` (regras), `TELA.loja` e `usaLoja` em `main.js`, desenhos em `src/ui/art/characters/loja.js`. Quem atende é uma funcionária com o uniforme da guilda; K não quis o mímico.
 - **Escolha nossa, para K avaliar:** sempre vem pelo menos uma opção de 1 moeda.
-- **Para testar:** menu, Testar luta, "Abrir a loja".
+- **Quando aparece, regra de K (26/12):** depois da rodada 3 com 2 moedas, da 5 com 3 e da **9 com 4**. Tudo em `SHOP_COINS`, em `src/data/config.js`. A da 9 já está pronta e só aparece quando a run passar da 7: não esquecer dela ao criar as rodadas 8 a 10.
+- **Medição da loja da rodada 3 (400 runs por classe, antes e depois):** Caçador 33% e 29%, Shinobi 38% e 37%, Hacker 32% e 32%. Dentro da margem de erro. O jogador simulado nunca usa Trocar passiva.
+- **Escolhas nossas, para K avaliar:** opção mais cara que a bolsa da visita não aparece, e antes do primeiro boss a troca de passiva só oferece as normais.
+- **Para testar:** menu, Testar luta, "Loja da rodada 3" ou "Loja da rodada 5".
 - **Dados da run:** `run.bonusHp` guarda a vida da Marmita e vai para `createBattle`.
 
 ## Leitura das cartas do inimigo (25/12)
@@ -72,12 +75,15 @@ K achou rápido demais. Agora toda carta do inimigo para à esquerda pelo tempo 
 ## Desempenho (25/12)
 
 K achou o jogo pesado e pediu que as imagens carregassem só quando preciso.
-- **`dist` agora tem mais arquivos:** `jogo.js`, `jogo-estilo.css`, `musica.js`, `musica_luta.js`, `musica_silverpawn.js` e a pasta `arte`. Copie todos ao mover o jogo.
+- **`dist` agora tem mais arquivos:** `jogo.js`, `jogo-estilo.css`, `musica.js`, `musica_luta.js`, `musica_silverpawn.js` e as pastas `arte` e `vozes`. Copie todos ao mover o jogo.
 - **Imagens:** cada `.webp` fica solto em `dist/arte` e carrega quando aparece. Os desenhos SVG das cartas e os cenários são montados no primeiro uso.
 - **Trilha:** carrega depois do primeiro toque e só com o som ligado. O ruído de escritório não entra mais no jogo montado. Agora são três músicas, uma por arquivo `dist/musica*.js`.
+- **Vozes, a pedido de K (26/12):** saíram do `jogo.js`, que caiu de 7,1 MB para 1 MB. Cada uma fica em `dist/vozes` e carrega no começo da luta que pode usá-la (`preparaVozes`, em `som.js`) ou na hora. Voz que falha ou demora mais de 0,35 s dá lugar ao carimbo.
 - **Fora da luta:** a classe `fora` no `#stage` esconde a mesa, para ela não animar por trás das telas.
 - **Cartas da mão:** a sombra é `box-shadow`. Não volte para `filter`, que é caro em carta que se mexe.
 - **Fundo parado, a pedido de K:** o cenário não acompanha mais o mouse. Ele só treme nos golpes.
+- **Dano no herói, a pedido de K (26/12):** só a tela treme (`acertaTela`), com o número do dano. A garra e o clarão vermelho saíram.
+- **Poder heroico pronto, a pedido de K (26/12):** estoura uma vez quando carrega (`tchan`) e depois fica com halo azul, reflexo e faíscas (`.livre`, no CSS) enquanto puder ser usado.
 - K ainda não confirmou se ficou leve no PC dele.
 
 ## Balanceamento e design das cartas (começou em 25/12)
@@ -104,19 +110,34 @@ K manda uma carta por vez, com o que muda. O que ele não citar fica como está.
 - **Paladino, a pedido de K (25/12):** Brilho Próprio a cada 2 turnos dele e Sacerdote 3/3: de 63 para 77 (88/56/86). Runs completas em 400: Caçador 32%, Shinobi 23%, Hacker 17%.
 - **Hacker, a pedido de K (26/12):** 68% das derrotas dele eram por fim de baralho. Baixar Mais RAM também embaralha 2 Script Pronto no baralho e Sobrecarga causa 6 (era 5). Runs completas em 400: Hacker 17% → 34%; Cogumelo de cerca de 32% para 83%.
 - **Shinobi, a pedido de K (26/12):** Ferreira Aposentada 2/4 (era 2/3) e Sapo Burocrata 3/5 (era 3/4), porque a mesa fraca fazia o herói perder vida atacando criaturas. Runs completas em 400: Shinobi 25% → 35%.
+- **Cartas fracas, a pedido de K (26/12):** Sumiço Dramático ganha 1 Fumaça antes de gastar e causa 3 por carga (era 2; ficava presa na mão). Irmão Gêmeo do Mal custa 1 e a cópia é 2/2 (`g.copy(c, 2)`; era 2 e 1/1). K não quis mudar a Adaga Discreta nem a Espada que Fala. O `aprendido.json` ainda não conhece essas mudanças: rode `npm run treinar` antes de medir runs completas.
+- **Quarto grupo por classe e 12 passivas, aprovados por K (26/12):** Arremesso (Shinobi), Equipados (Caçador) e Nuvem (Hacker), 6 cartas cada, com desenhos em `grupos.js` e testes em `tests/grupos.test.js`. Os pacotes sorteiam 3 dos 4 grupos. São 7 passivas por classe e 6 gerais; `run.evita` e `passivasVistas` (em `storage.js`) impedem que a oferta repita a da última run da classe. K quis manter as cartas iniciais nos pacotes. Efeitos novos: `g.throwAt`, `g.fetch`, `g.equipFromDeck`, `g.recoverEquip`, `side.scripts`, `coupon`, `rescue`. Frases e vozes emprestadas são escolhas nossas.
+- **Medição depois disso (400 runs, simulador treinado de novo):** Caçador 53%, Shinobi 44%, Hacker 28%. Sem os grupos novos: 39%, 39% e 30%. Equipados estava forte demais; a pedido de K, Panela na Cabeça +0/+1 (era +1/+1), Anão da Feira 2/2 (era 3/3) e Armadura Emprestada 2/4 (era 3/4): Caçador 43%.
+- **Começo do Hacker, a pedido de K (26/12):** a Firewall era carta morta no baralho inicial. Goblin do Marketing entrou no lugar dela, e a Firewall virou recompensa do Malware: queima com 2 de dano a primeira criatura inimiga que atacar em cada turno (`burn`) e segue tirando 2 do ataque ao herói. Runs completas em 400: Hacker 28% → 45% (Caçador 43%, Shinobi 44%).
 - **Cortes aplicados a pedido de K (25/12):** Rato com +1 de ataque só ao entrar, Cavaleiro Ossudo 4/3, Pedregulho a 2 de dano, Instinto a cada 2 turnos, Loba com 1 Filhote, Estrela do Palco sem efeito, Luxo e Fama sem dano e Elfo Charmoso com flechas de 1. K não quer mexer na vida dos chefes. Médias das três classes: Ratos 47 → 68, Esqueletos 54 → 72, Troll 24 → 44, Alfa 44 → 77, Silverpawn 36 → 52, Arqueira 39 → 47. Runs completas: Caçador 15%, Shinobi 5%, Hacker 9%. O Troll continua o pior. Depois, a pedido de K, o Guarda Rato trocou o bloqueio pelo bônus ao morrer e a Ninhada foi a 3 de custo: Ratos em 88% (99/91/75). K quer rever um inimigo por vez. Troll, números de K: Pedregulho e Ciclope a 3 de dano, Cabra 2/1, Engenheiro 4/4 e Regeneração só quando um Pedregulho mata (cura 1, `onCardKill`): 66%. Depois, Rebanho a 4 de custo e Demolidor dando Pedrinha (custo 0, 1 de dano, `pedrinha`) no lugar do Pedregulho: 71% (82/80/50). Runs completas em 300: Caçador 15%, Shinobi 8%, Hacker 12%.
 - **Alfa da Matilha (chefe), a pedido de K:** virou meme de "chad": rosto quadrado, queixo partido, olhar semicerrado e topete, sem os óculos escuros. Desenho próprio em `heroi_alfa`, em `lobos.js`. As criaturas dele também viraram chads: Lobo Alfa, Rastreador, Filhote e Lobo Cinzento. Os dois últimos também estão na luta do Lobo Solitário, então têm versão `_chad`, usada só na luta do Alfa (`pele`, em `main.js`); no resto do jogo aparecem normais.
 
 ## Vozes de invocação (25/12)
 
 - **Regra de K:** todo som do jogo vem do ElevenLabs. Exceção autorizada por ele em 26/12, por enquanto: as três músicas foram compostas por código.
-- **Como funciona:** cada criatura tem uma voz em `src/ui/invocacoes.js`; sem o arquivo `inv_...`, toca só o carimbo.
+- **Como funciona:** cada criatura tem uma voz em `src/ui/invocacoes.js`; sem o arquivo `inv_...`, toca só o carimbo. Quem tem voz não toca o carimbo (pedido de K, 26/12).
 - **Situação:** todas as criaturas estão no mapa de vozes e os 116 sons estão no jogo, com o `inv_drone` refeito. O volume já é igualado por `mede`, em `som.js`. `tools/baixar-sons.mjs` e `.bat` não são mais necessários: K prefere baixar os sons ele mesmo.
 - **Músicas por tela (26/12), a pedido de K:** `musica` toca no menu, cartas, loja e missões; `musica_luta`, nas lutas; `musica_silverpawn` (punk rock), na luta dele. `pinta` escolhe com `musica()`. Arquivo `musica_` + id do inimigo vale só para aquela luta. Trocar um arquivo de música exige acertar a duração em `LACO`, em `som.js`.
 - **Vitória e poderes heroicos (26/12):** o código já toca `vitoria`, `poder_cacador`, `poder_shinobi` e `poder_hacker` quando os `.mp3` existirem em `src/ui/sons`. Até lá, usa `carimbo` e `altofalante`. Fluxo no ElevenLabs: "Guild for Hire - vitoria e poderes".
 
+## Brief de imagens (26/12)
+
+`docs/redesign/GUILD_FOR_HIRE_GPT_ASSET_BRIEF.md` foi atualizado até a rodada 7: 305 imagens novas (números 316 a 620), 26 prompts refeitos, 19 itens cancelados e 8 suspensos (Heroína da Lenda e Dragão Credor). O número de cada item não muda. A ordem dos lotes está na seção 12.
+- **Escolhas nossas, para K avaliar:** nomes dos lugares novos, visual detalhado das criaturas que só tinham busto, sala da guilda e as três expressões da atendente.
+- **Caçador, a pedido de K (26/12):** visual novo, baixinho e largo, com bigodão, chapéu enorme, casaco arrastando no chão e rede maior que ele. Os prompts 002 e 005 a 007 já mudaram. O jogo usa a arte antiga até a nova ficar pronta.
+- **Entregadora Fantasma, a pedido de K (26/12):** K gosta do desenho atual do jogo. O prompt só melhora o acabamento e usa `docs/redesign/arte-original/entregadora_original.png` como referência.
+- **Palco do Silverpawn, a pedido de K (26/12):** o prompt parte do cenário atual do jogo e só melhora o acabamento. Referência: `docs/redesign/arte-original/palco_original.png`.
+- **Silverpawn (26/12):** mesmo caso: o prompt parte do desenho atual do jogo. Referência: `docs/redesign/arte-original/silverpawn_original.png`.
+- **Falta no brief:** as 18 cartas dos grupos Arremesso, Equipados e Nuvem e as 12 passivas novas.
+- Carta, chefe, passiva ou cenário novo também precisa entrar no brief.
+
 ## Depois
 
 - Escolher os 3 inimigos da rodada 8 (ideias em andamento, nada aprovado).
-- Gerar o Lote 1 de imagens (`docs/redesign/GUILD_FOR_HIRE_GPT_ASSET_BRIEF.md`), usando o goblin novo como referência.
+- Gerar o Lote 1 de imagens (`docs/redesign/GUILD_FOR_HIRE_GPT_ASSET_BRIEF.md`), usando as 4 artes do Lote 0 como referência.
 - K ainda não disse se a esteira que pediu era mesmo a das rodadas.

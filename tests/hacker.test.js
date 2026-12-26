@@ -18,12 +18,12 @@ function setup({ hand = [], mine = [], foes = [], passives = [] } = {}) {
 }
 const HERO = 'hero:enemy';
 
-test('hacker: deck de 10, 5 recompensas por arquétipo e 4 passivas', () => {
+test('hacker: deck de 10, 4 arquétipos e 7 passivas', () => {
   const c = CLASSES.hacker;
   assert.equal(c.deck.length, 10);
   for (const id of c.deck) assert.ok(CARDS[id], id);
-  for (const a of Object.keys(c.archetypes)) assert.equal(Object.values(CARDS).filter(d => d.arch === a).length, { malware: 7 }[a] ?? 6, a);
-  assert.equal(Object.values(PASSIVES).filter(p => p.cls === 'hacker' && !p.boss).length, 4);
+  for (const a of Object.keys(c.archetypes)) assert.equal(Object.values(CARDS).filter(d => d.arch === a).length, { malware: 8 }[a] ?? 6, a);
+  assert.equal(Object.values(PASSIVES).filter(p => p.cls === 'hacker' && !p.boss).length, 7);
   const run = newRun(3, 'hacker');
   assert.equal(makePacks(run).length, 3); assert.equal(new Set(makePassives(run)).size, 3);
 });
@@ -75,6 +75,12 @@ test('Ctrl+V sem uso se perde no fim do turno', () => {
   assert.equal(p.copyNext, false);
 });
 
+test('Firewall queima só a primeira criatura que ataca em cada turno, também quando o alvo é uma criatura', () => {
+  const { b, p, h, f, m } = setup({ hand: ['firewall'], mine: ['servidor'], foes: ['trollpai', 'orc'] }); f[0].hp = f[1].hp = 30; m[0].hp = 60; m[0].atk = 0;
+  B.playCard(b, 'player', h[0]); B.endTurn(b); b.sides.enemy.hand = [];
+  B.attack(b, f[0].uid, m[0].uid); B.attack(b, f[1].uid, m[0].uid); assert.deepEqual([f[0].hp, f[1].hp], [28, 30]);
+  assert.equal(p.field.id, 'firewall');
+});
 test('Firewall reduz 2 só no primeiro ataque direto de cada turno e dura 3 turnos', () => {
   const { b, p, h, f } = setup({ hand: ['firewall'], foes: ['trollpai', 'sapo'] }); f[0].atk = 5;
   B.playCard(b, 'player', h[0]);

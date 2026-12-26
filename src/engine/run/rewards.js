@@ -22,10 +22,12 @@ export function makeBossPassives(run) {
 }
 // Carta da loja: qualquer uma dos arquétipos da classe, sem as especiais.
 export const shopCard = run => pick(run, Object.keys(CARDS).filter(id => CLASSES[run.cls].archetypes[CARDS[id].arch]));
+// run.evita: passivas que o jogador acabou de ver (na última run da classe ou na oferta anterior); só voltam se faltar opção.
 export function makePassives(run) {
+  const novas = l => { const v = shuffle(run, l), e = run.evita || []; return [...v.filter(id => !e.includes(id)), ...v.filter(id => e.includes(id))]; };
   const free = Object.keys(PASSIVES).filter(id => PASSIVES[id].cls && !PASSIVES[id].boss && !run.passives.includes(id));
-  const own = shuffle(run, free.filter(id => PASSIVES[id].cls === run.cls)).slice(0, 2);
-  return [...own, pick(run, free.filter(id => PASSIVES[id].cls === 'geral'))];
+  const own = novas(free.filter(id => PASSIVES[id].cls === run.cls)).slice(0, 2);
+  return (run.evita = [...own, novas(free.filter(id => PASSIVES[id].cls === 'geral'))[0]]);
 }
 // Três cartas especiais da classe que ainda não estão no deck.
 export function makeSpecials(run) {

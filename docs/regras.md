@@ -135,30 +135,30 @@ São 10 rodadas, com inimigo sorteado entre pelo menos 3 variações. Perder rei
 |---|---|---|---|---|---|---|
 | 1 | 3 cartas | | 10 | 18 | 12 a 14 | 98% |
 | 2 | 3 cartas | Passiva | 13 | 20 | 16 a 18 | 97% |
-| 3 | 3 cartas | Carta especial | 16 | 22 | 20 a 22 | 95% |
+| 3 | 3 cartas | Carta especial e loja (2 moedas) | 16 | 22 | 20 a 22 | 95% |
 | 4 | 3 cartas | | 20 | 24 | 22 a 24 | 94% |
-| **5 (miniboss)** | 2 cartas | Passiva e loja | 23 | 26 | 26 | 85% |
+| **5 (miniboss)** | 2 cartas | Passiva e loja (3 moedas) | 23 | 26 | 26 | 85% |
 | 6 | 2 cartas | Carta especial | 25 | 28 | 24 a 28 | 94% |
 | 7 | 2 cartas | | 28 | 30 | 20 a 24 | 83% |
 | 8 | 2 cartas | | 30 | 32 | 36 | 90% |
-| 9 | 2 cartas | Carta especial | 32 | 34 | 40 | 88% |
+| 9 | 2 cartas | Carta especial e loja (4 moedas) | 32 | 34 | 40 | 88% |
 | **10 (boss)** | | Fim da run | 35 | 36 | 50 | 68% |
 
 \* Aceitando todos os pacotes e sem usar a loja. As metas multiplicadas dão cerca de 34%, ou 1 vitória em 3 runs.
 
 **Pacotes**
 - O jogador escolhe 1 entre 3 pacotes e leva todas as cartas dele.
-- Cada pacote segue um arquétipo e pode ter 2 cópias da mesma carta. Os 3 oferecidos são de arquétipos diferentes. **[S28]**
+- Cada pacote segue um arquétipo e pode ter 2 cópias da mesma carta. Os 3 oferecidos são de arquétipos diferentes, sorteados entre os 4 da classe. **[S28]**
 - No máximo 1 carta neutra por pacote, com 45% de chance em cada pacote. **[S29]**
 - O jogador pode recusar os 3 e, em troca, remover 1 carta do deck.
 - Não há limite de cópias. Cada carta especial só aparece se ainda não foi obtida na run. **[S30]**
 - O deck nunca fica com menos de 8 cartas. **[S31]**
 
-**Passivas:** 1 entre 3, sendo 2 da classe e 1 geral. Valem até o fim da run.
+**Passivas:** 1 entre 3, sendo 2 da classe (de 7) e 1 geral (de 6). A oferta não repete a da última run com a mesma classe. Valem até o fim da run.
 
 **Cartas especiais:** 1 entre 3, de um conjunto de 8 por classe. **[S32]**
 
-**Loja (após o miniboss):** 3 moedas, válidas só naquela visita. Aparecem 3 opções sorteadas das 7 abaixo, sempre com pelo menos uma de 1 moeda. Cada opção só pode ser usada uma vez.
+**Loja (depois das rodadas 3, 5 e 9):** 2, 3 e 4 moedas, nessa ordem, válidas só naquela visita. Aparecem 3 opções sorteadas das 7 abaixo, sempre com pelo menos uma de 1 moeda e nenhuma mais cara que as moedas da visita. Por isso, o Debaixo do balcão não aparece na loja da rodada 3. Cada opção só pode ser usada uma vez.
 
 | Moedas | Opção | Efeito |
 |---|---|---|
@@ -167,7 +167,7 @@ São 10 rodadas, com inimigo sorteado entre pelo menos 3 variações. Perder rei
 | 1 | Marmita da Guilda | +3 de vida máxima até o fim da run. |
 | 2 | Vitrine | Mostra 2 cartas da classe e 1 neutra. O jogador leva 1. |
 | 2 | Xerox Mágica | Leva uma cópia de uma carta do deck que não seja especial. |
-| 2 | Trocar passiva | Devolve uma passiva e escolhe outra entre 3, com pelo menos uma de boss. |
+| 2 | Trocar passiva | Devolve uma passiva e escolhe outra entre 3. A partir da loja da rodada 5, pelo menos uma é de boss. |
 | 3 | Debaixo do balcão | Escolhe 1 entre 3 cartas especiais da classe. |
 
 **Ordem das recompensas:** pacote, passiva, carta especial e, por último, loja. **[S33]**
@@ -201,6 +201,7 @@ Um chefe de equipe muquirana que contrata mercenários baratos e troca de pessoa
 - **Descartáveis:** baratos, com efeitos de Ao morrer. Servem de tributo.
 - **Brutamontes:** exigem tributo e usam Atropelar para furar a mesa.
 - **Ligeiros:** Investida e Esquivo, para vencer cedo.
+- **Equipados:** poucas criaturas, bem armadas. Um equipamento novo ainda substitui o anterior.
 
 ## 2.2 Shinobi
 
@@ -235,6 +236,7 @@ Um ninja dramático de um clã que perdeu espaço para câmeras de segurança. *
 - **Golpe Único:** muitas Oferendas em uma kunai, para um ataque enorme.
 - **Forja:** armas duráveis e criaturas que ficam vivas dando bônus.
 - **Sombras:** Fumaça como defesa e como recurso para outros efeitos.
+- **Arremesso:** gasta ou quebra a arma para bater de longe. Gasta 1 de durabilidade, causa o ataque da arma, não recebe dano de volta e não usa o ataque do herói. Sem arma, causa 1.
 
 ## 2.3 Hacker
 
@@ -249,7 +251,7 @@ Um gênio de pijama que veio de outro mundo por engano. **Transforma várias mag
 | 1 | Script Pronto | Magia comum | 0 | Cause 1 de dano a uma criatura. |
 | 1 | Baixar Mais RAM | Magia comum | 2 | Compre 1 carta. Coloque um Script Pronto na sua mão e embaralhe 2 no seu baralho. |
 | 1 | Sobrecarga | Magia comum | 3 | Cause 6 de dano a um inimigo. |
-| 1 | Firewall | Magia de campo | 1 | Por 3 turnos: a primeira criatura que atacar você em cada turno causa 2 de dano a menos. |
+| 1 | Goblin do Marketing | Criatura | 2 | 2/3. Ao entrar: coloque um Script Pronto na sua mão. |
 | 1 | Robô Aspirador | Criatura | 1 | 2/2 |
 | 2 | Drone de Café | Criatura | 2 | 2/3. Ao jogar uma magia, recebe +1 de ataque neste turno. |
 | 1 | Suporte Técnico | Criatura | 3 | 3/4. Ao entrar: sua próxima magia neste turno custa 2 a menos. |
@@ -262,6 +264,7 @@ Um gênio de pijama que veio de outro mundo por engano. **Transforma várias mag
 - **Spam:** magias de custo 0 e 1 em sequência.
 - **Bots:** lacaios que crescem ou agem a cada magia.
 - **Malware:** maldições e magias de campo que desgastam o inimigo.
+- **Nuvem:** embaralha Scripts Prontos no próprio baralho e ganha com cada um que joga.
 
 ---
 
@@ -622,10 +625,16 @@ Para as recompensas funcionarem, foi preciso criar cartas e passivas que não es
 | Ligeiros | Caubói Perdido | Criatura | 4 | 4/3. Investida. Atropelar. |
 | Ligeiros | Café Duplo | Magia comum | 2 | Uma criatura sua recebe +1 de ataque neste turno e um ataque extra. |
 | Ligeiros | Bandeirada | Magia de campo | 2 | Por 3 turnos: suas criaturas com Investida ou Esquivo têm +1 de ataque. |
+| Equipados | Cavaleiro Colecionador | Criatura | 2 | 2/2. Quando recebe um equipamento, ganha +1/+1. |
+| Equipados | Panela na Cabeça | Equipamento | 1 | +0/+1. Bloqueia o primeiro dano que a criatura sofrer. |
+| Equipados | Asa de Papelão | Equipamento | 2 | +1/+1. Esquivo. |
+| Equipados | Anão da Feira | Criatura | 3 | 2/2. Ao entrar: coloque uma Panela na Cabeça na sua mão. |
+| Equipados | Armadura Emprestada | Criatura | 4 | 2/4. Ao entrar: equipa de graça um equipamento do seu baralho. |
+| Equipados | Achados e Perdidos | Magia comum | 1 | Devolva à sua mão o último equipamento do seu descarte. Compre 1 carta. |
 | Neutra | Aventureiro Aposentado | Criatura | 3 | 3/4. Na primeira vez que sofrer dano, compre 1 carta. |
 | Neutra | Mochileira | Criatura | 2 | 1/3. Ao entrar: compre 1 carta. |
 | Neutra | Poção Genérica | Magia comum | 1 | Recupere 5 de vida. |
-| Neutra | Irmão Gêmeo do Mal | Magia comum | 2 | Invoque uma cópia 1/1 de uma criatura sua, com as mesmas habilidades. |
+| Neutra | Irmão Gêmeo do Mal | Magia comum | 1 | Invoque uma cópia 2/2 de uma criatura sua, com as mesmas habilidades. |
 | Neutra | Bardo de Uma Música Só | Criatura | 3 | 2/3. Ao entrar: suas outras criaturas recebem +1 de ataque neste turno. |
 | Neutra | Herói Atropelado | Criatura | 4 | 3/3. Ao entrar: recebe +1/+1 para cada criatura inimiga. |
 | Neutra | Taverneira de Vassoura | Criatura | 4 | 3/3. Ao entrar: devolva à mão a criatura inimiga com mais ataque. |
@@ -639,9 +648,15 @@ Para as recompensas funcionarem, foi preciso criar cartas e passivas que não es
 | Taxa de Rescisão | Caçador | Na primeira vez em cada turno que uma criatura sua morre, cause 1 de dano ao herói inimigo. |
 | Treinamento Pesado | Caçador | Criaturas com Tributo entram com +1/+1. |
 | Frete Expresso | Caçador | Suas criaturas com Investida ou Esquivo têm +1 de ataque. |
+| Cobrindo Folga | Caçador | Uma vez por luta, quando sua última criatura em campo morrer, invoque dois Substitutos 1/1. |
+| Fila de Espera | Caçador | Quando sua terceira criatura morrer em cada luta, compre 2 cartas. |
+| Kit de Boas-Vindas | Caçador | A primeira criatura que você equipar em cada luta recebe +1/+1 a mais. |
 | Colete Reforçado | Geral | Comece cada luta com 5 de vida a mais. |
 | Mochila Grande | Geral | Comece cada luta com 1 carta a mais. |
 | Café da Guilda | Geral | No primeiro turno de cada luta, tenha 1 de mana a mais. |
+| Capacete de Obra | Geral | O primeiro dano que seu herói sofrer em cada luta é anulado. |
+| Kit de Emergência | Geral | Uma vez por luta, ao ficar com 8 de vida ou menos, recupere 4. |
+| Cupom de Primeira Compra | Geral | Sua primeira carta de custo 4 ou mais em cada luta custa 1 a menos. |
 
 ## Recompensas: Shinobi [S42]
 
@@ -659,9 +674,15 @@ Para as recompensas funcionarem, foi preciso criar cartas e passivas que não es
 | Forja | Samurai de Cosplay | Criatura | 4 | 2/4. Em campo: sua arma tem +2 de ataque. |
 | Sombras | Gato das Sombras | Criatura | 2 | 1/2. Esquivo. Ao entrar: ganhe 1 Fumaça. |
 | Sombras | Assassina de Agenda Cheia | Criatura | 3 | 3/3. Ao entrar: para cada Fumaça sua, cause 1 de dano a um inimigo aleatório. |
-| Sombras | Sumiço Dramático | Magia comum | 2 | Gaste toda a sua Fumaça. Cause 2 de dano ao herói inimigo para cada carga. |
+| Sombras | Sumiço Dramático | Magia comum | 2 | Ganhe 1 Fumaça e gaste toda a sua Fumaça. Cause 3 de dano ao herói inimigo para cada carga. |
 | Sombras | Máquina de Fumaça | Magia de campo | 2 | Por 3 turnos: no início do seu turno, ganhe 1 Fumaça. |
 | Sombras | Adaga Discreta | Arma | 3 | 3 de ataque, 2 de durabilidade. Esquivo. |
+| Arremesso | Bumerangue Duvidoso | Magia comum | 1 | Arremesso em uma criatura. |
+| Arremesso | Acertou, Ganhou | Magia comum | 2 | Arremesso em uma criatura. Se ela morrer, compre 2 cartas. |
+| Arremesso | Jogar a Arma Fora | Magia comum | 2 | Quebre sua arma. Cause o ataque dela +2 a uma criatura inimiga. O dano que sobrar atinge o herói inimigo. |
+| Arremesso | Colecionadora de Kunais | Criatura | 2 | 2/3. Uma vez por turno, quando sua arma quebrar, equipe uma Kunai 1/1. |
+| Arremesso | Malabarista de Facas | Criatura | 3 | 3/3. Quando você faz um Arremesso, cause 1 de dano a um inimigo aleatório. |
+| Arremesso | Caixa de Kunais | Magia de campo | 2 | Por 3 turnos: no início do seu turno, arremesse uma Kunai em um inimigo aleatório. Ela causa 1 de dano e não gasta sua arma. |
 
 | Passiva | Texto |
 |---|---|
@@ -669,6 +690,9 @@ Para as recompensas funcionarem, foi preciso criar cartas e passivas que não es
 | Kunai Premium | Sua Kunai entra com +1 de ataque e +1 de durabilidade. |
 | Entrada Triunfal | Comece cada luta com 2 de Fumaça. |
 | Juramento do Clã | Na primeira vez em cada turno que uma criatura sua morre, sua arma recebe +1 de ataque. |
+| Cinto Cheio | Na primeira vez que sua arma quebrar em cada luta, equipe uma Kunai 2/2. |
+| Meditação Guiada | Em cada luta, o primeiro ataque do seu herói a uma criatura não recebe dano de volta. |
+| Mira de Fliperama | Seus arremessos causam +1 de dano. |
 
 ## Recompensas: Hacker [S43]
 
@@ -688,7 +712,14 @@ Para as recompensas funcionarem, foi preciso criar cartas e passivas que não es
 | Malware | Sequestro de Dados | Equipamento | 2 | Maldição: o ataque da criatura passa a ser 0. |
 | Malware | Tela Azul | Magia comum | 4 | Destrua uma criatura inimiga. |
 | Malware | Mineração Escondida | Magia de campo | 3 | Por 3 turnos: no início do seu turno, cause 1 de dano a todos os inimigos. |
+| Malware | Firewall | Magia de campo | 1 | Por 3 turnos: a primeira criatura inimiga que atacar em cada turno sofre 2 de dano. Se atacar você, causa 2 a menos. |
 | Malware | Príncipe Golpista | Criatura | 3 | 3/4. Ao entrar: cause 2 de dano ao herói inimigo e recupere 2 de vida. |
+| Nuvem | Torrent Suspeito | Magia comum | 1 | Embaralhe 3 Scripts Prontos no seu baralho. Compre 1 carta. |
+| Nuvem | Sincronizando 99% | Magia comum | 1 | Coloque na sua mão até 2 Scripts Prontos do seu baralho. |
+| Nuvem | Programadora Sonâmbula | Criatura | 3 | 2/4. Seus Scripts Prontos causam +1 de dano. |
+| Nuvem | Nuvenzinha Carregada | Criatura | 3 | 2/4. Uma vez por turno, ao jogar um Script Pronto, compre 1 carta. |
+| Nuvem | Zip Bomba | Magia comum | 3 | Cause 1 de dano a um inimigo aleatório para cada Script Pronto que você jogou nesta luta, até 8. |
+| Nuvem | Dragão de Dados | Criatura | 5 | 4/4. Ao entrar: recebe +1/+1 para cada 2 Scripts Prontos que você jogou nesta luta, até +4/+4. |
 
 | Passiva | Texto |
 |---|---|
@@ -696,6 +727,9 @@ Para as recompensas funcionarem, foi preciso criar cartas e passivas que não es
 | Modo Madrugada | Sua terceira magia em cada turno custa 2 a menos. |
 | Backup na Nuvem | Comece cada luta com um Script Pronto a mais na mão. |
 | Antivírus Vencido | A primeira criatura que atacar você em cada turno causa 1 de dano a menos. |
+| Captcha | A primeira criatura que o inimigo jogar em cada luta perde o primeiro ataque. |
+| Assinatura Premium | Sua primeira magia de custo 4 ou mais em cada luta custa 2 a menos. |
+| Nuvem Ilimitada | Comece cada luta com 3 Scripts Prontos a mais no baralho. |
 
 ## Cartas de compra (rodada 7)
 

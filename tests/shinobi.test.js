@@ -128,8 +128,11 @@ test('Fumaça anula um dano inteiro, até 3 cargas', () => {
   assert.equal(p.hp, p.maxHp);
   assert.equal(p.smoke, 2);
   B.playCard(b, 'player', h[1]);
-  assert.equal(b.sides.enemy.hp, b.sides.enemy.maxHp - 4);
+  assert.equal(b.sides.enemy.hp, b.sides.enemy.maxHp - 9, 'Sumiço: 2 cargas + 1 que ele ganha, 3 de dano cada');
   assert.equal(p.smoke, 0);
+  const x = setup({ hand: ['sumico'] });
+  B.playCard(x.b, 'player', x.h[0]);
+  assert.equal(x.b.sides.enemy.hp, x.b.sides.enemy.maxHp - 3, 'sem Fumaça, ainda usa a que ganha');
 });
 
 test('Passo das Sombras exige 3 melhorias e uma arma, e dura só o turno', () => {

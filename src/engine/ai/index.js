@@ -67,6 +67,8 @@ const USOS = {
   ram: x => x.se(x.compra), abas: x => x.se(x.compra), wifi: x => x.se(x.compra && x.side.hand.length <= 3), manual: x => x.se(x.compra), bola_cristal: x => x.se(x.compra && !x.side.field),
   seguro: x => x.se(!x.side.field), bandeirada: x => x.se(!x.side.field && x.side.board.some(c => hasKw(x.b, c, 'Investida') || hasKw(x.b, c, 'Esquivo'))), firewall: x => x.se(!x.side.field), newsletter: x => x.se(!x.side.field), maquina_fumaca: x => x.se(!x.side.field),
   pirata: x => x.se(x.side.hand.length <= 6), sumico: x => x.se(true), bomba_fumaca: x => x.se(true),
+  bumerangue: x => x.um(x.mata(1)), acertou: x => x.um(x.mata(1)), jogar_fora: x => x.um(x.mata(3)), caixa_kunais: x => x.se(!x.side.field),
+  achados: x => x.se(x.compra), torrent: x => x.se(x.compra), sincronizar: x => x.se(x.side.hand.length <= 5), zip: x => x.se(x.side.scripts >= 2),
   botao: x => x.se(x.soma(x.foes) - x.soma(x.side.board) >= 5), voltar_tempo: x => x.se(x.foes.length - x.side.board.length >= 2),
   cheat: x => x.se(x.side.hand.some(c => { const n = getCost(x.b, x.s, c); return n > x.side.mana && n <= x.side.mana + 3; })),
 };

@@ -4,7 +4,7 @@ import { PASSIVES } from '../../data/passives/index.js';
 import { resolveDeaths } from './deaths.js';
 import { attach, autoSlot, clearField, countForPower, ctx, damageHero, enter, foeAttacked, guard, heroHit, joined, revenge, soak } from './effects.js';
 import { emit } from './events.js';
-import { attackTargets, canAttack, combatDamage, def, find, getAtk, getCost, hasKw, isToken, openSlots, other, validTargets, whyNotPlay, whyNotPower } from './queries.js';
+import { attackTargets, canAttack, combatDamage, couponFor, def, find, getAtk, getCost, hasKw, isToken, openSlots, other, validTargets, whyNotPlay, whyNotPower } from './queries.js';
 import { pick } from '../rng.js';
 import { newCreature } from './state.js';
 import { endTurn } from './turns.js';
@@ -32,8 +32,10 @@ export function playCard(b, s, uid, { tributes = [], targets = [], slot } = {}) 
   }
 
   side.mana -= getCost(b, s, card);
+  for (const id of side.passives) if (couponFor(side, id, d)) side.once[id] = true;
   side.hand = side.hand.filter(c => c !== card);
   side.cardsPlayed++;
+  if (card.id === 'script') side.scripts++;
   if (isCreature) side.discount = 0;
   else if (d.type !== 'arma') { side.spellDiscount = 0; menos = side.hex; side.hex = 0; side.spellsPlayed++; countForPower(b, s, 'magia'); }
   emit(b, 'play', { side: s, id: card.id, targets }, `${side.name}: ${d.name}.`);

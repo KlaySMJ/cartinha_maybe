@@ -183,7 +183,7 @@ test('neutras: dez no total, cada uma com desenho, e as novas fazem o que dizem'
   };
   const criaturaCrua = uid => ({ uid, id: 'cavaleiro', owner: 'enemy', atk: 2, hp: 3, maxHp: 3, kw: [], tempAtk: 0, tempKw: [], attacks: 0, sick: false, equip: null });
   let x = luta('isekai', 2); B.playCard(x.b, 'player', 900); assert.deepEqual([x.p.board[0].atk, x.p.board[0].hp], [5, 5]);
-  x = luta('gemeo'); x.p.hand.push({ uid: 901, id: 'necromante' }); B.playCard(x.b, 'player', 901); B.playCard(x.b, 'player', 900, { targets: [901] }); assert.deepEqual(x.p.board.map(c => [c.id, c.atk, c.hp]), [['necromante', 2, 4], ['necromante', 1, 1]]);
+  x = luta('gemeo'); x.p.hand.push({ uid: 901, id: 'necromante' }); B.playCard(x.b, 'player', 901); B.playCard(x.b, 'player', 900, { targets: [901] }); assert.deepEqual(x.p.board.map(c => [c.id, c.atk, c.hp]), [['necromante', 2, 4], ['necromante', 2, 2]]);
   x = luta('estatua_viva'); B.playCard(x.b, 'player', 900); assert.equal(x.p.board[0].block, true); assert.equal(CARDS.estatua_viva.hp, x.p.board[0].hp);
   x = luta('taverneira', 2); x.e.board[1].atk = 4; B.playCard(x.b, 'player', 900); assert.deepEqual([x.e.board.map(c => c.uid), x.e.hand.map(c => c.uid)], [[910], [911]]);
   x = luta('fogueira'); x.p.hp = 5; B.playCard(x.b, 'player', 900); B.endTurn(x.b); x.p.hp = 5; if (x.b.active === 'enemy') B.endTurn(x.b); assert.equal(x.p.hp, 7);

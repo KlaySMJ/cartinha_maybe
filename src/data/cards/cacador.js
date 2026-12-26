@@ -37,4 +37,11 @@ export const cacador = {
   vale: magia('Vale-Refeição', '🍱', 1, 'Destrua uma criatura sua. Compre 2 cartas.', { arch: 'descartaveis', target: ['aliada'], fine: 'Não aceito em tavernas, cavernas e em lugar nenhum.', play: g => { g.destroy(g.targets[0]); g.draw(2); } }),
   olheiro: criatura('Olheiro de Talentos', '🔭', 3, 2, 4, { arch: 'brutamontes', text: 'Uma vez por turno, ao pagar um Tributo, compre 1 carta.', fine: 'Vê potencial em todo mundo. Principalmente nos outros.', onTribute: g => { if (g.once()) g.draw(1); } }),
   carteiro: criatura('Carteiro Veloz', '📬', 2, 2, 2, { arch: 'ligeiros', kw: ['Esquivo'], text: 'Ao causar dano ao herói inimigo, compre 1 carta.', fine: 'Só para se o cachorro for maior que ele.', onHeroHit: g => g.draw(1) }),
+  // Equipados: poucas criaturas, bem armadas
+  colecionador: criatura('Cavaleiro Colecionador', '🏅', 2, 2, 2, { arch: 'equipados', text: 'Quando recebe um equipamento, ganha +1/+1.', fine: 'Guarda tudo na embalagem original. Inclusive a espada.', onEquipped: g => g.buff(g.self, 1, 1) }),
+  panela: equipamento('Panela na Cabeça', '🍲', 1, '+0/+1. Bloqueia o primeiro dano que a criatura sofrer.', { arch: 'equipados', atk: 0, hp: 1, fine: 'Protege contra goblins e contra a fome.', onAttach: g => { const c = g.mine().find(x => x.uid === g.self); if (c) c.block = true; } }),
+  asa: equipamento('Asa de Papelão', '🪽', 2, '+1/+1.', { arch: 'equipados', atk: 1, hp: 1, kw: ['Esquivo'], fine: 'Não testar em torres com mais de dois andares.' }),
+  anao: criatura('Anão da Feira', '🧔', 3, 2, 2, { arch: 'equipados', text: 'Ao entrar: coloque uma Panela na Cabeça na sua mão.', fine: 'Três por dez. Duas por dez. Tá, leva por cinco.', onEnter: g => g.give('panela') }),
+  emprestada: criatura('Armadura Emprestada', '🥼', 4, 2, 4, { arch: 'equipados', text: 'Ao entrar: equipa de graça um equipamento do seu baralho.', fine: 'Devolver lavada até segunda-feira.', onEnter: g => g.equipFromDeck(g.self) }),
+  achados: magia('Achados e Perdidos', '📦', 1, 'Devolva à sua mão o último equipamento do seu descarte. Compre 1 carta.', { arch: 'equipados', fine: 'Tem três guarda-chuvas e uma espada lendária.', play: g => { g.recoverEquip(); g.draw(1); } }),
 };

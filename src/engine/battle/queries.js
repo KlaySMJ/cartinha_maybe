@@ -33,6 +33,8 @@ export function getAtk(b, c) {
   for (const id of side.passives) a += PASSIVES[id].atkBonus?.(has) || 0;
   return Math.max(0, a);
 }
+// Desconto que vale uma vez por luta, na primeira carta com o custo impresso mínimo.
+export const couponFor = (side, id, d) => { const q = PASSIVES[id].coupon; return !!q && !side.once[id] && d.cost >= q.min && (!q.magia || !['criatura', 'arma'].includes(d.type)); };
 export function getCost(b, s, card) {
   const side = b.sides[s], d = def(card);
   let cost = d.cost;
@@ -41,6 +43,7 @@ export function getCost(b, s, card) {
     cost -= side.spellDiscount + (d.type === 'arma' ? 0 : side.hex);
     for (const src of [...side.board.map(def), ...side.passives.map(id => PASSIVES[id])]) cost -= src.spellSaving?.(side) || 0;
   }
+  for (const id of side.passives) if (couponFor(side, id, d)) cost -= PASSIVES[id].coupon.menos;
   const foeField = b.sides[other(s)].field;
   if (foeField && def(foeField).toll && side.cardsPlayed === 0) cost += def(foeField).toll;
   return Math.max(0, cost);
@@ -65,6 +68,8 @@ export function whyNotPlay(b, s, uid) {
     if (d.needsSpace && side.board.length >= SLOTS) return 'Sua mesa está cheia.';
     if (d.needsSmoke && !side.smoke) return 'Você não tem Fumaça.';
     if (d.needsFoeHand && !b.sides[other(s)].hand.length) return 'O inimigo está sem cartas na mão.';
+    if (d.needsDeck && !side.deck.some(c => c.id === d.needsDeck)) return `Não há ${def({ id: d.needsDeck }).name} no seu baralho.`;
+    if (d.needsScripts && !side.scripts) return 'Você ainda não jogou um Script Pronto nesta luta.';
     if (d.needsDead && !side.lastDead) return 'Nenhuma criatura morreu ainda.';
   }
   return '';

@@ -113,7 +113,7 @@ test('toda criatura que o Caldeirão acha e toda magia sorteada funcionam nas m�
     for (let i = 0; i < 4 && !x.b.winner; i++) { B.endTurn(x.b); if (!x.b.winner && x.b.active === 'enemy') enemyTurn(x.b); }
   }
   for (const id of FEITICOS) for (const cls of ['cacador', 'shinobi', 'hacker']) {
-    const x = setup({ enemy: 'feiticeira', cls, hand: [id], mine: ['cavaleiro', 'orc'], foes: ['caldeirao'] }); x.p.smoke = 1; x.p.lastDead = -1; x.e.hand = [{ uid: 990, id: 'coruja' }];
+    const x = setup({ enemy: 'feiticeira', cls, hand: [id], mine: ['cavaleiro', 'orc'], foes: ['caldeirao'] }); x.p.smoke = 1; x.p.lastDead = -1; x.p.scripts = 3; x.p.deck.push({ uid: 992, id: 'script' }); x.e.hand = [{ uid: 990, id: 'coruja' }];
     play(x, 0, { targets: (CARDS[id].target || []).map(t => B.validTargets(x.b, 'player', t)[0]) }); x.e.hp = x.p.hp = 60;
     for (let i = 0; i < 6 && !x.b.winner; i++) if (x.b.active === 'enemy') enemyTurn(x.b); else B.endTurn(x.b);
   }
@@ -121,10 +121,10 @@ test('toda criatura que o Caldeirão acha e toda magia sorteada funcionam nas m�
   const usadas = new Set();
   for (const id of FEITICOS) for (let seed = 1; seed < 9; seed++) {
     const x = setup({ enemy: 'feiticeira', seed, mine: [['orc'], ['cavaleiro', 'orc', 'orc'], []][seed % 3], foes: seed % 2 ? ['vassoura', 'gato_discorda'] : ['caldeirao'] }); x.p.hp = 60; x.e.passives = []; x.p.hand = [{ uid: 991, id: 'orc' }]; B.endTurn(x.b);
-    x.e.hp = 9; x.e.mana = [7, 20][seed % 2]; x.e.smoke = 1; x.e.lastDead = -1; x.e.hand = [{ uid: 900, id }]; enemyTurn(x.b); if (!x.e.hand.some(c => c.uid === 900)) usadas.add(id);
+    x.e.hp = 9; x.e.mana = [7, 20][seed % 2]; x.e.smoke = 1; x.e.lastDead = -1; x.e.scripts = 3; x.e.deck.push({ uid: 993, id: 'script' }); x.e.hand = [{ uid: 900, id }]; enemyTurn(x.b); if (!x.e.hand.some(c => c.uid === 900)) usadas.add(id);
   }
-  // estas três só saem na hora certa: matar algo de 1 de vida, ter Esquivo em campo e ter carta cara na mão
+  // estas só saem na hora certa: matar algo de 1 de vida, ter Esquivo em campo e ter carta cara na mão
   const sai = (id, o, mao = []) => { const x = setup({ enemy: 'feiticeira', ...o }); x.e.passives = []; B.endTurn(x.b); x.e.mana = 2; x.e.hand = [{ uid: 900, id }, ...mao]; enemyTurn(x.b); if (!x.e.hand.some(c => c.uid === 900)) usadas.add(id); };
-  sai('script', { mine: ['substituto'] }); sai('bandeirada', { foes: ['coruja'], mine: ['orc'] }); sai('cheat', {}, [{ uid: 901, id: 'golem_rascunho' }]);
+  sai('script', { mine: ['substituto'] }); sai('bumerangue', { mine: ['substituto'] }); sai('acertou', { mine: ['substituto'] }); sai('bandeirada', { foes: ['coruja'], mine: ['orc'] }); sai('cheat', {}, [{ uid: 901, id: 'golem_rascunho' }]);
   assert.deepEqual(FEITICOS.filter(id => !usadas.has(id)), []);
 });

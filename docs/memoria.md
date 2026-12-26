@@ -44,7 +44,8 @@ São 10 rodadas planejadas e **7 prontas**. A run hoje termina ao vencer a rodad
 | 6 | Medusa de Ressaca, Flautista Desafinado, Cavaleiro sem Cabeça (estressado) |
 | 7 | Paladino Vaidoso, Feiticeira Indecisa, Arqueira Míope |
 
-- Depois das rodadas 2 e 5: passiva nova. Na 5, pelo menos uma das 3 opções é de boss, e há a loja: 3 moedas e 3 opções sorteadas entre 7 (`src/engine/run/shop.js`).
+- Depois das rodadas 2 e 5: passiva nova. Na 5, pelo menos uma das 3 opções é de boss, 
+- Loja com 3 opções sorteadas entre 7 (`src/engine/run/shop.js`): 2 moedas depois da rodada 3, 3 depois da 5 e 4 depois da 9. A da 9 já está no código e passa a aparecer quando a run chegar lá.
 - Depois das rodadas 3 e 6: carta especial.
 - Compêndio de cartas no menu. A aba das inimigas só aparece com `DEBUG` ligado.
 - Botão "Testar luta" no menu, também só com `DEBUG`. **Desligar em `src/data/config.js` na versão final.**
@@ -63,7 +64,6 @@ São 10 rodadas planejadas e **7 prontas**. A run hoje termina ao vencer a rodad
 
 **Ainda não aprovado, não faça sem perguntar**
 - Baralhos iniciais desbloqueáveis por conquistas (proposta em `docs/plano.md`).
-- Uma segunda loja, menor, depois da rodada 3.
 - Boss próprio do Hacker na rodada 5. O dono quer um, mas nenhuma ideia agradou. Por enquanto o Hacker enfrenta o Silverpawn.
 - Apertar as rodadas 1 a 5.
 - Inimigos das rodadas 8 e 9 e o boss da 10 (o Dragão Credor é a ideia antiga).
