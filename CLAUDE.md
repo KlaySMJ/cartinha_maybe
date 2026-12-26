@@ -129,10 +129,11 @@ K manda uma carta por vez, com o que muda. O que ele não citar fica como está.
 
 `docs/redesign/GUILD_FOR_HIRE_GPT_ASSET_BRIEF.md` foi atualizado até a rodada 7: 305 imagens novas (números 316 a 620), 26 prompts refeitos, 19 itens cancelados e 8 suspensos (Heroína da Lenda e Dragão Credor). O número de cada item não muda. A ordem dos lotes está na seção 12.
 - **Escolhas nossas, para K avaliar:** nomes dos lugares novos, visual detalhado das criaturas que só tinham busto, sala da guilda e as três expressões da atendente.
-- **Caçador, a pedido de K (26/12):** visual novo, baixinho e largo, com bigodão, chapéu enorme, casaco arrastando no chão e rede maior que ele. Os prompts 002 e 005 a 007 já mudaram. O jogo usa a arte antiga até a nova ficar pronta.
+- **Caçador, a pedido de K (26/12):** visual novo, baixinho e largo, com bigodão, chapéu enorme, casaco arrastando no chão e rede maior que ele. Os prompts 002 e 005 a 007 já mudaram.
 - **Entregadora Fantasma, a pedido de K (26/12):** K gosta do desenho atual do jogo. O prompt só melhora o acabamento e usa `docs/redesign/arte-original/entregadora_original.png` como referência.
 - **Palco do Silverpawn, a pedido de K (26/12):** o prompt parte do cenário atual do jogo e só melhora o acabamento. Referência: `docs/redesign/arte-original/palco_original.png`.
 - **Silverpawn (26/12):** mesmo caso: o prompt parte do desenho atual do jogo. Referência: `docs/redesign/arte-original/silverpawn_original.png`.
+- **Artes de K no jogo (26/12):** Caçador novo, Shinobi (a versão sem biombo), Hacker, atendente da loja e Entregadora Fantasma. Heróis em `HER` e criaturas de corpo inteiro em `NOVAS`, os dois em `main.js`. Para pôr outra criatura: salvar o `.webp` em `src/ui/arte`, importar e acrescentar em `NOVAS`; ela sai do pedestal sozinha. Originais em `docs/redesign/arte-original`.
 - **Falta no brief:** as 18 cartas dos grupos Arremesso, Equipados e Nuvem e as 12 passivas novas.
 - Carta, chefe, passiva ou cenário novo também precisa entrar no brief.
 

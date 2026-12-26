@@ -5399,6 +5399,9 @@
   // src/ui/arte/spr_estagiario.webp
   var spr_estagiario_default = "dist/arte/spr_estagiario.webp";
 
+  // src/ui/arte/spr_entregadora.webp
+  var spr_entregadora_default = "dist/arte/spr_entregadora.webp";
+
   // src/ui/art/fundos.js
   var o = (w = 3) => `stroke="#4a2a44" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"`;
   var pilha = (x, base2, n, s) => Array.from({ length: n }, (_, i) => {
@@ -5421,6 +5424,15 @@ ${pilha(2, 167, 8, 0)}${pilha(206, 167, 9, 3)}
 
   // src/ui/arte/her_cacador_neutro.webp
   var her_cacador_neutro_default = "dist/arte/her_cacador_neutro.webp";
+
+  // src/ui/arte/her_shinobi_neutro.webp
+  var her_shinobi_neutro_default = "dist/arte/her_shinobi_neutro.webp";
+
+  // src/ui/arte/her_hacker_neutro.webp
+  var her_hacker_neutro_default = "dist/arte/her_hacker_neutro.webp";
+
+  // src/ui/arte/npc_atendente.webp
+  var npc_atendente_default = "dist/arte/npc_atendente.webp";
 
   // src/ui/arte/che_ratos.webp
   var che_ratos_default = "dist/arte/che_ratos.webp";
@@ -6050,6 +6062,7 @@ ${pilha(2, 167, 8, 0)}${pilha(206, 167, 9, 3)}
   };
 
   // src/ui/main.js
+  var HER = { cacador: her_cacador_neutro_default, shinobi: her_shinobi_neutro_default, hacker: her_hacker_neutro_default };
   var $ = (s) => document.querySelector(s);
   var calma = matchMedia("(prefers-reduced-motion:reduce)").matches;
   var st = $("#stage");
@@ -6059,7 +6072,8 @@ ${pilha(2, 167, 8, 0)}${pilha(206, 167, 9, 3)}
   var pele = (k) => b?.enemyId === "alfa" && T_.hidden && CHADS.has(k + "_chad") ? k + "_chad" : k;
   var img = (k, c = 1, at = "") => `<img src="${uri[pele(k)][c]}" alt="" draggable="false" ${at}>`;
   var FGOB = "data:image/svg+xml," + encodeURIComponent(FUNDO_ESTAGIARIO);
-  var quadro = (k) => k === "estagiario" ? `<div class="quadro"><img src="${FGOB}" alt="" draggable="false"><img class="gob" src="${spr_estagiario_default}" alt="" draggable="false"></div>` : `<div class="quadro">${img(k, 0)}${img(k)}</div>`;
+  var NOVAS = { estagiario: spr_estagiario_default, entregadora: spr_entregadora_default };
+  var quadro = (k) => k === "estagiario" ? `<div class="quadro"><img src="${FGOB}" alt="" draggable="false"><img class="gob" src="${spr_estagiario_default}" alt="" draggable="false"></div>` : `<div class="quadro">${img(k, 0)}${NOVAS[k] ? `<img class="nova" src="${NOVAS[k]}" alt="" draggable="false">` : img(k)}</div>`;
   var us = (i) => `<svg width="100%" height="100%"><use href="#s-${i}"/></svg>`;
   var esp = (ms) => new Promise((r2) => setTimeout(r2, calma ? ms * 0.4 : ms));
   var an = (el, k, o3) => el ? el.animate(k, { fill: "none", ...o3, duration: calma ? 1 : o3.duration }).finished.catch(() => {
@@ -6173,9 +6187,9 @@ ${pilha(2, 167, 8, 0)}${pilha(206, 167, 9, 3)}
   };
   function criaU(c) {
     const e2 = document.createElement("div"), id = c.id, l = c.owner;
-    e2.className = `uni ${l === "player" ? "aliada" : "rival"} ${id === "estagiario" ? "" : "recorte"}`;
+    e2.className = `uni ${l === "player" ? "aliada" : "rival"} ${NOVAS[id] ? "nova-" + id : "recorte"}`;
     e2.style.cssText = `left:${XS[l][c.slot]}px;top:${YS[l]}px;--d:-${c.uid * 0.7 % 2.6}s`;
-    e2.innerHTML = `<div class="sombra"></div><div class="fig">${id === "estagiario" ? `<img src="${spr_estagiario_default}" alt="" draggable="false">` : `<div class="pau"></div>${img(id)}`}</div><button class="alvo" aria-label="${CARDS[id].name}"></button><div class="et at">${us("losango")}<div class="num"></div></div><div class="et vi">${us("cera")}<div class="num"></div></div><div class="espera">${us("ampulheta")}</div><div class="selo" hidden></div>${CARDS[id].offer ? '<button class="ofer">Oferenda</button>' : ""}`;
+    e2.innerHTML = `<div class="sombra"></div><div class="fig">${NOVAS[id] ? `<img src="${NOVAS[id]}" alt="" draggable="false">` : `<div class="pau"></div>${img(id)}`}</div><button class="alvo" aria-label="${CARDS[id].name}"></button><div class="et at">${us("losango")}<div class="num"></div></div><div class="et vi">${us("cera")}<div class="num"></div></div><div class="espera">${us("ampulheta")}</div><div class="selo" hidden></div>${CARDS[id].offer ? '<button class="ofer">Oferenda</button>' : ""}`;
     const o3 = { el: e2, uid: c.uid, id, l, slot: c.slot, eq: null }, B = e2.querySelector(".alvo"), v = () => find(V, c.uid);
     B.addEventListener("pointerdown", (ev) => {
       if (!ev.button && !sel && l === "player" && !busy) {
@@ -7223,7 +7237,7 @@ ${pilha(2, 167, 8, 0)}${pilha(206, 167, 9, 3)}
     $("#rival").classList.toggle("inteiro", id === "ratos");
     $("#rival").setAttribute("aria-label", E.name);
     $("#eu .plaq").textContent = CLASSES[run.cls].name;
-    $("#eu .figh").innerHTML = run.cls === "cacador" ? `<div class="corte"><img src="${her_cacador_neutro_default}" alt="" draggable="false"></div>` : img("heroi_" + run.cls);
+    $("#eu .figh").innerHTML = `<img src="${HER[run.cls]}" alt="" draggable="false">`;
     $("#poder .ic").innerHTML = ICP[run.cls];
     carregado = false;
     $("#poder").classList.remove("tchan");
@@ -7324,7 +7338,7 @@ ${pilha(2, 167, 8, 0)}${pilha(206, 167, 9, 3)}
   var VB = 'viewBox="-960 -540 3840 2160"';
   var paisagem = (k) => k === "porao" ? `<svg ${VB}>${cena(k, cen_ratos_default)}</svg>` : `<img src="${lugares[k] ??= URL.createObjectURL(new Blob([`<svg xmlns="http://www.w3.org/2000/svg" width="3840" height="2160" ${VB}>${cena(k)}</svg>`], { type: "image/svg+xml" }))}" alt="" draggable="false">`;
   var fundo = (k) => `<div class="fundo">${paisagem(k)}</div>`;
-  var quem = () => run.cls === "cacador" ? `<img src="${her_cacador_neutro_default}" alt="Caçador" class="heroi" style="position:absolute;left:210px;top:150px;height:820px">` : `<div class="pau" style="left:230px;top:905px;width:560px"></div>${img("heroi_" + run.cls, 1, 'style="position:absolute;left:200px;top:300px;width:620px"')}`;
+  var quem = () => `<img src="${HER[run.cls]}" alt="${CLASSES[run.cls].name}" class="heroi" style="position:absolute;left:210px;top:150px;height:820px">`;
   var PASSO = 640 / Math.max(1, LAST_ROUND - 1);
   var passos = () => {
     const r2 = run.round - 1, g2 = LAST_ROUND > 5 ? 0.8 : 1;
@@ -7336,12 +7350,12 @@ ${pilha(2, 167, 8, 0)}${pilha(206, 167, 9, 3)}
   var TELA = {
     menu: () => {
       const s = salvaRun();
-      return `${fundo("guilda")}${img("entregadora", 1, 'style="position:absolute;left:850px;top:160px;width:300px"')}<div class="pau" style="left:1570px;top:432px;width:290px"></div>${img("orc", 1, 'style="position:absolute;left:1560px;top:134px;width:310px"')}<div class="chao" style="left:1190px;top:905px;width:330px;height:66px"></div><img class="heroi" src="${her_cacador_neutro_default}" alt="" style="left:1110px;top:130px;height:840px"><div class="chao" style="left:1540px;top:930px;width:300px;height:58px"></div><img class="heroi" src="${spr_estagiario_default}" alt="" style="animation-delay:-1.4s;left:1500px;top:575px;width:360px">
+      return `${fundo("guilda")}<img class="heroi" src="${spr_entregadora_default}" alt="" style="animation-delay:-.7s;left:745px;top:170px;width:290px"><div class="pau" style="left:1570px;top:432px;width:290px"></div>${img("orc", 1, 'style="position:absolute;left:1560px;top:134px;width:310px"')}<div class="chao" style="left:1190px;top:905px;width:330px;height:66px"></div><img class="heroi" src="${HER.cacador}" alt="" style="left:1070px;top:130px;height:840px"><div class="chao" style="left:1540px;top:930px;width:300px;height:58px"></div><img class="heroi" src="${spr_estagiario_default}" alt="" style="animation-delay:-1.4s;left:1500px;top:575px;width:360px">
 <div class="logo">Guild<br><span>for</span> Hire</div><div class="pend" style="top:570px">${s ? `<button class="btn gr" data-a="continua">Continuar</button>` : ""}<button class="btn ${s ? "sec" : "gr"}" data-a="nova">Nova run</button><button class="btn sec" data-a="regras">Como jogar</button><button class="btn sec" data-a="livro">Compêndio</button></div>${DEBUG ? '<button class="btn sec men" data-a="debug" style="left:1500px;top:24px">Testar luta (D)</button>' : ""}`;
     },
     heroi: () => {
       const h = CLASSES[cls], P = PASSIVES[h.passive];
-      return `${fundo("guilda")}<h1 style="left:0;right:0;top:32px;text-align:center">Quem aceita o serviço?</h1>${Object.keys(CLASSES).map((k, i) => `<button class="nicho ${k === cls ? "sim" : ""}" aria-pressed="${k === cls}" data-a="ver" data-v="${k}" style="left:${120 + i * 580}px;--c:${{ cacador: "#2f6b57", shinobi: "#b8433a", hacker: "#2a8796" }[k]}"><div class="quem">${k === "cacador" ? `<img src="${her_cacador_neutro_default}" alt="">` : `<div class="pau" style="left:42px;bottom:-14px;width:420px"></div>${img("heroi_" + k, 1, 'class="busto"')}`}</div><div class="plaq">${CLASSES[k].name}</div></button>`).join("")}
+      return `${fundo("guilda")}<h1 style="left:0;right:0;top:32px;text-align:center">Quem aceita o serviço?</h1>${Object.keys(CLASSES).map((k, i) => `<button class="nicho ${k === cls ? "sim" : ""}" aria-pressed="${k === cls}" data-a="ver" data-v="${k}" style="left:${120 + i * 580}px;--c:${{ cacador: "#2f6b57", shinobi: "#b8433a", hacker: "#2a8796" }[k]}"><div class="quem"><img src="${HER[k]}" alt=""></div><div class="plaq">${CLASSES[k].name}</div></button>`).join("")}
 <div class="info" style="left:120px;top:832px;width:400px"><b>${h.name}</b>${h.pitch}</div><div class="info" style="left:560px;top:832px;width:430px"><b>${P.name}</b>${P.text}</div><div class="info" style="left:1030px;top:832px;width:430px"><b>${h.power.name}</b>${h.power.text} Libera com ${h.power.req} ${h.power.reqText}.</div>
 <button class="btn" data-a="contrata" style="left:1520px;top:824px;width:280px">Contratar</button><button class="btn sec men" data-a="baralho" style="left:1520px;top:918px;width:280px">Ver baralho</button><button class="btn sec men" data-a="menu" style="left:1520px;top:996px;width:280px">Voltar</button>`;
     },
@@ -7365,7 +7379,7 @@ ${novo ? `<div class="chao" style="left:120px;top:950px;width:700px;height:90px"
         const o3 = SHOP[id], nao = whyNotShop(run, id);
         return `<button class="prod ${nao === "Esgotado" ? "foi" : ""}" data-a="prod" data-v="${id}" ${nao ? "disabled" : ""}><div class="viu">${quadro("loja_" + id)}</div><b>${o3.name}</b><span>${o3.text}</span><em aria-label="${o3.cost} ${o3.cost > 1 ? "moedas" : "moeda"}">${nao && nao !== "Esgotado" ? nao : moeda(o3.cost)}</em>${nao === "Esgotado" ? "<u>Esgotado</u>" : ""}</button>`;
       }).join("")}</div>
-<div class="balcao"></div><div class="vende">${img("loja_atendente")}</div><div class="fala">${falaLoja || FALAS.oi}</div><div class="sacola">${l.map((id) => mini(id, 0.42)).join("")}</div>
+<div class="balcao"></div><div class="vende"><img src="${npc_atendente_default}" alt="Atendente da guilda" draggable="false"></div><div class="fala">${falaLoja || FALAS.oi}</div><div class="sacola">${l.map((id) => mini(id, 0.42)).join("")}</div>
 <button class="btn" data-a="sai" style="left:645px;top:950px;translate:-50% 0;white-space:nowrap">Seguir viagem</button>${run.debug ? '<button class="btn sec men" data-a="outraLoja" style="left:70px;top:958px">Outra loja (teste)</button>' : ""}`;
     },
     especial: () => `${fundo("guilda")}<h1 style="left:0;right:0;top:60px;text-align:center">Escolha uma carta especial</h1><div class="especiais">${run.offer.map((id, i) => mini(id, 1.2, `data-a="especial" data-v="${i}"`)).join("")}</div><button class="btn sec men" data-a="baralho" style="left:960px;top:950px;translate:-50% 0">Ver baralho</button>`
