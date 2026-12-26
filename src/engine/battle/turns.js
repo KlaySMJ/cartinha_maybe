@@ -41,7 +41,7 @@ export function endTurn(b) {
   if (b.phase !== 'main' || b.winner) return;
   const s = b.active, side = b.sides[s];
   side.spellDiscount = 0; side.copyNext = false;
-  for (const x of ['player', 'enemy']) for (const c of b.sides[x].board) { c.tempAtk = 0; c.tempKw = []; c.noHero = false; if (x === s && c.stone && !--c.stone) c.sono = false; }
+  for (const x of ['player', 'enemy']) for (const c of b.sides[x].board) { c.tempAtk = 0; c.tempKw = []; c.noHero = false; if (x === s && c.stone && !--c.stone) c.sono = ''; }
   if (side.heroStone) side.heroStone--;
   weaponTurnEnd(side);
   for (const id of side.passives) PASSIVES[id].onTurnEnd?.(ctx(b, s));

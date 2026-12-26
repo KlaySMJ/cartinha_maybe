@@ -1,6 +1,6 @@
 import { arma, campo, criatura, equipamento, magia } from '../helpers.js';
 
-const barris = g => g.mine().filter(c => c.id === 'barril').length;
+const barris = g => g.mine().filter(c => c.id === 'barril').length + (g.hiding() ? 1 : 0);
 
 export const rodada8 = {
   // Lince
@@ -22,18 +22,16 @@ export const rodada8 = {
   espada_montanha: arma('Espada da Montanha', '⚔️', 5, 5, 2, { token: true, fine: 'Pesa mais que ele. Ele não comentou nada.' }),
 
   // Cobra no Barril
-  // O barril da passiva (c.toca) é o único em que ela pode estar. Os outros sempre dão o alarme.
-  barril: criatura('Barril Suspeito', '🛢️', 0, 0, 3, { token: true, text: 'Ao morrer: soa o alarme e entra um Guarda de Plantão 3/2. Se a Cobra se escondeu neste, metade das vezes ela é achada e sofre 4 de dano.', onDeath: g => {
-    if (g.corpo?.toca && g.chance()) { g.show('found', { target: g.hero }); g.damage(g.hero, 4); } else { g.show('alarm', {}); g.summon('guarda_plantao'); }
-  }, fine: 'Estava ali ontem? Deve ser impressão.' }),
+  // O barril em que ela se esconde não é carta: fica em side.barrel (ver effects.js). Os de carta sempre dão o alarme.
+  barril: criatura('Barril Suspeito', '🛢️', 0, 0, 3, { token: true, text: 'Ao morrer: soa o alarme e entra um Guarda de Plantão 3/2.', onDeath: g => { g.barrelBroken(); g.show('alarm', {}); g.summon('guarda_plantao'); }, fine: 'Estava ali ontem? Deve ser impressão.' }),
   guarda_plantao: criatura('Guarda de Plantão', '❗', 0, 3, 2, { token: true, kw: ['Investida'], fine: 'Acordou com um ponto de exclamação na cabeça.' }),
   reforco: criatura('Reforço', '💂', 0, 2, 1, { token: true, fine: 'Chegou correndo. Volta ao posto em 99 segundos.' }),
   arbusto: criatura('Arbusto que Anda', '🌳', 1, 1, 2, { kw: ['Esquivo'], text: 'No início de cada turno seu: recebe +1 de ataque.', onTurnStart: g => g.buff(g.self, 1, 0), fine: 'Ontem estava do outro lado do muro.' }),
-  guarda_distraido: criatura('Guarda Distraído', '💂', 2, 4, 4, { idleWith: 'barril', text: 'Não ataca enquanto houver um Barril Suspeito em campo.', fine: 'Quem está aí? Deve ter sido o vento.' }),
+  guarda_distraido: criatura('Guarda Distraído', '💂', 1, 4, 4, { text: 'Quando um barril do seu lado é quebrado, não ataca no próximo turno.', onBarrel: g => g.distract(g.self), fine: 'Quem está aí? Deve ter sido o vento.' }),
   dardo: magia('Dardo Sonífero', '💉', 2, 'Uma criatura inimiga dorme e não ataca no próximo turno.', { target: ['inimiga'], fine: 'Boa noite. São três da tarde.', play: g => g.sleep(g.targets[0]) }),
-  barril_reserva: magia('Barril de Reserva', '🛢️', 2, 'Invoque um Barril Suspeito 0/3.', { ai: 'invocar', needsSpace: true, fine: 'Veio com furinhos para os olhos.', play: g => g.summon('barril') }),
-  guarda_noite: criatura('Guarda da Noite', '🔦', 3, 3, 3, { text: 'Quando um Barril Suspeito seu morre, recebe +2 de ataque.', onAllyDeath: (g, c) => { if (c.id === 'barril') g.buff(g.self, 2, 0); }, fine: 'Ouviu um barulho. Agora é pessoal.' }),
-  concha: magia('Concha que Fala', '🐚', 3, 'Compre 1 carta, mais 1 para cada Barril Suspeito seu em campo.', { ai: 'comprar', fine: 'Alô? Aqui é a Cobra. Aqui é o mar.', play: g => g.draw(1 + barris(g)) }),
+  barril_reserva: magia('Barril de Reserva', '🛢️', 1, 'Invoque um Barril Suspeito 0/3.', { ai: 'invocar', needsSpace: true, fine: 'Veio com furinhos para os olhos.', play: g => g.summon('barril') }),
+  guarda_noite: criatura('Guarda da Noite', '🔦', 3, 3, 3, { text: 'Quando um barril do seu lado é quebrado, recebe +2 de ataque.', onBarrel: g => g.buff(g.self, 2, 0), fine: 'Ouviu um barulho. Agora é pessoal.' }),
+  concha: magia('Concha que Fala', '🐚', 3, 'Compre 1 carta, mais 1 para cada barril do seu lado.', { ai: 'comprar', fine: 'Alô? Aqui é a Cobra. Aqui é o mar.', play: g => g.draw(1 + barris(g)) }),
   vibora: criatura('Víbora de Elite', '🐍', 3, 2, 2, { text: 'Ao entrar: neste turno, recebe +4 de ataque e Investida.', onEnter: g => g.temp(g.self, 4, 'Investida'), fine: 'Treinou para isto. Só para isto.' }),
   mina: magia('Mina no Chão', '💣', 3, 'A próxima criatura que o oponente puser em campo sofre 3 de dano.', { ai: 'sempre', fine: 'A placa de aviso ficou para depois.', play: g => g.layMine() }),
   costas: magia('Pelas Costas', '🗡️', 3, 'Cause 3 de dano a uma criatura inimiga, ou 5 se o seu herói estiver escondido.', { target: ['inimiga'], ai: 'remover', dmg: 3, fine: 'Pela frente também serve. Só rende menos.', play: g => g.damage(g.targets[0], g.hiding() ? 5 : 3) }),
@@ -41,6 +39,6 @@ export const rodada8 = {
   soldado47: criatura('Soldado Número 47', '🪖', 4, 4, 4, { text: 'Ao morrer: invoque o Número 48 2/2.', onDeath: g => g.summon('soldado48'), fine: 'O 46 não quis comentar.' }),
   soldado48: criatura('Número 48', '🪖', 0, 2, 2, { token: true, fine: 'O capacete já veio furado.' }),
   torre_vigia: criatura('Torre de Vigia', '🗼', 4, 0, 6, { text: 'No fim do seu turno: cause 2 de dano à criatura inimiga com menos vida.', onTurnEnd: g => { const c = g.theirs().filter(x => x.hp > 0).sort((x, y) => x.hp - y.hp)[0]; if (c) g.damage(c.uid, 2); }, fine: 'Vê tudo. Menos o que está embaixo dela.' }),
-  carroca_barris: criatura('Carroça de Barris', '🛒', 5, 2, 5, { text: 'Ao morrer: invoque 2 Barris Suspeitos.', onDeath: g => { g.summon('barril'); g.summon('barril'); }, fine: 'Um deles tossiu na subida.' }),
+  carroca_barris: criatura('Carroça de Barris', '🛒', 5, 3, 5, { text: 'Ao morrer: invoque 2 Barris Suspeitos.', onDeath: g => { g.summon('barril'); g.summon('barril'); }, fine: 'Um deles tossiu na subida.' }),
   engenhoca: criatura('Engenhoca de Duas Pernas', '🤖', 7, 7, 7, { kw: ['Atropelar'], text: 'Ao entrar: cause 4 de dano à criatura inimiga com mais ataque.', onEnter: g => { const c = g.theirs().sort((x, y) => g.atk(y) - g.atk(x))[0]; if (c) g.damage(c.uid, 4); }, fine: 'O inventor pediu quatro pernas. Cortaram a verba.' }),
 };

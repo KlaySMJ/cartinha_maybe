@@ -24,7 +24,7 @@ export function canHeroAttack(b, s) {
 export function heroAttackTargets(b, s) {
   const side = b.sides[s], foe = other(s), list = b.sides[foe].board.map(c => c.uid);
   if (!side.weapon) return [];
-  if (!hidden(b, foe) && (!list.length || side.stepped || weaponKw(side.weapon, 'Esquivo'))) list.push('hero:' + foe);
+  if (!list.length || hidden(b, foe) || side.stepped || weaponKw(side.weapon, 'Esquivo')) list.push('hero:' + foe);
   return list;
 }
 export const canOffer = (b, c) => myTurn(b, c.owner) && !!def(c).offer && !b.sides[c.owner].offered;

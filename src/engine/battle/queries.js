@@ -74,20 +74,19 @@ export function whyNotPlay(b, s, uid) {
   }
   return '';
 }
-// A Cobra está dentro de um barril: não pode ser atacada enquanto ele estiver em campo.
-export const hidden = (b, s) => b.sides[s].board.some(c => c.toca && c.hp > 0 && !c.doomed);
-// Motivo que prende a criatura no lugar mesmo sem pedra nem sono, ou ''.
+// A Cobra está escondida no próprio barril (side.barrel é a vida dele). Todo dano nela pega no barril, que pode ser atacado mesmo com a mesa cheia.
+export const hidden = (b, s) => b.sides[s].barrel > 0;
+// Magia de campo que impede a criatura de atacar, ou ''.
 export function heldBy(b, c) {
-  const contra = b.sides[other(c.owner)].field, preso = def(c).idleWith;
-  if (contra && c.hp <= (def(contra).drown || 0)) return def(contra).name;
-  return preso && ['player', 'enemy'].some(s => b.sides[s].board.some(x => x.id === preso)) ? def({ id: preso }).name : '';
+  const contra = b.sides[other(c.owner)].field;
+  return contra && c.hp <= (def(contra).drown || 0) ? def(contra).name : '';
 }
 export function canAttack(b, c) {
   return !b.winner && b.phase === 'main' && b.active === c.owner && c.attacks > 0 && !c.stone && (!c.sick || hasKw(b, c, 'Investida')) && getAtk(b, c) > 0 && !heldBy(b, c);
 }
 export function attackTargets(b, c) {
   const foe = other(c.owner), list = b.sides[foe].board.map(x => x.uid);
-  if (!c.noHero && !hidden(b, foe) && (!list.length || hasKw(b, c, 'Esquivo'))) list.push('hero:' + foe);
+  if (!c.noHero && (!list.length || hidden(b, foe) || hasKw(b, c, 'Esquivo'))) list.push('hero:' + foe);
   return list;
 }
 export function whyNotPower(b) {

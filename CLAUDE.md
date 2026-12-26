@@ -125,9 +125,10 @@ K manda uma carta por vez, com o que muda. O que ele não citar fica como está.
 - **Aprovada por K:** Lince e Cobra no Barril, 30 de vida e 38 cartas cada. Cartas em `rodada8.js`, desenhos em `lince.js` e `cobra.js`, cenários `vilarejo` e `quartel`, testes em `tests/rodada8.test.js`. O terceiro inimigo está em aberto (Samurai em Negação, em `docs/plano.md`).
 - **Pacotes:** 3 cartas em todas as rodadas (`PACK_SIZE`; era 2 a partir da 5), a pedido de K.
 - **Arma do chefe:** `heroAttack` serve aos dois lados. Na tela, `#rarma` e `avancaChefe`; na IA, `heroStrike`. `sweep` (passiva) é o dano em volta.
-- **Esconderijo:** `c.toca` marca o barril da passiva e `hidden(b, lado)` diz se o chefe está escondido. Trocar o desenho do chefe: `heroi_cobra_oculta`.
-- **Ganchos novos:** `onTurnStart` e `onTurnEnd` em criatura, `idleWith`, `drown` (campo), `onStrike` (arma), `g.sleep`, `g.layMine`, `g.oneOf`, `g.me`, `side.lastSpell`, `side.mines` e `face` (ícone de passiva que muda).
-- **Falta:** sons próprios dos dois chefes (usam os que já existem), `npm run treinar` e as imagens deles no brief.
+- **Esconderijo:** `side.barrel` é a vida do barril da Cobra; `hitBarrel` (em `effects.js`) recebe todo dano nela e `hidden(b, lado)` diz se está escondida. Desenho: `heroi_cobra_oculta`; vida na tela: `#rbarril`. `onBarrel` avisa as criaturas de que um barril quebrou.
+- **Ganchos novos:** `onTurnStart` e `onTurnEnd` em criatura, `drown` (campo), `onStrike` (arma), `g.sleep`, `g.layMine`, `g.oneOf`, `g.me`, `side.lastSpell`, `side.mines`, `side.item` (próximo item do Lince), `g.distract` e `face` (ícone de passiva que muda).
+- **Sons (26/12):** 12 do ElevenLabs, no jogo: sete vozes de criatura e `chefe_lince`, `chefe_cobra`, `bote`, `alarme` e `mina`. O Dragão de Bolso e o Herói Atropelado ganharam vozes novas, porque K ouviu um miado e uma buzina.
+- **Falta:** `npm run treinar` e as imagens dos dois chefes no brief.
 
 ## Vozes de invocação (25/12)
 

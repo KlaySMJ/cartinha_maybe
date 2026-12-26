@@ -54,23 +54,24 @@ export const inimigos = {
     volley: g => { const mira = g.side.field && g.def(g.side.field).aim, n = (mira ? 3 : 2) + g.mine().reduce((t, c) => t + (g.def(c).arrows || 0), 0); if (mira) g.shoot(1, n, { passiva: true }); else g.shoot(n, 1, { passiva: true }); } },
   acertei: { name: 'Acertei?', icon: '🎯', text: 'Na primeira vez em cada turno que uma flecha mata uma criatura, dispara outra de 3 de dano em um alvo aleatório.', onArrowKill: g => { if (g.side.turn.acertei) return; g.side.turn.acertei = true; g.announce('Acertei?'); g.shoot(1, 3, { passiva: true }); } },
   // Rodada 8
-  // Lince: o baú abre nos turnos pares dele, sempre na mesma ordem.
-  bau: { name: 'Achou um Item!', icon: '🎁', text: 'A cada 2 turnos dele, abre um baú e usa o item na hora, sempre nesta ordem. Bomba: 3 de dano à sua criatura mais forte. Gancho: sua criatura mais fraca volta para a mão. Espada de Madeira: arma 3/2 ou, se ele já tiver uma arma, +2 de durabilidade nela.',
-    conta: side => 2 - side.turns % 2, face: side => 'bau_' + ITENS[Math.floor(side.turns / 2) % 3],
+  // Lince: o baú abre nos turnos pares dele, primeiro a espada, depois um item sorteado. side.item guarda o próximo, para o ícone mostrar.
+  bau: { name: 'Achou um Item!', icon: '🎁', text: 'A cada 2 turnos dele, abre um baú e usa o item na hora. O primeiro é sempre a espada; depois, sorteia. Espada de Madeira: arma 3/2 ou, se ele já tiver uma arma, +2 de durabilidade nela. Bomba: 3 de dano à sua criatura mais forte. Gancho: sua criatura mais fraca volta para a mão. O ícone mostra o próximo.',
+    conta: side => 2 - side.turns % 2, face: side => 'bau_' + (side.item || 'espada'),
     onTurnStart: g => {
       if (g.side.turns % 2) return;
-      const item = ITENS[(g.side.turns / 2 - 1) % 3], por = (a, b) => g.atk(a) - g.atk(b) || a.hp - b.hp, l = g.theirs().sort(por);
+      const item = g.side.item || 'espada', por = (a, b) => g.atk(a) - g.atk(b) || a.hp - b.hp, l = g.theirs().sort(por);
+      g.side.item = g.oneOf(ITENS);
       g.show('chest', { item, target: item === 'bomba' ? l.at(-1)?.uid : item === 'gancho' ? l[0]?.uid : undefined });
       if (item === 'espada') { if (g.side.weapon) g.improve({ dur: 2 }); else g.equipWeapon('espada_madeira'); }
       else if (l.length && item === 'bomba') g.damage(l.at(-1).uid, 3);
       else if (l.length) g.bounce(l[0].uid);
     } },
   quebra: { name: 'Quebra Tudo em Volta', icon: '🏺', text: 'Quando ele ataca com a arma, causa também 1 de dano às suas outras criaturas.', sweep: 1 },
-  // Cobra: se esconde nos turnos pares dela (c.toca marca o barril) e sai no turno seguinte. O sorteio fica na carta do barril.
-  barril: { name: 'É Só um Barril', icon: '🛢️', text: 'A cada 2 turnos dela, se esconde em um Barril Suspeito 0/3 e não pode ser atacada enquanto ele durar. Quebre-o: ou ela estava dentro e sofre 4 de dano, ou soa o alarme e entra um Guarda de Plantão 3/2. Com a mesa cheia, ela não se esconde.',
-    conta: side => (side.board.some(c => c.toca) ? '!' : 2 - side.turns % 2),
-    onTurnStart: g => { if (g.side.turns % 2 === 0 && g.summon('barril')) { g.mine().filter(c => c.id === 'barril').sort((a, b) => b.uid - a.uid)[0].toca = true; g.show('hide', {}); } } },
-  bote: { name: 'Bote', icon: '🐍', text: 'Se você não quebrar o barril em que ela se escondeu, no turno seguinte ela sai dele e causa 3 de dano a você.',
-    onTurnStart: g => { const c = g.side.turns % 2 && g.mine().find(x => x.toca); if (c) { g.bounce(c.uid); g.show('ambush', {}); g.damage(g.foeHero, 3); } } },
+  // Cobra: se esconde nos turnos pares dela (side.barrel) e sai no turno seguinte. O sorteio de quando ele quebra fica em hitBarrel, em effects.js.
+  barril: { name: 'É Só um Barril', icon: '🛢️', text: 'A cada 2 turnos dela, se esconde no próprio barril, de 6 de vida. Enquanto ele durar, todo dano nela pega no barril, e você pode atacá-lo mesmo com criaturas na frente. Ao quebrar: ou ela é achada e sofre 4 de dano, ou soa o alarme e entra um Guarda de Plantão 3/2.',
+    conta: side => (side.barrel ? '!' : 2 - side.turns % 2),
+    onTurnStart: g => { if (g.side.turns % 2 === 0) { g.side.barrel = 6; g.show('hide', {}); } } },
+  bote: { name: 'Bote', icon: '🐍', text: 'Se você não quebrar o barril, no turno seguinte ela sai dele e causa 4 de dano a você.',
+    onTurnStart: g => { if (g.side.turns % 2 && g.side.barrel) { g.side.barrel = 0; g.show('ambush', {}); g.damage(g.foeHero, 4); } } },
   pavio: { name: 'Pavio Curto', icon: '😤', text: 'Cada criatura dele que morre dá 1 de estresse. Com 4, ele perde a cabeça: causa 2 de dano a todas as suas criaturas e volta a zero.', stressMax: 4, onDeath: g => g.stress(1) },
 };

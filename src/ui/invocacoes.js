@@ -12,7 +12,7 @@ export const VOZES = {
   entregadora: ['fantasma', 1], esqueleto: ['ossos', 1], esqueleto_t: ['ossos', 1.1], arqueiro: ['arco', 1], ossudo: ['ossos', .8], necromante: ['necromante', 1], lich: ['necromante', .8],
   // Bichos
   rato: ['rato', 1], rato_ficha: ['rato', 1.2], ratazana: ['rato', .75], gato_preto: ['gato', .85], filhote_alfa: ['filhote', 1], loba_alfa: ['uivo', 1.15], ratazana_real: ['rato', .55], guardarato: ['rato_guarda', 1], filhote: ['filhote', 1], rastreador: ['cachorro', 1], lobocinza: ['lobo', 1], loboveloz: ['lobo', 1.15], loboalfa: ['uivo', 1], raposa: ['raposa', 1], kitsune: ['kitsune', 1], gato_sombra: ['gato', .9], gato_teclado: ['gato_teclado', 1], sapo: ['sapo', 1.15], sapo_burocrata: ['sapo', .8], corvo: ['corvo', 1], cabra: ['cabra', 1], vaca: ['vaca', 1], morcego: ['morcego', 1], pombo_ficha: ['pombo', 1], tartaruga: ['tartaruga', 1],
-  dragao_bolso: ['dragao', 1.2], trex: ['trex', 1], fenix: ['fenix', 1], cavalo_troia: ['cavalo_madeira', 1], origami: ['origami', 1],
+  dragao_bolso: ['dragao', 1], trex: ['trex', 1], fenix: ['fenix', 1], cavalo_troia: ['cavalo_madeira', 1], origami: ['origami', 1],
   // Gosmas e cogumelos
   lobo_bolsa: ['lobo', 1.1], gelatina: ['gosma', 1.2], slime_fominha: ['gosma', .7], carregadores: ['ossos', .9],
   gosminha: ['gosma', 1.1], gosma_ficha: ['gosma', 1.35], gosmicula: ['gosma', 1.55], slime_acido: ['gosma', .85], sapo_ficha: ['sapo', 1.25], espada_ficha: ['armadura', 1.25], mascarado: ['armadura', .85], cogumelo_caverna: ['cogumelo', 1], cogumelo_prado: ['cogumelo', .9], slimemedio: ['gosma', .95], slimegordo: ['gosma', .75], esporo: ['cogumelo', 1.25], cogumelao: ['cogumelo', .8],
@@ -36,8 +36,8 @@ export const VOZES = {
   // Fichas
   caixa: ['bau', 1.4], atena: ['coruja', .85], cavalinho: ['cavalo_trevas', 1.35],
   // Rodada 8: vila do Lince e quartel da Cobra
-  vaso: ['bobo', 1.2], fadinha: ['pop_gente', 1.45], lince_jovem: ['gato', 1.1], cavalo_emburrado: ['cavalo_escovado', .85], coruja_tagarela: ['coruja', 1.2], ferreiro: ['bigorna', .9], guardiao_pedra: ['golem', .8],
-  barril: ['bau', .85], guarda_plantao: ['apito', 1.1], reforco: ['corrida', 1.1], arbusto: ['palha', 1.1], guarda_distraido: ['pop_gente', .85], guarda_noite: ['armadura', .85], vibora: ['cobra', 1.1], soldado47: ['armadura', 1], soldado48: ['armadura', 1.2], torre_vigia: ['porta', .85], carroca_barris: ['carroca', .9], engenhoca: ['cavalo_madeira', .7],
+  vaso: ['vaso', 1], fadinha: ['fadinha', 1], lince_jovem: ['lince', 1], cavalo_emburrado: ['cavalo_escovado', .85], coruja_tagarela: ['coruja', 1.2], ferreiro: ['bigorna', .9], guardiao_pedra: ['golem', .8],
+  barril: ['bau', .85], guarda_plantao: ['apito', 1.1], reforco: ['corrida', 1.1], arbusto: ['arbusto', 1], guarda_distraido: ['pop_gente', .85], guarda_noite: ['armadura', .85], vibora: ['cobra', 1.1], soldado47: ['soldado', 1], soldado48: ['soldado', 1.15], torre_vigia: ['torre', 1], carroca_barris: ['carroca', .9], engenhoca: ['engenhoca', 1],
   // Neutras e de classe que vieram depois
   estatua_viva: ['estatua_viva', 1], bardo: ['bardo', 1], isekai: ['caminhao', 1], taverneira: ['taverneira', 1], olheiro: ['luneta', 1], carteiro: ['carteiro', 1], espia: ['espia', 1], assistente: ['assistente', 1],
 };

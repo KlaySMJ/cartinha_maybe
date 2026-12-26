@@ -4,6 +4,7 @@ import { CARDS } from '../src/data/cards/index.js';
 import { CLASSES } from '../src/data/classes/index.js';
 import { ENEMIES } from '../src/data/enemies/index.js';
 import { PASSIVES } from '../src/data/passives/index.js';
+import { portrait } from '../src/ui/art/index.js';
 import { HAND_LIMIT, LAST_ROUND } from '../src/data/config.js';
 import * as B from '../src/engine/battle/index.js';
 import { enemyOf, drawEnemies, leaveShop, newRun, takePack, takePassive, takeSpecial, winBattle } from '../src/engine/run/index.js';
@@ -79,6 +80,10 @@ test('8 especiais por classe, fora dos pacotes, e toda carta e chefe tem desenho
   const d = drawn();
   for (const id of Object.keys(CARDS)) assert.ok(d.includes(id), id);
   for (const id of Object.keys(ENEMIES)) assert.ok(d.includes('heroi_' + id), id);
+});
+
+test('nenhum desenho repete atributo na mesma peça (o navegador não mostra a imagem)', () => {
+  for (const id of drawn()) for (const [tag] of portrait(id).matchAll(/<[a-z][^>]*>/gi)) { const l = [...tag.matchAll(/\s([\w:-]+)="/g)].map(m => m[1]); assert.equal(new Set(l).size, l.length, `${id}: ${tag.slice(0, 120)}`); }
 });
 
 test('Mímico copia só a primeira criatura do turno; a cópia some ao morrer', () => {

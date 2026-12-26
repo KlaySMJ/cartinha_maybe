@@ -6,7 +6,7 @@ export const flat = (d, fill) => p(d, fill, NS);
 export const e = (cx, cy, rx, ry, fill, o = '') => `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="${fill}" ${o}/>`;
 export const dot = (cx, cy, r, fill = INK) => e(cx, cy, r, r, fill, NS);
 export const r = (x, y, w, h, fill, rx = 2, o = '') => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${fill}" ${o}/>`;
-export const text = (x, y, size, t, fill = INK, o = '', w = 0) => `<text x="${x}" y="${y}" font-size="${size}" text-anchor="middle" font-weight="900" font-family="Barlow Semi Condensed, Arial Narrow, sans-serif" fill="${fill}" ${NS} ${o} ${w ? `textLength="${w}" lengthAdjust="spacingAndGlyphs"` : ''}>${t}</text>`;
+export const text = (x, y, size, t, fill = INK, o = '', w = 0) => `<text x="${x}" y="${y}" font-size="${size}" text-anchor="middle" font-weight="900" font-family="Barlow Semi Condensed, Arial Narrow, sans-serif" fill="${fill}" ${/stroke=/.test(o) ? '' : NS} ${o} ${w ? `textLength="${w}" lengthAdjust="spacingAndGlyphs"` : ''}>${t}</text>`;
 export const eyes = body => `<g class="eyes">${body}</g>`;
 export const g = (transform, body) => `<g transform="${transform}">${body}</g>`;
 

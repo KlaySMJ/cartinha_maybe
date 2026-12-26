@@ -555,7 +555,7 @@ A partir desta rodada, todo inimigo tem duas passivas.
 
 ## Rodada 8: decks de 38 cartas, com duas passivas
 
-**Lince (30 de vida).** *Achou um Item!* A cada 2 turnos dele, abre um baú e usa o item na hora, sempre nesta ordem. Bomba: 3 de dano à sua criatura mais forte. Gancho: sua criatura mais fraca volta para a mão. Espada de Madeira: arma 3/2 ou, se ele já tiver uma arma, +2 de durabilidade nela. *Quebra Tudo em Volta:* Quando ele ataca com a arma, causa também 1 de dano às suas outras criaturas.
+**Lince (30 de vida).** *Achou um Item!* A cada 2 turnos dele, abre um baú e usa o item na hora. O primeiro é sempre a espada; depois, sorteia. Espada de Madeira: arma 3/2 ou, se ele já tiver uma arma, +2 de durabilidade nela. Bomba: 3 de dano à sua criatura mais forte. Gancho: sua criatura mais fraca volta para a mão. O ícone mostra o próximo. *Quebra Tudo em Volta:* Quando ele ataca com a arma, causa também 1 de dano às suas outras criaturas.
 
 | Qtd. | Carta | Custo | Texto |
 |---|---|---|---|
@@ -576,34 +576,34 @@ A partir desta rodada, todo inimigo tem duas passivas.
 | | Espada de Madeira (arma) | | Só por efeito. 3/2. |
 | | Espada da Montanha (arma) | | Só por efeito. 5/2. |
 
-**Cobra no Barril (30 de vida).** *É Só um Barril:* A cada 2 turnos dela, se esconde em um Barril Suspeito 0/3 e não pode ser atacada enquanto ele durar. Quebre-o: ou ela estava dentro e sofre 4 de dano, ou soa o alarme e entra um Guarda de Plantão 3/2. Com a mesa cheia, ela não se esconde. *Bote:* Se você não quebrar o barril em que ela se escondeu, no turno seguinte ela sai dele e causa 3 de dano a você.
+**Cobra no Barril (30 de vida).** *É Só um Barril:* A cada 2 turnos dela, se esconde no próprio barril, de 6 de vida. Enquanto ele durar, todo dano nela pega no barril, e você pode atacá-lo mesmo com criaturas na frente. Ao quebrar: ou ela é achada e sofre 4 de dano, ou soa o alarme e entra um Guarda de Plantão 3/2. *Bote:* Se você não quebrar o barril, no turno seguinte ela sai dele e causa 4 de dano a você.
 
 | Qtd. | Carta | Custo | Texto |
 |---|---|---|---|
 | 3 | Arbusto que Anda | 1 | 1/2. Esquivo. No início de cada turno seu: recebe +1 de ataque. |
-| 3 | Guarda Distraído | 2 | 4/4. Não ataca enquanto houver um Barril Suspeito em campo. |
+| 3 | Guarda Distraído | 1 | 4/4. Quando um barril do seu lado é quebrado, não ataca no próximo turno. |
+| 3 | Barril de Reserva (magia) | 1 | Invoque um Barril Suspeito 0/3. |
 | 3 | Dardo Sonífero (magia) | 2 | Uma criatura inimiga dorme e não ataca no próximo turno. |
-| 3 | Barril de Reserva (magia) | 2 | Invoque um Barril Suspeito 0/3. |
-| 3 | Guarda da Noite | 3 | 3/3. Quando um Barril Suspeito seu morre, recebe +2 de ataque. |
-| 3 | Concha que Fala (magia) | 3 | Compre 1 carta, mais 1 para cada Barril Suspeito seu em campo. |
+| 3 | Guarda da Noite | 3 | 3/3. Quando um barril do seu lado é quebrado, recebe +2 de ataque. |
+| 3 | Concha que Fala (magia) | 3 | Compre 1 carta, mais 1 para cada barril do seu lado. |
 | 3 | Víbora de Elite | 3 | 2/2. Ao entrar: neste turno, recebe +4 de ataque e Investida. |
 | 3 | Mina no Chão (magia) | 3 | A próxima criatura que o oponente puser em campo sofre 3 de dano. |
 | 3 | Pelas Costas (magia) | 3 | Cause 3 de dano a uma criatura inimiga, ou 5 se o seu herói estiver escondido. |
 | 2 | Alarme! (campo) | 3 | Por 3 turnos: no início do seu turno, invoque um Reforço 2/1. |
 | 3 | Soldado Número 47 | 4 | 4/4. Ao morrer: invoque o Número 48 2/2. |
 | 2 | Torre de Vigia | 4 | 0/6. No fim do seu turno: cause 2 de dano à criatura inimiga com menos vida. |
-| 3 | Carroça de Barris | 5 | 2/5. Ao morrer: invoque 2 Barris Suspeitos. |
+| 3 | Carroça de Barris | 5 | 3/5. Ao morrer: invoque 2 Barris Suspeitos. |
 | 1 | Engenhoca de Duas Pernas | 7 | 7/7. Atropelar. Ao entrar: cause 4 de dano à criatura inimiga com mais ataque. |
-| | Barril Suspeito | | Só por efeito. 0/3. Ao morrer: soa o alarme e entra um Guarda de Plantão 3/2. Se a Cobra se escondeu neste, metade das vezes ela é achada e sofre 4 de dano. |
+| | Barril Suspeito | | Só por efeito. 0/3. Ao morrer: soa o alarme e entra um Guarda de Plantão 3/2. |
 | | Guarda de Plantão | | Só por efeito. 3/2. Investida. |
 | | Reforço | | Só por efeito. 2/1. |
 | | Número 48 | | Só por efeito. 2/2. |
 
 **Arma do inimigo:** o Lince é o primeiro chefe que ataca com arma. Segue as regras do Shinobi: um golpe por turno, gasta 1 de durabilidade, leva o ataque da criatura que bate e só acerta você com a sua mesa vazia.
 
-**Esconderijo:** só o barril criado pela passiva pode ter a Cobra dentro. Os barris de cartas sempre dão o alarme. Magias, flechas e o poder heroico acertam a Cobra mesmo escondida. Se o barril sair de campo sem morrer, ela aparece e não há bote.
+**Esconderijo:** o barril em que ela se esconde é ela mesma e não ocupa vaga. Tem 6 de vida e pode ser atacado mesmo com criaturas na mesa dela. Enquanto dura, todo dano na Cobra pega nele, inclusive de magia, e o que passar se perde. Os barris de cartas são criaturas e sempre dão o alarme.
 
-**Sono e mina:** a criatura que dorme perde o próximo ataque, como a que vira pedra. A mina vale para a primeira criatura que entrar do outro lado, da mão ou por efeito, e as minas se acumulam.
+**Sono e mina:** a criatura que dorme perde o próximo ataque, como a que vira pedra. O Guarda Distraído faz o mesmo quando um barril quebra. A mina vale para a primeira criatura que entrar do outro lado, da mão ou por efeito, e as minas se acumulam.
 
 **Regras que faltavam:** a cópia do Mímico mantém as habilidades da original, menos Ao entrar, e some ao morrer. Uma criatura devolvida à mão perde equipamento e melhorias; ficha devolvida some, e com a mão cheia a carta vai para o descarte.
 

@@ -62,11 +62,24 @@ export function revenge(b, killer, victim) {
   const id = def(victim).revenge;
   if (id && victim.hp <= 0 && killer.hp > 0) attach(b, victim.owner, killer, { uid: b.nextUid++, id }, true);
 }
+// Golpe no barril da Cobra. Quebrou: ou ela é achada e sofre 4, ou soa o alarme. O que passar da vida do barril se perde.
+function hitBarrel(b, s, n) {
+  const side = b.sides[s];
+  side.barrel = Math.max(0, side.barrel - n);
+  emit(b, 'barrel', { side: s, n }, `Barril de ${side.name}: -${n}.`);
+  if (side.barrel) return;
+  barrelBroken(b, s);
+  if (rand(b) < .5) { emit(b, 'found', {}, `${side.name} foi achada!`); damageHero(b, s, 4); }
+  else { emit(b, 'alarm', {}, 'Soou o alarme!'); summon(b, s, 'guarda_plantao'); }
+}
+// Qualquer barril do lado s quebrou, o da Cobra ou um de carta: as criaturas dela reagem.
+function barrelBroken(b, s) { for (const c of [...b.sides[s].board]) if (c.hp > 0 && !c.doomed) def(c).onBarrel?.(ctx(b, s, { self: c.uid })); }
 // Devolve o dano realmente sofrido (0 se foi anulado).
 export function damageHero(b, s, n) {
   if (n <= 0) return 0;
   if (b.sides[s].immune) { emit(b, 'immune', { side: s }, `${b.sides[s].name}: o dano não teve efeito.`); return 0; }
   if (b.sides[s].shield) { b.sides[s].shield--; emit(b, 'block', { target: 'hero:' + s }, `${b.sides[s].name}: o escudo anulou o dano.`); return 0; }
+  if (b.sides[s].barrel) { hitBarrel(b, s, n); return 0; }
   if (smokeBlocks(b, s)) return 0;
   b.sides[s].hp -= n; b.sides[s].turn.hurt = true;
   emit(b, 'damage', { hits: [{ target: 'hero:' + s, n }] });
@@ -138,14 +151,14 @@ export function foeAttacked(b, s, who, target) {
   for (const id of side.passives) PASSIVES[id].onFoeAttack?.(ctx(b, other(s)), who, target);
 }
 // Vira pedra: não ataca mais neste turno nem no próximo turno do dono.
-// sono: o mesmo efeito, com outro desenho (Dardo Sonífero).
-export function petrify(b, who, sono = false) {
+// sono: o mesmo efeito, com outro desenho: 'sono' (Dardo Sonífero) ou 'distraido' (Guarda Distraído).
+export function petrify(b, who, sono = '') {
   const hero = typeof who === 'string', x = hero ? b.sides[who.slice(5)] : find(b, who);
   if (!x || (!hero && x.hp <= 0)) return;
   // A conta baixa no fim do turno do dono: 2 no turno dele (perde o próximo), 1 no turno do outro.
   const n = b.active === (hero ? who.slice(5) : x.owner) ? 2 : 1;
-  if (hero) x.heroStone = Math.max(x.heroStone, n); else { x.sono = sono && (!x.stone || !!x.sono); x.stone = Math.max(x.stone || 0, n); }
-  emit(b, 'petrify', { target: who, sono }, `${hero ? x.name : def(x).name} ${sono ? 'dormiu' : 'virou pedra'}.`);
+  if (hero) x.heroStone = Math.max(x.heroStone, n); else { x.sono = !x.stone || x.sono ? sono : ''; x.stone = Math.max(x.stone || 0, n); }
+  emit(b, 'petrify', { target: who, sono }, `${hero ? x.name : def(x).name} ${{ sono: 'dormiu', distraido: 'se distraiu' }[sono] || 'virou pedra'}.`);
 }
 // Leva a criatura para o outro lado até o fim do turno. Ela continua sendo do dono (home).
 function cross(b, c, to, slot) {
@@ -379,7 +392,7 @@ export function ctx(b, s, extra = {}) {
     foeDraw: n => draw(b, foe, n),
     stealCopy: () => { const h = b.sides[foe].hand; if (h.length) give(b, s, pick(b, h).id); }, // copia uma carta da mão do outro lado
     chance: () => rand(b) < .5,
-    petrify: t => petrify(b, t), sleep: t => petrify(b, t, true),
+    petrify: t => petrify(b, t), sleep: t => petrify(b, t, 'sono'), distract: t => petrify(b, t, 'distraido'), barrelBroken: () => barrelBroken(b, s),
     me: () => find(b, g.self), oneOf: l => pick(b, l), hiding: () => hidden(b, s), layMine: () => { b.sides[s].mines++; },
     lure: t => lure(b, t),
     sendBack: t => sendBack(b, t),
