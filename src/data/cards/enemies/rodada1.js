@@ -7,7 +7,7 @@ export const rodada1 = {
   // só entra na mão pela passiva do Rei dos Ratos
   ratazana_real: criatura('Ratazana Real', '👑', 5, 10, 10, { tribe: 'rato', frail: true, text: 'Sofre o dobro do dano ao lutar com criaturas.', fine: 'Usa a coroa para esconder a orelha roída.' }),
   ninhada: magia('Ninhada', '🧀', 3, 'Invoque dois Ratos.', { fine: 'Reunião extraordinária do condomínio.', ai: 'invocar', needsSpace: true, play: g => { g.summon('rato_ficha'); g.summon('rato_ficha'); } }),
-  filhote: criatura('Filhote', '🐶', 1, 2, 1, { text: 'Ao entrar: cause 1 de dano a uma criatura.', target: ['inimiga'], onEnter: g => { if (g.targets[0]) g.damage(g.targets[0], 1); } }),
+  filhote: criatura('Filhote', '🐶', 1, 1, 1, { text: 'Ao entrar: cause 1 de dano a uma criatura.', target: ['inimiga'], onEnter: g => { if (g.targets[0]) g.damage(g.targets[0], 1); } }),
   lobocinza: criatura('Lobo Cinzento', '🐺', 2, 3, 2, { text: 'Tem +1 de ataque se houver outra criatura do seu lado.', extraAtk: (side, c) => (side.board.some(x => x !== c && x.hp > 0) ? 1 : 0) }),
   loboveloz: criatura('Lobo Veloz', '🐺', 3, 3, 2, { kw: ['Investida'] }),
   lobo_bolsa: criatura('Lobo da Bolsa', '📈', 2, 2, 2, { text: 'Ao entrar: se for a única criatura do seu lado, recebe +1/+1.', fine: 'Compra na baixa. Uiva na alta.', onEnter: g => { if (g.mine().length === 1) g.buff(g.self, 1, 1); } }),

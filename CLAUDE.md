@@ -33,7 +33,7 @@ Jogo de cartas roguelite para navegador, em JavaScript puro com esbuild. K fala 
 
 ## Rodadas 4 a 7 (feito em outra máquina, juntado em 25/12)
 
-O commit "Ajustes" foi feito sem os commits de 24/12 e os dois foram juntados num merge. A run vai até a rodada 7 (`LAST_ROUND = 7`), com loja, cartas especiais, passivas de boss, Compêndio, modo de teste (tecla D) e música. O registro dessas decisões está em `docs/plano.md`.
+O commit "Ajustes" foi feito sem os commits de 24/12 e os dois foram juntados num merge. A run vai até a rodada 8 (`LAST_ROUND = 8`), com loja, cartas especiais, passivas de boss, Compêndio, modo de teste (tecla D) e música. O registro dessas decisões está em `docs/plano.md`.
 
 Escolhas feitas ao juntar:
 - **Habilidade do chefe:** ficou o ícone das passivas no canto de cima, à direita, que mostra duas passivas e contadores. O botão `#hab` do remoto saiu; quando a habilidade acontece, o ícone da passiva pisca.
@@ -48,7 +48,7 @@ Escolhas feitas ao juntar:
 - **Menos texto, a pedido de K:** saiu a frase do menu, o botão agora diz só "Continuar" e saiu a frase da tela de pagamento.
 - **Memória do projeto:** `docs/memoria.md`.
 - **Ataque com arma, a pedido de K:** a arma não aparece mais girando na mão do herói; só ele avança.
-- **Hacker reduzido, a pedido de K:** Drone de Café 2/3 (era 3/3; passou por 1/4) e Robô Aspirador 2/2 (era 2/3). Simulador, 1.000 runs por classe até a rodada 7: Hacker 43% (54% antes), Caçador 33%, Shinobi 33%. Ponto fraco do Hacker: Troll da Ponte (60%) e Cogumelo Tóxico (80%), em parte por acabar o baralho.
+- **Hacker reduzido, a pedido de K:** Drone de Café 2/3 (era 3/3; passou por 1/4; agora 2/4, veja 26/12) e Robô Aspirador 2/2 (era 2/3). Simulador, 1.000 runs por classe até a rodada 7: Hacker 43% (54% antes), Caçador 33%, Shinobi 33%. Ponto fraco do Hacker: Troll da Ponte (60%) e Cogumelo Tóxico (80%), em parte por acabar o baralho.
 - **Neutras:** agora são 10, limite pedido por K. As 7 novas têm desenho próprio (Irmão Gêmeo do Mal, Estátua Viva, Bardo de Uma Música Só, Herói Atropelado, Taverneira de Vassoura, Capa Esvoaçante, Fogueira de Descanso) e esperam ajustes dele. O `aprendido.json` do simulador ainda não as conhece: rode `npm run treinar` antes de medir. K recusou Galinha Vingativa, Chinelo Teleguiado e Dragão Vegetariano, e pediu menos cartas sem efeito.
 - **Aventureiro Aposentado:** 3/4 e agora compra 1 carta na primeira vez que sofre dano (gancho `onHurt`). Nenhuma neutra ficou sem efeito.
 - **Neutra nos pacotes:** a chance subiu de 30% para 45% por pacote, a pedido de K.
@@ -114,8 +114,20 @@ K manda uma carta por vez, com o que muda. O que ele não citar fica como está.
 - **Quarto grupo por classe e 12 passivas, aprovados por K (26/12):** Arremesso (Shinobi), Equipados (Caçador) e Nuvem (Hacker), 6 cartas cada, com desenhos em `grupos.js` e testes em `tests/grupos.test.js`. Os pacotes sorteiam 3 dos 4 grupos. São 7 passivas por classe e 6 gerais; `run.evita` e `passivasVistas` (em `storage.js`) impedem que a oferta repita a da última run da classe. K quis manter as cartas iniciais nos pacotes. Efeitos novos: `g.throwAt`, `g.fetch`, `g.equipFromDeck`, `g.recoverEquip`, `side.scripts`, `coupon`, `rescue`. Frases e vozes emprestadas são escolhas nossas.
 - **Medição depois disso (400 runs, simulador treinado de novo):** Caçador 53%, Shinobi 44%, Hacker 28%. Sem os grupos novos: 39%, 39% e 30%. Equipados estava forte demais; a pedido de K, Panela na Cabeça +0/+1 (era +1/+1), Anão da Feira 2/2 (era 3/3) e Armadura Emprestada 2/4 (era 3/4): Caçador 43%.
 - **Começo do Hacker, a pedido de K (26/12):** a Firewall era carta morta no baralho inicial. Goblin do Marketing entrou no lugar dela, e a Firewall virou recompensa do Malware: queima com 2 de dano a primeira criatura inimiga que atacar em cada turno (`burn`) e segue tirando 2 do ataque ao herói. Runs completas em 400: Hacker 28% → 45% (Caçador 43%, Shinobi 44%).
+- **Filhote do Lobo Solitário, a pedido de K (26/12):** 1/1 (era 2/1). Caçador contra o Lobo: 67% → 83% em 300 lutas. A troca de 1 Filhote por 1 Uivo no baralho dele, também sugerida, **não foi aplicada**. O Filhote do Alfa (`filhote_alfa`) segue 2/1.
+- **Drone de Café 2/4, a pedido de K (26/12):** era 2/3. Hacker contra o Troll: 81% → 91%; runs completas: 49% (400). Pedregulho do Troll a 4 de mana foi sugerido e **não aplicado**.
+- **Estátua de Si Mesmo 4/7, a pedido de K (26/12):** era 5/7. Shinobi contra o Paladino: 71% → 76% (400 lutas). Runs completas em 400, antes dela: Caçador 50%, Shinobi 50%, Hacker 49%. Clone Malfeito 3/4 levaria o Shinobi a 60%: **não aplicado**.
 - **Cortes aplicados a pedido de K (25/12):** Rato com +1 de ataque só ao entrar, Cavaleiro Ossudo 4/3, Pedregulho a 2 de dano, Instinto a cada 2 turnos, Loba com 1 Filhote, Estrela do Palco sem efeito, Luxo e Fama sem dano e Elfo Charmoso com flechas de 1. K não quer mexer na vida dos chefes. Médias das três classes: Ratos 47 → 68, Esqueletos 54 → 72, Troll 24 → 44, Alfa 44 → 77, Silverpawn 36 → 52, Arqueira 39 → 47. Runs completas: Caçador 15%, Shinobi 5%, Hacker 9%. O Troll continua o pior. Depois, a pedido de K, o Guarda Rato trocou o bloqueio pelo bônus ao morrer e a Ninhada foi a 3 de custo: Ratos em 88% (99/91/75). K quer rever um inimigo por vez. Troll, números de K: Pedregulho e Ciclope a 3 de dano, Cabra 2/1, Engenheiro 4/4 e Regeneração só quando um Pedregulho mata (cura 1, `onCardKill`): 66%. Depois, Rebanho a 4 de custo e Demolidor dando Pedrinha (custo 0, 1 de dano, `pedrinha`) no lugar do Pedregulho: 71% (82/80/50). Runs completas em 300: Caçador 15%, Shinobi 8%, Hacker 12%.
 - **Alfa da Matilha (chefe), a pedido de K:** virou meme de "chad": rosto quadrado, queixo partido, olhar semicerrado e topete, sem os óculos escuros. Desenho próprio em `heroi_alfa`, em `lobos.js`. As criaturas dele também viraram chads: Lobo Alfa, Rastreador, Filhote e Lobo Cinzento. Os dois últimos também estão na luta do Lobo Solitário, então têm versão `_chad`, usada só na luta do Alfa (`pele`, em `main.js`); no resto do jogo aparecem normais.
+
+## Rodada 8 (26/12)
+
+- **Aprovada por K:** Lince e Cobra no Barril, 30 de vida e 38 cartas cada. Cartas em `rodada8.js`, desenhos em `lince.js` e `cobra.js`, cenários `vilarejo` e `quartel`, testes em `tests/rodada8.test.js`. O terceiro inimigo está em aberto (Samurai em Negação, em `docs/plano.md`).
+- **Pacotes:** 3 cartas em todas as rodadas (`PACK_SIZE`; era 2 a partir da 5), a pedido de K.
+- **Arma do chefe:** `heroAttack` serve aos dois lados. Na tela, `#rarma` e `avancaChefe`; na IA, `heroStrike`. `sweep` (passiva) é o dano em volta.
+- **Esconderijo:** `c.toca` marca o barril da passiva e `hidden(b, lado)` diz se o chefe está escondido. Trocar o desenho do chefe: `heroi_cobra_oculta`.
+- **Ganchos novos:** `onTurnStart` e `onTurnEnd` em criatura, `idleWith`, `drown` (campo), `onStrike` (arma), `g.sleep`, `g.layMine`, `g.oneOf`, `g.me`, `side.lastSpell`, `side.mines` e `face` (ícone de passiva que muda).
+- **Falta:** sons próprios dos dois chefes (usam os que já existem), `npm run treinar` e as imagens deles no brief.
 
 ## Vozes de invocação (25/12)
 
@@ -123,7 +135,7 @@ K manda uma carta por vez, com o que muda. O que ele não citar fica como está.
 - **Como funciona:** cada criatura tem uma voz em `src/ui/invocacoes.js`; sem o arquivo `inv_...`, toca só o carimbo. Quem tem voz não toca o carimbo (pedido de K, 26/12).
 - **Situação:** todas as criaturas estão no mapa de vozes e os 116 sons estão no jogo, com o `inv_drone` refeito. O volume já é igualado por `mede`, em `som.js`. `tools/baixar-sons.mjs` e `.bat` não são mais necessários: K prefere baixar os sons ele mesmo.
 - **Músicas por tela (26/12), a pedido de K:** `musica` toca no menu, cartas, loja e missões; `musica_luta`, nas lutas; `musica_silverpawn` (punk rock), na luta dele. `pinta` escolhe com `musica()`. Arquivo `musica_` + id do inimigo vale só para aquela luta. Trocar um arquivo de música exige acertar a duração em `LACO`, em `som.js`.
-- **Vitória e poderes heroicos (26/12):** o código já toca `vitoria`, `poder_cacador`, `poder_shinobi` e `poder_hacker` quando os `.mp3` existirem em `src/ui/sons`. Até lá, usa `carimbo` e `altofalante`. Fluxo no ElevenLabs: "Guild for Hire - vitoria e poderes".
+- **Efeitos novos (26/12), a pedido de K:** 22 sons do ElevenLabs: vitória, derrota, poder de cada classe, dano forte e no herói, redução, bloqueio, golpe de arma, flecha, magia de cada classe e dos inimigos, compra e a habilidade de cinco chefes. A lista de quando cada um toca está em `src/ui/sons/LEIA.md`; volumes em `VOL`, em `som.js`. Fluxo no ElevenLabs: "Guild for Hire - vitoria e poderes".
 
 ## Brief de imagens (26/12)
 

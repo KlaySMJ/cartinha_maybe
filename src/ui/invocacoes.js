@@ -35,6 +35,9 @@ export const VOZES = {
   colecionador: ['armadura', 1.1], anao: ['velho', 1.2], emprestada: ['armadura', .8], colecionadora: ['ninja', 1.2], malabarista: ['bobo', 1.1], sonambula: ['assistente', 1.15], nuvenzinha: ['fantasma', 1.3], dragao_dados: ['dragao', .85],
   // Fichas
   caixa: ['bau', 1.4], atena: ['coruja', .85], cavalinho: ['cavalo_trevas', 1.35],
+  // Rodada 8: vila do Lince e quartel da Cobra
+  vaso: ['bobo', 1.2], fadinha: ['pop_gente', 1.45], lince_jovem: ['gato', 1.1], cavalo_emburrado: ['cavalo_escovado', .85], coruja_tagarela: ['coruja', 1.2], ferreiro: ['bigorna', .9], guardiao_pedra: ['golem', .8],
+  barril: ['bau', .85], guarda_plantao: ['apito', 1.1], reforco: ['corrida', 1.1], arbusto: ['palha', 1.1], guarda_distraido: ['pop_gente', .85], guarda_noite: ['armadura', .85], vibora: ['cobra', 1.1], soldado47: ['armadura', 1], soldado48: ['armadura', 1.2], torre_vigia: ['porta', .85], carroca_barris: ['carroca', .9], engenhoca: ['cavalo_madeira', .7],
   // Neutras e de classe que vieram depois
   estatua_viva: ['estatua_viva', 1], bardo: ['bardo', 1], isekai: ['caminhao', 1], taverneira: ['taverneira', 1], olheiro: ['luneta', 1], carteiro: ['carteiro', 1], espia: ['espia', 1], assistente: ['assistente', 1],
 };

@@ -1850,6 +1850,7 @@ svg .f {
   z-index: 53;
 }
 #arma[hidden],
+#rarma[hidden],
 .cpo[hidden] {
   display: none;
 }
@@ -1861,24 +1862,28 @@ svg .f {
   overflow: hidden;
   background: var(--lilas);
 }
-#arma .et {
+#arma .et,
+#rarma .et {
   position: absolute;
   width: 54px;
   height: 54px;
   bottom: -16px;
   z-index: 2;
 }
-#arma .et .num {
+#arma .et .num,
+#rarma .et .num {
   position: absolute;
   inset: 0;
   display: grid;
   place-items: center;
   font-size: 29px;
 }
-#arma .at {
+#arma .at,
+#rarma .at {
   left: -14px;
 }
-#arma .vi {
+#arma .vi,
+#rarma .vi {
   right: -14px;
 }
 #arma.pronta .disco {
@@ -2825,6 +2830,59 @@ svg .f {
   .aponta circle {
     animation: none;
   }
+}
+#rarma {
+  left: 1318px;
+  top: 192px;
+  width: 100px;
+  height: 100px;
+  z-index: 53;
+}
+#rarma .disco {
+  border-color: var(--ink);
+  box-shadow: 0 0 0 5px var(--rosa);
+}
+#rival.avanca {
+  z-index: 74;
+}
+#rival.avanca .vida,
+#rival.avanca .suor {
+  visibility: hidden;
+}
+.pata-golpe.item {
+  width: 200px;
+  height: 200px;
+  margin: -100px 0 0 -100px;
+}
+.pata-golpe.item img {
+  width: 100%;
+  height: 100%;
+}
+.uni.sono .fig {
+  filter: saturate(.45) brightness(.86);
+}
+.uni.sono .fig img {
+  animation: none;
+  rotate: 7deg;
+}
+.uni.sono .espera {
+  display: none;
+}
+.uni.sono::after {
+  content: "Zz";
+  position: absolute;
+  left: 34px;
+  bottom: 176px;
+  font: 800 46px Gra, sans-serif;
+  color: #fff;
+  -webkit-text-stroke: 8px var(--ink);
+  paint-order: stroke fill;
+  transform: rotate(12deg);
+  pointer-events: none;
+  z-index: 3;
+}
+.uni.presa .fig {
+  filter: saturate(.6);
 }
 
 /* src/styles/index.css */

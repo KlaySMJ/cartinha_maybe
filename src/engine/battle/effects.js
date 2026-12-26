@@ -6,7 +6,7 @@ import { FATIGUE_LIMIT, HAND_LIMIT, SLOTS } from '../../data/config.js';
 import { pick, rand, shuffle } from '../rng.js';
 import { finish, resolveDeaths } from './deaths.js';
 import { emit } from './events.js';
-import { def, find, getAtk, isToken, openSlots, other } from './queries.js';
+import { def, find, getAtk, hidden, isToken, openSlots, other } from './queries.js';
 import { newCreature } from './state.js';
 import { equipWeapon, smokeBlocks, throwPower, weaponCtx } from './weapons.js';
 
@@ -37,6 +37,9 @@ export function syncHorda(b) {
 }
 // Avisa os companheiros de mesa de que uma criatura entrou.
 export function joined(b, s, c) {
+  // Mina no Chão: estoura na primeira criatura que o oponente põe em campo.
+  const foe = b.sides[other(s)];
+  if (foe.mines) { foe.mines--; emit(b, 'mine', { target: c.uid }, `${def(c).name} pisou na mina.`); damageMany(b, [c.uid], 3); }
   for (const x of [...b.sides[s].board]) if (x !== c) def(x).onAllyIn?.(ctx(b, s, { self: x.uid }), c);
   for (const id of b.sides[s].passives) PASSIVES[id].onJoin?.(ctx(b, s), c);
 }
@@ -135,13 +138,14 @@ export function foeAttacked(b, s, who, target) {
   for (const id of side.passives) PASSIVES[id].onFoeAttack?.(ctx(b, other(s)), who, target);
 }
 // Vira pedra: não ataca mais neste turno nem no próximo turno do dono.
-export function petrify(b, who) {
+// sono: o mesmo efeito, com outro desenho (Dardo Sonífero).
+export function petrify(b, who, sono = false) {
   const hero = typeof who === 'string', x = hero ? b.sides[who.slice(5)] : find(b, who);
   if (!x || (!hero && x.hp <= 0)) return;
   // A conta baixa no fim do turno do dono: 2 no turno dele (perde o próximo), 1 no turno do outro.
   const n = b.active === (hero ? who.slice(5) : x.owner) ? 2 : 1;
-  if (hero) x.heroStone = Math.max(x.heroStone, n); else x.stone = Math.max(x.stone || 0, n);
-  emit(b, 'petrify', { target: who }, `${hero ? x.name : def(x).name} virou pedra.`);
+  if (hero) x.heroStone = Math.max(x.heroStone, n); else { x.sono = sono && (!x.stone || !!x.sono); x.stone = Math.max(x.stone || 0, n); }
+  emit(b, 'petrify', { target: who, sono }, `${hero ? x.name : def(x).name} ${sono ? 'dormiu' : 'virou pedra'}.`);
 }
 // Leva a criatura para o outro lado até o fim do turno. Ela continua sendo do dono (home).
 function cross(b, c, to, slot) {
@@ -375,7 +379,8 @@ export function ctx(b, s, extra = {}) {
     foeDraw: n => draw(b, foe, n),
     stealCopy: () => { const h = b.sides[foe].hand; if (h.length) give(b, s, pick(b, h).id); }, // copia uma carta da mão do outro lado
     chance: () => rand(b) < .5,
-    petrify: t => petrify(b, t),
+    petrify: t => petrify(b, t), sleep: t => petrify(b, t, true),
+    me: () => find(b, g.self), oneOf: l => pick(b, l), hiding: () => hidden(b, s), layMine: () => { b.sides[s].mines++; },
     lure: t => lure(b, t),
     sendBack: t => sendBack(b, t),
     inDiscard: () => b.sides[s].discard.some(c => c.uid === g.self),

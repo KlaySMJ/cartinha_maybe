@@ -1,0 +1,105 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { CARDS } from '../src/data/cards/index.js';
+import { ENEMIES } from '../src/data/enemies/index.js';
+import { PACK_SIZE } from '../src/data/config.js';
+import { PASSIVES } from '../src/data/passives/index.js';
+import * as B from '../src/engine/battle/index.js';
+import { enemyAction, enemyTurn } from '../src/engine/ai/index.js';
+import { drawn } from '../src/ui/art/index.js';
+
+function setup({ hand = [], mine = [], foes = [], enemy = 'lince', cls = 'cacador', seed = 7 } = {}) {
+  const b = B.createBattle({ deck: Array(20).fill('cavaleiro'), enemyId: enemy, cls, seed, record: true });
+  B.mulligan(b, []);
+  const put = (s, id) => { const d = CARDS[id], c = { uid: b.nextUid++, id, owner: s, slot: b.sides[s].board.length, atk: d.atk, hp: d.hp, maxHp: d.hp, tempAtk: 0, kw: [], tempKw: [], equip: null, sick: false, attacks: 1 }; b.sides[s].board.push(c); return c; };
+  const p = b.sides.player, e = b.sides.enemy;
+  p.mana = p.maxMana = 7; p.hand = hand.map(id => ({ uid: b.nextUid++, id })); e.hand = [];
+  b.events = [];
+  return { b, p, e, h: p.hand.map(c => c.uid), m: mine.map(id => put('player', id)), f: foes.map(id => put('enemy', id)) };
+}
+const ids = side => side.board.map(c => c.id);
+// Vai para o turno inimigo de número n, sem jogar nada nos anteriores.
+const turnoRival = (x, n) => { x.e.turns = n - 1; B.endTurn(x.b); };
+const joga = (x, id, o = {}) => { const uid = x.b.nextUid++; x.e.mana = 9; x.e.hand.push({ uid, id }); B.playCard(x.b, 'enemy', uid, o); return uid; };
+const tem = (x, t) => x.b.events.filter(e => e.t === t);
+
+test('rodada 8: dois inimigos de 30 de vida, 38 cartas, até 3 cópias, e pacotes sempre de 3', () => {
+  const l = Object.values(ENEMIES).filter(e => e.round === 8); assert.equal(l.length, 2); assert.equal(PACK_SIZE, 3);
+  for (const e of l) { assert.equal(e.hp, 30); assert.equal(Object.values(e.deck).reduce((a, n) => a + n), 38); assert.ok(Object.values(e.deck).every(n => n <= 3)); for (const i of e.passives) assert.ok(PASSIVES[i], i); }
+  for (let t = 1; t < 9; t++) assert.ok(drawn().includes(PASSIVES.bau.face({ turns: t })));
+});
+
+test('Lince: baú a cada 2 turnos, na ordem bomba, gancho e espada', () => {
+  let x = setup({ mine: ['orc', 'estagiario'] }); turnoRival(x, 1); assert.equal(tem(x, 'chest').length, 0);
+  x = setup({ mine: ['orc', 'estagiario'] }); const vida = x.m[0].hp; turnoRival(x, 2);
+  assert.equal(vida - x.m[0].hp, 3, 'bomba na mais forte'); assert.equal(x.p.board.length, 2 - (x.m[0].hp <= 0));
+  x = setup({ mine: ['orc', 'estagiario'] }); turnoRival(x, 4); assert.deepEqual(ids(x.p), ['orc']); assert.ok(x.p.hand.some(c => c.uid === x.m[1].uid), 'gancho devolve a mais fraca');
+  x = setup(); turnoRival(x, 6); assert.deepEqual([x.e.weapon.id, x.e.weapon.atk, x.e.weapon.dur], ['espada_madeira', 3, 2]);
+  x = setup(); B.endTurn(x.b); joga(x, 'ferreiro'); B.endTurn(x.b); turnoRival(x, 6); assert.deepEqual([x.e.weapon.id, x.e.weapon.dur], ['espada_montanha', 4], 'conserta a que ele já tem');
+  x = setup(); turnoRival(x, 8); assert.equal(tem(x, 'chest')[0].item, 'bomba', 'volta ao começo');
+});
+
+test('Lince: ataca com a arma, leva o dano de volta e quebra tudo em volta', () => {
+  const x = setup({ mine: ['orc', 'cavaleiro', 'estagiario'] }); B.endTurn(x.b); joga(x, 'ferreiro');
+  const [a, c, d] = x.m, antes = [c.hp, d.hp], hp = x.e.hp, back = B.getAtk(x.b, a);
+  B.heroAttack(x.b, a.uid);
+  assert.ok(a.hp <= 0); assert.equal(x.e.hp, hp - back); assert.deepEqual([c.hp, d.hp], antes.map(n => n - 1)); assert.equal(x.e.weapon.dur, 1);
+  assert.throws(() => B.heroAttack(x.b, c.uid), /já atacou/);
+});
+
+test('Lince: a IA equipa, bate com a arma e some com ela quando acaba', () => {
+  const x = setup(); x.e.deck = []; B.endTurn(x.b); x.e.hand = [{ uid: 990, id: 'ferreiro' }]; x.e.mana = 5; const hp = x.p.hp;
+  enemyTurn(x.b); assert.equal(x.p.hp, hp - 5); assert.equal(x.e.weapon.dur, 1); B.endTurn(x.b);
+  x.e.hand = []; assert.equal(enemyAction(x.b).t, 'heroAttack');
+  while (x.b.active === 'enemy') enemyTurn(x.b); assert.equal(x.e.weapon, null); assert.ok(!x.e.discard.some(c => c.id === 'espada_montanha'));
+});
+
+test('Lince: cartas', () => {
+  let x = setup({ mine: ['cavaleiro'] }); B.endTurn(x.b); const n = x.e.hand.length;
+  joga(x, 'fadinha'); assert.equal(x.e.weapon, null); joga(x, 'guardiao_pedra'); assert.ok(!B.canAttack(x.b, x.e.board[1]));
+  x = setup({ mine: ['cavaleiro'] }); B.endTurn(x.b); joga(x, 'ferreiro'); joga(x, 'fadinha'); assert.equal(B.getWeaponAtk(x.b, 'enemy'), 6); joga(x, 'guardiao_pedra'); assert.ok(B.canAttack(x.b, x.e.board.find(c => c.id === 'guardiao_pedra')), 'armado, tem Investida');
+  x = setup(); B.endTurn(x.b); x.e.hand = []; joga(x, 'bau_grande'); joga(x, 'coruja_tagarela'); assert.ok(x.e.hand.some(c => c.id === 'bau_grande'));
+  x = setup({ foes: ['cavalo_emburrado'] }); B.endTurn(x.b); joga(x, 'escudo_madeira', { targets: [x.f[0].uid] }); assert.ok(x.f[0].block); assert.equal(x.f[0].hp, 5);
+  x = setup({ mine: ['orc', 'estagiario'] }); B.endTurn(x.b); joga(x, 'templo_agua'); x.m[1].hp = 2; B.endTurn(x.b); assert.ok(!B.canAttack(x.b, x.m[1])); assert.equal(B.heldBy(x.b, x.m[1]), 'Templo da Água'); x.m[1].hp = 3; assert.ok(B.canAttack(x.b, x.m[1]));
+  x = setup(); B.endTurn(x.b); joga(x, 'espada_lendaria'); const hp = x.p.hp; B.heroAttack(x.b, 'hero:player'); assert.equal(x.p.hp, hp - 6);
+  x = setup(); B.endTurn(x.b); joga(x, 'espada_lendaria'); x.e.hp = 19; const h2 = x.p.hp; B.heroAttack(x.b, 'hero:player'); assert.equal(x.p.hp, h2 - 4);
+});
+
+test('Cobra: escondida não pode ser atacada; sem quebrar o barril, dá o bote', () => {
+  const x = setup({ enemy: 'cobra', cls: 'shinobi', mine: ['drone'] }); turnoRival(x, 2);
+  assert.deepEqual(ids(x.e), ['barril']); assert.ok(B.hidden(x.b, 'enemy')); x.e.hand = []; B.endTurn(x.b);
+  x.m[0].kw.push('Esquivo'); assert.deepEqual(B.attackTargets(x.b, x.m[0]), [x.e.board[0].uid]);
+  const hp = x.p.hp; B.endTurn(x.b); assert.equal(x.p.hp, hp - 3); assert.deepEqual(ids(x.e), [], 'o barril some'); assert.equal(tem(x, 'ambush').length, 1);
+});
+
+test('Cobra: quebrar o barril acha a Cobra ou chama um guarda, e não há bote', () => {
+  const r = { achou: 0, alarme: 0 };
+  for (let seed = 1; seed <= 60; seed++) {
+    const x = setup({ enemy: 'cobra', mine: ['orc'], seed }); turnoRival(x, 2); x.e.hand = []; B.endTurn(x.b);
+    const hp = x.e.hp; B.attack(x.b, x.m[0].uid, x.e.board[0].uid); assert.ok(!B.hidden(x.b, 'enemy'));
+    const sobra = CARDS.orc.kw.includes('Atropelar') ? Math.max(0, B.getAtk(x.b, x.m[0]) - 3) : 0;
+    if (x.e.board.length) { r.alarme++; assert.deepEqual(ids(x.e), ['guarda_plantao']); assert.equal(x.e.hp, hp - sobra); } else { r.achou++; assert.equal(x.e.hp, hp - 4 - sobra); }
+    const vida = x.p.hp; x.e.board = []; B.endTurn(x.b); assert.equal(x.p.hp, vida, 'sem bote');
+  }
+  assert.ok(r.achou > 15 && r.alarme > 15, JSON.stringify(r));
+});
+
+test('Cobra: barril de carta sempre dá o alarme, e com a mesa cheia ela não se esconde', () => {
+  for (let seed = 1; seed <= 12; seed++) { const x = setup({ enemy: 'cobra', seed }); B.endTurn(x.b); joga(x, 'barril_reserva'); const hp = x.e.hp; x.e.board[0].hp = 0; B.endTurn(x.b); assert.deepEqual(ids(x.e), ['guarda_plantao']); assert.equal(x.e.hp, hp); }
+  const y = setup({ enemy: 'cobra', foes: ['soldado47', 'soldado47', 'soldado47'] }); turnoRival(y, 2); assert.ok(!B.hidden(y.b, 'enemy')); assert.equal(y.e.board.length, 3);
+});
+
+test('Cobra: cartas', () => {
+  let x = setup({ enemy: 'cobra', foes: ['guarda_distraido', 'arbusto'] }); turnoRival(x, 1); assert.equal(B.getAtk(x.b, x.f[1]), 2); assert.ok(B.canAttack(x.b, x.f[0]));
+  joga(x, 'barril_reserva'); assert.ok(!B.canAttack(x.b, x.f[0]), 'distraído com o barril');
+  x = setup({ enemy: 'cobra', mine: ['orc'] }); B.endTurn(x.b); joga(x, 'dardo', { targets: [x.m[0].uid] }); assert.ok(x.m[0].sono); B.endTurn(x.b); assert.ok(!B.canAttack(x.b, x.m[0])); B.endTurn(x.b); assert.ok(!x.m[0].sono); B.endTurn(x.b); assert.ok(B.canAttack(x.b, x.m[0]));
+  x = setup({ enemy: 'cobra', foes: ['guarda_noite', 'barril'] }); x.f[1].hp = 0; B.endTurn(x.b); assert.equal(B.getAtk(x.b, x.f[0]), 5);
+  x = setup({ enemy: 'cobra', foes: ['barril', 'barril'] }); B.endTurn(x.b); x.e.hand = []; joga(x, 'concha'); assert.equal(x.e.hand.length, 3);
+  x = setup({ enemy: 'cobra' }); B.endTurn(x.b); x.e.hand = []; joga(x, 'vibora'); assert.ok(B.canAttack(x.b, x.e.board[0])); assert.equal(B.getAtk(x.b, x.e.board[0]), 6); B.endTurn(x.b); assert.equal(B.getAtk(x.b, x.e.board[0]), 2);
+  x = setup({ enemy: 'cobra', hand: ['cavaleiro'] }); B.endTurn(x.b); joga(x, 'mina'); x.e.hand = []; B.endTurn(x.b); x.p.mana = 7; B.playCard(x.b, 'player', x.h[0]); assert.equal(x.p.board.length, CARDS.cavaleiro.hp > 3 ? 1 : 0); assert.equal(x.e.mines, 0);
+  x = setup({ enemy: 'cobra', mine: ['trex'], foes: ['barril'] }); B.endTurn(x.b); const v = x.m[0].hp; joga(x, 'costas', { targets: [x.m[0].uid] }); assert.equal(x.m[0].hp, v - 3); x.f[0].toca = true; joga(x, 'costas', { targets: [x.m[0].uid] }); assert.ok(x.m[0].hp <= v - 8);
+  x = setup({ enemy: 'cobra', foes: ['torre_vigia'], mine: ['orc', 'estagiario'] }); B.endTurn(x.b); const w = x.m[1].hp; B.endTurn(x.b); assert.equal(w - x.m[1].hp, 2);
+  x = setup({ enemy: 'cobra', foes: ['soldado47', 'carroca_barris'] }); x.f[0].hp = x.f[1].hp = 0; B.endTurn(x.b); assert.deepEqual(ids(x.e).sort(), ['barril', 'barril', 'soldado48']);
+  x = setup({ enemy: 'cobra', mine: ['trex', 'estagiario'] }); B.endTurn(x.b); const t = x.m[0].hp; joga(x, 'engenhoca'); assert.equal(t - x.m[0].hp, 4);
+  x = setup({ enemy: 'cobra' }); B.endTurn(x.b); joga(x, 'alarme'); B.endTurn(x.b); B.endTurn(x.b); assert.deepEqual(ids(x.e).filter(i => i === 'reforco'), ['reforco']);
+});

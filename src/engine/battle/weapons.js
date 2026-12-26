@@ -1,9 +1,9 @@
-// Armas, Oferenda e Fumaça. O estado existe nos dois lados, mas só o Shinobi usa armas por enquanto.
+// Armas, Oferenda e Fumaça. O estado existe nos dois lados: usam armas o Shinobi e o Lince (rodada 8).
 import { PASSIVES } from '../../data/passives/index.js';
 import { resolveDeaths } from './deaths.js';
-import { countForPower, ctx, damageHero, foeAttacked, soak } from './effects.js';
+import { countForPower, ctx, damageHero, damageMany, foeAttacked, soak } from './effects.js';
 import { emit } from './events.js';
-import { def, find, getAtk, other } from './queries.js';
+import { def, find, getAtk, hidden, other } from './queries.js';
 
 export const MAX_SMOKE = 3;
 export const weaponState = () => ({ weapon: null, weaponTemp: 0, smoke: 0, offered: false, stepped: false, heroAttacks: 1 });
@@ -24,7 +24,7 @@ export function canHeroAttack(b, s) {
 export function heroAttackTargets(b, s) {
   const side = b.sides[s], foe = other(s), list = b.sides[foe].board.map(c => c.uid);
   if (!side.weapon) return [];
-  if (!list.length || side.stepped || weaponKw(side.weapon, 'Esquivo')) list.push('hero:' + foe);
+  if (!hidden(b, foe) && (!list.length || side.stepped || weaponKw(side.weapon, 'Esquivo'))) list.push('hero:' + foe);
   return list;
 }
 export const canOffer = (b, c) => myTurn(b, c.owner) && !!def(c).offer && !b.sides[c.owner].offered;
@@ -93,6 +93,10 @@ export function heroAttack(b, target) {
     damageHero(b, s, back);
     if (excess > 0 && weaponKw(w, 'Atropelar')) damageHero(b, foe, excess);
   }
+  // Quebra Tudo em Volta e efeitos da própria arma
+  const volta = side.passives.reduce((n, p) => n + (PASSIVES[p].sweep || 0), 0);
+  if (volta) damageMany(b, b.sides[foe].board.filter(c => c.uid !== target && c.hp > 0).map(c => c.uid), volta);
+  def(w).onStrike?.(ctx(b, s));
   foeAttacked(b, s, 'hero:' + s, target);
   if (def(w).growth) { w.atk += def(w).growth; emit(b, 'weapon', { side: s }, `${name}: +${def(w).growth} de ataque.`); }
   if (side.weapon === w) wear(b, s);

@@ -7,7 +7,7 @@ export const rodada7 = {
   pintor: criatura('Pintor da Corte', '🎨', 3, 2, 4, { text: 'Ao entrar: compre 2 cartas.', fine: 'Aprendeu cedo a não pintar o que vê.', onEnter: g => g.draw(2) }),
   cavalo_escovado: criatura('Cavalo Escovado', '🐎', 3, 4, 2, { kw: ['Investida'], fine: 'Cem escovadas por dia. Ele conta.' }),
   irmao_feio: criatura('Irmão Menos Bonito', '🛡️', 4, 4, 5, { text: 'Ao entrar: cause 2 de dano a uma criatura. Se ela morrer, compre 1 carta.', target: ['inimiga'], onEnter: g => { const c = g.theirs().find(x => x.uid === g.targets[0]); if (!c) return; g.damage(c.uid, 2); if (c.hp <= 0) g.draw(1); }, fine: 'Fez todas as missões. Não saiu em nenhum quadro.' }),
-  estatua: criatura('Estátua de Si Mesmo', '🗿', 5, 5, 7, { text: 'Ao morrer: invoque uma Estátua Feia 0/7.', onDeath: g => g.summon('estatua_feia'), fine: 'Encomendada por ele. Inaugurada por ele. Aplaudida por ele.' }),
+  estatua: criatura('Estátua de Si Mesmo', '🗿', 5, 4, 7, { text: 'Ao morrer: invoque uma Estátua Feia 0/7.', onDeath: g => g.summon('estatua_feia'), fine: 'Encomendada por ele. Inaugurada por ele. Aplaudida por ele.' }),
   estatua_feia: criatura('Estátua Feia', '🗿', 0, 0, 7, { token: true, fine: 'O escultor cobrava por hora. Acabou a verba.' }),
   espelho_meu: criatura('Espelho Meu', '🪞', 3, 0, 5, { text: 'Ao entrar: se o seu herói não sofreu dano no turno anterior, recebe +3 de ataque.', fine: 'Existe alguém mais belo? Ele pediu para pensar.', onEnter: g => { if (!g.side.lastHurt) g.buff(g.self, 3, 0); } }),
   irma_bela: criatura('Irmã Bela', '👸', 6, 2, 5, { text: 'Ao entrar: invoque um Irmão Menos Bonito do seu baralho.', fine: 'Ficou com o nariz da família. O irmão, com o resto.', onEnter: g => g.summonFromDeck('irmao_feio') }),

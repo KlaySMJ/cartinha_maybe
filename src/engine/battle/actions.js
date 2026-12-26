@@ -39,6 +39,7 @@ export function playCard(b, s, uid, { tributes = [], targets = [], slot } = {}) 
   if (isCreature) side.discount = 0;
   else if (d.type !== 'arma') { side.spellDiscount = 0; menos = side.hex; side.hex = 0; side.spellsPlayed++; countForPower(b, s, 'magia'); }
   emit(b, 'play', { side: s, id: card.id, targets }, `${side.name}: ${d.name}.`);
+  if (d.type === 'magia' || d.type === 'campo') side.lastSpell = card.id;
   // Gato que Discorda: a magia é gasta sem fazer efeito.
   if (side.spellNull && (d.type === 'magia' || d.type === 'campo')) {
     side.spellNull--; side.discard.push(card);

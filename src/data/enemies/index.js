@@ -5,5 +5,6 @@ import { rodada4 } from './rodada4.js';
 import { rodada5 } from './rodada5.js';
 import { rodada6 } from './rodada6.js';
 import { rodada7 } from './rodada7.js';
+import { rodada8 } from './rodada8.js';
 
-export const ENEMIES = { ...rodada1, ...rodada2, ...rodada3, ...rodada4, ...rodada5, ...rodada6, ...rodada7 };
+export const ENEMIES = { ...rodada1, ...rodada2, ...rodada3, ...rodada4, ...rodada5, ...rodada6, ...rodada7, ...rodada8 };

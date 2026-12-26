@@ -33,6 +33,7 @@ export function startTurn(b, s) {
     resolveDeaths(b);
   }
   for (const c of [...b.sides[other(s)].board, ...side.board]) if (c.equip?.by === s) def(c.equip).onTick?.(ctx(b, s, { self: c.uid }));
+  for (const c of [...side.board]) if (c.hp > 0 && !b.winner) def(c).onTurnStart?.(ctx(b, s, { self: c.uid }));
   resolveDeaths(b);
   if (!b.winner) draw(b, s);
 }
@@ -40,11 +41,12 @@ export function endTurn(b) {
   if (b.phase !== 'main' || b.winner) return;
   const s = b.active, side = b.sides[s];
   side.spellDiscount = 0; side.copyNext = false;
-  for (const x of ['player', 'enemy']) for (const c of b.sides[x].board) { c.tempAtk = 0; c.tempKw = []; c.noHero = false; if (x === s && c.stone) c.stone--; }
+  for (const x of ['player', 'enemy']) for (const c of b.sides[x].board) { c.tempAtk = 0; c.tempKw = []; c.noHero = false; if (x === s && c.stone && !--c.stone) c.sono = false; }
   if (side.heroStone) side.heroStone--;
   weaponTurnEnd(side);
   for (const id of side.passives) PASSIVES[id].onTurnEnd?.(ctx(b, s));
   for (const c of [...side.board]) if (c.home) sendBack(b, c.uid); // criatura roubada volta no fim do turno
+  for (const c of [...side.board]) if (c.hp > 0) def(c).onTurnEnd?.(ctx(b, s, { self: c.uid }));
   if (side.field) def(side.field).onEnd?.(ctx(b, s));
   for (const id of b.sides[other(s)].passives) PASSIVES[id].onFoeTurnEnd?.(ctx(b, other(s)));
   resolveDeaths(b);

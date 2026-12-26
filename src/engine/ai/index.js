@@ -1,5 +1,5 @@
 // Decisão do inimigo: uma ação por vez, na ordem descrita em docs/regras.md (1.10).
-import { act, attackTargets, canAttack, combatDamage, def, find, getAtk, getCost, hasKw, other, validTargets, whyNotPlay } from '../battle/index.js';
+import { act, attackTargets, canAttack, canHeroAttack, combatDamage, def, find, getAtk, getCost, getWeaponAtk, hasKw, heroAttackTargets, other, validTargets, whyNotPlay } from '../battle/index.js';
 import { PASSIVES } from '../../data/passives/index.js';
 import { SLOTS } from '../../data/config.js';
 
@@ -31,6 +31,24 @@ function bestAttack(b, s) {
       if (hasKw(b, c, 'Atropelar')) score += Math.max(0, a - t.hp);
     }
     if (score > bestScore) { best = { t: 'attack', uid: c.uid, target }; bestScore = score; }
+  }
+  return best;
+}
+
+// Golpe do herói com a arma. Ele leva o ataque de volta, então só vale quando rende: bater em você, matar ou varrer a mesa.
+function heroStrike(b, s) {
+  if (!canHeroAttack(b, s)) return null;
+  const side = b.sides[s], foe = b.sides[other(s)], a = getWeaponAtk(b, s), hero = 'hero:' + other(s), volta = side.passives.reduce((n, p) => n + (PASSIVES[p].sweep || 0), 0);
+  let best = null, bestScore = 2;
+  for (const target of heroAttackTargets(b, s)) {
+    let score = 5 + a;
+    if (target === hero) { if (a >= foe.hp) return { t: 'heroAttack', target }; }
+    else {
+      const t = find(b, target), back = getAtk(b, t), sai = n => (c => (c.hp <= n && !c.block ? value(b, c) + 3 : 0));
+      if (back >= side.hp && !side.shield) continue;
+      score = sai(a)(t) + Math.min(a, t.hp) + foe.board.filter(c => c !== t).reduce((n, c) => n + sai(volta)(c) + (volta ? 1 : 0), 0) - back * (side.hp <= 10 ? 1.6 : .8);
+    }
+    if (score > bestScore) { best = { t: 'heroAttack', target }; bestScore = score; }
   }
   return best;
 }
@@ -67,6 +85,7 @@ const USOS = {
   ram: x => x.se(x.compra), abas: x => x.se(x.compra), wifi: x => x.se(x.compra && x.side.hand.length <= 3), manual: x => x.se(x.compra), bola_cristal: x => x.se(x.compra && !x.side.field),
   seguro: x => x.se(!x.side.field), bandeirada: x => x.se(!x.side.field && x.side.board.some(c => hasKw(x.b, c, 'Investida') || hasKw(x.b, c, 'Esquivo'))), firewall: x => x.se(!x.side.field), newsletter: x => x.se(!x.side.field), maquina_fumaca: x => x.se(!x.side.field),
   pirata: x => x.se(x.side.hand.length <= 6), sumico: x => x.se(true), bomba_fumaca: x => x.se(true),
+  dardo: x => x.um(x.foes.filter(c => !c.stone && getAtk(x.b, c) >= 2).sort((p, q) => getAtk(x.b, q) - getAtk(x.b, p))[0]?.uid),
   bumerangue: x => x.um(x.mata(1)), acertou: x => x.um(x.mata(1)), jogar_fora: x => x.um(x.mata(3)), caixa_kunais: x => x.se(!x.side.field),
   achados: x => x.se(x.compra), torrent: x => x.se(x.compra), sincronizar: x => x.se(x.side.hand.length <= 5), zip: x => x.se(x.side.scripts >= 2),
   botao: x => x.se(x.soma(x.foes) - x.soma(x.side.board) >= 5), voltar_tempo: x => x.se(x.foes.length - x.side.board.length >= 2),
@@ -112,6 +131,9 @@ export function enemyAction(b) {
   const lethal = bestAttack(b, s);
   const foe = b.sides[other(s)];
   if (lethal && typeof lethal.target === 'string' && ready.reduce((n, c) => n + getAtk(b, c), 0) >= foe.hp) return lethal;
+  // Arma: equipa se for melhor que a atual e bate antes das criaturas, para abrir caminho.
+  const arma = playable.find(c => def(c).type === 'arma' && (!side.weapon || def(c).atk > getWeaponAtk(b, s)));
+  if (arma) return { t: 'play', uid: arma.uid };
 
   const removal = removalAction(b, s, playable);
   if (removal) return removal;
@@ -123,10 +145,10 @@ export function enemyAction(b) {
   if (rushed) return rushed;
 
   if (by('grito') && ready.length) return { t: 'play', uid: by('grito').uid };
-  const holder = side.board.filter(c => !c.home).filter(c => !c.equip || (def(c.equip).atk || 0) < 0).sort((x, y) => y.hp - x.hp)[0];
+  const holder = side.board.filter(c => !c.home).filter(c => !c.equip || (def(c.equip).atk || 0) < 0).sort((x, y) => (getAtk(b, y) > 0) - (getAtk(b, x) > 0) || y.hp - x.hp)[0];
   if (by('equipar') && holder) return { t: 'play', uid: by('equipar').uid, targets: [holder.uid] };
 
-  const hit = bestAttack(b, s);
+  const hit = heroStrike(b, s) || bestAttack(b, s);
   if (hit) return hit;
 
   const creature = creatureAction(b, s, creatures);

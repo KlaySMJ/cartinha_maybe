@@ -10,6 +10,8 @@ import { goblins } from './characters/goblins.js';
 import { grupos } from './characters/grupos.js';
 import { hacker } from './characters/hacker.js';
 import { gosmas } from './characters/gosmas.js';
+import { cobraArte } from './characters/cobra.js';
+import { linceArte } from './characters/lince.js';
 import { lobos } from './characters/lobos.js';
 import { compra } from './characters/compra.js';
 import { disco } from './characters/disco.js';
@@ -29,7 +31,7 @@ import { silverpawn } from './characters/silverpawn.js';
 import { trolls } from './characters/trolls.js';
 import { vampiro } from './characters/vampiro.js';
 
-const ART = { ...cacador, ...cacadorRecompensas, ...neutras, ...ratos, ...lobos, ...gosmas, ...goblins, ...esqueletos, ...cogumelos, ...brejo, ...trolls, ...passivas, ...shinobi, ...hacker, ...mimico, ...disco, ...vampiro, ...silverpawn, ...especiais, ...medusa, ...flautista, ...abobora, ...passivasBoss, ...compra, ...paladino, ...feiticeira, ...arqueira, ...loja, ...grupos };
+const ART = { ...cacador, ...cacadorRecompensas, ...neutras, ...ratos, ...lobos, ...gosmas, ...goblins, ...esqueletos, ...cogumelos, ...brejo, ...trolls, ...passivas, ...shinobi, ...hacker, ...mimico, ...disco, ...vampiro, ...silverpawn, ...especiais, ...medusa, ...flautista, ...abobora, ...passivasBoss, ...compra, ...paladino, ...feiticeira, ...arqueira, ...loja, ...grupos, ...linceArte, ...cobraArte };
 export const portrait = (id, icon) => ART[id]?.() ?? `<span class="emoji">${icon}</span>`;
 export const heroPortrait = (id, icon) => portrait('heroi_' + id, icon);
 export const drawn = () => Object.keys(ART);

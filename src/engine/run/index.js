@@ -1,7 +1,7 @@
 // A run: rodadas, etapas e o que é salvo entre sessões.
 import { CLASSES } from '../../data/classes/index.js';
 import { ENEMIES } from '../../data/enemies/index.js';
-import { BOSS_ROUNDS, LAST_ROUND, MIN_DECK, PASSIVE_ROUNDS, packSize, SHOP_COINS, SPECIAL_ROUNDS } from '../../data/config.js';
+import { BOSS_ROUNDS, LAST_ROUND, MIN_DECK, PASSIVE_ROUNDS, PACK_SIZE, SHOP_COINS, SPECIAL_ROUNDS } from '../../data/config.js';
 import { pick } from '../rng.js';
 import { makeBossPassives, makePacks, makePassives, makeSpecials } from './rewards.js';
 import { makeShop } from './shop.js';
@@ -26,7 +26,7 @@ export function winBattle(run, stat) {
   run.stats.push(stat);
   if (run.round === LAST_ROUND) { run.stage = 'vitoria'; return; }
   run.stage = 'pacote';
-  run.offer = makePacks(run, packSize(run.round));
+  run.offer = makePacks(run, PACK_SIZE);
 }
 export function loseBattle(run, stat) { run.stats.push(stat); run.stage = 'derrota'; }
 

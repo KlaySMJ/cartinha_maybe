@@ -9,7 +9,7 @@ export const MAX_MANA = 7;
 export const ENEMY_EXTRA_MANA = 1; // o inimigo compensa jogar em segundo: começa com 2 e chega a 7 um turno antes
 export const FATIGUE_LIMIT = 5;
 
-export const LAST_ROUND = 7; // 10 na versão completa
+export const LAST_ROUND = 8; // 10 na versão completa
 export const MIN_DECK = 8;
 export const PASSIVE_ROUNDS = [2, 5];
 export const SPECIAL_ROUNDS = [3, 6];
@@ -17,6 +17,6 @@ export const BOSS_ROUNDS = [5]; // depois delas: passivas de boss na oferta
 export const SHOP_COINS = { 3: 2, 5: 3, 9: 4 }; // loja depois da rodada: moedas da visita. A da 9 passa a valer quando a run chegar lá
 export const SHOP_OPTIONS = 3; // quantas opções aparecem por visita, sorteadas das que existem em engine/run/shop.js
 export const SHOP_HP = 3; // vida máxima da Marmita
-export const packSize = round => (round <= 4 ? 3 : 2);
+export const PACK_SIZE = 3; // cartas por pacote, em todas as rodadas (era 2 a partir da 5; voltou a 3 com os inimigos de 30 de vida)
 
 export const DEBUG = true; // botão "Testar luta" no menu; troque para false na versão final

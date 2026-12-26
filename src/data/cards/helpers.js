@@ -18,6 +18,11 @@
 //   needsDeck: só pode ser jogada se houver essa carta no baralho; needsScripts: só depois de um Script nesta luta
 //   onAttacked(g, quem): uma criatura atacou esta
 //   onAllyIn(g, c): outra criatura entrou do mesmo lado
+//   onTurnStart(g) e onTurnEnd(g) (criatura): no início e no fim do turno do dono, enquanto ela estiver em campo
+//   idleWith: não ataca enquanto houver em campo uma criatura com esse id
+//   drown (campo): criaturas do oponente com essa vida ou menos não atacam
+//   onStrike(g) (arma): depois de cada golpe do herói com ela
+//   onDeath recebe g.corpo, a criatura que morreu
 export const criatura = (name, icon, cost, atk, hp, extra = {}) => ({ type: 'criatura', name, icon, cost, atk, hp, kw: [], text: '', ...extra });
 export const magia = (name, icon, cost, text, extra = {}) => ({ type: 'magia', name, icon, cost, text, ...extra });
 export const equipamento = (name, icon, cost, text, extra = {}) => ({ type: 'equipamento', name, icon, cost, text, target: ['aliada'], ...extra });

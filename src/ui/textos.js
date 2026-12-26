@@ -74,4 +74,6 @@ export const TITULOS = {
   paladino: "O Homem do Espelho",
   feiticeira: "Entre Duas Varinhas",
   arqueira: "Fogo Quase Amigo",
+  lince: "Adeus, Vasos",
+  cobra: "O Barril do Quartel",
 };

@@ -6,6 +6,7 @@
 // onFoeAttack (o oponente atacou: quem, alvo) e onFoeTurnEnd.
 // onCardKill (uma carta sua que chama g.cardKill matou uma criatura: id da carta).
 // volley: a rajada da Arqueira, chamada por g.volley().
+// sweep: dano que o golpe da arma do herói causa também às outras criaturas do oponente. face(side): desenho do ícone que muda durante a luta.
 // onEquipped (uma criatura sua recebeu equipamento seu).
 // Valores diretos: coupon (desconto na primeira carta cara), rescue (cura com pouca vida), calmAttack, throwBonus, extraHp, extraCards, firstTurnMana, earlyMana, secondLife, echo.
 import { cacador } from './cacador.js';

@@ -2,24 +2,38 @@ Coloque aqui os sons em `.mp3` com estes nomes e rode `npm run montar`.
 
 | Arquivo | Quando toca |
 |---|---|
-| `carimbo` | Criatura sem voz própria entra em campo; vitória, enquanto não houver `vitoria` |
-| `vitoria` | Vitória; a música volta 3 segundos depois |
+| `carimbo` | Criatura sem voz própria entra em campo |
+| `vitoria`, `derrota` | Fim da luta; a música volta 3 segundos depois |
 | `caneta` | Clique em botões |
 | `papel` | Você compra uma carta |
 | `pasta` | Carta jogada; troca de tela |
 | `teclas` | Carta copiada |
-| `baque` | Dano |
+| `baque` | Dano comum |
+| `dano_forte` | Dano maior que 3 |
+| `dano_heroi` | Dano no seu herói |
+| `bloqueio` | Dano bloqueado |
+| `golpe_arma` | Ataque com a arma |
+| `flecha` | Cada flecha disparada |
 | `gaveta` | Criatura morre |
 | `sineta` | Encerrar turno |
 | `senha` | Sua vez |
 | `poder_cacador`, `poder_shinobi`, `poder_hacker` | Poder heroico de cada classe |
 | `altofalante` | Poder heroico sem som próprio; avisos |
-| `faca` | Arma equipada; ataque com a arma |
+| `faca` | Arma equipada |
 | `spray` | Fumaça |
 | `cafe` | Cura |
-| `grampo` | Bônus ou redução em criatura |
-| `maquina` | Magia; tela de pagamento |
-| `lampada` | Derrota |
+| `grampo` | Bônus em criatura; estresse do Cavaleiro |
+| `reducao` | Redução em criatura |
+| `magia_cacador`, `magia_shinobi`, `magia_hacker` | Magia jogada por cada classe |
+| `magia_inimigo` | Magia dos inimigos |
+| `chefe_medusa`, `petrificar` | Medusa tira os óculos; alvo vira pedra |
+| `chefe_flautista` | Flautista leva uma criatura |
+| `chefe_semcabeca` | Cavaleiro perde a cabeça |
+| `chefe_paladino` | Olhem pra Mim! |
+| `chefe_feiticeira` | Feiticeira sorteia uma magia |
+| `compra` | Compra na loja |
+| `maquina` | Telas de recompensa |
+| `lampada` | Sem uso desde que `derrota` entrou |
 | `musica` | Música do menu, das escolhas de cartas, da loja e das missões |
 | `musica_luta` | Música das lutas |
 | `musica_silverpawn` | Música da luta do Silverpawn. Outro chefe ganha a dele com `musica_` + o id dele |

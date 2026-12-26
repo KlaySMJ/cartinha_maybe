@@ -125,7 +125,7 @@ O jogador vê a passiva, a mana e o número de cartas na mão do inimigo, mas n�
 
 **Bloqueio:** a criatura anula por completo o primeiro dano que sofrer, inclusive de Atropelar.
 
-**Tamanho do deck inimigo:** sempre maior que o do jogador na mesma rodada: 12, 15, 18, 21, 24, 30 e 34 cartas nas rodadas 1 a 7. **[S25]**
+**Tamanho do deck inimigo:** sempre maior que o do jogador na mesma rodada: 12, 15, 18, 21, 24, 30, 34 e 38 cartas nas rodadas 1 a 8. **[S25]**
 
 ## 1.11 A run
 
@@ -137,12 +137,12 @@ São 10 rodadas, com inimigo sorteado entre pelo menos 3 variações. Perder rei
 | 2 | 3 cartas | Passiva | 13 | 20 | 16 a 18 | 97% |
 | 3 | 3 cartas | Carta especial e loja (2 moedas) | 16 | 22 | 20 a 22 | 95% |
 | 4 | 3 cartas | | 20 | 24 | 22 a 24 | 94% |
-| **5 (miniboss)** | 2 cartas | Passiva e loja (3 moedas) | 23 | 26 | 26 | 85% |
-| 6 | 2 cartas | Carta especial | 25 | 28 | 24 a 28 | 94% |
-| 7 | 2 cartas | | 28 | 30 | 20 a 24 | 83% |
-| 8 | 2 cartas | | 30 | 32 | 36 | 90% |
-| 9 | 2 cartas | Carta especial e loja (4 moedas) | 32 | 34 | 40 | 88% |
-| **10 (boss)** | | Fim da run | 35 | 36 | 50 | 68% |
+| **5 (miniboss)** | 3 cartas | Passiva e loja (3 moedas) | 23 | 26 | 26 | 85% |
+| 6 | 3 cartas | Carta especial | 26 | 28 | 24 a 28 | 94% |
+| 7 | 3 cartas | | 30 | 30 | 20 a 24 | 83% |
+| 8 | 3 cartas | | 33 | 32 | 30 | 90% |
+| 9 | 3 cartas | Carta especial e loja (4 moedas) | 36 | 34 | 40 | 88% |
+| **10 (boss)** | | Fim da run | 40 | 36 | 50 | 68% |
 
 \* Aceitando todos os pacotes e sem usar a loja. As metas multiplicadas dão cerca de 34%, ou 1 vitória em 3 runs.
 
@@ -253,7 +253,7 @@ Um gênio de pijama que veio de outro mundo por engano. **Transforma várias mag
 | 1 | Sobrecarga | Magia comum | 3 | Cause 6 de dano a um inimigo. |
 | 1 | Goblin do Marketing | Criatura | 2 | 2/3. Ao entrar: coloque um Script Pronto na sua mão. |
 | 1 | Robô Aspirador | Criatura | 1 | 2/2 |
-| 2 | Drone de Café | Criatura | 2 | 2/3. Ao jogar uma magia, recebe +1 de ataque neste turno. |
+| 2 | Drone de Café | Criatura | 2 | 2/4. Ao jogar uma magia, recebe +1 de ataque neste turno. |
 | 1 | Suporte Técnico | Criatura | 3 | 3/4. Ao entrar: sua próxima magia neste turno custa 2 a menos. |
 
 **Mudança [S43]:** com os números aprovados antes, a classe quase nunca vencia, porque ficava sem deck. A tabela acima já traz os valores novos.
@@ -289,7 +289,7 @@ Todos são sugestões. **[S39]** Cada um ensina uma parte do jogo.
 
 | Qtd. | Carta | Custo | Texto |
 |---|---|---|---|
-| 3 | Filhote | 1 | 2/1. Ao entrar: cause 1 de dano a uma criatura. |
+| 3 | Filhote | 1 | 1/1. Ao entrar: cause 1 de dano a uma criatura. |
 | 3 | Lobo Cinzento | 2 | 3/2. Tem +1 de ataque se houver outra criatura do seu lado. |
 | 2 | Lobo da Bolsa | 2 | 2/2. Ao entrar: se for a única criatura do seu lado, recebe +1/+1. |
 | 2 | Lobo Veloz | 3 | 3/2. Investida. |
@@ -507,7 +507,7 @@ A partir desta rodada, todo inimigo tem duas passivas.
 | 3 | Cavalo Escovado | 3 | 4/2. Investida. |
 | 2 | Espelho Meu | 3 | 0/5. Ao entrar: se o herói dele não sofreu dano no turno anterior, recebe +3 de ataque. |
 | 3 | Irmão Menos Bonito | 4 | 4/5. Ao entrar: cause 2 de dano a uma criatura. Se ela morrer, compre 1 carta. |
-| 3 | Estátua de Si Mesmo | 5 | 5/7. Ao morrer: invoque uma Estátua Feia 0/7. |
+| 3 | Estátua de Si Mesmo | 5 | 4/7. Ao morrer: invoque uma Estátua Feia 0/7. |
 | 1 | Irmã Bela | 6 | 2/5. Ao entrar: invoque um Irmão Menos Bonito do baralho. Invocado assim, ele não causa dano ao entrar. |
 | 2 | Eles Me Adoram (magia) | 2 | O herói dele ganha um escudo, que anula o próximo dano. Escudos acumulam. Dano anulado não conta como dano sofrido. |
 | 3 | Pose Heroica (magia) | 2 | Suas criaturas recebem +1 de ataque neste turno. |
@@ -553,6 +553,58 @@ A partir desta rodada, todo inimigo tem duas passivas.
 
 **Magias aleatórias da Feiticeira:** a passiva, as cartas que lançam e as que põem magia na mão sorteiam entre todas as magias do jogo, comuns e de campo: das classes, neutras, especiais e de todos os inimigos. Equipamentos e maldições não são magias. Ao lançar, só entram no sorteio as que têm alvo e espaço naquela hora. As que melhoram arma podem sair e não fazem nada para ela.
 
+## Rodada 8: decks de 38 cartas, com duas passivas
+
+**Lince (30 de vida).** *Achou um Item!* A cada 2 turnos dele, abre um baú e usa o item na hora, sempre nesta ordem. Bomba: 3 de dano à sua criatura mais forte. Gancho: sua criatura mais fraca volta para a mão. Espada de Madeira: arma 3/2 ou, se ele já tiver uma arma, +2 de durabilidade nela. *Quebra Tudo em Volta:* Quando ele ataca com a arma, causa também 1 de dano às suas outras criaturas.
+
+| Qtd. | Carta | Custo | Texto |
+|---|---|---|---|
+| 3 | Vaso Falante | 1 | 0/3. Ao morrer: compre 1 carta. |
+| 3 | Cortar Grama (magia) | 1 | Sorteie: recupere 3 de vida, compre 1 carta ou cause 2 de dano a um inimigo aleatório. |
+| 3 | Fadinha Grudenta | 2 | 1/1. Esquivo. Ao entrar: a arma do seu herói recebe +1 de ataque. |
+| 3 | Bumerangue de Osso (magia) | 2 | Cause 1 de dano a 2 inimigos aleatórios. Compre 1 carta. |
+| 3 | Lince Jovem | 2 | 3/2. Investida. |
+| 3 | Escudo de Madeira (equipamento) | 2 | Recebe +0/+3 e bloqueia o primeiro dano que sofrer. |
+| 3 | Cavalo Emburrado | 3 | 4/2. Atropelar. |
+| 3 | Baú Grande (magia) | 3 | Compre 2 cartas. |
+| 3 | Coruja Tagarela | 3 | 2/3. Ao entrar: coloque na mão uma cópia da última magia que você jogou. |
+| 2 | Golpe Giratório (magia) | 4 | Cause 2 de dano ao herói inimigo e a todas as criaturas dele. |
+| 2 | Templo da Água (campo) | 4 | Por 3 turnos: criaturas do oponente com 2 de vida ou menos não atacam. |
+| 3 | Ferreiro da Montanha | 5 | 1/4. Ao entrar: seu herói equipa uma Espada da Montanha 5/2. |
+| 3 | Guardião de Pedra | 5 | 5/6. Ao entrar: ganha Investida se o seu herói tiver uma arma. |
+| 1 | Espada Lendária (arma) | 6 | 4/3. Com 20 de vida ou mais, cada golpe causa também 2 de dano ao herói inimigo. |
+| | Espada de Madeira (arma) | | Só por efeito. 3/2. |
+| | Espada da Montanha (arma) | | Só por efeito. 5/2. |
+
+**Cobra no Barril (30 de vida).** *É Só um Barril:* A cada 2 turnos dela, se esconde em um Barril Suspeito 0/3 e não pode ser atacada enquanto ele durar. Quebre-o: ou ela estava dentro e sofre 4 de dano, ou soa o alarme e entra um Guarda de Plantão 3/2. Com a mesa cheia, ela não se esconde. *Bote:* Se você não quebrar o barril em que ela se escondeu, no turno seguinte ela sai dele e causa 3 de dano a você.
+
+| Qtd. | Carta | Custo | Texto |
+|---|---|---|---|
+| 3 | Arbusto que Anda | 1 | 1/2. Esquivo. No início de cada turno seu: recebe +1 de ataque. |
+| 3 | Guarda Distraído | 2 | 4/4. Não ataca enquanto houver um Barril Suspeito em campo. |
+| 3 | Dardo Sonífero (magia) | 2 | Uma criatura inimiga dorme e não ataca no próximo turno. |
+| 3 | Barril de Reserva (magia) | 2 | Invoque um Barril Suspeito 0/3. |
+| 3 | Guarda da Noite | 3 | 3/3. Quando um Barril Suspeito seu morre, recebe +2 de ataque. |
+| 3 | Concha que Fala (magia) | 3 | Compre 1 carta, mais 1 para cada Barril Suspeito seu em campo. |
+| 3 | Víbora de Elite | 3 | 2/2. Ao entrar: neste turno, recebe +4 de ataque e Investida. |
+| 3 | Mina no Chão (magia) | 3 | A próxima criatura que o oponente puser em campo sofre 3 de dano. |
+| 3 | Pelas Costas (magia) | 3 | Cause 3 de dano a uma criatura inimiga, ou 5 se o seu herói estiver escondido. |
+| 2 | Alarme! (campo) | 3 | Por 3 turnos: no início do seu turno, invoque um Reforço 2/1. |
+| 3 | Soldado Número 47 | 4 | 4/4. Ao morrer: invoque o Número 48 2/2. |
+| 2 | Torre de Vigia | 4 | 0/6. No fim do seu turno: cause 2 de dano à criatura inimiga com menos vida. |
+| 3 | Carroça de Barris | 5 | 2/5. Ao morrer: invoque 2 Barris Suspeitos. |
+| 1 | Engenhoca de Duas Pernas | 7 | 7/7. Atropelar. Ao entrar: cause 4 de dano à criatura inimiga com mais ataque. |
+| | Barril Suspeito | | Só por efeito. 0/3. Ao morrer: soa o alarme e entra um Guarda de Plantão 3/2. Se a Cobra se escondeu neste, metade das vezes ela é achada e sofre 4 de dano. |
+| | Guarda de Plantão | | Só por efeito. 3/2. Investida. |
+| | Reforço | | Só por efeito. 2/1. |
+| | Número 48 | | Só por efeito. 2/2. |
+
+**Arma do inimigo:** o Lince é o primeiro chefe que ataca com arma. Segue as regras do Shinobi: um golpe por turno, gasta 1 de durabilidade, leva o ataque da criatura que bate e só acerta você com a sua mesa vazia.
+
+**Esconderijo:** só o barril criado pela passiva pode ter a Cobra dentro. Os barris de cartas sempre dão o alarme. Magias, flechas e o poder heroico acertam a Cobra mesmo escondida. Se o barril sair de campo sem morrer, ela aparece e não há bote.
+
+**Sono e mina:** a criatura que dorme perde o próximo ataque, como a que vira pedra. A mina vale para a primeira criatura que entrar do outro lado, da mão ou por efeito, e as minas se acumulam.
+
 **Regras que faltavam:** a cópia do Mímico mantém as habilidades da original, menos Ao entrar, e some ao morrer. Uma criatura devolvida à mão perde equipamento e melhorias; ficha devolvida some, e com a mão cheia a carta vai para o descarte.
 
 ---
@@ -596,7 +648,7 @@ Tudo aqui foi decidido nas nossas conversas:
 
 - O Guerreiro virou Shinobi, e o Netrunner se chama Hacker por enquanto.
 - O herói só pode ser atacado com a mesa vazia.
-- A recompensa é um pacote de 3 cartas, ou de 2 a partir da rodada 5, em vez de 1 carta.
+- A recompensa é um pacote de 3 cartas em todas as rodadas, em vez de 1 carta.
 - A vida do jogador cresce por rodada, em vez de ser sempre 30.
 - É possível recusar o pacote e remover 1 carta.
 - Equipamentos também podem ir em criaturas inimigas.
@@ -604,7 +656,7 @@ Tudo aqui foi decidido nas nossas conversas:
 
 # 6. Protótipo
 
-Documento aprovado e protótipo criado: as 3 classes, rodadas 1 a 7, no navegador. Depois do Silverpawn, na rodada 5, vêm a passiva de boss e a loja. A run termina ao vencer a rodada 7.
+Documento aprovado e protótipo criado: as 3 classes, rodadas 1 a 8, no navegador. Depois do Silverpawn, na rodada 5, vêm a passiva de boss e a loja. A run termina ao vencer a rodada 8.
 
 Para as recompensas funcionarem, foi preciso criar cartas e passivas que não estavam na versão aprovada. **Todas são sugestões. [S40]** As cartas do deck inicial que pertencem a um arquétipo também podem aparecer nos pacotes.
 

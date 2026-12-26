@@ -285,6 +285,44 @@ A Heroína da Lenda saiu da rodada 5. A missão do Dragão Credor ainda não tem
 - Chuva sem Mira: Se atirar bastante, uma delas chama de acerto.
 - Aljava Nova: Veio com manual. Letra miúda demais.
 
+**Lince**
+- Vaso Falante: Só queria uma tarde inteira. Inteira mesmo.
+- Cortar Grama: Tem dinheiro ali. Ninguém sabe quem perde.
+- Fadinha Grudenta: Ei! Ei! Ei! Ei! Escuta!
+- Bumerangue de Osso: Sempre volta. O cachorro também.
+- Lince Jovem: Já quebra vaso. Ainda não alcança o baú.
+- Escudo de Madeira: Não deixar perto da tocha.
+- Cavalo Emburrado: Só anda com cenoura. E com vontade.
+- Baú Grande: Ergueu a carta acima da cabeça. Tocou música.
+- Coruja Tagarela: Quer ouvir tudo de novo? Sim. Ela marcou sim.
+- Golpe Giratório: Ele carrega girando. Depois fica tonto.
+- Templo da Água: Sobe a água, desce a água, esquece a chave.
+- Ferreiro da Montanha: Come pedra no almoço. Reclama do tempero.
+- Guardião de Pedra: Dormiu mil anos. Acordou com alguém subindo nele.
+- Espada Lendária: Esperava um herói. Veio um gato.
+- Espada de Madeira: É perigoso ir só. Leve farpas.
+- Espada da Montanha: Pesa mais que ele. Ele não comentou nada.
+
+**Cobra no Barril**
+- Arbusto que Anda: Ontem estava do outro lado do muro.
+- Guarda Distraído: Quem está aí? Deve ter sido o vento.
+- Dardo Sonífero: Boa noite. São três da tarde.
+- Barril de Reserva: Veio com furinhos para os olhos.
+- Guarda da Noite: Ouviu um barulho. Agora é pessoal.
+- Concha que Fala: Alô? Aqui é a Cobra. Aqui é o mar.
+- Víbora de Elite: Treinou para isto. Só para isto.
+- Mina no Chão: A placa de aviso ficou para depois.
+- Pelas Costas: Pela frente também serve. Só rende menos.
+- Alarme!: Alguém tropeçou. Ninguém assumiu.
+- Soldado Número 47: O 46 não quis comentar.
+- Torre de Vigia: Vê tudo. Menos o que está embaixo dela.
+- Carroça de Barris: Um deles tossiu na subida.
+- Engenhoca de Duas Pernas: O inventor pediu quatro pernas. Cortaram a verba.
+- Barril Suspeito: Estava ali ontem? Deve ser impressão.
+- Guarda de Plantão: Acordou com um ponto de exclamação na cabeça.
+- Reforço: Chegou correndo. Volta ao posto em 99 segundos.
+- Número 48: O capacete já veio furado.
+
 **Cartas de compra**
 - Jarra d’Água: Era para ter vindo antes do vinho.
 - Vendedor de Ingressos: Lotação esgotada. De gente, não de ingresso.

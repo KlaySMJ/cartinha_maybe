@@ -92,10 +92,18 @@ Nenhuma foi aprovada. São anteriores à receita atual dos inimigos (ver `docs/m
 | 9 | Zumbi Influencer | A primeira criatura sua que morre em cada turno passa para o lado dele, 1/1. |
 | 9 | O Narrador | A cada 3 turnos, anuncia uma regra nova que vale para os dois. |
 | 10 | Dragão Credor | Cada carta que você joga põe uma moeda no tesouro. Com 6, ele leva sua criatura mais forte. Com metade da vida, põe duas Pilhas de Ouro 0/4 em campo. |
-| A definir | Cobra no Barril (paródia de Solid Snake) | Turno sim, turno não, se esconde no barril e não pode ser atacada. Atacar o barril errado dá o alarme e chama guardas. |
-| A definir | Lince (paródia de Link, de Zelda). Gostou, mas a ideia precisa melhorar | Sem passiva ainda. A piada: um lince de túnica verde que nunca fala, entra, quebra todos os seus vasos e sai. |
+| 8, para depois | Samurai em Negação (20 de vida). Proposta feita, falta a resposta do dono | Um Golpe Só: a cada 2 turnos, 4 de dano à sua criatura com mais ataque, e a sobra vai em você. Foi Só um Arranhão: na primeira vez que chega a 0, volta com 8 de vida e ataca. |
 
 A Capivara Suprema (se você não atacar, ela também não ataca) ficou de reserva.
+
+## Feito: rodada 8, com dois inimigos (26/12)
+
+- **Lince** (30 de vida): Achou um Item! e Quebra Tudo em Volta. Primeiro chefe que ataca com arma. Nunca fala.
+- **Cobra no Barril** (30): É Só um Barril e Bote.
+- Baralhos de 38 cartas. Pacotes voltaram a 3 cartas em todas as rodadas.
+- A Espada na Pedra do Lince virou Espada Lendária, porque o Caçador já tem uma carta especial com esse nome.
+- Decisões nossas, para o dono avaliar: se o Lince já estiver armado, o baú da Espada dá +2 de durabilidade à arma dele; só o barril da passiva pode ter a Cobra dentro (metade das vezes); com a mesa cheia ela não se esconde.
+- Simulador, 150 lutas por classe (Caçador, Shinobi, Hacker): Lince 90/89/89%, Cobra 98/96/95%. A meta é 80%.
 
 ## Feito: rodada 7 e compra de cartas (24/12)
 

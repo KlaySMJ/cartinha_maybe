@@ -7,7 +7,7 @@ Leia inteiro antes de mexer em algo. Serve para qualquer IA ou pessoa que contin
 
 Roguelike de cartas no navegador, por turnos, contra o computador. Tom de paródia, com humor brasileiro. A pasta no PC do dono é `C:\Users\Kk\Desktop\cartinha_maybe`.
 
-São 10 rodadas planejadas e **7 prontas**. A run hoje termina ao vencer a rodada 7. Há 3 classes: Caçador, Shinobi e Hacker.
+São 10 rodadas planejadas e **8 prontas** (a 8 com dois inimigos; falta o terceiro). A run hoje termina ao vencer a rodada 8. Há 3 classes: Caçador, Shinobi e Hacker.
 
 ## Como trabalhar com o dono
 
@@ -26,7 +26,7 @@ São 10 rodadas planejadas e **7 prontas**. A run hoje termina ao vencer a rodad
 - Evite: fábulas e contos de fadas, piada só de trabalho ou escritório, personagem genérico. Não precisa ser animal.
 - A passiva precisa nascer da piada do personagem e fazer sentido sozinha.
 - Da rodada 6 em diante, todo inimigo tem **2 passivas**. Da 7 em diante, elas são **agressivas**.
-- Baralho inimigo grande nas rodadas altas, para o jogador não vencer porque as cartas do inimigo acabaram. Hoje: 12, 15, 18, 21, 24, 30 e 34 cartas nas rodadas 1 a 7.
+- Baralho inimigo grande nas rodadas altas, para o jogador não vencer porque as cartas do inimigo acabaram. Hoje: 12, 15, 18, 21, 24, 30, 34 e 38 cartas nas rodadas 1 a 8.
 - Toda rodada nova traz também algumas cartas que compram cartas, para os dois lados.
 - A frase de piada só aparece no Compêndio, na carta ampliada. Fora dele, carta sem efeito fica sem texto.
 - Carta nova do jogador precisa ter efeito. O dono acha que já há cartas demais só com ataque e vida.
@@ -43,8 +43,10 @@ São 10 rodadas planejadas e **7 prontas**. A run hoje termina ao vencer a rodad
 | 5 (miniboss) | Silverpawn, urso roqueiro com pata de metal |
 | 6 | Medusa de Ressaca, Flautista Desafinado, Cavaleiro sem Cabeça (estressado) |
 | 7 | Paladino Vaidoso, Feiticeira Indecisa, Arqueira Míope |
+| 8 | Lince, Cobra no Barril |
 
 - Depois das rodadas 2 e 5: passiva nova. Na 5, pelo menos uma das 3 opções é de boss, 
+- Pacotes de 3 cartas em todas as rodadas (`PACK_SIZE`), a pedido do dono, para acompanhar os inimigos de 30 de vida.
 - Loja com 3 opções sorteadas entre 7 (`src/engine/run/shop.js`): 2 moedas depois da rodada 3, 3 depois da 5 e 4 depois da 9. A da 9 já está no código e passa a aparecer quando a run chegar lá.
 - Depois das rodadas 3 e 6: carta especial.
 - Compêndio de cartas no menu. A aba das inimigas só aparece com `DEBUG` ligado.
@@ -117,6 +119,7 @@ Para jogar, abra `index.html`. O mapa das pastas está no `README.md`.
 - No iPhone, `filter` em carta deixava tudo cinza. Use uma camada por cima. O som só começa depois de um toque.
 - Passiva inimiga que age desde o primeiro turno ficou forte demais na rodada 7. Por isso Feiticeira e Arqueira começam no segundo.
 - Magia que compra cartas usa `ai: 'comprar'`, para o inimigo não esvaziar o próprio baralho.
+- Inimigo com arma: `side.weapon` funciona dos dois lados. A IA decide o golpe em `heroStrike`. Antes de criar uma carta, confira também se o nome já existe (a Espada na Pedra do Caçador quase virou duas).
 - Não edite `dist` à mão.
 - No PC do dono, os arquivos usam fim de linha do Windows (CRLF), menos os de `dist`.
 
