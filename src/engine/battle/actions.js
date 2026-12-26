@@ -4,7 +4,7 @@ import { PASSIVES } from '../../data/passives/index.js';
 import { resolveDeaths } from './deaths.js';
 import { attach, autoSlot, clearField, countForPower, ctx, damageHero, enter, foeAttacked, guard, heroHit, joined, revenge, soak } from './effects.js';
 import { emit } from './events.js';
-import { attackTargets, canAttack, combatDamage, couponFor, def, find, getAtk, getCost, hasKw, isToken, openSlots, other, validTargets, whyNotPlay, whyNotPower } from './queries.js';
+import { attackTargets, canAttack, cardLimit, combatDamage, couponFor, def, find, getAtk, getCost, hasKw, isToken, openSlots, other, validTargets, whyNotPlay, whyNotPower } from './queries.js';
 import { pick } from '../rng.js';
 import { newCreature } from './state.js';
 import { endTurn } from './turns.js';
@@ -44,7 +44,7 @@ export function playCard(b, s, uid, { tributes = [], targets = [], slot } = {}) 
   if (side.spellNull && (d.type === 'magia' || d.type === 'campo')) {
     side.spellNull--; side.discard.push(card);
     emit(b, 'banner', { text2: 'Magia anulada!', side: other(s) }, `${d.name} foi anulada.`);
-    return;
+    return afterCard(b, s);
   }
 
   if (isCreature) {
@@ -60,12 +60,14 @@ export function playCard(b, s, uid, { tributes = [], targets = [], slot } = {}) 
     if (side.nextBuff) { c.atk += side.nextBuff.atk; c.hp += side.nextBuff.hp; c.maxHp += side.nextBuff.hp; side.nextBuff = null; }
     if (d.tribe && side.nextOf[d.tribe]) { c.atk += side.nextOf[d.tribe]; side.nextOf[d.tribe] = 0; }
     for (const id of side.passives) PASSIVES[id].onPlayCreature?.(ctx(b, s), c);
+    for (const id of b.sides[other(s)].passives) if (PASSIVES[id].mutes?.(b.sides[other(s)], side)) c.mute = true; // entra calada, sem Ao entrar
     side.creaturesPlayed++;
     enter(b, s, c, slot);
     emit(b, 'summon', { uid });
     joined(b, s, c);
     if (card.gift) attach(b, s, c, card.gift);
-    d.onEnter?.(ctx(b, s, { self: uid, targets }));
+    if (c.mute) emit(b, 'mute', { target: uid }, `${d.name} entrou calada.`);
+    def(c).onEnter?.(ctx(b, s, { self: uid, targets }));
     for (const id of b.sides[other(s)].passives) PASSIVES[id].onFoeCreature?.(ctx(b, other(s)), c, side.creaturesPlayed === 1);
     if (find(b, uid)) for (const id of side.passives) PASSIVES[id].onCreatureIn?.(ctx(b, s), c);
   } else if (d.type === 'equipamento') {
@@ -90,6 +92,16 @@ export function playCard(b, s, uid, { tributes = [], targets = [], slot } = {}) 
   }
   resolveDeaths(b);
   if (!isCreature) afterSpell(b, s, uid, d);
+  afterCard(b, s);
+}
+// Criaturas que reagem a cada carta do oponente, e o Tá, Tá, Tá da Guerreira, que encerra o turno na última carta permitida.
+function afterCard(b, s) {
+  const foe = b.sides[other(s)], n = b.sides[s].cardsPlayed, limite = cardLimit(b, s);
+  for (const c of [...foe.board]) if (!b.winner && c.hp > 0 && foe.board.includes(c)) def(c).onFoeCard?.(ctx(b, other(s), { self: c.uid }), n);
+  resolveDeaths(b);
+  if (b.winner || !limite || n < limite || b.active !== s) return;
+  emit(b, 'skip', {}, `${foe.name} pulou o resto do turno.`);
+  endTurn(b);
 }
 
 // Avisa quem reage a magias. A própria magia recém-jogada não reage a si mesma.
@@ -141,6 +153,7 @@ function strike(b, c, target) {
     if (excess > 0 && hasKw(b, c, 'Atropelar')) feriu(damageHero(b, foe, excess));
   }
   c.attacked = true;
+  if (c.equip) def(c.equip).onWearerAttack?.(ctx(b, c.equip.by, { self: uid }));
   if (typeof target === 'number') { const t = find(b, target); if (t) def(t).onAttacked?.(ctx(b, t.owner, { self: target }), uid); }
   foeAttacked(b, c.owner, uid, target);
   resolveDeaths(b);

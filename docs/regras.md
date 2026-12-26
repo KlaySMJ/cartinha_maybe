@@ -125,7 +125,7 @@ O jogador vê a passiva, a mana e o número de cartas na mão do inimigo, mas n�
 
 **Bloqueio:** a criatura anula por completo o primeiro dano que sofrer, inclusive de Atropelar.
 
-**Tamanho do deck inimigo:** sempre maior que o do jogador na mesma rodada: 12, 15, 18, 21, 24, 30, 34 e 38 cartas nas rodadas 1 a 8. **[S25]**
+**Tamanho do deck inimigo:** sempre maior que o do jogador na mesma rodada: 12, 15, 18, 21, 24, 30, 34, 38 e 40 cartas nas rodadas 1 a 9. **[S25]**
 
 ## 1.11 A run
 
@@ -607,6 +607,54 @@ A partir desta rodada, todo inimigo tem duas passivas.
 
 **Regras que faltavam:** a cópia do Mímico mantém as habilidades da original, menos Ao entrar, e some ao morrer. Uma criatura devolvida à mão perde equipamento e melhorias; ficha devolvida some, e com a mão cheia a carta vai para o descarte.
 
+## Rodada 9: decks de 40 cartas, com duas passivas
+
+Dois inimigos por enquanto, como a 8. No máximo 3 cópias de cada carta.
+
+**Inverter:** troca o ataque pela vida. A vida atual vira o ataque, e a vida nunca fica abaixo de 1. Bônus de equipamento e de campo ficam por cima.
+
+**Calar:** a criatura perde os efeitos escritos na carta, inclusive palavras-chave, até sair de campo. Se voltar para a mão, o texto volta. Bônus já recebidos ficam.
+
+**Centauro ao Contrário (32 de vida).** *Ao Contrário:* A cada 2 turnos dele, sua criatura com mais vida troca o ataque pela vida. *Tá Olhando o Quê?:* Se ele sofrer dano no seu turno, dá um coice no turno dele: 3 de dano à sua criatura com mais ataque.
+
+| Qtd. | Carta | Custo | Texto |
+|---|---|---|---|
+| 3 | Peixe com Pernas | 1 | 1/3. No início de cada turno seu: inverte o ataque e a vida. |
+| 3 | Potro Confuso | 1 | 2/1. Ao morrer: Inverta uma criatura inimiga aleatória. |
+| 3 | Cambalhota (magia) | 1 | Inverta uma criatura aliada. Compre 1 carta. |
+| 3 | Morcego em Pé | 2 | 2/2. Esquivo. |
+| 3 | Tartaruga de Barriga pra Cima | 2 | 1/6. |
+| 3 | Vestiu do Avesso (maldição) | 2 | Maldição: quando a criatura ataca, ela sofre 2 de dano. |
+| 3 | Cavalo Montado em Gente | 3 | 4/2. Investida. |
+| 3 | Ferradura na Testa (magia) | 3 | Cause 3 de dano a uma criatura, ou 6 se ela tiver mais ataque que vida. |
+| 3 | Ler de Trás pra Frente (magia) | 3 | Compre 2 cartas. |
+| 3 | Lobisomem de Dia | 4 | 3/5. Ao morrer: invoque o Valdir 2/2. |
+| 3 | Espelho Torto | 4 | 3/4. Ao entrar: Inverta todas as criaturas inimigas. |
+| 3 | Mundo do Avesso (campo) | 4 | Por 3 turnos: no início do seu turno, Inverta uma criatura inimiga aleatória. |
+| 3 | Centauro Normal | 5 | 5/6. Atropelar. |
+| 1 | Cavalo de Duas Frentes | 7 | 6/8. Ao entrar: Inverta todas as criaturas inimigas e cause 2 de dano a cada uma. |
+| Ficha | Valdir | 0 | 2/2. |
+
+**Guerreira Blá-Blá-Blá (32 de vida).** *Nem Se Apresentou:* A cada 3 turnos dela, a primeira criatura que você jogar no seu turno seguinte entra calada: perde os efeitos escritos na carta. *Tá, Tá, Tá:* A cada 2 turnos dela, o seu turno seguinte acaba assim que você joga a terceira carta. Ataque antes.
+
+| Qtd. | Carta | Custo | Texto |
+|---|---|---|---|
+| 3 | Pergaminho Lacrado | 1 | 1/2. Ao morrer: compre 1 carta. |
+| 3 | Seta Amarela | 2 | 2/1. Ao entrar: cause 2 de dano a um inimigo aleatório. |
+| 3 | Resumo do Resumo (magia) | 1 | Compre 1 carta. Neste turno, sua próxima criatura custa 1 a menos. |
+| 3 | Zé Lootinho | 2 | 1/4. Ao entrar: a próxima criatura que você jogar recebe +1/+1. |
+| 3 | Papagaio Resumidor | 2 | 2/2. Esquivo. |
+| 3 | Corta Essa (magia) | 2 | Cale uma criatura inimiga e cause 2 de dano a ela. |
+| 3 | Contexto Demais (maldição) | 2 | Maldição: -2 de ataque. |
+| 3 | Missão Secundária | 3 | 2/3. Depois de 2 turnos em campo, vira a Missão Principal 6/6. |
+| 3 | Pula Essa Parte (magia) | 3 | Cause 4 de dano à criatura inimiga que entrou por último. |
+| 3 | Já Vi Esse Final (magia) | 3 | Compre 2 cartas. |
+| 3 | Sábio Tagarela | 4 | 3/5. Quando o oponente joga a segunda carta no turno, ele sofre 1 de dano. |
+| 3 | Dona Spoiler | 4 | 4/4. Ao entrar: compre 1 carta e recupere 2 de vida. |
+| 3 | Legenda Acelerada (campo) | 4 | Por 2 turnos: no fim do turno do oponente, ele sofre 1 de dano por carta na mão, até 3. |
+| 1 | Dragão no Meio da Frase | 7 | 5/5. Ao entrar: Cale todas as criaturas inimigas e cause 2 de dano a cada uma. |
+| Ficha | Missão Principal | 0 | 6/6. |
+
 ---
 
 # 4. Problemas de equilíbrio e design
@@ -656,7 +704,7 @@ Tudo aqui foi decidido nas nossas conversas:
 
 # 6. Protótipo
 
-Documento aprovado e protótipo criado: as 3 classes, rodadas 1 a 8, no navegador. Depois do Silverpawn, na rodada 5, vêm a passiva de boss e a loja. A run termina ao vencer a rodada 8.
+Documento aprovado e protótipo criado: as 3 classes, rodadas 1 a 9, no navegador. Depois do Silverpawn, na rodada 5, vêm a passiva de boss e a loja. A run termina ao vencer a rodada 9.
 
 Para as recompensas funcionarem, foi preciso criar cartas e passivas que não estavam na versão aprovada. **Todas são sugestões. [S40]** As cartas do deck inicial que pertencem a um arquétipo também podem aparecer nos pacotes.
 

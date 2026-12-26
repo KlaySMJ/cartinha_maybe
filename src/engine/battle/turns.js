@@ -40,7 +40,7 @@ export function startTurn(b, s) {
 export function endTurn(b) {
   if (b.phase !== 'main' || b.winner) return;
   const s = b.active, side = b.sides[s];
-  side.spellDiscount = 0; side.copyNext = false;
+  side.spellDiscount = 0; side.copyNext = false; if (side.turn.desconto) side.discount = 0; // Resumo do Resumo: só vale no turno
   for (const x of ['player', 'enemy']) for (const c of b.sides[x].board) { c.tempAtk = 0; c.tempKw = []; c.noHero = false; if (x === s && c.stone && !--c.stone) c.sono = ''; }
   if (side.heroStone) side.heroStone--;
   weaponTurnEnd(side);
@@ -48,6 +48,7 @@ export function endTurn(b) {
   for (const c of [...side.board]) if (c.home) sendBack(b, c.uid); // criatura roubada volta no fim do turno
   for (const c of [...side.board]) if (c.hp > 0) def(c).onTurnEnd?.(ctx(b, s, { self: c.uid }));
   if (side.field) def(side.field).onEnd?.(ctx(b, s));
+  if (b.sides[other(s)].field) def(b.sides[other(s)].field).onFoeEnd?.(ctx(b, other(s)));
   for (const id of b.sides[other(s)].passives) PASSIVES[id].onFoeTurnEnd?.(ctx(b, other(s)));
   resolveDeaths(b);
   if (!b.winner) for (const x of ['player', 'enemy']) for (const uid of b.sides[x].returning.splice(0)) ctx(b, x, { self: uid }).recall();

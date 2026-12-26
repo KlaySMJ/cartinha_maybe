@@ -7,7 +7,7 @@ Leia inteiro antes de mexer em algo. Serve para qualquer IA ou pessoa que contin
 
 Roguelike de cartas no navegador, por turnos, contra o computador. Tom de paródia, com humor brasileiro. A pasta no PC do dono é `C:\Users\Kk\Desktop\cartinha_maybe`.
 
-São 10 rodadas planejadas e **8 prontas** (a 8 com dois inimigos; falta o terceiro). A run hoje termina ao vencer a rodada 8. Há 3 classes: Caçador, Shinobi e Hacker.
+São 10 rodadas planejadas e **9 prontas** (a 8 e a 9 com dois inimigos cada; falta o terceiro das duas). A run hoje termina ao vencer a rodada 9. Há 3 classes: Caçador, Shinobi e Hacker.
 
 ## Como trabalhar com o dono
 
@@ -26,7 +26,7 @@ São 10 rodadas planejadas e **8 prontas** (a 8 com dois inimigos; falta o terce
 - Evite: fábulas e contos de fadas, piada só de trabalho ou escritório, personagem genérico. Não precisa ser animal.
 - A passiva precisa nascer da piada do personagem e fazer sentido sozinha.
 - Da rodada 6 em diante, todo inimigo tem **2 passivas**. Da 7 em diante, elas são **agressivas**.
-- Baralho inimigo grande nas rodadas altas, para o jogador não vencer porque as cartas do inimigo acabaram. Hoje: 12, 15, 18, 21, 24, 30, 34 e 38 cartas nas rodadas 1 a 8.
+- Baralho inimigo grande nas rodadas altas, para o jogador não vencer porque as cartas do inimigo acabaram. Hoje: 12, 15, 18, 21, 24, 30, 34, 38 e 40 cartas nas rodadas 1 a 9. No máximo 3 cópias de cada carta.
 - Toda rodada nova traz também algumas cartas que compram cartas, para os dois lados.
 - A frase de piada só aparece no Compêndio, na carta ampliada. Fora dele, carta sem efeito fica sem texto.
 - Carta nova do jogador precisa ter efeito. O dono acha que já há cartas demais só com ataque e vida.
@@ -44,6 +44,7 @@ São 10 rodadas planejadas e **8 prontas** (a 8 com dois inimigos; falta o terce
 | 6 | Medusa de Ressaca, Flautista Desafinado, Cavaleiro sem Cabeça (estressado) |
 | 7 | Paladino Vaidoso, Feiticeira Indecisa, Arqueira Míope |
 | 8 | Lince, Cobra no Barril |
+| 9 | Centauro ao Contrário, Guerreira Blá-Blá-Blá |
 
 - Depois das rodadas 2 e 5: passiva nova. Na 5, pelo menos uma das 3 opções é de boss, 
 - Pacotes de 3 cartas em todas as rodadas (`PACK_SIZE`), a pedido do dono, para acompanhar os inimigos de 30 de vida.

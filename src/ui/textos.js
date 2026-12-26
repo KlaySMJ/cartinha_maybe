@@ -76,4 +76,6 @@ export const TITULOS = {
   arqueira: "Fogo Quase Amigo",
   lince: "Adeus, Vasos",
   cobra: "O Barril do Quartel",
+  contrario: "De Cabeça para Baixo",
+  blabla: "Me Poupe dos Detalhes",
 };

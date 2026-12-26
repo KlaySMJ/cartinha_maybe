@@ -336,3 +336,39 @@ A Heroína da Lenda saiu da rodada 5. A missão do Dragão Credor ainda não tem
 - Carteiro Veloz: Só para se o cachorro for maior que ele.
 - Espiã do Telhado: Sabe de tudo. Só não sabe descer.
 - Manual de Instruções: Passo 1: não segurar por este lado.
+
+### Rodada 9
+
+**Centauro ao Contrário**
+- Peixe com Pernas: Aprendeu a andar. Não achou para onde.
+- Potro Confuso: Relincha com sotaque.
+- Cambalhota: Caiu de pé. Nas mãos.
+- Morcego em Pé: A família não fala dele.
+- Tartaruga de Barriga pra Cima: Está ótima. Não ajude.
+- Vestiu do Avesso: O espinho era do lado de fora.
+- Cavalo Montado em Gente: Pediu para trocar só um pouquinho.
+- Ferradura na Testa: Dá sorte. Para quem joga.
+- Ler de Trás pra Frente: Já sabe o fim. Agora quer saber o começo.
+- Lobisomem de Dia: Na lua cheia, vira o Valdir.
+- Espelho Torto: Ele se acha lindo. O espelho também.
+- Mundo do Avesso: O teto está precisando de uma varrida.
+- Centauro Normal: Jura que o estranho é o outro.
+- Cavalo de Duas Frentes: Discutem o caminho. Vão os dois.
+- Valdir: Acordou no mato, sem camisa. De novo.
+
+**Guerreira Blá-Blá-Blá**
+- Pergaminho Lacrado: Missão urgente. Da semana retrasada.
+- Seta Amarela: Aponta para a luta. Ela nem pergunta qual.
+- Resumo do Resumo: Herói, vilão, bate. Pronto.
+- Zé Lootinho: Já pegou tudo que estava no chão. Falta o chão.
+- Papagaio Resumidor: Repete só o final. Ela acha suficiente.
+- Corta Essa: Ia dizer algo importante. Nunca saberemos.
+- Contexto Demais: Tudo começou há mil anos, quando...
+- Missão Secundária: Era só achar uma galinha. Agora envolve um deus antigo.
+- Pula Essa Parte: Era a melhor parte.
+- Já Vi Esse Final: Errou o final. Não ficou para saber.
+- Sábio Tagarela: A resposta é curta. Ele, não.
+- Dona Spoiler: Sabe de que lado elas deviam estar. Já ia contar.
+- Legenda Acelerada: Se deu tempo de ler, está lento.
+- Dragão no Meio da Frase: Era uma vez um dra
+- Missão Principal: A galinha era o deus antigo.

@@ -17,7 +17,7 @@ export function countForPower(b, s, event) {
 }
 // A coluna (slot) não muda enquanto a criatura estiver em campo; a mesa fica ordenada por ela.
 export function enter(b, s, creature, slot) {
-  creature.slot = slot;
+  creature.slot = slot; creature.order = ++b.entered;
   const extra = b.sides[s].nextHp;
   if (extra) { creature.hp += extra; creature.maxHp += extra; b.sides[s].nextHp = 0; }
   b.sides[s].board.push(creature);
@@ -226,7 +226,7 @@ export function castRandom(b, s) {
   if (b.winner) return;
   const foes = b.sides[other(s)].board.filter(c => c.hp > 0).map(c => c.uid), mine = b.sides[s].board.filter(c => c.hp > 0).map(c => c.uid);
   const alvos = { inimigo: ['hero:' + other(s), ...foes], criatura: foes, inimiga: foes, aliada: mine };
-  const pode = FEITICOS.filter(id => { const d = CARDS[id]; return (d.target || []).every(t => alvos[t].length) && !(d.needsSpace && !openSlots(b, s).length) && !(d.needsSmoke && !b.sides[s].smoke) && !(d.needsDead && !b.sides[s].lastDead) && !(d.needsFoeHand && !b.sides[other(s)].hand.length) && !(d.needsDeck && !b.sides[s].deck.some(c => c.id === d.needsDeck)) && !(d.needsScripts && !b.sides[s].scripts); });
+  const pode = FEITICOS.filter(id => { const d = CARDS[id]; return (d.target || []).every(t => alvos[t].length) && !(d.needsSpace && !openSlots(b, s).length) && !(d.needsSmoke && !b.sides[s].smoke) && !(d.needsDead && !b.sides[s].lastDead) && !(d.needsFoeCreature && !foes.length) && !(d.needsFoeHand && !b.sides[other(s)].hand.length) && !(d.needsDeck && !b.sides[s].deck.some(c => c.id === d.needsDeck)) && !(d.needsScripts && !b.sides[s].scripts); });
   const id = pick(b, pode), targets = (CARDS[id].target || []).map(t => pick(b, alvos[t]));
   emit(b, 'cast', { side: s, id, targets }, `${b.sides[s].name} lançou ${CARDS[id].name}.`);
   if (CARDS[id].type === 'campo') { clearField(b, s); b.sides[s].field = { uid: b.nextUid++, id, turns: CARDS[id].turns ?? null }; emit(b, 'field', { side: s }); }
@@ -276,11 +276,26 @@ export function buff(b, uid, a, h) {
   c.atk += a; c.hp += h; c.maxHp += h;
   emit(b, 'buff', { target: uid, text2: `+${a}/+${h}` });
 }
+// Inverter: o ataque vira a vida, e a vida vira o ataque. Bônus de equipamento e de campo ficam por cima. A vida nunca fica abaixo de 1.
+export function invert(b, uid) {
+  const c = find(b, uid);
+  if (!c || c.hp <= 0 || c.doomed) return;
+  const vida = Math.max(1, c.atk);
+  c.atk = c.hp; c.hp = c.maxHp = vida;
+  emit(b, 'invert', { target: uid }, `${def(c).name} inverteu: ${c.atk}/${c.hp}.`);
+}
+// Calar: a criatura perde os efeitos escritos na carta até sair de campo.
+export function mute(b, uid) {
+  const c = find(b, uid);
+  if (!c || c.hp <= 0 || c.mute) return;
+  c.mute = true;
+  emit(b, 'mute', { target: uid }, `${def(c).name} foi calada.`);
+}
 export function removeEquip(b, c) {
   if (!c.equip) return;
   const d = def(c.equip);
   if (!c.equip.extra) b.sides[c.equip.by].discard.push({ uid: c.equip.uid, id: c.equip.id });
-  if (d.hp) { c.maxHp -= d.hp; c.hp = Math.min(c.hp, c.maxHp); }
+  if (d.hp) { c.maxHp = Math.max(1, c.maxHp - d.hp); c.hp = Math.min(c.hp, c.maxHp); }
   c.equip = null;
 }
 export function clearField(b, s) {
@@ -389,7 +404,7 @@ export function ctx(b, s, extra = {}) {
       for (const x of [...b.sides[s].board]) if (x.hp > 0 && !x.doomed) def(x).onThrow?.(ctx(b, s, { self: x.uid }));
       return matou;
     },
-    foeDraw: n => draw(b, foe, n),
+    foeDraw: n => draw(b, foe, n), foeHand: () => b.sides[foe].hand.length,
     stealCopy: () => { const h = b.sides[foe].hand; if (h.length) give(b, s, pick(b, h).id); }, // copia uma carta da mão do outro lado
     chance: () => rand(b) < .5,
     petrify: t => petrify(b, t), sleep: t => petrify(b, t, 'sono'), distract: t => petrify(b, t, 'distraido'), barrelBroken: () => barrelBroken(b, s),
@@ -415,7 +430,7 @@ export function ctx(b, s, extra = {}) {
     recallLater: () => { b.sides[s].returning.push(g.self); },
     heal: n => heal(b, s, n), draw: n => draw(b, s, n), summon: id => summon(b, s, id, { near: extra.near }),
     give: id => give(b, s, id),
-    buff: (t, a, h) => buff(b, t, a, h),
+    buff: (t, a, h) => buff(b, t, a, h), invert: t => invert(b, t), mute: t => mute(b, t),
     buffNext: (a, h) => { const x = b.sides[s].nextBuff || { atk: 0, hp: 0 }; b.sides[s].nextBuff = { atk: x.atk + a, hp: x.hp + h }; },
     // ataque a mais para a próxima criatura desse grupo jogada da mão; acumula
     buffNextOf: (grupo, n) => { b.sides[s].nextOf[grupo] = (b.sides[s].nextOf[grupo] || 0) + n; },

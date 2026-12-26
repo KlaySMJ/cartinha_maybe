@@ -6,7 +6,12 @@ import { SLOTS } from '../../data/config.js';
 import { ctx } from './effects.js';
 
 export const other = s => (s === 'player' ? 'enemy' : 'player');
-export const def = c => CARDS[c.id];
+// Criatura calada (c.mute, da Guerreira Blá-Blá-Blá): só sobram nome, ataque e vida. Nenhum efeito escrito na carta vale.
+const CALADAS = {};
+const calada = id => CALADAS[id] ??= (({ type, name, icon, cost, atk, hp, token, tribute, tribe, arch, special, fine }) => ({ type, name, icon, cost, atk, hp, token, tribute, tribe, arch, special, fine, kw: [], text: '', mute: true }))(CARDS[id]);
+export const def = c => (c.mute ? calada(c.id) : CARDS[c.id]);
+// Quantas cartas o lado s pode jogar neste turno antes que ele acabe, ou 0 se não há limite.
+export const cardLimit = (b, s) => b.sides[other(s)].passives.map(id => PASSIVES[id].cardLimit?.(b.sides[other(s)])).find(Boolean) || 0;
 export const isToken = c => !!(c.token || def(c).token); // ficha ou cópia: some ao sair de campo
 export const find = (b, uid) => b.sides.player.board.find(c => c.uid === uid) || b.sides.enemy.board.find(c => c.uid === uid) || null;
 
@@ -67,6 +72,7 @@ export function whyNotPlay(b, s, uid) {
     for (const spec of d.target || []) if (!validTargets(b, s, spec).length) return spec === 'aliada' ? 'Precisa de uma criatura sua em campo.' : 'Precisa de uma criatura inimiga em campo.';
     if (d.needsSpace && side.board.length >= SLOTS) return 'Sua mesa está cheia.';
     if (d.needsSmoke && !side.smoke) return 'Você não tem Fumaça.';
+    if (d.needsFoeCreature && !b.sides[other(s)].board.length) return 'Precisa de uma criatura inimiga em campo.';
     if (d.needsFoeHand && !b.sides[other(s)].hand.length) return 'O inimigo está sem cartas na mão.';
     if (d.needsDeck && !side.deck.some(c => c.id === d.needsDeck)) return `Não há ${def({ id: d.needsDeck }).name} no seu baralho.`;
     if (d.needsScripts && !side.scripts) return 'Você ainda não jogou um Script Pronto nesta luta.';

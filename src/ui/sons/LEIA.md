@@ -3,14 +3,15 @@ Coloque aqui os sons em `.mp3` com estes nomes e rode `npm run montar`.
 | Arquivo | Quando toca |
 |---|---|
 | `carimbo` | Criatura sem voz própria entra em campo |
-| `vitoria`, `derrota` | Fim da luta; a música volta 3 segundos depois |
+| `vitoria` | Vitória; a música volta 3 segundos depois |
+| `derrota` | Sem uso: K preferiu a `lampada` |
 | `caneta` | Clique em botões |
 | `papel` | Você compra uma carta |
 | `pasta` | Carta jogada; troca de tela |
 | `teclas` | Carta copiada |
-| `baque` | Dano comum |
-| `dano_forte` | Dano maior que 3 |
-| `dano_heroi` | Dano no seu herói |
+| `baque` | Todo dano |
+| `dano_forte` | Sem uso: K preferiu o `baque` |
+| `dano_heroi` | Sem uso: K não gostou |
 | `bloqueio` | Dano bloqueado |
 | `golpe_arma` | Ataque com a arma |
 | `flecha` | Cada flecha disparada |
@@ -36,7 +37,7 @@ Coloque aqui os sons em `.mp3` com estes nomes e rode `npm run montar`.
 | `alarme`, `mina` | Alarme do quartel; mina que explode |
 | `compra` | Compra na loja |
 | `maquina` | Telas de recompensa |
-| `lampada` | Sem uso desde que `derrota` entrou |
+| `lampada` | Derrota |
 | `musica` | Música do menu, das escolhas de cartas, da loja e das missões |
 | `musica_luta` | Música das lutas |
 | `musica_silverpawn` | Música da luta do Silverpawn. Outro chefe ganha a dele com `musica_` + o id dele |

@@ -6,6 +6,8 @@ import { PACK_SIZE } from '../src/data/config.js';
 import { PASSIVES } from '../src/data/passives/index.js';
 import * as B from '../src/engine/battle/index.js';
 import { enemyAction, enemyTurn } from '../src/engine/ai/index.js';
+import { debugRun, debugShop } from '../src/engine/run/debug.js';
+import { useShop } from '../src/engine/run/shop.js';
 import { drawn } from '../src/ui/art/index.js';
 
 function setup({ hand = [], mine = [], foes = [], enemy = 'lince', cls = 'cacador', seed = 7 } = {}) {
@@ -102,4 +104,12 @@ test('Cobra: cartas', () => {
   x = setup({ enemy: 'cobra', foes: ['soldado47', 'carroca_barris'] }); x.f[0].hp = x.f[1].hp = 0; B.endTurn(x.b); assert.deepEqual(ids(x.e).sort(), ['barril', 'barril', 'soldado48']);
   x = setup({ enemy: 'cobra', mine: ['trex', 'estagiario'] }); B.endTurn(x.b); const t = x.m[0].hp; joga(x, 'engenhoca'); assert.equal(t - x.m[0].hp, 4);
   x = setup({ enemy: 'cobra' }); B.endTurn(x.b); joga(x, 'alarme'); B.endTurn(x.b); B.endTurn(x.b); assert.deepEqual(ids(x.e).filter(i => i === 'reforco'), ['reforco']);
+});
+
+test('loja de teste: mostra só as opções escolhidas, com as moedas pedidas, ou sorteia', () => {
+  const run = debugRun(5, 'hacker', 'medusa', false, 5); assert.equal(run.stage, 'loja');
+  const o = debugShop(run, ['vitrine', 'passiva', 'especial'], 7); assert.deepEqual(o.options, ['vitrine', 'passiva', 'especial']); assert.equal(o.points, 7);
+  for (const id of o.options) assert.equal(o.show[id].length, 3);
+  useShop(run, 'vitrine', 0); useShop(run, 'passiva', { sai: 0, entra: 0 }); useShop(run, 'especial', 0); assert.equal(o.points, 0);
+  assert.equal(debugShop(run).options.length, 3); assert.equal(run.offer.points, 3);
 });

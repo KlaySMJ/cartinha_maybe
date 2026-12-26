@@ -53,6 +53,15 @@ function heroStrike(b, s) {
   return best;
 }
 
+// Cambalhota: vira quem tem mais vida que ataque e já pode atacar; se não houver, só recicla a carta em quem quase não muda.
+function flipAction(b, s, playable) {
+  const card = playable.find(c => def(c).ai === 'inverter'), side = b.sides[s], ganho = c => c.hp - c.atk;
+  if (!card) return null;
+  const meus = side.board.filter(c => !c.home && c.hp > 0), pronto = meus.filter(c => canAttack(b, c) && ganho(c) >= 2).sort((x, y) => ganho(y) - ganho(x))[0];
+  const neutro = side.deck.length > 6 && side.hand.length <= 5 ? meus.find(c => Math.abs(ganho(c)) <= 1) : null, t = pronto || neutro;
+  return t ? { t: 'play', uid: card.uid, targets: [t.uid] } : null;
+}
+
 function removalAction(b, s, playable) {
   const foes = [...b.sides[other(s)].board].sort((x, y) => value(b, y) - value(b, x));
   if (!foes.length) return null;
@@ -61,7 +70,12 @@ function removalAction(b, s, playable) {
     const d = def(card);
     let t = null;
     if (d.ai === 'varrer' && bom(d)) return { t: 'play', uid: card.uid };
-    if (d.ai === 'remover') t = foes.find(c => c.hp <= d.dmg && value(b, c) >= 4) || (!d.cost && foes.find(c => c.hp <= d.dmg)) || foes.find(c => value(b, c) >= 7);
+    const mata = c => c.hp <= (d.dmgOn ? d.dmgOn(getAtk(b, c), c.hp) : d.dmg) && !c.block;
+    if (d.ai === 'remover' && d.dmgOn) t = foes.find(c => mata(c) && value(b, c) >= 4);
+    // Corta Essa: mata, ou cala quem tem efeito para perder. Pula Essa Parte: só acerta a última que entrou.
+    else if (d.ai === 'calar') t = foes.find(c => mata(c) && value(b, c) >= 3) || foes.find(c => !c.mute && (def(c).text || def(c).kw?.length) && value(b, c) >= 5);
+    else if (d.ai === 'ultima') { const u = [...foes].sort((x, y) => (y.order || 0) - (x.order || 0))[0]; if ((mata(u) && value(b, u) >= 4) || value(b, u) >= 8) return { t: 'play', uid: card.uid }; }
+    else if (d.ai === 'remover') t = foes.find(c => c.hp <= d.dmg && value(b, c) >= 4) || (!d.cost && foes.find(c => c.hp <= d.dmg)) || foes.find(c => value(b, c) >= 7);
     if (d.ai === 'maldicao') t = foes.filter(c => !c.equip || (def(c.equip).atk || 0) > 0).sort((x, y) => getAtk(b, y) - getAtk(b, x)).find(c => getAtk(b, c) >= (d.setAtk !== undefined ? 3 : 2));
     if (t) return { t: 'play', uid: card.uid, targets: [t.uid] };
   }
@@ -139,6 +153,8 @@ export function enemyAction(b) {
   if (removal) return removal;
   const feitico = feiticoAction(b, s, playable);
   if (feitico) return feitico;
+  const vira = flipAction(b, s, playable);
+  if (vira) return vira;
 
   const rush = side.passives.some(id => PASSIVES[id].rushFirst?.(side)) && side.creaturesPlayed === 0 ? creatures : creatures.filter(c => def(c).kw.includes('Investida'));
   const rushed = creatureAction(b, s, rush);

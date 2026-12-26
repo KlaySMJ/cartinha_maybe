@@ -2927,5 +2927,38 @@ svg .f {
 .uni.presa .fig {
   filter: saturate(.6);
 }
+.barra-teste {
+  left: 1300px;
+  top: 890px;
+  width: 600px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 14px;
+  z-index: 5;
+}
+.barra-teste .btn {
+  position: static;
+}
+.uni.calada .fig {
+  filter: saturate(.55);
+}
+.uni.calada::before {
+  content: "";
+  position: absolute;
+  left: 44px;
+  bottom: 196px;
+  width: 58px;
+  height: 58px;
+  z-index: 3;
+  pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60' stroke='%23241c3b' stroke-width='5' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath d='M12 8H48Q56 8 56 16V32Q56 40 48 40H32L22 52V40H12Q4 40 4 32V16Q4 8 12 8Z' fill='%23fff'/%3E%3Cpath d='M8 50L52 4' stroke-width='13'/%3E%3Cpath d='M8 50L52 4' stroke='%23e23b4e' stroke-width='6'/%3E%3C/svg%3E") center/contain no-repeat;
+}
+.carta.calada .texto > span:not(.cal):not(.eqt):last-of-type {
+  opacity: .45;
+  text-decoration: line-through;
+}
+.carta .cal {
+  color: #b8243c;
+}
 
 /* src/styles/index.css */

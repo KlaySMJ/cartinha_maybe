@@ -2,7 +2,7 @@
 // Tom abaixo de 1 soa maior e mais grave; acima de 1, menor e mais agudo. Sem arquivo, toca só o carimbo.
 export const VOZES = {
   // Goblins, orcs e trolls
-  estagiario: ['goblin', 1.1], batedor: ['goblin', 1], goblin_ko: ['goblin', .9], goblin_ficha: ['goblin', 1.2], ladrao: ['goblin_ladrao', 1], dinamite: ['goblin_dinamite', 1], chefegoblin: ['goblin_chefe', 1], marketing: ['goblin_megafone', 1], patinete: ['patinete', 1],
+  estagiario: ['goblin', 1.1], batedor: ['goblin', 1], goblin_ko: ['goblin', .9], goblin_ficha: ['goblin', 1.2], ladrao: ['goblin_ladrao', 1], dinamite: ['goblin_dinamite', 1], chefegoblin: ['goblin_chefe', 1], marketing: ['goblin_marketing', 1], patinete: ['patinete', 1],
   orc: ['ogro', 1.1], ogro: ['ogro', .9], trollzinho: ['troll', 1.35], trollpai: ['troll', .9], troll_demolidor: ['troll', .75], ciclope_confuso: ['ogro', .8], minotauro: ['minotauro', 1], golemlama: ['golem', 1],
   // Gente
   cavaleiro: ['armadura', 1], escudeiro: ['armadura', 1.2], capanga: ['corrida', 1], figurante: ['aplauso', 1], substituto: ['pop_gente', 1], quebragalho: ['ferramentas', 1], aposentado: ['velho', 1], mochileira: ['mochila', 1], cauboi: ['cauboi', 1], golpista: ['moedas', 1], suporte: ['telefone', 1],
@@ -38,6 +38,9 @@ export const VOZES = {
   // Rodada 8: vila do Lince e quartel da Cobra
   vaso: ['vaso', 1], fadinha: ['fadinha', 1], lince_jovem: ['lince', 1], cavalo_emburrado: ['cavalo_escovado', .85], coruja_tagarela: ['coruja', 1.2], ferreiro: ['bigorna', .9], guardiao_pedra: ['golem', .8],
   barril: ['bau', .85], guarda_plantao: ['apito', 1.1], reforco: ['corrida', 1.1], arbusto: ['arbusto', 1], guarda_distraido: ['pop_gente', .85], guarda_noite: ['armadura', .85], vibora: ['cobra', 1.1], soldado47: ['soldado', 1], soldado48: ['soldado', 1.15], torre_vigia: ['torre', 1], carroca_barris: ['carroca', .9], engenhoca: ['engenhoca', 1],
+  // Rodada 9: turma do avesso e missões puladas (vozes emprestadas, até existirem as próprias)
+  peixe_pernas: ['praia', 1.2], potro: ['cavalo_escovado', 1.3], morcego_pe: ['morcego', .8], tartaruga_barriga: ['tartaruga', .9], cavalo_gente: ['cavalo_trevas', 1.15], lobisomem: ['lobo', .8], valdir: ['pop_gente', .75], espelho_torto: ['espelho', .8], centauro_normal: ['centauro', .9], duas_frentes: ['cavalo_madeira', .85],
+  pergaminho: ['caderno', 1.1], seta: ['popup', 1], lootinho: ['mochila', 1], papagaio: ['corvo', 1.25], missao_sec: ['ingressos', .9], missao_prin: ['falcao', .7], sabio: ['velho', .9], spoiler: ['taverneira', 1.15], dragao_frase: ['dragao', .9],
   // Neutras e de classe que vieram depois
   estatua_viva: ['estatua_viva', 1], bardo: ['bardo', 1], isekai: ['caminhao', 1], taverneira: ['taverneira', 1], olheiro: ['luneta', 1], carteiro: ['carteiro', 1], espia: ['espia', 1], assistente: ['assistente', 1],
 };

@@ -22,6 +22,12 @@
 //   onBarrel(g): um barril do mesmo lado quebrou
 //   drown (campo): criaturas do oponente com essa vida ou menos não atacam
 //   onStrike(g) (arma): depois de cada golpe do herói com ela
+//   onFoeCard(g, n) (criatura): o oponente jogou a carta de número n neste turno
+//   onWearerAttack(g) (equipamento): a criatura que o carrega atacou
+//   onFoeEnd(g) (campo): no fim do turno do oponente de quem jogou
+//   needsFoeCreature: só pode ser jogada com uma criatura inimiga em campo
+//   dmgOn(atk, hp): dano da magia "remover" que depende do alvo (a IA usa no lugar de dmg)
+//   Inverter (g.invert) e calar (g.mute) estão em effects.js; uma criatura calada usa a ficha vazia de queries.js
 export const criatura = (name, icon, cost, atk, hp, extra = {}) => ({ type: 'criatura', name, icon, cost, atk, hp, kw: [], text: '', ...extra });
 export const magia = (name, icon, cost, text, extra = {}) => ({ type: 'magia', name, icon, cost, text, ...extra });
 export const equipamento = (name, icon, cost, text, extra = {}) => ({ type: 'equipamento', name, icon, cost, text, target: ['aliada'], ...extra });

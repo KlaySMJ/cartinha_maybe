@@ -2,6 +2,7 @@
 // lojaDa: para na loja que vem depois dessa rodada.
 import { ENEMIES } from '../../data/enemies/index.js';
 import { pick } from '../rng.js';
+import { makeShop, SHOP } from './shop.js';
 import { leaveShop, newRun, takePack, takePassive, takeSpecial, winBattle } from './index.js';
 
 export function debugRun(seed, cls, enemyId, half = false, lojaDa = 0) {
@@ -18,4 +19,10 @@ export function debugRun(seed, cls, enemyId, half = false, lojaDa = 0) {
   run.stats = [];
   run.debug = { half };
   return run;
+}
+// Loja de teste. ids: opções escolhidas à mão (até 3); vazio, sorteia como no jogo. points: moedas; sem valor, usa as da rodada.
+export function debugShop(run, ids = [], points) {
+  const o = run.offer = makeShop(run, points);
+  if (ids.length) { o.options = [...ids]; o.show = Object.fromEntries(ids.filter(id => SHOP[id].sorteia).map(id => [id, SHOP[id].sorteia(run)])); }
+  return o;
 }

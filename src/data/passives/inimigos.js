@@ -73,5 +73,21 @@ export const inimigos = {
     onTurnStart: g => { if (g.side.turns % 2 === 0) { g.side.barrel = 6; g.show('hide', {}); } } },
   bote: { name: 'Bote', icon: '🐍', text: 'Se você não quebrar o barril, no turno seguinte ela sai dele e causa 4 de dano a você.',
     onTurnStart: g => { if (g.side.turns % 2 && g.side.barrel) { g.side.barrel = 0; g.show('ambush', {}); g.damage(g.foeHero, 4); } } },
+  // Rodada 9
+  inverte: { name: 'Ao Contrário', icon: '🙃', text: 'A cada 2 turnos dele, sua criatura com mais vida troca o ataque pela vida.', conta: side => 2 - side.turns % 2,
+    onTurnStart: g => {
+      if (g.side.turns % 2) return;
+      const alvo = g.theirs().sort((x, y) => y.hp - x.hp || g.atk(x) - g.atk(y))[0];
+      if (alvo) { g.show('backwards', {}); g.invert(alvo.uid); }
+    } },
+  coice: { name: 'Tá Olhando o Quê?', icon: '🐴', text: 'Se ele sofrer dano no seu turno, dá um coice no turno dele: 3 de dano à sua criatura com mais ataque.',
+    onTurnStart: g => {
+      const alvo = g.side.lastHurt && g.theirs().filter(c => c.hp > 0).sort((x, y) => g.atk(y) - g.atk(x) || x.hp - y.hp)[0];
+      if (alvo) { g.show('kick', { target: alvo.uid }); g.damage(alvo.uid, 3); }
+    } },
+  cala: { name: 'Nem Se Apresentou', icon: '🤫', text: 'A cada 3 turnos dela, a primeira criatura que você jogar no seu turno seguinte entra calada: perde os efeitos escritos na carta.', conta: side => (side.turns && side.turns % 3 === 0 ? '!' : 3 - side.turns % 3),
+    mutes: (side, foe) => side.turns > 0 && side.turns % 3 === 0 && foe.creaturesPlayed === 0 },
+  tatata: { name: 'Tá, Tá, Tá', icon: '⏩', text: 'A cada 2 turnos dela, o seu turno seguinte acaba assim que você joga a terceira carta. Ataque antes.', conta: side => (side.turns && side.turns % 2 === 0 ? '!' : 2 - side.turns % 2),
+    cardLimit: side => (side.turns > 0 && side.turns % 2 === 0 ? 3 : 0) },
   pavio: { name: 'Pavio Curto', icon: '😤', text: 'Cada criatura dele que morre dá 1 de estresse. Com 4, ele perde a cabeça: causa 2 de dano a todas as suas criaturas e volta a zero.', stressMax: 4, onDeath: g => g.stress(1) },
 };

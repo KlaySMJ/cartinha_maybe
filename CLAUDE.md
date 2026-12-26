@@ -33,7 +33,7 @@ Jogo de cartas roguelite para navegador, em JavaScript puro com esbuild. K fala 
 
 ## Rodadas 4 a 7 (feito em outra máquina, juntado em 25/12)
 
-O commit "Ajustes" foi feito sem os commits de 24/12 e os dois foram juntados num merge. A run vai até a rodada 8 (`LAST_ROUND = 8`), com loja, cartas especiais, passivas de boss, Compêndio, modo de teste (tecla D) e música. O registro dessas decisões está em `docs/plano.md`.
+O commit "Ajustes" foi feito sem os commits de 24/12 e os dois foram juntados num merge. A run vai até a rodada 9 (`LAST_ROUND = 9`), com loja, cartas especiais, passivas de boss, Compêndio, modo de teste (tecla D) e música. O registro dessas decisões está em `docs/plano.md`.
 
 Escolhas feitas ao juntar:
 - **Habilidade do chefe:** ficou o ícone das passivas no canto de cima, à direita, que mostra duas passivas e contadores. O botão `#hab` do remoto saiu; quando a habilidade acontece, o ícone da passiva pisca.
@@ -130,13 +130,24 @@ K manda uma carta por vez, com o que muda. O que ele não citar fica como está.
 - **Sons (26/12):** 12 do ElevenLabs, no jogo: sete vozes de criatura e `chefe_lince`, `chefe_cobra`, `bote`, `alarme` e `mina`. O Dragão de Bolso e o Herói Atropelado ganharam vozes novas, porque K ouviu um miado e uma buzina.
 - **Falta:** `npm run treinar` e as imagens dos dois chefes no brief.
 
+- **Testar loja (26/12), a pedido de K:** botão no menu e tecla L, só com `DEBUG`. Escolhe classe, rodada, moedas e quais opções aparecem (`debugShop`, em `engine/run/debug.js`). Na loja de teste há Repor a loja, Mudar o teste e Ver o que mudou.
+
+## Rodada 9 (26/12)
+
+- **Aprovada por K:** Centauro ao Contrário e Guerreira Blá-Blá-Blá, 32 de vida e 40 cartas cada. Cartas em `rodada9.js`, desenhos em `contrario.js` e `blabla.js`, cenários `avesso` e `mural`, testes em `tests/rodada9.test.js`. K quer só dois inimigos por enquanto. O corpo do Centauro foi redesenhado a pedido dele.
+- **Inverter:** `g.invert`, em `effects.js`. **Calar:** `g.mute` marca `c.mute`, e `def(c)` passa a devolver uma ficha sem efeitos. Por isso, ao ler efeitos de uma criatura em campo, use sempre `def(c)`, nunca `CARDS[c.id]`.
+- **Tá, Tá, Tá:** `cardLimit(b, lado)`. `playCard` pode encerrar o turno; quem joga por código precisa conferir `b.active` depois de cada carta.
+- **Ganchos novos:** `onFoeCard`, `onWearerAttack`, `onFoeEnd`, `needsFoeCreature`, `dmgOn` e as passivas `mutes` e `cardLimit`. `creature.order` guarda a ordem de entrada. Na IA, `ai: 'inverter' | 'calar' | 'ultima'`.
+- **Medição (100 lutas por classe, Caçador/Shinobi/Hacker):** Centauro 87/85/80, Guerreira 96/92/90. A Guerreira está fácil.
+- **Falta:** vozes próprias (hoje são emprestadas), `npm run treinar` e as imagens no brief.
+
 ## Vozes de invocação (25/12)
 
 - **Regra de K:** todo som do jogo vem do ElevenLabs. Exceção autorizada por ele em 26/12, por enquanto: as três músicas foram compostas por código.
 - **Como funciona:** cada criatura tem uma voz em `src/ui/invocacoes.js`; sem o arquivo `inv_...`, toca só o carimbo. Quem tem voz não toca o carimbo (pedido de K, 26/12).
 - **Situação:** todas as criaturas estão no mapa de vozes e os 116 sons estão no jogo, com o `inv_drone` refeito. O volume já é igualado por `mede`, em `som.js`. `tools/baixar-sons.mjs` e `.bat` não são mais necessários: K prefere baixar os sons ele mesmo.
 - **Músicas por tela (26/12), a pedido de K:** `musica` toca no menu, cartas, loja e missões; `musica_luta`, nas lutas; `musica_silverpawn` (punk rock), na luta dele. `pinta` escolhe com `musica()`. Arquivo `musica_` + id do inimigo vale só para aquela luta. Trocar um arquivo de música exige acertar a duração em `LACO`, em `som.js`.
-- **Efeitos novos (26/12), a pedido de K:** 22 sons do ElevenLabs: vitória, derrota, poder de cada classe, dano forte e no herói, redução, bloqueio, golpe de arma, flecha, magia de cada classe e dos inimigos, compra e a habilidade de cinco chefes. A lista de quando cada um toca está em `src/ui/sons/LEIA.md`; volumes em `VOL`, em `som.js`. Fluxo no ElevenLabs: "Guild for Hire - vitoria e poderes".
+- **Efeitos novos (26/12), a pedido de K:** 22 sons do ElevenLabs: vitória, derrota, poder de cada classe, dano forte e no herói, redução, bloqueio, golpe de arma, flecha, magia de cada classe e dos inimigos, compra e a habilidade de cinco chefes. A lista de quando cada um toca está em `src/ui/sons/LEIA.md`; volumes em `VOL`, em `som.js`. Fluxo no ElevenLabs: "Guild for Hire - vitoria e poderes". K não gostou dos sons de dano forte e no herói (todo dano usa o `baque`) nem do de derrota (fica a `lampada`, decisão dele). `inv_cobra`, `inv_afiador`, `inv_gato`, `inv_rascunho`, `inv_sapo` e `alarme` vieram com estalo ou corte no fim e foram aparados aqui: não troque pelos originais de Downloads.
 
 ## Brief de imagens (26/12)
 

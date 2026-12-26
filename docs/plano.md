@@ -93,33 +93,17 @@ Nenhuma foi aprovada. São anteriores à receita atual dos inimigos (ver `docs/m
 | 9 | O Narrador | A cada 3 turnos, anuncia uma regra nova que vale para os dois. |
 | 10 | Dragão Credor | Cada carta que você joga põe uma moeda no tesouro. Com 6, ele leva sua criatura mais forte. Com metade da vida, põe duas Pilhas de Ouro 0/4 em campo. |
 | 8, para depois | Samurai em Negação (20 de vida). Proposta feita, falta a resposta do dono | Um Golpe Só: a cada 2 turnos, 4 de dano à sua criatura com mais ataque, e a sobra vai em você. Foi Só um Arranhão: na primeira vez que chega a 0, volta com 8 de vida e ataca. |
-| 9, aprovado em 26/12 | Centauro ao Contrário: cabeça de cavalo, pernas de gente. Acha que é o único normal. Baralho aprovado, na seção própria abaixo | Ao Contrário: a cada 2 turnos dele, sua criatura com mais vida troca o ataque pela vida. Tá Olhando o Quê?: se ele sofrer dano no seu turno, causa 3 de dano à sua criatura mais forte no turno dele. |
-| 9, escolhida em 26/12 | Guerreira Blá-Blá-Blá (nome por enquanto): foi contratada para ajudar você, mas pulou essa parte da conversa. Falta o baralho | Proposta, falta confirmar. Nem Se Apresentou: a primeira criatura que você joga em cada turno sofre 2 de dano ao entrar. Tá, Tá, Tá: a cada 2 turnos dela, no seu turno seguinte, ele acaba quando você joga a terceira carta. |
 
 A Capivara Suprema (se você não atacar, ela também não ataca) ficou de reserva.
 
-## Aprovado: baralho do Centauro ao Contrário, rodada 9 (26/12)
+## Feito: rodada 9, com dois inimigos (26/12)
 
-Ainda não está no jogo, e os números não foram testados. São 40 cartas, com no máximo 3 cópias de cada. Vida sugerida: 32. Missão sugerida: De Cabeça para Baixo ("Dizer ao centauro que ele está ao contrário. Com jeitinho.").
-
-**Inverter:** trocar o ataque pela vida. Proposta, falta confirmar: a vida nunca fica abaixo de 1, para criatura com 0 de ataque não morrer.
-
-| Qtd. | Carta | Custo | Efeito | Frase |
-|---|---|---|---|---|
-| 3 | Peixe com Pernas | 1 | 1/3. No início do turno dele: inverte. | Aprendeu a andar. Não achou para onde. |
-| 3 | Potro Confuso | 1 | 2/1. Ao morrer: inverta uma criatura inimiga aleatória. | Relincha com sotaque. |
-| 3 | Cambalhota (magia) | 1 | Inverta uma criatura aliada. Compre 1 carta. | Caiu de pé. Nas mãos. |
-| 3 | Morcego em Pé | 2 | 2/2. Esquivo. | A família não fala dele. |
-| 3 | Tartaruga de Barriga pra Cima | 2 | 1/6. | Está ótima. Não ajude. |
-| 3 | Vestiu do Avesso (maldição) | 2 | Quando a criatura ataca, ela sofre 2 de dano. | O espinho era do lado de fora. |
-| 3 | Cavalo Montado em Gente | 3 | 4/2. Investida. | Pediu para trocar só um pouquinho. |
-| 3 | Ferradura na Testa (magia) | 3 | 3 de dano a uma criatura, ou 6 se ela tiver mais ataque que vida. | Dá sorte. Para quem joga. |
-| 3 | Ler de Trás pra Frente (magia) | 3 | Compre 2 cartas. | Já sabe o fim. Agora quer saber o começo. |
-| 3 | Lobisomem de Dia | 4 | 3/5. Ao morrer: invoque o Valdir 2/2. | Na lua cheia, vira o Valdir. |
-| 3 | Espelho Torto | 4 | 3/4. Ao entrar: inverta todas as criaturas inimigas. | Ele se acha lindo. O espelho também. |
-| 3 | Mundo do Avesso (campo) | 4 | Por 3 turnos: no início do turno dele, inverta uma criatura inimiga aleatória. | O teto está precisando de uma varrida. |
-| 3 | Centauro Normal | 5 | 5/6. Atropelar. | Jura que o estranho é o outro. |
-| 1 | Cavalo de Duas Frentes | 7 | 6/8. Ao entrar: inverta todas as criaturas inimigas e cause 2 de dano a cada uma. | Discutem o caminho. Vão os dois. |
+- **Centauro ao Contrário** (32 de vida): Ao Contrário e Tá Olhando o Quê?. Efeito novo: inverter.
+- **Guerreira Blá-Blá-Blá** (32, nome por enquanto): Nem Se Apresentou e Tá, Tá, Tá. Efeito novo: calar. K trocou a primeira passiva: em vez de 2 de dano, a cada 3 turnos a primeira criatura entra calada.
+- K decidiu deixar a 9 com dois inimigos por enquanto, como a 8, para pensar nos outros depois.
+- Baralhos de 40 cartas, em `docs/regras.md`.
+- Decisões nossas, para K avaliar: 32 de vida; a vida invertida nunca fica abaixo de 1; Seta Amarela custa 2 (entendemos "+1 de mana" como custo) e acerta um inimigo aleatório; o nome Dona Spoiler; Missão Secundária no lugar da Égua Já Fui; o Dragão no Meio da Frase 5/5 segue a 7 de custo.
+- Simulador, 100 lutas por classe (Caçador, Shinobi, Hacker): Centauro 87/85/80%, Guerreira 96/92/90%. A meta é 78%: a Guerreira está fácil.
 
 ## Feito: rodada 8, com dois inimigos (26/12)
 

@@ -58,7 +58,7 @@ export function nota(b) {
   return n;
 }
 
-const chave = b => { const lado = s => [s.hp, s.barrel, s.mana, s.smoke, s.discount, s.spellsPlayed, s.fatigue, s.hand.map(c => c.id).sort().join(), s.board.map(c => [c.id, c.atk, c.hp, c.tempAtk, c.attacks, c.sick, c.stone, c.block, c.equip?.id].join()).sort().join('|'), s.weapon && [s.weapon.id, s.weapon.atk, s.weapon.dur, s.weapon.attacks].join(), s.field?.id, s.power?.cooldown, s.copyNext, s.offered, s.stepped, JSON.stringify([s.once, s.turn, s.glare, s.stress, s.heroStone, s.shield, s.spellNull, s.nextHp, s.nextOf, s.hex, s.manaDebt, s.pawBonus, s.pawKill, s.arrows, s.agenda])].join(';'); return lado(b.sides.player) + '#' + lado(b.sides.enemy) + b.winner; };
+const chave = b => { const lado = s => [s.hp, s.barrel, s.mana, s.smoke, s.discount, s.spellsPlayed, s.fatigue, s.hand.map(c => c.id).sort().join(), s.board.map(c => [c.id, c.atk, c.hp, c.tempAtk, c.attacks, c.sick, c.stone, c.block, c.mute, c.wait, c.equip?.id].join()).sort().join('|'), s.weapon && [s.weapon.id, s.weapon.atk, s.weapon.dur, s.weapon.attacks].join(), s.field?.id, s.power?.cooldown, s.copyNext, s.offered, s.stepped, JSON.stringify([s.once, s.turn, s.glare, s.stress, s.heroStone, s.shield, s.spellNull, s.nextHp, s.nextOf, s.hex, s.manaDebt, s.pawBonus, s.pawKill, s.arrows, s.agenda])].join(';'); return lado(b.sides.player) + '#' + lado(b.sides.enemy) + b.winner; };
 
 const mesas = b => ['player', 'enemy'].map(s => b.sides[s].board.map(c => c.uid + ':' + c.id + c.hp).join()).join('/') + '~' + b.sides.player.hand.map(c => c.uid + c.id).join(); // para conferir se saiu como previsto
 
@@ -95,17 +95,17 @@ function planeja(b, { feixe, finais, respostas, horizonte }) {
   if (melhores.length === 1) return melhores[0];
   let top = null;
   for (const f of melhores) {
-    f.v = media(Array.from({ length: respostas }, () => { const c = esconde(copia(f.b)); act(c, { t: 'end' }); enemyTurn(c); for (let i = 1; i < horizonte && !c.winner; i++) { guloso(c); if (!c.winner) { act(c, { t: 'end' }); enemyTurn(c); } } return nota(c); }));
+    f.v = media(Array.from({ length: respostas }, () => { const c = esconde(copia(f.b)); if (c.active === 'player') act(c, { t: 'end' }); enemyTurn(c); for (let i = 1; i < horizonte && !c.winner; i++) { guloso(c); if (!c.winner) { if (c.active === 'player') act(c, { t: 'end' }); enemyTurn(c); } } return nota(c); }));
     if (!top || f.v > top.v) top = f;
   }
   return top;
 }
 export function turno(b, nivel = NIVEIS.normal) {
-  for (let i = 0; i < 40 && !b.winner; i++) {
+  for (let i = 0; i < 40 && !b.winner && b.active === 'player'; i++) {
     const { seq, chaves } = planeja(b, nivel); if (!seq.length) break;
-    for (let j = 0; j < seq.length; j++) { const a = seq[j]; if (a.t === 'play' && whyNotPlay(b, 'player', a.uid)) break; act(b, a); if (b.winner || chave(b) + mesas(b) !== chaves[j]) break; }
+    for (let j = 0; j < seq.length; j++) { const a = seq[j]; if (a.t === 'play' && whyNotPlay(b, 'player', a.uid)) break; act(b, a); if (b.winner || b.active !== 'player' || chave(b) + mesas(b) !== chaves[j]) break; }
   }
-  if (!b.winner) act(b, { t: 'end' });
+  if (!b.winner && b.active === 'player') act(b, { t: 'end' }); // o Tá, Tá, Tá pode já ter encerrado o turno
 }
 
 // Recompensas: escolhe o que mais ajudou a vencer nas lutas de treino. Carta nova, ainda sem treino, usa uma conta simples.

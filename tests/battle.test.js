@@ -22,7 +22,7 @@ function setup({ hand = [], mine = [], foes = [], enemy = 'slime', passives = []
 test('decks têm o tamanho definido', () => {
   assert.equal(CLASSES.cacador.deck.length, 10);
   for (const e of Object.values(ENEMIES)) {
-    assert.equal(Object.values(e.deck).reduce((a, n) => a + n), { 6: 30, 7: 34, 8: 38 }[e.round] ?? 9 + e.round * 3);
+    assert.equal(Object.values(e.deck).reduce((a, n) => a + n), { 6: 30, 7: 34, 8: 38, 9: 40 }[e.round] ?? 9 + e.round * 3);
     for (const id of Object.keys(e.deck)) assert.ok(CARDS[id], id);
   }
 });
