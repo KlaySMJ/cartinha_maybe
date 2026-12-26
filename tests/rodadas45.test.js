@@ -53,7 +53,7 @@ test('lojas: 2 moedas depois da rodada 3, 3 depois da 5 e 4 depois da 9', () => 
   }
 });
 
-test('a run vai até a rodada 9, com Silverpawn na 5, passiva depois dele e loja na 3 e na 5', () => {
+test('a run vai até a rodada 9, com Silverpawn na 5, passiva depois dele e loja na 3, na 5 e na 9', () => {
   for (const cls of Object.keys(CLASSES)) {
     const run = newRun(11, cls), etapas = [];
     while (run.stage !== 'vitoria') {
@@ -64,9 +64,9 @@ test('a run vai até a rodada 9, com Silverpawn na 5, passiva depois dele e loja
       else if (run.stage === 'loja') leaveShop(run);
       else { assert.equal(new Set(run.offer).size, 3); assert.ok(run.offer.every(id => CARDS[id].special === cls)); takeSpecial(run, 1); }
     }
-    assert.deepEqual(etapas, ['missao1', 'pacote1', 'missao2', 'pacote2', 'passiva2', 'missao3', 'pacote3', 'especial3', 'loja3', 'missao4', 'pacote4', 'missao5', 'pacote5', 'passiva5', 'loja5', 'missao6', 'pacote6', 'especial6', 'missao7', 'pacote7', 'missao8', 'pacote8', 'missao9']);
+    assert.deepEqual(etapas, ['missao1', 'pacote1', 'missao2', 'pacote2', 'passiva2', 'missao3', 'pacote3', 'especial3', 'loja3', 'missao4', 'pacote4', 'missao5', 'pacote5', 'passiva5', 'loja5', 'missao6', 'pacote6', 'especial6', 'missao7', 'pacote7', 'missao8', 'pacote8', 'missao9', 'pacote9', 'especial9', 'loja9']);
     assert.equal(run.enemies[4], 'silverpawn');
-    assert.equal(run.deck.length, 10 + 8 * 3 + 2);
+    assert.equal(run.deck.length, 10 + 9 * 3 + 3); assert.equal(run.round, LAST_ROUND);
   }
 });
 test('run salva com 3 rodadas ganha os inimigos que faltam', () => {
@@ -176,6 +176,7 @@ test('especiais do Hacker', () => {
 });
 test('Testar luta chega em qualquer inimigo com o baralho da rodada', () => {
   for (const id of Object.keys(ENEMIES)) { const run = debugRun(9, 'shinobi', id); assert.equal(enemyOf(run), id); assert.equal(run.stage, 'missao'); }
+  for (const r of [3, 5, 9]) { const run = debugRun(9, 'hacker', null, false, r); assert.equal(run.stage, 'loja'); assert.equal(run.round, r); }
   const run = debugRun(9, 'hacker', 'silverpawn'); assert.equal(run.deck.length, 23); assert.equal(run.passives.length, 1);
 });
 

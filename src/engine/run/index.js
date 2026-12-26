@@ -24,7 +24,7 @@ export const battleSeed = run => Math.imul(run.seed + run.round * 7919, 26544357
 
 export function winBattle(run, stat) {
   run.stats.push(stat);
-  if (run.round === LAST_ROUND) { run.stage = 'vitoria'; return; }
+  if (run.round === LAST_ROUND && !SHOP_COINS[run.round]) { run.stage = 'vitoria'; return; } // última rodada com loja ainda paga as recompensas
   run.stage = 'pacote';
   run.offer = makePacks(run, PACK_SIZE);
 }
@@ -40,7 +40,11 @@ function afterPassive(run) {
 function afterSpecial(run) {
   if (SHOP_COINS[run.round]) { run.stage = 'loja'; run.offer = makeShop(run); } else nextRound(run);
 }
-function nextRound(run) { run.round++; run.stage = 'missao'; run.offer = null; }
+function nextRound(run) {
+  run.offer = null;
+  if (run.round === LAST_ROUND) { run.stage = 'vitoria'; return; }
+  run.round++; run.stage = 'missao';
+}
 export function takePack(run, i) { run.deck.push(...run.offer[i].cards); afterPack(run); }
 export function refusePack(run, deckIndex) {
   if (deckIndex !== null) {

@@ -62,10 +62,11 @@ O chão de tábuas com faixas parecia uma esteira parada. K escolheu trocar por 
 - **Regra de K:** 7 opções no total, só 3 aparecem por visita, sorteadas, e cada uma só pode ser usada uma vez. Preços e efeitos em `docs/regras.md`, seção 1.11.
 - **Código:** `src/engine/run/shop.js` (regras), `TELA.loja` e `usaLoja` em `main.js`, desenhos em `src/ui/art/characters/loja.js`. Quem atende é uma funcionária com o uniforme da guilda; K não quis o mímico.
 - **Escolha nossa, para K avaliar:** sempre vem pelo menos uma opção de 1 moeda.
-- **Quando aparece, regra de K (26/12):** depois da rodada 3 com 2 moedas, da 5 com 3 e da **9 com 4**. Tudo em `SHOP_COINS`, em `src/data/config.js`. A da 9 já está pronta e só aparece quando a run passar da 7: não esquecer dela ao criar as rodadas 8 a 10.
+- **Quando aparece, regra de K (26/12):** depois da rodada 3 com 2 moedas, da 5 com 3 e da **9 com 4**. Tudo em `SHOP_COINS`, em `src/data/config.js`.
+- **Loja da rodada 9, a pedido de K (26/12):** já aparece na run. Vencer a 9 dá pacote, carta especial (`SPECIAL_ROUNDS` agora inclui a 9) e loja, e só então vem a tela final. Com a rodada 10, basta mudar `LAST_ROUND`: a run segue da loja para ela. A última rodada só paga recompensas se tiver loja em `SHOP_COINS`; por isso a 10 encerra direto.
 - **Medição da loja da rodada 3 (400 runs por classe, antes e depois):** Caçador 33% e 29%, Shinobi 38% e 37%, Hacker 32% e 32%. Dentro da margem de erro. O jogador simulado nunca usa Trocar passiva.
 - **Escolhas nossas, para K avaliar:** opção mais cara que a bolsa da visita não aparece, e antes do primeiro boss a troca de passiva só oferece as normais.
-- **Para testar:** menu, Testar luta, "Loja da rodada 3" ou "Loja da rodada 5".
+- **Para testar:** menu, Testar loja (L), "Depois da rodada 3", "5" ou "9".
 - **Dados da run:** `run.bonusHp` guarda a vida da Marmita e vai para `createBattle`.
 
 ## Leitura das cartas do inimigo (25/12)
@@ -134,12 +135,16 @@ K manda uma carta por vez, com o que muda. O que ele não citar fica como está.
 
 ## Rodada 9 (26/12)
 
-- **Aprovada por K:** Centauro ao Contrário e Guerreira Blá-Blá-Blá, 32 de vida e 40 cartas cada. Cartas em `rodada9.js`, desenhos em `contrario.js` e `blabla.js`, cenários `avesso` e `mural`, testes em `tests/rodada9.test.js`. K quer só dois inimigos por enquanto. O corpo do Centauro foi redesenhado a pedido dele.
+- **Aprovada por K:** Centauro ao Contrário e Guerreira Blá-Blá-Blá, 36 e 38 de vida, 40 cartas cada. Cartas em `rodada9.js`, desenhos em `contrario.js` e `blabla.js`, cenários `avesso` e `mural`, testes em `tests/rodada9.test.js`. K quer só dois inimigos por enquanto. O corpo do Centauro foi redesenhado a pedido dele.
 - **Inverter:** `g.invert`, em `effects.js`. **Calar:** `g.mute` marca `c.mute`, e `def(c)` passa a devolver uma ficha sem efeitos. Por isso, ao ler efeitos de uma criatura em campo, use sempre `def(c)`, nunca `CARDS[c.id]`.
 - **Tá, Tá, Tá:** `cardLimit(b, lado)`. `playCard` pode encerrar o turno; quem joga por código precisa conferir `b.active` depois de cada carta.
 - **Ganchos novos:** `onFoeCard`, `onWearerAttack`, `onFoeEnd`, `needsFoeCreature`, `dmgOn` e as passivas `mutes` e `cardLimit`. `creature.order` guarda a ordem de entrada. Na IA, `ai: 'inverter' | 'calar' | 'ultima'`.
-- **Medição (100 lutas por classe, Caçador/Shinobi/Hacker):** Centauro 87/85/80, Guerreira 96/92/90. A Guerreira está fácil.
+- **Medição (100 lutas por classe, Caçador/Shinobi/Hacker):** Centauro com 36 de vida 85/82/82 (com 38: 88/74/64), Guerreira com 38 e calando a cada 2 turnos 92/80/88 (a cada 3: 95/86/87). As duas passivas dela caem agora no mesmo turno.
 - **Falta:** vozes próprias (hoje são emprestadas), `npm run treinar` e as imagens no brief.
+
+## Herói na luta (26/12)
+
+Pedido de K: Shinobi e Hacker aparecem só da cintura para cima, cortados na tábua; o Caçador aparece inteiro, porque é baixinho. É só CSS (`#eu[data-cls]`, em `jogo.css`); as imagens não mudaram. No ataque com arma (`.avanca`) o corte some e o corpo todo aparece.
 
 ## Vozes de invocação (25/12)
 

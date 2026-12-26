@@ -2195,6 +2195,24 @@ svg .f {
   transform-origin: 50% 100%;
   animation: resp 3s infinite ease-in-out;
 }
+#eu:is([data-cls=shinobi], [data-cls=hacker]) .figh > img {
+  height: var(--h);
+  bottom: calc(var(--h)*-.42);
+  clip-path: inset(-30px -30px 42%);
+  transition: clip-path .2s;
+  transform-origin: 50% 58%;
+}
+#eu[data-cls=shinobi] .figh > img {
+  --h:650px;
+  translate: calc(-50% + 18px) 0;
+}
+#eu[data-cls=hacker] .figh > img {
+  --h:660px;
+  translate: calc(-50% - 34px) 0;
+}
+#eu.avanca:is([data-cls=shinobi], [data-cls=hacker]) .figh > img {
+  clip-path: inset(-30px);
+}
 #eu .pau {
   left: -6px;
   right: -6px;

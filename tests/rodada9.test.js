@@ -27,9 +27,9 @@ const turnoMeu = (x, n) => { turnoRival(x, n); x.e.hand = []; B.endTurn(x.b); x.
 const minha = (x, id, o = {}) => { const uid = x.b.nextUid++; x.p.hand.push({ uid, id }); B.playCard(x.b, 'player', uid, o); return B.find(x.b, uid); };
 const vivas = (atk, hp) => c => { c.atk = atk; c.hp = c.maxHp = hp; return c; };
 
-test('rodada 9: dois inimigos de 32 de vida, 40 cartas, até 3 cópias, com desenho nas passivas', () => {
+test('rodada 9: dois inimigos, 36 e 38 de vida, 40 cartas, até 3 cópias, com desenho nas passivas', () => {
   const l = Object.values(ENEMIES).filter(e => e.round === 9); assert.equal(l.length, 2);
-  for (const e of l) { assert.equal(e.hp, 32); assert.equal(Object.values(e.deck).reduce((a, n) => a + n), 40); assert.ok(Object.values(e.deck).every(n => n <= 3)); for (const i of e.passives) assert.ok(PASSIVES[i], i); }
+  for (const e of l) { assert.equal(e.hp, e.name.startsWith('Centauro') ? 36 : 38); assert.equal(Object.values(e.deck).reduce((a, n) => a + n), 40); assert.ok(Object.values(e.deck).every(n => n <= 3)); for (const i of e.passives) assert.ok(PASSIVES[i], i); }
   for (const i of ['p_inverte', 'p_coice', 'p_cala', 'p_tatata']) assert.ok(drawn().includes(i), i);
 });
 
@@ -66,12 +66,12 @@ test('a IA usa Cambalhota em quem ganha ataque e Ferradura onde mata', () => {
   x.e.hand = [{ uid: 901, id: 'ferradura' }]; assert.deepEqual(enemyAction(x.b), { t: 'play', uid: 901, targets: [x.m[0].uid] });
 });
 
-test('Guerreira: a primeira criatura entra calada depois de cada terceiro turno dela', () => {
+test('Guerreira: a primeira criatura entra calada depois de cada segundo turno dela', () => {
   let x = setup({ enemy: 'blabla' }); assert.ok(!minha(x, 'figurante').mute); assert.equal(x.p.board.length, 2);
-  x = setup({ enemy: 'blabla' }); turnoMeu(x, 2); assert.ok(!minha(x, 'cavaleiro').mute);
-  x = setup({ enemy: 'blabla' }); turnoMeu(x, 3); const c = minha(x, 'figurante'); assert.ok(c.mute); assert.equal(x.p.board.length, 1, 'sem Ao entrar'); assert.ok(!minha(x, 'cavaleiro').mute);
+  x = setup({ enemy: 'blabla' }); turnoMeu(x, 1); assert.ok(!minha(x, 'cavaleiro').mute);
+  x = setup({ enemy: 'blabla' }); turnoMeu(x, 2); const c = minha(x, 'figurante'); assert.ok(c.mute); assert.equal(x.p.board.length, 1, 'sem Ao entrar'); assert.ok(!minha(x, 'cavaleiro').mute);
   c.hp = 0; B.endTurn(x.b); assert.equal(B.def({ id: 'figurante' }).text.length > 0, true);
-  x = setup({ enemy: 'blabla' }); turnoMeu(x, 3); const n = minha(x, 'capanga'); assert.ok(!B.canAttack(x.b, n), 'perdeu Investida');
+  x = setup({ enemy: 'blabla' }); turnoMeu(x, 2); const n = minha(x, 'capanga'); assert.ok(!B.canAttack(x.b, n), 'perdeu Investida');
 });
 
 test('Guerreira: o turno acaba na terceira carta, nos turnos certos', () => {

@@ -1185,7 +1185,7 @@
       round: 9,
       name: "Centauro ao Contrário",
       icon: "🐴",
-      hp: 32,
+      hp: 36,
       mission: "Dizer ao centauro que ele está ao contrário. Com jeitinho.",
       tip: "Prefira criaturas com ataque e vida parecidos.",
       passives: ["inverte", "coice"],
@@ -1195,7 +1195,7 @@
       round: 9,
       name: "Guerreira Blá-Blá-Blá",
       icon: "🗯️",
-      hp: 32,
+      hp: 38,
       mission: "Explicar à guerreira que ela está do seu lado",
       tip: "Jogue poucas cartas, das boas, e ataque antes da terceira.",
       passives: ["cala", "tatata"],
@@ -1568,9 +1568,9 @@
     cala: {
       name: "Nem Se Apresentou",
       icon: "🤫",
-      text: "A cada 3 turnos dela, a primeira criatura que você jogar no seu turno seguinte entra calada: perde os efeitos escritos na carta.",
-      conta: (side) => side.turns && side.turns % 3 === 0 ? "!" : 3 - side.turns % 3,
-      mutes: (side, foe) => side.turns > 0 && side.turns % 3 === 0 && foe.creaturesPlayed === 0
+      text: "A cada 2 turnos dela, a primeira criatura que você jogar no seu turno seguinte entra calada: perde os efeitos escritos na carta.",
+      conta: (side) => side.turns && side.turns % 2 === 0 ? "!" : 2 - side.turns % 2,
+      mutes: (side, foe) => side.turns > 0 && side.turns % 2 === 0 && foe.creaturesPlayed === 0
     },
     tatata: {
       name: "Tá, Tá, Tá",
@@ -1597,7 +1597,7 @@
   var LAST_ROUND = 9;
   var MIN_DECK = 8;
   var PASSIVE_ROUNDS = [2, 5];
-  var SPECIAL_ROUNDS = [3, 6];
+  var SPECIAL_ROUNDS = [3, 6, 9];
   var BOSS_ROUNDS = [5];
   var SHOP_COINS = { 3: 2, 5: 3, 9: 4 };
   var SHOP_OPTIONS = 3;
@@ -3213,7 +3213,7 @@
   var battleSeed = (run2) => Math.imul(run2.seed + run2.round * 7919, 2654435761) | 0;
   function winBattle(run2, stat) {
     run2.stats.push(stat);
-    if (run2.round === LAST_ROUND) {
+    if (run2.round === LAST_ROUND && !SHOP_COINS[run2.round]) {
       run2.stage = "vitoria";
       return;
     }
@@ -3243,9 +3243,13 @@
     } else nextRound(run2);
   }
   function nextRound(run2) {
+    run2.offer = null;
+    if (run2.round === LAST_ROUND) {
+      run2.stage = "vitoria";
+      return;
+    }
     run2.round++;
     run2.stage = "missao";
-    run2.offer = null;
   }
   function takePack(run2, i) {
     run2.deck.push(...run2.offer[i].cards);
@@ -3272,8 +3276,8 @@
 
   // src/engine/run/debug.js
   function debugRun(seed, cls2, enemyId, half = false, lojaDa = 0) {
-    const run2 = newRun(seed, cls2), { round } = ENEMIES[enemyId];
-    run2.enemies[round - 1] = enemyId;
+    const run2 = newRun(seed, cls2), round = lojaDa ? lojaDa + 1 : ENEMIES[enemyId].round;
+    if (enemyId) run2.enemies[round - 1] = enemyId;
     const any = () => pick(run2, run2.offer.map((_, i) => i));
     while (run2.round < round) {
       if (run2.stage === "missao") winBattle(run2, { enemyId: run2.enemies[run2.round - 1], won: true, turns: 0, hp: 0 });
@@ -8203,7 +8207,7 @@ ${pilha(2, 167, 8, 0)}${pilha(206, 167, 9, 3)}
     lince: ["bau_bomba", "Achou um Item!", "A cada 2 turnos dele, usa um item. O primeiro é a Espada. Depois, sorteia: Espada, Bomba ou Gancho.", "vilarejo", "quebra_tudo", "Quebra Tudo em Volta", "O golpe da arma dele causa 1 de dano às suas outras criaturas."],
     cobra: ["esconderijo", "É Só um Barril", "A cada 2 turnos, se esconde no próprio barril. Quebre-o: ou ela sofre 4 de dano, ou vem um guarda.", "quartel", "bote_cobra", "Bote", "Se você não quebrar o barril a tempo, ela causa 4 de dano a você."],
     contrario: ["p_inverte", "Ao Contrário", "A cada 2 turnos dele, sua criatura com mais vida troca o ataque pela vida.", "avesso", "p_coice", "Tá Olhando o Quê?", "Se ele sofrer dano no seu turno, causa 3 de dano à sua criatura com mais ataque."],
-    blabla: ["p_cala", "Nem Se Apresentou", "A cada 3 turnos dela, sua primeira criatura do turno seguinte entra calada, sem os efeitos da carta.", "mural", "p_tatata", "Tá, Tá, Tá", "A cada 2 turnos dela, seu turno seguinte acaba na terceira carta."]
+    blabla: ["p_cala", "Nem Se Apresentou", "A cada 2 turnos dela, sua primeira criatura do turno seguinte entra calada, sem os efeitos da carta.", "mural", "p_tatata", "Tá, Tá, Tá", "A cada 2 turnos dela, seu turno seguinte acaba na terceira carta."]
   };
   var chefe = (id, at = "") => id === "ratos" ? `<img class="novo" src="${che_ratos_default}" alt="" draggable="false" ${at}>` : img("heroi_" + id, 1, at);
   var ICP = { cacador: '<path class="o" style="stroke-width:4" fill="#ff7a59" d="M26 45l12-2 28-15c5 10 7 30 3 44L39 61l-12-1c-3-5-3-10-1-15z"/><path class="o" style="stroke-width:4" fill="#e0a63a" d="M34 61l5 16h9l-4-14z"/><path class="f" style="stroke:#ffe6a3;stroke-width:4" d="M77 36l7-5M80 50h8M77 64l7 5"/>', shinobi: '<path class="o" style="stroke-width:4" fill="#d8d3e3" d="M38 28c10-2 13 8 11 20-1 9-13 9-15 0-2-9-2-18 4-20zM35 58h13c1 8-12 9-13 0z"/><path class="o" style="stroke-width:4" fill="#8fe3ff" d="M64 40c10-2 13 8 11 20-1 9-13 9-15 0-2-9-2-18 4-20zM61 70h13c1 8-12 9-13 0z"/>', hacker: '<path class="o" style="stroke-width:4" fill="#4fb286" d="M27 26h34v40H27z"/><path class="o" style="stroke-width:4" fill="#c6f27a" d="M42 38h35v40H42z"/><path class="f" style="stroke-width:4" d="M50 50h19M50 59h19M50 68h12"/>' };
@@ -8233,6 +8237,7 @@ ${pilha(2, 167, 8, 0)}${pilha(206, 167, 9, 3)}
     $("#rival").classList.toggle("inteiro", id === "ratos");
     $("#rival").setAttribute("aria-label", E.name);
     $("#eu .plaq").textContent = CLASSES[run.cls].name;
+    $("#eu").dataset.cls = run.cls;
     $("#eu .figh").innerHTML = `<img src="${HER[run.cls]}" alt="" draggable="false">`;
     $("#poder .ic").innerHTML = ICP[run.cls];
     carregado = false;
@@ -8366,7 +8371,7 @@ ${novo ? `<div class="chao" style="left:120px;top:950px;width:700px;height:90px"
       return desfecho("Missão cumprida!", `${ENEMIES[s.enemyId].name} aceitou os termos. A guilda já descontou a parte dela.`, "Receber pagamento", "segue");
     },
     derrota: () => desfecho("Missão fracassada", run.stats.at(-1).reason === "deck" ? "Você comprou o quinto Quebra-Galho. Contrato rescindido por falta de pessoal." : "Contrato rescindido. O próximo da fila já foi chamado.", "Voltar ao balcão", "menu"),
-    final: () => desfecho("Sete serviços cumpridos!", "Faltam três para quitar a dívida da guilda, mas o protótipo termina aqui.", "Voltar ao balcão", "menu"),
+    final: () => desfecho("Nove serviços cumpridos!", "Falta um para quitar a dívida da guilda, mas o protótipo termina aqui.", "Voltar ao balcão", "menu"),
     pacotes: () => `${fundo("guilda")}<h1 style="left:0;right:0;top:60px;text-align:center">Escolha seu pagamento</h1>${run.offer.map((p2, i) => `<div class="pac" style="left:${70 + i * 610}px"><div class="env"></div><div class="leq">${p2.cards.map((id, j) => mini(id, 0.6, `data-j="${j}"`).replace('style="', `style="left:${j * 178 + 12}px;top:${j === 1 ? 112 : 134}px;transform:rotate(${(j - 1) * 4}deg);`)).join("")}</div><div class="plaq">${CLASSES[run.cls].archetypes[p2.arch]}</div><button class="btn" data-a="leva" data-v="${i}">Levar este</button></div>`).join("")}<button class="btn sec men" data-a="recusa" style="left:960px;top:930px;translate:-50% 0;white-space:nowrap">${run.deck.length > MIN_DECK ? "Recusar e remover 1 carta do baralho" : "Recusar os três"}</button>`,
     passiva: () => `${fundo("guilda")}<h1 style="left:0;right:0;top:60px;text-align:center">${run.offer.some((k) => PASSIVES[k].boss) ? "O prêmio do boss" : "Escolha uma passiva"}</h1><p style="left:0;right:0;top:142px;text-align:center">${run.offer.some((k) => PASSIVES[k].boss) ? "Escolha uma. " : ""}Vale até o fim da run.</p>${run.offer.map((k, i) => `<button class="rel ${PASSIVES[k].boss ? "boss" : ""}" data-a="pass" data-v="${i}" style="left:${205 + i * 540}px"><div class="obj">${quadro("p_" + k)}</div><b>${PASSIVES[k].name}</b><span>${PASSIVES[k].text}</span></button>`).join("")}`,
     loja: () => {
@@ -8459,7 +8464,7 @@ ${novo ? `<div class="chao" style="left:120px;top:950px;width:700px;height:90px"
     p2.getAnimations({ subtree: true }).forEach((x) => x.cancel());
     indo = false;
   }
-  var segue = () => vai({ missao: "missao", pacote: "pacotes", passiva: "passiva", especial: "especial", loja: "loja" }[run.stage]);
+  var segue = () => vai({ missao: "missao", pacote: "pacotes", passiva: "passiva", especial: "especial", loja: "loja", vitoria: "final" }[run.stage]);
   var fechaCartas = () => {
     $("#cartas").className = "";
   };
@@ -8565,7 +8570,7 @@ ${novo ? `<div class="chao" style="left:120px;top:950px;width:700px;height:90px"
       usaLoja("passiva", { sai, entra: +i });
     },
     testaLoja() {
-      abre2("Testar loja", "O baralho e as passivas são sorteados como numa run até essa rodada. Não mexe na run salva.", `<div class="debug"><div>${Object.keys(CLASSES).map((k) => botao("lcls", k, CLASSES[k].name, k === teste.cls)).join("")}</div><div>${Object.keys(SHOP_COINS).filter((r2) => r2 < LAST_ROUND).map((r2) => botao("lrod", r2, `Depois da rodada ${r2}`, +r2 === teste.loja)).join("")}${botao("lmoe", "", teste.cheio ? "Moedas: 7" : `Moedas: ${SHOP_COINS[teste.loja]} (normal)`, teste.cheio)}</div><p>${teste.ops.length ? `Vão aparecer ${teste.ops.length} de 3. As outras vagas ficam vazias.` : "Escolha até 3 opções, ou nenhuma para sortear como no jogo."}</p><div>${Object.keys(SHOP).map((k) => botao("lop", k, `${SHOP[k].name} (${SHOP[k].cost})`, teste.ops.includes(k))).join("")}</div><div><button class="btn gr" data-a="dloja">Abrir loja</button></div></div>`);
+      abre2("Testar loja", "O baralho e as passivas são sorteados como numa run até essa rodada. Não mexe na run salva.", `<div class="debug"><div>${Object.keys(CLASSES).map((k) => botao("lcls", k, CLASSES[k].name, k === teste.cls)).join("")}</div><div>${Object.keys(SHOP_COINS).filter((r2) => r2 <= LAST_ROUND).map((r2) => botao("lrod", r2, `Depois da rodada ${r2}`, +r2 === teste.loja)).join("")}${botao("lmoe", "", teste.cheio ? "Moedas: 7" : `Moedas: ${SHOP_COINS[teste.loja]} (normal)`, teste.cheio)}</div><p>${teste.ops.length ? `Vão aparecer ${teste.ops.length} de 3. As outras vagas ficam vazias.` : "Escolha até 3 opções, ou nenhuma para sortear como no jogo."}</p><div>${Object.keys(SHOP).map((k) => botao("lop", k, `${SHOP[k].name} (${SHOP[k].cost})`, teste.ops.includes(k))).join("")}</div><div><button class="btn gr" data-a="dloja">Abrir loja</button></div></div>`);
     },
     lcls(v) {
       teste.cls = v;
@@ -8586,7 +8591,7 @@ ${novo ? `<div class="chao" style="left:120px;top:950px;width:700px;height:90px"
     },
     dloja() {
       const r2 = teste.loja;
-      run = debugRun(Math.floor(Math.random() * 2 ** 31), teste.cls, Object.keys(ENEMIES).find((k) => ENEMIES[k].round === r2 + 1), false, r2);
+      run = debugRun(Math.floor(Math.random() * 2 ** 31), teste.cls, null, false, r2);
       rodaLoja();
       fechaCartas();
       vai("loja");

@@ -7,7 +7,7 @@ Leia inteiro antes de mexer em algo. Serve para qualquer IA ou pessoa que contin
 
 Roguelike de cartas no navegador, por turnos, contra o computador. Tom de paródia, com humor brasileiro. A pasta no PC do dono é `C:\Users\Kk\Desktop\cartinha_maybe`.
 
-São 10 rodadas planejadas e **9 prontas** (a 8 e a 9 com dois inimigos cada; falta o terceiro das duas). A run hoje termina ao vencer a rodada 9. Há 3 classes: Caçador, Shinobi e Hacker.
+São 10 rodadas planejadas e **9 prontas** (a 8 e a 9 com dois inimigos cada; falta o terceiro das duas). A run hoje termina ao sair da loja da rodada 9. Há 3 classes: Caçador, Shinobi e Hacker.
 
 ## Como trabalhar com o dono
 
@@ -48,8 +48,8 @@ São 10 rodadas planejadas e **9 prontas** (a 8 e a 9 com dois inimigos cada; fa
 
 - Depois das rodadas 2 e 5: passiva nova. Na 5, pelo menos uma das 3 opções é de boss, 
 - Pacotes de 3 cartas em todas as rodadas (`PACK_SIZE`), a pedido do dono, para acompanhar os inimigos de 30 de vida.
-- Loja com 3 opções sorteadas entre 7 (`src/engine/run/shop.js`): 2 moedas depois da rodada 3, 3 depois da 5 e 4 depois da 9. A da 9 já está no código e passa a aparecer quando a run chegar lá.
-- Depois das rodadas 3 e 6: carta especial.
+- Loja com 3 opções sorteadas entre 7 (`src/engine/run/shop.js`): 2 moedas depois da rodada 3, 3 depois da 5 e 4 depois da 9. A da 9 já aparece, a pedido do dono, e depois dela vem a tela final. Quando a rodada 10 existir, a run segue para ela.
+- Depois das rodadas 3, 6 e 9: carta especial.
 - Compêndio de cartas no menu. A aba das inimigas só aparece com `DEBUG` ligado.
 - Botão "Testar luta" no menu, também só com `DEBUG`. **Desligar em `src/data/config.js` na versão final.**
 - Sons de efeito e trilha prontos. As vozes das criaturas já têm código, mas **faltam os arquivos de som** (`src/ui/sons/LEIA.md`).

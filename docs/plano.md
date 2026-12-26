@@ -53,7 +53,7 @@ A primeira versão, recusada por ser forte demais, tinha os mesmos nomes com efe
 
 ## Feito: loja
 
-Refeita em 25/12: 3 moedas e 3 opções sorteadas entre 7, cada uma usável uma vez. Tabela na seção 1.11 de `docs/regras.md`. Em 26/12 K aprovou mais duas: depois da rodada 3, com 2 moedas, e depois da rodada 9, com 4.
+Refeita em 25/12: 3 moedas e 3 opções sorteadas entre 7, cada uma usável uma vez. Tabela na seção 1.11 de `docs/regras.md`. Em 26/12 K aprovou mais duas: depois da rodada 3, com 2 moedas, e depois da rodada 9, com 4. A da 9 entrou na run em 26/12, com a carta especial antes dela; a run termina ao sair da loja, até a rodada 10 existir.
 
 ## Feito: rodada 6
 
@@ -98,12 +98,12 @@ A Capivara Suprema (se você não atacar, ela também não ataca) ficou de reser
 
 ## Feito: rodada 9, com dois inimigos (26/12)
 
-- **Centauro ao Contrário** (32 de vida): Ao Contrário e Tá Olhando o Quê?. Efeito novo: inverter.
-- **Guerreira Blá-Blá-Blá** (32, nome por enquanto): Nem Se Apresentou e Tá, Tá, Tá. Efeito novo: calar. K trocou a primeira passiva: em vez de 2 de dano, a cada 3 turnos a primeira criatura entra calada.
+- **Centauro ao Contrário** (36 de vida): Ao Contrário e Tá Olhando o Quê?. Efeito novo: inverter.
+- **Guerreira Blá-Blá-Blá** (38, nome por enquanto): Nem Se Apresentou e Tá, Tá, Tá. Efeito novo: calar. K trocou a primeira passiva: em vez de 2 de dano, a primeira criatura entra calada, a cada 2 turnos (era 3; mudou depois do simulador).
 - K decidiu deixar a 9 com dois inimigos por enquanto, como a 8, para pensar nos outros depois.
 - Baralhos de 40 cartas, em `docs/regras.md`.
-- Decisões nossas, para K avaliar: 32 de vida; a vida invertida nunca fica abaixo de 1; Seta Amarela custa 2 (entendemos "+1 de mana" como custo) e acerta um inimigo aleatório; o nome Dona Spoiler; Missão Secundária no lugar da Égua Já Fui; o Dragão no Meio da Frase 5/5 segue a 7 de custo.
-- Simulador, 100 lutas por classe (Caçador, Shinobi, Hacker): Centauro 87/85/80%, Guerreira 96/92/90%. A meta é 78%: a Guerreira está fácil.
+- Decisões nossas, para K avaliar: a vida invertida nunca fica abaixo de 1; Seta Amarela custa 2 (entendemos "+1 de mana" como custo) e acerta um inimigo aleatório; o nome Dona Spoiler; Missão Secundária no lugar da Égua Já Fui; o Dragão no Meio da Frase 5/5 segue a 7 de custo.
+- Simulador, 100 lutas por classe (Caçador, Shinobi, Hacker): com 32 de vida, Centauro 87/85/80% e Guerreira 96/92/90%. K subiu os dois para 38: Centauro 88/74/64%, Guerreira 95/86/87%. Números atuais, com o Centauro em 36 e a Guerreira calando a cada 2 turnos: Centauro 85/82/82%, Guerreira 92/80/88%. A meta é 78%: a Guerreira segue fácil para o Caçador e o Hacker.
 
 ## Feito: rodada 8, com dois inimigos (26/12)
 

@@ -615,7 +615,7 @@ Dois inimigos por enquanto, como a 8. No máximo 3 cópias de cada carta.
 
 **Calar:** a criatura perde os efeitos escritos na carta, inclusive palavras-chave, até sair de campo. Se voltar para a mão, o texto volta. Bônus já recebidos ficam.
 
-**Centauro ao Contrário (32 de vida).** *Ao Contrário:* A cada 2 turnos dele, sua criatura com mais vida troca o ataque pela vida. *Tá Olhando o Quê?:* Se ele sofrer dano no seu turno, dá um coice no turno dele: 3 de dano à sua criatura com mais ataque.
+**Centauro ao Contrário (36 de vida).** *Ao Contrário:* A cada 2 turnos dele, sua criatura com mais vida troca o ataque pela vida. *Tá Olhando o Quê?:* Se ele sofrer dano no seu turno, dá um coice no turno dele: 3 de dano à sua criatura com mais ataque.
 
 | Qtd. | Carta | Custo | Texto |
 |---|---|---|---|
@@ -635,7 +635,7 @@ Dois inimigos por enquanto, como a 8. No máximo 3 cópias de cada carta.
 | 1 | Cavalo de Duas Frentes | 7 | 6/8. Ao entrar: Inverta todas as criaturas inimigas e cause 2 de dano a cada uma. |
 | Ficha | Valdir | 0 | 2/2. |
 
-**Guerreira Blá-Blá-Blá (32 de vida).** *Nem Se Apresentou:* A cada 3 turnos dela, a primeira criatura que você jogar no seu turno seguinte entra calada: perde os efeitos escritos na carta. *Tá, Tá, Tá:* A cada 2 turnos dela, o seu turno seguinte acaba assim que você joga a terceira carta. Ataque antes.
+**Guerreira Blá-Blá-Blá (38 de vida).** *Nem Se Apresentou:* A cada 2 turnos dela, a primeira criatura que você jogar no seu turno seguinte entra calada: perde os efeitos escritos na carta. *Tá, Tá, Tá:* A cada 2 turnos dela, o seu turno seguinte acaba assim que você joga a terceira carta. Ataque antes.
 
 | Qtd. | Carta | Custo | Texto |
 |---|---|---|---|
@@ -704,7 +704,7 @@ Tudo aqui foi decidido nas nossas conversas:
 
 # 6. Protótipo
 
-Documento aprovado e protótipo criado: as 3 classes, rodadas 1 a 9, no navegador. Depois do Silverpawn, na rodada 5, vêm a passiva de boss e a loja. A run termina ao vencer a rodada 9.
+Documento aprovado e protótipo criado: as 3 classes, rodadas 1 a 9, no navegador. Depois do Silverpawn, na rodada 5, vêm a passiva de boss e a loja. Vencer a rodada 9 dá pacote, carta especial e loja, e a run termina ao sair da loja.
 
 Para as recompensas funcionarem, foi preciso criar cartas e passivas que não estavam na versão aprovada. **Todas são sugestões. [S40]** As cartas do deck inicial que pertencem a um arquétipo também podem aparecer nos pacotes.
 

@@ -235,6 +235,10 @@ svg .f{stroke:var(--ink);stroke-width:3;stroke-linejoin:round;stroke-linecap:rou
 /* Herói de corpo grande sobre o próprio pedestal, como o chefe. */
 #eu{left:40px;top:546px;width:320px;height:326px;z-index:52}#eu.avanca{z-index:66}
 #eu .figh{position:absolute;inset:0 0 14px;transform-origin:50% 100%}#eu .figh>img{position:absolute;left:50%;bottom:0;width:auto;height:440px;translate:-50% 0;transform-origin:50% 100%;animation:resp 3s infinite ease-in-out}
+/* Shinobi e Hacker aparecem da cintura para cima, cortados na tábua. O Caçador é baixinho e aparece inteiro. No salto do ataque as pernas aparecem. */
+#eu:is([data-cls=shinobi],[data-cls=hacker]) .figh>img{height:var(--h);bottom:calc(var(--h)*-.42);clip-path:inset(-30px -30px 42%);transition:clip-path .2s;transform-origin:50% 58%}
+#eu[data-cls=shinobi] .figh>img{--h:650px;translate:calc(-50% + 18px) 0}#eu[data-cls=hacker] .figh>img{--h:660px;translate:calc(-50% - 34px) 0}
+#eu.avanca:is([data-cls=shinobi],[data-cls=hacker]) .figh>img{clip-path:inset(-30px)}
 #eu .pau{left:-6px;right:-6px;bottom:-4px}#eu .plaq{position:absolute;left:12px;bottom:-14px;transform:rotate(-2deg);white-space:nowrap;padding:4px 18px 6px;border:4px solid var(--ink);border-radius:9px;color:var(--ink);background:var(--manila);font:700 calc(23px*var(--t))/1.2 Gra}
 #eu .vida{position:absolute;right:-30px;bottom:-26px;width:118px;height:118px;z-index:2}#eu .vida svg{position:absolute;inset:0;width:100%;height:100%}#eu .vida .num{position:absolute;inset:0;display:grid;place-items:center;font-size:58px}
 @media(prefers-reduced-motion:reduce){#eu .figh>img{animation:none}}
