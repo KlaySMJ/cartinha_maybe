@@ -18,11 +18,11 @@ function setup({ hand = [], mine = [], foes = [], passives = [] } = {}) {
 }
 const HERO = 'hero:enemy';
 
-test('hacker: deck de 10, 4 arquétipos e 7 passivas', () => {
+test('hacker: deck de 10, 4 arquétipos do começo e 7 passivas', () => {
   const c = CLASSES.hacker;
   assert.equal(c.deck.length, 10);
   for (const id of c.deck) assert.ok(CARDS[id], id);
-  for (const a of Object.keys(c.archetypes)) assert.equal(Object.values(CARDS).filter(d => d.arch === a).length, { malware: 8 }[a] ?? 6, a);
+  for (const a of Object.keys(c.archetypes).filter(x => x !== c.novo.arch)) assert.equal(Object.values(CARDS).filter(d => d.arch === a && !d.novo).length, { malware: 8 }[a] ?? 6, a);
   assert.equal(Object.values(PASSIVES).filter(p => p.cls === 'hacker' && !p.boss).length, 7);
   const run = newRun(3, 'hacker');
   assert.equal(makePacks(run).length, 3); assert.equal(new Set(makePassives(run)).size, 3);

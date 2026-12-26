@@ -21,11 +21,11 @@ Coloque aqui os sons em `.mp3` com estes nomes e rode `npm run montar`.
 | `poder_cacador`, `poder_shinobi`, `poder_hacker` | Poder heroico de cada classe |
 | `altofalante` | Poder heroico sem som próprio; avisos |
 | `faca` | Arma equipada |
-| `spray` | Fumaça |
+| `spray` | Fumaça; Veneno aplicado |
 | `cafe` | Cura |
 | `grampo` | Bônus em criatura; estresse do Cavaleiro |
 | `reducao` | Redução em criatura |
-| `magia_cacador`, `magia_shinobi`, `magia_hacker` | Magia jogada por cada classe |
+| `magia_cacador`, `magia_shinobi`, `magia_hacker` | Magia jogada por cada classe; a do Caçador também na captura |
 | `magia_inimigo` | Magia dos inimigos |
 | `chefe_medusa`, `petrificar` | Medusa tira os óculos; alvo vira pedra |
 | `chefe_flautista` | Flautista leva uma criatura |

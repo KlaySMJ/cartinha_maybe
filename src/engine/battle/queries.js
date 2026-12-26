@@ -42,8 +42,8 @@ export function getAtk(b, c) {
 export const couponFor = (side, id, d) => { const q = PASSIVES[id].coupon; return !!q && !side.once[id] && d.cost >= q.min && (!q.magia || !['criatura', 'arma'].includes(d.type)); };
 export function getCost(b, s, card) {
   const side = b.sides[s], d = def(card);
-  let cost = d.cost;
-  if (d.type === 'criatura') cost -= side.discount + (d.saving?.(side) || 0);
+  let cost = d.cost - (card.menos || 0);
+  if (d.type === 'criatura') cost -= side.discount + (d.saving?.(side) || 0) + (card.cap ? side.board.reduce((n, c) => n + (def(c).capSaving || 0), 0) - 1 : 0); // capturada custa 1 a mais
   else {
     cost -= side.spellDiscount + (d.type === 'arma' ? 0 : side.hex);
     for (const src of [...side.board.map(def), ...side.passives.map(id => PASSIVES[id])]) cost -= src.spellSaving?.(side) || 0;
@@ -53,8 +53,12 @@ export function getCost(b, s, card) {
   if (foeField && def(foeField).toll && side.cardsPlayed === 0) cost += def(foeField).toll;
   return Math.max(0, cost);
 }
+// Alvos de Captura: criatura inimiga com até essa vida.
+export const LIMITE = { captura2: 2, captura4: 4 };
 export function validTargets(b, s, spec) {
   const mine = b.sides[s].board.map(c => c.uid), foes = b.sides[other(s)].board.map(c => c.uid);
+  if (LIMITE[spec]) return b.sides[other(s)].board.filter(c => c.hp > 0 && c.hp <= LIMITE[spec]).map(c => c.uid);
+  if (spec === 'envenenada') return b.sides[other(s)].board.filter(c => c.poison > 0).map(c => c.uid);
   if (spec === 'inimigo') return [...foes, 'hero:' + other(s)]; // criatura ou herói
   return spec === 'aliada' ? mine : spec === 'inimiga' ? foes : [...mine, ...foes];
 }
@@ -69,13 +73,15 @@ export function whyNotPlay(b, s, uid) {
     if (d.tribute && side.board.length < d.tribute) return `Precisa de ${d.tribute} criatura${d.tribute > 1 ? 's' : ''} sua${d.tribute > 1 ? 's' : ''} para o tributo.`;
     if (!d.tribute && side.board.length >= SLOTS) return 'Sua mesa está cheia.';
   } else {
-    for (const spec of d.target || []) if (!validTargets(b, s, spec).length) return spec === 'aliada' ? 'Precisa de uma criatura sua em campo.' : 'Precisa de uma criatura inimiga em campo.';
+    for (const spec of d.target || []) if (!validTargets(b, s, spec).length) return LIMITE[spec] ? `Precisa de uma criatura inimiga com até ${LIMITE[spec]} de vida.` : spec === 'envenenada' ? 'Precisa de uma criatura inimiga com Veneno.' : spec === 'aliada' ? 'Precisa de uma criatura sua em campo.' : 'Precisa de uma criatura inimiga em campo.';
     if (d.needsSpace && side.board.length >= SLOTS) return 'Sua mesa está cheia.';
     if (d.needsSmoke && !side.smoke) return 'Você não tem Fumaça.';
     if (d.needsFoeCreature && !b.sides[other(s)].board.length) return 'Precisa de uma criatura inimiga em campo.';
     if (d.needsFoeHand && !b.sides[other(s)].hand.length) return 'O inimigo está sem cartas na mão.';
     if (d.needsDeck && !side.deck.some(c => c.id === d.needsDeck)) return `Não há ${def({ id: d.needsDeck }).name} no seu baralho.`;
     if (d.needsScripts && !side.scripts) return 'Você ainda não jogou um Script Pronto nesta luta.';
+    if (d.needsFallen && !side.fallenIds.length) return 'Nenhuma criatura sua morreu ainda.';
+    if (d.needsCaught && !side.caught) return 'Você ainda não capturou ninguém nesta luta.';
     if (d.needsDead && !side.lastDead) return 'Nenhuma criatura morreu ainda.';
   }
   return '';

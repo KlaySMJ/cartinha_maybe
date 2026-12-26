@@ -41,6 +41,10 @@ export const VOZES = {
   // Rodada 9: turma do avesso e missões puladas (vozes emprestadas, até existirem as próprias)
   peixe_pernas: ['praia', 1.2], potro: ['cavalo_escovado', 1.3], morcego_pe: ['morcego', .8], tartaruga_barriga: ['tartaruga', .9], cavalo_gente: ['cavalo_trevas', 1.15], lobisomem: ['lobo', .8], valdir: ['pop_gente', .75], espelho_torto: ['espelho', .8], centauro_normal: ['centauro', .9], duas_frentes: ['cavalo_madeira', .85],
   pergaminho: ['caderno', 1.1], seta: ['popup', 1], lootinho: ['mochila', 1], papagaio: ['corvo', 1.25], missao_sec: ['ingressos', .9], missao_prin: ['falcao', .7], sabio: ['velho', .9], spoiler: ['taverneira', 1.15], dragao_frase: ['dragao', .9],
+  // Baralhos novos (vozes emprestadas, até existirem as próprias)
+  minhoca: ['gosma', 1.45], perdigueiro: ['cachorro', .9], pescador: ['velho', .95], avestruz: ['corvo', .75], mamute: ['trex', 1.2], figurinhas: ['pop_gente', 1.15], safari: ['cauboi', .9], domadora: ['taverneira', 1.1], balao: ['aldeao', 1.15], elefante: ['trex', 1.35], campeao: ['minotauro', 1.2], skatista: ['patinete', .9], costureira: ['tesoura', 1.1],
+  baiacu: ['praia', 1.3], garcom: ['ingressos', 1.1], sushiman: ['tesoura', .85], critica: ['pincel', .9], vigilancia: ['espia', .85], rival: ['kiai', .85], bigorna_estima: ['bigorna', 1.15], primo: ['ninja', .8], cao_busca: ['cachorro', 1.2],
+  fa_um: ['aplauso', 1.2], camera_capacete: ['fantasma', .85], moderador: ['apito', .85], patrocinador: ['velho', 1.25], avatar_dragao: ['dragao', 1.25], telemarketing: ['telefone', .85], geladeira: ['servidor', 1.15], torradeira: ['impressora', 1.25], antivirus: ['gato', .75], ovelha: ['cabra', 1.2],
   // Neutras e de classe que vieram depois
   estatua_viva: ['estatua_viva', 1], bardo: ['bardo', 1], isekai: ['caminhao', 1], taverneira: ['taverneira', 1], olheiro: ['luneta', 1], carteiro: ['carteiro', 1], espia: ['espia', 1], assistente: ['assistente', 1],
 };

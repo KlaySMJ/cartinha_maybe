@@ -5,8 +5,8 @@ import { pick } from '../rng.js';
 import { makeShop, SHOP } from './shop.js';
 import { leaveShop, newRun, takePack, takePassive, takeSpecial, winBattle } from './index.js';
 
-export function debugRun(seed, cls, enemyId, half = false, lojaDa = 0) {
-  const run = newRun(seed, cls), round = lojaDa ? lojaDa + 1 : ENEMIES[enemyId].round;
+export function debugRun(seed, cls, enemyId, half = false, lojaDa = 0, op = {}) {
+  const run = newRun(seed, cls, op), round = lojaDa ? lojaDa + 1 : ENEMIES[enemyId].round;
   if (enemyId) run.enemies[round - 1] = enemyId;
   const any = () => pick(run, run.offer.map((_, i) => i));
   while (run.round < round) {

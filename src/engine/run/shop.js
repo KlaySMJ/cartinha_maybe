@@ -1,11 +1,9 @@
 // Loja: a cada visita, 3 opções sorteadas das 7. Cada uma só pode ser usada uma vez.
 import { CARDS } from '../../data/cards/index.js';
-import { CLASSES } from '../../data/classes/index.js';
 import { BOSS_ROUNDS, MIN_DECK, SHOP_COINS, SHOP_HP, SHOP_OPTIONS } from '../../data/config.js';
 import { pick, shuffle } from '../rng.js';
-import { makeBossPassives, makePassives, makeSpecials, shopCard } from './rewards.js';
+import { daClasse, makeBossPassives, makePassives, makeSpecials, shopCard } from './rewards.js';
 
-const daClasse = run => Object.keys(CARDS).filter(id => CLASSES[run.cls].archetypes[CARDS[id].arch]);
 const neutras = () => Object.keys(CARDS).filter(id => CARDS[id].arch === 'neutra');
 const leva = (run, id) => { run.deck.push(id); run.offer.bought.push(id); return id; };
 const da = (lista, i) => { const x = lista?.[i]; if (x === undefined) throw new Error('Escolha inválida.'); return x; };

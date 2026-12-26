@@ -103,12 +103,18 @@ const USOS = {
   bumerangue: x => x.um(x.mata(1)), acertou: x => x.um(x.mata(1)), jogar_fora: x => x.um(x.mata(3)), caixa_kunais: x => x.se(!x.side.field),
   achados: x => x.se(x.compra), torrent: x => x.se(x.compra), sincronizar: x => x.se(x.side.hand.length <= 5), zip: x => x.se(x.side.scripts >= 2),
   botao: x => x.se(x.soma(x.foes) - x.soma(x.side.board) >= 5), voltar_tempo: x => x.se(x.foes.length - x.side.board.length >= 2),
+  // Baralhos novos. Carregar por Três Episódios e Garantia dependem de arma e ficam de fora.
+  rede_borboleta: x => x.um(x.fracos(2)), arrastao: x => x.um(x.fracos(4)), estilingue: x => x.um(x.mata(2) ?? (x.compra ? x.foes[0]?.uid : undefined)), caixote: x => x.se(!x.side.field), toto: x => x.se(true),
+  reprise: x => x.se(x.side.board.length <= 1), atalho: x => x.um(x.pronto),
+  wasabi: x => x.um(x.foes.find(c => !c.poison)?.uid), molho_vencido: x => x.um(x.foes.find(c => !c.poison)?.uid), vapor: x => x.se(true), intoxicacao: x => x.um(x.foes.find(c => c.poison)?.uid), rodizio: x => x.se(x.foes.length > 0), esteira_sushi: x => x.se(!x.side.field), alibi: x => x.se(x.compra), disco_praia: x => x.um(x.mata(1)),
+  boa_noite: x => x.se(x.side.hand.length <= 6), doacao: x => x.se(x.side.hand.length <= 5), clipe: x => x.se(x.side.hand.length <= 6), reacao: x => x.se(true), enquete: x => x.se(true), doze_horas: x => x.se(!x.side.field), raid: x => x.se(x.side.board.length <= 1), cookies: x => [x.mata(x.side.spellsPlayed + 1) ?? x.hero], restaurar: x => x.se(x.compra), acesso_remoto: x => x.um([...x.foes].sort((p, q) => getAtk(x.b, q) - getAtk(x.b, p)).find(c => getAtk(x.b, c) > 0)?.uid),
   cheat: x => x.se(x.side.hand.some(c => { const n = getCost(x.b, x.s, c); return n > x.side.mana && n <= x.side.mana + 3; })),
 };
 function feiticoAction(b, s, playable) {
   const side = b.sides[s], foes = [...b.sides[other(s)].board].sort((p, q) => value(b, q) - value(b, p));
   const x = { b, s, side, foes, hero: 'hero:' + other(s), compra: side.deck.length > 6 && side.hand.length <= 5,
     um: t => (t === undefined ? null : [t]), se: ok => (ok ? [] : null), soma: l => l.reduce((n, c) => n + value(b, c), 0),
+    fracos: n => foes.find(c => c.hp <= n)?.uid,
     mata: n => foes.find(c => c.hp <= n && !c.block)?.uid,
     fraca: () => side.board.filter(c => c.home || value(b, c) <= FRACA).sort((p, q) => keep(b, p) - keep(b, q))[0]?.uid,
     pronto: side.board.filter(c => canAttack(b, c)).sort((p, q) => q.hp - p.hp)[0]?.uid };

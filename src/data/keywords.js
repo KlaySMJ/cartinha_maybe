@@ -10,5 +10,7 @@ export const KEYWORDS = {
   Arremesso: 'Gasta 1 de durabilidade da sua arma e causa o ataque dela, sem levar dano de volta. Sem arma, causa 1.',
   Inverta: 'Troca o ataque pela vida. A vida nunca fica abaixo de 1. Bônus de equipamento e de campo ficam por cima.',
   Cale: 'A criatura perde os efeitos escritos na carta até sair de campo. Ficam só o ataque e a vida.',
+  Capture: 'A criatura inimiga sai de campo sem morrer, e uma cópia dela, com a vida cheia, vai para a sua mão até o fim da luta, custando 1 a mais. Com a mão cheia, a cópia se perde.',
+  Veneno: 'No fim do turno do oponente dela, a criatura sofre esse dano. Depois, o Veneno diminui 1. Vários venenos se somam.',
   Fumaça: 'Cada carga anula o próximo dano que seu herói receberia. Máximo de 3.',
 };

@@ -78,4 +78,5 @@ export const TITULOS = {
   cobra: "O Barril do Quartel",
   contrario: "De Cabeça para Baixo",
   blabla: "Me Poupe dos Detalhes",
+  provisorio: "A Vaga do Chefe Final",
 };

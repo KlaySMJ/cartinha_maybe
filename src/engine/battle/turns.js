@@ -1,10 +1,10 @@
 import { PASSIVES } from '../../data/passives/index.js';
 import { MAX_MANA } from '../../data/config.js';
 import { resolveDeaths } from './deaths.js';
-import { clearField, ctx, draw, sendBack, summon } from './effects.js';
+import { clearField, ctx, draw, sendBack, summon, tickPoison } from './effects.js';
 import { emit } from './events.js';
 import { def, other } from './queries.js';
-import { weaponTurnEnd, weaponTurnStart } from './weapons.js';
+import { improveWeapon, weaponTurnEnd, weaponTurnStart } from './weapons.js';
 
 export function startTurn(b, s) {
   const side = b.sides[s];
@@ -23,6 +23,7 @@ export function startTurn(b, s) {
   weaponTurnStart(side);
   if (side.power?.cooldown > 0) side.power.cooldown--;
   emit(b, 'turn', { side: s }, s === 'player' ? `Seu turno ${side.turns}` : `Turno de ${side.name}`);
+  if (side.charge) { const n = side.charge; side.charge = 0; side.noFace = true; improveWeapon(b, s, { temp: n }); } // Treino na Cachoeira
   const campo = side.field; // o que a passiva puser em campo agora só começa a contar no próximo turno
   for (const id of side.passives) PASSIVES[id].onTurnStart?.(ctx(b, s));
   // Invocações marcadas (Turnê Mundial). Sem espaço, espera o próximo turno.
@@ -50,6 +51,7 @@ export function endTurn(b) {
   if (side.field) def(side.field).onEnd?.(ctx(b, s));
   if (b.sides[other(s)].field) def(b.sides[other(s)].field).onFoeEnd?.(ctx(b, other(s)));
   for (const id of b.sides[other(s)].passives) PASSIVES[id].onFoeTurnEnd?.(ctx(b, other(s)));
+  tickPoison(b, other(s)); // o Veneno nas criaturas do oponente age no fim do seu turno
   resolveDeaths(b);
   if (!b.winner) for (const x of ['player', 'enemy']) for (const uid of b.sides[x].returning.splice(0)) ctx(b, x, { self: uid }).recall();
   if (!b.winner) startTurn(b, other(s));

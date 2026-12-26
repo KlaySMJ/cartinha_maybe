@@ -6,8 +6,10 @@ import { pick } from '../rng.js';
 import { makeBossPassives, makePacks, makePassives, makeSpecials } from './rewards.js';
 import { makeShop } from './shop.js';
 
-export function newRun(seed, cls = 'cacador') {
-  const run = { v: 1, seed, rng: seed | 0, cls, round: 1, stage: 'missao', deck: [...CLASSES[cls].deck], passives: [], enemies: [], offer: null, stats: [] };
+// baralho: 'novo' usa o segundo baralho inicial da classe. novas: as recompensas novas já foram liberadas.
+export const deckOf = (cls, baralho) => (baralho === 'novo' ? CLASSES[cls].novo.deck : CLASSES[cls].deck);
+export function newRun(seed, cls = 'cacador', { baralho = 'base', novas = baralho === 'novo' } = {}) {
+  const run = { v: 1, seed, rng: seed | 0, cls, round: 1, stage: 'missao', baralho, novas, deck: [...deckOf(cls, baralho)], passives: [], enemies: [], offer: null, stats: [] };
   return drawEnemies(run);
 }
 // Sorteia os inimigos que faltam. Também completa runs salvas quando o jogo tinha menos rodadas.

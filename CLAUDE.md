@@ -33,7 +33,7 @@ Jogo de cartas roguelite para navegador, em JavaScript puro com esbuild. K fala 
 
 ## Rodadas 4 a 7 (feito em outra máquina, juntado em 25/12)
 
-O commit "Ajustes" foi feito sem os commits de 24/12 e os dois foram juntados num merge. A run vai até a rodada 9 (`LAST_ROUND = 9`), com loja, cartas especiais, passivas de boss, Compêndio, modo de teste (tecla D) e música. O registro dessas decisões está em `docs/plano.md`.
+O commit "Ajustes" foi feito sem os commits de 24/12 e os dois foram juntados num merge. A run vai até a rodada 10 (`LAST_ROUND = 10`), com loja, cartas especiais, passivas de boss, Compêndio, modo de teste (tecla D) e música. O registro dessas decisões está em `docs/plano.md`.
 
 Escolhas feitas ao juntar:
 - **Habilidade do chefe:** ficou o ícone das passivas no canto de cima, à direita, que mostra duas passivas e contadores. O botão `#hab` do remoto saiu; quando a habilidade acontece, o ícone da passiva pisca.
@@ -57,13 +57,30 @@ Escolhas feitas ao juntar:
 
 O chão de tábuas com faixas parecia uma esteira parada. K escolheu trocar por um lugar parado para cada inimigo, sem animação. Os 18 cenários novos são SVG, em `src/ui/cenas.js`; o porão do Rei dos Ratos continua com a arte dele. O fundo da guilda (menu e telas entre as lutas) virou um assoalho comum. Na luta, nada de faixas horizontais no chão, para não voltar a parecer esteira. K ainda não avaliou os desenhos.
 
+## Segundo baralho de cada classe (26/12)
+
+- **Pedido de K:** um baralho inicial novo por classe, liberado ao vencer o Silverpawn com ela, com cartas próprias que não aparecem nos pacotes. Junto, 2 recompensas novas por tipo e um quinto tipo. Ele pediu para fazer tudo seguindo a nossa lógica e vai **ajustar depois**: nomes, números, frases e desenhos são escolhas nossas, a confirmar.
+- **Baralhos:** Temporada de Caça (Caçador, tipo Captura), Rodízio Suspeito (Shinobi, tipo Veneno) e No Ar (Hacker, tipo Ao Vivo). São 64 cartas. Tabelas e regras na seção 2.4 de `docs/regras.md`.
+- **Tela, a pedido de K:** a escolha do baralho vem depois da classe (`TELA.baralhos`). As duas opções aparecem e clicar em uma lista as cartas. O trancado pode ser visto, mas não escolhido.
+- **Código:** cartas em `src/data/cards/novos.js`, desenhos em `characters/novos.js`, testes em `tests/novos.test.js`. `CLASSES[cls].novo` guarda o baralho e o tipo. Nas cartas, `inicial` nunca sai em pacote ou loja e `novo` só sai com `run.novas`. O desbloqueio fica no navegador (`liberado` e `libera`, em `storage.js`; inimigo em `UNLOCK_ENEMY`).
+- **Efeitos novos:** `g.capture`, `trap` (Caixote), `card.cap` e `c.cap` (carta capturada, custa 1 a mais), `g.poison` e `c.poison`, `g.mute` agora também em carta do jogador, `g.charge`, `g.warranty`, `side.fallenIds`. Alvos novos: `captura2`, `captura4` e `envenenada`.
+- **Para testar, só com `DEBUG`:** menu, **Testar cartas novas (C)**: escolhe até 6 cartas, que já começam na mão com 7 de mana (`run.debug.mao`). Na tela de baralho, o trancado tem o botão Liberar (teste). Em Testar luta (D) também dá para trocar o baralho e liberar ou trancar todos.
+- **Artefato:** o jogo também está publicado para K em claude.ai, artefato "Guild for Hire" (só ele vê). Para atualizar, publicar `index.html` e o `dist` por cima.
+- **Medição (runs até a rodada 9, antes de juntar o boss provisório da 10; 120 a 150 runs, simulador treinado de novo; margem de uns 8 pontos):** Caçador novo 56% e original 35% (**o novo está forte demais**), Shinobi 28% e 27%, Hacker 20% e 18% a 23%. As runs do original estão abaixo dos 43% a 50% anotados mais abaixo, que são de antes: mesmo com o treino antigo, o Hacker original deu 31%. O treino é anterior aos últimos ajustes dos baralhos do Caçador e do Hacker.
+- **Falta:** vozes próprias (hoje são emprestadas) e as cartas novas no brief de imagens.
+
+- **Ajustes do Caçador novo, a pedido de K (26/12), sem medir no simulador:** Caixote com Graveto custa 3 (era 2), Rede de Arrastão 5 (era 4), Mamute 5/3 (era 4/4), Elefante 7/6 (era 6/7) e a Espada de Espuma volta para o baralho, e não para a mão. K achou que Balão Surpresa e Reprise de Novela não combinavam com a classe: viraram Apicultor Azarado e Empalhado às Pressas (nomes, frases e desenhos nossos, a confirmar). Os ids `balao` e `reprise` ficaram, por causa das runs salvas.
+- **Ajustes do Shinobi novo, a pedido de K (26/12), sem medir no simulador:** o Veneno agora age no fim do turno do herói que envenenou (era no início do turno do dono da criatura). Espeto 3/3 (era 4/2), Wasabi com esse nome e custo 2 (era 1), Fiscal custa 5 (era 4), Espada Marinada 1/3 com Veneno 2 (era 4/3 com 1) e Bigorna 0/7 (era 0/5). Nomes de K: Mestre da Furtividade (era Primo que Sumiu), Chuva de Kunai (era Disco de Praia) e Cachorro Ninja (era Cachorro que Busca). Nomes nossos, a confirmar: Jutsu da Dose Dupla (era Intoxicação Alimentar) e Treino na Cachoeira (era Carregar por Três Episódios), que no turno do bônus não deixa a arma atacar o herói inimigo (`side.noFace`). Os cinco têm desenho novo e os ids antigos.
+- **Hacker novo refeito, a pedido de K (26/12), sem medir no simulador:** a Audiência saiu; a live agora é magia aleatória, como a da Feiticeira. Sorteio em `magiasDe`, `g.giveSpell`, `g.castClass` e `g.summonClass` (`effects.js`); `card.menos` é o desconto preso à carta; `sorteia` tira a carta do sorteio. K definiu nomes e efeitos: Fantasma (era Câmera), React, Clipa Isso, Live de 24H, Betty (era Patrocinador), R.A.I.D e El Code (era Antivírus Falso; homenagem a um streamer, com desenho de gato próprio, sem rosto, logotipo nem nome real), que passou de Malware para Ao Vivo. A Ovelha Elétrica embaralha 2 Pings. Escolhas nossas, a confirmar: Clipa Isso custa 1, Fantasma 2/4, Betty reage também às magias lançadas pelo chat, e as magias que só servem para arma não vêm para o Hacker. No lugar do El Code, o Malware ganhou o Acesso Remoto, aprovado por K. Ids antigos mantidos.
+- **Slime de Esgoto, a pedido de K (26/12):** a Divisão Celular conta só as mortes das criaturas dele (contava as dos dois lados).
+
 ## Loja (25/12)
 
 - **Regra de K:** 7 opções no total, só 3 aparecem por visita, sorteadas, e cada uma só pode ser usada uma vez. Preços e efeitos em `docs/regras.md`, seção 1.11.
 - **Código:** `src/engine/run/shop.js` (regras), `TELA.loja` e `usaLoja` em `main.js`, desenhos em `src/ui/art/characters/loja.js`. Quem atende é uma funcionária com o uniforme da guilda; K não quis o mímico.
 - **Escolha nossa, para K avaliar:** sempre vem pelo menos uma opção de 1 moeda.
 - **Quando aparece, regra de K (26/12):** depois da rodada 3 com 2 moedas, da 5 com 3 e da **9 com 4**. Tudo em `SHOP_COINS`, em `src/data/config.js`.
-- **Loja da rodada 9, a pedido de K (26/12):** já aparece na run. Vencer a 9 dá pacote, carta especial (`SPECIAL_ROUNDS` agora inclui a 9) e loja, e só então vem a tela final. Com a rodada 10, basta mudar `LAST_ROUND`: a run segue da loja para ela. A última rodada só paga recompensas se tiver loja em `SHOP_COINS`; por isso a 10 encerra direto.
+- **Loja da rodada 9, a pedido de K (26/12):** já aparece na run. Vencer a 9 dá pacote, carta especial (`SPECIAL_ROUNDS` agora inclui a 9) e loja e segue para a rodada 10. A última rodada só paga recompensas se tiver loja em `SHOP_COINS`; por isso a 10 encerra direto.
 - **Medição da loja da rodada 3 (400 runs por classe, antes e depois):** Caçador 33% e 29%, Shinobi 38% e 37%, Hacker 32% e 32%. Dentro da margem de erro. O jogador simulado nunca usa Trocar passiva.
 - **Escolhas nossas, para K avaliar:** opção mais cara que a bolsa da visita não aparece, e antes do primeiro boss a troca de passiva só oferece as normais.
 - **Para testar:** menu, Testar loja (L), "Depois da rodada 3", "5" ou "9".
@@ -146,6 +163,12 @@ K manda uma carta por vez, com o que muda. O que ele não citar fica como está.
 
 Pedido de K: Shinobi e Hacker aparecem só da cintura para cima, cortados na tábua; o Caçador aparece inteiro, porque é baixinho. É só CSS (`#eu[data-cls]`, em `jogo.css`); as imagens não mudaram. No ataque com arma (`.avanca`) o corte some e o corpo todo aparece.
 
+## Rodada 10 e conclusão (26/12)
+
+- **Boss provisório, a pedido de K:** só para fechar o ciclo da run e pensar nas próximas mudanças. `provisorio`, em `src/data/enemies/rodada10.js`: 50 de vida, 42 cartas, nada próprio (Praga, Olhem pra Mim!, desenho do Dragão no Meio da Frase e cenário `masmorra`). O definitivo está em aberto. Para trocar, apague as linhas de `provisorio` em `main.js`, `textos.js`, `art/index.js` e `tests/rodada10.test.js`.
+- **Tela de conclusão, a pedido de K:** `TELA.final`, em `main.js`, com turnos, cartas, passivas, as dez lutas e o carimbo "Quitado" (`.quitado` e `.resumo`, no CSS). Textos nossos, para K avaliar.
+- **Medição (100 lutas por classe, Caçador/Shinobi/Hacker):** 90/45/63. Em runs completas, com a loja da 9: 93/62/71 contra ele, e 35%/21%/21% das 200 runs venceram as 10 rodadas. O simulador não tinha sido treinado de novo nessa medição.
+
 ## Vozes de invocação (25/12)
 
 - **Regra de K:** todo som do jogo vem do ElevenLabs. Exceção autorizada por ele em 26/12, por enquanto: as três músicas foram compostas por código.
@@ -153,6 +176,10 @@ Pedido de K: Shinobi e Hacker aparecem só da cintura para cima, cortados na tá
 - **Situação:** todas as criaturas estão no mapa de vozes e os 116 sons estão no jogo, com o `inv_drone` refeito. O volume já é igualado por `mede`, em `som.js`. `tools/baixar-sons.mjs` e `.bat` não são mais necessários: K prefere baixar os sons ele mesmo.
 - **Músicas por tela (26/12), a pedido de K:** `musica` toca no menu, cartas, loja e missões; `musica_luta`, nas lutas; `musica_silverpawn` (punk rock), na luta dele. `pinta` escolhe com `musica()`. Arquivo `musica_` + id do inimigo vale só para aquela luta. Trocar um arquivo de música exige acertar a duração em `LACO`, em `som.js`.
 - **Efeitos novos (26/12), a pedido de K:** 22 sons do ElevenLabs: vitória, derrota, poder de cada classe, dano forte e no herói, redução, bloqueio, golpe de arma, flecha, magia de cada classe e dos inimigos, compra e a habilidade de cinco chefes. A lista de quando cada um toca está em `src/ui/sons/LEIA.md`; volumes em `VOL`, em `som.js`. Fluxo no ElevenLabs: "Guild for Hire - vitoria e poderes". K não gostou dos sons de dano forte e no herói (todo dano usa o `baque`) nem do de derrota (fica a `lampada`, decisão dele). `inv_cobra`, `inv_afiador`, `inv_gato`, `inv_rascunho`, `inv_sapo` e `alarme` vieram com estalo ou corte no fim e foram aparados aqui: não troque pelos originais de Downloads.
+
+## Identidade das classes (26/12)
+
+Pedido de K: saber de que classe é cada carta. Um selo redondo com o símbolo da classe fica no canto de cima, à direita: pata laranja no Caçador, shuriken roxa no Shinobi, `>_` verde no Hacker. O selo é só das cartas, de todos os tipos: K não quis nas criaturas em campo. Neutras e inimigas não têm selo. A gema do custo é a azul em todas as cartas, e a cor do corpo indica o tipo. **K recusou** a faixa colorida no nome e a gema por classe. Código: `dono` e `SELO`, em `main.js`, e `[data-dono]`, no CSS. Ficha nova de classe entra em `FICHAS`.
 
 ## Brief de imagens (26/12)
 
@@ -163,11 +190,12 @@ Pedido de K: Shinobi e Hacker aparecem só da cintura para cima, cortados na tá
 - **Palco do Silverpawn, a pedido de K (26/12):** o prompt parte do cenário atual do jogo e só melhora o acabamento. Referência: `docs/redesign/arte-original/palco_original.png`.
 - **Silverpawn (26/12):** mesmo caso: o prompt parte do desenho atual do jogo. Referência: `docs/redesign/arte-original/silverpawn_original.png`.
 - **Artes de K no jogo (26/12):** Caçador novo, Shinobi (a versão sem biombo), Hacker, atendente da loja e Entregadora Fantasma. Heróis em `HER` e criaturas de corpo inteiro em `NOVAS`, os dois em `main.js`. Para pôr outra criatura: salvar o `.webp` em `src/ui/arte`, importar e acrescentar em `NOVAS`; ela sai do pedestal sozinha. Originais em `docs/redesign/arte-original`.
-- **Falta no brief:** as 18 cartas dos grupos Arremesso, Equipados e Nuvem e as 12 passivas novas.
+- **Falta no brief:** as 18 cartas dos grupos Arremesso, Equipados e Nuvem, as 12 passivas novas e as 64 cartas dos baralhos novos.
 - Carta, chefe, passiva ou cenário novo também precisa entrar no brief.
 
 ## Depois
 
+- Escolher o boss definitivo da rodada 10, no lugar do provisório.
 - Escolher os 3 inimigos da rodada 8 (ideias em andamento, nada aprovado).
 - Gerar o Lote 1 de imagens (`docs/redesign/GUILD_FOR_HIRE_GPT_ASSET_BRIEF.md`), usando as 4 artes do Lote 0 como referência.
 - K ainda não disse se a esteira que pediu era mesmo a das rodadas.

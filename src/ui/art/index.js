@@ -23,6 +23,7 @@ import { medusa } from './characters/medusa.js';
 import { mimico } from './characters/mimico.js';
 import { neutras } from './characters/neutras.js';
 import { paladino } from './characters/paladino.js';
+import { novosArte } from './characters/novos.js';
 import { passivas } from './characters/passivas.js';
 import { passivasBoss } from './characters/passivas_boss.js';
 import { feiticeira } from './characters/feiticeira.js';
@@ -33,7 +34,8 @@ import { silverpawn } from './characters/silverpawn.js';
 import { trolls } from './characters/trolls.js';
 import { vampiro } from './characters/vampiro.js';
 
-const ART = { ...cacador, ...cacadorRecompensas, ...neutras, ...ratos, ...lobos, ...gosmas, ...goblins, ...esqueletos, ...cogumelos, ...brejo, ...trolls, ...passivas, ...shinobi, ...hacker, ...mimico, ...disco, ...vampiro, ...silverpawn, ...especiais, ...medusa, ...flautista, ...abobora, ...passivasBoss, ...compra, ...paladino, ...feiticeira, ...arqueira, ...loja, ...grupos, ...linceArte, ...cobraArte, ...contrarioArte, ...blablaArte };
+const ART = { ...cacador, ...cacadorRecompensas, ...neutras, ...ratos, ...lobos, ...gosmas, ...goblins, ...esqueletos, ...cogumelos, ...brejo, ...trolls, ...passivas, ...shinobi, ...hacker, ...mimico, ...disco, ...vampiro, ...silverpawn, ...especiais, ...medusa, ...flautista, ...abobora, ...passivasBoss, ...compra, ...paladino, ...feiticeira, ...arqueira, ...loja, ...grupos, ...linceArte, ...cobraArte, ...contrarioArte, ...blablaArte, ...novosArte,
+  heroi_provisorio: blablaArte.dragao_frase }; // boss provisório da rodada 10: desenho emprestado
 export const portrait = (id, icon) => ART[id]?.() ?? `<span class="emoji">${icon}</span>`;
 export const heroPortrait = (id, icon) => portrait('heroi_' + id, icon);
 export const drawn = () => Object.keys(ART);

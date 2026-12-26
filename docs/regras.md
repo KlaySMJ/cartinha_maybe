@@ -63,6 +63,8 @@ Sem compras extras, um deck de 10 cartas acaba no turno 7 e causa derrota no tur
 | **Investida** | Pode atacar no turno em que entra. |
 | **Ao entrar** | Ativa quando a criatura é jogada da mão. Não ativa se ela for invocada por um efeito. **[S8]** |
 | **Ao morrer** | Ativa quando a criatura morre, inclusive por tributo ou sacrifício. |
+| **Capturar N** | Tira de campo uma criatura inimiga com até N de vida. Ver a seção 2.4. |
+| **Veneno N** | Dano no fim do turno do herói que envenenou. Ver a seção 2.4. |
 
 ## 1.6 Tipos de carta
 
@@ -148,7 +150,7 @@ São 10 rodadas, com inimigo sorteado entre pelo menos 3 variações. Perder rei
 
 **Pacotes**
 - O jogador escolhe 1 entre 3 pacotes e leva todas as cartas dele.
-- Cada pacote segue um arquétipo e pode ter 2 cópias da mesma carta. Os 3 oferecidos são de arquétipos diferentes, sorteados entre os 4 da classe. **[S28]**
+- Cada pacote segue um arquétipo e pode ter 2 cópias da mesma carta. Os 3 oferecidos são de arquétipos diferentes, sorteados entre os 4 da classe, ou entre os 5 depois de liberar o baralho novo (seção 2.4). **[S28]**
 - No máximo 1 carta neutra por pacote, com 45% de chance em cada pacote. **[S29]**
 - O jogador pode recusar os 3 e, em troca, remover 1 carta do deck.
 - Não há limite de cópias. Cada carta especial só aparece se ainda não foi obtida na run. **[S30]**
@@ -268,6 +270,132 @@ Um gênio de pijama que veio de outro mundo por engano. **Transforma várias mag
 
 ---
 
+## 2.4 Segundo baralho de cada classe
+
+- **Desbloqueio:** vencer o Silverpawn libera o segundo baralho **daquela classe** e as recompensas novas dela. As recompensas já valem no pacote dessa mesma vitória.
+- **Escolha:** depois da classe, uma tela mostra os dois baralhos. Clicar em um lista as cartas dele. O trancado pode ser visto, mas não escolhido.
+- A passiva da classe e o poder heroico são os mesmos nos dois baralhos.
+- **Cartas iniciais novas:** só existem nesse baralho. Não aparecem em pacotes nem na loja, mas a Xerox Mágica pode copiá-las.
+- **Recompensas novas:** um quinto tipo com 6 cartas e mais 2 cartas para cada tipo antigo (no Hacker, 7 em Ao Vivo, com o El Code). Depois do desbloqueio, valem para os dois baralhos.
+
+**Capturar**
+- A criatura sai de campo sem morrer: não ativa Ao morrer nem passivas de morte. A carta do dono vai para o descarte dele.
+- Uma cópia, com a vida cheia, entra na sua mão, custa 1 a mais e some no fim da luta. Com a mão cheia, a cópia se perde.
+- Fichas podem ser capturadas. Uma criatura sua que esteja emprestada ao inimigo só volta para a sua mão.
+- O Caixote com Graveto age depois do Ao entrar da criatura.
+
+**Veneno**
+- No fim do turno do herói que envenenou, a criatura sofre dano igual ao Veneno, que depois diminui 1. O primeiro dano já vem no turno em que ele foi aplicado. Vários venenos se somam: Veneno 3 causa 6 de dano em 3 turnos.
+- Só afeta criaturas. O bloqueio anula o dano de um turno. Sair de campo limpa o Veneno.
+
+**Magias aleatórias da live (Hacker)**
+- O sorteio usa magias comuns, com as dos baralhos novos se já liberadas. Ficam de fora as especiais e as de campo.
+- *Lançar* uma magia aleatória é de graça, na hora, em alvo aleatório e, quando a magia deixa, em inimigos. O Chat Decide não pode ser sorteado assim. Ativa quem reage a magias, como os Bots e a Betty, mas não conta para o Overclock nem para o poder heroico.
+- De outras classes, não vêm as magias que o Hacker não teria como aproveitar: as que só melhoram arma, o Jutsu da Dose Dupla e o Vem Cá, Totó.
+- As criaturas do R.A.I.D não ativam Ao entrar.
+
+### Caçador: Temporada de Caça
+
+**Baralho inicial**
+
+| Qtd. | Carta | Tipo | Custo | Atributos e texto |
+|---|---|---|---|---|
+| 2 | Minhoca Corajosa | Criatura | 1 | 1/1. Ao morrer: cause 1 de dano a uma criatura inimiga aleatória. |
+| 2 | Perdigueiro Resfriado | Criatura | 2 | 2/1. Ao entrar: cause 1 de dano a uma criatura inimiga aleatória. |
+| 2 | Rede de Borboleta | Magia comum | 2 | Capture uma criatura inimiga com até 2 de vida. |
+| 1 | Pescador Mentiroso | Criatura | 2 | 1/2. Ao entrar: a próxima criatura que você jogar recebe +1/+1. |
+| 1 | Estilingue de Bolso | Magia comum | 1 | Cause 2 de dano a uma criatura inimiga. Se ela sobreviver, compre 1 carta. |
+| 1 | Avestruz de Montaria | Criatura | 3 | 2/1. Investida. Esquivo. |
+| 1 | Mamute de Apartamento | Criatura | 5 | 5/3. Tributo 1. Atropelar. Ao entrar: capture uma criatura inimiga com até 2 de vida. |
+
+**Recompensas**
+
+| Tipo | Carta | Tipo de carta | Custo | Atributos e texto |
+|---|---|---|---|---|
+| Captura | Viciado em Figurinhas | Criatura | 2 | 2/2. Uma vez por turno, quando você captura uma criatura, compre 1 carta. |
+| Captura | Caixote com Graveto | Magia de campo | 3 | Capture a próxima criatura que o inimigo puser em campo com até 3 de vida. Depois, este campo some. |
+| Captura | Guia de Safári | Criatura | 3 | 3/3. Em campo: suas criaturas capturadas custam 1 a menos. |
+| Captura | Domadora sem Seguro | Criatura | 3 | 2/3. As criaturas capturadas que você joga entram com +1/+1. |
+| Captura | Rede de Arrastão | Magia comum | 5 | Capture uma criatura inimiga com até 4 de vida. |
+| Captura | Vem Cá, Totó | Magia comum | 3 | Invoque uma cópia da última criatura que você capturou nesta luta. |
+| Descartáveis | Apicultor Azarado | Criatura | 2 | 1/1. Ao morrer: cause 1 de dano a todas as criaturas inimigas. |
+| Descartáveis | Empalhado às Pressas | Magia comum | 2 | Invoque cópias 1/1 das suas 2 últimas criaturas que morreram. |
+| Brutamontes | Elefante em Loja de Cristais | Criatura | 5 | 7/6. Tributo 1. Ao entrar: cause 2 de dano a todas as outras criaturas, inclusive as suas. |
+| Brutamontes | Campeão de Luta Livre | Criatura | 4 | 5/5. Tributo 1. Uma vez por turno, ao atacar e matar uma criatura, pode atacar de novo. |
+| Ligeiros | Skatista de Escudo | Criatura | 3 | 2/3. Investida. Depois de atacar, recebe +1 de ataque. |
+| Ligeiros | Atalho Duvidoso | Magia comum | 1 | Uma criatura sua ganha Esquivo neste turno. Compre 1 carta. |
+| Equipados | Espada de Espuma | Equipamento | 2 | +2 de ataque. Ao morrer: esta carta volta para o seu baralho. |
+| Equipados | Costureira de Capas | Criatura | 3 | 2/3. Uma vez por turno, ao jogar um equipamento, compre 1 carta. |
+
+### Shinobi: Rodízio Suspeito
+
+**Baralho inicial**
+
+| Qtd. | Carta | Tipo | Custo | Atributos e texto |
+|---|---|---|---|---|
+| 2 | Baiacu Mal Cortado | Criatura | 1 | 2/2. Oferenda: +1 de ataque na arma e Veneno 2 em uma criatura inimiga aleatória. |
+| 2 | Garçom de Esteira | Criatura | 2 | 2/4. Ao entrar: Veneno 1 em todas as criaturas inimigas. Oferenda: sua arma recebe +2 de ataque. |
+| 1 | Sushiman de Plantão | Criatura | 3 | 3/5. Em campo: sua arma tem +1 de ataque. Quando uma criatura inimiga com Veneno morre, sua arma recebe +1 de ataque. |
+| 1 | Faca de Sashimi | Arma | 2 | 2/3. Ao atacar uma criatura, aplique Veneno 2 nela. |
+| 1 | Espeto Corrido | Arma | 3 | 3/3. Atropelar. Causa 2 de dano a mais em criatura com Veneno. |
+| 1 | Wasabi | Magia comum | 2 | Veneno 3 em uma criatura inimiga. |
+| 1 | Molho Vencido | Magia comum | 1 | Veneno 2 em uma criatura inimiga. Sua arma recebe +1 de ataque. |
+| 1 | Vapor da Cozinha | Magia comum | 1 | Ganhe 1 Fumaça. Veneno 1 em todas as criaturas inimigas. |
+
+**Recompensas**
+
+| Tipo | Carta | Tipo de carta | Custo | Atributos e texto |
+|---|---|---|---|---|
+| Veneno | Jutsu da Dose Dupla | Magia comum | 2 | Dobre o Veneno de uma criatura inimiga. Compre 1 carta. |
+| Veneno | Rodízio Completo | Magia comum | 3 | Veneno 2 em todas as criaturas inimigas. |
+| Veneno | Crítica Gastronômica | Criatura | 3 | 2/4. Uma vez por turno, quando uma criatura inimiga com Veneno morre, compre 1 carta. |
+| Veneno | Fiscal da Vigilância | Criatura | 5 | 3/4. Ao entrar: cada criatura inimiga sofre agora o dano do próprio Veneno, que não diminui. |
+| Veneno | Esteira de Sushi | Magia de campo | 2 | Por 3 turnos: no início do seu turno, Veneno 2 em uma criatura inimiga aleatória. |
+| Veneno | Espada Marinada | Arma | 4 | 1/3. Ao atacar, aplique Veneno 2 em todas as criaturas inimigas. |
+| Golpe Único | Treino na Cachoeira | Magia comum | 2 | No seu próximo turno, sua arma recebe +5 de ataque, mas não pode atacar o herói inimigo. |
+| Golpe Único | Rival de Infância | Criatura | 3 | 3/4. Oferenda: sua arma recebe +1 de ataque para cada criatura sua que morreu nesta luta, até +5. |
+| Forja | Bigorna de Estimação | Criatura | 3 | 0/7. No início do seu turno, sua arma recebe +1 de ataque. |
+| Forja | Garantia Estendida | Magia comum | 1 | Sua arma recebe +1 de durabilidade. Quando ela quebrar, volta para a sua mão. |
+| Sombras | Mestre da Furtividade | Criatura | 3 | 4/2. Ao entrar: se você tiver Fumaça, pode atacar neste turno. |
+| Sombras | Álibi Perfeito | Magia comum | 1 | Ganhe 1 Fumaça. Compre 1 carta. |
+| Arremesso | Chuva de Kunai | Magia comum | 2 | Arremesso em uma criatura. Cause 1 de dano às outras criaturas inimigas. |
+| Arremesso | Cachorro Ninja | Criatura | 2 | 2/2. Uma vez por turno, quando você faz um Arremesso, sua arma recebe +1 de durabilidade. |
+
+### Hacker: No Ar
+
+**Baralho inicial**
+
+| Qtd. | Carta | Tipo | Custo | Atributos e texto |
+|---|---|---|---|---|
+| 2 | O Chat Decide | Magia comum | 2 | Lance uma magia aleatória do Hacker de custo 2 ou menos. |
+| 2 | Boa Noite, Chat | Magia comum | 1 | Coloque na sua mão uma magia aleatória do Hacker. |
+| 2 | Fã Número Um | Criatura | 1 | 1/2. Ao entrar: coloque na sua mão uma magia aleatória do Hacker. |
+| 2 | Fantasma | Criatura | 2 | 2/4. Ao entrar: coloque na sua mão uma magia aleatória de outra classe. |
+| 1 | React | Magia comum | 1 | Cause 1 de dano a um inimigo aleatório, duas vezes. |
+| 1 | Moderador Implacável | Criatura | 3 | 3/2. Ao entrar: Cale uma criatura inimiga. |
+
+**Recompensas**
+
+| Tipo | Carta | Tipo de carta | Custo | Atributos e texto |
+|---|---|---|---|---|
+| Ao Vivo | El Code | Criatura | 3 | 3/3. Ao entrar: coloque na sua mão uma magia aleatória do Hacker, que custa 3 a menos. |
+| Ao Vivo | Doação Anônima | Magia comum | 2 | Coloque na sua mão 2 magias aleatórias de qualquer classe, que custam 1 a menos. |
+| Ao Vivo | Clipa Isso | Magia comum | 1 | Coloque na sua mão uma magia aleatória do Hacker, que custa 3 a menos. |
+| Ao Vivo | Live de 24H | Magia de campo | 3 | Por 3 turnos: no início do seu turno, lance uma magia aleatória do Hacker. |
+| Ao Vivo | Betty | Criatura | 4 | 3/5. Ao lançar uma magia de custo 2 ou menos, coloque na sua mão uma magia aleatória do Hacker. |
+| Ao Vivo | R.A.I.D | Magia comum | 5 | Invoque 3 criaturas aleatórias do Hacker. |
+| Ao Vivo | Avatar de Dragão | Criatura | 7 | 5/6. Ao entrar: lance 4 magias aleatórias de qualquer classe. |
+| Spam | Aceitar Todos os Cookies | Magia comum | 1 | Cause 1 de dano a um inimigo para cada magia que você jogou neste turno, contando esta. |
+| Spam | Robô de Telemarketing | Criatura | 3 | 2/4. Ao jogar sua terceira magia no turno, cause 3 de dano ao herói inimigo. |
+| Bots | Geladeira Inteligente | Criatura | 3 | 2/5. No fim do seu turno, se você jogou uma magia, recupere 2 de vida. |
+| Bots | Torradeira de Combate | Criatura | 2 | 3/3. Ao jogar sua segunda magia no turno, pode atacar mais uma vez. |
+| Malware | Termos de Uso | Equipamento | 1 | Maldição: quando a criatura ataca, o herói dela sofre 2 de dano. |
+| Malware | Acesso Remoto | Magia comum | 3 | Escolha uma criatura inimiga. Ela causa o próprio ataque como dano a outro inimigo aleatório. |
+| Nuvem | Restaurar Sistema | Magia comum | 2 | Embaralhe no seu baralho as 4 últimas magias comuns do seu descarte. Compre 1 carta. |
+| Nuvem | Ovelha Elétrica | Criatura | 2 | 2/2. Ao entrar: embaralhe 2 Pings no seu baralho. Ao morrer: coloque um Script Pronto na sua mão. |
+
+---
+
 # 3. Inimigos das rodadas 1 a 7
 
 Todos são sugestões. **[S39]** Cada um ensina uma parte do jogo.
@@ -295,7 +423,7 @@ Todos são sugestões. **[S39]** Cada um ensina uma parte do jogo.
 | 2 | Lobo Veloz | 3 | 3/2. Investida. |
 | 2 | Uivo (magia) | 1 | Criaturas aliadas recebem +1 de ataque neste turno. |
 
-**Slime de Esgoto (12 de vida).** Ensina a passar por muros e o valor de Atropelar. *Divisão Celular:* A cada 3 criaturas que morrem, dos dois lados, ele invoca uma Gosmícula 0/1. As Gosmículas também contam.
+**Slime de Esgoto (12 de vida).** Ensina a passar por muros e o valor de Atropelar. *Divisão Celular:* A cada 3 criaturas dele que morrem, ele invoca uma Gosmícula 0/1. As Gosmículas também contam.
 
 | Qtd. | Carta | Custo | Texto |
 |---|---|---|---|
@@ -655,6 +783,33 @@ Dois inimigos por enquanto, como a 8. No máximo 3 cópias de cada carta.
 | 1 | Dragão no Meio da Frase | 7 | 5/5. Ao entrar: Cale todas as criaturas inimigas e cause 2 de dano a cada uma. |
 | Ficha | Missão Principal | 0 | 6/6. |
 
+## Rodada 10: boss provisório, deck de 42 cartas
+
+Só para fechar a run. Usa cartas, passivas, desenho e cenário de outros inimigos, e sai quando o boss definitivo for escolhido.
+
+**Boss Provisório (50 de vida).** *Praga:* no fim do turno, se jogou uma magia, causa 1 de dano a você. *Olhem pra Mim!:* se ele não sofrer dano no seu turno, causa 3 de dano a você. Não vale no seu primeiro turno.
+
+| Qtd. | Carta | Custo | Texto |
+|---|---|---|---|
+| 3 | Pergaminho Lacrado | 1 | 1/2. Ao morrer: compre 1 carta. |
+| 3 | Potro Confuso | 1 | 2/1. Ao morrer: Inverta uma criatura inimiga aleatória. |
+| 3 | Peixe com Pernas | 1 | 1/3. No início de cada turno seu: inverte o ataque e a vida. |
+| 3 | Resumo do Resumo (magia) | 1 | Compre 1 carta. Neste turno, sua próxima criatura custa 1 a menos. |
+| 3 | Morcego em Pé | 2 | 2/2. Esquivo. |
+| 3 | Papagaio Resumidor | 2 | 2/2. Esquivo. |
+| 3 | Zé Lootinho | 2 | 1/4. Ao entrar: a próxima criatura que você jogar recebe +1/+1. |
+| 3 | Tartaruga de Barriga pra Cima | 2 | 1/6. |
+| 3 | Cavalo Montado em Gente | 3 | 4/2. Investida. |
+| 3 | Já Vi Esse Final (magia) | 3 | Compre 2 cartas. |
+| 3 | Soldado Número 47 | 4 | 4/4. Ao morrer: invoque o Número 48 2/2. |
+| 3 | Dona Spoiler | 4 | 4/4. Ao entrar: compre 1 carta e recupere 2 de vida. |
+| 3 | Centauro Normal | 5 | 5/6. Atropelar. |
+| 1 | Engenhoca de Duas Pernas | 7 | 7/7. Atropelar. Ao entrar: cause 4 de dano à criatura inimiga com mais ataque. |
+| 1 | Cavalo de Duas Frentes | 7 | 6/8. Ao entrar: Inverta todas as criaturas inimigas e cause 2 de dano a cada uma. |
+| 1 | Dragão no Meio da Frase | 7 | 5/5. Ao entrar: Cale todas as criaturas inimigas e cause 2 de dano a cada uma. |
+
+Vencer a rodada 10 leva à tela de conclusão, com os turnos, as cartas, as passivas e as dez lutas da run.
+
 ---
 
 # 4. Problemas de equilíbrio e design
@@ -704,7 +859,7 @@ Tudo aqui foi decidido nas nossas conversas:
 
 # 6. Protótipo
 
-Documento aprovado e protótipo criado: as 3 classes, rodadas 1 a 9, no navegador. Depois do Silverpawn, na rodada 5, vêm a passiva de boss e a loja. Vencer a rodada 9 dá pacote, carta especial e loja, e a run termina ao sair da loja.
+Documento aprovado e protótipo criado: as 3 classes, rodadas 1 a 10, no navegador, a 10 com um boss provisório. Depois do Silverpawn, na rodada 5, vêm a passiva de boss e a loja. Depois da 9 vêm pacote, carta especial e loja. Vencer a 10 termina a run.
 
 Para as recompensas funcionarem, foi preciso criar cartas e passivas que não estavam na versão aprovada. **Todas são sugestões. [S40]** As cartas do deck inicial que pertencem a um arquétipo também podem aparecer nos pacotes.
 

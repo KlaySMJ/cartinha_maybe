@@ -2,6 +2,8 @@
 // e mede quais cartas e passivas aparecem mais nas vitórias (regressão). Grava em aprendido.json.
 //   npm run treinar            3000 lutas por classe
 //   npm run treinar -- 6000    mais lutas, valores mais confiáveis
+//   npm run treinar -- 3000 hacker   só uma classe
+// Metade dos treinos usa o baralho novo da classe, e as recompensas novas entram em todos.
 import { readFileSync, writeFileSync } from 'node:fs';
 import { LAST_ROUND } from '../src/data/config.js';
 import { CLASSES } from '../src/data/classes/index.js';
@@ -11,8 +13,8 @@ import { enemyTurn } from '../src/engine/ai/index.js';
 import { debugRun } from '../src/engine/run/debug.js';
 import { NIVEIS, trocaInicial, turno } from './jogador.mjs';
 
-const N = +(process.argv[2] || 3000), alvos = Object.keys(ENEMIES).filter(id => ENEMIES[id].round === LAST_ROUND);
-const arq = new URL('./aprendido.json', import.meta.url), dados = JSON.parse(readFileSync(arq, 'utf8'));
+const N = +(process.argv[2] || 3000), so = process.argv[3], alvos = Object.keys(ENEMIES).filter(id => ENEMIES[id].round === LAST_ROUND);
+const arq = new URL('./aprendido.json', import.meta.url), valores = {};
 
 // Resolve (XtX + r·I) w = Xty por eliminação de Gauss.
 function regressao(linhas, y, r = 30) {
@@ -22,17 +24,18 @@ function regressao(linhas, y, r = 30) {
   for (let i = 0; i < k; i++) for (let l = 0; l < k; l++) if (l !== i) { const f = A[l][i] / A[i][i]; for (let j = i; j <= k; j++) A[l][j] -= f * A[i][j]; }
   return A.map((l, i) => l[k] / l[i]);
 }
-for (const cls in CLASSES) {
+for (const cls of so ? [so] : Object.keys(CLASSES)) {
   const lutas = [];
   for (let i = 0; i < N; i++) {
-    const id = alvos[i % alvos.length], run = debugRun(700000 + i * 13, cls, id), b = createBattle({ cls, deck: run.deck, enemyId: id, passives: run.passives, seed: i * 31 + 7 });
+    const id = alvos[i % alvos.length], op = { baralho: i % 4 < 2 ? 'base' : 'novo', novas: true }, run = debugRun(700000 + i * 13, cls, id, false, 0, op), b = createBattle({ cls, deck: run.deck, enemyId: id, passives: run.passives, novas: true, seed: i * 31 + 7 });
     mulligan(b, trocaInicial(b));
     while (!b.winner) b.active === 'player' ? turno(b, NIVEIS.rapido) : enemyTurn(b);
     lutas.push({ v: +(b.winner === 'player'), tem: [...run.deck.slice(CLASSES[cls].deck.length), ...run.passives] });
   }
   const ids = [...new Set(lutas.flatMap(l => l.tem))].sort(), w = regressao(lutas.map(l => ids.map(id => l.tem.filter(x => x === id).length)), lutas.map(l => l.v));
-  dados.valores[cls] = Object.fromEntries(ids.map((id, i) => [id, +w[i].toFixed(3)]));
-  const ordem = Object.entries(dados.valores[cls]).sort((a, b) => b[1] - a[1]), txt = l => l.map(([id, n]) => `${id} ${n > 0 ? '+' : ''}${Math.round(n * 100)}`).join(', ');
+  valores[cls] = Object.fromEntries(ids.map((id, i) => [id, +w[i].toFixed(3)]));
+  const ordem = Object.entries(valores[cls]).sort((a, b) => b[1] - a[1]), txt = l => l.map(([id, n]) => `${id} ${n > 0 ? '+' : ''}${Math.round(n * 100)}`).join(', ');
   console.log(`${CLASSES[cls].name}: ${Math.round(100 * lutas.reduce((s, l) => s + l.v, 0) / N)}% com baralhos sorteados\n  ajudam mais: ${txt(ordem.slice(0, 8))}\n  ajudam menos: ${txt(ordem.slice(-8))}`);
 }
+const dados = JSON.parse(readFileSync(arq, 'utf8')); Object.assign(dados.valores, valores);
 writeFileSync(arq, JSON.stringify(dados, null, 1));

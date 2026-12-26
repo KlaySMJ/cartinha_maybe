@@ -4,6 +4,7 @@
 //   npm run simular -- 50 todas forte     nível do jogador: rapido, normal ou forte (mais lento)
 //   npm run treinar                       reaprende o valor das cartas; rode depois de criar ou mudar cartas
 //   npm run simular -- 100 shinobi normal silverpawn   só essa luta, com baralhos sorteados até a rodada dela
+//   --novo no fim: usa o segundo baralho da classe, com as recompensas novas. --novas: baralho original com as recompensas novas
 import { LAST_ROUND } from '../src/data/config.js';
 import { CLASSES } from '../src/data/classes/index.js';
 import { ENEMIES } from '../src/data/enemies/index.js';
@@ -12,12 +13,13 @@ import { enemyTurn } from '../src/engine/ai/index.js';
 import { battleSeed, enemyOf, leaveShop, newRun, takePack, takePassive, takeSpecial, winBattle } from '../src/engine/run/index.js';
 import { escolhePacote, escolheUm, fazCompras, NIVEIS, trocaInicial, turno } from './jogador.mjs';
 
-const [N = '100', classe = 'todas', nivel = 'normal', so] = process.argv.slice(2);
+const [N = '100', classe = 'todas', nivel = 'normal', so] = process.argv.slice(2).filter(a => !a.startsWith('--'));
+const op = process.argv.includes('--novo') ? { baralho: 'novo' } : process.argv.includes('--novas') ? { novas: true } : {};
 if (!NIVEIS[nivel] || (classe !== 'todas' && !CLASSES[classe]) || (so && !ENEMIES[so])) { console.error('Uso: npm run simular -- <runs> <todas|' + Object.keys(CLASSES).join('|') + '> <' + Object.keys(NIVEIS).join('|') + '> [inimigo]'); process.exit(1); }
 const pc = (a, b) => (b ? Math.round(100 * a / b) : 0);
 
 function luta(run, id) {
-  const b = createBattle({ cls: run.cls, deck: run.deck, enemyId: id, passives: run.passives, bonusHp: run.bonusHp, seed: battleSeed(run) });
+  const b = createBattle({ cls: run.cls, deck: run.deck, enemyId: id, passives: run.passives, bonusHp: run.bonusHp, novas: run.novas, seed: battleSeed(run) });
   mulligan(b, trocaInicial(b));
   while (!b.winner) b.active === 'player' ? turno(b, NIVEIS[nivel]) : enemyTurn(b);
   return b;
@@ -32,7 +34,7 @@ function recompensa(run) {
 for (const cls of classe === 'todas' ? Object.keys(CLASSES) : [classe]) {
   const stat = {}; let ganhas = 0;
   for (let i = 0; i < +N; i++) {
-    const run = newRun(1000 + i, cls); if (so) run.enemies[ENEMIES[so].round - 1] = so;
+    const run = newRun(1000 + i, cls, op); if (so) run.enemies[ENEMIES[so].round - 1] = so;
     while (run.stage === 'missao') {
       const id = enemyOf(run), pula = so && id !== so;
       if (!pula) {

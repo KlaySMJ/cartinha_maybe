@@ -4,6 +4,7 @@ import { neutras } from './neutras.js';
 import { cacador } from './cacador.js';
 import { hacker } from './hacker.js';
 import { shinobi } from './shinobi.js';
+import { novosCacador, novosHacker, novosShinobi } from './novos.js';
 import { rodada1 } from './enemies/rodada1.js';
 import { rodada2 } from './enemies/rodada2.js';
 import { especiais } from './especiais.js';
@@ -15,4 +16,4 @@ import { rodada7 } from './enemies/rodada7.js';
 import { rodada8 } from './enemies/rodada8.js';
 import { rodada9 } from './enemies/rodada9.js';
 
-export const CARDS = { ...fichas, ...neutras, ...cacador, ...shinobi, ...hacker, ...especiais, ...rodada1, ...rodada2, ...rodada3, ...rodada4, ...rodada5, ...rodada6, ...rodada7, ...rodada8, ...rodada9 };
+export const CARDS = { ...fichas, ...neutras, ...cacador, ...shinobi, ...hacker, ...especiais, ...novosCacador, ...novosShinobi, ...novosHacker, ...rodada1, ...rodada2, ...rodada3, ...rodada4, ...rodada5, ...rodada6, ...rodada7, ...rodada8, ...rodada9 };

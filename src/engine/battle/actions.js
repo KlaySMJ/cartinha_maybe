@@ -2,7 +2,7 @@
 import { CLASSES } from '../../data/classes/index.js';
 import { PASSIVES } from '../../data/passives/index.js';
 import { resolveDeaths } from './deaths.js';
-import { attach, autoSlot, clearField, countForPower, ctx, damageHero, enter, foeAttacked, guard, heroHit, joined, revenge, soak } from './effects.js';
+import { attach, autoSlot, clearField, countForPower, ctx, damageHero, enter, foeAttacked, guard, heroHit, joined, revenge, soak, trap } from './effects.js';
 import { emit } from './events.js';
 import { attackTargets, canAttack, cardLimit, combatDamage, couponFor, def, find, getAtk, getCost, hasKw, isToken, openSlots, other, validTargets, whyNotPlay, whyNotPower } from './queries.js';
 import { pick } from '../rng.js';
@@ -57,6 +57,7 @@ export function playCard(b, s, uid, { tributes = [], targets = [], slot } = {}) 
       if (b.winner) return;
     }
     const c = newCreature(card, s);
+    if (card.cap) c.cap = true;
     if (side.nextBuff) { c.atk += side.nextBuff.atk; c.hp += side.nextBuff.hp; c.maxHp += side.nextBuff.hp; side.nextBuff = null; }
     if (d.tribe && side.nextOf[d.tribe]) { c.atk += side.nextOf[d.tribe]; side.nextOf[d.tribe] = 0; }
     for (const id of side.passives) PASSIVES[id].onPlayCreature?.(ctx(b, s), c);
@@ -70,6 +71,7 @@ export function playCard(b, s, uid, { tributes = [], targets = [], slot } = {}) 
     def(c).onEnter?.(ctx(b, s, { self: uid, targets }));
     for (const id of b.sides[other(s)].passives) PASSIVES[id].onFoeCreature?.(ctx(b, other(s)), c, side.creaturesPlayed === 1);
     if (find(b, uid)) for (const id of side.passives) PASSIVES[id].onCreatureIn?.(ctx(b, s), c);
+    trap(b, s, c);
   } else if (d.type === 'equipamento') {
     attach(b, s, find(b, targets[0]), card);
   } else if (d.type === 'arma') {
@@ -152,6 +154,8 @@ function strike(b, c, target) {
     revenge(b, c, t); revenge(b, t, c);
     if (excess > 0 && hasKw(b, c, 'Atropelar')) feriu(damageHero(b, foe, excess));
   }
+  if (typeof target === 'number' && c.hp > 0 && find(b, target)?.hp <= 0) def(c).onKill?.(ctx(b, c.owner, { self: uid }));
+  if (c.hp > 0) def(c).onAttack?.(ctx(b, c.owner, { self: uid }));
   c.attacked = true;
   if (c.equip) def(c.equip).onWearerAttack?.(ctx(b, c.equip.by, { self: uid }));
   if (typeof target === 'number') { const t = find(b, target); if (t) def(t).onAttacked?.(ctx(b, t.owner, { self: target }), uid); }

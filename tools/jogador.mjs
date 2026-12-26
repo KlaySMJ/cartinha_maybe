@@ -19,8 +19,9 @@ const media = l => l.reduce((a, n) => a + n, 0) / l.length;
 export function acoes(b) {
   const p = b.sides.player, out = [], vistas = new Set();
   for (const c of p.hand) {
-    if (vistas.has(c.id) || whyNotPlay(b, 'player', c.uid)) continue;
-    vistas.add(c.id); // cópias iguais na mão são a mesma jogada
+    const igual = c.id + (c.cap ? '*' : '') + (c.menos || '');
+    if (vistas.has(igual) || whyNotPlay(b, 'player', c.uid)) continue;
+    vistas.add(igual); // cópias iguais na mão são a mesma jogada
     const d = CARDS[c.id];
     let targets = [[]];
     for (const spec of d.target || []) targets = targets.flatMap(t => validTargets(b, 'player', spec === 'criatura' && b.sides.enemy.board.length ? 'inimiga' : spec).map(x => [...t, x]));
@@ -53,12 +54,14 @@ export function nota(b) {
   if (p.weapon) n += getWeaponAtk(b, 'player') * Math.min(3, p.weapon.dur) * w.arma;
   n += p.smoke * w.fumaca + ((p.field ? 1 : 0) - (e.field ? 1 : 0)) * w.campo - p.fatigue * w.fadiga;
   n += (p.shield - e.shield) * 3 * w.vida; // escudo: vale mais ou menos um golpe
+  for (const [s, v] of [[p, -w.vida], [e, w.vida]]) for (const c of s.board) if (c.poison) n += v * Math.min(c.hp, c.poison * (c.poison + 1) / 2) * .8; // Veneno: dano que ainda vai cair
+  n += p.charge * w.arma; // golpe carregado
   if (e.barrel) n -= (2 * w.chefe + 4 * w.vida) * (.5 + e.barrel / 12); // barril da Cobra: quebrar evita o bote e pode feri-la
   if (p.power) n += (p.power.progress / CLASSES[b.cls].power.req - p.power.cooldown * .2) * w.poder;
   return n;
 }
 
-const chave = b => { const lado = s => [s.hp, s.barrel, s.mana, s.smoke, s.discount, s.spellsPlayed, s.fatigue, s.hand.map(c => c.id).sort().join(), s.board.map(c => [c.id, c.atk, c.hp, c.tempAtk, c.attacks, c.sick, c.stone, c.block, c.mute, c.wait, c.equip?.id].join()).sort().join('|'), s.weapon && [s.weapon.id, s.weapon.atk, s.weapon.dur, s.weapon.attacks].join(), s.field?.id, s.power?.cooldown, s.copyNext, s.offered, s.stepped, JSON.stringify([s.once, s.turn, s.glare, s.stress, s.heroStone, s.shield, s.spellNull, s.nextHp, s.nextOf, s.hex, s.manaDebt, s.pawBonus, s.pawKill, s.arrows, s.agenda])].join(';'); return lado(b.sides.player) + '#' + lado(b.sides.enemy) + b.winner; };
+const chave = b => { const lado = s => [s.hp, s.barrel, s.mana, s.smoke, s.discount, s.spellsPlayed, s.fatigue, s.hand.map(c => c.id + (c.cap ? '*' : '') + (c.menos || '')).sort().join(), s.board.map(c => [c.id, c.atk, c.hp, c.tempAtk, c.attacks, c.sick, c.stone, c.block, c.mute, c.poison, c.wait, c.equip?.id].join()).sort().join('|'), s.weapon && [s.weapon.id, s.weapon.atk, s.weapon.dur, s.weapon.attacks, s.weapon.garantia].join(), s.field?.id, s.power?.cooldown, s.copyNext, s.offered, s.stepped, s.noFace, JSON.stringify([s.once, s.turn, s.glare, s.stress, s.heroStone, s.shield, s.spellNull, s.nextHp, s.nextOf, s.hex, s.manaDebt, s.pawBonus, s.pawKill, s.arrows, s.agenda, s.charge, s.caught, s.fallenIds.length])].join(';'); return lado(b.sides.player) + '#' + lado(b.sides.enemy) + b.winner; };
 
 const mesas = b => ['player', 'enemy'].map(s => b.sides[s].board.map(c => c.uid + ':' + c.id + c.hp).join()).join('/') + '~' + b.sides.player.hand.map(c => c.uid + c.id).join(); // para conferir se saiu como previsto
 

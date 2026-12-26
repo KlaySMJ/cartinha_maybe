@@ -6,7 +6,7 @@ Registro da conversa de 24/12/2026. As rodadas 6 e 7, as passivas de boss, a loj
 
 ## Decidido
 
-- Ordem: decks desbloqueáveis; passiva, loja e rodada 6; depois rodadas 7 a 10.
+- Ordem: decks desbloqueáveis (feito); passiva, loja e rodada 6; depois rodadas 7 a 10.
 - Os inimigos são decididos aos poucos, uma rodada por vez. As rodadas 6 e 7 estão fechadas; a próxima é a 8.
 - A passiva depois do Silverpawn recompensa mais que a da rodada 2, porque ele é um boss. A primeira versão ficou forte demais.
 - O protótipo usa os desenhos atuais até todas as artes ficarem prontas.
@@ -20,13 +20,15 @@ Registro da conversa de 24/12/2026. As rodadas 6 e 7, as passivas de boss, a loj
 - Dificuldade das rodadas 1 a 5: você vence sempre com o Caçador, e apertado. Shinobi e Hacker foram reduzidos em 24/12 e esperam o seu teste. Simulador: 64% de runs completas com o Caçador, 75% com o Shinobi e 77% com o Hacker. A meta das regras é cerca de 72%.
 - Fênix Teimosa parecia forte demais e foi reduzida em 25/12: agora só volta para a mão no fim do turno. Falta medir. Botão Vermelho, Espada na Pedra, Cheat de Mana e Lua de Sangue parecem fracas.
 
-## Proposta: decks desbloqueáveis
+## Feito: segundo baralho de cada classe (26/12)
 
-| Classe | Deck | Conquista | Cartas |
-|---|---|---|---|
-| Caçador | Peso-Pesado | Tributar 15 criaturas, somando as runs | 2 Goblin Estagiário, 2 Escudeiro de Aluguel, 2 Ogro da Mudança, Figurante, Minotauro Personal, Mutirão, Horário de Pico |
-| Shinobi | Fantasma | Anular 10 danos com Fumaça, somando as runs | 2 Gato das Sombras, 2 Clone Malfeito, 2 Adaga Discreta, Assassina de Agenda Cheia, Bomba de Fumaça, Sumiço Dramático, Máquina de Fumaça |
-| Hacker | Vírus | Jogar 6 magias em um só turno | 2 Pendrive Achado no Chão, 2 Ping, 2 Robô Aspirador, Sequestro de Dados, Mineração Escondida, Príncipe Golpista, Corrente da Vovó |
+Substitui a proposta antiga de decks por conquista (Peso-Pesado, Fantasma e Vírus), que reaproveitava cartas. K pediu cartas exclusivas, liberadas ao vencer o Silverpawn com a classe, mais 2 recompensas por tipo e um quinto tipo. Ele mandou fazer tudo e vai ajustar depois. Regras e tabelas na seção 2.4 de `docs/regras.md`.
+
+| Classe | Baralho | Tipo novo |
+|---|---|---|
+| Caçador | Temporada de Caça | Captura |
+| Shinobi | Rodízio Suspeito | Veneno |
+| Hacker | No Ar | Ao Vivo |
 
 ## Decidido: passivas de boss
 
@@ -53,7 +55,7 @@ A primeira versão, recusada por ser forte demais, tinha os mesmos nomes com efe
 
 ## Feito: loja
 
-Refeita em 25/12: 3 moedas e 3 opções sorteadas entre 7, cada uma usável uma vez. Tabela na seção 1.11 de `docs/regras.md`. Em 26/12 K aprovou mais duas: depois da rodada 3, com 2 moedas, e depois da rodada 9, com 4. A da 9 entrou na run em 26/12, com a carta especial antes dela; a run termina ao sair da loja, até a rodada 10 existir.
+Refeita em 25/12: 3 moedas e 3 opções sorteadas entre 7, cada uma usável uma vez. Tabela na seção 1.11 de `docs/regras.md`. Em 26/12 K aprovou mais duas: depois da rodada 3, com 2 moedas, e depois da rodada 9, com 4. A da 9 entrou na run em 26/12, com a carta especial antes dela; depois da loja vem a rodada 10.
 
 ## Feito: rodada 6
 
@@ -95,6 +97,13 @@ Nenhuma foi aprovada. São anteriores à receita atual dos inimigos (ver `docs/m
 | 8, para depois | Samurai em Negação (20 de vida). Proposta feita, falta a resposta do dono | Um Golpe Só: a cada 2 turnos, 4 de dano à sua criatura com mais ataque, e a sobra vai em você. Foi Só um Arranhão: na primeira vez que chega a 0, volta com 8 de vida e ataca. |
 
 A Capivara Suprema (se você não atacar, ela também não ataca) ficou de reserva.
+
+## Feito: rodada 10 provisória e tela de conclusão (26/12)
+
+- K pediu um boss só para fechar o ciclo da run, com cartas que já existem, e uma tela de conclusão no fim. O boss definitivo segue em aberto.
+- **Boss Provisório** (50 de vida, 42 cartas): Praga e Olhem pra Mim!, com o desenho do Dragão no Meio da Frase e o cenário da masmorra.
+- Escolhas nossas: nome, passivas, lista de cartas e textos.
+- Simulador, 100 lutas por classe (Caçador, Shinobi, Hacker): 90/45/63%, média de 66%. A meta é 65 a 68%.
 
 ## Feito: rodada 9, com dois inimigos (26/12)
 

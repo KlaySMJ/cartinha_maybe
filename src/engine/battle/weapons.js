@@ -1,12 +1,13 @@
 // Armas, Oferenda e Fumaça. O estado existe nos dois lados: usam armas o Shinobi e o Lince (rodada 8).
 import { PASSIVES } from '../../data/passives/index.js';
+import { HAND_LIMIT } from '../../data/config.js';
 import { resolveDeaths } from './deaths.js';
 import { countForPower, ctx, damageHero, damageMany, foeAttacked, soak } from './effects.js';
 import { emit } from './events.js';
 import { def, find, getAtk, hidden, other } from './queries.js';
 
 export const MAX_SMOKE = 3;
-export const weaponState = () => ({ weapon: null, weaponTemp: 0, smoke: 0, offered: false, stepped: false, heroAttacks: 1 });
+export const weaponState = () => ({ weapon: null, weaponTemp: 0, smoke: 0, offered: false, stepped: false, noFace: false, heroAttacks: 1 });
 
 // ---------- Consultas ----------
 export function getWeaponAtk(b, s) {
@@ -19,11 +20,12 @@ const weaponKw = (w, kw) => w.kw.includes(kw) || !!def(w).kw?.includes(kw);
 const myTurn = (b, s) => !b.winner && b.phase === 'main' && b.active === s;
 export function canHeroAttack(b, s) {
   const w = b.sides[s].weapon;
-  return myTurn(b, s) && !!w && w.attacks > 0 && !b.sides[s].heroStone && getWeaponAtk(b, s) > 0;
+  return myTurn(b, s) && !!w && w.attacks > 0 && !b.sides[s].heroStone && getWeaponAtk(b, s) > 0 && !(b.sides[s].noFace && !b.sides[other(s)].board.length);
 }
 export function heroAttackTargets(b, s) {
   const side = b.sides[s], foe = other(s), list = b.sides[foe].board.map(c => c.uid);
   if (!side.weapon) return [];
+  if (side.noFace) return list; // Treino na Cachoeira: neste turno, só criaturas
   if (!list.length || hidden(b, foe) || side.stepped || weaponKw(side.weapon, 'Esquivo')) list.push('hero:' + foe);
   return list;
 }
@@ -37,7 +39,8 @@ function dropWeapon(b, s) {
 }
 // A arma quebrou: avisa passivas e criaturas. A do deck vai para o descarte.
 function breakWeapon(b, s) {
-  const name = def(b.sides[s].weapon).name;
+  const side = b.sides[s], w = side.weapon, name = def(w).name;
+  if (w.garantia && side.hand.length < HAND_LIMIT) { side.weapon = null; side.hand.push({ uid: w.uid, id: w.id }); emit(b, 'draw', { side: s, uid: w.uid }, `${name} voltou para a mão: estava na garantia.`); }
   dropWeapon(b, s);
   emit(b, 'weapon', { side: s }, `${name} quebrou.`);
   for (const p of b.sides[s].passives) PASSIVES[p].onBreak?.(ctx(b, s));
@@ -80,7 +83,7 @@ export function heroAttack(b, target) {
   const s = b.active, side = b.sides[s], foe = other(s), w = side.weapon;
   if (!canHeroAttack(b, s)) throw new Error(w ? 'Seu herói já atacou neste turno.' : 'Você não tem uma arma.');
   if (!heroAttackTargets(b, s).includes(target)) throw new Error('Alvo inválido.');
-  const a = getWeaponAtk(b, s), name = def(w).name;
+  const a = getWeaponAtk(b, s) + (find(b, target)?.poison ? def(w).vsPoison || 0 : 0), name = def(w).name;
   side.heroAttacks--; w.attacks--;
   emit(b, 'attack', { uid: 'hero:' + s, target }, `${side.name}: ataque com ${name} em ${typeof target === 'string' ? b.sides[foe].name : def(find(b, target)).name}.`);
   if (typeof target === 'string') damageHero(b, foe, a);
@@ -96,7 +99,7 @@ export function heroAttack(b, target) {
   // Quebra Tudo em Volta e efeitos da própria arma
   const volta = side.passives.reduce((n, p) => n + (PASSIVES[p].sweep || 0), 0);
   if (volta) damageMany(b, b.sides[foe].board.filter(c => c.uid !== target && c.hp > 0).map(c => c.uid), volta);
-  def(w).onStrike?.(ctx(b, s));
+  def(w).onStrike?.(ctx(b, s, { targets: [target] }));
   foeAttacked(b, s, 'hero:' + s, target);
   if (def(w).growth) { w.atk += def(w).growth; emit(b, 'weapon', { side: s }, `${name}: +${def(w).growth} de ataque.`); }
   if (side.weapon === w) wear(b, s);
@@ -139,13 +142,15 @@ export function weaponTurnStart(side) {
   side.offered = false; side.heroAttacks = 1;
   if (side.weapon) side.weapon.attacks = 1;
 }
-export function weaponTurnEnd(side) { side.weaponTemp = 0; side.stepped = false; }
+export function weaponTurnEnd(side) { side.weaponTemp = 0; side.stepped = side.noFace = false; }
 
 // Funções acrescentadas ao contexto "g" dos efeitos.
 export const weaponCtx = (b, s) => ({
   improve: up => improveWeapon(b, s, up),
   smoke: n => gainSmoke(b, s, n),
   spendSmoke: n => spendSmoke(b, s, n),
+  warranty: () => { const w = b.sides[s].weapon; if (w) { w.garantia = true; emit(b, 'weapon', { side: s }, `${def(w).name} está na garantia.`); } },
+  charge: n => { b.sides[s].charge += n; },
   extraHeroAttack: () => { const side = b.sides[s]; side.heroAttacks++; if (side.weapon) side.weapon.attacks++; },
   shadowStep: () => { b.sides[s].stepped = true; },
 });

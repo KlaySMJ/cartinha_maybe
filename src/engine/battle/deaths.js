@@ -24,6 +24,7 @@ export function resolveDeaths(b) {
     }
     for (const c of dead) {
       const s = c.home || c.owner, side = b.sides[s], eq = equips.get(c), grupo = def(c).tribe;
+      side.fallenIds.push(c.id);
       if (grupo) { side.fallen[grupo] = (side.fallen[grupo] || 0) + 1; side.graves.push(c.id); }
       if (!side.diedThisTurn) {
         side.diedThisTurn = true;
@@ -34,6 +35,8 @@ export function resolveDeaths(b) {
       def(c).onDeath?.(ctx(b, s, { self: c.uid, near: c.slot }));
       if (eq) def(eq).onDeath?.(ctx(b, s, { self: c.uid, near: c.slot, equip: eq }));
       for (const ally of [...side.board]) if (!dead.includes(ally)) def(ally).onAllyDeath?.(ctx(b, s, { self: ally.uid, near: c.slot }), c);
+      const rival = b.sides[other(s)];
+      for (const x of [...rival.board]) if (!dead.includes(x)) def(x).onFoeDeath?.(ctx(b, other(s), { self: x.uid }), c);
       if (side.field) def(side.field).onAllyDeath?.(ctx(b, s));
       for (const x of ['player', 'enemy']) for (const id of b.sides[x].passives) PASSIVES[id].onAnyDeath?.(ctx(b, x), c);
     }
