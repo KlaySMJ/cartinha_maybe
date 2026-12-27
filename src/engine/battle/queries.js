@@ -1,6 +1,6 @@
 // Perguntas sobre o estado. Nada aqui altera a luta.
 import { CARDS } from '../../data/cards/index.js';
-import { CLASSES } from '../../data/classes/index.js';
+import { poderDe } from '../../data/classes/index.js';
 import { PASSIVES } from '../../data/passives/index.js';
 import { SLOTS } from '../../data/config.js';
 import { ctx } from './effects.js';
@@ -66,6 +66,7 @@ export function validTargets(b, s, spec) {
 export function whyNotPlay(b, s, uid) {
   const side = b.sides[s], card = side.hand.find(c => c.uid === uid);
   if (b.phase !== 'main' || b.winner || b.active !== s) return 'Não é a sua vez.';
+  if (b.escolha) return 'Escolha uma carta primeiro.';
   if (!card) return 'A carta não está na mão.';
   const d = def(card);
   if (getCost(b, s, card) > side.mana) return 'Mana insuficiente.';
@@ -102,8 +103,9 @@ export function attackTargets(b, c) {
   return list;
 }
 export function whyNotPower(b) {
-  const p = b.sides.player, pw = CLASSES[b.cls].power;
+  const p = b.sides.player, pw = poderDe(b.cls, b.poder);
   if (b.active !== 'player' || b.winner || b.phase !== 'main') return 'Não é a sua vez.';
+  if (b.escolha) return 'Escolha uma carta primeiro.';
   if (p.power.progress < pw.req) return `Falta cumprir o requisito: ${p.power.progress}/${pw.req}.`;
   if (p.power.cooldown > 0) return `Em recarga: ${p.power.cooldown} turno(s).`;
   return pw.whyNot?.(ctx(b, 'player')) || '';

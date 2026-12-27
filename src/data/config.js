@@ -8,16 +8,23 @@ export const HAND_LIMIT = 7;
 export const MAX_MANA = 7;
 export const ENEMY_EXTRA_MANA = 1; // o inimigo compensa jogar em segundo: começa com 2 e chega a 7 um turno antes
 export const FATIGUE_LIMIT = 5;
-export const UNLOCK_ENEMY = 'silverpawn'; // vencer este inimigo libera o baralho novo da classe, com as recompensas novas
+export const UNLOCK_ENEMY = 'silverpawn'; // vencer este inimigo libera o segundo baralho da classe e o quinto tipo de carta. As recompensas novas dos tipos antigos valem desde a primeira run
 
 export const LAST_ROUND = 10; // a 10 tem só o Boss Provisório, até o definitivo ser escolhido
 export const MIN_DECK = 8;
 export const PASSIVE_ROUNDS = [1, 5]; // a primeira passiva vem logo depois da primeira vitória
 export const SPECIAL_ROUNDS = [3, 6, 9];
 export const BOSS_ROUNDS = [5]; // depois delas: passivas de boss na oferta
-export const SHOP_COINS = { 3: 2, 5: 3, 9: 4 }; // loja depois da rodada: moedas da visita.
+export const SHOP_COINS = { 3: 2, 5: 3, 9: 4 }; // loja depois da rodada: moedas que a guilda paga ao entrar. O que sobra fica na bolsa (run.moedas)
 export const SHOP_OPTIONS = 3; // quantas opções aparecem por visita, sorteadas das que existem em engine/run/shop.js
 export const SHOP_HP = 3; // vida máxima da Marmita
 export const PACK_SIZE = 3; // cartas por pacote, em todas as rodadas (era 2 a partir da 5; voltou a 3 com os inimigos de 30 de vida)
 
-export const DEBUG = true; // botão "Testar luta" no menu; troque para false na versão final
+export const QUADRO_ROUNDS = [2, 3, 4, 6, 7]; // Quadro de Missões: nestas rodadas aparecem dois chefes e o jogador escolhe um
+export const QUADRO_BONUS = 1; // moedas a mais no contrato mais difícil dos dois
+export const FREELA_FROM = 6; // Freela: a partir do pagamento desta rodada, um dos pacotes pode ser de outra classe
+export const FREELA_CHANCE = 0.5;
+
+// Ferramentas de teste (Testar luta, loja e cartas; inimigas no Compêndio). Desligadas no jogo normal.
+// Para usar sem mudar o código, abra index.html#teste.
+export const DEBUG = false;

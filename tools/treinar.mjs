@@ -8,6 +8,7 @@
 // Metade dos treinos usa o baralho novo da classe, e as recompensas novas entram em todos.
 import { readFileSync, writeFileSync } from 'node:fs';
 import { LAST_ROUND } from '../src/data/config.js';
+import { DESCOBERTAS } from '../src/data/cards/descobertas.js';
 import { CLASSES } from '../src/data/classes/index.js';
 import { ENEMIES } from '../src/data/enemies/index.js';
 import { createBattle, mulligan } from '../src/engine/battle/index.js';
@@ -30,7 +31,7 @@ function regressao(linhas, y, r = 30) {
 for (const cls of so ? [so] : Object.keys(CLASSES)) {
   const lutas = [];
   for (let i = 0; i < N; i++) {
-    const id = alvos[i % alvos.length], op = { baralho: i % 4 < 2 ? 'base' : 'novo', novas: true }, run = debugRun(700000 + i * 13, cls, id, false, 0, op), b = createBattle({ cls, deck: run.deck, enemyId: id, passives: run.passives, novas: true, seed: i * 31 + 7 });
+    const id = alvos[i % alvos.length], op = { baralho: i % 4 < 2 ? 'base' : 'novo', novas: true, descobertas: DESCOBERTAS }, run = debugRun(700000 + i * 13, cls, id, false, 0, op), b = createBattle({ cls, deck: run.deck, enemyId: id, passives: run.passives, novas: true, seed: i * 31 + 7 });
     mulligan(b, trocaInicial(b));
     while (!b.winner) b.active === 'player' ? turno(b, NIVEIS.rapido) : enemyTurn(b);
     lutas.push({ v: +(b.winner === 'player'), tem: [...run.deck.slice(CLASSES[cls].deck.length), ...run.passives] });

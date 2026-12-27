@@ -2,7 +2,7 @@
 import { PASSIVES } from '../../data/passives/index.js';
 import { HAND_LIMIT } from '../../data/config.js';
 import { resolveDeaths } from './deaths.js';
-import { countForPower, ctx, damageHero, damageMany, foeAttacked, soak } from './effects.js';
+import { ativa, countForPower, ctx, damageHero, damageMany, foeAttacked, soak } from './effects.js';
 import { emit } from './events.js';
 import { def, find, getAtk, hidden, other } from './queries.js';
 
@@ -43,6 +43,7 @@ function breakWeapon(b, s) {
   if (w.garantia && side.hand.length < HAND_LIMIT) { side.weapon = null; side.hand.push({ uid: w.uid, id: w.id }); emit(b, 'draw', { side: s, uid: w.uid }, `${name} voltou para a mão: estava na garantia.`); }
   dropWeapon(b, s);
   emit(b, 'weapon', { side: s }, `${name} quebrou.`);
+  def(w).onBroken?.(ctx(b, s));
   for (const p of b.sides[s].passives) PASSIVES[p].onBreak?.(ctx(b, s));
   for (const c of [...b.sides[s].board]) if (c.hp > 0 && !c.doomed) def(c).onBreak?.(ctx(b, s, { self: c.uid }));
 }
@@ -61,7 +62,7 @@ export function equipWeapon(b, s, id, uid = b.nextUid++) {
   dropWeapon(b, s);
   side.weapon = { uid, id, atk: d.atk, dur: d.dur, kw: [], attacks: side.heroAttacks };
   for (const p of side.passives) PASSIVES[p].onEquip?.(side.weapon, d, ctx(b, s));
-  emit(b, 'weapon', { side: s }, `${side.name}: arma equipada, ${d.name} ${side.weapon.atk}/${side.weapon.dur}.`);
+  emit(b, 'weapon', { side: s, equipou: id }, `${side.name}: arma equipada, ${d.name} ${side.weapon.atk}/${side.weapon.dur}.`);
 }
 // Melhora a arma. Sem arma, a passiva da classe pode fornecer uma (a Kunai), que já recebe a melhoria.
 export function improveWeapon(b, s, { atk = 0, dur = 0, kw = null, temp = 0 }) {
@@ -69,14 +70,14 @@ export function improveWeapon(b, s, { atk = 0, dur = 0, kw = null, temp = 0 }) {
   if (!side.weapon) {
     const spare = side.passives.map(p => PASSIVES[p].spareWeapon).find(Boolean);
     if (!spare) return;
-    equipWeapon(b, s, spare);
+    equipWeapon(b, s, spare); ativa(b, s, side.passives.find(p => PASSIVES[p].spareWeapon));
   }
   const w = side.weapon;
-  w.atk += atk; w.dur += dur; side.weaponTemp += temp;
+  w.atk += atk + (def(w).reforma || 0); w.dur += dur; side.weaponTemp += temp;
   if (kw && !w.kw.includes(kw)) w.kw.push(kw);
   countForPower(b, s, 'melhoria');
-  const parts = [atk + temp && `+${atk + temp} de ataque`, dur && `+${dur} de durabilidade`, kw].filter(Boolean);
-  emit(b, 'weapon', { side: s }, `${def(w).name} melhorou: ${parts.join(', ')}.`);
+  const mais = atk + temp + (def(w).reforma || 0), parts = [mais && `+${mais} de ataque`, dur && `+${dur} de durabilidade`, kw].filter(Boolean);
+  emit(b, 'weapon', { side: s, melhorou: true }, `${def(w).name} melhorou: ${parts.join(', ')}.`);
 }
 
 export function heroAttack(b, target) {
@@ -89,8 +90,9 @@ export function heroAttack(b, target) {
   if (typeof target === 'string') damageHero(b, foe, a);
   else {
     const calmo = !def(w).reach && !side.once.calmo && side.passives.some(p => PASSIVES[p].calmAttack);
-    if (calmo) side.once.calmo = true;
-    const t = find(b, target), back = calmo || def(w).reach ? 0 : getAtk(b, t), dado = soak(b, t, a), excess = dado - t.hp;
+    if (calmo) { side.once.calmo = true; ativa(b, s, side.passives.find(p => PASSIVES[p].calmAttack)); }
+    else if (!def(w).reach && getAtk(b, find(b, target)) > 0) for (const p of side.passives) if (PASSIVES[p].softAttack) ativa(b, s, p);
+    const t = find(b, target), back = calmo || def(w).reach ? 0 : Math.max(0, getAtk(b, t) - side.passives.reduce((n, p) => n + (PASSIVES[p].softAttack || 0), 0)), dado = soak(b, t, a), excess = dado - t.hp;
     t.hp -= dado; if (dado > 0) t.hurt = true;
     if (dado) emit(b, 'damage', { hits: [{ target, n: dado }] });
     damageHero(b, s, back);
@@ -122,17 +124,18 @@ export function gainSmoke(b, s, n) {
   if (real <= 0) return;
   side.smoke += real;
   emit(b, 'smoke', { side: s, n: real }, `${side.name}: +${real} de Fumaça (${side.smoke}/${MAX_SMOKE}).`);
+  for (const c of [...side.board]) if (c.hp > 0 && !c.doomed) def(c).onSmoke?.(ctx(b, s, { self: c.uid }));
 }
-export function spendSmoke(b, s, n, text = `${b.sides[s].name}: ${n} de Fumaça usada.`) {
+export function spendSmoke(b, s, n, text = `${b.sides[s].name}: ${n} de Fumaça usada.`, anulou = false) {
   const side = b.sides[s], real = Math.min(n, side.smoke);
   if (real <= 0) return 0;
   side.smoke -= real;
-  emit(b, 'smoke', { side: s, n: -real }, text);
+  emit(b, 'smoke', { side: s, n: -real, anulou }, text);
   return real;
 }
 // Devolve true se uma carga de Fumaça anulou o dano por completo.
 export function smokeBlocks(b, s) {
-  if (!spendSmoke(b, s, 1, `${b.sides[s].name}: a Fumaça anulou o dano.`)) return false;
+  if (!spendSmoke(b, s, 1, `${b.sides[s].name}: a Fumaça anulou o dano.`, true)) return false;
   for (const p of b.sides[s].passives) PASSIVES[p].onSmokeBlock?.(ctx(b, s));
   return true;
 }
@@ -153,4 +156,7 @@ export const weaponCtx = (b, s) => ({
   charge: n => { b.sides[s].charge += n; },
   extraHeroAttack: () => { const side = b.sides[s]; side.heroAttacks++; if (side.weapon) side.weapon.attacks++; },
   shadowStep: () => { b.sides[s].stepped = true; },
+  weaponAtk: () => getWeaponAtk(b, s),
+  // Troca de Mão: só os números da própria arma; bônus de campo e do turno ficam por cima
+  swapWeapon: () => { const w = b.sides[s].weapon; if (!w) return; [w.atk, w.dur] = [w.dur, Math.max(1, w.atk)]; emit(b, 'weapon', { side: s }, `${def(w).name} trocou: ${w.atk}/${w.dur}.`); },
 });

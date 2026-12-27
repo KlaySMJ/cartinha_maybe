@@ -55,7 +55,7 @@ A primeira versão, recusada por ser forte demais, tinha os mesmos nomes com efe
 
 ## Feito: loja
 
-Refeita em 25/12: 3 moedas e 3 opções sorteadas entre 7, cada uma usável uma vez. Tabela na seção 1.11 de `docs/regras.md`. Em 26/12 K aprovou mais duas: depois da rodada 3, com 2 moedas, e depois da rodada 9, com 4. A da 9 entrou na run em 26/12, com a carta especial antes dela; depois da loja vem a rodada 10.
+**Desde 27/12 as moedas que sobram ficam na bolsa e três preços subiram; vale a seção 1.11 de `docs/regras.md`.** Histórico: refeita em 25/12: 3 moedas e 3 opções sorteadas entre 7, cada uma usável uma vez. Tabela na seção 1.11 de `docs/regras.md`. Em 26/12 K aprovou mais duas: depois da rodada 3, com 2 moedas, e depois da rodada 9, com 4. A da 9 entrou na run em 26/12, com a carta especial antes dela; depois da loja vem a rodada 10.
 
 ## Feito: rodada 6
 
@@ -97,6 +97,24 @@ Nenhuma foi aprovada. São anteriores à receita atual dos inimigos (ver `docs/m
 | 8, para depois | Samurai em Negação (20 de vida). Proposta feita, falta a resposta do dono | Um Golpe Só: a cada 2 turnos, 4 de dano à sua criatura com mais ataque, e a sobra vai em você. Foi Só um Arranhão: na primeira vez que chega a 0, volta com 8 de vida e ataca. |
 
 A Capivara Suprema (se você não atacar, ela também não ataca) ficou de reserva.
+
+## Feito: sistemas da guilda, conquistas progressivas e Descoberta (27/12)
+
+K aprovou, da análise de design: Quadro de Missões, Bolsa de Moedas, Poderes Heroicos Alternativos, Freela, Ficha da Guilda, Desbloqueio sem vantagem, Notas de Rodapé (com o nome **Características da Guilda** e notas de F a SSS), Serviço do Dia, Funcionário do Mês e Balcão Personalizado. Pediu também conquistas de estatística, com patamares, e a Descoberta ampliada. Regras em `docs/regras.md`, seções 1.9, 1.11, 7 e 8.
+
+Simulador rápido, runs completas (200 por linha; 150 nas de baixo; margem de uns 7 pontos):
+
+| Runs vencidas | Caçador | Shinobi | Hacker |
+|---|---|---|---|
+| Antes, baralho original (150) | 30% | 51% | 9% |
+| Agora, baralho original | 38% | 59% | 6% |
+| Com as descobertas liberadas | 29% | 55% | 8% |
+| Segundo baralho, com descobertas | 38% | 37% | 47% |
+| Primeiro poder alternativo | Entrevista 36% | Troca de Mão 42% | Desfazer 34% |
+| Segundo poder alternativo | Promoção 37% | Tempero 46% | Botnet 7% |
+
+- **Leitura:** as descobertas ampliam as opções sem deixar ninguém mais forte. O Desfazer é o melhor caminho para o Hacker inicial. Os dois poderes novos do Shinobi são mais fracos que o Passo das Sombras no baralho original.
+- **Preços da loja:** ver a seção 1.11. A run rende de 9 a 16 moedas, conforme o risco.
 
 ## Feito: rodada 10 provisória e tela de conclusão (26/12)
 

@@ -4,11 +4,13 @@
 //   3. Executa a melhor. Se algo aleatório sair diferente do previsto, planeja de novo.
 import { readFileSync } from 'node:fs';
 import { CARDS } from '../src/data/cards/index.js';
-import { CLASSES } from '../src/data/classes/index.js';
+import { poderDe } from '../src/data/classes/index.js';
 import { act, attackTargets, canAttack, canHeroAttack, canOffer, find, getAtk, getWeaponAtk, hasKw, heroAttackTargets, openSlots, validTargets, whyNotPlay, whyNotPower } from '../src/engine/battle/index.js';
 import { enemyTurn, value } from '../src/engine/ai/index.js';
 import { shuffle } from '../src/engine/rng.js';
+import { chooseMission, leaveShop, quadroDe, takePack, takePassive, takeSpecial, winBattle } from '../src/engine/run/index.js';
 import { useShop, whyNotShop } from '../src/engine/run/shop.js';
+import { chance } from '../src/data/contratos.js';
 
 export const NIVEIS = { rapido: { feixe: 6, finais: 4, respostas: 2, horizonte: 1 }, normal: { feixe: 12, finais: 8, respostas: 4, horizonte: 1 }, forte: { feixe: 24, finais: 14, respostas: 8, horizonte: 3 } };
 
@@ -18,6 +20,7 @@ const media = l => l.reduce((a, n) => a + n, 0) / l.length;
 
 export function acoes(b) {
   const p = b.sides.player, out = [], vistas = new Set();
+  if (b.escolha) return b.escolha.cartas.filter(c => CARDS[c.id].type === 'criatura').map(c => ({ t: 'choose', uid: c.uid })); // Entrevista em Grupo
   for (const c of p.hand) {
     const igual = c.id + (c.cap ? '*' : '') + (c.menos || '');
     if (vistas.has(igual) || whyNotPlay(b, 'player', c.uid)) continue;
@@ -71,13 +74,13 @@ export function nota(b) {
   for (const [s, v] of [[p, -w.vida], [e, w.vida]]) for (const c of s.board) if (c.poison) n += v * Math.min(c.hp, c.poison * (c.poison + 1) / 2) * .8; // Veneno: dano que ainda vai cair
   n += p.charge * w.arma; // golpe carregado
   if (e.barrel) n -= (2 * w.chefe + 4 * w.vida) * (.5 + e.barrel / 12); // barril da Cobra: quebrar evita o bote e pode feri-la
-  if (p.power) n += (p.power.progress / CLASSES[b.cls].power.req - p.power.cooldown * .2) * w.poder;
+  if (p.power) n += (p.power.progress / poderDe(b.cls, b.poder).req - p.power.cooldown * .2) * w.poder;
   return n;
 }
 
-const chave = b => { const lado = s => [s.hp, s.barrel, s.mana, s.smoke, s.discount, s.spellsPlayed, s.fatigue, s.hand.map(c => c.id + (c.cap ? '*' : '') + (c.menos || '')).sort().join(), s.board.map(c => [c.id, c.atk, c.hp, c.tempAtk, c.attacks, c.sick, c.stone, c.block, c.mute, c.poison, c.wait, c.equip?.id].join()).sort().join('|'), s.weapon && [s.weapon.id, s.weapon.atk, s.weapon.dur, s.weapon.attacks, s.weapon.garantia].join(), s.field?.id, s.power?.cooldown, s.copyNext, s.offered, s.stepped, s.noFace, JSON.stringify([s.once, s.turn, s.glare, s.stress, s.heroStone, s.shield, s.spellNull, s.nextHp, s.nextOf, s.hex, s.manaDebt, s.pawBonus, s.pawKill, s.arrows, s.agenda, s.charge, s.caught, s.fallenIds.length])].join(';'); return lado(b.sides.player) + '#' + lado(b.sides.enemy) + b.winner; };
+const chave = b => { const lado = s => [s.hp, s.barrel, s.mana, s.smoke, s.discount, s.spellsPlayed, s.fatigue, s.hand.map(c => c.id + (c.cap ? '*' : '') + (c.menos || '')).sort().join(), s.board.map(c => [c.id, c.atk, c.hp, c.tempAtk, c.attacks, c.sick, c.stone, c.block, c.mute, c.poison, c.wait, c.equip?.id].join()).sort().join('|'), s.weapon && [s.weapon.id, s.weapon.atk, s.weapon.dur, s.weapon.attacks, s.weapon.garantia].join(), s.field?.id, s.power?.cooldown, s.copyNext, s.offered, s.stepped, s.noFace, JSON.stringify([s.once, s.turn, s.glare, s.stress, s.heroStone, s.shield, s.spellNull, s.nextHp, s.nextOf, s.hex, s.manaDebt, s.pawBonus, s.pawKill, s.arrows, s.agenda, s.charge, s.caught, s.fallenIds.length, s.ativou, s.turn.mortes])].join(';'); return lado(b.sides.player) + '#' + lado(b.sides.enemy) + b.winner; };
 
-const mesas = b => ['player', 'enemy'].map(s => b.sides[s].board.map(c => c.uid + ':' + c.id + c.hp).join()).join('/') + '~' + b.sides.player.hand.map(c => c.uid + c.id).join(); // para conferir se saiu como previsto
+const mesas = b => ['player', 'enemy'].map(s => b.sides[s].board.map(c => c.uid + ':' + c.id + c.hp).join()).join('/') + '~' + b.sides.player.hand.map(c => c.uid + c.id).join() + (b.escolha ? '?' + b.escolha.cartas.map(c => c.uid) : ''); // para conferir se saiu como previsto
 
 let semente = 1;
 // Troca o que o jogador não pode saber: ordem dos baralhos, mão do inimigo e sorte futura.
@@ -168,3 +171,19 @@ export function fazCompras(run, modo) {
   for (const id of ordem) if (!whyNotShop(run, id)) useShop(run, id, como[id]());
 }
 export const trocaInicial = (b, modo) => b.sides.player.hand.filter(c => (modo?.estilo.sorte ? sorte() < .3 : CARDS[c.id].cost > 2 || CARDS[c.id].tribute)).map(c => c.uid);
+
+// Quadro de Missões: escolhe o chefe mais fácil para a classe. O agressivo prefere o que paga mais; quem joga ao acaso, tanto faz.
+export function escolheMissao(run, modo) {
+  if (modo?.estilo.sorte) return qualquer([0, 1]);
+  const q = quadroDe(run), dura = modo?.estilo === ESTILOS.agressivo ? -1 : 1;
+  return melhor(q.map(m => dura * chance(m.id, run.cls, run.caracteristicas)));
+}
+// Depois de uma luta: recebe tudo o que a rodada paga e escolhe a próxima missão. Devolve com a run em "missao" ou "vitoria".
+export function passaRodada(run, modo) {
+  winBattle(run, {});
+  if (run.stage === 'pacote') takePack(run, escolhePacote(run, modo));
+  if (run.stage === 'passiva') takePassive(run, escolheUm(run, modo));
+  if (run.stage === 'especial') takeSpecial(run, escolheUm(run, modo));
+  if (run.stage === 'loja') { fazCompras(run, modo); leaveShop(run); }
+  if (run.stage === 'quadro') chooseMission(run, escolheMissao(run, modo));
+}

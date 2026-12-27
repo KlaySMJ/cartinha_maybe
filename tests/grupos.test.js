@@ -50,7 +50,7 @@ test('Colecionadora, Malabarista, Caixa de Kunais e Cinto Cheio', () => {
 });
 test('Meditação Guiada: só o primeiro ataque do herói sai sem troco', () => {
   const x = setup('shinobi', { foes: ['orc'], weapon: 'martelo', passives: ['meditacao'] }); x.f[0].hp = 30; const hp = x.p.hp;
-  B.heroAttack(x.b, x.f[0].uid); assert.equal(x.p.hp, hp); x.p.weapon.attacks = 1; x.p.heroAttacks = 1; B.heroAttack(x.b, x.f[0].uid); assert.equal(x.p.hp, hp - 6);
+  B.heroAttack(x.b, x.f[0].uid); assert.equal(x.p.hp, hp); x.p.weapon.attacks = 1; x.p.heroAttacks = 1; B.heroAttack(x.b, x.f[0].uid); assert.equal(x.p.hp, hp - 5); // 6 do Orc, menos 1 da passiva da classe
 });
 test('Equipados: Colecionador, Panela, Asa, Anão, Armadura e Achados', () => {
   let x = setup('cacador', { hand: ['panela', 'asa'], mine: ['colecionador'], foes: ['orc'], passives: ['boasvindas'] }), c = x.m[0];

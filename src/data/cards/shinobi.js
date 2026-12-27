@@ -15,7 +15,7 @@ export const shinobi = {
   sapo_burocrata: criatura('Sapo Burocrata', '🐸', 3, 3, 5, { arch: 'forja', weaponBonus: 1, text: 'Em campo: sua arma tem +1 de ataque. Oferenda: +1 de ataque e Atropelar.', fine: 'Invocação sujeita a análise em até 5 dias úteis.', offer: { text: '+1 de ataque e Atropelar', use: g => g.improve({ atk: 1, kw: 'Atropelar' }) } }),
   espada_usada: arma('Espada de Segunda Mão', '⚔️', 2, 3, 2, { arch: 'forja', fine: 'Único dono. Ele não vai reclamar.' }),
   katana: arma('Katana da Família', '🗡️', 3, 4, 2, { arch: 'forja', fine: 'Passada de pai para filho, com 12 parcelas em aberto.' }),
-  bomba_fumaca: magia('Bomba de Fumaça', '💣', 1, 'Ganhe 1 Fumaça. Sua arma recebe +1 de ataque.', { arch: 'sombras', fine: 'Não usar perto do detector de incêndio.', play: g => { g.smoke(1); g.improve({ atk: 1 }); } }),
+  bomba_fumaca: magia('Bomba de Fumaça', '💣', 1, 'Ganhe 1 Fumaça. Sua arma recebe +1 de ataque e +1 de durabilidade.', { arch: 'sombras', fine: 'Não usar perto do detector de incêndio.', play: g => { g.smoke(1); g.improve({ atk: 1, dur: 1 }); } }),
   shuriken: magia('Shuriken', '✴️', 1, 'Cause 3 de dano a uma criatura.', { target: ['criatura'], fine: 'Não é um pião. Já perguntaram.', play: g => g.damage(g.targets[0], 3) }),
 
   // Golpe Único

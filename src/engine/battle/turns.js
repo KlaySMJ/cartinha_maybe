@@ -41,6 +41,7 @@ export function startTurn(b, s) {
 export function endTurn(b) {
   if (b.phase !== 'main' || b.winner) return;
   const s = b.active, side = b.sides[s];
+  if (b.escolha) { side.deck.push(...b.escolha.cartas); b.escolha = null; } // encerrou sem escolher
   side.spellDiscount = 0; side.copyNext = false; if (side.turn.desconto) side.discount = 0; // Resumo do Resumo: só vale no turno
   for (const x of ['player', 'enemy']) for (const c of b.sides[x].board) { c.tempAtk = 0; c.tempKw = []; c.noHero = false; if (x === s && c.stone && !--c.stone) c.sono = ''; }
   if (side.heroStone) side.heroStone--;

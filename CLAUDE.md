@@ -2,7 +2,7 @@
 
 @AGENTS.md
 
-Siga as instruções de `AGENTS.md` antes de qualquer tarefa. Este arquivo guarda o estado do projeto. Atualizado em 25/12/2026.
+Siga as instruções de `AGENTS.md` antes de qualquer tarefa. Este arquivo guarda o estado do projeto. Atualizado em 27/12/2026.
 
 ## O projeto
 
@@ -64,7 +64,7 @@ O chão de tábuas com faixas parecia uma esteira parada. K escolheu trocar por 
 - **Tela, a pedido de K:** a escolha do baralho vem depois da classe (`TELA.baralhos`). As duas opções aparecem e clicar em uma lista as cartas. O trancado pode ser visto, mas não escolhido.
 - **Código:** cartas em `src/data/cards/novos.js`, desenhos em `characters/novos.js`, testes em `tests/novos.test.js`. `CLASSES[cls].novo` guarda o baralho e o tipo. Nas cartas, `inicial` nunca sai em pacote ou loja e `novo` só sai com `run.novas`. O desbloqueio fica no navegador (`liberado` e `libera`, em `storage.js`; inimigo em `UNLOCK_ENEMY`).
 - **Efeitos novos:** `g.capture`, `trap` (Caixote), `card.cap` e `c.cap` (carta capturada, custa 1 a mais), `g.poison` e `c.poison`, `g.mute` agora também em carta do jogador, `g.charge`, `g.warranty`, `side.fallenIds`. Alvos novos: `captura2`, `captura4` e `envenenada`.
-- **Para testar, só com `DEBUG`:** menu, **Testar cartas novas (C)**: escolhe até 6 cartas, que já começam na mão com 7 de mana (`run.debug.mao`). Na tela de baralho, o trancado tem o botão Liberar (teste). Em Testar luta (D) também dá para trocar o baralho e liberar ou trancar todos.
+- **Para testar** (`index.html#teste`): menu, **Testar cartas novas (C)**: escolhe até 6 cartas, que já começam na mão com 7 de mana (`run.debug.mao`). Na tela de baralho, o trancado tem o botão Liberar (teste). Em Testar luta (D) também dá para trocar o baralho e liberar ou trancar todos.
 - **Artefato:** o jogo também está publicado para K em claude.ai, artefato "Guild for Hire" (só ele vê). Para atualizar, publicar `index.html` e o `dist` por cima.
 - **Medição (runs até a rodada 9, antes de juntar o boss provisório da 10; 120 a 150 runs, simulador treinado de novo; margem de uns 8 pontos):** Caçador novo 56% e original 35% (**o novo está forte demais**), Shinobi 28% e 27%, Hacker 20% e 18% a 23%. As runs do original estão abaixo dos 43% a 50% anotados mais abaixo, que são de antes: mesmo com o treino antigo, o Hacker original deu 31%. O treino é anterior aos últimos ajustes dos baralhos do Caçador e do Hacker.
 - **Falta:** vozes próprias (hoje são emprestadas) e as cartas novas no brief de imagens.
@@ -79,6 +79,7 @@ O chão de tábuas com faixas parecia uma esteira parada. K escolheu trocar por 
 - **Regra de K:** 7 opções no total, só 3 aparecem por visita, sorteadas, e cada uma só pode ser usada uma vez. Preços e efeitos em `docs/regras.md`, seção 1.11.
 - **Código:** `src/engine/run/shop.js` (regras), `TELA.loja` e `usaLoja` em `main.js`, desenhos em `src/ui/art/characters/loja.js`. Quem atende é uma funcionária com o uniforme da guilda; K não quis o mímico.
 - **Escolha nossa, para K avaliar:** sempre vem pelo menos uma opção de 1 moeda.
+- **Desde 27/12 as moedas ficam na bolsa e três preços subiram** (seção "Sistemas da guilda").
 - **Quando aparece, regra de K (26/12):** depois da rodada 3 com 2 moedas, da 5 com 3 e da **9 com 4**. Tudo em `SHOP_COINS`, em `src/data/config.js`.
 - **Loja da rodada 9, a pedido de K (26/12):** já aparece na run. Vencer a 9 dá pacote, carta especial (`SPECIAL_ROUNDS` agora inclui a 9) e loja e segue para a rodada 10. A última rodada só paga recompensas se tiver loja em `SHOP_COINS`; por isso a 10 encerra direto.
 - **Medição da loja da rodada 3 (400 runs por classe, antes e depois):** Caçador 33% e 29%, Shinobi 38% e 37%, Hacker 32% e 32%. Dentro da margem de erro. O jogador simulado nunca usa Trocar passiva.
@@ -193,6 +194,7 @@ Pedido de K: medir várias formas de jogar, para dar buffs e nerfs sem depender 
 - **Testes do Shinobi (100 runs, original/novo, antes das mudanças abaixo):** hoje 9%/10%. Rodízio a 2, Marinada a 3 e Vapor com +1 de durabilidade: 8%/13%. Com isso, toda Oferenda dando +1 de durabilidade: 19%/27%; toda Oferenda comprando 1 carta: 41%/38%. Desses, K aplicou só a Oferenda (abaixo); o Veneno fica como está por enquanto.
 - **Oferenda compra 1 carta, a pedido de K (26/12):** regra geral da palavra-chave, em `deaths.js`, para compensar a criatura perdida. Vale também por tributo. O texto das cartas não repete a regra. A Raposa de Recados não tem compra própria: só a geral. Medição (100 runs): original 10% → 40%, novo 14% → 35%.
 - **Aplicado no Shinobi, a pedido de K (26/12):** Discípulo Empolgado: a Oferenda dá +2 de ataque e +1 de durabilidade (era +3 de ataque). Dragão de Origami: também dá +1 de durabilidade. Carta nova na Forja: arma de custo 2, 1/3, com a qual o herói não sofre dano ao atacar criaturas (`reach`, em `weapons.js`). Escolhas nossas, a confirmar: o nome Espada Comprida Demais (`espada_longa`), a frase e o desenho. Medição curta (100 runs): original 9% → 10%, novo 10% → 14%, dentro da margem.
+- **Reforço do Shinobi, a pedido de K (27/12):** a passiva Sempre Tem uma Kunai também faz o herói sofrer 1 de dano a menos ao atacar criaturas com arma (`softAttack`), e a Bomba de Fumaça dá também +1 de durabilidade. Runs completas em 200, original/novo: Shinobi 39%/40% → 53%/50%. Para comparar: Caçador 42%/54%, Hacker 57% (100)/50%. Testados e **não aplicados**: Oferenda que cura 1 (40%/52%), Passo das Sombras com recarga 2 (44%/46%), Clone Malfeito 3/3 (36%/43%), Rodízio 2 com Marinada 3 e +1 de durabilidade no Vapor e na Bomba (37%/38%). O mais fraco agora é o Caçador original.
 
 ## Primeira passiva depois da rodada 1 (26/12)
 
@@ -220,12 +222,53 @@ Pedido de K: saber de que classe é cada carta. Um selo redondo com o símbolo d
 - **Palco do Silverpawn, a pedido de K (26/12):** o prompt parte do cenário atual do jogo e só melhora o acabamento. Referência: `docs/redesign/arte-original/palco_original.png`.
 - **Silverpawn (26/12):** mesmo caso: o prompt parte do desenho atual do jogo. Referência: `docs/redesign/arte-original/silverpawn_original.png`.
 - **Artes de K no jogo (26/12):** Caçador novo, Shinobi (a versão sem biombo), Hacker, atendente da loja e Entregadora Fantasma. Heróis em `HER` e criaturas de corpo inteiro em `NOVAS`, os dois em `main.js`. Para pôr outra criatura: salvar o `.webp` em `src/ui/arte`, importar e acrescentar em `NOVAS`; ela sai do pedestal sozinha. Originais em `docs/redesign/arte-original`.
+- **Tela inicial, a pedido de K (27/12):** prompt 080 refeito a partir do fundo atual, com lampiões, quadro de avisos e um balcão à direita, para o Orc ficar atrás dele. A imagem vem sem personagens, título e botões. Referência: `docs/redesign/arte-original/tela_inicial_fundo_atual.png`.
+- **Tela inicial (27/12), a pedido de K:** fundo novo `src/ui/arte/tela_menu.webp`, só no menu. O balcão foi baixado 80 px em relação ao original (`docs/redesign/arte-original/tela_menu_base.png`) para a personagem caber atrás dele. A luz, o brasão, os objetos do balcão e o baú são SVG em `src/ui/menu.js`. Botões e título não mudaram, por regra dele. Quem atende é a atendente da loja, a pedido dele, no lugar do Orc: `menu_atendente.webp` é um corte da cintura para cima, só para o menu.
+- **Tela inicial em telas largas (27/12):** `tela_menu.webp` agora tem 3840×1520 e passa do quadro do jogo: parede, piso e balcão continuam 960 px para cada lado e há uma viga no teto para telas mais quadradas. O quadro de 1920×1080 começa em x 960, y 260. Quem trocar a arte precisa manter essa sobra.
 - **Falta no brief:** as 18 cartas dos grupos Arremesso, Equipados e Nuvem, as 12 passivas novas, as 64 cartas dos baralhos novos e a Espada Comprida Demais.
 - Carta, chefe, passiva ou cenário novo também precisa entrar no brief.
+
+## Conquistas (27/12)
+
+Pedido de K: implantar só as conquistas da análise de design. Nenhuma regra de luta mudou.
+
+- **Desde 27/12 são 92, contando os patamares.** As desta seção são as 34 avulsas.
+- **São 34, em 7 categorias:** tabela na seção 7 de `docs/regras.md`. Botão **Conquistas** no menu. Ao cumprir uma, aparece um aviso no topo da tela.
+- **Prêmios, só visuais:** título e moldura (placa do herói), verso (baralho) e sineta (cor). Um de cada tipo em uso, com o botão Usar.
+- **Código:** lista em `src/data/conquistas.js`; contagem em `src/engine/conquistas.js`, que só lê os eventos da luta; tela, aviso e prêmios em `src/ui/conquistas.js`; testes em `tests/conquistas.test.js`. Fica salvo no navegador (`guild-for-hire.conquistas`). `run.marcas` guarda se a run usou o poder heroico ou gastou moedas.
+- **Conquista nova:** uma linha em `CONQUISTAS`. Se ela precisa contar algo novo, some em `olha`.
+- **Fora por enquanto:** as 7 que dependem de sistemas que não existem (Rodapé do Rodapé, Sem Pendências, Todos os Carimbos, Doutor em Tudo, Inquilinos Satisfeitos, Li e Aceito, Fiado Só Amanhã).
+- **Escolhas nossas, a confirmar:** nomes, frases, cores e desenhos; os prêmios de Contrato Cumprido (título Veterano da Casa), Quadro Completo (verso Folha de Pagamento) e Parede de Retratos (título Cobrador Oficial), que na análise eram modos e telas que não existem.
+- **Para testar** (`index.html#teste`): Mostrar todas (teste), na tela Conquistas. Lutas de teste não contam.
+
+## Saída da luta (27/12)
+
+Correção pedida por K: sair e continuar recomeçava a luta com a mesma sorte, e dava para desfazer uma derrota. Agora a luta é salva a cada jogada e volta do mesmo ponto; **Continuar** abre direto nela.
+
+- **Código:** `salvaLuta`, `carregaLuta` e `apagaLuta`, em `storage.js` (`guild-for-hire.luta`); `guarda`, em `main.js`, salva depois de cada ação e **antes** da animação. A conta das conquistas vai junto.
+- **O estado da luta precisa continuar sendo só dados** (sem função, `Map` ou `Set`), para poder ser salvo. `tests/salvamento.test.js` confere isso.
+- Antes da troca inicial nada é salvo: a mesma mão aparece de novo. Lutas de teste não são salvas. Se uma carta da luta salva saiu do jogo, a luta recomeça.
+
+## Sistemas da guilda (27/12)
+
+Pedido de K: implantar dez propostas da análise de design (documento "Guild for Hire: análise de design e roadmap", em claude.ai), conquistas de estatística e a Descoberta ampliada. Regras em `docs/regras.md` (1.9, 1.11, "Cartas de Descoberta", 7 e 8). Mapa do código em `docs/memoria.md`. Medições em `docs/plano.md`. Ideias não aprovadas em `docs/sugestoes.md`.
+
+- **DEBUG desligado.** `index.html#teste` traz as ferramentas de volta sem mudar o código.
+- **Ajustes:** botão no topo, com música, efeitos e velocidade das animações. Toda animação passa pelo `Element.prototype.animate` trocado em `ajustes.js`; esperas usam `esp`.
+- **Notas de F a SSS:** a nota de cada missão sai de `src/data/vitorias.js`. Depois de mudar carta ou inimigo, rode `npm run classificar`.
+- **Características da Guilda:** nome de K para as Notas de Rodapé. Duas regras são substitutas nossas, porque Letras Miúdas e Fiado não existem: Corte de Pessoal (A+) e Juros sobre Juros (SSS).
+- **Descoberta:** no jogo não havia nada com esse nome; entendemos como a oferta de carta especial. São 21 cartas liberadas por condição, e a oferta pesa tipo do baralho, passivas e o que já foi liberado.
+- **Poderes:** Entrevista em Grupo, Troca de Mão e Desfazer são da análise; Promoção Relâmpago, Tempero da Casa e Botnet são nossos. A Troca de Mão ganhou +1/+1, porque a versão pura vencia 19% das runs.
+- **Preços:** Marmita 2 (era 1), Xerox 3 (era 2), Debaixo do balcão 4 (era 3).
+- **Neutras continuam 10.** Nenhuma carta antiga mudou.
+- **Hacker inicial segue fraco** (6% no simulador rápido): o que o fortalece é o Ao Vivo, que continua trancado até o Silverpawn. Falta K decidir.
+- **Escolhas nossas, a confirmar:** nomes, frases, números, condições e desenhos de tudo que é novo; 50% de chance do Freela; moedas por nota; textos das telas.
+- **Falta:** vozes das criaturas novas (hoje tocam o carimbo) e, no brief de imagens, as 21 descobertas e os 6 ícones de poder.
+- **Testes:** `tests/guilda.test.js` e `tests/descobertas.test.js`. Uma run completa e um Serviço do Dia foram jogados no navegador, com a página recarregada a cada luta.
 
 ## Depois
 
 - Escolher o boss definitivo da rodada 10, no lugar do provisório.
-- Escolher os 3 inimigos da rodada 8 (ideias em andamento, nada aprovado).
+- Terceiro inimigo das rodadas 8 e 9.
 - Gerar o Lote 1 de imagens (`docs/redesign/GUILD_FOR_HIRE_GPT_ASSET_BRIEF.md`), usando as 4 artes do Lote 0 como referência.
 - K ainda não disse se a esteira que pediu era mesmo a das rodadas.

@@ -108,6 +108,8 @@ const USOS = {
   reprise: x => x.se(x.side.board.length <= 1), atalho: x => x.um(x.pronto),
   wasabi: x => x.um(x.foes.find(c => !c.poison)?.uid), molho_vencido: x => x.um(x.foes.find(c => !c.poison)?.uid), vapor: x => x.se(true), intoxicacao: x => x.um(x.foes.find(c => c.poison)?.uid), rodizio: x => x.se(x.foes.length > 0), esteira_sushi: x => x.se(!x.side.field), alibi: x => x.se(x.compra), disco_praia: x => x.um(x.mata(1)),
   boa_noite: x => x.se(x.side.hand.length <= 6), doacao: x => x.se(x.side.hand.length <= 5), clipe: x => x.se(x.side.hand.length <= 6), reacao: x => x.se(true), enquete: x => x.se(true), doze_horas: x => x.se(!x.side.field), raid: x => x.se(x.side.board.length <= 1), cookies: x => [x.mata(x.side.spellsPlayed + 1) ?? x.hero], restaurar: x => x.se(x.compra), acesso_remoto: x => x.um([...x.foes].sort((p, q) => getAtk(x.b, q) - getAtk(x.b, p)).find(c => getAtk(x.b, c) > 0)?.uid),
+  // Descobertas
+  caminhao_zoo: x => x.se(!x.side.field), nuvem_particular: x => x.se(!x.side.field), plano_carreira: x => x.um(x.pronto ?? x.side.board[0]?.uid), ultimo_capitulo: x => x.se(true), encaminhado: x => x.se(true), relatorio_erros: x => x.se(true),
   cheat: x => x.se(x.side.hand.some(c => { const n = getCost(x.b, x.s, c); return n > x.side.mana && n <= x.side.mana + 3; })),
 };
 function feiticoAction(b, s, playable) {

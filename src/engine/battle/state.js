@@ -3,9 +3,9 @@ import { CARDS } from '../../data/cards/index.js';
 import { CLASSES } from '../../data/classes/index.js';
 import { ENEMIES } from '../../data/enemies/index.js';
 import { PASSIVES } from '../../data/passives/index.js';
-import { ENEMY_EXTRA_MANA, playerHp, START_HAND } from '../../data/config.js';
+import { ENEMY_EXTRA_MANA, LAST_ROUND, playerHp, START_HAND } from '../../data/config.js';
 import { shuffle } from '../rng.js';
-import { ctx } from './effects.js';
+import { ctx, summon } from './effects.js';
 import { startTurn } from './turns.js';
 import { weaponState } from './weapons.js';
 
@@ -17,18 +17,24 @@ function makeSide(b, id, name, baseHp, ids, passives) {
     id, name, hp, maxHp: hp, mana: 0, maxMana: 0, turns: 0, fatigue: 0,
     hand: deck.splice(0, START_HAND + sum('extraCards')), deck, board: [], discard: [], field: null, passives: [...passives],
     discount: 0, spellDiscount: 0, copyNext: false, immune: false, encore: false, once: {}, turn: {}, glare: false, stress: 0, heroStone: 0, guardUsed: false, nextBuff: null, reserved: null, diedThisTurn: false,
-    cardsPlayed: 0, creaturesPlayed: 0, spellsPlayed: 0, lastDead: null, returning: [], manaDebt: 0, fallen: {}, graves: [], tally: 0, hex: 0, fallenIds: [], caught: null, charge: 0, pawBonus: 0, pawKill: false, nextHp: 0, nextOf: {}, agenda: [], shield: 0, spellNull: 0, arrows: 0, scripts: 0, mines: 0, lastSpell: null, barrel: 0, item: null, lastHurt: false, power: null,
+    cardsPlayed: 0, creaturesPlayed: 0, spellsPlayed: 0, lastDead: null, returning: [], manaDebt: 0, fallen: {}, graves: [], tally: 0, hex: 0, fallenIds: [], caught: null, charge: 0, pawBonus: 0, pawKill: false, nextHp: 0, nextOf: {}, agenda: [], shield: 0, spellNull: 0, arrows: 0, scripts: 0, mines: 0, lastSpell: null, barrel: 0, item: null, lastHurt: false, power: null, ativou: {}, tresFas: false,
     ...weaponState(),
   };
 }
 
-export function createBattle({ deck, enemyId, passives = [], cls = 'cacador', seed = 1, bonusHp = 0, novas = false, record = false }) {
-  const b = { rng: seed | 0, nextUid: 1, entered: 0, phase: 'mulligan', active: 'player', winner: null, endReason: '', enemyId, cls, novas, record, events: [], sides: {} };
-  const e = ENEMIES[enemyId];
+// Vida do chefe com as características do contrato. A tela de missão mostra este número.
+export const vidaDoChefe = (id, caracteristicas = []) => ENEMIES[id].hp + (caracteristicas.includes('vida') ? 3 : 0) + (caracteristicas.includes('final') && ENEMIES[id].round === LAST_ROUND ? 10 : 0);
+
+export function createBattle({ deck, enemyId, passives = [], cls = 'cacador', seed = 1, bonusHp = 0, novas = false, poder = null, caracteristicas = [], record = false }) {
+  const b = { rng: seed | 0, nextUid: 1, entered: 0, phase: 'mulligan', active: 'player', winner: null, endReason: '', enemyId, cls, novas, poder, escolha: null, regras: caracteristicas, record, events: [], sides: {} };
+  const e = ENEMIES[enemyId], regra = k => caracteristicas.includes(k); // Características da Guilda, em data/contratos.js
   const enemyDeck = Object.entries(e.deck).flatMap(([id, n]) => Array(n).fill(id));
-  b.sides.player = makeSide(b, 'player', 'Você', playerHp(e.round) + bonusHp, deck, [CLASSES[cls].passive, ...passives]);
-  b.sides.enemy = makeSide(b, 'enemy', e.name, e.hp, enemyDeck, e.passives || (e.passive ? [e.passive] : []));
+  b.sides.player = makeSide(b, 'player', 'Você', playerHp(e.round) + bonusHp - (regra('fragil') ? 2 : 0), deck, [CLASSES[cls].passive, ...passives]);
+  if (regra('mao') && [4, 8].includes(e.round)) { const p = b.sides.player; p.deck.push(p.hand.pop()); }
+  b.sides.enemy = makeSide(b, 'enemy', e.name, vidaDoChefe(enemyId, caracteristicas), enemyDeck, e.passives || (e.passive ? [e.passive] : []));
   b.sides.enemy.maxMana = ENEMY_EXTRA_MANA;
+  if (regra('carta')) b.sides.enemy.hand.push(b.sides.enemy.deck.shift());
+  if (regra('fas')) b.sides.enemy.tresFas = true;
   b.sides.player.power = { progress: 0, cooldown: 0 };
   return b;
 }
@@ -47,5 +53,11 @@ export function mulligan(b, uids) {
   p.deck = shuffle(b, [...p.deck, ...out]);
   b.phase = 'main';
   for (const s of ['player', 'enemy']) for (const id of b.sides[s].passives) PASSIVES[id].onBattleStart?.(ctx(b, s));
+  if (b.regras?.includes('plantao') && ENEMIES[b.enemyId].round >= 6) dePlantao(b);
   startTurn(b, 'player');
+}
+// Chefe de Plantão: uma criatura barata do baralho dele já começa em campo.
+function dePlantao(b) {
+  const { deck } = b.sides.enemy, i = deck.findIndex(c => { const d = CARDS[c.id]; return d.type === 'criatura' && d.cost <= 3 && !d.tribute; });
+  if (i >= 0) { const [card] = deck.splice(i, 1); summon(b, 'enemy', card.id, { card }); }
 }

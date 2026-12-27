@@ -12,4 +12,20 @@ export const shinobi = {
     whyNot: g => (g.side.weapon ? '' : 'Precisa de uma arma equipada.'),
     use: g => g.shadowStep(),
   },
+  poderes: { // ver cacador.js
+    troca_mao: {
+      name: 'Troca de Mão', icon: '🔀', text: 'Sua arma troca o ataque pela durabilidade. Depois, recebe +1 de cada.',
+      req: 2, reqEvent: 'melhoria', reqText: 'melhorias na arma', cooldown: 2,
+      whyNot: g => (g.side.weapon ? '' : 'Precisa de uma arma equipada.'),
+      use: g => { g.swapWeapon(); g.improve({ atk: 1, dur: 1 }); },
+      cond: { de: 'rec', chave: 'arma', meta: 8, texto: 'Ataque com uma arma de 8 ou mais de ataque.' },
+    },
+    tempero: {
+      name: 'Tempero da Casa', icon: '🌶️', text: 'Veneno 2 em todas as criaturas inimigas.',
+      req: 2, reqEvent: 'melhoria', reqText: 'melhorias na arma', cooldown: 2,
+      whyNot: g => (g.theirs().length ? '' : 'Precisa de uma criatura inimiga em campo.'),
+      use: g => g.poisonAll(2),
+      cond: { de: 'soma', chave: 'veneno', meta: 25, texto: 'Aplique 25 de Veneno.' },
+    },
+  },
 };

@@ -8,6 +8,7 @@ import { novosCacador, novosHacker, novosShinobi } from './novos.js';
 import { rodada1 } from './enemies/rodada1.js';
 import { rodada2 } from './enemies/rodada2.js';
 import { especiais } from './especiais.js';
+import { descobertas } from './descobertas.js';
 import { rodada3 } from './enemies/rodada3.js';
 import { rodada4 } from './enemies/rodada4.js';
 import { rodada5 } from './enemies/rodada5.js';
@@ -16,4 +17,4 @@ import { rodada7 } from './enemies/rodada7.js';
 import { rodada8 } from './enemies/rodada8.js';
 import { rodada9 } from './enemies/rodada9.js';
 
-export const CARDS = { ...fichas, ...neutras, ...cacador, ...shinobi, ...hacker, ...especiais, ...novosCacador, ...novosShinobi, ...novosHacker, ...rodada1, ...rodada2, ...rodada3, ...rodada4, ...rodada5, ...rodada6, ...rodada7, ...rodada8, ...rodada9 };
+export const CARDS = { ...fichas, ...neutras, ...cacador, ...shinobi, ...hacker, ...especiais, ...descobertas, ...novosCacador, ...novosShinobi, ...novosHacker, ...rodada1, ...rodada2, ...rodada3, ...rodada4, ...rodada5, ...rodada6, ...rodada7, ...rodada8, ...rodada9 };

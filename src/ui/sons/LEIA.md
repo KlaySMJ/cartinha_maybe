@@ -49,3 +49,5 @@ Coloque aqui os sons em `.mp3` com estes nomes e rode `npm run montar`.
 | `bis` | Silverpawn com metade da vida |
 
 O silêncio no começo e a diferença de volume entre os arquivos são corrigidos pelo jogo.
+
+**Sinetas do Balcão:** algumas trocam o som de encerrar o turno por outro que já existe na pasta (`baixo`, `pombo`, `papel`, `altofalante`, `carimbo`, `teclas`). A escolha está no prêmio da conquista, em `src/data/conquistas.js`. **Volumes:** `VOL` acerta cada som; os controles do jogador (Ajustes) multiplicam a música e os efeitos por cima.

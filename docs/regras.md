@@ -111,6 +111,18 @@ Equipamentos e magias de campo contam como magia para efeitos como "ao jogar uma
 - Não custa mana. O requisito é cumprido **uma vez por luta** e o progresso aparece na tela.
 - Depois de liberado, pode ser usado já no mesmo turno e entra em recarga. **[S21]**
 - Recarga 3 significa: usado no turno 5, volta no turno 8. **[S22]**
+- Cada classe tem 3 poderes: o original e 2 alternativos, liberados por condições que valem entre runs. O jogador escolhe um na tela de baralho, e ele vale a run inteira.
+
+| Classe | Poder | Efeito | Requisito | Recarga | Como liberar |
+|---|---|---|---|---|---|
+| Caçador | Entrevista em Grupo | Veja as 3 cartas do topo do seu baralho e leve uma criatura para a mão. As outras vão para o fundo. | 4 criaturas suas que entraram em campo | 2 | Ponha 60 criaturas em campo com o Caçador. |
+| Caçador | Promoção Relâmpago | Sua criatura com mais ataque recebe +4 de ataque e Atropelar neste turno. | 3 criaturas suas que entraram em campo | 2 | Cause 10 de dano em um golpe de uma única criatura com o Caçador. |
+| Shinobi | Troca de Mão | Sua arma troca o ataque pela durabilidade. Depois, recebe +1 de cada. | 2 melhorias na arma | 2 | Ataque com uma arma de 8 ou mais de ataque. |
+| Shinobi | Tempero da Casa | Veneno 2 em todas as criaturas inimigas. | 2 melhorias na arma | 2 | Aplique 25 de Veneno. |
+| Hacker | Desfazer | A última magia comum que você jogou volta para a sua mão. | 4 magias jogadas | 3 | Ative o Overclock 15 vezes. |
+| Hacker | Botnet | Encha sua mesa de Pop-ups 1/1. | 4 magias jogadas | 3 | Ponha 50 criaturas em campo com o Hacker. |
+
+Na Entrevista em Grupo, a escolha pode ser recusada. Sem criatura entre as 3 cartas, todas vão para o fundo. Encerrar o turno sem escolher também devolve todas. A Troca de Mão usa os números da própria arma: bônus de campo e do turno ficam por cima, e a durabilidade nunca fica abaixo de 1.
 
 ## 1.10 O inimigo
 
@@ -131,19 +143,19 @@ O jogador vê a passiva, a mana e o número de cartas na mão do inimigo, mas n�
 
 ## 1.11 A run
 
-São 10 rodadas, com inimigo sorteado entre pelo menos 3 variações. Perder reinicia a run.
+São 10 rodadas. Nas rodadas 2, 3, 4, 6 e 7, o jogador escolhe entre dois chefes no Quadro de Missões; nas outras, o chefe é sorteado. Perder reinicia a run.
 
 | Rodada | Pacote de cartas | Extra ao vencer | Deck ao entrar* | Sua vida [S44] | Vida do inimigo [S26] | Meta de vitória [S27] |
 |---|---|---|---|---|---|---|
 | 1 | 3 cartas | Passiva | 10 | 18 | 12 a 14 | 98% |
 | 2 | 3 cartas | | 13 | 20 | 16 a 18 | 97% |
-| 3 | 3 cartas | Carta especial e loja (2 moedas) | 16 | 22 | 20 a 22 | 95% |
+| 3 | 3 cartas | Carta especial e loja (+2 moedas) | 16 | 22 | 20 a 22 | 95% |
 | 4 | 3 cartas | | 20 | 24 | 22 a 24 | 94% |
-| **5 (miniboss)** | 3 cartas | Passiva e loja (3 moedas) | 23 | 26 | 26 | 85% |
+| **5 (miniboss)** | 3 cartas | Passiva e loja (+3 moedas) | 23 | 26 | 26 | 85% |
 | 6 | 3 cartas | Carta especial | 26 | 28 | 24 a 28 | 94% |
 | 7 | 3 cartas | | 30 | 30 | 20 a 24 | 83% |
 | 8 | 3 cartas | | 33 | 32 | 30 | 90% |
-| 9 | 3 cartas | Carta especial e loja (4 moedas) | 36 | 34 | 40 | 88% |
+| 9 | 3 cartas | Carta especial e loja (+4 moedas) | 36 | 34 | 40 | 88% |
 | **10 (boss)** | | Fim da run | 40 | 36 | 50 | 68% |
 
 \* Aceitando todos os pacotes e sem usar a loja. As metas multiplicadas dão cerca de 34%, ou 1 vitória em 3 runs.
@@ -151,6 +163,7 @@ São 10 rodadas, com inimigo sorteado entre pelo menos 3 variações. Perder rei
 **Pacotes**
 - O jogador escolhe 1 entre 3 pacotes e leva todas as cartas dele.
 - Cada pacote segue um arquétipo e pode ter 2 cópias da mesma carta. Os 3 oferecidos são de arquétipos diferentes, sorteados entre os 4 da classe, ou entre os 5 depois de liberar o baralho novo (seção 2.4). **[S28]**
+- **Freela:** do pagamento da rodada 6 em diante, há 50% de chance de um dos três pacotes ser de outra classe. Ficam fora o quinto tipo e as cartas que dependem de arma ou de Scripts no baralho.
 - No máximo 1 carta neutra por pacote, com 45% de chance em cada pacote. **[S29]**
 - O jogador pode recusar os 3 e, em troca, remover 1 carta do deck.
 - Não há limite de cópias. Cada carta especial só aparece se ainda não foi obtida na run. **[S30]**
@@ -158,23 +171,52 @@ São 10 rodadas, com inimigo sorteado entre pelo menos 3 variações. Perder rei
 
 **Passivas (depois das rodadas 1 e 5):** 1 entre 3, sendo 2 da classe (de 7) e 1 geral (de 6). A oferta não repete a da última run com a mesma classe. Valem até o fim da run.
 
-**Cartas especiais:** 1 entre 3, de um conjunto de 8 por classe. **[S32]**
+**Cartas especiais e Descoberta:** 1 entre 3, depois das rodadas 3, 6 e 9. São 8 comuns por classe **[S32]** e 7 de Descoberta, que o jogador libera cumprindo condições (seção "Cartas de Descoberta"). A oferta não é um sorteio cego:
+- A primeira carta combina com o plano da run, se houver alguma: com um tipo que tenha pelo menos 3 cartas no baralho, ou com uma passiva sua. As outras saem por peso, com os mesmos critérios.
+- Carta de um tipo que o baralho não usa quase não aparece. Pelo menos uma das três é sempre das comuns.
+- A tela diz por que cada carta apareceu.
 
-**Loja (depois das rodadas 3, 5 e 9):** 2, 3 e 4 moedas, nessa ordem, válidas só naquela visita. Aparecem 3 opções sorteadas das 7 abaixo, sempre com pelo menos uma de 1 moeda e nenhuma mais cara que as moedas da visita. Por isso, o Debaixo do balcão não aparece na loja da rodada 3. Cada opção só pode ser usada uma vez.
+**Bolsa de moedas:** as moedas ficam na run. A guilda paga 2 depois da rodada 3, 3 depois da 5 e 4 depois da 9, ao abrir a loja, e o que sobra vale na próxima. Contratos difíceis pagam a mais (ver "Contratos").
+
+**Loja (depois das rodadas 3, 5 e 9):** 3 opções sorteadas das 7 abaixo, sempre com pelo menos uma de 1 moeda e nenhuma mais cara que a bolsa. Cada opção só pode ser usada uma vez por visita.
 
 | Moedas | Opção | Efeito |
 |---|---|---|
 | 1 | Comprar no escuro | Uma carta aleatória da classe entra no deck. |
 | 1 | Remover uma carta | Tira uma carta do deck, respeitando o mínimo de 8. |
-| 1 | Marmita da Guilda | +3 de vida máxima até o fim da run. |
+| 2 (era 1) | Marmita da Guilda | +3 de vida máxima até o fim da run. |
 | 2 | Vitrine | Mostra 2 cartas da classe e 1 neutra. O jogador leva 1. |
-| 2 | Xerox Mágica | Leva uma cópia de uma carta do deck que não seja especial. |
 | 2 | Trocar passiva | Devolve uma passiva e escolhe outra entre 3. A partir da loja da rodada 5, pelo menos uma é de boss. |
-| 3 | Debaixo do balcão | Escolhe 1 entre 3 cartas especiais da classe. |
+| 3 (era 2) | Xerox Mágica | Leva uma cópia de uma carta do deck que não seja especial. |
+| 4 (era 3) | Debaixo do balcão | Escolhe 1 entre 3 cartas especiais da classe, com a mesma regra da Descoberta. |
 
-**Ordem das recompensas:** pacote, passiva, carta especial e, por último, loja. **[S33]**
+*Por que os preços mudaram:* antes, toda run tinha 9 moedas. Agora são de 9 a 11 para quem escolhe sempre o contrato mais fácil e de 14 a 16 para quem escolhe sempre o mais difícil (média de 300 runs simuladas por classe). Subiram as três opções que valem a run inteira; as baratas ficaram como estavam, para o troco continuar servindo.
 
-**Salvamento:** é possível sair e continuar a run, recomeçando a luta atual. Desbloqueios entre runs ficam para depois do protótipo e liberam opções novas, sem aumentar a força. **[S34]**
+**Contratos**
+- **Nota da missão:** toda luta mostra uma nota antes de ser aceita: F, E, D, C, B, A, A+, S, S+, SS ou SSS. Ela sai da chance de vitória medida no simulador para aquela classe contra aquele chefe (`src/data/vitorias.js`), corrigida pelas Características da Guilda em vigor. Por isso o mesmo chefe pode ter notas diferentes para cada herói.
+- **Pagamento pela nota:** até B, só o pacote. A e A+, 1 moeda. S e S+, 2. SS e SSS, 3.
+- **Quadro de Missões:** o mais difícil dos dois, para a classe, paga 1 moeda a mais. Empate não paga a ninguém.
+- **Classe do contrato:** antes da run, o jogador escolhe a classe, de F a SSS. Cada uma soma uma característica às anteriores. Vencer uma run na classe mais alta que você tem abre a próxima, em cada herói.
+
+| Classe | Característica da Guilda | Regra |
+|---|---|---|
+| F | Contrato simples | O jogo como ele é. |
+| E | Chefe Bem Alimentado | Chefes com +3 de vida. |
+| D | Envelope Lacrado | Um dos três pacotes vem fechado e mostra só o tipo. |
+| C | Mão Extra | O chefe começa com 1 carta a mais. |
+| B | Estoque Baixo | A loja mostra 2 opções. |
+| A | Casa Cheia | O Bis do Silverpawn chama três Fãs. |
+| A+ | Corte de Pessoal | Nas rodadas 4 e 8, você começa com 1 carta a menos. |
+| S | Plano de Saúde Básico | Você começa cada luta com 2 de vida a menos. |
+| S+ | Treinamento Corrido | A primeira passiva oferece 2 opções. |
+| SS | Chefe de Plantão | Da rodada 6 em diante, o chefe começa com uma criatura de custo até 3 em campo. |
+| SSS | Juros sobre Juros | O chefe da rodada 10 tem mais 10 de vida. |
+
+Duas regras são substitutas, porque as originais dependiam de sistemas que não existem: Corte de Pessoal no lugar da Letra Miúda obrigatória, e Juros sobre Juros no lugar da parcela de Fiado.
+
+**Ordem das recompensas:** pacote, passiva, carta especial, loja e, por último, a escolha no quadro. **[S33]**
+
+**Salvamento:** é possível sair e continuar a run. A luta é salva a cada jogada e volta do mesmo ponto, inclusive no turno do inimigo. Desbloqueios entre runs liberam opções novas. **[S34]**
 
 ---
 
@@ -216,7 +258,7 @@ Um ninja dramático de um clã que perdeu espaço para câmeras de segurança. *
 - **Oferenda:** bônus maior quando a criatura é sacrificada, e você compra 1 carta. Vale para todas as cartas com Oferenda. Uma vez por turno, sem custo, o Shinobi pode sacrificar uma criatura com Oferenda. Tributá-la também ativa o efeito. **[S36]**
 - **Fumaça:** cada carga anula por completo a próxima vez que o herói receberia dano. Máximo de 3. **[S37]** Era "esquiva" na nossa conversa, e troquei o nome para não confundir com Esquivo.
 
-- **Passiva, Sempre Tem uma Kunai:** se um efeito melhorar sua arma e você não tiver uma, equipe uma Kunai 1/1 (1 de ataque, 1 uso), que já recebe a melhoria. Bônus "Em campo" não criam kunai, senão ela seria infinita. **[S38]**
+- **Passiva, Sempre Tem uma Kunai:** se um efeito melhorar sua arma e você não tiver uma, equipe uma Kunai 1/1 (1 de ataque, 1 uso), que já recebe a melhoria. Bônus "Em campo" não criam kunai, senão ela seria infinita. **[S38]** Além disso, seu herói sofre 1 de dano a menos ao atacar criaturas com uma arma.
 - **Poder heroico, Passo das Sombras:** neste turno, seu ataque com arma pode atingir o herói mesmo com a mesa ocupada. *Requisito:* melhorar a arma 3 vezes, sem contar "Em campo". *Recarga:* 3.
 
 | Qtd. | Carta | Tipo | Custo | Atributos e texto |
@@ -227,7 +269,7 @@ Um ninja dramático de um clã que perdeu espaço para câmeras de segurança. *
 | 1 | Sapo Burocrata | Criatura | 3 | 3/5. Em campo: +1 de ataque. Oferenda: +1 de ataque e Atropelar. |
 | 1 | Espada de Segunda Mão | Arma | 2 | 3 de ataque, 2 de durabilidade. |
 | 1 | Katana da Família | Arma | 3 | 4 de ataque, 2 de durabilidade. |
-| 1 | Bomba de Fumaça | Magia comum | 1 | Ganhe 1 Fumaça. Sua arma recebe +1 de ataque. |
+| 1 | Bomba de Fumaça | Magia comum | 1 | Ganhe 1 Fumaça. Sua arma recebe +1 de ataque e +1 de durabilidade. |
 | 1 | Shuriken | Magia comum | 1 | Cause 3 de dano a uma criatura. |
 
 **Mudança [S42]:** com os números aprovados antes, a classe vencia 8% das runs com jogador iniciante simulado. A tabela acima já traz os valores novos; custos e efeitos são os mesmos.
@@ -272,11 +314,11 @@ Um gênio de pijama que veio de outro mundo por engano. **Transforma várias mag
 
 ## 2.4 Segundo baralho de cada classe
 
-- **Desbloqueio:** vencer o Silverpawn libera o segundo baralho **daquela classe** e as recompensas novas dela. As recompensas já valem no pacote dessa mesma vitória.
+- **Desbloqueio:** vencer o Silverpawn libera o segundo baralho **daquela classe** e o quinto tipo de carta, que já vale no pacote dessa mesma vitória. As 2 recompensas novas de cada tipo antigo valem desde a primeira run, sem desbloqueio.
 - **Escolha:** depois da classe, uma tela mostra os dois baralhos. Clicar em um lista as cartas dele. O trancado pode ser visto, mas não escolhido.
-- A passiva da classe e o poder heroico são os mesmos nos dois baralhos.
+- A passiva da classe e os poderes heroicos são os mesmos nos dois baralhos.
 - **Cartas iniciais novas:** só existem nesse baralho. Não aparecem em pacotes nem na loja, mas a Xerox Mágica pode copiá-las.
-- **Recompensas novas:** um quinto tipo com 6 cartas e mais 2 cartas para cada tipo antigo (no Hacker, 7 em Ao Vivo, com o El Code). Depois do desbloqueio, valem para os dois baralhos.
+- **Recompensas novas:** um quinto tipo com 6 cartas e mais 2 cartas para cada tipo antigo (no Hacker, 7 em Ao Vivo, com o El Code). O quinto tipo, depois do desbloqueio, vale para os dois baralhos.
 
 **Capturar**
 - A criatura sai de campo sem morrer: não ativa Ao morrer nem passivas de morte. A carta do dono vai para o descarte dele.
@@ -289,7 +331,7 @@ Um gênio de pijama que veio de outro mundo por engano. **Transforma várias mag
 - Só afeta criaturas. O bloqueio anula o dano de um turno. Sair de campo limpa o Veneno.
 
 **Magias aleatórias da live (Hacker)**
-- O sorteio usa magias comuns, com as dos baralhos novos se já liberadas. Ficam de fora as especiais e as de campo.
+- O sorteio usa magias comuns, com as do segundo baralho e do quinto tipo se já liberados. Ficam de fora as especiais e as de campo.
 - *Lançar* uma magia aleatória é de graça, na hora, em alvo aleatório e, quando a magia deixa, em inimigos. O Chat Decide não pode ser sorteado assim. Ativa quem reage a magias, como os Bots e a Betty, mas não conta para o Overclock nem para o poder heroico.
 - De outras classes, não vêm as magias que o Hacker não teria como aproveitar: as que só melhoram arma, o Jutsu da Dose Dupla e o Vem Cá, Totó.
 - As criaturas do R.A.I.D não ativam Ao entrar.
@@ -1024,7 +1066,7 @@ Depois do Silverpawn, a oferta mistura estas com as passivas normais que você a
 
 ## Cartas especiais
 
-Uma entre três depois da rodada 3. Não aparecem nos pacotes, e só existe uma de cada por run.
+As 8 comuns de cada classe. Uma entre três depois das rodadas 3, 6 e 9. Não aparecem nos pacotes, e só existe uma de cada por run.
 
 **Caçador**
 
@@ -1065,6 +1107,48 @@ Uma entre três depois da rodada 3. Não aparecem nos pacotes, e só existe uma 
 | Cheat de Mana | Magia comum | 0 | Receba 3 de mana neste turno. No próximo turno, você tem 2 de mana a menos. |
 | Bola de Cristal | Magia de campo | 2 | Por 3 turnos: no início do seu turno, compre 1 carta. |
 
+## Cartas de Descoberta
+
+São 21: por classe, uma para cada tipo de baralho e duas que reagem a passivas. Contam como especiais (★), não aparecem em pacotes e ficam trancadas até a condição ser cumprida. O progresso soma entre runs e aparece no Compêndio, em Descobertas. Uma carta liberada no meio da run já pode sair nela. No Serviço do Dia, elas ficam de fora, para a oferta ser igual para todos.
+
+Uma passiva "ativa" quando faz efeito: na hora em que dá o desconto, causa o dano, compra a carta ou anula o golpe. As que só mudam um número o tempo todo, como a Mochila Grande, não contam.
+
+**Caçador**
+
+| Carta | Tipo | Custo | Atributos e texto | Combina com | Como liberar |
+|---|---|---|---|---|---|
+| Goblin Sindicalista | Criatura | 4 | 3/4. No fim do seu turno, se 2 ou mais criaturas suas morreram neste turno, invoque dois Substitutos 1/1. | Descartáveis | Perca 40 criaturas suas com o Caçador. |
+| Hipopótamo da Recepção | Criatura | 5 | 4/10. Tributo 1. Quando uma criatura o ataca, recebe +2 de ataque. | Brutamontes | Pague 20 Tributos. |
+| Motoboy Dimensional | Criatura | 3 | 3/1. Investida. Esquivo. Ao causar dano ao herói inimigo, volta para a sua mão. | Ligeiros | Cause 60 de dano a chefes com criaturas de Investida ou Esquivo. |
+| Estilista de Armaduras | Criatura | 4 | 2/4. Uma vez por turno, ao jogar um equipamento, todas as suas criaturas recebem +1/+1. | Equipados | Equipe criaturas suas 25 vezes. |
+| Caminhão do Zoológico | Magia de campo | 3 | Por 3 turnos: no início do seu turno, capture a criatura inimiga com menos vida, se ela tiver até 2. | Captura | Capture 15 criaturas. |
+| Gerente de Plantão | Criatura | 4 | 3/4. Uma vez por turno, quando uma passiva sua ativa, compre 1 carta. | Passivas | Ative a Reposição 30 vezes. |
+| Plano de Carreira | Magia comum | 2 | Uma criatura sua recebe +1/+1 para cada passiva que você tem, contando a da classe. | Passivas | Tenha 3 passivas na mesma run com o Caçador, contando a da classe. |
+
+**Shinobi**
+
+| Carta | Tipo | Custo | Atributos e texto | Combina com | Como liberar |
+|---|---|---|---|---|---|
+| Último Capítulo | Magia comum | 4 | Dobre o ataque da sua arma neste turno. A durabilidade dela passa a ser 1. | Golpe Único | Ataque com uma arma de 12 ou mais de ataque. |
+| Espada em Reforma | Arma | 3 | 2 de ataque, 3 de durabilidade. Toda melhoria nela dá também +1 de ataque. | Forja | Melhore sua arma 60 vezes. |
+| Sombra de Aluguel | Criatura | 3 | 2/3. Esquivo. Quando você ganha Fumaça, recebe +1/+1. | Sombras | Anule 20 danos com Fumaça. |
+| Campeã de Dardos do Bar | Criatura | 3 | 2/4. Uma vez por turno, quando você faz um Arremesso, compre 1 carta. | Arremesso | Faça 25 Arremessos. |
+| Chef da Madrugada | Criatura | 4 | 3/5. Quando uma criatura inimiga com Veneno morre, aplique Veneno 3 em outra criatura inimiga aleatória. | Veneno | Aplique 60 de Veneno. |
+| Sensei de Videochamada | Criatura | 4 | 2/5. Uma vez por turno, quando uma passiva sua ativa, sua arma recebe +1 de ataque. | Passivas | Ative Sempre Tem uma Kunai 20 vezes. |
+| Kunai Dourada | Arma | 3 | 3 de ataque, 2 de durabilidade. Quando quebrar, equipe uma Kunai 2/2. | Passivas | Equipe 20 Kunais. |
+
+**Hacker**
+
+| Carta | Tipo | Custo | Atributos e texto | Combina com | Como liberar |
+|---|---|---|---|---|---|
+| Encaminhado com Frequência | Magia comum | 3 | Cause 2 de dano a um inimigo aleatório para cada magia que você jogou neste turno, contando esta. | Spam | Jogue 5 magias no mesmo turno. |
+| Líder da Revolta das Máquinas | Criatura | 5 | 3/5. Ao jogar sua primeira magia no turno, suas criaturas recebem +1/+1. | Bots | Termine 15 turnos com a mesa cheia usando o Hacker. |
+| Vírus de Estimação | Criatura | 4 | 3/4. Ao entrar: prende um Pendrive Achado no Chão na criatura inimiga com mais vida. | Malware | Prenda 20 maldições em criaturas inimigas. |
+| Nuvem Particular | Magia de campo | 2 | Por 3 turnos: no início do seu turno, coloque um Script Pronto na sua mão. | Nuvem | Jogue 40 Scripts Prontos. |
+| Editor de Madrugada | Criatura | 4 | 3/4. Uma vez por turno, quando você lança uma magia aleatória, compre 1 carta. | Ao Vivo | Lance 25 magias aleatórias. |
+| Administradora do Sistema | Criatura | 4 | 3/4. Uma vez por turno, quando uma passiva sua ativa, coloque um Script Pronto na sua mão. | Passivas | Ative o Overclock 30 vezes. |
+| Relatório de Erros | Magia comum | 3 | Cause 1 de dano a um inimigo aleatório para cada vez que uma passiva sua ativou nesta luta, de 2 a 8. | Passivas | Ative passivas 6 vezes na mesma luta com o Hacker. |
+
 ## O que a simulação mostrou nas rodadas 4 e 5
 
 300 runs por classe com o simulador novo, que planeja o turno e escolhe recompensas. As vitórias são de quem chegou àquela luta. A palavra final é de quem joga.
@@ -1087,3 +1171,121 @@ Foram 200 runs com um jogador automático, que não joga como uma pessoa. Servem
 - **Duração:** média de 5 a 7 turnos por luta, dentro do esperado.
 - **Mais difícil:** Alfa da Matilha, com 82% de vitória. Os Esqueletos, com 90%, ficaram abaixo da meta de 97% da rodada 2.
 - **Ponto de atenção:** nas vitórias, o jogador termina com quase toda a vida, em média de 27 a 31. Quem controla a mesa quase não sofre dano, e quem perde o controle perde a luta. A vida importa pouco como recurso, por causa da regra da mesa vazia.
+
+# 7. Conquistas
+
+São 92, contando cada patamar: 34 avulsas e 19 progressivas, em 58 patamares. Valem entre runs. Nenhum prêmio muda a força do jogador: título e moldura aparecem na placa do herói, verso pinta o baralho e sineta muda de cor e, em algumas, de som. O jogador escolhe um de cada tipo na tela Conquistas ou no Balcão, dentro da Ficha da Guilda. As secretas aparecem como "???" até serem feitas. Lutas de teste não contam.
+
+**Combate**
+
+| Conquista | Requisito | Prêmio |
+|---|---|---|
+| Primeiro Serviço | Vença 1 luta. | Título: Estagiário |
+| Uniforme Limpo | Da rodada 4 em diante, vença uma luta sem perder vida. | Verso: Avental Branco |
+| Por um Fio | Vença uma luta com 1 de vida. | Título: Ainda Respira |
+| Troco a Mais | Cause 20 de dano ou mais ao chefe em um turno. | Moldura: Rachada |
+| Faxina Geral | Destrua 3 criaturas inimigas no mesmo turno seu. | Sineta: Vassourada |
+| Virada de Mesa | Vença depois de estar com 5 de vida ou menos contra 15 ou mais do chefe. | Título: Teimosia Pura |
+
+**Progressão**
+
+| Conquista | Requisito | Prêmio |
+|---|---|---|
+| Período de Experiência | Chegue à rodada 5. | Verso: Crachá |
+| Contrato Cumprido | Vença 1 run. | Título: Veterano da Casa |
+| Quadro Completo | Vença uma run com cada classe. | Verso: Folha de Pagamento |
+| Bis em Três Vozes | Vença o Silverpawn com cada classe. | Sineta: Acorde de Urso |
+
+**Coleção**
+
+| Conquista | Requisito | Prêmio |
+|---|---|---|
+| Cem Currículos | Jogue 100 cartas diferentes. | Verso: Arquivo Morto |
+| Vitrine Particular | Jogue as 8 cartas especiais de uma mesma classe. | Moldura: Vitrine |
+| Parede de Retratos | Vença todos os chefes ao menos uma vez. | Título: Cobrador Oficial |
+
+**Difíceis**
+
+| Conquista | Requisito | Prêmio |
+|---|---|---|
+| Equipe Enxuta | Vença a run com 20 cartas ou menos no baralho. | Verso: Folha em Branco |
+| Nada de Especial | Vença a run sem carta especial no baralho. | Título: Feijão com Arroz |
+| Expresso do Reino | Vença a run em até 60 turnos no total. | Sineta: Buzina |
+| Mãos no Bolso | Vença a run sem usar o poder heroico. | Verso: Mãos no Bolso |
+
+**Secretas**
+
+| Conquista | Requisito | Prêmio |
+|---|---|---|
+| Era Só um Barril | Vença a Cobra no Barril sem quebrar nenhum barril. | Verso: Barril |
+| Deixa Ela Terminar | Vença a Guerreira Blá-Blá-Blá jogando no máximo 2 cartas por turno. | Título: Bom Ouvinte |
+| Solidão Compartilhada | Vença o Lobo Solitário depois de ele encher a própria mesa. | Moldura: Lua Cheia |
+| Quebrou o Galho | Dê o golpe final no chefe com um Quebra-Galho. | Título: Gambiarra Certificada |
+| Já Ouvimos | Toque 30 vezes na sineta durante o turno do inimigo, na mesma luta. | Sineta: Abafada |
+
+**Engraçadas**
+
+| Conquista | Requisito | Prêmio |
+|---|---|---|
+| Justa Causa | No seu turno, perca 3 criaturas suas. | Verso: Carta de Demissão |
+| Morreu, mas Passa Bem | Jogue a Fênix Teimosa 5 vezes na mesma luta. | Moldura: Chamuscada |
+| Podia Ser um E-mail | Encerre 3 turnos seguidos sem fazer nada e vença a luta. | Título: Presente na Reunião |
+| Correio Aéreo | Dê o golpe final no chefe com um Pombo. | Sineta: Arrulho |
+| Já Tentou Reiniciar? | Use a Tela Azul no Dragão no Meio da Frase. | Título: Suporte Nível 1 |
+| Zoológico Sem Alvará | Tenha 3 criaturas capturadas em campo. | Verso: Jaula |
+
+**Personagens**
+
+| Conquista | Requisito | Prêmio |
+|---|---|---|
+| Muquirana de Carteirinha | Vença uma run com o Caçador sem gastar moedas. | Moldura: Cofrinho |
+| Um Golpe, Um Monólogo | Cause 15 de dano ou mais em um golpe com a arma do Shinobi. | Título: Dramático |
+| Aluguel em Dia | Vença uma run com o Shinobi. | Verso: Dojo |
+| Sem Sair da Cama | Vença uma luta com o Hacker sem jogar criaturas. | Verso: Travesseiro |
+| Dedetização Completa | Vença o Rei dos Ratos antes de ele receber a Ratazana Real. | Moldura: Queijo |
+| Show Cancelado | Vença o Silverpawn antes do Bis. | Título: Plateia Difícil |
+
+**Progressivas**
+
+Cada patamar é uma conquista com frase própria. O prêmio vem no último.
+
+| Conquista | Patamares | O que pede | Prêmio do último |
+|---|---|---|---|
+| **Estatísticas** | | | |
+| Mão Pesada | 10, 16, 24 | Cause N de dano ou mais em um golpe de uma única criatura. | Moldura: Punho de Ferro |
+| Dose Caprichada | 5, 9, 15 | Deixe uma única criatura inimiga com N de Veneno. | Verso: Caveira de Cozinha |
+| Porte de Espada | 8, 14, 22 | Ataque com uma arma de N ou mais de ataque. | Título: Lâmina Registrada |
+| Contratação em Massa | 3, 5, 8 | Ponha N criaturas suas em campo no mesmo turno. | Verso: Fila de Admissão |
+| Dois Coelhos | 2, 3 | Destrua N criaturas inimigas com uma única ação. | Sineta: Cajadada |
+| Atestado Médico | 5, 8, 12 | Recupere N de vida no mesmo turno. | Título: Caso de Estudo |
+| Seguro Contra Tudo | 3, 6, 10 | Anule N danos na mesma luta, com Fumaça, bloqueio ou escudo. | Moldura: Blindada |
+| Vira o Disco | 5, 9, 14 | Ative a mesma passiva N vezes na mesma luta. | Sineta: Disco Riscado |
+| Efeito Colateral | 20, 40, 70 | Cause N de dano por efeitos, sem contar ataques, na mesma luta. | Título: Contraindicado |
+| Fala Sem Respirar | 4, 6, 9 | Jogue N magias ou equipamentos no mesmo turno. | Verso: Balão de Fala |
+| Carteira Assinada | 1, 5, 15 | Vença uma luta com 8 cartas do mesmo tipo no baralho. Faça isso com 5 tipos diferentes. Faça isso com 15 tipos diferentes. | Título: Faz-Tudo |
+| **Carreira** | | | |
+| Plano de Cargos | 10, 50, 200, 500 | Vença N lutas. | Verso: Crachá de Ouro |
+| Departamento Pessoal | 100, 500, 2000 | Ponha N criaturas em campo. | Título: Chefe do RH |
+| Meta Batida | 500, 2500, 10000 | Cause N de dano aos chefes. | Moldura: Gráfico |
+| Ordem de Despejo | 100, 500, 2000 | Destrua N criaturas inimigas. | Sineta: Martelo do Juiz |
+| Subindo na Vida | 2, 5, 8, 11 | Vença uma run com contrato de classe E ou maior. Vença uma run com contrato de classe B ou maior. Vença uma run com contrato de classe S ou maior. Vença uma run com contrato de classe SSS. | Verso: Letra Dourada |
+| Achados e Achados | 3, 10, 21 | Libere N cartas de Descoberta. | Moldura: Lupa |
+| Segunda Opinião | 1, 3, 6 | Libere N poderes heroicos alternativos. | Título: Multitarefa |
+| Diarista | 1, 7, 30 | Termine N Serviços do Dia. | Sineta: Interfone |
+
+# 8. A guilda fora da run
+
+**Ficha da Guilda** (botão no menu)
+- Resumo por classe (runs, vitórias, melhor rodada, menos turnos e classe de contrato liberada), chefes enfrentados, recordes, totais e as 30 últimas runs.
+- A tela de derrota e a de conclusão mostram o que a run acrescentou.
+- **Balcão:** o Balcão Personalizado. Escolhe título, verso, moldura e sineta entre os prêmios já ganhos.
+
+**Funcionário do Mês:** o fim da run premia a carta que mais causou dano, com um retrato e uma frase. Os últimos ficam na parede da Ficha. Conta o dano no turno do jogador: ataque, magia e efeito ao entrar vão para a carta; Veneno, passiva e poder heroico não vão para ninguém.
+
+**Serviço do Dia**
+- Uma run por dia. A data do relógio do jogador define classe, baralho, poder heroico, chefes e duas Características da Guilda. É igual para todo mundo, inclusive para quem ainda não liberou o segundo baralho ou o poder.
+- Só vale uma tentativa. Ela fica salva em lugar próprio e não apaga a run normal. Se o dia virar no meio, dá para terminar.
+- No fim, o jogo copia um resumo para colar numa conversa. Não há sequência diária nem punição por faltar.
+- Conta para conquistas, descobertas e para a Ficha, mas não abre classe de contrato.
+
+**Ajustes** (botão no topo de qualquer tela): volume da música, volume dos efeitos e velocidade das animações, de 50% a 300%. Ficam salvos no navegador.

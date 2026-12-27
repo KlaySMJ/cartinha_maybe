@@ -36,16 +36,16 @@ test('cada classe tem um segundo baralho de 10, só com cartas próprias, e um q
   }
   for (const [id, c] of Object.entries(CARDS)) if (c.novo || c.inicial) { assert.ok(drawn().includes(id), id); assert.ok(c.fine && (c.text || c.kw.length), id); if (c.type === 'criatura') assert.ok(VOZES[id], id); }
 });
-test('trancado: nada novo aparece. Liberado: 5 tipos, sem carta de baralho inicial novo em pacote ou loja', () => {
+test('trancado: só o quinto tipo e o segundo baralho ficam de fora; as recompensas novas dos tipos antigos valem desde a primeira run', () => {
   for (const cls in CLASSES) {
-    const tipos = new Set();
+    const tipos = new Set(), antigas = new Set();
     for (let s = 1; s < 150; s++) {
       const velha = newRun(s, cls), nova = newRun(s, cls, { novas: true });
-      assert.ok(makePacks(velha).every(k => k.arch !== CLASSES[cls].novo.arch && k.cards.every(id => !CARDS[id].novo && !CARDS[id].inicial))); assert.ok(!CARDS[shopCard(velha)].novo);
+      for (const k of makePacks(velha)) { assert.notEqual(k.arch, CLASSES[cls].novo.arch); for (const id of k.cards) { assert.ok(!CARDS[id].inicial && CARDS[id].arch !== CLASSES[cls].novo.arch); if (CARDS[id].novo) antigas.add(id); } } assert.notEqual(CARDS[shopCard(velha)].arch, CLASSES[cls].novo.arch);
       for (const k of makePacks(nova)) { tipos.add(k.arch); assert.ok(k.cards.every(id => !CARDS[id].inicial)); }
-      assert.ok(!CARDS[shopCard(nova)].inicial); for (const id of makeShop({ ...nova, round: 5 }).show.vitrine || []) assert.ok(!CARDS[id].inicial);
+      assert.ok(!CARDS[shopCard(nova)].inicial); for (const id of makeShop({ ...nova, round: 5, moedas: 3 }).show.vitrine || []) assert.ok(!CARDS[id].inicial);
     }
-    assert.equal(tipos.size, 5);
+    assert.equal(tipos.size, 5); assert.equal(antigas.size, 8); // 2 cartas novas em cada um dos 4 tipos antigos
     assert.deepEqual(newRun(1, cls, { baralho: 'novo' }).deck, CLASSES[cls].novo.deck); assert.equal(newRun(1, cls, { baralho: 'novo' }).novas, true);
   }
 });
@@ -116,7 +116,7 @@ test('Live: magias aleatórias na mão, com desconto e sem carta inútil para o 
   for (let s = 0; s < 60; s++) {
     const x = setup('hacker', { hand: ['boa_noite', 'fa_um', 'camera_capacete', 'clipe', 'antivirus', 'doacao'] }); x.b.novas = s % 2 > 0; x.b.rng = s * 911;
     const nova = i => { const antes = new Set(x.p.hand.map(c => c.uid)); x.joga(i); return x.p.hand.filter(c => !antes.has(c.uid)); };
-    for (const i of [0, 1, 3, 4]) { const l = nova(i); assert.equal(l.length, 1); assert.ok(daClasse(l[0].id, 'hacker'), l[0].id); if (!x.b.novas) assert.ok(!CARDS[l[0].id].novo && !CARDS[l[0].id].inicial); if (i > 2) assert.equal(B.getCost(x.b, 'player', l[0]), Math.max(0, CARDS[l[0].id].cost - 3)); x.p.hand = x.p.hand.filter(c => c !== l[0]); }
+    for (const i of [0, 1, 3, 4]) { const l = nova(i); assert.equal(l.length, 1); assert.ok(daClasse(l[0].id, 'hacker'), l[0].id); if (!x.b.novas) assert.ok(CARDS[l[0].id].arch !== 'aovivo' && !CARDS[l[0].id].inicial); if (i > 2) assert.equal(B.getCost(x.b, 'player', l[0]), Math.max(0, CARDS[l[0].id].cost - 3)); x.p.hand = x.p.hand.filter(c => c !== l[0]); }
     const [o] = nova(2); assert.ok(daClasse(o.id, 'cacador') || daClasse(o.id, 'shinobi')); assert.ok(!['grito', 'fita', 'tutorial', 'toto'].includes(o.id)); assert.equal(nova(5).length, 2);
   }
 });

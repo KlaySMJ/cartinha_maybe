@@ -8,26 +8,23 @@
 // Quem perde uma luta continua, só para medir: assim todo inimigo é enfrentado por todos. A run só conta como vencida sem nenhuma derrota.
 import { availableParallelism } from 'node:os';
 import { isMainThread, parentPort, Worker } from 'node:worker_threads';
+import { DESCOBERTAS } from '../src/data/cards/descobertas.js';
 import { CLASSES } from '../src/data/classes/index.js';
 import { ENEMIES } from '../src/data/enemies/index.js';
 import { createBattle, mulligan } from '../src/engine/battle/index.js';
 import { enemyTurn } from '../src/engine/ai/index.js';
-import { battleSeed, enemyOf, leaveShop, newRun, takePack, takePassive, takeSpecial, winBattle } from '../src/engine/run/index.js';
-import { ESTILOS, escolhePacote, escolheUm, fazCompras, NIVEIS, semeia, trocaInicial, turno } from './jogador.mjs';
+import { enemyOf, lutaDe, newRun } from '../src/engine/run/index.js';
+import { ESTILOS, NIVEIS, passaRodada, semeia, trocaInicial, turno } from './jogador.mjs';
 
 function joga({ cls, baralho, estilo, tipo, nivel, semente }) {
-  const run = newRun(semente, cls, { baralho, novas: true }), modo = { estilo: ESTILOS[estilo], tipo }, lutas = [];
+  const run = newRun(semente, cls, { baralho, novas: true, descobertas: DESCOBERTAS }), modo = { estilo: ESTILOS[estilo], tipo }, lutas = [];
   semeia(semente * 31 + 7);
   while (run.stage === 'missao') {
-    const id = enemyOf(run), b = createBattle({ cls, deck: run.deck, enemyId: id, passives: run.passives, bonusHp: run.bonusHp, novas: run.novas, seed: battleSeed(run) });
+    const id = enemyOf(run), b = createBattle(lutaDe(run));
     mulligan(b, trocaInicial(b, modo));
     while (!b.winner) b.active === 'player' ? turno(b, NIVEIS[nivel], modo.estilo) : enemyTurn(b);
     lutas.push([id, b.winner === 'player' ? 1 : 0, b.sides.player.turns]);
-    winBattle(run, {});
-    if (run.stage === 'pacote') takePack(run, escolhePacote(run, modo));
-    if (run.stage === 'passiva') takePassive(run, escolheUm(run, modo));
-    if (run.stage === 'especial') takeSpecial(run, escolheUm(run, modo));
-    if (run.stage === 'loja') { fazCompras(run, modo); leaveShop(run); }
+    passaRodada(run, modo);
   }
   return lutas;
 }

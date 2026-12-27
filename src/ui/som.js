@@ -8,6 +8,9 @@ const FUNDO = trilhas.includes('musica') ? 'musica' : 'escritorio';
 const LACO = { musica: 104.3478, musica_luta: 106.6667, musica_silverpawn: 101.6471, musica_loja: 102.8571, musica_final: 101.8182 }, COMECO = .2;
 const KEY = 'guild-for-hire.som', buf = {}, ult = {}, ajuste = {};
 let cx = null, geral = null, mudo = false;
+// Dois volumes, escolhidos em Ajustes. O ouvido percebe volume em curva: por isso o quadrado.
+const canal = { musica: null, efeitos: null }, nivel = { musica: 1, efeitos: 1 };
+export function volumes(musica, efeitos) { Object.assign(nivel, { musica, efeitos }); for (const k in canal) if (canal[k]) canal[k].gain.setTargetAtTime(nivel[k] ** 2, cx.currentTime, .03); }
 try { mudo = localStorage.getItem(KEY) === 'mudo'; } catch { /* sem salvamento */ }
 export const temSom = trilhas.length > 0 || Object.keys(ARQ).length > 0;
 export const estaMudo = () => mudo;
@@ -49,7 +52,7 @@ function buscaVozes() { if (!cx || mudo) return; while (buscando < 2 && fila.len
 function liga() {
   if (!temSom) return;
   if (cx) { if (cx.state !== 'running') cx.resume().catch(() => {}); return; }
-  cx = new (window.AudioContext || window.webkitAudioContext)(); if (cx.state !== 'running') cx.resume().catch(() => {}); geral = cx.createGain(); geral.gain.value = mudo ? 0 : 1; geral.connect(cx.destination);
+  cx = new (window.AudioContext || window.webkitAudioContext)(); if (cx.state !== 'running') cx.resume().catch(() => {}); geral = cx.createGain(); geral.gain.value = mudo ? 0 : 1; geral.connect(cx.destination); for (const k in canal) { canal[k] = cx.createGain(); canal[k].gain.value = nivel[k] ** 2; canal[k].connect(geral); }
   for (const k in ARQ) buf[k] = abre(ARQ[k]).then(async b => { ajuste[k] = await mede(b); return (buf[k] = b); }).catch(() => (buf[k] = null));
   ligaFundo(); buscaVozes();
 }
@@ -64,7 +67,7 @@ async function mede(b) {
   return { inicio: Math.max(0, i / b.sampleRate - .01), ganho: pico ? Math.min(.95 / pico, .25 / Math.sqrt(forte / w), 30) : 1 };
 }
 function solta(k, b, ritmo, laco, forca = 1, quando = 0, de = 0) {
-  const s = cx.createBufferSource(), g = cx.createGain(), L = LACO[k]; s.buffer = b; s.loop = !!laco; if (laco && b.duration > L + COMECO && b.duration < L + 1) { s.loopStart = COMECO; s.loopEnd = COMECO + L; } s.playbackRate.value = ritmo; g.gain.value = (VOL[k] ?? .5) * ajuste[k].ganho * forca; s.connect(g).connect(geral); s.start(quando, laco ? de : ajuste[k].inicio); return { s, g };
+  const s = cx.createBufferSource(), g = cx.createGain(), L = LACO[k]; s.buffer = b; s.loop = !!laco; if (laco && b.duration > L + COMECO && b.duration < L + 1) { s.loopStart = COMECO; s.loopEnd = COMECO + L; } s.playbackRate.value = ritmo; g.gain.value = (VOL[k] ?? .5) * ajuste[k].ganho * forca; s.connect(g).connect(canal[laco ? 'musica' : 'efeitos']); s.start(quando, laco ? de : ajuste[k].inicio); return { s, g };
 }
 export const existe = k => k in ARQ || vozes.includes(k);
 export const temMusica = k => trilhas.includes(k);

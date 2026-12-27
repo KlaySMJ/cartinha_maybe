@@ -1,6 +1,6 @@
 // Mortes, efeitos de "Ao morrer" e fim da luta.
 import { PASSIVES } from '../../data/passives/index.js';
-import { ctx, heal, removeEquip, syncHorda } from './effects.js';
+import { ativa, ctx, heal, removeEquip, syncHorda } from './effects.js';
 import { emit } from './events.js';
 import { def, isToken, other } from './queries.js';
 
@@ -24,7 +24,7 @@ export function resolveDeaths(b) {
     }
     for (const c of dead) {
       const s = c.home || c.owner, side = b.sides[s], eq = equips.get(c), grupo = def(c).tribe;
-      side.fallenIds.push(c.id);
+      side.fallenIds.push(c.id); side.turn.mortes = (side.turn.mortes || 0) + 1;
       if (grupo) { side.fallen[grupo] = (side.fallen[grupo] || 0) + 1; side.graves.push(c.id); }
       if (!side.diedThisTurn) {
         side.diedThisTurn = true;
@@ -48,10 +48,10 @@ export function checkEnd(b) {
   const p = b.sides.player, life = p.passives.map(id => PASSIVES[id].secondLife).find(Boolean);
   if (p.hp <= 0 && life && !p.once.secondLife) {
     p.once.secondLife = true; p.hp = life;
-    emit(b, 'banner', { text2: 'Segunda chance!', side: 'player' }, `Você: voltou com ${life} de vida.`);
+    emit(b, 'banner', { text2: 'Segunda chance!', side: 'player' }, `Você: voltou com ${life} de vida.`); ativa(b, 'player', p.passives.find(id => PASSIVES[id].secondLife));
   }
   const kit = p.passives.map(id => PASSIVES[id].rescue).find(Boolean);
-  if (kit && p.hp > 0 && p.hp <= kit.ate && !p.once.kit) { p.once.kit = true; heal(b, 'player', kit.cura); }
+  if (kit && p.hp > 0 && p.hp <= kit.ate && !p.once.kit) { p.once.kit = true; heal(b, 'player', kit.cura); ativa(b, 'player', p.passives.find(id => PASSIVES[id].rescue)); }
   if (b.sides.player.hp <= 0) finish(b, 'enemy', 'vida'); // empate também é derrota
   else if (b.sides.enemy.hp <= 0) finish(b, 'player', 'vida');
 }

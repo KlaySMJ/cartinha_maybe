@@ -12,4 +12,20 @@ export const hacker = {
     whyNot: g => (g.side.copyNext ? 'A próxima magia já será copiada.' : ''),
     use: g => { g.side.copyNext = true; },
   },
+  poderes: { // ver cacador.js
+    desfazer: {
+      name: 'Desfazer', icon: '↩️', text: 'A última magia comum que você jogou volta para a sua mão.',
+      req: 4, reqEvent: 'magia', reqText: 'magias jogadas', cooldown: 3,
+      whyNot: g => (g.side.hand.length >= 7 ? 'Sua mão está cheia.' : g.lastMagic() ? '' : 'Nenhuma magia comum no seu descarte.'),
+      use: g => g.undoSpell(),
+      cond: { de: 'soma', chave: 'passiva.overclock', meta: 15, texto: 'Ative o Overclock 15 vezes.' },
+    },
+    botnet: {
+      name: 'Botnet', icon: '🕸️', text: 'Encha sua mesa de Pop-ups 1/1.',
+      req: 4, reqEvent: 'magia', reqText: 'magias jogadas', cooldown: 3,
+      whyNot: g => (g.mine().length < 3 ? '' : 'Sua mesa está cheia.'),
+      use: g => { for (let i = 0; i < 3; i++) g.summon('popup_ficha'); },
+      cond: { de: 'soma', chave: 'criaturas.hacker', meta: 50, texto: 'Ponha 50 criaturas em campo com o Hacker.' },
+    },
+  },
 };

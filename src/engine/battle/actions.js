@@ -1,8 +1,8 @@
 // O que um lado pode fazer no seu turno.
-import { CLASSES } from '../../data/classes/index.js';
+import { poderDe } from '../../data/classes/index.js';
 import { PASSIVES } from '../../data/passives/index.js';
 import { resolveDeaths } from './deaths.js';
-import { attach, autoSlot, clearField, countForPower, ctx, damageHero, enter, foeAttacked, guard, heroHit, joined, revenge, soak, trap } from './effects.js';
+import { ativa, attach, autoSlot, clearField, countForPower, ctx, damageHero, enter, foeAttacked, guard, heroHit, joined, revenge, soak, trap } from './effects.js';
 import { emit } from './events.js';
 import { attackTargets, canAttack, cardLimit, combatDamage, couponFor, def, find, getAtk, getCost, hasKw, isToken, openSlots, other, validTargets, whyNotPlay, whyNotPower } from './queries.js';
 import { pick } from '../rng.js';
@@ -32,7 +32,7 @@ export function playCard(b, s, uid, { tributes = [], targets = [], slot } = {}) 
   }
 
   side.mana -= getCost(b, s, card);
-  for (const id of side.passives) if (couponFor(side, id, d)) side.once[id] = true;
+  const cupons = side.passives.filter(id => couponFor(side, id, d)); for (const id of cupons) side.once[id] = true;
   side.hand = side.hand.filter(c => c !== card);
   side.cardsPlayed++;
   if (card.id === 'script') side.scripts++;
@@ -40,6 +40,7 @@ export function playCard(b, s, uid, { tributes = [], targets = [], slot } = {}) 
   else if (d.type !== 'arma') { side.spellDiscount = 0; menos = side.hex; side.hex = 0; side.spellsPlayed++; countForPower(b, s, 'magia'); }
   emit(b, 'play', { side: s, id: card.id, targets }, `${side.name}: ${d.name}.`);
   if (d.type === 'magia' || d.type === 'campo') side.lastSpell = card.id;
+  for (const id of cupons) ativa(b, s, id);
   // Gato que Discorda: a magia é gasta sem fazer efeito.
   if (side.spellNull && (d.type === 'magia' || d.type === 'campo')) {
     side.spellNull--; side.discard.push(card);
@@ -86,7 +87,7 @@ export function playCard(b, s, uid, { tributes = [], targets = [], slot } = {}) 
     const twice = byPower || echo;
     d.play(ctx(b, s, { targets, spell: true, menos, card: uid }));
     if (twice) {
-      if (echo) side.once.echo = true; else side.copyNext = false;
+      if (echo) { side.once.echo = true; ativa(b, s, side.passives.find(id => PASSIVES[id].echo)); } else side.copyNext = false;
       resolveDeaths(b);
       if (!b.winner) { emit(b, 'copy', { side: s, id: card.id, targets }, `${d.name} fez efeito de novo.`); d.play(ctx(b, s, { targets, spell: true, menos, card: uid })); }
     }
@@ -166,11 +167,22 @@ function strike(b, c, target) {
 export function usePower(b) {
   const why = whyNotPower(b);
   if (why) throw new Error(why);
-  const pw = CLASSES[b.cls].power;
+  const pw = poderDe(b.cls, b.poder);
   b.sides.player.power.cooldown = pw.cooldown;
   emit(b, 'power', { side: 'player' }, `Você: ${pw.name}.`);
   pw.use(ctx(b, 'player'));
   resolveDeaths(b);
+}
+
+// Entrevista em Grupo: leva uma das criaturas vistas (uid) ou nenhuma (null). O resto vai para o fundo do baralho.
+export function choose(b, uid = null) {
+  const e = b.escolha, side = b.sides[b.active];
+  if (!e) throw new Error('Não há nada para escolher.');
+  const card = uid === null ? null : e.cartas.find(c => c.uid === uid);
+  if (uid !== null && (!card || def(card).type !== 'criatura')) throw new Error('Escolha uma criatura.');
+  b.escolha = null;
+  side.deck.push(...e.cartas.filter(c => c !== card));
+  if (card) { side.hand.push(card); emit(b, 'draw', { side: b.active, uid: card.uid }, `${def(card).name} foi contratado.`); }
 }
 
 // Executa uma ação descrita como dados (usado pelo inimigo, pelo simulador e pelos testes).
@@ -180,5 +192,6 @@ export function act(b, a) {
   else if (a.t === 'power') usePower(b);
   else if (a.t === 'heroAttack') heroAttack(b, a.target);
   else if (a.t === 'offer') offer(b, a.uid);
+  else if (a.t === 'choose') choose(b, a.uid);
   else endTurn(b);
 }

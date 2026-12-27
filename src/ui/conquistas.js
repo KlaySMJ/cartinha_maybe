@@ -1,0 +1,101 @@
+// Tela, avisos e prêmios das conquistas. O que cada uma pede está em src/data/conquistas.js e a contagem, em src/engine/conquistas.js.
+import { CATEGORIAS, CONQUISTAS, TIPOS } from '../data/conquistas.js';
+import { achou, confere, contaNova, fichaNova, olha, registra } from '../engine/conquistas.js';
+import { fechaRun, perfilDe, somaFolha } from '../engine/ficha.js';
+import { CARDS } from '../data/cards/index.js';
+import { CLASSES } from '../data/classes/index.js';
+import { carregaFicha, salvaFicha } from './lib/storage.js';
+import { som } from './som.js';
+
+export const ficha = Object.assign(fichaNova(), carregaFicha()), ids = Object.keys(CONQUISTAS), $ = s => document.querySelector(s);
+// Quem já jogava antes da Ficha da Guilda: aproveita, uma vez só, as vitórias que as conquistas já guardavam.
+if (!ficha.migrada) {
+  for (const c in CLASSES) if (ficha.runs[c]) { Object.assign(perfilDe(ficha, c), { runs: ficha.runs[c], vitorias: ficha.runs[c], rodada: 10 }); ficha.nivel[c] ??= 1; }
+  for (const id in ficha.venceu) ficha.chefes[id] ??= { v: ficha.venceu[id].length, d: 0 };
+  ficha.migrada = true; salvaFicha(ficha);
+}
+let l = contaNova(), aba = 'combate', tudo = false; // tudo: só no modo de teste, mostra e deixa usar todos os prêmios
+const tem = id => tudo || !!ficha.feitas[id];
+
+/* ---------- contagem ---------- */
+export const novaConta = salva => { l = Object.assign(contaNova(), salva); }; // salva: a conta de uma luta retomada
+export const contaAtual = () => l;
+export const vigia = (ev, teste) => olha(l, ev, teste ? null : ficha); // luta de teste não entra na ficha
+export const toqueNaSineta = () => { l.toques++; };
+// Confere depois de cada jogada, ao entrar numa rodada e no fim da luta. Lutas de teste não contam.
+export function confereAgora(run, extra = {}) {
+  if (run.debug) return;
+  if (extra.venceu) registra(ficha, run);
+  if (l.poder && run.marcas) run.marcas.poder = true;
+  const achados = achou(ficha);
+  if (!run.dia) run.descobertas.push(...achados.filter(k => CARDS[k] && !run.descobertas.includes(k))); // já podem sair nesta run
+  const novas = confere(ficha, { l, run, ...extra, fimDaRun: !!extra.venceu && run.stage === 'vitoria' });
+  salvaFicha(ficha); [...achados, ...novas].forEach(avisa);
+}
+// Fim de uma luta: soma o que cada carta fez. Fim da run: fecha a ficha e guarda as novidades na run, para a tela mostrar.
+export function encerra(run) {
+  if (run.debug) return;
+  somaFolha(run, l.folha); if (!['vitoria', 'derrota'].includes(run.stage)) return;
+  run.novidades = fechaRun(ficha, run); salvaFicha(ficha); confereAgora(run);
+}
+
+/* ---------- aviso ---------- */
+const MEDALHA = '<svg viewBox="0 0 100 100"><path class="o" fill="#d93a6a" d="M30 6h40l-8 36H38z"/><path fill="#8f2247" d="M50 6h20l-8 36H50z"/><circle class="o" cx="50" cy="62" r="30" fill="#f4be3f"/><circle cx="50" cy="62" r="20" fill="none" stroke="#b57a26" stroke-width="4"/><path fill="#fff3c0" stroke="#b57a26" stroke-width="3" stroke-linejoin="round" d="M50 46l5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1z"/></svg>';
+// Conquista, carta de Descoberta ou poder alternativo: o que o aviso diz. Há conquistas com o mesmo id de uma carta comum (barril, fenix).
+function anuncio(id) {
+  if (CARDS[id]?.descoberta) return { tipo: 'Descoberta', nome: CARDS[id].name, extra: `Pode sair nas cartas especiais de ${CLASSES[CARDS[id].special].name}` };
+  if (id.startsWith('poder:')) { const k = id.slice(6), C = Object.values(CLASSES).find(x => x.poderes[k]); return { tipo: 'Poder heroico novo', nome: C.poderes[k].name, extra: `Escolha na tela de baralho de ${C.name}` }; }
+  const c = CONQUISTAS[id]; return { tipo: 'Conquista', nome: c.nome, extra: c.premio ? `${TIPOS[c.premio.tipo]}: ${c.premio.nome}` : `Grau ${c.grau} de ${c.de}` };
+}
+const fila = []; let mostrando = false;
+function avisa(id) { fila.push(id); if (!mostrando) proximo(); }
+async function proximo() {
+  const id = fila.shift(); if (!id) { mostrando = false; return; } mostrando = true;
+  const c = anuncio(id), e = document.createElement('div'); e.className = 'conquista'; e.setAttribute('role', 'status');
+  e.innerHTML = `${MEDALHA}<div><small>${c.tipo}</small><b>${c.nome}</b><span>${c.extra}</span></div>`; $('#stage').append(e); som('carimbo');
+  await new Promise(r => setTimeout(r, fila.length ? 1700 : 3400)); // com outros na fila, passa mais rápido
+  e.classList.add('sai'); await new Promise(r => setTimeout(r, 350)); e.remove(); proximo();
+}
+
+/* ---------- prêmios em uso ---------- */
+export const emUso = tipo => { const id = ficha.uso[tipo]; return id && tem(id) && CONQUISTAS[id]?.premio?.tipo === tipo ? CONQUISTAS[id].premio : null; };
+const desenho = (p, x, y, k) => `<g transform="translate(${x} ${y}) scale(${k})" fill="none" stroke="#1a1020" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${p.d}"/></g>`;
+// Pinta a mesa com o que o jogador escolheu. Sem escolha, tudo volta ao original.
+export function vestePremios(nome) {
+  const v = emUso('verso'), m = emUso('moldura'), s = emUso('sineta'), t = emUso('titulo'), P = $('#eu .plaq'), D = $('#deck svg'), S = $('#sineta');
+  P.innerHTML = `${t ? `<small>${t.nome}</small>` : ''}${nome}`; P.style.background = m ? m.cor[0] : ''; P.style.color = m ? m.cor[1] : '';
+  D.querySelector('.verso')?.remove(); D.classList.toggle('vestido', !!v);
+  if (v) { D.style.setProperty('--v1', v.cor[0]); D.style.setProperty('--v2', v.cor[1]); D.children[1].insertAdjacentHTML('afterend', `<g class="verso">${desenho(v, 66, 30, 1.15)}</g>`); }
+  S.classList.toggle('vestida', !!s); if (s) ['--s1', '--s2', '--s3'].forEach((k, i) => S.style.setProperty(k, s.cor[i]));
+}
+// Som da sineta escolhida.
+export const somDaSineta = () => emUso('sineta')?.som ?? ['sineta'];
+export const amostra = p => ({
+  titulo: () => '<i class="am tit">“ ”</i>',
+  verso: () => `<i class="am"><svg viewBox="0 0 60 76"><rect class="o" style="stroke-width:4" x="4" y="4" width="52" height="68" rx="8" fill="${p.cor[1]}"/><rect x="10" y="10" width="40" height="56" rx="4" fill="none" stroke="${p.cor[0]}" stroke-width="4"/>${desenho(p, 16, 24, 1.15)}</svg></i>`,
+  moldura: () => `<i class="am mol" style="background:${p.cor[0]};color:${p.cor[1]}">Aa</i>`,
+  sineta: () => `<i class="am"><svg viewBox="0 0 80 76"><path class="o" style="stroke-width:4" fill="#7a4636" d="M8 60h64l3 11H5z"/><path class="o" style="stroke-width:4" fill="${p.cor[0]}" d="M12 58c0-26 10-40 28-40s28 14 28 40z"/><path fill="${p.cor[1]}" d="M66 56H36c18-4 24-14 22-28 6 7 8 17 8 28z"/><path class="o" style="stroke-width:4" fill="${p.cor[2]}" d="M34 17c-1-9 13-9 12 0z"/></svg></i>`,
+}[p.tipo]());
+
+/* ---------- tela ---------- */
+const COR = { combate: '#e8503a', numeros: '#3fb6c9', carreira: '#c98a2c', progresso: '#4fb286', colecao: '#5b7fe0', dificil: '#4b3a78', secreta: '#1a1020', graca: '#ee7a9b', classe: '#e0a63a' };
+// Conquista progressiva: um cartão por grupo, no primeiro patamar que falta. O prêmio é o do último.
+const ultimo = id => { const c = CONQUISTAS[id]; return c.grupo ? c.grupo + c.de : id; };
+const cartoes = k => { const l = ids.filter(id => CONQUISTAS[id].cat === k); return l.filter(id => { const c = CONQUISTAS[id]; return !c.grupo || (feito(id) ? c.grau === c.de : c.grau === 1 || feito(c.grupo + (c.grau - 1))); }); };
+const feito = id => !!ficha.feitas[id];
+const num = n => n.toLocaleString('pt-BR');
+function item(id) {
+  const c = CONQUISTAS[id], dono = ultimo(id), feita = c.grupo ? feito(id) : tem(id), pode = tem(dono), oculta = c.secreta && !feita, p = CONQUISTAS[dono].premio, usa = ficha.uso[p.tipo] === dono, n = c.meta && Math.min(c.meta, c.valor(ficha));
+  const antes = c.grau > 1 && !feita ? CONQUISTAS[c.grupo + (c.grau - 1)].texto : '', pinos = c.grupo ? `<small class="pinos" aria-label="${feita ? c.de : c.grau - 1} de ${c.de} graus">${Array.from({ length: c.de }, (_, i) => `<i class="${feito(c.grupo + (i + 1)) ? 'on' : ''}"></i>`).join('')}</small>` : '';
+  return `<div class="cq ${feita ? 'feita' : c.grau > 1 ? 'meia' : ''}" style="--cor:${COR[c.cat]}"><i class="med">${feita || c.grau > 1 ? MEDALHA : '<svg viewBox="0 0 100 100"><use href="#s-cadeado"/></svg>'}${pinos}</i><div class="qual"><b>${oculta ? '???' : c.nome}</b><span>${oculta ? 'Conquista secreta.' : c.req}</span>${feita ? `<em>${c.texto}</em>` : c.meta ? `${antes ? `<em>${antes}</em>` : ''}<u role="img" aria-label="${num(n)} de ${num(c.meta)}"><i style="width:${100 * n / c.meta}%"></i><small>${num(n)} de ${num(c.meta)}</small></u>` : ''}</div>
+<div class="premio">${oculta ? '<i class="am tit">?</i>' : amostra(p)}<span>${oculta ? 'Prêmio secreto' : `${TIPOS[p.tipo]}<br><b>${p.nome}</b>`}</span>${pode ? `<button class="btn men ${usa ? '' : 'sec'}" data-a="cqusa" data-v="${dono}" aria-pressed="${usa}">${usa ? 'Em uso' : 'Usar'}</button>` : ''}</div></div>`;
+}
+export function telaConquistas(teste) {
+  const feitas = l => l.filter(feito).length, da = k => ids.filter(id => CONQUISTAS[id].cat === k), bt = (a, v, t, on) => `<button class="btn men ${on ? '' : 'sec'}" data-a="${a}" data-v="${v}" aria-pressed="${on}">${t}</button>`;
+  return [`Conquistas`, `${feitas(ids)} de ${ids.length}`, `<div class="livro"><div>${Object.keys(CATEGORIAS).map(k => bt('cqaba', k, `${CATEGORIAS[k]} ${feitas(da(k))}/${da(k).length}`, k === aba)).join('')}</div>${teste ? `<div>${bt('cqtudo', '', tudo ? 'Mostrando todas (teste)' : 'Mostrar todas (teste)', tudo)}</div>` : ''}</div><div class="cqs">${cartoes(aba).map(item).join('')}</div>`];
+}
+export const trocaAba = k => { aba = k; };
+export const mostraTudo = () => { tudo = !tudo; };
+// Usar de novo o prêmio que já está em uso tira ele.
+export const temPremio = tem;
+export function usaPremio(id) { const t = CONQUISTAS[id].premio.tipo; if (!tem(id)) return; if (ficha.uso[t] === id) delete ficha.uso[t]; else ficha.uso[t] = id; salvaFicha(ficha); }

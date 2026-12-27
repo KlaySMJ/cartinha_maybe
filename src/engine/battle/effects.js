@@ -1,6 +1,6 @@
 // Efeitos básicos e o contexto "g" usado por cartas, passivas e poderes.
 import { CARDS } from '../../data/cards/index.js';
-import { CLASSES } from '../../data/classes/index.js';
+import { CLASSES, poderDe } from '../../data/classes/index.js';
 import { PASSIVES } from '../../data/passives/index.js';
 import { FATIGUE_LIMIT, HAND_LIMIT, SLOTS } from '../../data/config.js';
 import { pick, rand, shuffle } from '../rng.js';
@@ -12,8 +12,14 @@ import { equipWeapon, smokeBlocks, throwPower, weaponCtx } from './weapons.js';
 
 // Avança o requisito do poder heroico quando acontece o evento que ele conta.
 export function countForPower(b, s, event) {
-  const side = b.sides[s], pw = CLASSES[b.cls].power;
+  const side = b.sides[s], pw = poderDe(b.cls, b.poder);
   if (side.power && pw.reqEvent === event) side.power.progress = Math.min(pw.req, side.power.progress + 1);
+}
+// Uma passiva do lado s acabou de fazer efeito. Conta (conquistas, descobertas e cartas) e avisa as criaturas.
+export function ativa(b, s, id) {
+  const side = b.sides[s];
+  side.ativou[id] = (side.ativou[id] || 0) + 1;
+  for (const c of [...side.board]) if (c.hp > 0 && !c.doomed && !b.winner) def(c).onPassive?.(ctx(b, s, { self: c.uid }), id);
 }
 // A coluna (slot) não muda enquanto a criatura estiver em campo; a mesa fica ordenada por ela.
 export function enter(b, s, creature, slot) {
@@ -267,6 +273,7 @@ export function castRandom(b, s, lista = FEITICOS) {
   else CARDS[id].play(ctx(b, s, { targets, spell: true }));
   resolveDeaths(b);
   for (const c of [...b.sides[s].board]) if (!b.winner && b.sides[s].board.includes(c)) def(c).onSpell?.(ctx(b, s, { self: c.uid }), CARDS[id]);
+  for (const c of [...b.sides[s].board]) if (!b.winner && c.hp > 0 && b.sides[s].board.includes(c)) def(c).onCast?.(ctx(b, s, { self: c.uid }));
   resolveDeaths(b);
 }
 // Flechas em alvos aleatórios, uma de cada vez.
@@ -287,9 +294,11 @@ export function shoot(b, s, n, dano = 1, { passiva = false } = {}) {
 export const CRIATURAS = Object.keys(CARDS).filter(id => CARDS[id].type === 'criatura' && !CARDS[id].token && CARDS[id].cost <= 7 && id !== 'ratazana_real');
 // Magias comuns de uma classe, sem as especiais. As dos baralhos novos dependem do desbloqueio (b.novas).
 // Fora do Shinobi, ficam de fora as que não fazem nada sem uma arma, sem Veneno ou sem captura.
+// Trancada: carta inicial do segundo baralho ou do quinto tipo, antes do desbloqueio.
+const trancada = (b, cls, d) => !b.novas && (!!d.inicial || (!!d.novo && d.arch === CLASSES[cls].novo.arch));
 const SO_NA_CLASSE = { shinobi: ['grito', 'tutorial', 'fita', 'garantia', 'tres_episodios', 'intoxicacao'], cacador: ['toto'] };
-export const magiasDe = (b, cls) => { const { deck, archetypes } = CLASSES[cls]; return Object.keys(CARDS).filter(id => { const d = CARDS[id]; return d.type === 'magia' && (deck.includes(id) || archetypes[d.arch] || d.inicial === cls) && (b.novas || !(d.novo || d.inicial)) && !(b.cls !== cls && SO_NA_CLASSE[cls]?.includes(id)); }); };
-const criaturasDe = (b, cls) => { const { deck, archetypes } = CLASSES[cls]; return Object.keys(CARDS).filter(id => { const d = CARDS[id]; return d.type === 'criatura' && !d.token && !d.tribute && (deck.includes(id) || archetypes[d.arch] || d.inicial === cls) && (b.novas || !(d.novo || d.inicial)); }); };
+export const magiasDe = (b, cls) => { const { deck, archetypes } = CLASSES[cls]; return Object.keys(CARDS).filter(id => { const d = CARDS[id]; return d.type === 'magia' && (deck.includes(id) || archetypes[d.arch] || d.inicial === cls) && !trancada(b, cls, d) && !(b.cls !== cls && SO_NA_CLASSE[cls]?.includes(id)); }); };
+const criaturasDe = (b, cls) => { const { deck, archetypes } = CLASSES[cls]; return Object.keys(CARDS).filter(id => { const d = CARDS[id]; return d.type === 'criatura' && !d.token && !d.tribute && (deck.includes(id) || archetypes[d.arch] || d.inicial === cls) && !trancada(b, cls, d); }); };
 // Põe na mão uma carta criada por efeito. Ela só existe nesta luta.
 // cap: veio de uma captura. menos: desconto que fica na carta até ela ser jogada.
 export function give(b, s, id, cap = false, menos = 0) {
@@ -303,6 +312,7 @@ export function guard(b, s) {
   const side = b.sides[s];
   if (side.guardUsed) return 0;
   side.guardUsed = true;
+  for (const id of side.passives) if (PASSIVES[id].guard) ativa(b, s, id);
   return (side.field && def(side.field).guard || 0) + side.passives.reduce((n, id) => n + (PASSIVES[id].guard || 0), 0);
 }
 export function buff(b, uid, a, h) {
@@ -454,6 +464,18 @@ export function ctx(b, s, extra = {}) {
     // embaralha no baralho até n magias do descarte, as últimas primeiro. skip: a magia que está sendo jogada
     recycleSpells: n => { const side = b.sides[s], l = side.discard.filter(c => def(c).type === 'magia').slice(-n); side.discard = side.discard.filter(c => !l.includes(c)); intoDeck(b, s, l); },
     chance: () => rand(b) < .5,
+    ativa: id => ativa(b, s, id),
+    activations: () => Object.values(b.sides[s].ativou).reduce((n, x) => n + x, 0),
+    canHit: c => +(c.attacks > 0 && !c.stone && (!c.sick || c.kw.includes('Investida') || !!def(c).kw?.includes('Investida'))),
+    // Entrevista em Grupo: mostra as cartas do topo e espera a escolha (choose, em actions.js). Sem criatura, elas vão direto para o fundo.
+    interview: n => {
+      const side = b.sides[s], cartas = side.deck.splice(0, n);
+      if (cartas.some(c => def(c).type === 'criatura')) { b.escolha = { cartas }; return; }
+      side.deck.push(...cartas); emit(b, 'banner', { text2: 'Nenhum candidato!', side: s });
+    },
+    // Desfazer: a última magia comum do descarte
+    lastMagic: () => b.sides[s].discard.findLast(c => def(c).type === 'magia'),
+    undoSpell: () => { const side = b.sides[s], c = g.lastMagic(); if (!c || side.hand.length >= HAND_LIMIT) return; side.discard = side.discard.filter(x => x !== c); side.hand.push(c); emit(b, 'draw', { side: s, uid: c.uid }, `${def(c).name} voltou para a mão.`); },
     petrify: t => petrify(b, t), sleep: t => petrify(b, t, 'sono'), distract: t => petrify(b, t, 'distraido'), barrelBroken: () => barrelBroken(b, s),
     me: () => find(b, g.self), oneOf: l => pick(b, l), hiding: () => hidden(b, s), layMine: () => { b.sides[s].mines++; },
     lure: t => lure(b, t),

@@ -1,7 +1,7 @@
 # Guild for Hire: memória do projeto
 
 Leia inteiro antes de mexer em algo. Serve para qualquer IA ou pessoa que continue o jogo.
-**Atualizado em 25/12/2026.** Ao fim de cada etapa, atualize este arquivo e o `CLAUDE.md`.
+**Atualizado em 27/12/2026.** Ao fim de cada etapa, atualize este arquivo e o `CLAUDE.md`.
 
 ## O que é
 
@@ -26,10 +26,10 @@ São 10 rodadas planejadas e **9 prontas** (a 8 e a 9 com dois inimigos cada; fa
 - Evite: fábulas e contos de fadas, piada só de trabalho ou escritório, personagem genérico. Não precisa ser animal.
 - A passiva precisa nascer da piada do personagem e fazer sentido sozinha.
 - Da rodada 6 em diante, todo inimigo tem **2 passivas**. Da 7 em diante, elas são **agressivas**.
-- Baralho inimigo grande nas rodadas altas, para o jogador não vencer porque as cartas do inimigo acabaram. Hoje: 12, 15, 18, 21, 24, 30, 34, 38 e 40 cartas nas rodadas 1 a 9. No máximo 3 cópias de cada carta.
+- Baralho inimigo grande nas rodadas altas, para o jogador não vencer porque as cartas do inimigo acabaram. Hoje: 12, 15, 18, 21, 24, 30, 34, 38, 40 e 42 cartas nas rodadas 1 a 10. No máximo 3 cópias de cada carta.
 - Toda rodada nova traz também algumas cartas que compram cartas, para os dois lados.
 - A frase de piada só aparece no Compêndio, na carta ampliada. Fora dele, carta sem efeito fica sem texto.
-- Cada classe tem dois baralhos iniciais. O segundo é liberado ao vencer o Silverpawn com ela (seção 2.4 de `docs/regras.md`). Carta com `inicial` nunca entra em pacote ou loja; carta com `novo` só depois do desbloqueio.
+- Cada classe tem dois baralhos iniciais. O segundo é liberado ao vencer o Silverpawn com ela (seção 2.4 de `docs/regras.md`). Carta com `inicial` nunca entra em pacote ou loja; carta com `novo` é recompensa: só a do quinto tipo depende do desbloqueio.
 - Carta nova do jogador precisa ter efeito. O dono acha que já há cartas demais só com ataque e vida.
 - Passiva do jogador que funciona em todo turno costuma ficar forte demais. Prefira "uma vez por luta" ou "a cada 2 turnos".
 
@@ -48,49 +48,42 @@ São 10 rodadas planejadas e **9 prontas** (a 8 e a 9 com dois inimigos cada; fa
 | 9 | Centauro ao Contrário, Guerreira Blá-Blá-Blá |
 | 10 | Boss Provisório, até o definitivo ser escolhido |
 
-- Depois das rodadas 2 e 5: passiva nova. Na 5, pelo menos uma das 3 opções é de boss, 
+- Passiva nova depois das rodadas **1** e 5 (`PASSIVE_ROUNDS`). Na 5, pelo menos uma das 3 opções é de boss.
 - Pacotes de 3 cartas em todas as rodadas (`PACK_SIZE`), a pedido do dono, para acompanhar os inimigos de 30 de vida.
-- Loja com 3 opções sorteadas entre 7 (`src/engine/run/shop.js`): 2 moedas depois da rodada 3, 3 depois da 5 e 4 depois da 9. A da 9 já aparece, a pedido do dono, e depois dela vem o boss da rodada 10.
-- Depois das rodadas 3, 6 e 9: carta especial.
-- Compêndio de cartas no menu. A aba das inimigas só aparece com `DEBUG` ligado.
-- Botão "Testar luta" no menu, também só com `DEBUG`. **Desligar em `src/data/config.js` na versão final.**
-- Sons de efeito e trilha prontos. As vozes das criaturas já têm código, mas **faltam os arquivos de som** (`src/ui/sons/LEIA.md`).
+- Loja com 3 opções sorteadas entre 7 (`src/engine/run/shop.js`) depois das rodadas 3, 5 e 9. A guilda paga 2, 3 e 4 moedas, e o que sobra fica na bolsa (`run.moedas`).
+- Depois das rodadas 3, 6 e 9: carta especial, com a oferta da Descoberta.
+- Sistemas da guilda, de 27/12: Quadro de Missões, notas de F a SSS, Características da Guilda, Freela, poderes heroicos alternativos, Ficha da Guilda, Balcão, Serviço do Dia e Funcionário do Mês. Regras nas seções 1.11 e 8 de `docs/regras.md`; código na seção "Código", abaixo.
+- 92 conquistas, contando os patamares, com prêmios só visuais.
+- Compêndio no menu, com as descobertas e o progresso de cada uma.
+- **Ferramentas de teste desligadas** (`DEBUG = false`, em `src/data/config.js`). Para usar sem mudar o código, abra `index.html#teste`: voltam os botões Testar luta, loja e cartas, e as cartas inimigas no Compêndio.
+- Sons, trilha e vozes das criaturas prontos. As cartas do segundo baralho, das rodadas 8 e 9 em parte e as descobertas usam vozes emprestadas ou só o carimbo.
 - Cartas e números de cada inimigo: `docs/regras.md`.
 
 ## Pendências
 
 **Esperando resposta do dono**
-1. Incluir as criaturas das rodadas 6 e 7 na lista de vozes (`src/ui/invocacoes.js`)?
-2. A dificuldade da rodada 7 está boa?
-3. No iPhone, o som funciona e a carta jogável parou de ficar cinza? As duas correções foram feitas, mas ele não confirmou.
-4. A Medusa está fácil para o Caçador (93% no simulador)?
+1. O Hacker inicial continua fraco (6% das runs no simulador rápido, contra 38% do Caçador e 59% do Shinobi). Tirar a vantagem do desbloqueio não resolveu: quem o fortalece é o quinto tipo, Ao Vivo (48%), e não as recompensas novas dos tipos antigos. Fortalecer o começo dele ou liberar o Ao Vivo desde a primeira run?
+2. O Caçador sofre com Flautista (50%), Paladino (61%) e Lince (63%).
+3. Nomes, frases, números, condições e desenhos das 21 descobertas, dos 6 poderes e das 58 conquistas progressivas são escolhas nossas.
+4. A dificuldade da rodada 7 está boa? O som do iPhone foi confirmado?
 
-**Em andamento:** escolher os 3 inimigos da rodada 8. O dono recusou as duas primeiras levas (Assassino Exibido, Necromante Carente, Monge Impaciente, Bárbaro Sensível, Druida Alérgico) e não escolheu ninguém da segunda (Hidra em Discussão, Minotauro Perdido, Carrasco que Desmaia com Sangue, Ladina Cleptomaníaca, Múmia Desenrolando). Depois pediu listas grandes, só com a piada. O que costuma agradar é defeito que dá para ver no desenho.
+**Em andamento:** terceiro inimigo das rodadas 8 e 9 e o boss definitivo da 10. O que já foi recusado: Assassino Exibido, Necromante Carente, Monge Impaciente, Bárbaro Sensível e Druida Alérgico. O que costuma agradar é defeito que dá para ver no desenho.
 
 **Ainda não aprovado, não faça sem perguntar**
 - Boss próprio do Hacker na rodada 5. O dono quer um, mas nenhuma ideia agradou. Por enquanto o Hacker enfrenta o Silverpawn.
 - Apertar as rodadas 1 a 5.
-- Inimigos das rodadas 8 e 9 e o boss da 10 (o Dragão Credor é a ideia antiga).
+- O boss da 10 (o Dragão Credor é a ideia antiga) e tudo o que está em `docs/sugestoes.md`.
 - O dano passar de uma luta para a outra. Hoje a vida volta cheia.
 
 **Commit:** confira com `git status` se há algo sem commit no PC dele.
 
 ## Dificuldade medida
 
-Vitórias do simulador em 100 lutas por classe, para quem chega à rodada:
+Vitórias (%) do simulador contra cada chefe ficam em `src/data/vitorias.js`, geradas por `npm run classificar` (260 runs por classe, 27/12). As notas dos contratos saem dali: **rode de novo depois de mudar carta ou inimigo**. Os números antigos deste arquivo foram apagados porque eram de antes de várias mudanças.
 
-| Inimigo | Caçador | Shinobi | Hacker |
-|---|---|---|---|
-| Medusa | 93% | 58% | 81% |
-| Flautista | 92% | 88% | 85% |
-| Cavaleiro | 87% | 92% | 90% |
-| Paladino | 72% | 60% | 84% |
-| Feiticeira | 66% | 82% | 87% |
-| Arqueira | 63% | 70% | 85% |
+O simulador joga pior que o dono, que diz vencer sempre com o Caçador, mas apertado. Meta: 85% na rodada 6, 83% na 7 e 80% na 8.
 
-A tabela é de antes de o Hacker perder força em 25/12 (Drone de Café 2/3 e Robô Aspirador 2/2) e das neutras novas. Depois disso, runs completas em 1.000 por classe: Hacker 43%, Caçador 33%, Shinobi 33%.
-
-Meta: 85% na rodada 6, 83% na 7 e 80% na 8. Estes números valem no lugar dos mais antigos de `docs/plano.md`. O simulador joga pior que o dono, que diz vencer sempre com o Caçador, mas apertado.
+O `aprendido.json` guarda o treino de 26/12, mais o valor das cartas novas. Um treino completo em 27/12 (3.000 lutas por classe) fez o Caçador jogar pior (23% contra 30%) e foi descartado.
 
 ## Código
 
@@ -100,12 +93,29 @@ JavaScript puro em módulos, sem framework. O esbuild junta `src` em `dist`. Ima
 |---|---|
 | `npm install` | Só na primeira vez (Node 20 ou mais novo) |
 | `npm run montar` | Gera `dist`. Obrigatório depois de editar `src` |
-| `npm test` | Monta e testa. Em 25/12: 79 testes, todos passam |
+| `npm test` | Monta e testa. Em 27/12: 202 testes, todos passam |
 | `npm run simular -- 100 shinobi normal arqueira` | Mede uma luta. Classe pode ser `todas`; nível, `rapido`, `normal` ou `forte` |
-| `npm run simular -- 100 hacker normal --novo` | Runs com o baralho novo. `--novas`: baralho original com as recompensas novas |
+| `npm run simular -- 100 hacker normal --novo` | Runs com o segundo baralho. `--novas`: baralho original com o quinto tipo. `--descobertas`, `--nivel=5` (classe A) e `--poder=entrevista` também funcionam |
+| `npm run classificar` | Mede cada chefe por classe e grava as notas dos contratos (cerca de 7 min) |
 | `npm run treinar` | Reaprende o valor das cartas (cerca de 5 min). Rode depois de criar ou mudar cartas |
 
 Para jogar, abra `index.html`. O mapa das pastas está no `README.md`.
+
+**Sistemas da guilda: onde fica cada coisa**
+
+| Assunto | Dados | Regra | Tela |
+|---|---|---|---|
+| Notas e características | `src/data/contratos.js`, `vitorias.js` | `createBattle` (`battle/state.js`) e `engine/run` | `src/ui/guilda.js` |
+| Quadro e bolsa | `src/data/config.js` | `quadroDe`, `chooseMission` e `contrato`, em `engine/run/index.js` | `telaQuadro` |
+| Freela | `config.js` | `freelas`, em `engine/run/rewards.js` | `TELA.pacotes` |
+| Descoberta | `src/data/cards/descobertas.js` | `engine/run/descoberta.js` | `TELA.especial` e Compêndio |
+| Poderes alternativos | `poderes`, em `src/data/classes` | `poderDe` | `escolhaPoder`; ícones em `src/ui/poderes.js` |
+| Estatísticas e condições | `cond` da carta ou do poder | `estatistica` e `achou`, em `engine/conquistas.js` | avisos em `src/ui/conquistas.js` |
+| Ficha, Funcionário e Serviço do Dia | | `engine/ficha.js` e `engine/run/dia.js` | `telaFicha`, `doMes` e `telaDia` |
+| Ajustes | | | `src/ui/ajustes.js` e `volumes`, em `som.js` |
+
+- **Descoberta nova:** carta em `descobertas.js` com `estilo` ou `passivas` e `cond`, desenho em `characters/descobertas.js` e, se for magia, uma linha em `USOS`, na IA.
+- **Passiva nova** que faça efeito em um momento certo: chame `g.ativa('id')` nele, para contar nas conquistas e nas cartas que reagem a passivas.
 
 **Para criar uma rodada nova**
 1. Cartas em `src/data/cards/enemies/rodadaN.js` e inimigos em `src/data/enemies/rodadaN.js`. Inclua os dois no `index.js` de cada pasta.
@@ -117,6 +127,7 @@ Para jogar, abra `index.html`. O mapa das pastas está no `README.md`.
 7. Atualize `docs/regras.md`, `docs/plano.md`, `docs/redesign/05_TEXTOS.md` e este arquivo.
 
 **Cuidados aprendidos**
+- Conquista e carta podem ter o mesmo id (`barril`, `fenix`). O aviso só trata como carta o que tem `descoberta`.
 - O id de cada carta é único no jogo inteiro. Duas cartas com o mesmo id já causaram um erro (`rato_ficha`).
 - `src/engine` não pode depender da tela. Animação nova entra em `MOSTRA`, no `main.js`.
 - No iPhone, `filter` em carta deixava tudo cinza. Use uma camada por cima. O som só começa depois de um toque.
@@ -130,6 +141,8 @@ Para jogar, abra `index.html`. O mapa das pastas está no `README.md`.
 
 - `docs/regras.md`: regras completas, classes, cartas e inimigos.
 - `docs/plano.md`: decisões, propostas e ideias.
+- `docs/sugestoes.md`: ideias de 27/12, nenhuma aprovada.
+- Análise de design e roadmap: documento de K em claude.ai, "Guild for Hire: análise de design e roadmap". É de lá que vieram os sistemas da guilda.
 - `docs/redesign`: história do mundo, textos e direção do visual novo. O visual novo só tem poucas artes prontas; o protótipo usa os desenhos em SVG até todas existirem. `04_PROPOSTAS_NAO_APROVADAS.md` é o que o nome diz.
 
 Se algum documento discordar do código, vale o código.

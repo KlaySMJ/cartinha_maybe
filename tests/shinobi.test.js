@@ -126,7 +126,7 @@ test('ataque do herói segue a mesa vazia e recebe dano de volta', () => {
   assert.deepEqual(B.heroAttackTargets(b, 'player'), [f[0].uid]);
   B.heroAttack(b, f[0].uid);
   assert.equal(f[0].hp, CARDS.slimegordo.hp - CARDS.katana.atk);
-  assert.equal(p.hp, p.maxHp - 3);
+  assert.equal(p.hp, p.maxHp - 2); // 3 do Slime Gordo, menos 1 da passiva da classe
 });
 
 test('Atropelar na arma passa o excesso; Esquivo ignora a mesa', () => {
@@ -193,4 +193,11 @@ test('lutas completas com todas as cartas não quebram', () => {
       assert.ok(!p.weapon || p.weapon.dur > 0);
     }
   }
+});
+
+test('a passiva inata tira 1 do dano de volta e a Bomba de Fumaça dá durabilidade', () => {
+  const golpe = (passives, foe) => { const { b, p, f } = setup({ foes: [foe], weapon: 'katana' }); p.passives = passives; const hp = p.hp; B.heroAttack(b, f[0].uid); return hp - p.hp; };
+  const volta = CARDS.orc.atk;
+  assert.equal(golpe([], 'orc'), volta); assert.equal(golpe(['kunai_inata'], 'orc'), volta - 1); assert.equal(golpe(['kunai_inata'], 'gosmicula'), 0, 'nunca cura');
+  const { b, h, p } = setup({ hand: ['bomba_fumaca'], weapon: 'katana' }); B.playCard(b, 'player', h[0], []); assert.equal(p.weapon.atk, CARDS.katana.atk + 1); assert.equal(p.weapon.dur, CARDS.katana.dur + 1);
 });
