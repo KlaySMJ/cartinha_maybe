@@ -2,6 +2,7 @@ import { arma, campo, criatura, magia } from './helpers.js';
 
 // offer:       efeito de Oferenda, ativado quando a criatura é sacrificada ou tributada
 // weaponBonus: ataque que a arma ganha enquanto a criatura está em campo
+// reach (arma): o herói não sofre dano de volta ao atacar criaturas com ela
 export const shinobi = {
   // Fichas
   kunai: arma('Kunai', '🗡️', 0, 1, 1, { token: true, fine: 'Sempre tem uma. Ninguém sabe de onde sai.' }),
@@ -18,13 +19,14 @@ export const shinobi = {
   shuriken: magia('Shuriken', '✴️', 1, 'Cause 3 de dano a uma criatura.', { target: ['criatura'], fine: 'Não é um pião. Já perguntaram.', play: g => g.damage(g.targets[0], 3) }),
 
   // Golpe Único
-  discipulo: criatura('Discípulo Empolgado', '🔥', 2, 2, 2, { arch: 'golpe', text: 'Oferenda: sua arma recebe +3 de ataque.', fine: 'Leu só o primeiro capítulo e já quer a técnica final.', offer: { text: '+3 de ataque', use: g => g.improve({ atk: 3 }) } }),
+  discipulo: criatura('Discípulo Empolgado', '🔥', 2, 2, 2, { arch: 'golpe', text: 'Oferenda: sua arma recebe +2 de ataque e +1 de durabilidade.', fine: 'Leu só o primeiro capítulo e já quer a técnica final.', offer: { text: '+2 de ataque e +1 de durabilidade', use: g => g.improve({ atk: 2, dur: 1 }) } }),
   raposa: criatura('Raposa de Recados', '🦊', 3, 3, 2, { arch: 'golpe', kw: ['Investida'], text: 'Oferenda: sua arma recebe +1 de ataque.', fine: 'Entrega em mãos. Ou em patas, conforme o plano.', offer: { text: '+1 de ataque', use: g => g.improve({ atk: 1 }) } }),
   tutorial: magia('Tutorial de Técnica Secreta', '📱', 2, 'Sua arma recebe +2 de ataque e Atropelar.', { arch: 'golpe', fine: 'Deixe seu joinha antes do golpe final.', play: g => g.improve({ atk: 2, kw: 'Atropelar' }) }),
   grito: magia('Gritar o Nome do Golpe', '📢', 1, 'Sua arma recebe +3 de ataque neste turno.', { arch: 'golpe', fine: 'Quanto mais comprido o nome, maior o dano.', play: g => g.improve({ temp: 3 }) }),
   clones_oferta: magia('Clones em Oferta', '👥', 2, 'Invoque três Clones 1/1.', { arch: 'golpe', needsSpace: true, fine: 'Leve três, pague dois. Mas são clones!', play: g => { for (let i = 0; i < 3; i++) g.summon('clone_ficha'); } }),
 
   // Forja
+  espada_longa: arma('Espada Comprida Demais', '📏', 2, 1, 3, { arch: 'forja', reach: true, text: 'Seu herói não sofre dano ao atacar criaturas com esta arma.', fine: 'Não cabe na bainha, no elevador nem no ônibus.' }),
   martelo: arma('Martelo de Obra', '🔨', 4, 4, 4, { arch: 'forja', kw: ['Atropelar'], fine: 'Emprestado do vizinho em 1583.' }),
   fita: magia('Fita Isolante', '🩹', 1, 'Sua arma recebe +1 de ataque e +1 de durabilidade.', { arch: 'forja', fine: 'O quinto elemento.', play: g => g.improve({ atk: 1, dur: 1 }) }),
   bigorna: campo('Bigorna Portátil', '⚒️', 2, 'Por 3 turnos: no início do seu turno, sua arma recebe +1 de ataque.', { arch: 'forja', turns: 3, fine: 'Portátil é modo de dizer.', onStart: g => g.improve({ atk: 1 }) }),

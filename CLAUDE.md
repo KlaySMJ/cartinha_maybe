@@ -93,9 +93,9 @@ K achou rápido demais. Agora toda carta do inimigo para à esquerda pelo tempo 
 ## Desempenho (25/12)
 
 K achou o jogo pesado e pediu que as imagens carregassem só quando preciso.
-- **`dist` agora tem mais arquivos:** `jogo.js`, `jogo-estilo.css`, `musica.js`, `musica_luta.js`, `musica_silverpawn.js` e as pastas `arte` e `vozes`. Copie todos ao mover o jogo.
+- **`dist` agora tem mais arquivos:** `jogo.js`, `jogo-estilo.css`, `musica.js`, `musica_luta.js`, `musica_silverpawn.js`, `musica_loja.js`, `musica_final.js` e as pastas `arte` e `vozes`. Copie todos ao mover o jogo.
 - **Imagens:** cada `.webp` fica solto em `dist/arte` e carrega quando aparece. Os desenhos SVG das cartas e os cenários são montados no primeiro uso.
-- **Trilha:** carrega depois do primeiro toque e só com o som ligado. O ruído de escritório não entra mais no jogo montado. Agora são três músicas, uma por arquivo `dist/musica*.js`.
+- **Trilha:** carrega depois do primeiro toque e só com o som ligado. O ruído de escritório não entra mais no jogo montado. Agora são cinco músicas, uma por arquivo `dist/musica*.js`.
 - **Vozes, a pedido de K (26/12):** saíram do `jogo.js`, que caiu de 7,1 MB para 1 MB. Cada uma fica em `dist/vozes` e carrega no começo da luta que pode usá-la (`preparaVozes`, em `som.js`) ou na hora. Voz que falha ou demora mais de 0,35 s dá lugar ao carimbo.
 - **Fora da luta:** a classe `fora` no `#stage` esconde a mesa, para ela não animar por trás das telas.
 - **Cartas da mão:** a sombra é `box-shadow`. Não volte para `filter`, que é caro em carta que se mexe.
@@ -169,12 +169,42 @@ Pedido de K: Shinobi e Hacker aparecem só da cintura para cima, cortados na tá
 - **Tela de conclusão, a pedido de K:** `TELA.final`, em `main.js`, com turnos, cartas, passivas, as dez lutas e o carimbo "Quitado" (`.quitado` e `.resumo`, no CSS). Textos nossos, para K avaliar.
 - **Medição (100 lutas por classe, Caçador/Shinobi/Hacker):** 90/45/63. Em runs completas, com a loja da 9: 93/62/71 contra ele, e 35%/21%/21% das 200 runs venceram as 10 rodadas. O simulador não tinha sido treinado de novo nessa medição.
 
+## Ao Vivo reduzido (26/12)
+
+A pedido de K: R.A.I.D invoca 3 criaturas do Hacker de custo 2 ou menos (eram de qualquer custo), Betty reage uma vez por turno e o Avatar de Dragão lança 3 magias (eram 4). Medição (100 runs, mesmos sorteios): original 66% → 57%, novo 25% → 27%. A frase do R.A.I.D agora cita a torradeira no lugar da impressora, aprovado por K (27/12).
+- **No Ar (Hacker novo), a pedido de K (27/12):** um segundo React no lugar de um O Chat Decide. O React foi a 3 disparos e voltou a 2 no mesmo dia, depois do teste. Boa Noite, Chat também embaralha um Encerrar a Live (`encerrar`: custo 2, dá 2 magias aleatórias do Hacker), carta que só existe por ele e aparece em Fichas no Compêndio. Escolhas nossas, a confirmar: frase e desenho dela, as magias irem para a mão e ela não sair em pacote, loja nem sorteio. Medição (mesmos sorteios): Slime 58% → 94% e Cogumelo 76% → 94% (200 lutas), runs completas 27% (100) → 50% (200; com 3 disparos, 64%; o original está em 57%). O jogador simulado não foi treinado de novo.
+
+## Reposição do Caçador (26/12)
+
+Correção pedida por K: a redução podia ser usada duas vezes no mesmo turno (uma morte no turno do inimigo e outra no do jogador). Agora vale para uma criatura por turno (`side.turn.descontou`, em `actions.js`). Depois de usada, outra morte no mesmo turno não conta nem guarda redução para o turno seguinte.
+
+## Simulador com estilos de jogo (26/12)
+
+Pedido de K: medir várias formas de jogar, para dar buffs e nerfs sem depender de uma estratégia só. Nenhuma carta ou regra mudou.
+
+- **Comando:** `npm run estrategias` (`tools/estrategias.mjs`). Compara 5 estilos (equilibrado, agressivo, paciente, iniciante, aleatório; `ESTILOS`, em `jogador.mjs`) e a aposta em um tipo só de carta. Quem perde continua, só para medir todos os inimigos. O nível padrão, `rapido`, dá números um pouco menores que o `normal`. 150 runs por combinação levam uns 55 minutos.
+- **Treino:** refeito com 6.000 lutas por classe, contra a rodada 9: `npm run treinar -- 6000 --rodada 9`. Contra o boss provisório, o Shinobi sorteado vence 2% e o treino não aprende.
+- **Runs completas (200, nível normal, regras atuais, recompensas novas liberadas, margem de 7 pontos):** Caçador original 45% e novo 56%; Shinobi 8% e 13%; Hacker 66% e 29%.
+- **Baralho original sem as recompensas novas (200, antes da passiva na rodada 1):** Caçador 33%, Shinobi 25%, Hacker 25%. As recompensas novas parecem ajudar muito o Hacker e atrapalhar o Shinobi.
+- **Estilos (150, `rapido`, antes da passiva na rodada 1; equilibrado/agressivo/paciente):** Caçador 20/21/31 e novo 45/33/33; Shinobi 5/1/1 e novo 4/2/3; Hacker 61/44/51 e novo 23/19/25. Iniciante e aleatório: 0% em todos.
+- **Por tipo (runs vencidas):** Ao Vivo 43%, Spam 28%, Captura 27%, Brutamontes 26%, Malware e Nuvem 25%, Equipados 22%, Descartáveis e Ligeiros 19%, Bots 15%, Forja e Sombras 5%, Arremesso 3%, Golpe Único e Veneno 1%.
+- **Inimigos mais difíceis (equilibrado):** Paladino 63%, Boss Provisório 67% (Shinobi 21%), Feiticeira 70%, Arqueira 72%, Flautista e Lince 73%. O Centauro e a Guerreira (rodada 9, 92% e 93%) são bem mais fáceis que as rodadas 7 e 8.
+- **Hacker novo:** acaba o baralho cedo. Nível normal: 56% contra o Slime, e 48% das lutas terminam por fim de baralho.
+- **Testes do Shinobi (100 runs, original/novo, antes das mudanças abaixo):** hoje 9%/10%. Rodízio a 2, Marinada a 3 e Vapor com +1 de durabilidade: 8%/13%. Com isso, toda Oferenda dando +1 de durabilidade: 19%/27%; toda Oferenda comprando 1 carta: 41%/38%. Desses, K aplicou só a Oferenda (abaixo); o Veneno fica como está por enquanto.
+- **Oferenda compra 1 carta, a pedido de K (26/12):** regra geral da palavra-chave, em `deaths.js`, para compensar a criatura perdida. Vale também por tributo. O texto das cartas não repete a regra. A Raposa de Recados não tem compra própria: só a geral. Medição (100 runs): original 10% → 40%, novo 14% → 35%.
+- **Aplicado no Shinobi, a pedido de K (26/12):** Discípulo Empolgado: a Oferenda dá +2 de ataque e +1 de durabilidade (era +3 de ataque). Dragão de Origami: também dá +1 de durabilidade. Carta nova na Forja: arma de custo 2, 1/3, com a qual o herói não sofre dano ao atacar criaturas (`reach`, em `weapons.js`). Escolhas nossas, a confirmar: o nome Espada Comprida Demais (`espada_longa`), a frase e o desenho. Medição curta (100 runs): original 9% → 10%, novo 10% → 14%, dentro da margem.
+
+## Primeira passiva depois da rodada 1 (26/12)
+
+Pedido de K: a primeira passiva vem logo depois da primeira vitória, antes da rodada 2 (era depois da 2). A segunda continua depois do Silverpawn. É só `PASSIVE_ROUNDS`, em `src/data/config.js`. Run salva na rodada 2 sem passiva recebe a dela ao vencer essa rodada.
+- **Medição (400 runs por classe, antes e depois, sem treinar de novo):** Esqueletos 81% → 93% (Caçador), 90% → 96% (Shinobi) e 83% → 88% (Hacker). Runs completas: Caçador 34% → 40%, Shinobi 21% → 22%, Hacker 18% → 15%, perto da margem de erro.
+
 ## Vozes de invocação (25/12)
 
 - **Regra de K:** todo som do jogo vem do ElevenLabs. Exceção autorizada por ele em 26/12, por enquanto: as três músicas foram compostas por código.
 - **Como funciona:** cada criatura tem uma voz em `src/ui/invocacoes.js`; sem o arquivo `inv_...`, toca só o carimbo. Quem tem voz não toca o carimbo (pedido de K, 26/12).
 - **Situação:** todas as criaturas estão no mapa de vozes e os 116 sons estão no jogo, com o `inv_drone` refeito. O volume já é igualado por `mede`, em `som.js`. `tools/baixar-sons.mjs` e `.bat` não são mais necessários: K prefere baixar os sons ele mesmo.
-- **Músicas por tela (26/12), a pedido de K:** `musica` toca no menu, cartas, loja e missões; `musica_luta`, nas lutas; `musica_silverpawn` (punk rock), na luta dele. `pinta` escolhe com `musica()`. Arquivo `musica_` + id do inimigo vale só para aquela luta. Trocar um arquivo de música exige acertar a duração em `LACO`, em `som.js`.
+- **Músicas por tela (26/12), a pedido de K:** `musica` toca no menu, cartas e missões; `musica_loja` (bossa nova), na loja; `musica_final` (galope com órgão, coro e o tema do menu), na luta da última rodada (`LAST_ROUND`), seja qual for o chefe; `musica_luta`, nas lutas; `musica_silverpawn` (punk rock), na luta dele. `pinta` escolhe com `musica()`. Arquivo `musica_` + id do inimigo vale só para aquela luta. Trocar um arquivo de música exige acertar a duração em `LACO`, em `som.js`.
 - **Efeitos novos (26/12), a pedido de K:** 22 sons do ElevenLabs: vitória, derrota, poder de cada classe, dano forte e no herói, redução, bloqueio, golpe de arma, flecha, magia de cada classe e dos inimigos, compra e a habilidade de cinco chefes. A lista de quando cada um toca está em `src/ui/sons/LEIA.md`; volumes em `VOL`, em `som.js`. Fluxo no ElevenLabs: "Guild for Hire - vitoria e poderes". K não gostou dos sons de dano forte e no herói (todo dano usa o `baque`) nem do de derrota (fica a `lampada`, decisão dele). `inv_cobra`, `inv_afiador`, `inv_gato`, `inv_rascunho`, `inv_sapo` e `alarme` vieram com estalo ou corte no fim e foram aparados aqui: não troque pelos originais de Downloads.
 
 ## Identidade das classes (26/12)
@@ -190,7 +220,7 @@ Pedido de K: saber de que classe é cada carta. Um selo redondo com o símbolo d
 - **Palco do Silverpawn, a pedido de K (26/12):** o prompt parte do cenário atual do jogo e só melhora o acabamento. Referência: `docs/redesign/arte-original/palco_original.png`.
 - **Silverpawn (26/12):** mesmo caso: o prompt parte do desenho atual do jogo. Referência: `docs/redesign/arte-original/silverpawn_original.png`.
 - **Artes de K no jogo (26/12):** Caçador novo, Shinobi (a versão sem biombo), Hacker, atendente da loja e Entregadora Fantasma. Heróis em `HER` e criaturas de corpo inteiro em `NOVAS`, os dois em `main.js`. Para pôr outra criatura: salvar o `.webp` em `src/ui/arte`, importar e acrescentar em `NOVAS`; ela sai do pedestal sozinha. Originais em `docs/redesign/arte-original`.
-- **Falta no brief:** as 18 cartas dos grupos Arremesso, Equipados e Nuvem, as 12 passivas novas e as 64 cartas dos baralhos novos.
+- **Falta no brief:** as 18 cartas dos grupos Arremesso, Equipados e Nuvem, as 12 passivas novas, as 64 cartas dos baralhos novos e a Espada Comprida Demais.
 - Carta, chefe, passiva ou cenário novo também precisa entrar no brief.
 
 ## Depois

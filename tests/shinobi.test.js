@@ -24,11 +24,30 @@ const round = b => { B.endTurn(b); b.sides.enemy.hand = []; B.endTurn(b); };
 test('classe tem deck de 10 e 5 cartas novas por arquétipo', () => {
   const deck = CLASSES.shinobi.deck;
   assert.equal(deck.length, 10);
-  for (const arch of Object.keys(CLASSES.shinobi.archetypes).filter(x => x !== CLASSES.shinobi.novo.arch)) assert.equal(Object.keys(shinobi).filter(id => shinobi[id].arch === arch && !deck.includes(id)).length, { golpe: 5 }[arch] ?? 6, arch);
+  for (const arch of Object.keys(CLASSES.shinobi.archetypes).filter(x => x !== CLASSES.shinobi.novo.arch)) assert.equal(Object.keys(shinobi).filter(id => shinobi[id].arch === arch && !deck.includes(id)).length, { golpe: 5, forja: 7 }[arch] ?? 6, arch);
   for (const id of Object.keys(shinobi)) assert.equal(CARDS[id], shinobi[id], 'id repetido em outro arquivo: ' + id);
   const run = newRun(4, 'shinobi');
   assert.equal(makePacks(run).length, 3);
   assert.equal(new Set(makePassives(run)).size, 3);
+});
+
+test('Espada Comprida Demais não leva dano de volta de criatura e não gasta a Meditação Guiada', () => {
+  const { b, p, f } = setup({ foes: ['orc'], weapon: 'espada_longa', passives: ['meditacao'] }), hp = p.hp, vida = f[0].hp;
+  B.heroAttack(b, f[0].uid);
+  assert.equal(p.hp, hp); assert.equal(f[0].hp, vida - 1); assert.equal(p.weapon.dur, 2); assert.ok(!p.once.calmo);
+});
+
+test('toda Oferenda compra 1 carta; morrer em combate, não', () => {
+  for (const id of Object.keys(CARDS).filter(i => CARDS[i].offer)) { const y = setup({ mine: [id], weapon: 'katana' }); B.offer(y.b, y.m[0].uid); assert.equal(y.p.hand.length, 1, id); }
+  const x = setup({ mine: ['aprendiz'], foes: ['orc'], weapon: 'katana' });
+  B.attack(x.b, x.m[0].uid, x.f[0].uid); assert.equal(x.p.board.length, 0); assert.equal(x.p.hand.length, 0);
+});
+
+test('Discípulo Empolgado e Dragão de Origami dão durabilidade', () => {
+  let x = setup({ mine: ['discipulo'], weapon: 'espada_usada' });
+  B.offer(x.b, x.m[0].uid); assert.equal(x.p.weapon.atk, 5); assert.equal(x.p.weapon.dur, 3);
+  x = setup({ hand: ['origami'], weapon: 'espada_usada' });
+  B.playCard(x.b, 'player', x.h[0], {}); assert.equal(x.p.weapon.atk, 7); assert.equal(x.p.weapon.dur, 3);
 });
 
 test('arma equipa, ataca no mesmo turno, uma vez por turno, e quebra', () => {

@@ -88,9 +88,9 @@ export function heroAttack(b, target) {
   emit(b, 'attack', { uid: 'hero:' + s, target }, `${side.name}: ataque com ${name} em ${typeof target === 'string' ? b.sides[foe].name : def(find(b, target)).name}.`);
   if (typeof target === 'string') damageHero(b, foe, a);
   else {
-    const calmo = !side.once.calmo && side.passives.some(p => PASSIVES[p].calmAttack);
+    const calmo = !def(w).reach && !side.once.calmo && side.passives.some(p => PASSIVES[p].calmAttack);
     if (calmo) side.once.calmo = true;
-    const t = find(b, target), back = calmo ? 0 : getAtk(b, t), dado = soak(b, t, a), excess = dado - t.hp;
+    const t = find(b, target), back = calmo || def(w).reach ? 0 : getAtk(b, t), dado = soak(b, t, a), excess = dado - t.hp;
     t.hp -= dado; if (dado > 0) t.hurt = true;
     if (dado) emit(b, 'damage', { hits: [{ target, n: dado }] });
     damageHero(b, s, back);

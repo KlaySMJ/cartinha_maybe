@@ -1,5 +1,5 @@
 export const cacador = {
-  reposicao: { name: 'Reposição', icon: '🔁', innate: true, text: 'Na primeira vez em cada turno que uma criatura sua morre, sua próxima criatura custa 1 a menos.', onFirstDeath: g => g.discount(1) },
+  reposicao: { name: 'Reposição', icon: '🔁', innate: true, text: 'Na primeira vez em cada turno que uma criatura sua morre, sua próxima criatura custa 1 a menos. Só vale para uma criatura por turno.', onFirstDeath: g => { if (!g.side.turn.descontou) g.discount(1); } },
 
   equipe: { name: 'Equipe Completa', icon: '🙋', cls: 'cacador', text: 'Comece cada luta com um Substituto 1/1 em campo.', onBattleStart: g => g.summon('substituto') },
   taxa: { name: 'Taxa de Rescisão', icon: '💸', cls: 'cacador', text: 'Na primeira vez em cada turno que uma criatura sua morre, cause 1 de dano ao herói inimigo.', onFirstDeath: g => g.damage(g.foeHero, 1) },

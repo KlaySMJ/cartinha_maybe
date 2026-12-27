@@ -7,7 +7,7 @@ import { LAST_ROUND } from '../src/data/config.js';
 import * as B from '../src/engine/battle/index.js';
 import { enemyTurn } from '../src/engine/ai/index.js';
 import { debugRun } from '../src/engine/run/debug.js';
-import { winBattle } from '../src/engine/run/index.js';
+import { leaveShop, newRun, takePack, takePassive, takeSpecial, winBattle } from '../src/engine/run/index.js';
 import { drawn } from '../src/ui/art/index.js';
 
 test('boss provisório: só cartas e passivas que já existem, 42 cartas e até 3 cópias', () => {
@@ -26,4 +26,14 @@ test('a IA do boss provisório joga lutas inteiras, com as três classes', () =>
     for (let i = 0; i < 400 && !b.winner; i++) { if (b.active === 'enemy') { enemyTurn(b); continue; } const c = b.sides.player.hand.find(h => !B.whyNotPlay(b, 'player', h.uid) && !CARDS[h.id].target && !CARDS[h.id].tribute); if (c) B.playCard(b, 'player', c.uid); else B.endTurn(b); }
     assert.ok(b.winner, cls + seed);
   }
+});
+
+test('a primeira passiva vem depois da primeira vitória, antes da rodada 2; a segunda, depois da 5', () => {
+  const run = newRun(5), quando = [];
+  while (run.stage !== 'vitoria') {
+    if (run.stage === 'missao') winBattle(run, {}); else if (run.stage === 'pacote') takePack(run, 0);
+    else if (run.stage === 'passiva') { quando.push(run.round); takePassive(run, 0); } else if (run.stage === 'especial') takeSpecial(run, 0); else leaveShop(run);
+  }
+  assert.deepEqual(quando, [1, 5]);
+  const antiga = newRun(5); antiga.round = 2; winBattle(antiga, {}); takePack(antiga, 0); assert.equal(antiga.stage, 'passiva'); // salva antes da mudança
 });

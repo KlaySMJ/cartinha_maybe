@@ -3,6 +3,8 @@
 //   npm run treinar            3000 lutas por classe
 //   npm run treinar -- 6000    mais lutas, valores mais confiáveis
 //   npm run treinar -- 3000 hacker   só uma classe
+//   npm run treinar -- 6000 --rodada 9   treina contra os inimigos de outra rodada. Use enquanto a 10 tiver o boss provisório:
+//   contra ele, o Shinobi com baralho sorteado quase nunca vence (2%) e o treino não aprende nada
 // Metade dos treinos usa o baralho novo da classe, e as recompensas novas entram em todos.
 import { readFileSync, writeFileSync } from 'node:fs';
 import { LAST_ROUND } from '../src/data/config.js';
@@ -13,7 +15,8 @@ import { enemyTurn } from '../src/engine/ai/index.js';
 import { debugRun } from '../src/engine/run/debug.js';
 import { NIVEIS, trocaInicial, turno } from './jogador.mjs';
 
-const N = +(process.argv[2] || 3000), so = process.argv[3], alvos = Object.keys(ENEMIES).filter(id => ENEMIES[id].round === LAST_ROUND);
+const args = process.argv.slice(2), r = args.indexOf('--rodada'), RODADA = r < 0 ? LAST_ROUND : +args.splice(r, 2)[1];
+const N = +(args[0] || 3000), so = args[1], alvos = Object.keys(ENEMIES).filter(id => ENEMIES[id].round === RODADA);
 const arq = new URL('./aprendido.json', import.meta.url), valores = {};
 
 // Resolve (XtX + r·I) w = Xty por eliminação de Gauss.

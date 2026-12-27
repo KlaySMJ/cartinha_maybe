@@ -3090,11 +3090,11 @@ svg .f {
   place-items: center;
   font-size: 30px;
 }
-.carta.presa-rede::before {
+.carta.presa-rede .corpo::after {
   content: "Capturada";
   position: absolute;
   left: 50%;
-  top: -20px;
+  top: -25px;
   transform: translateX(-50%) rotate(-2deg);
   background: #9be37a;
   color: var(--ink);

@@ -38,7 +38,9 @@ Coloque aqui os sons em `.mp3` com estes nomes e rode `npm run montar`.
 | `compra` | Compra na loja |
 | `maquina` | Telas de recompensa |
 | `lampada` | Derrota |
-| `musica` | Música do menu, das escolhas de cartas, da loja e das missões |
+| `musica` | Música do menu, das escolhas de cartas e das missões |
+| `musica_loja` | Música da loja |
+| `musica_final` | Música da luta da última rodada, seja qual for o chefe |
 | `musica_luta` | Música das lutas |
 | `musica_silverpawn` | Música da luta do Silverpawn. Outro chefe ganha a dele com `musica_` + o id dele |
 | `escritorio` | Fundo antigo, usado só enquanto não houver `musica` |

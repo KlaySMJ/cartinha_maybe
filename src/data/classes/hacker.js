@@ -3,7 +3,7 @@ export const hacker = {
   deck: ['ping', 'ping', 'script', 'ram', 'sobrecarga', 'marketing', 'aspirador', 'drone', 'drone', 'suporte'],
   deckName: 'Kit de Sobrevivência',
   // segundo baralho inicial, liberado ao vencer o UNLOCK_ENEMY com a classe. arch: tipo de recompensa que vem junto
-  novo: { name: 'No Ar', pitch: 'Abra a live e deixe o chat escolher as magias.', arch: 'aovivo', deck: ['enquete', 'enquete', 'boa_noite', 'boa_noite', 'fa_um', 'fa_um', 'camera_capacete', 'camera_capacete', 'reacao', 'moderador'] },
+  novo: { name: 'No Ar', pitch: 'Abra a live e deixe o chat escolher as magias.', arch: 'aovivo', deck: ['enquete', 'reacao', 'boa_noite', 'boa_noite', 'fa_um', 'fa_um', 'camera_capacete', 'camera_capacete', 'reacao', 'moderador'] },
   passive: 'overclock',
   archetypes: { spam: 'Spam', bots: 'Bots', malware: 'Malware', nuvem: 'Nuvem', aovivo: 'Ao Vivo' },
   power: {

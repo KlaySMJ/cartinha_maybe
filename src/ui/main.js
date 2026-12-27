@@ -58,7 +58,7 @@ const texto = d => { const k = [...(d.tribute ? [`Tributo ${d.tribute}`] : []), 
 const frase = id => CARDS[id].fine || FRASES[id] || '';
 const nomeTipo = d => d.type === 'magia' ? 'Magia comum' : TYPE_NAMES[d.type];
 // Identidade de classe: um selo com o símbolo dela no canto de cima, à direita. Neutras e inimigas não têm.
-const FICHAS = { cacador: ['substituto'], shinobi: ['kunai', 'clone_ficha'], hacker: ['popup_ficha', 'folha_ficha'] };
+const FICHAS = { cacador: ['substituto'], shinobi: ['kunai', 'clone_ficha'], hacker: ['popup_ficha', 'folha_ficha', 'encerrar'] };
 const dono = id => { const d = CARDS[id]; return d.inicial || d.special || Object.keys(CLASSES).find(k => d.arch in CLASSES[k].archetypes || CLASSES[k].deck.includes(id) || FICHAS[k].includes(id)) || ''; };
 const SELO = {
   cacador: '<ellipse cx="50" cy="65" rx="21" ry="17"/><ellipse cx="22" cy="46" rx="8.5" ry="11.5" transform="rotate(-22 22 46)"/><ellipse cx="40" cy="29" rx="8.5" ry="12.5"/><ellipse cx="60" cy="29" rx="8.5" ry="12.5"/><ellipse cx="78" cy="46" rx="8.5" ry="11.5" transform="rotate(22 78 46)"/>',
@@ -117,7 +117,7 @@ function criaU(c) {
   B.addEventListener('contextmenu', ev => { ev.preventDefault(); insp(id); });
   B.addEventListener('pointerenter', () => { if (!sel || sel.kind !== 'card' || sel.fixo) foco(id, v()); }); B.addEventListener('pointerleave', () => { if (!sel || sel.kind !== 'card' || sel.fixo) foco(null); });
   B.addEventListener('focus', () => { if (B.matches(':focus-visible')) foco(id, v()); }); B.addEventListener('blur', () => { if (!sel) foco(null); });
-  const of = e.querySelector('.ofer'); if (of) { of.onpointerdown = ev => ev.stopPropagation(); of.onclick = () => { if (vivo()) { cancela(); faz(() => offer(b, c.uid)); } }; dicaObj(of, () => ['Oferenda', `Sacrifica esta criatura: ${CARDS[id].offer.text}${/arma/.test(CARDS[id].offer.text) ? '' : ' para a sua arma'}. Uma vez por turno.`, XS.player[o.slot] - 170, 330]); }
+  const of = e.querySelector('.ofer'); if (of) { of.onpointerdown = ev => ev.stopPropagation(); of.onclick = () => { if (vivo()) { cancela(); faz(() => offer(b, c.uid)); } }; dicaObj(of, () => ['Oferenda', `Sacrifica esta criatura: ${CARDS[id].offer.text}${/arma/.test(CARDS[id].offer.text) ? '' : ' para a sua arma'}. Você compra 1 carta. Uma vez por turno.`, XS.player[o.slot] - 170, 330]); }
   st.append(e); U.set(c.uid, o); return o;
 }
 function tiraU(uid) { const o = U.get(uid); if (o) { o.el.remove(); U.delete(uid); foco(null); } }
@@ -545,7 +545,7 @@ function usaLoja(id, escolha) {
 const fichas3 = (ids, a) => `<div class="escolhas">${ids.map((k, i) => `<button class="esc" data-a="${a}" data-v="${i}"><div class="obj">${quadro('p_' + k)}</div><b>${PASSIVES[k].name}</b><span>${PASSIVES[k].text}</span></button>`).join('')}</div>`;
 const T_ = $('#tela');
 function pinta(n) {
-  const luta = n === 'luta'; T_.hidden = luta; st.classList.toggle('fora', !luta); $('#sair').hidden = !['luta', 'missao', 'pacotes', 'passiva'].includes(n); [...st.children].forEach(e => { if (!['tela', 'insp', 'cartas', 'pasta', 'som', 'sair'].includes(e.id)) e.inert = !luta; }); const ganhou = n === 'vitoria' || n === 'final'; if (luta) { const M = 'musica_' + enemyOf(run); musica(temMusica(M) ? M : 'musica_luta'); return comeca(); } musica('musica', ganhou || n === 'derrota' ? 3 : 0); ger++; T_.innerHTML = `<div class="pal">${TELA[n]()}</div>`;
+  const luta = n === 'luta'; T_.hidden = luta; st.classList.toggle('fora', !luta); $('#sair').hidden = !['luta', 'missao', 'pacotes', 'passiva'].includes(n); [...st.children].forEach(e => { if (!['tela', 'insp', 'cartas', 'pasta', 'som', 'sair'].includes(e.id)) e.inert = !luta; }); const ganhou = n === 'vitoria' || n === 'final'; if (luta) { const M = 'musica_' + enemyOf(run); musica(temMusica(M) ? M : run.round === LAST_ROUND && temMusica('musica_final') ? 'musica_final' : 'musica_luta'); return comeca(); } musica(n === 'loja' ? 'musica_loja' : 'musica', ganhou || n === 'derrota' ? 3 : 0); ger++; T_.innerHTML = `<div class="pal">${TELA[n]()}</div>`;
   const P = (q, k, o) => T_.querySelectorAll(q).forEach((e, i) => e.animate(k, { fill: 'backwards', duration: calma ? 1 : 520, delay: calma ? 0 : i * 130 + (o || 150), easing: 'cubic-bezier(.34,1.4,.64,1)' }));
   const S = { vitoria: 'vitoria', final: 'vitoria', derrota: 'lampada', pacotes: 'maquina', passiva: 'maquina', especial: 'maquina', loja: 'sineta' }[n]; if (S) setTimeout(som, 350, S);
   if (n === 'pacotes') P('.pac', [{ transform: 'translateY(-900px) rotate(5deg)' }, { transform: 'none' }], 250); if (n === 'passiva') P('.rel', [{ transform: 'translateY(-900px)' }, { transform: 'none' }], 250);
@@ -573,7 +573,7 @@ function gruposDe(aba) {
   const todas = Object.keys(CARDS);
   if (aba === 'neutras') return [['Neutras', semFicha([...todas.filter(id => CARDS[id].arch === 'neutra'), 'quebragalho'])]];
   const C = CLASSES[aba], fichas = FICHAS[aba], tudo = DEBUG || liberado(aba); // o que ainda está trancado não aparece
-  return [['Iniciais', semFicha([...new Set(C.deck)])], ...(tudo ? [[C.novo.name, semFicha([...new Set(C.novo.deck)])]] : []), ...Object.entries(C.archetypes).filter(([k]) => tudo || k !== C.novo.arch).map(([k, n]) => [n, semFicha(todas.filter(id => CARDS[id].arch === k && (tudo || !CARDS[id].novo) && !C.deck.includes(id) && !CARDS[id].token))]), ['Especiais ★', semFicha(todas.filter(id => CARDS[id].special === aba))], ['Fichas', fichas]];
+  return [['Iniciais', semFicha([...new Set(C.deck)])], ...(tudo ? [[C.novo.name, semFicha([...new Set(C.novo.deck)])]] : []), ...Object.entries(C.archetypes).filter(([k]) => tudo || k !== C.novo.arch).map(([k, n]) => [n, semFicha(todas.filter(id => CARDS[id].arch === k && (tudo || !CARDS[id].novo) && !C.deck.includes(id) && !CARDS[id].token))]), ['Especiais ★', semFicha(todas.filter(id => CARDS[id].special === aba))], ['Fichas', fichas.filter(id => tudo || !CARDS[id].novo)]];
 }
 let sai = 0; // passiva que volta para a loja
 const testadas = k => { const C = CLASSES[k]; return [...new Set(C.novo.deck), ...Object.keys(CARDS).filter(id => CARDS[id].novo && C.archetypes[CARDS[id].arch])]; };

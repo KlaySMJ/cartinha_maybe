@@ -25,7 +25,7 @@ export const especiais = {
     lamina_laser: arma('Lâmina Laser', '🔦', 5, 6, 2, { kw: ['Atropelar'], fine: 'O barulhinho é ele fazendo com a boca.' }),
     tartaruga: criatura('Tartaruga Centenária', '🐢', 3, 1, 7, { weaponBonus: 1, text: 'Em campo: sua arma tem +1 de ataque.', fine: 'Venceu a lebre. Está esperando a revanche há 90 anos.' }),
     kitsune: criatura('Raposa de Nove Caudas', '🦊', 5, 5, 4, { text: 'Ao entrar: ganhe 3 de Fumaça.', fine: 'Uma cauda para cada mentira. Falta espaço.', onEnter: g => g.smoke(3) }),
-    origami: criatura('Dragão de Origami', '🐲', 5, 4, 3, { kw: ['Esquivo'], text: 'Ao entrar: sua arma recebe +4 de ataque.', fine: 'Dobrado mil vezes. Não gosta de chuva.', onEnter: g => g.improve({ atk: 4 }) }),
+    origami: criatura('Dragão de Origami', '🐲', 5, 4, 3, { kw: ['Esquivo'], text: 'Ao entrar: sua arma recebe +4 de ataque e +1 de durabilidade.', fine: 'Dobrado mil vezes. Não gosta de chuva.', onEnter: g => g.improve({ atk: 4, dur: 1 }) }),
     chuva: magia('Chuva de Shurikens', '🌧️', 3, 'Cause 1 de dano a todos os inimigos. Sua arma recebe +1 de ataque.', { fine: 'Leve um guarda-chuva. De ferro.', play: g => { g.damageMany(todas(g), 1); g.damage(g.foeHero, 1); g.improve({ atk: 1 }); } }),
     lua: campo('Lua de Sangue', '🌕', 3, 'Por 2 turnos: sua arma não perde durabilidade.', { turns: 2, keepsWeapon: true, fine: 'Acontece a cada mil anos, ou quando o roteiro precisa.' }),
     replay: magia('Replay', '⏪', 2, 'Seu herói pode atacar mais uma vez neste turno.', { fine: 'De novo, agora por outro ângulo.', play: g => g.extraHeroAttack() }),

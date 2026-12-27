@@ -5,6 +5,7 @@ import { CLASSES } from '../src/data/classes/index.js';
 import { ENEMIES } from '../src/data/enemies/index.js';
 import * as B from '../src/engine/battle/index.js';
 import { enemyTurn } from '../src/engine/ai/index.js';
+import { resolveDeaths } from '../src/engine/battle/deaths.js';
 import { battleSeed, enemyOf, newRun, refusePack, takePack } from '../src/engine/run/index.js';
 import { makePacks, makePassives } from '../src/engine/run/rewards.js';
 
@@ -80,6 +81,18 @@ test('tributo com espaço sobrando ainda invoca a ficha de Ao morrer', () => {
   B.playCard(b, 'player', h[0], { tributes: [m[0].uid] });
   assert.deepEqual(p.board.map(c => c.id), ['orc', 'substituto']);
   assert.equal(p.discount, 1, 'Reposição vale para a próxima criatura');
+});
+
+test('Reposição: só uma redução por turno, mesmo com morte no turno do inimigo', () => {
+  const { b, p, e } = setup({ mine: ['cavaleiro', 'cavaleiro'] });
+  const mata = () => { p.board[0].hp = 0; resolveDeaths(b); };
+  B.endTurn(b); mata(); assert.equal(p.discount, 1, 'morte no turno do inimigo dá a redução');
+  e.hand = []; e.board = []; B.endTurn(b); p.mana = 7;
+  p.hand = ['capanga', 'cavaleiro'].map(id => ({ uid: b.nextUid++, id }));
+  B.playCard(b, 'player', p.hand[0].uid); assert.equal(p.discount, 0);
+  mata(); assert.equal(p.discount, 0, 'a segunda morte não dá outra redução no mesmo turno');
+  assert.equal(B.getCost(b, 'player', p.hand[0]), CARDS.cavaleiro.cost);
+  B.endTurn(b); mata(); assert.equal(p.discount, 1, 'no turno do inimigo volta a valer');
 });
 
 test('mesa cheia impede criatura comum e tributo é sempre exigido', () => {

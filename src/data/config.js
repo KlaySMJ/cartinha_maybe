@@ -12,7 +12,7 @@ export const UNLOCK_ENEMY = 'silverpawn'; // vencer este inimigo libera o baralh
 
 export const LAST_ROUND = 10; // a 10 tem só o Boss Provisório, até o definitivo ser escolhido
 export const MIN_DECK = 8;
-export const PASSIVE_ROUNDS = [2, 5];
+export const PASSIVE_ROUNDS = [1, 5]; // a primeira passiva vem logo depois da primeira vitória
 export const SPECIAL_ROUNDS = [3, 6, 9];
 export const BOSS_ROUNDS = [5]; // depois delas: passivas de boss na oferta
 export const SHOP_COINS = { 3: 2, 5: 3, 9: 4 }; // loja depois da rodada: moedas da visita.

@@ -465,7 +465,7 @@ export function ctx(b, s, extra = {}) {
     // magia aleatória das classes: na mão (com desconto) ou lançada na hora, até um custo
     giveSpell: (classes, menos = 0) => give(b, s, pick(b, magiasDe(b, pick(b, classes))), false, menos),
     castClass: (classes, max = 99) => castRandom(b, s, classes.flatMap(c => magiasDe(b, c)).filter(id => !CARDS[id].sorteia && CARDS[id].cost <= max)),
-    summonClass: cls => summon(b, s, pick(b, criaturasDe(b, cls)), { near: extra.near }),
+    summonClass: (cls, max = 99) => summon(b, s, pick(b, criaturasDe(b, cls).filter(id => CARDS[id].cost <= max)), { near: extra.near }),
     giveRandomSpell: () => give(b, s, pick(b, magiasDe(b, b.cls))),
     // true só na primeira vez em cada turno para esta criatura
     once: () => { const c = find(b, g.self); if (!c || c.used) return false; return (c.used = true); },

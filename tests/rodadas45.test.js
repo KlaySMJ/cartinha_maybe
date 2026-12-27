@@ -64,7 +64,7 @@ test('a run vai até a rodada 10, com Silverpawn na 5, passiva depois dele e loj
       else if (run.stage === 'loja') leaveShop(run);
       else { assert.equal(new Set(run.offer).size, 3); assert.ok(run.offer.every(id => CARDS[id].special === cls)); takeSpecial(run, 1); }
     }
-    assert.deepEqual(etapas, ['missao1', 'pacote1', 'missao2', 'pacote2', 'passiva2', 'missao3', 'pacote3', 'especial3', 'loja3', 'missao4', 'pacote4', 'missao5', 'pacote5', 'passiva5', 'loja5', 'missao6', 'pacote6', 'especial6', 'missao7', 'pacote7', 'missao8', 'pacote8', 'missao9', 'pacote9', 'especial9', 'loja9', 'missao10']);
+    assert.deepEqual(etapas, ['missao1', 'pacote1', 'passiva1', 'missao2', 'pacote2', 'missao3', 'pacote3', 'especial3', 'loja3', 'missao4', 'pacote4', 'missao5', 'pacote5', 'passiva5', 'loja5', 'missao6', 'pacote6', 'especial6', 'missao7', 'pacote7', 'missao8', 'pacote8', 'missao9', 'pacote9', 'especial9', 'loja9', 'missao10']);
     assert.equal(run.enemies[4], 'silverpawn');
     assert.equal(run.deck.length, 10 + 9 * 3 + 3); assert.equal(run.round, LAST_ROUND);
   }
@@ -158,7 +158,7 @@ test('especiais do Shinobi', () => {
   x = setup({ cls: 'shinobi', hand: ['origami'] }); play(x); assert.equal(B.getWeaponAtk(x.b, 'player'), 5); assert.ok(!B.canOffer(x.b, x.p.board[0]));
   x = setup({ cls: 'shinobi', hand: ['clones_oferta'] }); play(x); assert.equal(x.p.board.length, 3); assert.ok(!B.canOffer(x.b, x.p.board[0]));
   x = setup({ cls: 'shinobi', hand: ['espada_usada', 'afiador'], mine: ['raposa'] }); play(x); play(x, 1); assert.equal(x.p.weapon.dur, 3); assert.equal(B.getWeaponAtk(x.b, 'player'), 3);
-  const mao = x.p.hand.length; B.offer(x.b, x.m[0].uid); assert.equal(B.getWeaponAtk(x.b, 'player'), 4); assert.equal(x.p.hand.length, mao);
+  const mao = x.p.hand.length; B.offer(x.b, x.m[0].uid); assert.equal(B.getWeaponAtk(x.b, 'player'), 4); assert.equal(x.p.hand.length, mao + 1); // só a carta que toda Oferenda compra
 });
 test('especiais do Hacker', () => {
   let x = setup({ cls: 'hacker', hand: ['ping'], mine: ['ia'], enemy: 'troll' });

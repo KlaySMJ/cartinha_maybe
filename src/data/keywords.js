@@ -5,7 +5,7 @@ export const KEYWORDS = {
   Tributo: 'Para jogar, sacrifique essa quantidade de criaturas suas. Isso conta como morte.',
   'Ao entrar': 'Ativa quando a criatura é jogada da mão.',
   'Ao morrer': 'Ativa quando a criatura morre, inclusive por tributo.',
-  Oferenda: 'Ativa quando a criatura é sacrificada. Uma vez por turno, você pode sacrificar de graça uma criatura com Oferenda. Tributar também ativa.',
+  Oferenda: 'Ativa quando a criatura é sacrificada, e você também compra 1 carta. Uma vez por turno, você pode sacrificar de graça uma criatura com Oferenda. Tributar também ativa.',
   'Em campo': 'Vale enquanto a criatura estiver viva na mesa.',
   Arremesso: 'Gasta 1 de durabilidade da sua arma e causa o ataque dela, sem levar dano de volta. Sem arma, causa 1.',
   Inverta: 'Troca o ataque pela vida. A vida nunca fica abaixo de 1. Bônus de equipamento e de campo ficam por cima.',

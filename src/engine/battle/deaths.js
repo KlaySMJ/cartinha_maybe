@@ -31,7 +31,7 @@ export function resolveDeaths(b) {
         for (const id of side.passives) PASSIVES[id].onFirstDeath?.(ctx(b, s));
       }
       for (const id of side.passives) PASSIVES[id].onDeath?.(ctx(b, s, { self: c.uid }), c);
-      if (c.sacrificed) def(c).offer?.use(ctx(b, s, { self: c.uid }));
+      if (c.sacrificed && def(c).offer) { const g = ctx(b, s, { self: c.uid }); def(c).offer.use(g); g.draw(1); } // toda Oferenda também compra 1 carta
       def(c).onDeath?.(ctx(b, s, { self: c.uid, near: c.slot }));
       if (eq) def(eq).onDeath?.(ctx(b, s, { self: c.uid, near: c.slot, equip: eq }));
       for (const ally of [...side.board]) if (!dead.includes(ally)) def(ally).onAllyDeath?.(ctx(b, s, { self: ally.uid, near: c.slot }), c);

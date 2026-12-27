@@ -135,8 +135,8 @@ São 10 rodadas, com inimigo sorteado entre pelo menos 3 variações. Perder rei
 
 | Rodada | Pacote de cartas | Extra ao vencer | Deck ao entrar* | Sua vida [S44] | Vida do inimigo [S26] | Meta de vitória [S27] |
 |---|---|---|---|---|---|---|
-| 1 | 3 cartas | | 10 | 18 | 12 a 14 | 98% |
-| 2 | 3 cartas | Passiva | 13 | 20 | 16 a 18 | 97% |
+| 1 | 3 cartas | Passiva | 10 | 18 | 12 a 14 | 98% |
+| 2 | 3 cartas | | 13 | 20 | 16 a 18 | 97% |
 | 3 | 3 cartas | Carta especial e loja (2 moedas) | 16 | 22 | 20 a 22 | 95% |
 | 4 | 3 cartas | | 20 | 24 | 22 a 24 | 94% |
 | **5 (miniboss)** | 3 cartas | Passiva e loja (3 moedas) | 23 | 26 | 26 | 85% |
@@ -156,7 +156,7 @@ São 10 rodadas, com inimigo sorteado entre pelo menos 3 variações. Perder rei
 - Não há limite de cópias. Cada carta especial só aparece se ainda não foi obtida na run. **[S30]**
 - O deck nunca fica com menos de 8 cartas. **[S31]**
 
-**Passivas:** 1 entre 3, sendo 2 da classe (de 7) e 1 geral (de 6). A oferta não repete a da última run com a mesma classe. Valem até o fim da run.
+**Passivas (depois das rodadas 1 e 5):** 1 entre 3, sendo 2 da classe (de 7) e 1 geral (de 6). A oferta não repete a da última run com a mesma classe. Valem até o fim da run.
 
 **Cartas especiais:** 1 entre 3, de um conjunto de 8 por classe. **[S32]**
 
@@ -186,7 +186,7 @@ Todas as cartas, passivas de classe e poderes desta seção são sugestões. **[
 
 Um chefe de equipe muquirana que contrata mercenários baratos e troca de pessoal no meio do serviço. **Troca criaturas por mais criaturas.**
 
-- **Passiva, Reposição:** na primeira vez em cada turno que uma criatura sua morre, sua próxima criatura custa 1 a menos. Não acumula.
+- **Passiva, Reposição:** na primeira vez em cada turno que uma criatura sua morre, sua próxima criatura custa 1 a menos. Não acumula e só vale para uma criatura por turno: depois de usar a redução, outra morte no mesmo turno não dá uma nova, mesmo que a primeira tenha vindo do turno do inimigo.
 - **Poder heroico, Hora Extra:** suas criaturas em campo recebem +1/+1. *Requisito:* 5 criaturas suas entraram em campo, contando fichas. *Recarga:* 3.
 
 | Qtd. | Carta | Tipo | Custo | Atributos e texto |
@@ -213,7 +213,7 @@ Um ninja dramático de um clã que perdeu espaço para câmeras de segurança. *
 - **Arma:** tem ataque e durabilidade. O herói ataca uma vez por turno, já no turno em que a equipa, e gasta 1 de durabilidade. Segue a regra da mesa vazia e recebe o dano da criatura atacada.
 - Só há 1 arma por vez. Ao quebrar ou ser trocada, suas melhorias somem.
 - **Em campo:** bônus pequeno na arma enquanto a criatura vive.
-- **Oferenda:** bônus maior quando a criatura é sacrificada. Uma vez por turno, sem custo, o Shinobi pode sacrificar uma criatura com Oferenda. Tributá-la também ativa o efeito. **[S36]**
+- **Oferenda:** bônus maior quando a criatura é sacrificada, e você compra 1 carta. Vale para todas as cartas com Oferenda. Uma vez por turno, sem custo, o Shinobi pode sacrificar uma criatura com Oferenda. Tributá-la também ativa o efeito. **[S36]**
 - **Fumaça:** cada carga anula por completo a próxima vez que o herói receberia dano. Máximo de 3. **[S37]** Era "esquiva" na nossa conversa, e troquei o nome para não confundir com Esquivo.
 
 - **Passiva, Sempre Tem uma Kunai:** se um efeito melhorar sua arma e você não tiver uma, equipe uma Kunai 1/1 (1 de ataque, 1 uso), que já recebe a melhoria. Bônus "Em campo" não criam kunai, senão ela seria infinita. **[S38]**
@@ -367,12 +367,14 @@ Um gênio de pijama que veio de outro mundo por engano. **Transforma várias mag
 
 | Qtd. | Carta | Tipo | Custo | Atributos e texto |
 |---|---|---|---|---|
-| 2 | O Chat Decide | Magia comum | 2 | Lance uma magia aleatória do Hacker de custo 2 ou menos. |
-| 2 | Boa Noite, Chat | Magia comum | 1 | Coloque na sua mão uma magia aleatória do Hacker. |
+| 1 | O Chat Decide | Magia comum | 2 | Lance uma magia aleatória do Hacker de custo 2 ou menos. |
+| 2 | Boa Noite, Chat | Magia comum | 1 | Coloque na sua mão uma magia aleatória do Hacker. Embaralhe um Encerrar a Live no seu baralho. |
 | 2 | Fã Número Um | Criatura | 1 | 1/2. Ao entrar: coloque na sua mão uma magia aleatória do Hacker. |
 | 2 | Fantasma | Criatura | 2 | 2/4. Ao entrar: coloque na sua mão uma magia aleatória de outra classe. |
-| 1 | React | Magia comum | 1 | Cause 1 de dano a um inimigo aleatório, duas vezes. |
+| 2 | React | Magia comum | 1 | Cause 1 de dano a um inimigo aleatório, duas vezes. |
 | 1 | Moderador Implacável | Criatura | 3 | 3/2. Ao entrar: Cale uma criatura inimiga. |
+
+**Encerrar a Live** (magia comum, custo 2): coloque na sua mão 2 magias aleatórias do Hacker. Só existe na luta, criada pelo Boa Noite, Chat. Não sai em pacote, loja nem sorteio de magia.
 
 **Recompensas**
 
@@ -382,9 +384,9 @@ Um gênio de pijama que veio de outro mundo por engano. **Transforma várias mag
 | Ao Vivo | Doação Anônima | Magia comum | 2 | Coloque na sua mão 2 magias aleatórias de qualquer classe, que custam 1 a menos. |
 | Ao Vivo | Clipa Isso | Magia comum | 1 | Coloque na sua mão uma magia aleatória do Hacker, que custa 3 a menos. |
 | Ao Vivo | Live de 24H | Magia de campo | 3 | Por 3 turnos: no início do seu turno, lance uma magia aleatória do Hacker. |
-| Ao Vivo | Betty | Criatura | 4 | 3/5. Ao lançar uma magia de custo 2 ou menos, coloque na sua mão uma magia aleatória do Hacker. |
-| Ao Vivo | R.A.I.D | Magia comum | 5 | Invoque 3 criaturas aleatórias do Hacker. |
-| Ao Vivo | Avatar de Dragão | Criatura | 7 | 5/6. Ao entrar: lance 4 magias aleatórias de qualquer classe. |
+| Ao Vivo | Betty | Criatura | 4 | 3/5. Uma vez por turno, ao lançar uma magia de custo 2 ou menos, coloque na sua mão uma magia aleatória do Hacker. |
+| Ao Vivo | R.A.I.D | Magia comum | 5 | Invoque 3 criaturas aleatórias do Hacker de custo 2 ou menos. |
+| Ao Vivo | Avatar de Dragão | Criatura | 7 | 5/6. Ao entrar: lance 3 magias aleatórias de qualquer classe. |
 | Spam | Aceitar Todos os Cookies | Magia comum | 1 | Cause 1 de dano a um inimigo para cada magia que você jogou neste turno, contando esta. |
 | Spam | Robô de Telemarketing | Criatura | 3 | 2/4. Ao jogar sua terceira magia no turno, cause 3 de dano ao herói inimigo. |
 | Bots | Geladeira Inteligente | Criatura | 3 | 2/5. No fim do seu turno, se você jogou uma magia, recupere 2 de vida. |
@@ -917,11 +919,12 @@ Para as recompensas funcionarem, foi preciso criar cartas e passivas que não es
 
 | Arquétipo | Carta | Tipo | Custo | Atributos e texto |
 |---|---|---|---|---|
-| Golpe Único | Discípulo Empolgado | Criatura | 2 | 2/2. Oferenda: sua arma recebe +3 de ataque. |
+| Golpe Único | Discípulo Empolgado | Criatura | 2 | 2/2. Oferenda: sua arma recebe +2 de ataque e +1 de durabilidade. |
 | Golpe Único | Raposa de Recados | Criatura | 3 | 3/2. Investida. Oferenda: sua arma recebe +1 de ataque. |
 | Golpe Único | Tutorial de Técnica Secreta | Magia comum | 2 | Sua arma recebe +2 de ataque e Atropelar. |
 | Golpe Único | Gritar o Nome do Golpe | Magia comum | 1 | Sua arma recebe +3 de ataque neste turno. |
 | Golpe Único | Clones em Oferta | Magia comum | 2 | Invoque três Clones 1/1. |
+| Forja | Espada Comprida Demais | Arma | 2 | 1 de ataque, 3 de durabilidade. Seu herói não sofre dano ao atacar criaturas com esta arma. |
 | Forja | Martelo de Obra | Arma | 4 | 4 de ataque, 4 de durabilidade. Atropelar. |
 | Forja | Fita Isolante | Magia comum | 1 | Sua arma recebe +1 de ataque e +1 de durabilidade. |
 | Forja | Bigorna Portátil | Magia de campo | 2 | Por 3 turnos: no início do seu turno, sua arma recebe +1 de ataque. |
@@ -1044,7 +1047,7 @@ Uma entre três depois da rodada 3. Não aparecem nos pacotes, e só existe uma 
 | Lâmina Laser | Arma | 5 | 6 de ataque, 2 de durabilidade. Atropelar. |
 | Tartaruga Centenária | Criatura | 3 | 1/7. Em campo: sua arma tem +1 de ataque. |
 | Raposa de Nove Caudas | Criatura | 5 | 5/4. Ao entrar: ganhe 3 de Fumaça. |
-| Dragão de Origami | Criatura | 5 | 4/3. Esquivo. Ao entrar: sua arma recebe +4 de ataque. |
+| Dragão de Origami | Criatura | 5 | 4/3. Esquivo. Ao entrar: sua arma recebe +4 de ataque e +1 de durabilidade. |
 | Chuva de Shurikens | Magia comum | 3 | Cause 1 de dano a todos os inimigos, inclusive o herói. Sua arma recebe +1 de ataque. |
 | Lua de Sangue | Magia de campo | 3 | Por 2 turnos: sua arma não perde durabilidade. |
 | Replay | Magia comum | 2 | Seu herói pode atacar mais uma vez neste turno. |

@@ -34,7 +34,8 @@ export function loseBattle(run, stat) { run.stats.push(stat); run.stage = 'derro
 
 // Ordem: pacote, passiva, carta especial, loja.
 function afterPack(run) {
-  if (PASSIVE_ROUNDS.includes(run.round)) { run.stage = 'passiva'; run.offer = (BOSS_ROUNDS.includes(run.round) ? makeBossPassives : makePassives)(run); } else afterPassive(run);
+  // Sem nenhuma passiva: run salva na rodada 2 quando a primeira passiva só vinha depois dela.
+  if (PASSIVE_ROUNDS.includes(run.round) || !run.passives.length) { run.stage = 'passiva'; run.offer = (BOSS_ROUNDS.includes(run.round) ? makeBossPassives : makePassives)(run); } else afterPassive(run);
 }
 function afterPassive(run) {
   if (SPECIAL_ROUNDS.includes(run.round)) { run.stage = 'especial'; run.offer = makeSpecials(run); } else afterSpecial(run);

@@ -8,7 +8,7 @@ Registro da conversa de 24/12/2026. As rodadas 6 e 7, as passivas de boss, a loj
 
 - Ordem: decks desbloqueáveis (feito); passiva, loja e rodada 6; depois rodadas 7 a 10.
 - Os inimigos são decididos aos poucos, uma rodada por vez. As rodadas 6 e 7 estão fechadas; a próxima é a 8.
-- A passiva depois do Silverpawn recompensa mais que a da rodada 2, porque ele é um boss. A primeira versão ficou forte demais.
+- A passiva depois do Silverpawn recompensa mais que a primeira (hoje na rodada 1), porque ele é um boss. A primeira versão ficou forte demais.
 - O protótipo usa os desenhos atuais até todas as artes ficarem prontas.
 - O mundo e os inimigos são de fantasia medieval. Quem vem de fora são os heróis e os aliados. Paródias como o Silverpawn são bem-vindas nos bosses.
 - O Hacker terá um boss próprio na rodada 5, porque vence o Silverpawn quase sempre (94% no simulador). A ideia ainda não apareceu; por enquanto ele enfrenta o Silverpawn.

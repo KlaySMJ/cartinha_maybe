@@ -36,7 +36,7 @@ export function playCard(b, s, uid, { tributes = [], targets = [], slot } = {}) 
   side.hand = side.hand.filter(c => c !== card);
   side.cardsPlayed++;
   if (card.id === 'script') side.scripts++;
-  if (isCreature) side.discount = 0;
+  if (isCreature) { if (side.discount) side.turn.descontou = true; side.discount = 0; }
   else if (d.type !== 'arma') { side.spellDiscount = 0; menos = side.hex; side.hex = 0; side.spellsPlayed++; countForPower(b, s, 'magia'); }
   emit(b, 'play', { side: s, id: card.id, targets }, `${side.name}: ${d.name}.`);
   if (d.type === 'magia' || d.type === 'campo') side.lastSpell = card.id;
