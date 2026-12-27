@@ -8,6 +8,7 @@ import { ENEMIES } from '../data/enemies/index.js';
 import { ALVOS, progresso } from '../engine/conquistas.js';
 import { funcionario, nivelLiberado, perfilDe, resumoDoDia } from '../engine/ficha.js';
 import { servicoDoDia } from '../engine/run/dia.js';
+import { nomeDoBaralho } from '../engine/run/index.js';
 import { amostra, emUso, ficha, temPremio } from './conquistas.js';
 import { ICONES } from './poderes.js';
 
@@ -35,7 +36,7 @@ const barraDe = cond => { const n = progresso(ficha, cond); return `<u class="fi
 export function escolhaPoder(cls, atual) {
   const pw = poderDe(cls, atual), solto = poderSolto(cls, atual);
   return `<div class="poderes" role="group" aria-label="Poder heroico">${[null, ...Object.keys(CLASSES[cls].poderes)].map(id => { const P = poderDe(cls, id), s = poderSolto(cls, id); return `<button class="pw ${id === atual ? 'sim' : ''} ${s ? '' : 'preso'}" data-a="poder" data-v="${id ?? ''}" aria-pressed="${id === atual}" aria-label="${P.name}${s ? '' : ', trancado'}"><svg viewBox="0 0 104 104"><circle cx="52" cy="52" r="46" class="o" fill="#2f2a55"/>${ICONES[id ?? cls]}</svg>${s ? '' : '<svg class="cad" viewBox="0 0 100 100"><use href="#s-cadeado"/></svg>'}</button>`; }).join('')}</div>
-<div class="info poderinfo"><b>${pw.name}</b>${pw.text}<span>${solto ? `Libera com ${pw.req} ${pw.reqText}. Recarga: ${pw.cooldown}.` : `Para liberar: ${pw.cond.texto}${barraDe(pw.cond)}`}</span></div>`;
+<div class="info poderinfo"><b>${pw.name}</b>${pw.text}${solto ? '' : `<span>Para liberar: ${pw.cond.texto}${barraDe(pw.cond)}</span>`}</div>`;
 }
 
 /* ---------- descobertas no Compêndio ---------- */
@@ -44,7 +45,7 @@ export const celaDescoberta = (id, carta) => `<div class="desc ${descobertaPresa
 
 /* ---------- Quadro de Missões ---------- */
 // q: os dois contratos (quadroDe). partes: habilidades de cada chefe, [desenho, nome, texto].
-export const telaQuadro = (q, { titulo, partes, vida }) => q.map((m, i) => { const E = ENEMIES[m.id]; return `<div class="cartaz" style="left:${100 + i * 880}px;--g:${i ? 1.1 : -1.1}deg"><div class="foto">${quadro('heroi_' + m.id)}</div>${carimbo(m.nota)}<h2>${titulo(m.id)}</h2><div class="nomeq"><i><svg><use href="#s-cera"/></svg><span class="num">${vida(m.id)}</span></i>${E.name}</div><div class="car">${E.mission}</div>${partes(m.id).map(([d, n, t]) => `<div class="habq"><div class="obj">${quadro(d)}</div><div><b>${n}</b>${t}</div></div>`).join('')}<div class="pe"><button class="btn" data-a="aceita" data-v="${i}">Aceitar missão</button><span class="paga">${m.moedas ? `${moeda(m.moedas)} Paga ${moedas(m.moedas)}` : 'Paga só o pacote'}</span></div></div>`; }).join('');
+export const telaQuadro = (q, { titulo, partes, vida }) => q.map((m, i) => { const E = ENEMIES[m.id]; return `<div class="cartaz" style="left:${100 + i * 880}px;--g:${i ? 1.1 : -1.1}deg"><div class="foto">${quadro('heroi_' + m.id)}</div>${carimbo(m.nota)}<h2>${titulo(m.id)}</h2><div class="nomeq"><i><svg><use href="#s-cera"/></svg><span class="num">${vida(m.id)}</span></i>${E.name}</div><div class="car">${E.mission}</div>${partes(m.id).map(([d, n, t]) => `<div class="habq"><div class="obj">${quadro(d)}</div><div><b>${n}</b>${t}</div></div>`).join('')}<div class="pe"><button class="btn" data-a="aceita" data-v="${i}">Aceitar missão</button>${m.moedas ? `<span class="paga">${moeda(m.moedas)} Paga ${moedas(m.moedas)}</span>` : ''}</div></div>`; }).join('');
 
 /* ---------- Funcionário do Mês ---------- */
 export function doMes(run) { const f = funcionario(run); return f ? `<div class="mes"><small>Funcionário do Mês</small><div class="retrato">${quadro(f.id)}</div><b>${CARDS[f.id].name}</b><span><b>${num(f.d)}</b> de dano. ${f.frase}</span></div>` : ''; }
@@ -53,10 +54,10 @@ export const novidades = run => (run.novidades?.length ? `<ul class="novas"><li 
 /* ---------- Serviço do Dia ---------- */
 const br = dia => dia.split('-').reverse().slice(0, 2).join('/');
 export function telaDia(dia, andando) {
-  const pronto = ficha.dias[dia], s = servicoDoDia(dia), C = CLASSES[s.cls], pw = poderDe(s.cls, s.poder), ontem = andando && andando.dia !== dia;
+  const pronto = ficha.dias[dia], s = servicoDoDia(dia), C = CLASSES[s.cls], pw = poderDe(s.cls, s.poder), ontem = andando && andando.dia !== dia, antigo = andando && !ontem && andando.baralho !== 'sorteado'; // antigo: começado quando o dia usava um baralho pronto
   return `<h1 style="left:0;right:0;top:40px;text-align:center">Serviço de ${br(dia)}</h1><div class="chao" style="left:180px;top:930px;width:480px;height:76px"></div><img class="heroi" src="${heroi(s.cls)}" alt="${C.name}" style="left:420px;top:190px;height:790px;translate:-50% 0">
-<div class="folhadia"><p>${pronto ? 'Você já cumpriu o serviço de hoje. Amanhã tem outro, e faltar não custa nada.' : 'Uma run por dia, igual para todo mundo: mesma classe, mesmos chefes, mesmas regras. Só vale uma tentativa.'}</p>
-<div class="linhadia"><div class="obj">${quadro((s.baralho === 'novo' ? C.novo.deck : C.deck)[0])}</div><div><b>${C.name}</b>${s.baralho === 'novo' ? C.novo.name : C.deckName}</div></div>
+<div class="folhadia"><p>${pronto ? 'Você já cumpriu o serviço de hoje. Amanhã tem outro, e faltar não custa nada.' : 'Uma run por dia, igual para todo mundo: mesmas cartas iniciais, mesmos chefes, mesmas regras. Só vale uma tentativa.'}</p>
+<div class="linhadia"><div class="obj">${quadro(antigo ? andando.deck[0] : s.deck[0])}</div><div><b>${C.name}</b>${antigo ? nomeDoBaralho(s.cls, andando.baralho) : `${s.deck.length} cartas iniciais, sorteadas para hoje.`}</div>${antigo ? '' : '<button class="btn sec men" data-a="vebaralhodia">Ver cartas</button>'}</div>
 <div class="linhadia"><div class="obj"><svg viewBox="0 0 104 104"><circle cx="52" cy="52" r="52" fill="#2f2a55"/>${ICONES[s.poder ?? s.cls]}</svg></div><div><b>${pw.name}</b>${pw.text}</div></div>
 <h3>Características de hoje</h3>${listaCaracteristicas(s.caracteristicas)}
 ${pronto ? `<textarea readonly rows="3" aria-label="Resultado para copiar">${pronto}</textarea>` : ''}</div>
@@ -71,15 +72,17 @@ const RECORDES = [['golpe', 'Maior golpe de uma criatura', n => `${n} de dano`],
 const TOTAIS = [['lutas', 'Lutas vencidas'], ['dano', 'Dano aos chefes'], ['criaturas', 'Criaturas em campo'], ['derrotou', 'Criaturas destruídas'], ['veneno', 'Veneno aplicado'], ['capturas', 'Capturas'], ['scripts', 'Scripts Prontos jogados'], ['tributos', 'Tributos pagos'], ['melhorias', 'Melhorias de arma'], ['dias', 'Serviços do Dia']];
 const tab = l => `<dl class="nums">${l.map(([t, n]) => `<div><dt>${t}</dt><dd>${n}</dd></div>`).join('')}</dl>`;
 const quando = t => new Date(t).toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' });
+const ONDE = { titulo: 'Na placa do herói.', verso: 'Costas do seu baralho.', moldura: 'Placa do herói e cartas de criatura.', sineta: 'Cor e som.' };
 const CORPO = {
-  resumo: () => { const T = Object.keys(CLASSES).map(c => perfilDe(ficha, c)), runs = T.reduce((n, p) => n + p.runs, 0), ult = ficha.historico.find(h => h.func);
-    return `<div class="tresfichas">${Object.keys(CLASSES).map(c => { const p = perfilDe(ficha, c); return `<div class="fc"><div class="rosto"><img src="${heroi(c)}" alt=""></div><div><b>${CLASSES[c].name}</b>${carimbo(CLASSES_CONTRATO[nivelLiberado(ficha, c)])}</div>${tab([['Runs', num(p.runs)], ['Vitórias', num(p.vitorias)], ['Melhor rodada', p.rodada || '–'], ['Menos turnos', p.turnos || '–']])}</div>`; }).join('')}</div>
-<p>${runs ? `${num(runs)} ${runs === 1 ? 'run terminada' : 'runs terminadas'}. Conquistas: ${Object.keys(ficha.feitas).length}. Descobertas: ${Object.keys(ficha.achados).filter(k => CARDS[k]).length}. Poderes alternativos: ${Object.keys(ficha.achados).filter(k => !CARDS[k]).length}.` : 'Sua ficha está em branco. Termine uma run e ela começa a contar.'}</p>${ult ? `<div class="parede">${ficha.historico.filter(h => h.func).slice(0, 5).map(h => `<div class="mes mini"><div class="retrato">${quadro(h.func.id)}</div><b>${CARDS[h.func.id]?.name}</b><span>${num(h.func.d)} de dano</span></div>`).join('')}</div>` : ''}`; },
+  resumo: () => { const T = Object.keys(CLASSES).map(c => perfilDe(ficha, c)), runs = T.reduce((n, p) => n + p.runs, 0);
+    return `<div class="tresfichas">${Object.keys(CLASSES).map(c => { const p = perfilDe(ficha, c); return `<div class="fc"><div class="rosto" data-cls="${c}"><img src="${heroi(c)}" alt=""></div><div><b>${CLASSES[c].name}</b>${carimbo(CLASSES_CONTRATO[nivelLiberado(ficha, c)])}</div>${tab([['Runs', num(p.runs)], ['Vitórias', num(p.vitorias)], ['Melhor rodada', p.rodada || '–'], ['Menos turnos', p.turnos || '–']])}</div>`; }).join('')}</div>
+${runs ? '' : '<p>Sua ficha está em branco. Termine uma run e ela começa a contar.</p>'}`; },
   chefes: () => `<div class="chefes">${Object.keys(ENEMIES).map(id => { const c = ficha.chefes[id], v = c?.v || 0; return `<div class="${v ? '' : 'falta'}"><i>${quadro('heroi_' + id)}</i><b>${c ? ENEMIES[id].name : '???'}</b><span>${c ? `${num(v)} V · ${num(c.d)} D` : `Rodada ${ENEMIES[id].round}`}</span></div>`; }).join('')}</div>`,
   recordes: () => `<div class="duas"><div><h3>Recordes</h3>${tab(RECORDES.map(([k, t, f]) => [t, ficha.rec[k] ? f(ficha.rec[k]) : '–']))}</div><div><h3>Totais</h3>${tab(TOTAIS.map(([k, t]) => [t, num(ficha.soma[k])]))}</div></div>`,
-  historico: () => (ficha.historico.length ? `<div class="hist">${ficha.historico.map(h => `<div class="${h.venceu ? 'sim' : ''}"><span>${quando(h.em)}${h.dia ? '<br>do dia' : ''}</span>${carimbo(CLASSES_CONTRATO[h.nivel])}<div><b>${CLASSES[h.cls].name}, ${h.baralho === 'novo' ? CLASSES[h.cls].novo.name : CLASSES[h.cls].deckName}</b>${h.venceu ? 'Dez serviços cumpridos' : `Caiu na rodada ${h.rodada} para: ${ENEMIES[h.chefe]?.name ?? '?'}`} em ${h.turnos} turnos.</div>${h.func && CARDS[h.func.id] ? `<i title="Funcionário do Mês">${quadro(h.func.id)}</i>` : '<i></i>'}</div>`).join('')}</div>` : '<p>Nenhuma run terminada ainda.</p>'),
+  historico: () => (ficha.historico.length ? `<div class="hist">${ficha.historico.map(h => `<div class="${h.venceu ? 'sim' : ''}"><span>${quando(h.em)}${h.dia ? '<br>do dia' : ''}</span>${carimbo(CLASSES_CONTRATO[h.nivel])}<div><b>${CLASSES[h.cls].name}, ${nomeDoBaralho(h.cls, h.baralho)}</b>${h.venceu ? 'Dez serviços cumpridos' : `Caiu na rodada ${h.rodada} para: ${ENEMIES[h.chefe]?.name ?? '?'}`} em ${h.turnos} turnos.</div>${h.func && CARDS[h.func.id] ? `<i title="Funcionário do Mês">${quadro(h.func.id)}</i>` : '<i></i>'}</div>`).join('')}</div>` : '<p>Nenhuma run terminada ainda.</p>'),
   // Balcão Personalizado: os prêmios das conquistas, separados por tipo. Nenhum muda a força.
-  balcao: () => `<p>Título e moldura vão na placa do herói, o verso pinta o seu baralho e a sineta muda de cor e de som. Nada disso muda a força.</p>${Object.keys(TIPOS).map(t => { const l = Object.keys(CONQUISTAS).filter(id => CONQUISTAS[id].premio?.tipo === t), meus = l.filter(temPremio), uso = emUso(t); return `<h3>${TIPOS[t]} <small>${meus.length} de ${l.length}</small></h3><div class="vitrine"><button class="premiado ${uso ? '' : 'sim'}" data-a="tirapremio" data-v="${t}" aria-pressed="${!uso}"><i class="am tit">–</i><span>Original</span></button>${meus.map(id => `<button class="premiado ${uso === CONQUISTAS[id].premio ? 'sim' : ''}" data-a="poepremio" data-v="${id}" aria-pressed="${uso === CONQUISTAS[id].premio}">${amostra(CONQUISTAS[id].premio)}<span>${CONQUISTAS[id].premio.nome}</span></button>`).join('')}</div>`; }).join('')}`,
+  balcao: () => `<div class="balcoes">${Object.keys(TIPOS).map(t => { const l = Object.keys(CONQUISTAS).filter(id => CONQUISTAS[id].premio?.tipo === t), meus = l.filter(temPremio), uso = emUso(t);
+    return `<div><h3>${TIPOS[t]} <small>${meus.length} de ${l.length}</small></h3><p>${ONDE[t]}</p></div><div class="vitrine"><button class="premiado ${uso ? '' : 'sim'}" data-a="tirapremio" data-v="${t}" aria-pressed="${!uso}"><span>Original</span></button>${meus.map(id => { const p = CONQUISTAS[id].premio; return `<button class="premiado ${uso === p ? 'sim' : ''}" data-a="poepremio" data-v="${id}" aria-pressed="${uso === p}">${t === 'titulo' ? '' : amostra(p)}<span>${p.nome}</span></button>`; }).join('')}</div>`; }).join('')}</div>`,
 };
 export const telaFicha = () => ['Ficha da Guilda', '', `<div class="livro"><div>${Object.entries(ABAS).map(([k, n]) => botao('fichaaba', k, n, k === aba)).join('')}</div></div><div class="ficha">${CORPO[aba]()}</div>`];
 export { NIVEL_MAX };

@@ -81,7 +81,7 @@ test('Características: cada uma muda o que diz', () => {
 test('Freela: só do pagamento da rodada 6 em diante, um pacote, de outra classe e sem nada que dependa de arma', () => {
   let com = 0;
   for (const cls in CLASSES) {
-    for (const f of freelas(cls)) { assert.notEqual(f.cls, cls); assert.notEqual(f.arch, CLASSES[f.cls].novo.arch); for (const id of f.pool) assert.ok(CARDS[id].type !== 'arma' && !/arma|arremesso/i.test(CARDS[id].text || ''), id); }
+    for (const f of freelas(newRun(1, cls))) { assert.notEqual(f.cls, cls); assert.notEqual(f.arch, CLASSES[f.cls].novo.arch); for (const id of f.pool) assert.ok(CARDS[id].type !== 'arma' && !/arma|arremesso/i.test(CARDS[id].text || ''), id); }
     for (let s = 1; s < 120; s++) { const run = newRun(s, cls); run.round = 5; assert.ok(makePacks(run).every(p => !p.freela)); run.round = 6; const l = makePacks(run).filter(p => p.freela); assert.ok(l.length <= 1); com += l.length; for (const p of l) assert.ok(p.arch in CLASSES[p.freela].archetypes && p.cards.length === 3); }
   }
   assert.ok(com > 120 && com < 240, `${com} de 357`); // perto da metade
@@ -120,8 +120,9 @@ test('Funcionário do Mês: a carta que mais causou dano na run', () => {
 
 test('Serviço do Dia: a data define tudo, e o resumo serve para colar', () => {
   assert.equal(hoje(new Date(2026, 11, 27, 23, 59)), '2026-12-27'); assert.deepEqual(servicoDoDia('2026-12-27'), servicoDoDia('2026-12-27'));
-  const vistos = new Set(); for (let d = 1; d < 29; d++) { const s = servicoDoDia(`2027-02-${String(d).padStart(2, '0')}`); vistos.add(s.cls + s.baralho + s.poder); assert.equal(s.caracteristicas.length, 2); } assert.ok(vistos.size > 8);
-  const x = runDoDia('2026-12-27'), y = runDoDia('2026-12-27'); assert.deepEqual(x, y); ate(x, 3, 'quadro'); ate(y, 3, 'quadro'); assert.deepEqual(x, y); assert.deepEqual(x.descobertas, []);
+  const vistos = new Set(), decks = new Set(); for (let d = 1; d < 29; d++) { const s = servicoDoDia(`2027-02-${String(d).padStart(2, '0')}`); vistos.add(s.cls + s.poder); decks.add(s.deck.join());
+    const l = [...CLASSES[s.cls].deck, ...CLASSES[s.cls].novo.deck], q = (d, id) => d.filter(x => x === id).length; assert.equal(s.deck.length, 10); assert.ok(s.deck.every(id => q(s.deck, id) <= q(l, id))); assert.ok(s.cls !== 'shinobi' || s.deck.some(id => CARDS[id].type === 'arma')); assert.equal(s.caracteristicas.length, 2); } assert.ok(vistos.size > 5); assert.ok(decks.size > 24);
+  const x = runDoDia('2026-12-27'), y = runDoDia('2026-12-27'); assert.deepEqual(x, y); assert.deepEqual(x.deck, servicoDoDia('2026-12-27').deck); ate(x, 3, 'quadro'); ate(y, 3, 'quadro'); assert.deepEqual(x, y); assert.deepEqual(x.descobertas, []);
   ate(x, 4, 'missao'); loseBattle(x, { ...stat(x), won: false }); assert.match(resumoDoDia(x), /^Guild for Hire · Serviço de 27\/12: .+, rodada 4, caí para: .+\. \d+ turnos\. 🟩🟩🟩🟥$/u);
   const f = fichaNova(); fechaRun(f, x); assert.ok(f.dias['2026-12-27']); assert.equal(f.soma.dias, 1); assert.equal(nivelLiberado(f, x.cls), 0);
 });

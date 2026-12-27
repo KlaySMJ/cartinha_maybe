@@ -6,7 +6,7 @@ Escrito em 27/12/2026, durante a implantação dos sistemas da guilda. **Nada da
 
 1. **Dragão Credor** no lugar do Boss Provisório. É o que mais falta: o contrato SSS hoje só dá 10 de vida a mais ao provisório.
 2. **Letras Miúdas.** A bolsa e as notas já existem, e a cláusula seria mais um jeito de subir a nota de uma luta e receber por isso.
-3. **Fornecedor de Confiança** (com 4 cartas de um tipo, ele sempre aparece nos pacotes). A Descoberta já olha o baralho; os pacotes ainda não.
+3. **Fornecedor de Confiança** (com 4 cartas de um tipo, ele sempre aparece nos pacotes). A oferta de carta especial já olha o baralho; os pacotes ainda não.
 
 ## Novas mecânicas
 
@@ -18,7 +18,7 @@ Escrito em 27/12/2026, durante a implantação dos sistemas da guilda. **Nada da
 | Vizinhança: efeitos nas colunas ao lado | A coluna não vale nada hoje | |
 | Achados: itens de uso único | Falta uma saída de emergência | |
 | Ritmo da mana: começar com 2, e comprar carta com 3 de mana do turno 6 em diante | Primeiro turno vazio e mana que sobra | |
-| Trocar a oferta de Descoberta por 1 moeda | Outro uso para a bolsa | Bolsa e Descoberta |
+| Trocar a oferta de carta especial por 1 moeda | Outro uso para a bolsa | Bolsa e cartas especiais |
 
 ## Eventos especiais
 

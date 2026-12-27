@@ -5,6 +5,7 @@
 //   npm run treinar                       reaprende o valor das cartas; rode depois de criar ou mudar cartas
 //   npm run simular -- 100 shinobi normal silverpawn   só essa luta, com baralhos sorteados até a rodada dela
 //   --novo no fim: usa o segundo baralho da classe. --novas: baralho original, com o quinto tipo já liberado
+//   --sorteado: cartas iniciais sorteadas, como no Serviço do Dia
 //   --descobertas: todas as cartas de Descoberta liberadas. --nivel=5: classe do contrato, de 0 (F) a 10 (SSS). --poder=entrevista: poder alternativo
 import { LAST_ROUND } from '../src/data/config.js';
 import { DESCOBERTAS } from '../src/data/cards/descobertas.js';
@@ -12,6 +13,7 @@ import { CLASSES } from '../src/data/classes/index.js';
 import { ENEMIES } from '../src/data/enemies/index.js';
 import { createBattle, mulligan } from '../src/engine/battle/index.js';
 import { enemyTurn } from '../src/engine/ai/index.js';
+import { baralhoSorteado } from '../src/engine/run/dia.js';
 import { enemyOf, lutaDe, newRun } from '../src/engine/run/index.js';
 import { NIVEIS, passaRodada, trocaInicial, turno } from './jogador.mjs';
 
@@ -30,7 +32,7 @@ function luta(run) {
 for (const cls of classe === 'todas' ? Object.keys(CLASSES) : [classe]) {
   const stat = {}; let ganhas = 0;
   for (let i = 0; i < +N; i++) {
-    const run = newRun(1000 + i, cls, op); if (so) { run.enemies[ENEMIES[so].round - 1] = so; delete run.quadro[ENEMIES[so].round]; }
+    const run = newRun(1000 + i, cls, args.includes('--sorteado') ? { ...op, novas: true, baralho: 'sorteado', deck: baralhoSorteado(1000 + i, cls) } : op); if (so) { run.enemies[ENEMIES[so].round - 1] = so; delete run.quadro[ENEMIES[so].round]; }
     while (run.stage === 'missao') {
       const id = enemyOf(run), pula = so && id !== so;
       if (!pula) {

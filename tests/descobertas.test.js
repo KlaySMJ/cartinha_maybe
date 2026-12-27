@@ -1,15 +1,16 @@
-// Cartas de Descoberta e a oferta de carta especial.
+// Cartas de Descoberta (comuns, liberadas por condição) e a oferta de carta especial.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { CARDS } from '../src/data/cards/index.js';
 import { DESCOBERTAS } from '../src/data/cards/descobertas.js';
 import { CLASSES } from '../src/data/classes/index.js';
-import { PASSIVES } from '../src/data/passives/index.js';
 import * as B from '../src/engine/battle/index.js';
+import { magiasDe } from '../src/engine/battle/effects.js';
 import { newCreature } from '../src/engine/battle/state.js';
 import { AFINIDADE, makeSpecials, motivo, peso } from '../src/engine/run/descoberta.js';
 import { newRun } from '../src/engine/run/index.js';
-import { makePacks } from '../src/engine/run/rewards.js';
+import { daClasse, makePacks } from '../src/engine/run/rewards.js';
+import { SHOP } from '../src/engine/run/shop.js';
 
 function luta(cls, { mao = [], meus = [], deles = [], passivas = [], deck = 'cavaleiro' } = {}) {
   const b = B.createBattle({ deck: Array(14).fill(deck), cls, enemyId: 'lobo', seed: 3, passives: passivas }), { player: p, enemy: e } = b.sides; B.mulligan(b, []); e.passives = []; e.hp = e.maxHp = 60;
@@ -18,26 +19,51 @@ function luta(cls, { mao = [], meus = [], deles = [], passivas = [], deck = 'cav
   return { b, p, e, m: p.board, f: e.board, joga: (i = 0, targets = []) => B.playCard(b, 'player', p.hand[i].uid, { targets }), volta: () => { B.endTurn(b); e.hand = []; B.endTurn(b); }, ids: s => s.board.map(c => c.id) };
 }
 
-test('21 descobertas: uma por tipo de baralho e duas de passivas por classe, todas com condição', () => {
-  assert.equal(DESCOBERTAS.length, 21);
+const TIPO = DESCOBERTAS.filter(id => !CARDS[id].special && CARDS[id].arch !== 'neutra');
+test('31 descobertas: 7 de tipo e 2 especiais por classe, e 4 neutras, todas com condição', () => {
+  assert.deepEqual([DESCOBERTAS.length, TIPO.length, DESCOBERTAS.filter(id => CARDS[id].descoberta === 'neutra' && CARDS[id].arch === 'neutra').length], [31, 21, 4]);
+  for (const { cond } of DESCOBERTAS.map(id => CARDS[id])) assert.ok(['soma', 'rec'].includes(cond.de) && cond.meta > 0 && cond.chave && cond.texto);
   for (const cls in CLASSES) {
-    const l = DESCOBERTAS.filter(id => CARDS[id].special === cls); assert.equal(l.length, 7);
-    assert.deepEqual(l.map(id => CARDS[id].estilo).filter(Boolean).sort(), Object.keys(CLASSES[cls].archetypes).sort());
-    for (const id of l) { const { cond, passivas = [] } = CARDS[id]; assert.ok(['soma', 'rec'].includes(cond.de) && cond.meta > 0 && cond.chave && cond.texto, id); assert.ok(passivas.every(p => PASSIVES[p]), id); assert.ok(CARDS[id].estilo || passivas.length, id); }
-    for (const id of Object.keys(CARDS).filter(k => CARDS[k].special === cls && !CARDS[k].descoberta)) assert.ok(AFINIDADE[id].every(k => k in CLASSES[cls].archetypes), id);
+    const l = TIPO.filter(id => CARDS[id].descoberta === cls); assert.equal(l.length, 7); assert.equal(DESCOBERTAS.filter(id => CARDS[id].special === cls && CARDS[id].descoberta === cls).length, 2);
+    assert.deepEqual([...new Set(l.map(id => CARDS[id].arch))].sort(), Object.keys(CLASSES[cls].archetypes).sort());
+    for (const id of Object.keys(CARDS).filter(k => CARDS[k].special === cls)) assert.ok(AFINIDADE[id].every(k => k in CLASSES[cls].archetypes), id);
   }
 });
 
-test('Oferta: trancada não aparece, a primeira combina com o baralho e uma comum sempre vem', () => {
-  for (const cls in CLASSES) for (let s = 1; s < 150; s++) {
-    assert.ok(makeSpecials(newRun(s, cls)).every(id => !CARDS[id].descoberta));
-    const run = newRun(s, cls, { descobertas: DESCOBERTAS }), tipo = Object.keys(CLASSES[cls].archetypes)[s % 5]; run.deck = Object.keys(CARDS).filter(id => CARDS[id].arch === tipo); run.passives = ['colete'];
-    const o = makeSpecials(run); assert.equal(new Set(o).size, 3); assert.ok(o.every(id => CARDS[id].special === cls)); assert.ok(o.some(id => !CARDS[id].descoberta)); assert.ok(o.some(id => motivo(run, id)), `${cls} ${tipo}`);
-    assert.ok(makePacks(run).every(p => p.cards.every(id => !CARDS[id].descoberta)));
+test('Especiais e neutras trancadas não saem; liberadas, saem na oferta, nos pacotes e na Vitrine', () => {
+  for (const cls in CLASSES) {
+    const esp = DESCOBERTAS.filter(id => CARDS[id].special === cls), neu = DESCOBERTAS.filter(id => CARDS[id].arch === 'neutra'), vi = new Set();
+    for (let s = 1; s < 400; s++) {
+      const presa = newRun(s, cls), solta = newRun(s, cls, { descobertas: DESCOBERTAS }); presa.moedas = solta.moedas = 9;
+      assert.ok([...makeSpecials(presa), ...makePacks(presa).flatMap(p => p.cards), ...SHOP.vitrine.sorteia(presa)].every(id => !CARDS[id].descoberta));
+      for (const id of [...makeSpecials(solta), ...makePacks(solta).flatMap(p => p.cards), SHOP.vitrine.sorteia(solta)[2]]) vi.add(id);
+    }
+    assert.ok([...esp, ...neu].every(id => vi.has(id)));
   }
-  const run = newRun(1, 'shinobi', { descobertas: DESCOBERTAS }); run.deck = Array(9).fill('wasabi').concat(['rodizio', 'critica', 'esteira_sushi', 'vigilancia']); let n = 0; for (let i = 0; i < 100; i++) n += makeSpecials(run).includes('chef_madrugada'); assert.ok(n > 50, `${n}`);
-  assert.ok(peso(run, 'chef_madrugada') > 10 * peso(run, 'dardos_bar')); assert.match(motivo(run, 'chef_madrugada').texto, /Veneno: 4/);
-  run.passives = ['juramento']; assert.match(motivo(run, 'sensei').texto, /Juramento do Clã/); run.deck = [...DESCOBERTAS, 'wasabi']; assert.ok(makeSpecials(run).every(id => !run.deck.includes(id)));
+});
+
+test('Descoberta trancada não sai em lugar nenhum; liberada, sai nos pacotes do tipo dela, na loja e nos sorteios', () => {
+  for (const cls in CLASSES) {
+    const minhas = TIPO.filter(id => CARDS[id].descoberta === cls), vi = new Set();
+    for (let s = 1; s < 400; s++) {
+      const presa = newRun(s, cls, { novas: true }), solta = newRun(s, cls, { novas: true, descobertas: minhas }); presa.round = solta.round = s % 10 + 1;
+      for (const p of makePacks(presa)) assert.ok(p.cards.every(id => !CARDS[id].descoberta));
+      for (const p of makePacks(solta)) for (const id of p.cards) if (CARDS[id].descoberta) { assert.equal(CARDS[id].arch, p.arch); vi.add(id); }
+    }
+    assert.deepEqual([...vi].sort(), [...minhas].sort());
+    assert.ok(!daClasse(newRun(1, cls, { novas: true })).some(id => CARDS[id].descoberta)); assert.equal(daClasse(newRun(1, cls, { novas: true, descobertas: [minhas[0]] })).filter(id => CARDS[id].descoberta).join(), minhas[0]);
+    assert.ok(!daClasse(newRun(1, cls, { descobertas: minhas })).some(id => CARDS[id].arch === CLASSES[cls].novo.arch)); // o quinto tipo continua dependendo do Silverpawn
+  }
+  assert.ok(!magiasDe({ cls: 'hacker', novas: true }, 'hacker').includes('encaminhado')); assert.ok(magiasDe({ cls: 'hacker', novas: true, descobertas: ['encaminhado'] }, 'hacker').includes('encaminhado'));
+});
+
+test('Oferta de carta especial: só especiais, e pelo menos uma combina com o baralho', () => {
+  for (const cls in CLASSES) for (let s = 1; s < 150; s++) {
+    const run = newRun(s, cls, { descobertas: DESCOBERTAS }), tipo = Object.keys(CLASSES[cls].archetypes)[s % 5]; run.deck = Object.keys(CARDS).filter(id => CARDS[id].arch === tipo);
+    const o = makeSpecials(run); assert.equal(new Set(o).size, 3); assert.ok(o.every(id => CARDS[id].special === cls && !run.deck.includes(id))); assert.ok(o.some(id => motivo(run, id)), `${cls} ${tipo}`);
+  }
+  const run = newRun(1, 'shinobi'); run.deck = Array(9).fill('wasabi').concat(['rodizio', 'critica', 'esteira_sushi', 'vigilancia']);
+  assert.ok(peso(run, 'chuva') > 5 * peso(run, 'kitsune')); assert.match(motivo(run, 'chuva').texto, /Veneno: 4/); assert.equal(motivo(run, 'kitsune'), null);
 });
 
 test('Caçador: as sete fazem o que dizem', () => {
@@ -69,4 +95,17 @@ test('Hacker: as sete fazem o que dizem', () => {
   x = luta('hacker', { meus: ['editor'], mao: ['enquete'], deles: ['orc'], deck: 'cavaleiro' }); const n = x.p.deck.length; x.joga(); assert.ok(x.p.deck.length < n || x.p.deck.length > n); assert.equal(x.p.board[0].used, true);
   x = luta('hacker', { meus: ['sysadmin'], mao: ['pocao', 'pocao'] }); x.joga(); x.joga(); assert.equal(x.p.ativou.overclock, 1); assert.deepEqual(x.p.hand.map(c => c.id), ['script']);
   x = luta('hacker', { mao: ['relatorio_erros'] }); x.p.ativou = { overclock: 5 }; x.joga(); assert.equal(x.e.hp, 55); x = luta('hacker', { mao: ['relatorio_erros'] }); x.joga(); assert.equal(x.e.hp, 58);
+});
+
+test('Especiais e neutras novas: as dez fazem o que dizem', () => {
+  let x = luta('cacador', { meus: ['hidra'], deles: ['filhote'] }); B.attack(x.b, x.m[0].uid, x.f[0].uid); assert.deepEqual(x.ids(x.p), ['hidra', 'hidra']); const c = x.p.board[1]; assert.deepEqual([c.atk, c.hp], [2, 2]);
+  x = luta('cacador', { meus: ['cavaleiro', 'orc'], mao: ['churrasco'] }); x.joga(); assert.deepEqual(x.p.board.map(k => [k.atk, k.hp]), [[4, 5], [8, 7]]);
+  x = luta('shinobi', { mao: ['katana', 'duble'] }); x.joga(); B.heroAttack(x.b, 'hero:enemy'); assert.throws(() => B.heroAttack(x.b, 'hero:enemy')); x.joga(); B.heroAttack(x.b, 'hero:enemy'); assert.equal(x.e.hp, 52); assert.equal(x.p.smoke, 1);
+  x = luta('shinobi', { mao: ['motosserra'], deles: ['orc', 'orc'] }); x.joga(); B.heroAttack(x.b, x.f[0].uid); assert.deepEqual(x.e.board.map(k => k.hp), [1, 4]);
+  x = luta('hacker', { mao: ['formatar'], deles: ['orc', 'filhote'] }); x.joga(); assert.deepEqual(x.ids(x.e), ['orc']); assert.ok(x.e.board[0].mute && x.e.board[0].hp === 4);
+  x = luta('hacker', { mao: ['robo_sucata', 'ram', 'ram'] }); const robo = x.p.hand[0], custo = () => B.getCost(x.b, 'player', robo); assert.equal(custo(), 7); x.joga(1); assert.equal(custo(), 6); x.joga(1); assert.equal(custo(), 5); x.volta(); assert.equal(custo(), 7);
+  x = luta('cacador', { meus: ['coveiro', 'orc'], deles: ['filhote'] }); x.p.hp = 5; B.attack(x.b, x.m[1].uid, x.f[0].uid); assert.equal(x.p.hp, 6);
+  x = luta('hacker', { mao: ['cobrador'], deles: ['orc', 'cavaleiro'] }); x.joga(); assert.deepEqual(x.ids(x.e), ['orc']);
+  x = luta('shinobi', { mao: ['mapa'] }); x.p.hp = 5; x.joga(); assert.deepEqual([x.p.hand.length, x.p.hp], [2, 7]);
+  x = luta('cacador', { meus: ['cavaleiro'], mao: ['plastico_bolha'], deles: ['orc'] }); x.joga(0, [x.m[0].uid]); assert.equal(x.p.board[0].hp, 5); B.attack(x.b, x.p.board[0].uid, x.f[0].uid); assert.equal(x.p.board[0].hp, 5); assert.ok(!x.p.board[0].block);
 });

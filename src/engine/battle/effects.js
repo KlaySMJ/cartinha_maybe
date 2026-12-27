@@ -294,11 +294,11 @@ export function shoot(b, s, n, dano = 1, { passiva = false } = {}) {
 export const CRIATURAS = Object.keys(CARDS).filter(id => CARDS[id].type === 'criatura' && !CARDS[id].token && CARDS[id].cost <= 7 && id !== 'ratazana_real');
 // Magias comuns de uma classe, sem as especiais. As dos baralhos novos dependem do desbloqueio (b.novas).
 // Fora do Shinobi, ficam de fora as que não fazem nada sem uma arma, sem Veneno ou sem captura.
-// Trancada: carta inicial do segundo baralho ou do quinto tipo, antes do desbloqueio.
-const trancada = (b, cls, d) => !b.novas && (!!d.inicial || (!!d.novo && d.arch === CLASSES[cls].novo.arch));
-const SO_NA_CLASSE = { shinobi: ['grito', 'tutorial', 'fita', 'garantia', 'tres_episodios', 'intoxicacao'], cacador: ['toto'] };
-export const magiasDe = (b, cls) => { const { deck, archetypes } = CLASSES[cls]; return Object.keys(CARDS).filter(id => { const d = CARDS[id]; return d.type === 'magia' && (deck.includes(id) || archetypes[d.arch] || d.inicial === cls) && !trancada(b, cls, d) && !(b.cls !== cls && SO_NA_CLASSE[cls]?.includes(id)); }); };
-const criaturasDe = (b, cls) => { const { deck, archetypes } = CLASSES[cls]; return Object.keys(CARDS).filter(id => { const d = CARDS[id]; return d.type === 'criatura' && !d.token && !d.tribute && (deck.includes(id) || archetypes[d.arch] || d.inicial === cls) && !trancada(b, cls, d); }); };
+// Trancada: carta inicial do segundo baralho ou do quinto tipo, antes do desbloqueio, e Descoberta que o jogador ainda não liberou.
+const trancada = (b, cls, d, id) => (d.descoberta && !b.descobertas?.includes(id)) || !b.novas && (!!d.inicial || (!!d.novo && d.arch === CLASSES[cls].novo.arch));
+const SO_NA_CLASSE = { shinobi: ['grito', 'tutorial', 'fita', 'garantia', 'tres_episodios', 'intoxicacao', 'ultimo_capitulo'], cacador: ['toto'] };
+export const magiasDe = (b, cls) => { const { deck, archetypes } = CLASSES[cls]; return Object.keys(CARDS).filter(id => { const d = CARDS[id]; return d.type === 'magia' && (deck.includes(id) || archetypes[d.arch] || d.inicial === cls) && !trancada(b, cls, d, id) && !(b.cls !== cls && SO_NA_CLASSE[cls]?.includes(id)); }); };
+const criaturasDe = (b, cls) => { const { deck, archetypes } = CLASSES[cls]; return Object.keys(CARDS).filter(id => { const d = CARDS[id]; return d.type === 'criatura' && !d.token && !d.tribute && (deck.includes(id) || archetypes[d.arch] || d.inicial === cls) && !trancada(b, cls, d, id); }); };
 // Põe na mão uma carta criada por efeito. Ela só existe nesta luta.
 // cap: veio de uma captura. menos: desconto que fica na carta até ela ser jogada.
 export function give(b, s, id, cap = false, menos = 0) {

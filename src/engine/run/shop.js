@@ -3,9 +3,8 @@
 import { CARDS } from '../../data/cards/index.js';
 import { BOSS_ROUNDS, MIN_DECK, SHOP_HP, SHOP_OPTIONS } from '../../data/config.js';
 import { pick, shuffle } from '../rng.js';
-import { daClasse, makeBossPassives, makePassives, makeSpecials, shopCard } from './rewards.js';
+import { cartasDe, daClasse, makeBossPassives, makePassives, makeSpecials, shopCard } from './rewards.js';
 
-const neutras = () => Object.keys(CARDS).filter(id => CARDS[id].arch === 'neutra');
 const leva = (run, id) => { run.deck.push(id); run.offer.bought.push(id); return id; };
 const da = (lista, i) => { const x = lista?.[i]; if (x === undefined) throw new Error('Escolha inválida.'); return x; };
 
@@ -15,7 +14,7 @@ export const SHOP = {
   escuro: { cost: 1, name: 'Comprar no escuro', text: 'Uma carta sorteada da sua classe entra no baralho.', usa: run => leva(run, shopCard(run)) },
   remover: { cost: 1, name: 'Remover uma carta', text: 'Tire uma carta do baralho até o fim da run.', pode: run => run.deck.length > MIN_DECK, usa: (run, i) => { da(run.deck, i); run.deck.splice(i, 1); } },
   marmita: { cost: 2, name: 'Marmita da Guilda', text: `+${SHOP_HP} de vida máxima até o fim da run.`, usa: run => { run.bonusHp = (run.bonusHp || 0) + SHOP_HP; } },
-  vitrine: { cost: 2, name: 'Vitrine', text: 'Veja 3 cartas, sendo 1 neutra, e leve a que quiser.', sorteia: run => [...shuffle(run, daClasse(run)).slice(0, 2), pick(run, neutras())], usa: (run, i, mostra) => leva(run, da(mostra, i)) },
+  vitrine: { cost: 2, name: 'Vitrine', text: 'Veja 3 cartas, sendo 1 neutra, e leve a que quiser.', sorteia: run => [...shuffle(run, daClasse(run)).slice(0, 2), pick(run, cartasDe('neutra', run))], usa: (run, i, mostra) => leva(run, da(mostra, i)) },
   xerox: { cost: 3, name: 'Xerox Mágica', text: 'Leve uma cópia de uma carta do seu baralho. Não vale carta especial.', usa: (run, i) => { const id = da(run.deck, i); if (CARDS[id].special) throw new Error('Carta especial não pode ser copiada.'); return leva(run, id); } },
   passiva: { cost: 2, name: 'Trocar passiva', text: 'Devolva uma passiva e escolha outra entre 3.', pode: run => run.passives.length > 0, sorteia: run => (run.round < BOSS_ROUNDS[0] ? makePassives : makeBossPassives)(run), // antes do primeiro boss, só as normais
     usa: (run, { sai, entra }, mostra) => { da(run.passives, sai); run.passives[sai] = da(mostra, entra); } },

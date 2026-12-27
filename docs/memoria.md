@@ -51,10 +51,10 @@ São 10 rodadas planejadas e **9 prontas** (a 8 e a 9 com dois inimigos cada; fa
 - Passiva nova depois das rodadas **1** e 5 (`PASSIVE_ROUNDS`). Na 5, pelo menos uma das 3 opções é de boss.
 - Pacotes de 3 cartas em todas as rodadas (`PACK_SIZE`), a pedido do dono, para acompanhar os inimigos de 30 de vida.
 - Loja com 3 opções sorteadas entre 7 (`src/engine/run/shop.js`) depois das rodadas 3, 5 e 9. A guilda paga 2, 3 e 4 moedas, e o que sobra fica na bolsa (`run.moedas`).
-- Depois das rodadas 3, 6 e 9: carta especial, com a oferta da Descoberta.
+- Depois das rodadas 3, 6 e 9: carta especial.
 - Sistemas da guilda, de 27/12: Quadro de Missões, notas de F a SSS, Características da Guilda, Freela, poderes heroicos alternativos, Ficha da Guilda, Balcão, Serviço do Dia e Funcionário do Mês. Regras nas seções 1.11 e 8 de `docs/regras.md`; código na seção "Código", abaixo.
 - 92 conquistas, contando os patamares, com prêmios só visuais.
-- Compêndio no menu, com as descobertas e o progresso de cada uma.
+- Compêndio no menu, com as descobertas dentro do tipo delas e o progresso de cada uma.
 - **Ferramentas de teste desligadas** (`DEBUG = false`, em `src/data/config.js`). Para usar sem mudar o código, abra `index.html#teste`: voltam os botões Testar luta, loja e cartas, e as cartas inimigas no Compêndio.
 - Sons, trilha e vozes das criaturas prontos. As cartas do segundo baralho, das rodadas 8 e 9 em parte e as descobertas usam vozes emprestadas ou só o carimbo.
 - Cartas e números de cada inimigo: `docs/regras.md`.
@@ -64,7 +64,7 @@ São 10 rodadas planejadas e **9 prontas** (a 8 e a 9 com dois inimigos cada; fa
 **Esperando resposta do dono**
 1. O Hacker inicial continua fraco (6% das runs no simulador rápido, contra 38% do Caçador e 59% do Shinobi). Tirar a vantagem do desbloqueio não resolveu: quem o fortalece é o quinto tipo, Ao Vivo (48%), e não as recompensas novas dos tipos antigos. Fortalecer o começo dele ou liberar o Ao Vivo desde a primeira run?
 2. O Caçador sofre com Flautista (50%), Paladino (61%) e Lince (63%).
-3. Nomes, frases, números, condições e desenhos das 21 descobertas, dos 6 poderes e das 58 conquistas progressivas são escolhas nossas.
+3. Nomes, frases, números, condições e desenhos das 31 descobertas, dos 6 poderes e das 58 conquistas progressivas são escolhas nossas.
 4. A dificuldade da rodada 7 está boa? O som do iPhone foi confirmado?
 
 **Em andamento:** terceiro inimigo das rodadas 8 e 9 e o boss definitivo da 10. O que já foi recusado: Assassino Exibido, Necromante Carente, Monge Impaciente, Bárbaro Sensível e Druida Alérgico. O que costuma agradar é defeito que dá para ver no desenho.
@@ -108,13 +108,14 @@ Para jogar, abra `index.html`. O mapa das pastas está no `README.md`.
 | Notas e características | `src/data/contratos.js`, `vitorias.js` | `createBattle` (`battle/state.js`) e `engine/run` | `src/ui/guilda.js` |
 | Quadro e bolsa | `src/data/config.js` | `quadroDe`, `chooseMission` e `contrato`, em `engine/run/index.js` | `telaQuadro` |
 | Freela | `config.js` | `freelas`, em `engine/run/rewards.js` | `TELA.pacotes` |
-| Descoberta | `src/data/cards/descobertas.js` | `engine/run/descoberta.js` | `TELA.especial` e Compêndio |
+| Descoberta | `src/data/cards/descobertas.js` | `solta`, em `engine/run/descoberta.js` | Pacotes e Compêndio |
+| Oferta de carta especial | `src/data/cards/especiais.js` | `engine/run/descoberta.js` | `TELA.especial` |
 | Poderes alternativos | `poderes`, em `src/data/classes` | `poderDe` | `escolhaPoder`; ícones em `src/ui/poderes.js` |
 | Estatísticas e condições | `cond` da carta ou do poder | `estatistica` e `achou`, em `engine/conquistas.js` | avisos em `src/ui/conquistas.js` |
 | Ficha, Funcionário e Serviço do Dia | | `engine/ficha.js` e `engine/run/dia.js` | `telaFicha`, `doMes` e `telaDia` |
 | Ajustes | | | `src/ui/ajustes.js` e `volumes`, em `som.js` |
 
-- **Descoberta nova:** carta em `descobertas.js` com `estilo` ou `passivas` e `cond`, desenho em `characters/descobertas.js` e, se for magia, uma linha em `USOS`, na IA.
+- **Descoberta nova:** carta em `descobertas.js` com `arch` (o tipo, ou `neutra`) ou dentro de `especial(...)`, e `cond`; especial nova também precisa de `AFINIDADE`, em `engine/run/descoberta.js`, desenho em `characters/descobertas.js` e, se for magia, uma linha em `USOS`, na IA.
 - **Passiva nova** que faça efeito em um momento certo: chame `g.ativa('id')` nele, para contar nas conquistas e nas cartas que reagem a passivas.
 
 **Para criar uma rodada nova**

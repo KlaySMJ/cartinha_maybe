@@ -233,7 +233,7 @@ Pedido de K: saber de que classe é cada carta. Um selo redondo com o símbolo d
 Pedido de K: implantar só as conquistas da análise de design. Nenhuma regra de luta mudou.
 
 - **Desde 27/12 são 92, contando os patamares.** As desta seção são as 34 avulsas.
-- **São 34, em 7 categorias:** tabela na seção 7 de `docs/regras.md`. Botão **Conquistas** no menu. Ao cumprir uma, aparece um aviso no topo da tela.
+- **São 34, em 6 categorias (eram 7):** tabela na seção 7 de `docs/regras.md`. Botão **Conquistas** no menu. Ao cumprir uma, aparece um aviso no topo da tela.
 - **Prêmios, só visuais:** título e moldura (placa do herói), verso (baralho) e sineta (cor). Um de cada tipo em uso, com o botão Usar.
 - **Código:** lista em `src/data/conquistas.js`; contagem em `src/engine/conquistas.js`, que só lê os eventos da luta; tela, aviso e prêmios em `src/ui/conquistas.js`; testes em `tests/conquistas.test.js`. Fica salvo no navegador (`guild-for-hire.conquistas`). `run.marcas` guarda se a run usou o poder heroico ou gastou moedas.
 - **Conquista nova:** uma linha em `CONQUISTAS`. Se ela precisa contar algo novo, some em `olha`.
@@ -257,13 +257,22 @@ Pedido de K: implantar dez propostas da análise de design (documento "Guild for
 - **Ajustes:** botão no topo, com música, efeitos e velocidade das animações. Toda animação passa pelo `Element.prototype.animate` trocado em `ajustes.js`; esperas usam `esp`.
 - **Notas de F a SSS:** a nota de cada missão sai de `src/data/vitorias.js`. Depois de mudar carta ou inimigo, rode `npm run classificar`.
 - **Características da Guilda:** nome de K para as Notas de Rodapé. Duas regras são substitutas nossas, porque Letras Miúdas e Fiado não existem: Corte de Pessoal (A+) e Juros sobre Juros (SSS).
-- **Descoberta:** no jogo não havia nada com esse nome; entendemos como a oferta de carta especial. São 21 cartas liberadas por condição, e a oferta pesa tipo do baralho, passivas e o que já foi liberado.
+- **Descoberta, regra de K (27/12):** não são cartas especiais. São 21 cartas comuns, cada uma do seu tipo (`arch`), que podem sair nos pacotes, na loja e nos sorteios depois de liberadas (`solta`, em `run/descoberta.js`; `descobertas`, na run e na luta). A primeira versão as punha na oferta de especiais, por engano nosso. Tipos das seis que reagem a passivas são escolha nossa (tabela em `docs/regras.md`). Simulador rápido, 150 runs com todas liberadas: Caçador 32%, Shinobi 49%, Hacker 9%.
 - **Poderes:** Entrevista em Grupo, Troca de Mão e Desfazer são da análise; Promoção Relâmpago, Tempero da Casa e Botnet são nossos. A Troca de Mão ganhou +1/+1, porque a versão pura vencia 19% das runs.
 - **Preços:** Marmita 2 (era 1), Xerox 3 (era 2), Debaixo do balcão 4 (era 3).
 - **Neutras continuam 10.** Nenhuma carta antiga mudou.
 - **Hacker inicial segue fraco** (6% no simulador rápido): o que o fortalece é o Ao Vivo, que continua trancado até o Silverpawn. Falta K decidir.
 - **Escolhas nossas, a confirmar:** nomes, frases, números, condições e desenhos de tudo que é novo; 50% de chance do Freela; moedas por nota; textos das telas.
-- **Falta:** vozes das criaturas novas (hoje tocam o carimbo) e, no brief de imagens, as 21 descobertas e os 6 ícones de poder.
+- **Falta:** vozes das criaturas novas (hoje tocam o carimbo) e, no brief de imagens, as 31 descobertas e os 6 ícones de poder.
+- **Quadro de Missões, a pedido de K (27/12):** sem a frase "Paga só o pacote", porque é o padrão. O pagamento só aparece quando há moedas.
+- **Especiais e neutras com desbloqueio, a pedido de K (27/12):** 2 especiais por classe e 4 neutras novas, trancadas até a condição. O limite de 10 neutras, regra dele, vale para as que todos têm desde o começo. Lista em `docs/regras.md`.
+- **Poder heroico, a pedido de K (27/12):** nas telas de classe e de baralho, poder já liberado mostra só o efeito. O que ele pede e a recarga aparecem na luta, ao passar o mouse.
+- **Moldura e verso, a pedido de K (27/12):** a moldura agora também é a borda das cartas de criatura do jogador (`vesteCartas`; classe `minha`, em `mk`). O verso virou a pilha do baralho e as costas das cartas compradas e do Envelope Lacrado (`costas`). Os dois em `src/ui/conquistas.js`.
+- **Conquistas, a pedido de K (27/12):** a categoria Engraçadas saiu, e as seis dela agora são secretas.
+- **Ficha da Guilda, a pedido de K (27/12):** saíram do Resumo a linha de totais e os retratos do Funcionário do Mês. O Balcão cabe sem barra de rolagem mesmo com todos os prêmios; prêmio novo não pode criar mais uma linha.
+- **Pergunta em aberto (27/12):** K acha que a letra da missão devia ser a da ascensão, e não a dificuldade da luta. Proposta feita: letra só da ascensão, sem moedas por nota. Falta ele confirmar.
+- **Serviço do Dia, a pedido de K (27/12):** as cartas iniciais são sorteadas entre as dos dois baralhos da classe (`baralhoSorteado`, em `dia.js`), iguais para todas as runs do dia. Era um dos dois baralhos prontos. Runs completas com cartas sorteadas (100, nível rápido): Caçador 37%, Shinobi 30%, Hacker 45%.
+- **Retrato da Ficha (27/12):** cada classe tem o próprio enquadramento (`.fc .rosto[data-cls]`, no CSS). Arte nova de herói pede acertar o dela.
 - **Testes:** `tests/guilda.test.js` e `tests/descobertas.test.js`. Uma run completa e um Serviço do Dia foram jogados no navegador, com a página recarregada a cada luta.
 
 ## Depois

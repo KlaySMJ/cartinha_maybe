@@ -4,6 +4,7 @@ import { CARDS } from '../data/cards/index.js';
 import { CLASSES } from '../data/classes/index.js';
 import { CLASSES_CONTRATO, NIVEL_MAX } from '../data/contratos.js';
 import { ENEMIES } from '../data/enemies/index.js';
+import { nomeDoBaralho } from './run/index.js';
 
 const HISTORICO = 30;
 export const perfilDe = (ficha, cls) => ficha.perfil[cls] ??= { runs: 0, vitorias: 0, rodada: 0, turnos: 0 };
@@ -51,5 +52,5 @@ const dataBR = dia => dia.split('-').reverse().slice(0, 2).join('/');
 export function resumoDoDia(run) {
   const turnos = run.stats.reduce((n, s) => n + s.turns, 0), C = CLASSES[run.cls], E = ENEMIES[run.stats.at(-1)?.enemyId], venceu = run.stage === 'vitoria';
   const fim = venceu ? 'cumpri as 10 rodadas' : `rodada ${run.round}, caí para: ${E?.name}`;
-  return `Guild for Hire · Serviço de ${dataBR(run.dia)}: ${C.name} (${run.baralho === 'novo' ? C.novo.name : C.deckName}), ${fim}. ${turnos} turnos. ${run.stats.map(s => (s.won ? '🟩' : '🟥')).join('')}`;
+  return `Guild for Hire · Serviço de ${dataBR(run.dia)}: ${C.name} (${nomeDoBaralho(run.cls, run.baralho)}), ${fim}. ${turnos} turnos. ${run.stats.map(s => (s.won ? '🟩' : '🟥')).join('')}`;
 }

@@ -4,28 +4,29 @@ import { CLASSES } from '../../data/classes/index.js';
 import { PASSIVES } from '../../data/passives/index.js';
 import { FREELA_CHANCE, FREELA_FROM, PACK_SIZE } from '../../data/config.js';
 import { pick, rand, shuffle } from '../rng.js';
+import { solta } from './descoberta.js';
 
 export { makeSpecials } from './descoberta.js';
 
 // Tipos e cartas que a run pode oferecer. Só o quinto tipo depende do desbloqueio (run.novas); as recompensas novas dos tipos antigos valem sempre.
 export const archetypesOf = run => Object.keys(CLASSES[run.cls].archetypes).filter(a => run.novas || a !== CLASSES[run.cls].novo.arch);
-const cartasDe = arch => Object.keys(CARDS).filter(id => CARDS[id].arch === arch);
-export const daClasse = run => archetypesOf(run).flatMap(cartasDe);
+export const cartasDe = (arch, run) => Object.keys(CARDS).filter(id => CARDS[id].arch === arch && solta(run, id));
+export const daClasse = run => archetypesOf(run).flatMap(a => cartasDe(a, run));
 
 // Freela: tipos de outra classe que servem para qualquer uma. Ficam fora as cartas que dependem de arma ou de um baralho próprio, e o quinto tipo.
 const ARMA = /arma|Arremesso|Kunai/i;
 const servePraTodos = id => { const d = CARDS[id]; return d.type !== 'arma' && !d.needsDeck && !d.needsScripts && !ARMA.test(d.text || ''); };
-export const freelas = cls => Object.keys(CLASSES).filter(k => k !== cls).flatMap(k => Object.keys(CLASSES[k].archetypes).filter(a => a !== CLASSES[k].novo.arch).map(arch => ({ cls: k, arch, pool: cartasDe(arch).filter(servePraTodos) }))).filter(f => f.pool.length >= PACK_SIZE);
+export const freelas = run => Object.keys(CLASSES).filter(k => k !== run.cls).flatMap(k => Object.keys(CLASSES[k].archetypes).filter(a => a !== CLASSES[k].novo.arch).map(arch => ({ cls: k, arch, pool: cartasDe(arch, run).filter(servePraTodos) }))).filter(f => f.pool.length >= PACK_SIZE);
 
 export function makePacks(run, size = 3) {
   const monta = (arch, cartas) => {
     const ids = shuffle(run, cartas).slice(0, size);
     if (rand(run) < 0.4) ids[1] = ids[0];
-    if (rand(run) < 0.45) ids[size - 1] = pick(run, cartasDe('neutra'));
+    if (rand(run) < 0.45) ids[size - 1] = pick(run, cartasDe('neutra', run));
     return { arch, cards: ids };
   };
-  const packs = shuffle(run, archetypesOf(run)).slice(0, 3).map(arch => monta(arch, cartasDe(arch)));
-  if (run.round >= FREELA_FROM && rand(run) < FREELA_CHANCE) { const f = pick(run, freelas(run.cls)); packs[2] = { ...monta(f.arch, f.pool), freela: f.cls }; }
+  const packs = shuffle(run, archetypesOf(run)).slice(0, 3).map(arch => monta(arch, cartasDe(arch, run)));
+  if (run.round >= FREELA_FROM && rand(run) < FREELA_CHANCE) { const f = pick(run, freelas(run)); packs[2] = { ...monta(f.arch, f.pool), freela: f.cls }; }
   if (run.caracteristicas?.includes('fechado')) pick(run, packs).fechado = true; // Envelope Lacrado: só mostra o tipo
   return packs;
 }

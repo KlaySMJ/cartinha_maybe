@@ -3426,11 +3426,24 @@ svg .f {
 #sineta:disabled {
   pointer-events: none;
 }
-#deck .vestido > path:nth-of-type(1) {
-  fill: var(--v1);
+#deck .vestido > path {
+  display: none;
 }
-#deck .vestido > path:nth-of-type(2) {
-  fill: var(--v2);
+#deck:has(.vestido) .num {
+  top: 112px !important;
+}
+.dorso {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 6;
+}
+.moldurada .carta.criatura.minha .corpo {
+  background: linear-gradient(var(--via), var(--via)) 11px 9px/calc(100% - 22px) 40px no-repeat, var(--mol);
+}
+.moldurada .carta.criatura.minha .aba {
+  background: var(--mol);
 }
 #sineta.vestida .campa path:nth-of-type(1) {
   fill: var(--s1);
@@ -3689,7 +3702,9 @@ svg .f {
 .nomeq {
   position: relative;
   display: inline-block;
-  margin: 14px 0 0 30px;
+  box-sizing: border-box;
+  max-width: 480px;
+  margin: 14px -36px 0 30px;
   background: var(--rosa);
   border: 5px solid var(--ink);
   border-radius: 12px 15px 11px 16px;
@@ -4065,6 +4080,16 @@ svg .f {
   display: block;
   font: 800 calc(27px*var(--t))/1.1 Gra;
 }
+.linhadia .btn {
+  position: static;
+  flex: none;
+  margin-left: auto;
+}
+.grade.dodia {
+  gap: 20px 22px;
+  margin: 22px auto 26px;
+  max-width: 1300px;
+}
 .folhadia h3 {
   font: 800 calc(26px*var(--t))/1.1 Gra;
   color: #a81f4c;
@@ -4146,31 +4171,37 @@ svg .f {
   font: 800 calc(32px*var(--t))/1.1 Gra;
 }
 .fc .rosto {
-  height: 130px;
+  position: relative;
+  width: 210px;
+  height: 156px;
+  margin: 0 auto 12px;
   overflow: hidden;
+  background: #5a4a70;
+  border: 5px solid var(--ink);
+  border-radius: 12px 15px 11px 14px;
+  box-shadow: inset 0 0 0 4px var(--latao);
 }
 .fc .rosto img {
-  height: 330px;
+  position: absolute;
+  max-width: none;
+  height: 460px;
+  left: -65px;
+  top: 4px;
 }
-.parede {
-  display: flex;
-  justify-content: center;
-  gap: 28px;
-  margin-top: 18px;
+.fc .rosto[data-cls=cacador] img {
+  height: 380px;
+  left: -40px;
+  top: -42px;
 }
-.mes.mini {
-  width: 190px;
-  padding: 9px 10px 11px;
-  font-size: 16px;
+.fc .rosto[data-cls=hacker] img {
+  left: -56px;
 }
-.mes.mini:nth-child(2n) {
-  transform: rotate(3deg);
-}
-.mes.mini .retrato {
-  height: 118px;
-}
-.mes.mini > b {
-  font-size: 19px;
+.fc .rosto::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 7px 10px 6px 9px;
+  box-shadow: inset 0 0 0 4px var(--latao);
 }
 .chefes {
   display: grid;
@@ -4248,51 +4279,70 @@ svg .f {
 .hist i:empty {
   visibility: hidden;
 }
+.balcoes {
+  display: grid;
+  grid-template-columns: 236px minmax(0, 1fr);
+  gap: 18px 18px;
+  align-items: start;
+  text-align: left;
+  padding: 6px;
+}
+.balcoes h3 {
+  margin: 0;
+  font-size: calc(26px*min(var(--t), 1.1));
+  white-space: nowrap;
+}
+.balcoes p {
+  font-size: calc(17px*min(var(--t), 1.2));
+  line-height: 1.2;
+  margin: 2px 0 0;
+  color: #d9cfe6;
+}
 .vitrine {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 14px;
+  display: grid;
+  grid-template-columns: repeat(9, minmax(0, 1fr));
+  gap: 7px;
 }
 .premiado {
   display: flex;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 6px;
-  min-width: 176px;
-  min-height: 108px;
-  padding: 10px 16px;
+  gap: 4px;
+  height: 58px;
+  padding: 2px 3px;
   background: var(--papel);
   color: var(--ink);
-  border: 5px solid var(--ink);
-  border-radius: 12px 15px 11px 16px;
-  font: 700 calc(17px*var(--t))/1.15 Gra;
-  transition: transform .15s var(--quica);
+  border: 4px solid var(--ink);
+  border-radius: 10px 13px 9px 12px;
+  font: 700 calc(15px*min(var(--t), 1.1))/1.05 Gra;
+  text-align: center;
+  cursor: pointer;
 }
-.premiado:hover {
-  transform: translateY(-4px);
+.premiado span {
+  min-width: 0;
 }
 .premiado.sim {
   background: var(--manila);
-  box-shadow: 0 0 0 5px var(--ceu);
+  box-shadow: 0 0 0 4px var(--ceu);
+}
+.premiado:hover {
+  filter: brightness(1.06);
 }
 .premiado .am {
+  flex: none;
   display: block;
-  height: 46px;
+  height: 34px;
   font-style: normal;
 }
 .premiado .am svg {
   height: 100%;
 }
-.premiado .am.tit,
 .premiado .am.mol {
-  font: 800 24px/38px Gra;
-  height: 38px;
-}
-.premiado .am.mol {
-  padding: 0 18px;
-  border: 4px solid var(--ink);
-  border-radius: 9px;
+  height: auto;
+  padding: 1px 4px 3px;
+  border: 3px solid var(--ink);
+  border-radius: 7px;
+  font: 800 13px/1.2 Gra;
 }
 .cq.meia {
   background: #4d3f60;

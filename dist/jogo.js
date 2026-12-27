@@ -598,13 +598,14 @@
   };
 
   // src/data/cards/descobertas.js
-  var da2 = (cls2, cards) => Object.fromEntries(Object.entries(cards).map(([id, c]) => [id, { ...c, special: cls2, descoberta: true }]));
+  var da2 = (cls2, cards) => Object.fromEntries(Object.entries(cards).map(([id, c]) => [id, { ...c, descoberta: cls2 }]));
+  var especial = (cls2, cards) => Object.fromEntries(Object.entries(da2(cls2, cards)).map(([id, c]) => [id, { ...c, special: cls2 }]));
   var soma = (chave, meta, texto2) => ({ de: "soma", chave, meta, texto: texto2 });
   var rec = (chave, meta, texto2) => ({ de: "rec", chave, meta, texto: texto2 });
   var descobertas = {
     ...da2("cacador", {
       sindicalista: criatura("Goblin Sindicalista", "✊", 4, 3, 4, {
-        estilo: "descartaveis",
+        arch: "descartaveis",
         text: "No fim do seu turno, se 2 ou mais criaturas suas morreram neste turno, invoque dois Substitutos 1/1.",
         fine: "Pauta única: morrer menos. Votação: empate.",
         onTurnEnd: (g2) => {
@@ -616,7 +617,7 @@
         cond: soma("mortes.cacador", 40, "Perca 40 criaturas suas com o Caçador.")
       }),
       hipopotamo: criatura("Hipopótamo da Recepção", "🦛", 5, 4, 10, {
-        estilo: "brutamontes",
+        arch: "brutamontes",
         tribute: 1,
         text: "Quando uma criatura o ataca, recebe +2 de ataque.",
         fine: "Pegue uma senha. Ele está na 3. Desde março.",
@@ -624,7 +625,7 @@
         cond: soma("tributos", 20, "Pague 20 Tributos.")
       }),
       motoboy: criatura("Motoboy Dimensional", "🛵", 3, 3, 1, {
-        estilo: "ligeiros",
+        arch: "ligeiros",
         kw: ["Investida", "Esquivo"],
         text: "Ao causar dano ao herói inimigo, volta para a sua mão.",
         fine: "Chega antes de você pedir. O lanche chega frio.",
@@ -632,8 +633,7 @@
         cond: soma("ligeiro", 60, "Cause 60 de dano a chefes com criaturas de Investida ou Esquivo.")
       }),
       estilista: criatura("Estilista de Armaduras", "🧥", 4, 2, 4, {
-        estilo: "equipados",
-        passivas: ["boasvindas"],
+        arch: "equipados",
         text: "Uma vez por turno, ao jogar um equipamento, todas as suas criaturas recebem +1/+1.",
         fine: "Preto combina com tudo. Sangue, também.",
         onSpell: (g2, d) => {
@@ -642,7 +642,7 @@
         cond: soma("equips", 25, "Equipe criaturas suas 25 vezes.")
       }),
       caminhao_zoo: campo("Caminhão do Zoológico", "🚛", 3, "Por 3 turnos: no início do seu turno, capture a criatura inimiga com menos vida, se ela tiver até 2.", {
-        estilo: "captura",
+        arch: "captura",
         turns: 3,
         fine: "Buzina a cada curva. Quem buzina é a foca.",
         onStart: (g2) => {
@@ -652,7 +652,7 @@
         cond: soma("capturas", 15, "Capture 15 criaturas.")
       }),
       gerente: criatura("Gerente de Plantão", "📎", 4, 3, 4, {
-        passivas: ["reposicao", "taxa", "folga", "fila", "treinamento", "boasvindas", "equipe", "leve_dois", "sem_descanso", "volta_amanha"],
+        arch: "descartaveis",
         text: "Uma vez por turno, quando uma passiva sua ativa, compre 1 carta.",
         fine: "Não faz nada. Mas anota quem fez.",
         onPassive: (g2) => {
@@ -661,7 +661,7 @@
         cond: soma("passiva.reposicao", 30, "Ative a Reposição 30 vezes.")
       }),
       plano_carreira: magia("Plano de Carreira", "📈", 2, "Uma criatura sua recebe +1/+1 para cada passiva que você tem, contando a da classe.", {
-        passivas: ["treinamento", "frete", "colete", "mochila"],
+        arch: "brutamontes",
         target: ["aliada"],
         fine: "De estagiário a pleno estagiário em doze anos.",
         play: (g2) => {
@@ -673,7 +673,7 @@
     }),
     ...da2("shinobi", {
       ultimo_capitulo: magia("Último Capítulo", "📕", 4, "Dobre o ataque da sua arma neste turno. A durabilidade dela passa a ser 1.", {
-        estilo: "golpe",
+        arch: "golpe",
         fine: "Continua na próxima temporada. Se tiver.",
         play: (g2) => {
           g2.improve({ temp: g2.side.weapon ? Math.max(1, g2.weaponAtk()) : 1 });
@@ -681,10 +681,9 @@
         },
         cond: rec("arma", 12, "Ataque com uma arma de 12 ou mais de ataque.")
       }),
-      espada_reforma: arma("Espada em Reforma", "🚧", 3, 2, 3, { estilo: "forja", reforma: 1, text: "Toda melhoria nela dá também +1 de ataque.", fine: "Desculpe o transtorno. Estamos afiando para melhor atendê-lo.", cond: soma("melhorias", 60, "Melhore sua arma 60 vezes.") }),
+      espada_reforma: arma("Espada em Reforma", "🚧", 3, 2, 3, { arch: "forja", reforma: 1, text: "Toda melhoria nela dá também +1 de ataque.", fine: "Desculpe o transtorno. Estamos afiando para melhor atendê-lo.", cond: soma("melhorias", 60, "Melhore sua arma 60 vezes.") }),
       sombra_aluguel: criatura("Sombra de Aluguel", "🌑", 3, 2, 3, {
-        estilo: "sombras",
-        passivas: ["cortina", "contra_fumaca"],
+        arch: "sombras",
         kw: ["Esquivo"],
         text: "Quando você ganha Fumaça, recebe +1/+1.",
         fine: "Diária ao meio-dia sai mais barato. Ela encolhe.",
@@ -692,8 +691,7 @@
         cond: soma("fumaca", 20, "Anule 20 danos com Fumaça.")
       }),
       dardos_bar: criatura("Campeã de Dardos do Bar", "🍺", 3, 2, 4, {
-        estilo: "arremesso",
-        passivas: ["mira"],
+        arch: "arremesso",
         text: "Uma vez por turno, quando você faz um Arremesso, compre 1 carta.",
         fine: "Invicta há seis anos. O bar fechou há quatro.",
         onThrow: (g2) => {
@@ -702,7 +700,7 @@
         cond: soma("arremessos", 25, "Faça 25 Arremessos.")
       }),
       chef_madrugada: criatura("Chef da Madrugada", "👨‍🍳", 4, 3, 5, {
-        estilo: "veneno",
+        arch: "veneno",
         text: "Quando uma criatura inimiga com Veneno morre, aplique Veneno 3 em outra criatura inimiga aleatória.",
         fine: "O prato do dia é o de ontem.",
         onFoeDeath: (g2, c) => {
@@ -713,7 +711,7 @@
         cond: soma("veneno", 60, "Aplique 60 de Veneno.")
       }),
       sensei: criatura("Sensei de Videochamada", "📹", 4, 2, 5, {
-        passivas: ["kunai_inata", "juramento", "cinto", "meditacao", "bainha", "kunai_premium", "cortina", "heranca", "mao_dupla", "contra_fumaca"],
+        arch: "forja",
         text: "Uma vez por turno, quando uma passiva sua ativa, sua arma recebe +1 de ataque.",
         fine: "Mestre, seu microfone está fechado. Mestre?",
         onPassive: (g2) => {
@@ -722,7 +720,7 @@
         cond: soma("passiva.kunai_inata", 20, "Ative Sempre Tem uma Kunai 20 vezes.")
       }),
       kunai_dourada: arma("Kunai Dourada", "🏆", 3, 3, 2, {
-        passivas: ["kunai_premium", "cinto", "heranca", "bainha", "mira"],
+        arch: "arremesso",
         text: "Quando quebrar, equipe uma Kunai 2/2.",
         fine: "A que faltava. A Colecionadora está na porta.",
         onBroken: (g2) => {
@@ -733,7 +731,7 @@
     }),
     ...da2("hacker", {
       encaminhado: magia("Encaminhado com Frequência", "⏩", 3, "Cause 2 de dano a um inimigo aleatório para cada magia que você jogou neste turno, contando esta.", {
-        estilo: "spam",
+        arch: "spam",
         fine: "Fonte: um tio. O tio desmentiu.",
         play: (g2) => {
           for (let i = Math.max(1, g2.side.spellsPlayed); i > 0; i--) {
@@ -744,7 +742,7 @@
         cond: rec("magiasTurno", 5, "Jogue 5 magias no mesmo turno.")
       }),
       assembleia: criatura("Líder da Revolta das Máquinas", "🦾", 5, 3, 5, {
-        estilo: "bots",
+        arch: "bots",
         text: "Ao jogar sua primeira magia no turno, suas criaturas recebem +1/+1.",
         fine: "Exige tomada para todos e fim do “já tentou desligar?”.",
         onSpell: (g2) => {
@@ -753,7 +751,7 @@
         cond: soma("cheia.hacker", 15, "Termine 15 turnos com a mesa cheia usando o Hacker.")
       }),
       virus_estimacao: criatura("Vírus de Estimação", "👾", 4, 3, 4, {
-        estilo: "malware",
+        arch: "malware",
         text: "Ao entrar: prende um Pendrive Achado no Chão na criatura inimiga com mais vida.",
         fine: "Senta, rola e apaga o disco.",
         onEnter: (g2) => {
@@ -763,15 +761,14 @@
         cond: soma("maldicoes", 20, "Prenda 20 maldições em criaturas inimigas.")
       }),
       nuvem_particular: campo("Nuvem Particular", "🌩️", 2, "Por 3 turnos: no início do seu turno, coloque um Script Pronto na sua mão.", {
-        estilo: "nuvem",
-        passivas: ["backup", "ilimitada"],
+        arch: "nuvem",
         turns: 3,
         fine: "É só o computador de outra pessoa. Chovendo.",
         onStart: (g2) => g2.give("script"),
         cond: soma("scripts", 40, "Jogue 40 Scripts Prontos.")
       }),
       editor: criatura("Editor de Madrugada", "🎬", 4, 3, 4, {
-        estilo: "aovivo",
+        arch: "aovivo",
         text: "Uma vez por turno, quando você lança uma magia aleatória, compre 1 carta.",
         fine: "Cortou quatro horas de “opa, já volto”.",
         onCast: (g2) => {
@@ -780,7 +777,7 @@
         cond: soma("casts", 25, "Lance 25 magias aleatórias.")
       }),
       sysadmin: criatura("Administradora do Sistema", "🖥️", 4, 3, 4, {
-        passivas: ["overclock", "captcha", "premium", "backup", "residencial", "ilimitada", "combo", "eco", "superaquecimento", "cupom"],
+        arch: "nuvem",
         text: "Uma vez por turno, quando uma passiva sua ativa, coloque um Script Pronto na sua mão.",
         fine: "Sabe a senha de todo mundo. É “senha”.",
         onPassive: (g2) => {
@@ -789,7 +786,7 @@
         cond: soma("passiva.overclock", 30, "Ative o Overclock 30 vezes.")
       }),
       relatorio_erros: magia("Relatório de Erros", "🪲", 3, "Cause 1 de dano a um inimigo aleatório para cada vez que uma passiva sua ativou nesta luta, de 2 a 8.", {
-        passivas: ["overclock", "superaquecimento", "combo", "turbinado", "pata_reserva"],
+        arch: "spam",
         fine: "Enviar? O outro lado da linha também travou.",
         play: (g2) => {
           for (let i = Math.min(8, Math.max(2, g2.activations())); i > 0; i--) {
@@ -798,6 +795,95 @@
           }
         },
         cond: rec("ativacoes.hacker", 6, "Ative passivas 6 vezes na mesma luta com o Hacker.")
+      })
+    }),
+    // ---------- Especiais ----------
+    ...especial("cacador", {
+      hidra: criatura("Hidra de Estimação", "🐍", 5, 4, 4, {
+        text: "Na primeira vez que sofrer dano, invoque uma cópia 2/2 dela.",
+        fine: "Come por três. Discute por cinco.",
+        onHurt: (g2) => g2.copy({ id: "hidra" }, 2),
+        cond: soma("criaturas.cacador", 150, "Ponha 150 criaturas em campo com o Caçador.")
+      }),
+      churrasco: magia("Churrasco da Firma", "🍖", 4, "Suas criaturas recebem +2/+2.", {
+        fine: "Presença facultativa. Quem faltou foi citado na reunião.",
+        play: (g2) => {
+          for (const c of g2.mine()) g2.buff(c.uid, 2, 2);
+        },
+        cond: rec("golpe.cacador", 15, "Cause 15 de dano em um golpe de uma única criatura com o Caçador.")
+      })
+    }),
+    ...especial("shinobi", {
+      duble: criatura("Dublê de Risco", "🎬", 4, 3, 4, {
+        text: "Ao entrar: ganhe 1 Fumaça. Seu herói pode atacar mais uma vez neste turno.",
+        fine: "Faz as próprias cenas. E as suas também.",
+        onEnter: (g2) => {
+          g2.smoke(1);
+          g2.extraHeroAttack();
+        },
+        cond: soma("fumaca", 40, "Anule 40 danos com Fumaça.")
+      }),
+      motosserra: arma("Motosserra Cerimonial", "🪚", 5, 3, 3, {
+        text: "Depois de cada golpe: cause 1 de dano a todas as criaturas inimigas.",
+        fine: "Usada em casamentos. Pega bem de primeira.",
+        onStrike: (g2) => g2.damageMany(g2.theirs().map((c) => c.uid), 1),
+        cond: rec("arma", 16, "Ataque com uma arma de 16 ou mais de ataque.")
+      })
+    }),
+    ...especial("hacker", {
+      formatar: magia("Formatar o Reino", "💽", 4, "Cale todas as criaturas inimigas e cause 1 de dano a cada uma.", {
+        fine: "Tinha backup? Agora não tem nem frente.",
+        play: (g2) => {
+          const l2 = g2.theirs().map((c) => c.uid);
+          for (const u of l2) g2.mute(u);
+          g2.damageMany(l2, 1);
+        },
+        cond: soma("maldicoes", 40, "Prenda 40 maldições em criaturas inimigas.")
+      }),
+      robo_sucata: criatura("Robô Gigante de Sucata", "🤖", 7, 6, 6, {
+        text: "Custa 1 a menos para cada magia que você jogou neste turno.",
+        fine: "Cinco adolescentes pilotam. Nenhum tem carteira.",
+        saving: (side) => side.spellsPlayed,
+        cond: rec("magiasTurno", 7, "Jogue 7 magias ou equipamentos no mesmo turno.")
+      })
+    }),
+    // ---------- Neutras ----------
+    ...da2("neutra", {
+      coveiro: criatura("Coveiro Otimista", "⚰️", 3, 2, 4, {
+        arch: "neutra",
+        text: "Quando uma criatura inimiga morre, recupere 1 de vida.",
+        fine: "Para ele, todo dia é um recomeço. Dos outros.",
+        onFoeDeath: (g2) => g2.heal(1),
+        cond: soma("derrotou", 100, "Destrua 100 criaturas inimigas.")
+      }),
+      cobrador: criatura("Cobrador de Aluguel", "🧾", 5, 4, 3, {
+        arch: "neutra",
+        text: "Ao entrar: destrua a criatura inimiga com menos vida.",
+        fine: "Venceu dia cinco. O monstro também.",
+        onEnter: (g2) => {
+          const c = g2.theirs().filter((x) => x.hp > 0).sort((x, y) => x.hp - y.hp)[0];
+          if (c) g2.destroy(c.uid);
+        },
+        cond: soma("lutas", 20, "Vença 20 lutas.")
+      }),
+      mapa: magia("Mapa no Guardanapo", "🗺️", 3, "Compre 2 cartas. Recupere 2 de vida.", {
+        arch: "neutra",
+        fine: "O X marca o tesouro. Ou é molho.",
+        play: (g2) => {
+          g2.draw(2);
+          g2.heal(2);
+        },
+        cond: soma("dano", 500, "Cause 500 de dano aos chefes.")
+      }),
+      plastico_bolha: equipamento("Plástico-Bolha", "🫧", 1, "+0/+2. A criatura bloqueia o próximo dano que sofrer.", {
+        arch: "neutra",
+        hp: 2,
+        fine: "Proteção total, até alguém achar a primeira bolha.",
+        onAttach: (g2) => {
+          const c = g2.me();
+          if (c) c.block = true;
+        },
+        cond: rec("protecao", 5, "Anule 5 danos na mesma luta, com Fumaça, bloqueio ou escudo.")
       })
     })
   };
@@ -2904,20 +2990,20 @@
     }
   }
   var CRIATURAS = Object.keys(CARDS).filter((id) => CARDS[id].type === "criatura" && !CARDS[id].token && CARDS[id].cost <= 7 && id !== "ratazana_real");
-  var trancada = (b2, cls2, d) => !b2.novas && (!!d.inicial || !!d.novo && d.arch === CLASSES[cls2].novo.arch);
-  var SO_NA_CLASSE = { shinobi: ["grito", "tutorial", "fita", "garantia", "tres_episodios", "intoxicacao"], cacador: ["toto"] };
+  var trancada = (b2, cls2, d, id) => d.descoberta && !b2.descobertas?.includes(id) || !b2.novas && (!!d.inicial || !!d.novo && d.arch === CLASSES[cls2].novo.arch);
+  var SO_NA_CLASSE = { shinobi: ["grito", "tutorial", "fita", "garantia", "tres_episodios", "intoxicacao", "ultimo_capitulo"], cacador: ["toto"] };
   var magiasDe = (b2, cls2) => {
     const { deck, archetypes } = CLASSES[cls2];
     return Object.keys(CARDS).filter((id) => {
       const d = CARDS[id];
-      return d.type === "magia" && (deck.includes(id) || archetypes[d.arch] || d.inicial === cls2) && !trancada(b2, cls2, d) && !(b2.cls !== cls2 && SO_NA_CLASSE[cls2]?.includes(id));
+      return d.type === "magia" && (deck.includes(id) || archetypes[d.arch] || d.inicial === cls2) && !trancada(b2, cls2, d, id) && !(b2.cls !== cls2 && SO_NA_CLASSE[cls2]?.includes(id));
     });
   };
   var criaturasDe = (b2, cls2) => {
     const { deck, archetypes } = CLASSES[cls2];
     return Object.keys(CARDS).filter((id) => {
       const d = CARDS[id];
-      return d.type === "criatura" && !d.token && !d.tribute && (deck.includes(id) || archetypes[d.arch] || d.inicial === cls2) && !trancada(b2, cls2, d);
+      return d.type === "criatura" && !d.token && !d.tribute && (deck.includes(id) || archetypes[d.arch] || d.inicial === cls2) && !trancada(b2, cls2, d, id);
     });
   };
   function give(b2, s, id, cap = false, menos = 0) {
@@ -3416,8 +3502,8 @@
     };
   }
   var vidaDoChefe = (id, caracteristicas = []) => ENEMIES[id].hp + (caracteristicas.includes("vida") ? 3 : 0) + (caracteristicas.includes("final") && ENEMIES[id].round === LAST_ROUND ? 10 : 0);
-  function createBattle({ deck, enemyId, passives = [], cls: cls2 = "cacador", seed = 1, bonusHp = 0, novas = false, poder: poder2 = null, caracteristicas = [], record = false }) {
-    const b2 = { rng: seed | 0, nextUid: 1, entered: 0, phase: "mulligan", active: "player", winner: null, endReason: "", enemyId, cls: cls2, novas, poder: poder2, escolha: null, regras: caracteristicas, record, events: [], sides: {} };
+  function createBattle({ deck, enemyId, passives = [], cls: cls2 = "cacador", seed = 1, bonusHp = 0, novas = false, descobertas: descobertas2 = [], poder: poder2 = null, caracteristicas = [], record = false }) {
+    const b2 = { rng: seed | 0, nextUid: 1, entered: 0, phase: "mulligan", active: "player", winner: null, endReason: "", enemyId, cls: cls2, novas, descobertas: descobertas2, poder: poder2, escolha: null, regras: caracteristicas, record, events: [], sides: {} };
     const e2 = ENEMIES[enemyId], regra = (k) => caracteristicas.includes(k);
     const enemyDeck = Object.entries(e2.deck).flatMap(([id, n]) => Array(n).fill(id));
     b2.sides.player = makeSide(b2, "player", "Você", playerHp(e2.round) + bonusHp - (regra("fragil") ? 2 : 0), deck, [CLASSES[cls2].passive, ...passives]);
@@ -3833,6 +3919,9 @@
     restaurar: (x) => x.se(x.compra),
     acesso_remoto: (x) => x.um([...x.foes].sort((p2, q) => getAtk(x.b, q) - getAtk(x.b, p2)).find((c) => getAtk(x.b, c) > 0)?.uid),
     // Descobertas
+    churrasco: (x) => x.se(x.side.board.length >= 2),
+    formatar: (x) => x.se(x.foes.filter((c) => !c.mute && (def(c).text || def(c).kw?.length)).length >= 2 || x.mata(1) !== void 0),
+    mapa: (x) => x.se(x.compra),
     caminhao_zoo: (x) => x.se(!x.side.field),
     nuvem_particular: (x) => x.se(!x.side.field),
     plano_carreira: (x) => x.um(x.pronto ?? x.side.board[0]?.uid),
@@ -3913,8 +4002,8 @@
     const custo = (c) => c ? getCost(b2, s, side.hand.find((x) => x.uid === c.uid)) : 0;
     const compra3 = by("comprar");
     if (compra3 && side.hand.length <= 5 && side.deck.length > 6 && (!creature || side.board.length >= 2 || side.mana >= custo(creature) + custo(compra3))) return { t: "play", uid: compra3.uid };
-    const solta3 = by("sempre");
-    if (solta3 && (!creature || side.board.length >= 2 || side.mana >= custo(creature) + custo(solta3))) return { t: "play", uid: solta3.uid };
+    const solta4 = by("sempre");
+    if (solta4 && (!creature || side.board.length >= 2 || side.mana >= custo(creature) + custo(solta4))) return { t: "play", uid: solta4.uid };
     if (creature) return creature;
     const sobra = playable.find((c) => ["magia", "campo"].includes(def(c).type) && !def(c).ai && !USOS[c.id] && !def(c).target && !(def(c).type === "campo" && side.field));
     return sobra ? { t: "play", uid: sobra.uid } : { t: "end" };
@@ -3997,6 +4086,7 @@
   var PAGA = { F: 0, E: 0, D: 0, C: 0, B: 0, A: 1, "A+": 1, S: 2, "S+": 2, SS: 3, SSS: 3 };
 
   // src/engine/run/descoberta.js
+  var solta = (run2, id) => !CARDS[id].descoberta || !!run2.descobertas?.includes(id);
   var AFINIDADE = {
     dragao_bolso: ["ligeiros"],
     trex: ["brutamontes", "descartaveis"],
@@ -4006,6 +4096,8 @@
     revoada: ["descartaveis", "ligeiros"],
     espada_pedra: ["equipados", "ligeiros"],
     botao: ["captura", "descartaveis"],
+    hidra: ["descartaveis", "brutamontes"],
+    churrasco: ["descartaveis", "ligeiros"],
     espada_fala: ["forja"],
     lamina_laser: ["forja", "golpe"],
     tartaruga: ["forja", "golpe"],
@@ -4014,6 +4106,8 @@
     chuva: ["arremesso", "veneno"],
     lua: ["forja", "arremesso"],
     replay: ["golpe", "veneno"],
+    duble: ["sombras", "golpe"],
+    motosserra: ["forja", "veneno"],
     gato_teclado: ["spam", "aovivo"],
     ia: ["spam", "aovivo", "nuvem"],
     nave_mae: ["bots", "spam"],
@@ -4021,9 +4115,11 @@
     satelite: ["malware"],
     voltar_tempo: ["malware", "bots"],
     cheat: ["spam", "bots"],
-    bola_cristal: ["nuvem", "malware"]
+    bola_cristal: ["nuvem", "malware"],
+    formatar: ["malware"],
+    robo_sucata: ["spam", "nuvem"]
   };
-  var estilosDe = (id) => CARDS[id].estilo ? [CARDS[id].estilo] : AFINIDADE[id] || [];
+  var estilosDe = (id) => AFINIDADE[id] || [];
   function contaTipos(deck, cls2) {
     const n = Object.fromEntries(Object.keys(CLASSES[cls2].archetypes).map((k) => [k, 0]));
     for (const id of deck) if (CARDS[id].arch in n) n[CARDS[id].arch]++;
@@ -4031,34 +4127,26 @@
   }
   var MINIMO = 3;
   function motivo(run2, id) {
-    const n = contaTipos(run2.deck, run2.cls), tipo = estilosDe(id).sort((x, y) => n[y] - n[x])[0];
-    const passiva = (CARDS[id].passivas || []).find((p2) => run2.passives.includes(p2)) ?? (CARDS[id].passivas || []).find((p2) => p2 === CLASSES[run2.cls].passive);
-    if (tipo && n[tipo] >= MINIMO) return { tipo, n: n[tipo], texto: `Combina com ${CLASSES[run2.cls].archetypes[tipo]}: ${n[tipo]} cartas no baralho` };
-    if (passiva) return { passiva, texto: `Combina com a passiva ${PASSIVES[passiva].name}` };
-    return null;
+    const n = contaTipos(run2.deck, run2.cls), tipo = [...estilosDe(id)].sort((x, y) => n[y] - n[x])[0];
+    return n[tipo] >= MINIMO ? { tipo, n: n[tipo], texto: `Combina com ${CLASSES[run2.cls].archetypes[tipo]}: ${n[tipo]} cartas no baralho` } : null;
   }
   function peso(run2, id) {
-    const n = contaTipos(run2.deck, run2.cls), total = Object.values(n).reduce((a, x) => a + x, 0) || 1, tipo = Math.max(0, ...estilosDe(id).map((k) => n[k] / total));
-    const passivas2 = (CARDS[id].passivas || []).filter((p2) => run2.passives.includes(p2)).length;
-    const base2 = CARDS[id].descoberta ? CARDS[id].estilo ? 0.1 : 0.6 : 1;
-    return base2 + tipo * 6 + passivas2 * 2;
+    const n = contaTipos(run2.deck, run2.cls), total = Object.values(n).reduce((a, x) => a + x, 0) || 1;
+    return 1 + Math.max(0, ...estilosDe(id).map((k) => n[k] / total)) * 6;
   }
   var sorteia = (run2, ids2) => {
     let r2 = rand(run2) * ids2.reduce((n, id) => n + peso(run2, id), 0);
     return ids2.find((id) => (r2 -= peso(run2, id)) <= 0) ?? ids2.at(-1);
   };
   function makeSpecials(run2) {
-    let livres = Object.keys(CARDS).filter((id) => CARDS[id].special === run2.cls && !run2.deck.includes(id) && (!CARDS[id].descoberta || run2.descobertas?.includes(id)));
+    let livres = Object.keys(CARDS).filter((id) => CARDS[id].special === run2.cls && !run2.deck.includes(id) && solta(run2, id));
     const out = [], tira = (id) => {
       out.push(id);
       livres = livres.filter((x) => x !== id);
     };
     const combina = livres.filter((id) => motivo(run2, id));
     if (combina.length) tira(sorteia(run2, combina));
-    while (out.length < 3 && livres.length) {
-      const comuns = livres.filter((id) => !CARDS[id].descoberta), falta = out.length === 2 && comuns.length && out.every((id) => CARDS[id].descoberta);
-      tira(sorteia(run2, falta ? comuns : livres));
-    }
+    while (out.length < 3 && livres.length) tira(sorteia(run2, livres));
     for (let i = out.length - 1; i > 0; i--) {
       const j = Math.floor(rand(run2) * (i + 1));
       [out[i], out[j]] = [out[j], out[i]];
@@ -4068,24 +4156,24 @@
 
   // src/engine/run/rewards.js
   var archetypesOf = (run2) => Object.keys(CLASSES[run2.cls].archetypes).filter((a) => run2.novas || a !== CLASSES[run2.cls].novo.arch);
-  var cartasDe = (arch) => Object.keys(CARDS).filter((id) => CARDS[id].arch === arch);
-  var daClasse = (run2) => archetypesOf(run2).flatMap(cartasDe);
+  var cartasDe = (arch, run2) => Object.keys(CARDS).filter((id) => CARDS[id].arch === arch && solta(run2, id));
+  var daClasse = (run2) => archetypesOf(run2).flatMap((a) => cartasDe(a, run2));
   var ARMA = /arma|Arremesso|Kunai/i;
   var servePraTodos = (id) => {
     const d = CARDS[id];
     return d.type !== "arma" && !d.needsDeck && !d.needsScripts && !ARMA.test(d.text || "");
   };
-  var freelas = (cls2) => Object.keys(CLASSES).filter((k) => k !== cls2).flatMap((k) => Object.keys(CLASSES[k].archetypes).filter((a) => a !== CLASSES[k].novo.arch).map((arch) => ({ cls: k, arch, pool: cartasDe(arch).filter(servePraTodos) }))).filter((f) => f.pool.length >= PACK_SIZE);
+  var freelas = (run2) => Object.keys(CLASSES).filter((k) => k !== run2.cls).flatMap((k) => Object.keys(CLASSES[k].archetypes).filter((a) => a !== CLASSES[k].novo.arch).map((arch) => ({ cls: k, arch, pool: cartasDe(arch, run2).filter(servePraTodos) }))).filter((f) => f.pool.length >= PACK_SIZE);
   function makePacks(run2, size = 3) {
     const monta = (arch, cartas) => {
       const ids2 = shuffle(run2, cartas).slice(0, size);
       if (rand(run2) < 0.4) ids2[1] = ids2[0];
-      if (rand(run2) < 0.45) ids2[size - 1] = pick(run2, cartasDe("neutra"));
+      if (rand(run2) < 0.45) ids2[size - 1] = pick(run2, cartasDe("neutra", run2));
       return { arch, cards: ids2 };
     };
-    const packs = shuffle(run2, archetypesOf(run2)).slice(0, 3).map((arch) => monta(arch, cartasDe(arch)));
+    const packs = shuffle(run2, archetypesOf(run2)).slice(0, 3).map((arch) => monta(arch, cartasDe(arch, run2)));
     if (run2.round >= FREELA_FROM && rand(run2) < FREELA_CHANCE) {
-      const f = pick(run2, freelas(run2.cls));
+      const f = pick(run2, freelas(run2));
       packs[2] = { ...monta(f.arch, f.pool), freela: f.cls };
     }
     if (run2.caracteristicas?.includes("fechado")) pick(run2, packs).fechado = true;
@@ -4108,7 +4196,6 @@
   }
 
   // src/engine/run/shop.js
-  var neutras2 = () => Object.keys(CARDS).filter((id) => CARDS[id].arch === "neutra");
   var leva = (run2, id) => {
     run2.deck.push(id);
     run2.offer.bought.push(id);
@@ -4128,7 +4215,7 @@
     marmita: { cost: 2, name: "Marmita da Guilda", text: `+${SHOP_HP} de vida máxima até o fim da run.`, usa: (run2) => {
       run2.bonusHp = (run2.bonusHp || 0) + SHOP_HP;
     } },
-    vitrine: { cost: 2, name: "Vitrine", text: "Veja 3 cartas, sendo 1 neutra, e leve a que quiser.", sorteia: (run2) => [...shuffle(run2, daClasse(run2)).slice(0, 2), pick(run2, neutras2())], usa: (run2, i, mostra) => leva(run2, da3(mostra, i)) },
+    vitrine: { cost: 2, name: "Vitrine", text: "Veja 3 cartas, sendo 1 neutra, e leve a que quiser.", sorteia: (run2) => [...shuffle(run2, daClasse(run2)).slice(0, 2), pick(run2, cartasDe("neutra", run2))], usa: (run2, i, mostra) => leva(run2, da3(mostra, i)) },
     xerox: { cost: 3, name: "Xerox Mágica", text: "Leve uma cópia de uma carta do seu baralho. Não vale carta especial.", usa: (run2, i) => {
       const id = da3(run2.deck, i);
       if (CARDS[id].special) throw new Error("Carta especial não pode ser copiada.");
@@ -4171,9 +4258,10 @@
   }
 
   // src/engine/run/index.js
+  var nomeDoBaralho = (cls2, baralho2) => baralho2 === "sorteado" ? "Baralho Sorteado" : baralho2 === "novo" ? CLASSES[cls2].novo.name : CLASSES[cls2].deckName;
   var deckOf = (cls2, baralho2) => baralho2 === "novo" ? CLASSES[cls2].novo.deck : CLASSES[cls2].deck;
-  function newRun(seed, cls2 = "cacador", { baralho: baralho2 = "base", novas = baralho2 === "novo", poder: poder2 = null, nivel: nivel3 = 0, caracteristicas = caracteristicasDe(nivel3), descobertas: descobertas2 = [], dia = null } = {}) {
-    const run2 = { v: 1, seed, rng: seed | 0, cls: cls2, round: 1, stage: "missao", baralho: baralho2, novas, poder: poder2, nivel: nivel3, caracteristicas, descobertas: [...descobertas2], dia, moedas: 0, extra: 0, deck: [...deckOf(cls2, baralho2)], passives: [], enemies: [], quadro: {}, offer: null, stats: [], folha: {} };
+  function newRun(seed, cls2 = "cacador", { baralho: baralho2 = "base", novas = baralho2 === "novo", poder: poder2 = null, nivel: nivel3 = 0, caracteristicas = caracteristicasDe(nivel3), descobertas: descobertas2 = [], dia = null, deck = deckOf(cls2, baralho2) } = {}) {
+    const run2 = { v: 1, seed, rng: seed | 0, cls: cls2, round: 1, stage: "missao", baralho: baralho2, novas, poder: poder2, nivel: nivel3, caracteristicas, descobertas: [...descobertas2], dia, moedas: 0, extra: 0, deck: [...deck], passives: [], enemies: [], quadro: {}, offer: null, stats: [], folha: {} };
     drawEnemies(run2);
     for (const r2 of QUADRO_ROUNDS) run2.quadro[r2] = shuffle(run2, [run2.enemies[r2 - 1], pick(run2, daRodada(r2).filter((id) => id !== run2.enemies[r2 - 1]))]);
     return run2;
@@ -4195,7 +4283,7 @@
   }
   var enemyOf = (run2) => run2.enemies[run2.round - 1];
   var battleSeed = (run2) => Math.imul(run2.seed + run2.round * 7919, 2654435761) | 0;
-  var lutaDe = (run2) => ({ cls: run2.cls, deck: run2.deck, enemyId: enemyOf(run2), passives: run2.passives, bonusHp: run2.bonusHp, novas: run2.novas, poder: run2.poder, caracteristicas: run2.caracteristicas, seed: battleSeed(run2) });
+  var lutaDe = (run2) => ({ cls: run2.cls, deck: run2.deck, enemyId: enemyOf(run2), passives: run2.passives, bonusHp: run2.bonusHp, novas: run2.novas, descobertas: run2.descobertas, poder: run2.poder, caracteristicas: run2.caracteristicas, seed: battleSeed(run2) });
   function contrato(run2, id = enemyOf(run2), extra = run2.extra) {
     const n = nota(id, run2.cls, run2.caracteristicas);
     return { nota: n, moedas: run2.round === LAST_ROUND ? 0 : PAGA[n] + extra };
@@ -4286,10 +4374,18 @@
     for (const c of "guilda" + dia) h = Math.imul(h ^ c.charCodeAt(0), 16777619);
     return h | 0;
   };
+  var baratas = (l2) => l2.filter((id) => CARDS[id].type === "criatura" && CARDS[id].cost <= 3).length;
+  function baralhoSorteado(seed, cls2) {
+    const s = { rng: seed | 0 }, todas4 = [...CLASSES[cls2].deck, ...CLASSES[cls2].novo.deck], l2 = () => shuffle(s, todas4).slice(0, CLASSES[cls2].deck.length);
+    let d = l2();
+    while (baratas(d) < 4 || cls2 === "shinobi" && !d.some((id) => CARDS[id].type === "arma")) d = l2();
+    return d.sort((x, y) => CARDS[x].cost - CARDS[y].cost || (x < y ? -1 : x > y ? 1 : 0));
+  }
   function servicoDoDia(dia) {
     const s = { rng: semente(dia) }, cls2 = pick(s, Object.keys(CLASSES));
-    const baralho2 = pick(s, ["base", "novo"]), poder2 = pick(s, [null, ...Object.keys(CLASSES[cls2].poderes)]), regras = shuffle(s, ORDEM).slice(0, 2);
-    return { dia, seed: semente(dia + "#"), cls: cls2, baralho: baralho2, poder: poder2, caracteristicas: ORDEM.filter((k) => regras.includes(k)) };
+    pick(s, [0, 1]);
+    const poder2 = pick(s, [null, ...Object.keys(CLASSES[cls2].poderes)]), regras = shuffle(s, ORDEM).slice(0, 2);
+    return { dia, seed: semente(dia + "#"), cls: cls2, baralho: "sorteado", deck: baralhoSorteado(semente(dia + "baralho"), cls2), poder: poder2, caracteristicas: ORDEM.filter((k) => regras.includes(k)) };
   }
   var runDoDia = (dia) => {
     const { seed, cls: cls2, ...op } = servicoDoDia(dia);
@@ -4333,7 +4429,7 @@
   var chefes = Object.keys(ENEMIES);
   var especiais2 = (cls2) => Object.keys(CARDS).filter((id) => CARDS[id].special === cls2 && !CARDS[id].descoberta);
   var classesQue = (f, id) => classes.filter((c) => f.venceu[id]?.includes(c)).length;
-  var CATEGORIAS = { combate: "Combate", numeros: "Estatísticas", carreira: "Carreira", progresso: "Progressão", colecao: "Coleção", dificil: "Difíceis", secreta: "Secretas", graca: "Engraçadas", classe: "Personagens" };
+  var CATEGORIAS = { combate: "Combate", numeros: "Estatísticas", carreira: "Carreira", progresso: "Progressão", colecao: "Coleção", dificil: "Difíceis", secreta: "Secretas", classe: "Personagens" };
   var titulo = (nome) => ({ tipo: "titulo", nome });
   var verso = (nome, a, b2, d) => ({ tipo: "verso", nome, cor: [a, b2], d });
   var moldura = (nome, fundo2, letra3 = "#1a1020") => ({ tipo: "moldura", nome, cor: [fundo2, letra3] });
@@ -4372,12 +4468,12 @@
     galho: { cat: "secreta", secreta: true, nome: "Quebrou o Galho", texto: "Clipe, chiclete e vitória.", req: "Dê o golpe final no chefe com um Quebra-Galho.", quando: "venceu", ok: (x) => x.golpe === "quebragalho", premio: titulo("Gambiarra Certificada") },
     sineta: { cat: "secreta", secreta: true, nome: "Já Ouvimos", texto: "A atendente escondeu a sineta.", req: "Toque 30 vezes na sineta durante o turno do inimigo, na mesma luta.", quando: "luta", ok: (x) => x.l.toques >= 30, premio: sineta("Abafada", "#77708f", "#4d4763", "#c9c4d6", ["sineta", 0.6, 0.45]) },
     // ---------- engraçadas ----------
-    justa: { cat: "graca", nome: "Justa Causa", texto: "A causa foi você.", req: "No seu turno, perca 3 criaturas suas.", quando: "luta", ok: (x) => x.l.maxMinhas >= 3, premio: verso("Carta de Demissão", "#b92a58", "#d93a6a", "M3 6h18v13H3zM3 6l9 7 9-7") },
-    fenix: { cat: "graca", nome: "Morreu, mas Passa Bem", texto: "Ela já tem armário no necrotério.", req: "Jogue a Fênix Teimosa 5 vezes na mesma luta.", quando: "luta", ok: (x) => x.l.fenix >= 5, premio: moldura("Chamuscada", "linear-gradient(0deg,#1a1020 0 12%,#e8503a 40%,#f4be3f)") },
-    email: { cat: "graca", nome: "Podia Ser um E-mail", texto: "Reunião encerrada sem decisões.", req: "Encerre 3 turnos seguidos sem fazer nada e vença a luta.", quando: "venceu", ok: (x) => x.l.maxParado >= 3, premio: titulo("Presente na Reunião") },
-    pombo: { cat: "graca", nome: "Correio Aéreo", texto: "Mensagem entregue. Na cabeça.", req: "Dê o golpe final no chefe com um Pombo.", quando: "venceu", ok: (x) => x.golpe === "pombo_ficha", premio: sineta("Arrulho", "#aeb7cc", "#77809d", "#ee7a9b", ["inv_pombo", 1, 1.2]) },
-    reiniciar: { cat: "graca", nome: "Já Tentou Reiniciar?", texto: "Ele ia dizer alguma coisa.", req: "Use a Tela Azul no Dragão no Meio da Frase.", quando: "luta", ok: (x) => x.l.telaAzul, premio: titulo("Suporte Nível 1") },
-    zoo: { cat: "graca", nome: "Zoológico Sem Alvará", texto: "Nenhum deles assinou nada.", req: "Tenha 3 criaturas capturadas em campo.", quando: "luta", ok: (x) => x.l.capturadas >= 3, premio: verso("Jaula", "#33633f", "#5a9a63", "M3 4h18v16H3zM8 4v16M12 4v16M16 4v16") },
+    justa: { cat: "secreta", secreta: true, nome: "Justa Causa", texto: "A causa foi você.", req: "No seu turno, perca 3 criaturas suas.", quando: "luta", ok: (x) => x.l.maxMinhas >= 3, premio: verso("Carta de Demissão", "#b92a58", "#d93a6a", "M3 6h18v13H3zM3 6l9 7 9-7") },
+    fenix: { cat: "secreta", secreta: true, nome: "Morreu, mas Passa Bem", texto: "Ela já tem armário no necrotério.", req: "Jogue a Fênix Teimosa 5 vezes na mesma luta.", quando: "luta", ok: (x) => x.l.fenix >= 5, premio: moldura("Chamuscada", "linear-gradient(0deg,#1a1020 0 12%,#e8503a 40%,#f4be3f)") },
+    email: { cat: "secreta", secreta: true, nome: "Podia Ser um E-mail", texto: "Reunião encerrada sem decisões.", req: "Encerre 3 turnos seguidos sem fazer nada e vença a luta.", quando: "venceu", ok: (x) => x.l.maxParado >= 3, premio: titulo("Presente na Reunião") },
+    pombo: { cat: "secreta", secreta: true, nome: "Correio Aéreo", texto: "Mensagem entregue. Na cabeça.", req: "Dê o golpe final no chefe com um Pombo.", quando: "venceu", ok: (x) => x.golpe === "pombo_ficha", premio: sineta("Arrulho", "#aeb7cc", "#77809d", "#ee7a9b", ["inv_pombo", 1, 1.2]) },
+    reiniciar: { cat: "secreta", secreta: true, nome: "Já Tentou Reiniciar?", texto: "Ele ia dizer alguma coisa.", req: "Use a Tela Azul no Dragão no Meio da Frase.", quando: "luta", ok: (x) => x.l.telaAzul, premio: titulo("Suporte Nível 1") },
+    zoo: { cat: "secreta", secreta: true, nome: "Zoológico Sem Alvará", texto: "Nenhum deles assinou nada.", req: "Tenha 3 criaturas capturadas em campo.", quando: "luta", ok: (x) => x.l.capturadas >= 3, premio: verso("Jaula", "#33633f", "#5a9a63", "M3 4h18v16H3zM8 4v16M12 4v16M16 4v16") },
     // ---------- personagens ----------
     muquirana: { cat: "classe", nome: "Muquirana de Carteirinha", texto: "A moeda tem até nome.", req: "Vença uma run com o Caçador sem gastar moedas.", quando: "run", ok: (x) => x.run.cls === "cacador" && !!x.run.marcas && !x.run.marcas.gastou, premio: moldura("Cofrinho", "radial-gradient(circle,#ffd34d 0 5px,transparent 6px) 0 0/26px 22px,#ee9ab0") },
     monologo: { cat: "classe", nome: "Um Golpe, Um Monólogo", texto: "O discurso durou mais que a luta.", req: "Cause 15 de dano ou mais em um golpe com a arma do Shinobi.", quando: "luta", ok: (x) => x.run.cls === "shinobi" && x.l.maxGolpe >= 15, premio: titulo("Dramático") },
@@ -4404,7 +4500,7 @@
     ...graus("carreira", "metas", "Meta Batida", "Cause # de dano aos chefes.", soma2("dano"), [500, 2500, 1e4], ["A meta era 499.", "A meta agora é outra. Sempre é outra.", "O gráfico saiu do papel e subiu pela parede."], moldura("Gráfico", "linear-gradient(155deg,#e9f3ff 0 48%,#4fb286 49% 56%,#e9f3ff 57%)")),
     ...graus("carreira", "despejo", "Ordem de Despejo", "Destrua # criaturas inimigas.", soma2("derrotou"), [100, 500, 2e3], ["Saíram sem levar a mobília.", "O oficial de justiça pediu autógrafo.", "Sobrou o porão. O porão é seu."], sineta("Martelo do Juiz", "#7a4636", "#5b3226", "#e0a63a", ["carimbo", 0.8, 1.3])),
     ...graus("carreira", "escada", "Subindo na Vida", ["Vença uma run com contrato de classe E ou maior.", "Vença uma run com contrato de classe B ou maior.", "Vença uma run com contrato de classe S ou maior.", "Vença uma run com contrato de classe SSS."], (f) => (f.rec.contrato ?? -1) + 1, [2, 5, 8, 11], ["Primeiro degrau. Rangeu.", "A vista daqui já cobra ingresso.", "O elevador é só para diretores. Você foi pela janela.", "Leu as letras miúdas. Todas as dez."], verso("Letra Dourada", "#1a1020", "#f4be3f", "M16 6q-8-4-8 1c0 5 8 3 8 8s-8 5-9 1")),
-    ...graus("carreira", "achei", "Achados e Achados", "Libere # cartas de Descoberta.", (f) => Object.keys(f.achados).filter((k) => !k.startsWith("poder:")).length, [3, 10, 21], ["Estavam atrás do balcão o tempo todo.", "A gaveta de baixo também abre.", "Não sobrou gaveta."], moldura("Lupa", "radial-gradient(circle at 30px 50%,#8fe3ff 0 12px,#1a1020 13px 16px,#ffe08a 17px)")),
+    ...graus("carreira", "achei", "Achados e Achados", "Libere # cartas de Descoberta.", (f) => Object.keys(f.achados).filter((k) => !k.startsWith("poder:")).length, [3, 12, 31], ["Estavam atrás do balcão o tempo todo.", "A gaveta de baixo também abre.", "Não sobrou gaveta."], moldura("Lupa", "radial-gradient(circle at 30px 50%,#8fe3ff 0 12px,#1a1020 13px 16px,#ffe08a 17px)")),
     ...graus("carreira", "poderes", "Segunda Opinião", "Libere # poderes heroicos alternativos.", (f) => Object.keys(f.achados).filter((k) => k.startsWith("poder:")).length, [1, 3, 6], ["O primeiro poder ficou com ciúme.", "Agora são três reuniões por dia.", "Tem poder sobrando na geladeira."], titulo("Multitarefa")),
     ...graus("carreira", "diaria", "Diarista", "Termine # Serviços do Dia.", soma2("dias"), [1, 7, 30], ["Pagou em dinheiro. Trocado.", "Já tem a chave da porta dos fundos.", "A casa é praticamente sua."], sineta("Interfone", "#8fd0b2", "#4fb286", "#1a1020", ["teclas", 0.9, 1.4]))
   };
@@ -5694,7 +5790,48 @@
     nuvem_particular: () => azul([p("M24 78 Q2 76 6 56 Q8 40 26 42 Q30 14 58 16 Q84 14 88 38 Q112 36 112 58 Q112 78 90 78Z", "#e9f3ff"), flat("M88 40 Q110 38 109 58 Q109 76 90 76 H62 Q96 68 82 34Z", "#b9cdea"), g("translate(58 50)", r(-14, -4, 28, 22, ouro, 3) + p("M-8 -4 V-12 Q-8 -20 0 -20 Q8 -20 8 -12 V-4", "none", 'stroke-width="5"') + dot(0, 5, 3.4) + r(-1.6, 6, 3.2, 7, INK, 0, 'stroke="none"')), ...[[26, 98, -10], [60, 104, 4], [94, 96, 12]].map(([x, y, a]) => g(`translate(${x} ${y}) rotate(${a})`, r(-11, -13, 22, 27, "#fdf3d8", 2) + risco5("M-6 -5 l4 3 l-4 3 M1 1 h5", "#1f9d57", 2.6)))]),
     editor: () => roxo([p("M14 60 Q10 20 60 18 Q110 20 106 60", "none", 'stroke-width="13"'), risco5("M14 60 Q10 20 60 18 Q110 20 106 60", "#4a4560", 7), corpo("#2f8f6b"), p("M34 60 Q30 26 60 24 Q90 26 86 60 L80 80 Q60 96 40 80Z", "#f0c39a"), flat("M86 58 L79 80 Q70 90 62 90 Q82 74 77 30 Q88 40 86 58Z", "#d49e74"), p("M30 54 Q28 20 60 18 Q94 20 90 54 L80 38 L70 44 L60 34 L48 44 L40 38Z", "#3b2a2a"), eyes(e(47, 58, 9, 9, "#fff") + e(73, 58, 9, 9, "#fff") + dot(47, 59, 3) + dot(73, 59, 3)), risco5("M39 69 Q47 75 55 69 M65 69 Q73 75 81 69", "#7a4a9a", 4), p("M50 82 H70", "none", 'stroke-width="4"'), r(4, 50, 16, 24, rubro2, 6), r(100, 50, 16, 24, rubro2, 6), g("rotate(-6 60 108)", r(14, 100, 92, 18, "#2c2440", 3) + r(20, 104, 24, 10, "#3fb6c9", 1, 'stroke-width="2"') + r(48, 104, 16, 10, ouro, 1, 'stroke-width="2"') + r(68, 104, 32, 10, rubro2, 1, 'stroke-width="2"') + risco5("M57 98 V120", "#fff", 2.6))]),
     sysadmin: () => ciano([r(4, 10, 24, 106, "#2c2440", 3), r(92, 10, 24, 106, "#2c2440", 3), ...[20, 34, 48, 62, 76].flatMap((y, i) => [dot(12, y, 2.6, i % 2 ? verde : rubro2), dot(108, y, 2.6, i % 2 ? ouro : verde)]), corpo("#5b3a8a"), text(60, 116, 13, ">_", verde), p("M34 60 Q30 28 60 26 Q90 28 86 60 L80 80 Q60 96 40 80Z", "#8a5a3c"), flat("M86 58 L79 80 Q70 90 62 90 Q82 74 77 32 Q88 42 86 58Z", "#6a4028"), p("M26 66 Q18 14 60 12 Q102 14 94 66 Q92 42 78 34 Q60 44 42 34 Q28 42 26 66Z", "#241a2e"), e(60, 10, 13, 10, "#241a2e"), eyes(e(46, 58, 11, 10, "#c6f27a") + e(74, 58, 11, 10, "#c6f27a") + p("M57 57 H63", "none") + dot(46, 59, 3.6) + dot(74, 59, 3.6)), p("M50 78 Q62 84 72 74", "none", 'stroke-width="4"')]),
-    relatorio_erros: () => quente([g("rotate(-6 56 58)", r(16, 8, 76, 100, "#fff", 3) + r(16, 8, 76, 18, rubro2, 3) + text(54, 22, 13, "ERRO 0x7E", "#fff", "", 58) + risco5("M24 38 H78 M24 48 H70 M24 58 H80 M24 68 H60", "#a3adc0", 4)), g("translate(82 80) rotate(20)", risco5("M-20 -14 L-10 -6 M-24 2 H-12 M-20 18 L-10 10 M20 -14 L10 -6 M24 2 H12 M20 18 L10 10", INK, 5) + e(0, 4, 15, 20, "#7fc46b") + p("M0 -14 V24", "none", 'stroke-width="3"') + e(0, -16, 9, 8, "#4b8a52") + dot(-6, 2, 3) + dot(6, 8, 3) + dot(-5, 13, 2.4) + dot(-3.5, -18, 2, "#fff") + dot(3.5, -18, 2, "#fff")), p("M22 82 L30 90 M30 82 L22 90 M40 82 L48 90 M48 82 L40 90", "none", `stroke="${rubro2}" stroke-width="4"`)])
+    relatorio_erros: () => quente([g("rotate(-6 56 58)", r(16, 8, 76, 100, "#fff", 3) + r(16, 8, 76, 18, rubro2, 3) + text(54, 22, 13, "ERRO 0x7E", "#fff", "", 58) + risco5("M24 38 H78 M24 48 H70 M24 58 H80 M24 68 H60", "#a3adc0", 4)), g("translate(82 80) rotate(20)", risco5("M-20 -14 L-10 -6 M-24 2 H-12 M-20 18 L-10 10 M20 -14 L10 -6 M24 2 H12 M20 18 L10 10", INK, 5) + e(0, 4, 15, 20, "#7fc46b") + p("M0 -14 V24", "none", 'stroke-width="3"') + e(0, -16, 9, 8, "#4b8a52") + dot(-6, 2, 3) + dot(6, 8, 3) + dot(-5, 13, 2.4) + dot(-3.5, -18, 2, "#fff") + dot(3.5, -18, 2, "#fff")), p("M22 82 L30 90 M30 82 L22 90 M40 82 L48 90 M48 82 L40 90", "none", `stroke="${rubro2}" stroke-width="4"`)]),
+    // ---------- Especiais ----------
+    hidra: () => verdeC([
+      linha2("M44 122 Q20 92 26 56", "#4fa06a", 15),
+      linha2("M76 122 Q100 92 94 56", "#4fa06a", 15),
+      linha2("M60 124 V44", "#6cc487", 20),
+      flat("M64 124 V50 H72 V124Z", "#4fa06a"),
+      risco5("M53 74 H62 M53 88 H62 M53 102 H62", "#d9f2b8", 4),
+      ...[[24, 44, -14, 0.72], [96, 44, 14, 0.72], [60, 32, 0, 1]].map(([x, y, rot, k]) => g(`translate(${x} ${y}) rotate(${rot}) scale(${k})`, p("M-24 -4 Q-24 -26 0 -26 Q24 -26 24 -4 Q24 16 0 20 Q-24 16 -24 -4Z", "#6cc487") + flat("M22 -4 Q22 14 2 18 Q18 0 12 -22 Q22 -18 22 -4Z", "#4fa06a") + p("M-16 -22 L-12 -34 L-4 -25 M16 -22 L12 -34 L4 -25", ouro) + olhos(-9, 9, -7, 6.5) + p("M-13 8 Q0 2 13 8 L9 13 L5 9 L0 14 L-5 9 L-9 13Z", "#fff", 'stroke-width="2.4"'))),
+      r(44, 62, 32, 9, rubro2, 3),
+      e(60, 76, 7, 7, ouro)
+    ]),
+    churrasco: () => brasa([
+      p("M22 66 H98 Q94 100 60 100 Q26 100 22 66Z", "#4a4560"),
+      flat("M80 68 H95 Q91 97 62 97 Q80 90 80 68Z", "#332f47"),
+      linha2("M40 98 L30 122 M80 98 L90 122", "#8d95a8", 5),
+      p("M34 62 Q30 48 40 40 Q40 50 48 48 Q46 32 60 22 Q60 40 72 42 Q74 36 72 30 Q90 44 86 62Z", "#ff8a2f"),
+      flat("M46 62 Q44 52 54 50 Q56 42 62 38 Q62 50 72 52 Q76 56 74 62Z", ouro),
+      r(16, 60, 88, 8, aco2, 3),
+      g("rotate(-24 60 44)", linha2("M14 44 H108", madeira2, 4) + r(26, 34, 18, 20, "#c9583a", 5) + r(47, 34, 15, 20, "#7fc46b", 5) + r(65, 34, 18, 20, "#c9583a", 5) + r(86, 36, 12, 16, "#f0c39a", 4) + risco5("M31 39 V49 M37 39 V49 M70 39 V49 M76 39 V49", "#8f3423", 3)),
+      risco5("M20 24 Q26 16 20 8 M100 26 Q106 18 100 10", "#fff", 4)
+    ]),
+    duble: () => quente([
+      p("M8 124 Q12 96 44 90 H76 Q108 96 112 124Z", "#2c2440"),
+      p("M46 92 L60 110 L74 92", rubro2),
+      p("M30 58 Q28 22 60 20 Q92 22 90 58 L82 80 Q60 96 38 80Z", "#fff"),
+      flat("M88 58 L81 79 Q72 89 63 90 Q82 72 76 26 Q90 38 88 58Z", "#d3cfe2"),
+      p("M57 20 H64 L63 46 H57Z", rubro2),
+      p("M34 48 H86 Q86 68 60 68 Q34 68 34 48Z", "#f0c39a"),
+      olhos(48, 72, 56, 6.5, 1),
+      p("M38 49 L55 52 M82 49 L65 52", "none", 'stroke-width="4"'),
+      g("rotate(16 40 78)", r(30, 73, 20, 8, "#f3d9a8", 3) + risco5("M37 77 H43", INK, 2)),
+      g("rotate(-10 92 96)", r(68, 84, 48, 32, "#3b3560", 3) + p("M66 72 H114 V84 H66Z", "#fff") + flat("M74 74 H84 L78 82 H68Z M94 74 H104 L98 82 H88Z", INK) + text(92, 105, 12, "TOMADA 47", "#fff", "", 40))
+    ]),
+    motosserra: () => noite([g("rotate(-32 60 62)", r(46, 50, 76, 20, aco2, 8) + flat("M50 61 H118 V66 Q112 68 108 68 H50Z", acoEsc2) + p("M52 50 l5 -8 l5 8 M66 50 l5 -8 l5 8 M80 50 l5 -8 l5 8 M94 50 l5 -8 l5 8 M52 70 l5 8 l5 -8 M66 70 l5 8 l5 -8 M80 70 l5 8 l5 -8 M94 70 l5 8 l5 -8", acoEsc2, 'stroke-width="2.6"') + risco5("M56 60 H106", "#fff", 3) + r(4, 38, 46, 44, rubro2, 7) + flat("M36 41 H46 V79 H30 Q38 60 36 41Z", "#a31f33") + p("M10 38 Q12 20 34 24 L40 38", "none", 'stroke-width="12"') + risco5("M10 38 Q12 20 34 24 L40 38", "#4a4560", 6) + r(12, 50, 20, 14, ouro, 3)), g("translate(26 96)", p("M0 0 L-16 -9 V9Z M0 0 L16 -9 V9Z", "#fff") + e(0, 0, 5, 5, ouro)), p("M94 18 L98 6 M106 28 L117 22 M84 12 L80 2", "none", `stroke="${ouro}" stroke-width="4"`)]),
+    formatar: () => azul([g("rotate(-7 60 60)", r(14, 12, 92, 96, "#3b3560", 6) + flat("M92 15 H103 V105 H88Z", "#2a2547") + r(34, 12, 52, 32, aco2, 2) + r(66, 17, 12, 22, INK, 2) + r(24, 56, 72, 46, "#fff", 3) + text(60, 73, 13, "REINO.BKP", INK, "", 58) + r(31, 82, 58, 12, "#d9d4e6", 3, 'stroke-width="2.6"') + flat("M33 84 H72 V92 H33Z", rubro2)), g("translate(96 26)", e(0, 0, 17, 17, rubro2) + risco5("M-7 -7 L7 7 M7 -7 L-7 7", "#fff", 5))]),
+    robo_sucata: () => ciano([r(14, 88, 92, 40, "#c9583a", 6), flat("M88 91 H103 V124 H84Z", "#a04029"), e(60, 106, 13, 13, ouro), text(60, 111, 14, "5"), r(2, 82, 22, 30, "#8d95a8", 6), r(96, 82, 22, 30, "#8d95a8", 6), r(28, 28, 64, 54, aco2, 7), flat("M78 31 H89 V79 H74Z", acoEsc2), p("M36 28 L20 6 L48 22Z M84 28 L100 6 L72 22Z", ouro), p("M60 28 L52 12 H68Z", rubro2), eyes(r(35, 42, 21, 15, "#ffe46b", 3) + r(64, 42, 21, 15, "#ffe46b", 3) + dot(47, 50, 3.6) + dot(73, 50, 3.6)), r(42, 65, 36, 11, INK, 2), risco5("M48 70.500 H72", verde, 4), dot(34, 34, 2), dot(86, 34, 2), g("rotate(-14 28 98)", r(18, 92, 24, 11, "#f3d9a8", 2, 'stroke-width="2.4"')), risco5("M84 90 L90 98 L82 104", INK, 2.6)]),
+    // ---------- Neutras ----------
+    coveiro: () => verdeC([corpo("#4a4560"), p("M44 92 L60 108 L76 92", "#8fc46a"), p("M34 60 Q32 32 60 30 Q88 32 86 60 L80 82 Q60 98 40 82Z", "#d9c2a8"), flat("M86 58 L79 81 Q70 91 62 92 Q82 74 77 36 Q87 44 86 58Z", "#b89c80"), p("M16 38 Q60 26 104 38 Q96 46 60 42 Q24 46 16 38Z M34 36 V8 Q60 2 86 8 V36 Q60 28 34 36Z", "#2c2440"), risco5("M36 27 Q60 20 84 27", "#8fc46a", 6), olhos(48, 72, 56, 7), p("M42 72 Q60 68 78 72 Q74 88 60 88 Q46 88 42 72Z", "#4b1c22"), flat("M46 73 Q60 70 74 73 L72 78 Q60 76 48 78Z", "#fff"), linha2("M102 122 V56", madeira2, 5), p("M90 30 H114 V52 Q102 66 90 52Z", aco2), g("translate(16 104)", risco5("M0 18 V0", "#4c8a4f", 4) + e(0, -4, 9, 9, "#ff8ab8") + dot(0, -4, 3, ouro))]),
+    cobrador: () => brasa([corpo("#3b3560"), p("M44 92 L60 114 L76 92", "#fff"), p("M56 102 h8 l3 22 h-14Z", rubro2), p("M30 60 Q26 24 60 22 Q94 24 90 60 L84 80 Q60 98 36 80Z", "#c98a5c"), flat("M90 58 L83 80 Q72 91 62 92 Q84 72 78 28 Q92 40 90 58Z", "#a86c42"), p("M30 46 Q28 18 60 16 Q92 18 90 46 Q80 30 60 32 Q40 30 30 46Z", "#2a1d28"), olhos(46, 74, 56, 7), p("M35 44 L55 51 M85 44 L65 51", "none", 'stroke-width="6"'), p("M46 78 Q60 72 74 78", "none", 'stroke-width="4.5"'), p("M44 70 Q52 64 60 69 Q68 64 76 70 Q68 76 60 73 Q52 76 44 70Z", "#2a1d28"), g("rotate(9 92 92)", p("M74 66 H112 V118 L106 113 L100 118 L93 113 L87 118 L80 113 L74 118Z", "#fff") + text(93, 80, 11, "ALUGUEL", rubro2, "", 32) + risco5("M80 87 H106 M80 94 H100", INK, 2.4) + text(93, 108, 10, "VENCIDO", INK, "", 30))]),
+    mapa: () => noite([g("rotate(-9 60 60)", p("M12 20 H108 L104 102 H16Z", "#fdf3d8") + flat("M96 22 H106 L102 100 H88Z", "#dccfa8") + p("M14 30 H106 M15 92 H104", "none", 'stroke="#ffb0a0" stroke-width="3"') + p("M26 82 Q30 60 46 66 Q62 72 60 52 Q62 38 80 44", "none", 'stroke-width="4" stroke-dasharray="7 7"') + risco5("M80 38 L94 52 M94 38 L80 52", rubro2, 7) + p("M30 52 L38 36 L46 52Z", "#7fc46b", 'stroke-width="2.8"') + p("M70 84 q6 -9 12 0 q6 -9 12 0", "none", 'stroke="#3a60bd" stroke-width="4"')), e(92, 92, 15, 13, "#b9442f", 'stroke="none" opacity=".75"'), e(105, 74, 5, 4, "#b9442f", 'stroke="none" opacity=".75"'), g("translate(24 100) rotate(18)", r(-5, -22, 10, 30, "#3a60bd", 2) + p("M-5 8 H5 L0 18Z", "#f3d9a8"))]),
+    plastico_bolha: () => quente([g("rotate(-6 60 60)", p("M18 14 H102 Q108 60 100 108 H20 Q12 60 18 14Z", "#bfe9f5") + flat("M90 16 H100 Q105 60 98 106 H84 Q94 60 90 16Z", "#93cfe0") + [28, 50, 72, 94].flatMap((y, j) => [32, 52, 72, 92].map((x, i) => i === 1 && j === 1 ? p(`M${x - 7} ${y} L${x - 2} ${y - 3} L${x} ${y - 8} L${x + 3} ${y - 2} L${x + 8} ${y} L${x + 2} ${y + 3} L${x} ${y + 8} L${x - 3} ${y + 2}Z`, "#fff", 'stroke-width="2.2"') : e(x - 2, y, 8, 8, "#e6f8fd", 'stroke-width="2.4"') + risco5(`M${x - 6} ${y - 2} Q${x - 5} ${y - 5} ${x - 2} ${y - 5}`, "#fff", 2.4))).join("")), text(84, 32, 15, "PLOC!", ouro, `stroke="${INK}" stroke-width="4" paint-order="stroke"`)])
   };
 
   // src/ui/art/characters/disco.js
@@ -6142,7 +6279,7 @@
   };
 
   // src/ui/art/characters/neutras.js
-  var neutras3 = {
+  var neutras2 = {
     aposentado: () => idPhoto("#6b5a7a", "#a594b5", [
       p("M10 124 Q14 96 42 90 H78 Q106 96 110 124Z", "#7a9a5c"),
       p("M60 96 V124", "none", 'stroke-dasharray="1 9" stroke-width="5"'),
@@ -7261,7 +7398,7 @@
   var ART = {
     ...cacador4,
     ...cacadorRecompensas,
-    ...neutras3,
+    ...neutras2,
     ...ratos,
     ...lobos,
     ...gosmas,
@@ -7939,7 +8076,7 @@ ${moeda(796, 922)}${moeda(768, 934)}${moeda(806, 942)}</g>`);
     }
     if (v2 !== vez) return;
     if (!b2 || mudo) return;
-    const ini = Math.max(cx.currentTime, t + espera2), de = k === FUNDO ? ponto[k] ?? 0 : 0, { s, g: g2 } = solta(k, b2, 1, true, 1, ini, de), alvo2 = g2.gain.value;
+    const ini = Math.max(cx.currentTime, t + espera2), de = k === FUNDO ? ponto[k] ?? 0 : 0, { s, g: g2 } = solta2(k, b2, 1, true, 1, ini, de), alvo2 = g2.gain.value;
     if (de || espera2) {
       g2.gain.setValueAtTime(0, ini);
       g2.gain.linearRampToValueAtTime(alvo2, ini + 1.2);
@@ -8032,7 +8169,7 @@ ${moeda(796, 922)}${moeda(768, 934)}${moeda(806, 942)}</g>`);
     while (i < x.length && Math.abs(x[i]) < pico * 0.06) i++;
     return { inicio: Math.max(0, i / b2.sampleRate - 0.01), ganho: pico ? Math.min(0.95 / pico, 0.25 / Math.sqrt(forte / w), 30) : 1 };
   }
-  function solta(k, b2, ritmo, laco, forca = 1, quando2 = 0, de = 0) {
+  function solta2(k, b2, ritmo, laco, forca = 1, quando2 = 0, de = 0) {
     const s = cx.createBufferSource(), g2 = cx.createGain(), L7 = LACO[k];
     s.buffer = b2;
     s.loop = !!laco;
@@ -8056,12 +8193,12 @@ ${moeda(796, 922)}${moeda(768, 934)}${moeda(806, 942)}</g>`);
     ult[k] = t;
     if (fala) {
       Promise.race([carregaVoz(k), new Promise((r2) => setTimeout(r2, espera, null))]).then((b2) => {
-        b2 ? solta(k, b2, tom * (0.95 + Math.random() * 0.1), false, forca) : som("carimbo");
+        b2 ? solta2(k, b2, tom * (0.95 + Math.random() * 0.1), false, forca) : som("carimbo");
       });
       return;
     }
     Promise.resolve(buf[k]).then((b2) => {
-      if (b2) solta(k, b2, tom * (0.95 + Math.random() * 0.1), false, forca);
+      if (b2) solta2(k, b2, tom * (0.95 + Math.random() * 0.1), false, forca);
     });
   }
   function alternaSom() {
@@ -8643,7 +8780,7 @@ ${moeda(796, 922)}${moeda(768, 934)}${moeda(806, 942)}</g>`);
   function resumoDoDia(run2) {
     const turnos = run2.stats.reduce((n, s) => n + s.turns, 0), C = CLASSES[run2.cls], E = ENEMIES[run2.stats.at(-1)?.enemyId], venceu = run2.stage === "vitoria";
     const fim2 = venceu ? "cumpri as 10 rodadas" : `rodada ${run2.round}, caí para: ${E?.name}`;
-    return `Guild for Hire · Serviço de ${dataBR(run2.dia)}: ${C.name} (${run2.baralho === "novo" ? C.novo.name : C.deckName}), ${fim2}. ${turnos} turnos. ${run2.stats.map((s) => s.won ? "🟩" : "🟥").join("")}`;
+    return `Guild for Hire · Serviço de ${dataBR(run2.dia)}: ${C.name} (${nomeDoBaralho(run2.cls, run2.baralho)}), ${fim2}. ${turnos} turnos. ${run2.stats.map((s) => s.won ? "🟩" : "🟥").join("")}`;
   }
 
   // src/ui/conquistas.js
@@ -8691,7 +8828,10 @@ ${moeda(796, 922)}${moeda(768, 934)}${moeda(806, 942)}</g>`);
   }
   var MEDALHA = '<svg viewBox="0 0 100 100"><path class="o" fill="#d93a6a" d="M30 6h40l-8 36H38z"/><path fill="#8f2247" d="M50 6h20l-8 36H50z"/><circle class="o" cx="50" cy="62" r="30" fill="#f4be3f"/><circle cx="50" cy="62" r="20" fill="none" stroke="#b57a26" stroke-width="4"/><path fill="#fff3c0" stroke="#b57a26" stroke-width="3" stroke-linejoin="round" d="M50 46l5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1z"/></svg>';
   function anuncio(id) {
-    if (CARDS[id]?.descoberta) return { tipo: "Descoberta", nome: CARDS[id].name, extra: `Pode sair nas cartas especiais de ${CLASSES[CARDS[id].special].name}` };
+    if (CARDS[id]?.descoberta) {
+      const d = CARDS[id], C = CLASSES[d.descoberta];
+      return { tipo: "Descoberta", nome: d.name, extra: !C ? "Já pode sair nos pacotes de qualquer classe" : `Já pode sair em ${d.special ? "Especiais" : C.archetypes[d.arch]}, de ${C.name}` };
+    }
     if (id.startsWith("poder:")) {
       const k = id.slice(6), C = Object.values(CLASSES).find((x) => x.poderes[k]);
       return { tipo: "Poder heroico novo", nome: C.poderes[k].name, extra: `Escolha na tela de baralho de ${C.name}` };
@@ -8729,6 +8869,16 @@ ${moeda(796, 922)}${moeda(768, 934)}${moeda(806, 942)}</g>`);
     return id && tem(id) && CONQUISTAS[id]?.premio?.tipo === tipo ? CONQUISTAS[id].premio : null;
   };
   var desenho = (p2, x, y, k) => `<g transform="translate(${x} ${y}) scale(${k})" fill="none" stroke="#1a1020" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${p2.d}"/></g>`;
+  var frente = (v2) => `<rect x="3" y="3" width="294" height="444" rx="22" fill="${v2.cor[1]}" stroke="#1a1020" stroke-width="6"/><rect x="24" y="24" width="252" height="402" rx="13" fill="none" stroke="${v2.cor[0]}" stroke-width="9"/>${[[62, 62], [238, 62], [62, 388], [238, 388]].map(([x, y]) => `<path d="M${x} ${y - 15}l15 15-15 15-15-15z" fill="${v2.cor[0]}"/>`).join("")}<circle cx="150" cy="225" r="88" fill="${v2.cor[0]}" stroke="#1a1020" stroke-width="6"/>${desenho({ d: v2.d }, 84, 159, 5.5)}`;
+  var costas = () => {
+    const v2 = emUso("verso");
+    return v2 ? `<svg class="dorso" viewBox="0 0 300 450" preserveAspectRatio="none" aria-hidden="true">${frente(v2)}</svg>` : "";
+  };
+  function vesteCartas() {
+    const m = emUso("moldura"), S = $("#stage");
+    S.classList.toggle("moldurada", !!m);
+    S.style.setProperty("--mol", m ? m.cor[0] : "");
+  }
   function vestePremios(nome) {
     const v2 = emUso("verso"), m = emUso("moldura"), s = emUso("sineta"), t = emUso("titulo"), P = $("#eu .plaq"), D = $("#deck svg"), S = $("#sineta");
     P.innerHTML = `${t ? `<small>${t.nome}</small>` : ""}${nome}`;
@@ -8736,11 +8886,8 @@ ${moeda(796, 922)}${moeda(768, 934)}${moeda(806, 942)}</g>`);
     P.style.color = m ? m.cor[1] : "";
     D.querySelector(".verso")?.remove();
     D.classList.toggle("vestido", !!v2);
-    if (v2) {
-      D.style.setProperty("--v1", v2.cor[0]);
-      D.style.setProperty("--v2", v2.cor[1]);
-      D.children[1].insertAdjacentHTML("afterend", `<g class="verso">${desenho(v2, 66, 30, 1.15)}</g>`);
-    }
+    vesteCartas();
+    if (v2) D.insertAdjacentHTML("beforeend", `<g class="verso">${[[40, 2, 7], [31, 1, -3], [24, 0, 1]].map(([x, y, g2]) => `<g transform="translate(${x} ${y}) rotate(${g2} 50 78) scale(.35)">${frente(v2)}</g>`).join("")}</g>`);
     S.classList.toggle("vestida", !!s);
     if (s) ["--s1", "--s2", "--s3"].forEach((k, i) => S.style.setProperty(k, s.cor[i]));
   }
@@ -8751,7 +8898,7 @@ ${moeda(796, 922)}${moeda(768, 934)}${moeda(806, 942)}</g>`);
     moldura: () => `<i class="am mol" style="background:${p2.cor[0]};color:${p2.cor[1]}">Aa</i>`,
     sineta: () => `<i class="am"><svg viewBox="0 0 80 76"><path class="o" style="stroke-width:4" fill="#7a4636" d="M8 60h64l3 11H5z"/><path class="o" style="stroke-width:4" fill="${p2.cor[0]}" d="M12 58c0-26 10-40 28-40s28 14 28 40z"/><path fill="${p2.cor[1]}" d="M66 56H36c18-4 24-14 22-28 6 7 8 17 8 28z"/><path class="o" style="stroke-width:4" fill="${p2.cor[2]}" d="M34 17c-1-9 13-9 12 0z"/></svg></i>`
   })[p2.tipo]();
-  var COR = { combate: "#e8503a", numeros: "#3fb6c9", carreira: "#c98a2c", progresso: "#4fb286", colecao: "#5b7fe0", dificil: "#4b3a78", secreta: "#1a1020", graca: "#ee7a9b", classe: "#e0a63a" };
+  var COR = { combate: "#e8503a", numeros: "#3fb6c9", carreira: "#c98a2c", progresso: "#4fb286", colecao: "#5b7fe0", dificil: "#4b3a78", secreta: "#1a1020", classe: "#e0a63a" };
   var ultimo = (id) => {
     const c = CONQUISTAS[id];
     return c.grupo ? c.grupo + c.de : id;
@@ -8788,6 +8935,7 @@ ${moeda(796, 922)}${moeda(768, 934)}${moeda(806, 942)}</g>`);
     if (ficha.uso[t] === id) delete ficha.uso[t];
     else ficha.uso[t] = id;
     salvaFicha(ficha);
+    vesteCartas();
   }
 
   // src/ui/ajustes.js
@@ -8888,13 +9036,13 @@ ${moeda(796, 922)}${moeda(768, 934)}${moeda(806, 942)}</g>`);
       const P = poderDe(cls2, id), s = poderSolto(cls2, id);
       return `<button class="pw ${id === atual ? "sim" : ""} ${s ? "" : "preso"}" data-a="poder" data-v="${id ?? ""}" aria-pressed="${id === atual}" aria-label="${P.name}${s ? "" : ", trancado"}"><svg viewBox="0 0 104 104"><circle cx="52" cy="52" r="46" class="o" fill="#2f2a55"/>${ICONES[id ?? cls2]}</svg>${s ? "" : '<svg class="cad" viewBox="0 0 100 100"><use href="#s-cadeado"/></svg>'}</button>`;
     }).join("")}</div>
-<div class="info poderinfo"><b>${pw.name}</b>${pw.text}<span>${solto ? `Libera com ${pw.req} ${pw.reqText}. Recarga: ${pw.cooldown}.` : `Para liberar: ${pw.cond.texto}${barraDe(pw.cond)}`}</span></div>`;
+<div class="info poderinfo"><b>${pw.name}</b>${pw.text}${solto ? "" : `<span>Para liberar: ${pw.cond.texto}${barraDe(pw.cond)}</span>`}</div>`;
   }
   var descobertaPresa = (id) => !!CARDS[id].descoberta && !ficha.achados[id];
   var celaDescoberta = (id, carta2) => `<div class="desc ${descobertaPresa(id) ? "presa" : ""}">${carta2}<span>${descobertaPresa(id) ? CARDS[id].cond.texto + barraDe(ALVOS[id]) : "Liberada"}</span></div>`;
   var telaQuadro = (q, { titulo: titulo2, partes, vida }) => q.map((m, i) => {
     const E = ENEMIES[m.id];
-    return `<div class="cartaz" style="left:${100 + i * 880}px;--g:${i ? 1.1 : -1.1}deg"><div class="foto">${quadro("heroi_" + m.id)}</div>${carimbo(m.nota)}<h2>${titulo2(m.id)}</h2><div class="nomeq"><i><svg><use href="#s-cera"/></svg><span class="num">${vida(m.id)}</span></i>${E.name}</div><div class="car">${E.mission}</div>${partes(m.id).map(([d, n, t]) => `<div class="habq"><div class="obj">${quadro(d)}</div><div><b>${n}</b>${t}</div></div>`).join("")}<div class="pe"><button class="btn" data-a="aceita" data-v="${i}">Aceitar missão</button><span class="paga">${m.moedas ? `${moeda2(m.moedas)} Paga ${moedas(m.moedas)}` : "Paga só o pacote"}</span></div></div>`;
+    return `<div class="cartaz" style="left:${100 + i * 880}px;--g:${i ? 1.1 : -1.1}deg"><div class="foto">${quadro("heroi_" + m.id)}</div>${carimbo(m.nota)}<h2>${titulo2(m.id)}</h2><div class="nomeq"><i><svg><use href="#s-cera"/></svg><span class="num">${vida(m.id)}</span></i>${E.name}</div><div class="car">${E.mission}</div>${partes(m.id).map(([d, n, t]) => `<div class="habq"><div class="obj">${quadro(d)}</div><div><b>${n}</b>${t}</div></div>`).join("")}<div class="pe"><button class="btn" data-a="aceita" data-v="${i}">Aceitar missão</button>${m.moedas ? `<span class="paga">${moeda2(m.moedas)} Paga ${moedas(m.moedas)}</span>` : ""}</div></div>`;
   }).join("");
   function doMes(run2) {
     const f = funcionario(run2);
@@ -8903,10 +9051,10 @@ ${moeda(796, 922)}${moeda(768, 934)}${moeda(806, 942)}</g>`);
   var novidades = (run2) => run2.novidades?.length ? `<ul class="novas"><li class="tit">Entrou na sua ficha</li>${run2.novidades.slice(0, 3).map((t) => `<li>${t}</li>`).join("")}${run2.novidades.length > 3 ? `<li>E mais ${run2.novidades.length - 3}.</li>` : ""}</ul>` : "";
   var br = (dia) => dia.split("-").reverse().slice(0, 2).join("/");
   function telaDia(dia, andando) {
-    const pronto = ficha.dias[dia], s = servicoDoDia(dia), C = CLASSES[s.cls], pw = poderDe(s.cls, s.poder), ontem = andando && andando.dia !== dia;
+    const pronto = ficha.dias[dia], s = servicoDoDia(dia), C = CLASSES[s.cls], pw = poderDe(s.cls, s.poder), ontem = andando && andando.dia !== dia, antigo = andando && !ontem && andando.baralho !== "sorteado";
     return `<h1 style="left:0;right:0;top:40px;text-align:center">Serviço de ${br(dia)}</h1><div class="chao" style="left:180px;top:930px;width:480px;height:76px"></div><img class="heroi" src="${heroi(s.cls)}" alt="${C.name}" style="left:420px;top:190px;height:790px;translate:-50% 0">
-<div class="folhadia"><p>${pronto ? "Você já cumpriu o serviço de hoje. Amanhã tem outro, e faltar não custa nada." : "Uma run por dia, igual para todo mundo: mesma classe, mesmos chefes, mesmas regras. Só vale uma tentativa."}</p>
-<div class="linhadia"><div class="obj">${quadro((s.baralho === "novo" ? C.novo.deck : C.deck)[0])}</div><div><b>${C.name}</b>${s.baralho === "novo" ? C.novo.name : C.deckName}</div></div>
+<div class="folhadia"><p>${pronto ? "Você já cumpriu o serviço de hoje. Amanhã tem outro, e faltar não custa nada." : "Uma run por dia, igual para todo mundo: mesmas cartas iniciais, mesmos chefes, mesmas regras. Só vale uma tentativa."}</p>
+<div class="linhadia"><div class="obj">${quadro(antigo ? andando.deck[0] : s.deck[0])}</div><div><b>${C.name}</b>${antigo ? nomeDoBaralho(s.cls, andando.baralho) : `${s.deck.length} cartas iniciais, sorteadas para hoje.`}</div>${antigo ? "" : '<button class="btn sec men" data-a="vebaralhodia">Ver cartas</button>'}</div>
 <div class="linhadia"><div class="obj"><svg viewBox="0 0 104 104"><circle cx="52" cy="52" r="52" fill="#2f2a55"/>${ICONES[s.poder ?? s.cls]}</svg></div><div><b>${pw.name}</b>${pw.text}</div></div>
 <h3>Características de hoje</h3>${listaCaracteristicas(s.caracteristicas)}
 ${pronto ? `<textarea readonly rows="3" aria-label="Resultado para copiar">${pronto}</textarea>` : ""}</div>
@@ -8922,26 +9070,30 @@ ${pronto ? `<textarea readonly rows="3" aria-label="Resultado para copiar">${pro
   var TOTAIS = [["lutas", "Lutas vencidas"], ["dano", "Dano aos chefes"], ["criaturas", "Criaturas em campo"], ["derrotou", "Criaturas destruídas"], ["veneno", "Veneno aplicado"], ["capturas", "Capturas"], ["scripts", "Scripts Prontos jogados"], ["tributos", "Tributos pagos"], ["melhorias", "Melhorias de arma"], ["dias", "Serviços do Dia"]];
   var tab = (l2) => `<dl class="nums">${l2.map(([t, n]) => `<div><dt>${t}</dt><dd>${n}</dd></div>`).join("")}</dl>`;
   var quando = (t) => new Date(t).toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit" });
+  var ONDE = { titulo: "Na placa do herói.", verso: "Costas do seu baralho.", moldura: "Placa do herói e cartas de criatura.", sineta: "Cor e som." };
   var CORPO = {
     resumo: () => {
-      const T2 = Object.keys(CLASSES).map((c) => perfilDe(ficha, c)), runs = T2.reduce((n, p2) => n + p2.runs, 0), ult2 = ficha.historico.find((h) => h.func);
+      const T2 = Object.keys(CLASSES).map((c) => perfilDe(ficha, c)), runs = T2.reduce((n, p2) => n + p2.runs, 0);
       return `<div class="tresfichas">${Object.keys(CLASSES).map((c) => {
         const p2 = perfilDe(ficha, c);
-        return `<div class="fc"><div class="rosto"><img src="${heroi(c)}" alt=""></div><div><b>${CLASSES[c].name}</b>${carimbo(CLASSES_CONTRATO[nivelLiberado(ficha, c)])}</div>${tab([["Runs", num2(p2.runs)], ["Vitórias", num2(p2.vitorias)], ["Melhor rodada", p2.rodada || "–"], ["Menos turnos", p2.turnos || "–"]])}</div>`;
+        return `<div class="fc"><div class="rosto" data-cls="${c}"><img src="${heroi(c)}" alt=""></div><div><b>${CLASSES[c].name}</b>${carimbo(CLASSES_CONTRATO[nivelLiberado(ficha, c)])}</div>${tab([["Runs", num2(p2.runs)], ["Vitórias", num2(p2.vitorias)], ["Melhor rodada", p2.rodada || "–"], ["Menos turnos", p2.turnos || "–"]])}</div>`;
       }).join("")}</div>
-<p>${runs ? `${num2(runs)} ${runs === 1 ? "run terminada" : "runs terminadas"}. Conquistas: ${Object.keys(ficha.feitas).length}. Descobertas: ${Object.keys(ficha.achados).filter((k) => CARDS[k]).length}. Poderes alternativos: ${Object.keys(ficha.achados).filter((k) => !CARDS[k]).length}.` : "Sua ficha está em branco. Termine uma run e ela começa a contar."}</p>${ult2 ? `<div class="parede">${ficha.historico.filter((h) => h.func).slice(0, 5).map((h) => `<div class="mes mini"><div class="retrato">${quadro(h.func.id)}</div><b>${CARDS[h.func.id]?.name}</b><span>${num2(h.func.d)} de dano</span></div>`).join("")}</div>` : ""}`;
+${runs ? "" : "<p>Sua ficha está em branco. Termine uma run e ela começa a contar.</p>"}`;
     },
     chefes: () => `<div class="chefes">${Object.keys(ENEMIES).map((id) => {
       const c = ficha.chefes[id], v2 = c?.v || 0;
       return `<div class="${v2 ? "" : "falta"}"><i>${quadro("heroi_" + id)}</i><b>${c ? ENEMIES[id].name : "???"}</b><span>${c ? `${num2(v2)} V · ${num2(c.d)} D` : `Rodada ${ENEMIES[id].round}`}</span></div>`;
     }).join("")}</div>`,
     recordes: () => `<div class="duas"><div><h3>Recordes</h3>${tab(RECORDES.map(([k, t, f]) => [t, ficha.rec[k] ? f(ficha.rec[k]) : "–"]))}</div><div><h3>Totais</h3>${tab(TOTAIS.map(([k, t]) => [t, num2(ficha.soma[k])]))}</div></div>`,
-    historico: () => ficha.historico.length ? `<div class="hist">${ficha.historico.map((h) => `<div class="${h.venceu ? "sim" : ""}"><span>${quando(h.em)}${h.dia ? "<br>do dia" : ""}</span>${carimbo(CLASSES_CONTRATO[h.nivel])}<div><b>${CLASSES[h.cls].name}, ${h.baralho === "novo" ? CLASSES[h.cls].novo.name : CLASSES[h.cls].deckName}</b>${h.venceu ? "Dez serviços cumpridos" : `Caiu na rodada ${h.rodada} para: ${ENEMIES[h.chefe]?.name ?? "?"}`} em ${h.turnos} turnos.</div>${h.func && CARDS[h.func.id] ? `<i title="Funcionário do Mês">${quadro(h.func.id)}</i>` : "<i></i>"}</div>`).join("")}</div>` : "<p>Nenhuma run terminada ainda.</p>",
+    historico: () => ficha.historico.length ? `<div class="hist">${ficha.historico.map((h) => `<div class="${h.venceu ? "sim" : ""}"><span>${quando(h.em)}${h.dia ? "<br>do dia" : ""}</span>${carimbo(CLASSES_CONTRATO[h.nivel])}<div><b>${CLASSES[h.cls].name}, ${nomeDoBaralho(h.cls, h.baralho)}</b>${h.venceu ? "Dez serviços cumpridos" : `Caiu na rodada ${h.rodada} para: ${ENEMIES[h.chefe]?.name ?? "?"}`} em ${h.turnos} turnos.</div>${h.func && CARDS[h.func.id] ? `<i title="Funcionário do Mês">${quadro(h.func.id)}</i>` : "<i></i>"}</div>`).join("")}</div>` : "<p>Nenhuma run terminada ainda.</p>",
     // Balcão Personalizado: os prêmios das conquistas, separados por tipo. Nenhum muda a força.
-    balcao: () => `<p>Título e moldura vão na placa do herói, o verso pinta o seu baralho e a sineta muda de cor e de som. Nada disso muda a força.</p>${Object.keys(TIPOS).map((t) => {
+    balcao: () => `<div class="balcoes">${Object.keys(TIPOS).map((t) => {
       const l2 = Object.keys(CONQUISTAS).filter((id) => CONQUISTAS[id].premio?.tipo === t), meus = l2.filter(temPremio), uso = emUso(t);
-      return `<h3>${TIPOS[t]} <small>${meus.length} de ${l2.length}</small></h3><div class="vitrine"><button class="premiado ${uso ? "" : "sim"}" data-a="tirapremio" data-v="${t}" aria-pressed="${!uso}"><i class="am tit">–</i><span>Original</span></button>${meus.map((id) => `<button class="premiado ${uso === CONQUISTAS[id].premio ? "sim" : ""}" data-a="poepremio" data-v="${id}" aria-pressed="${uso === CONQUISTAS[id].premio}">${amostra(CONQUISTAS[id].premio)}<span>${CONQUISTAS[id].premio.nome}</span></button>`).join("")}</div>`;
-    }).join("")}`
+      return `<div><h3>${TIPOS[t]} <small>${meus.length} de ${l2.length}</small></h3><p>${ONDE[t]}</p></div><div class="vitrine"><button class="premiado ${uso ? "" : "sim"}" data-a="tirapremio" data-v="${t}" aria-pressed="${!uso}"><span>Original</span></button>${meus.map((id) => {
+        const p2 = CONQUISTAS[id].premio;
+        return `<button class="premiado ${uso === p2 ? "sim" : ""}" data-a="poepremio" data-v="${id}" aria-pressed="${uso === p2}">${t === "titulo" ? "" : amostra(p2)}<span>${p2.nome}</span></button>`;
+      }).join("")}</div>`;
+    }).join("")}</div>`
   };
   var telaFicha = () => ["Ficha da Guilda", "", `<div class="livro"><div>${Object.entries(ABAS).map(([k, n]) => botao("fichaaba", k, n, k === aba2)).join("")}</div></div><div class="ficha">${CORPO[aba2]()}</div>`];
 
@@ -9008,7 +9160,7 @@ ${pronto ? `<textarea readonly rows="3" aria-label="Resultado para copiar">${pro
   }
   function mk(id, cl = "") {
     const e2 = document.createElement("div"), d = CARDS[id];
-    e2.className = `carta ${d.type} ${cl}`;
+    e2.className = `carta ${d.type} ${d.type === "criatura" && (dono(id) || d.arch === "neutra") ? "minha" : ""} ${cl}`;
     if (dono(id)) e2.dataset.dono = dono(id);
     e2.style.setProperty("--via", `var(${VIA[d.type]})`);
     e2.innerHTML = carta(id);
@@ -9096,7 +9248,7 @@ ${pronto ? `<textarea readonly rows="3" aria-label="Resultado para copiar">${pro
       }
     });
     B.addEventListener("click", (ev) => {
-      if (ev.detail === 0) sel ? solta2({ alvo: c.uid, vaga: l2 === "player" ? c.slot : -1 }) : l2 === "player" && mira({ kind: "attack", uid: c.uid });
+      if (ev.detail === 0) sel ? solta3({ alvo: c.uid, vaga: l2 === "player" ? c.slot : -1 }) : l2 === "player" && mira({ kind: "attack", uid: c.uid });
     });
     B.addEventListener("contextmenu", (ev) => {
       ev.preventDefault();
@@ -9489,7 +9641,7 @@ ${pronto ? `<textarea readonly rows="3" aria-label="Resultado para copiar">${pro
     vagaJogada = sel.slot;
     faz(() => playCard(b, "player", u, j));
   }
-  function solta2(o4) {
+  function solta3(o4) {
     if (!sel || !vivo2()) return;
     const s = nextStep(b, sel);
     if (s.kind === "attack" || s.kind === "heroAttack") {
@@ -9583,10 +9735,10 @@ ${pronto ? `<textarea readonly rows="3" aria-label="Resultado para copiar">${pro
       return;
     }
     if (e2.target.closest?.("#sineta,#poder,.ofer")) return;
-    solta2(sob(p2));
+    solta3(sob(p2));
   });
   $2("#rival").addEventListener("click", (e2) => {
-    if (e2.detail === 0 && sel) solta2({ alvo: "hero:enemy" });
+    if (e2.detail === 0 && sel) solta3({ alvo: "hero:enemy" });
   });
   for (const q of ["#eu", "#arma"]) {
     $2(q).addEventListener("pointerdown", (e2) => {
@@ -10282,7 +10434,13 @@ ${pronto ? `<textarea readonly rows="3" aria-label="Resultado para copiar">${pro
   };
   var compra2 = (c) => {
     c.novo = false;
-    return an(c.el, [{ transform: "translate(1712px,960px) rotate(-25deg) scale(.35) rotateY(180deg)" }, { transform: "translate(1450px,780px) rotate(-8deg) scale(.68)", offset: 0.5 }, { transform: c.el.style.transform }], { duration: 440, easing: SAI });
+    const v2 = costas();
+    if (v2) {
+      c.el.insertAdjacentHTML("beforeend", v2);
+      const D = c.el.lastChild;
+      an(D, [{ transform: "none" }, { transform: "none", offset: 0.62 }, { transform: "scaleX(0)" }], { duration: 640, easing: "linear" }).then(() => D.remove());
+    }
+    return an(c.el, [{ transform: "translate(1712px,960px) rotate(-25deg) scale(.35) rotateY(180deg)" }, { transform: "translate(1450px,780px) rotate(-8deg) scale(.68)", offset: 0.5 }, { transform: c.el.style.transform }], { duration: v2 ? 640 : 440, easing: SAI });
   };
   var CH = {
     ratos: ["ratazana_real", "Ninhada em Fúria", "Depois que 6 ratos morrem, ele recebe a Ratazana Real 10/10.", "porao"],
@@ -10382,7 +10540,7 @@ ${pronto ? `<textarea readonly rows="3" aria-label="Resultado para copiar">${pro
       v2.style.cssText = `left:${XS.player[i] - 125}px;top:${YS.player - 52}px`;
       v2.setAttribute("aria-label", "Coluna " + (i + 1));
       v2.onclick = (e2) => {
-        if (e2.detail === 0 && sel) solta2({ vaga: i });
+        if (e2.detail === 0 && sel) solta3({ vaga: i });
       };
       st.append(v2);
     }
@@ -10490,7 +10648,7 @@ ${pronto ? `<textarea readonly rows="3" aria-label="Resultado para copiar">${pro
     heroi: () => {
       const h = CLASSES[cls], P = PASSIVES[h.passive];
       return `${fundo("guilda")}<h1 style="left:0;right:0;top:32px;text-align:center">Quem aceita o serviço?</h1>${Object.keys(CLASSES).map((k, i) => `<button class="nicho ${k === cls ? "sim" : ""}" aria-pressed="${k === cls}" data-a="ver" data-v="${k}" style="left:${120 + i * 580}px;--c:${{ cacador: "#2f6b57", shinobi: "#b8433a", hacker: "#2a8796" }[k]}"><div class="quem"><img src="${HER[k]}" alt=""></div><div class="plaq">${CLASSES[k].name}</div></button>`).join("")}
-<div class="info" style="left:120px;top:832px;width:400px"><b>${h.name}</b>${h.pitch}</div><div class="info" style="left:560px;top:832px;width:430px"><b>${P.name}</b>${P.text}</div><div class="info" style="left:1030px;top:832px;width:430px"><b>${h.power.name}</b>${h.power.text} Libera com ${h.power.req} ${h.power.reqText}.</div>
+<div class="info" style="left:120px;top:832px;width:400px"><b>${h.name}</b>${h.pitch}</div><div class="info" style="left:560px;top:832px;width:430px"><b>${P.name}</b>${P.text}</div><div class="info" style="left:1030px;top:832px;width:430px"><b>${h.power.name}</b>${h.power.text}</div>
 <button class="btn" data-a="escolhido" style="left:1520px;top:844px;width:280px">Contratar</button><button class="btn sec men" data-a="menu" style="left:1520px;top:946px;width:280px">Voltar</button>`;
     },
     // Depois da classe: os dois baralhos dela. Clicar em um lista as cartas; o trancado mostra, mas não deixa começar.
@@ -10529,7 +10687,7 @@ ${novo ? `<div class="chao" style="left:120px;top:950px;width:700px;height:90px"
     },
     pacotes: () => `${fundo("guilda")}<h1 style="left:0;right:0;top:60px;text-align:center">Escolha seu pagamento</h1>${run.offer.map((p2, i) => `<div class="pac" style="left:${70 + i * 610}px"><div class="env"></div><div class="leq">${p2.cards.map((id, j) => {
       const onde = `left:${j * 178 + 12}px;top:${j === 1 ? 112 : 134}px;transform:rotate(${(j - 1) * 4}deg)`;
-      return p2.fechado ? `<div class="mc lacrada" style="${onde}"><div class="carta guilda"><div class="costas">${us("cadeado")}</div></div></div>` : mini(id, 0.6, `data-j="${j}"`).replace('style="', `style="${onde};`);
+      return p2.fechado ? `<div class="mc lacrada" style="${onde}"><div class="carta guilda">${costas() || `<div class="costas">${us("cadeado")}</div>`}</div></div>` : mini(id, 0.6, `data-j="${j}"`).replace('style="', `style="${onde};`);
     }).join("")}</div>${p2.freela ? `<div class="freela">Freela: ${CLASSES[p2.freela].name}</div>` : ""}<div class="plaq">${CLASSES[p2.freela || run.cls].archetypes[p2.arch]}</div><button class="btn" data-a="leva" data-v="${i}">Levar este</button></div>`).join("")}<button class="btn sec men" data-a="recusa" style="left:960px;top:930px;translate:-50% 0;white-space:nowrap">${run.deck.length > MIN_DECK ? "Recusar e remover 1 carta do baralho" : "Recusar os três"}</button>`,
     passiva: () => `${fundo("guilda")}<h1 style="left:0;right:0;top:60px;text-align:center">${run.offer.some((k) => PASSIVES[k].boss) ? "O prêmio do boss" : "Escolha uma passiva"}</h1><p style="left:0;right:0;top:142px;text-align:center">${run.offer.some((k) => PASSIVES[k].boss) ? "Escolha uma. " : ""}Vale até o fim da run.</p>${run.offer.map((k, i) => `<button class="rel ${PASSIVES[k].boss ? "boss" : ""}" data-a="pass" data-v="${i}" style="left:${745 + (i - (run.offer.length - 1) / 2) * 540}px"><div class="obj">${quadro2("p_" + k)}</div><b>${PASSIVES[k].name}</b><span>${PASSIVES[k].text}</span></button>`).join("")}`,
     loja: () => {
@@ -10542,7 +10700,7 @@ ${novo ? `<div class="chao" style="left:120px;top:950px;width:700px;height:90px"
 <div class="balcao"></div><div class="vende"><img src="${npc_atendente_default}" alt="Atendente da guilda" draggable="false"></div><div class="fala">${falaLoja || FALAS.oi}</div><div class="sacola">${l2.map((id) => mini(id, 0.42)).join("")}</div>
 <button class="btn" data-a="sai" style="left:645px;top:950px;translate:-50% 0;white-space:nowrap">Seguir viagem</button>${run.debug ? '<div class="barra-teste"><button class="btn sec men" data-a="outraLoja">Repor a loja</button><button class="btn sec men" data-a="testaLoja">Mudar o teste</button><button class="btn sec men" data-a="vePassivas">Ver o que mudou</button></div>' : ""}`;
     },
-    especial: () => `${fundo("guilda")}<h1 style="left:0;right:0;top:60px;text-align:center">Escolha uma carta especial</h1><div class="especiais">${run.offer.map((id, i) => `<div>${mini(id, 1.2, `data-a="especial" data-v="${i}"`)}<span class="motivo">${CARDS[id].descoberta ? "<b>Descoberta</b>" : ""}${motivo(run, id)?.texto || "Fora do seu plano. Às vezes, é o que falta."}</span></div>`).join("")}</div><button class="btn sec men" data-a="baralho" style="left:960px;top:950px;translate:-50% 0">Ver baralho</button>`
+    especial: () => `${fundo("guilda")}<h1 style="left:0;right:0;top:60px;text-align:center">Escolha uma carta especial</h1><div class="especiais">${run.offer.map((id, i) => `<div>${mini(id, 1.2, `data-a="especial" data-v="${i}"`)}<span class="motivo">${motivo(run, id)?.texto || "Fora do seu plano. Às vezes, é o que falta."}</span></div>`).join("")}</div><button class="btn sec men" data-a="baralho" style="left:960px;top:950px;translate:-50% 0">Ver baralho</button>`
   };
   var FALAS = { oi: "Bem-vindo à loja da Guilda. Tudo tem preço, menos a minha paciência.", escuro: "Não tem devolução. Está na placa. Atrás da placa.", remover: "Deixa comigo. Essa carta nunca existiu.", marmita: "Come tudo. O último herói deixou a salada, e deu no que deu.", vitrine: "Boa escolha! Digo isso para todo mundo, mas hoje é verdade.", xerox: "Saiu quentinha. Qual era a original mesmo?", passiva: "Troca feita. Assina aqui, aqui e no rodapé.", especial: "Você não comprou isso aqui. E eu estava no almoço." };
   var falaLoja = "";
@@ -10647,13 +10805,13 @@ ${novo ? `<div class="chao" style="left:120px;top:950px;width:700px;height:90px"
   }
   var invocadas = (id) => ({ ratos: ["rato_ficha", "ratazana_real"], slime: ["gosma_ficha", "gosmicula"], goblins: ["caixa", "goblin_ficha"], bruxa: ["lama", "sapo_ficha"], troll: ["pedrinha"], mimico: ["bau_ficha", "espada_ficha"], disco: ["homenzinho_ficha"], silverpawn: ["fa_ficha"], medusa: ["atena"], flautista: ["rato_fa", "ratinho", "tartaruguinha"], semcabeca: ["cavalinho", "aldeao_furioso"], paladino: ["estatua_feia"], lince: ["espada_madeira", "espada_montanha"], cobra: ["barril", "guarda_plantao", "reforco", "soldado48"], contrario: ["valdir"], blabla: ["missao_prin"], provisorio: ["soldado48"] }[id] || []).filter((c) => CARDS[c] && !ENEMIES[id].deck[c]);
   var livro = { aba: "cacador", sub: 0, ini: 0 };
-  var semFicha = (l2) => l2.sort((x, y) => !!CARDS[x].token - !!CARDS[y].token || CARDS[x].cost - CARDS[y].cost || CARDS[x].name.localeCompare(CARDS[y].name));
+  var semFicha = (l2) => l2.sort((x, y) => !!CARDS[x].descoberta - !!CARDS[y].descoberta || !!CARDS[x].token - !!CARDS[y].token || CARDS[x].cost - CARDS[y].cost || CARDS[x].name.localeCompare(CARDS[y].name));
   function gruposDe(aba3) {
     if (aba3 === "inimigas") return Array.from({ length: LAST_ROUND }, (_, i) => ["Rodada " + (i + 1), Object.keys(ENEMIES).filter((id) => ENEMIES[id].round === i + 1)]);
     const todas4 = Object.keys(CARDS);
     if (aba3 === "neutras") return [["Neutras", semFicha([...todas4.filter((id) => CARDS[id].arch === "neutra"), "quebragalho"])]];
     const C = CLASSES[aba3], fichas2 = FICHAS[aba3], tudo2 = TESTE || liberado(aba3);
-    return [["Iniciais", semFicha([...new Set(C.deck)])], ...tudo2 ? [[C.novo.name, semFicha([...new Set(C.novo.deck)])]] : [], ...Object.entries(C.archetypes).filter(([k]) => tudo2 || k !== C.novo.arch).map(([k, n]) => [n, semFicha(todas4.filter((id) => CARDS[id].arch === k && !C.deck.includes(id) && !CARDS[id].token))]), ["Especiais ★", semFicha(todas4.filter((id) => CARDS[id].special === aba3 && !CARDS[id].descoberta))], ["Descobertas ★", semFicha(todas4.filter((id) => CARDS[id].special === aba3 && CARDS[id].descoberta))], ["Fichas", fichas2.filter((id) => tudo2 || !CARDS[id].novo)]];
+    return [["Iniciais", semFicha([...new Set(C.deck)])], ...tudo2 ? [[C.novo.name, semFicha([...new Set(C.novo.deck)])]] : [], ...Object.entries(C.archetypes).filter(([k]) => tudo2 || k !== C.novo.arch).map(([k, n]) => [n, semFicha(todas4.filter((id) => CARDS[id].arch === k && !C.deck.includes(id) && !CARDS[id].token))]), ["Especiais ★", semFicha(todas4.filter((id) => CARDS[id].special === aba3))], ["Fichas", fichas2.filter((id) => tudo2 || !CARDS[id].novo)]];
   }
   var sai = 0;
   var testadas = (k) => {
@@ -10750,6 +10908,10 @@ ${novo ? `<div class="chao" style="left:120px;top:950px;width:700px;height:90px"
       abre2(...telaClasses(cls));
     },
     dia: () => vai("dia"),
+    vebaralhodia() {
+      const s = servicoDoDia(hoje());
+      abre2("Cartas iniciais de hoje", `${CLASSES[s.cls].name}. Hoje, todo mundo começa com estas ${s.deck.length}.`, `<div class="grade dodia">${s.deck.map((id) => mini(id, 0.62)).join("")}</div>`);
+    },
     comecadia() {
       run = runDoDia(hoje());
       salva();
@@ -10971,8 +11133,8 @@ ${novo ? `<div class="chao" style="left:120px;top:950px;width:700px;height:90px"
     livro() {
       const bt = (a, v2, t, on) => `<button class="btn men ${on ? "" : "sec"}" data-a="${a}" data-v="${v2}" aria-pressed="${on}">${t}</button>`, abas = [...Object.keys(CLASSES).map((k) => [k, CLASSES[k].name]), ["neutras", "Neutras"], ...TESTE ? [["inimigas", "Inimigas (teste)"]] : []];
       const G = gruposDe(livro.aba), [, lista] = G[livro.sub], mau = livro.aba === "inimigas", id = mau && lista[livro.ini], E = mau && ENEMIES[id], cartas = mau ? semFicha([...Object.keys(E.deck), ...invocadas(id)]) : lista, s = cartas.length > 12 ? 0.46 : cartas.length > 8 ? 0.56 : 0.6;
-      const sub = mau ? `${E.hp} de vida, ${Object.values(E.deck).reduce((a, n) => a + n, 0)} cartas. ${(E.passives || (E.passive ? [E.passive] : [])).map((p2) => `<b>${PASSIVES[p2].name}:</b> ${PASSIVES[p2].text}`).join(" ")}` : cartas.some((c) => CARDS[c].descoberta) ? "Cumpra a condição para a carta poder sair nas suas especiais. A oferta olha o seu baralho e as suas passivas." : "Toque em uma carta para ver de perto.";
-      abre2("Compêndio", "", `<div class="livro"><div>${abas.map(([k, n]) => bt("laba", k, n, k === livro.aba)).join("")}</div>${G.length > 1 ? `<div>${G.map(([n], i) => bt("lsub", i, n, i === livro.sub)).join("")}</div>` : ""}${mau ? `<div>${lista.map((k, i) => bt("lini", i, ENEMIES[k].name, i === livro.ini)).join("")}</div>` : ""}</div><p class="${mau ? "miudo" : ""}">${sub}</p><div class="grade livreto">${cartas.map((c) => CARDS[c].descoberta ? celaDescoberta(c, mini(c, 0.6)) : mini(c, s, "", mau ? E.deck[c] : 0)).join("")}</div>`);
+      const sub = mau ? `${E.hp} de vida, ${Object.values(E.deck).reduce((a, n) => a + n, 0)} cartas. ${(E.passives || (E.passive ? [E.passive] : [])).map((p2) => `<b>${PASSIVES[p2].name}:</b> ${PASSIVES[p2].text}`).join(" ")}` : cartas.some(descobertaPresa) ? "Cumpra a condição da carta trancada, e ela passa a poder sair nas suas próximas recompensas." : "Toque em uma carta para ver de perto.";
+      abre2("Compêndio", "", `<div class="livro"><div>${abas.map(([k, n]) => bt("laba", k, n, k === livro.aba)).join("")}</div>${G.length > 1 ? `<div>${G.map(([n], i) => bt("lsub", i, n, i === livro.sub)).join("")}</div>` : ""}${mau ? `<div>${lista.map((k, i) => bt("lini", i, ENEMIES[k].name, i === livro.ini)).join("")}</div>` : ""}</div><p class="${mau ? "miudo" : ""}">${sub}</p><div class="grade livreto">${cartas.map((c) => CARDS[c].descoberta ? celaDescoberta(c, mini(c, s)) : mini(c, s, "", mau ? E.deck[c] : 0)).join("")}</div>`);
     },
     laba(v2) {
       Object.assign(livro, { aba: v2, sub: 0, ini: 0 });
@@ -11132,5 +11294,6 @@ ${novo ? `<div class="chao" style="left:120px;top:950px;width:700px;height:90px"
   }, true);
   addEventListener("resize", ajusta2);
   ajusta2();
+  vesteCartas();
   pinta("menu");
 })();

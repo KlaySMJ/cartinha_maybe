@@ -43,7 +43,7 @@ export function encerra(run) {
 const MEDALHA = '<svg viewBox="0 0 100 100"><path class="o" fill="#d93a6a" d="M30 6h40l-8 36H38z"/><path fill="#8f2247" d="M50 6h20l-8 36H50z"/><circle class="o" cx="50" cy="62" r="30" fill="#f4be3f"/><circle cx="50" cy="62" r="20" fill="none" stroke="#b57a26" stroke-width="4"/><path fill="#fff3c0" stroke="#b57a26" stroke-width="3" stroke-linejoin="round" d="M50 46l5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1z"/></svg>';
 // Conquista, carta de Descoberta ou poder alternativo: o que o aviso diz. Há conquistas com o mesmo id de uma carta comum (barril, fenix).
 function anuncio(id) {
-  if (CARDS[id]?.descoberta) return { tipo: 'Descoberta', nome: CARDS[id].name, extra: `Pode sair nas cartas especiais de ${CLASSES[CARDS[id].special].name}` };
+  if (CARDS[id]?.descoberta) { const d = CARDS[id], C = CLASSES[d.descoberta]; return { tipo: 'Descoberta', nome: d.name, extra: !C ? 'Já pode sair nos pacotes de qualquer classe' : `Já pode sair em ${d.special ? 'Especiais' : C.archetypes[d.arch]}, de ${C.name}` }; }
   if (id.startsWith('poder:')) { const k = id.slice(6), C = Object.values(CLASSES).find(x => x.poderes[k]); return { tipo: 'Poder heroico novo', nome: C.poderes[k].name, extra: `Escolha na tela de baralho de ${C.name}` }; }
   const c = CONQUISTAS[id]; return { tipo: 'Conquista', nome: c.nome, extra: c.premio ? `${TIPOS[c.premio.tipo]}: ${c.premio.nome}` : `Grau ${c.grau} de ${c.de}` };
 }
@@ -60,12 +60,17 @@ async function proximo() {
 /* ---------- prêmios em uso ---------- */
 export const emUso = tipo => { const id = ficha.uso[tipo]; return id && tem(id) && CONQUISTAS[id]?.premio?.tipo === tipo ? CONQUISTAS[id].premio : null; };
 const desenho = (p, x, y, k) => `<g transform="translate(${x} ${y}) scale(${k})" fill="none" stroke="#1a1020" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${p.d}"/></g>`;
+// Costas de uma carta com o verso escolhido, em 300x450. Vazio sem verso em uso.
+const frente = v => `<rect x="3" y="3" width="294" height="444" rx="22" fill="${v.cor[1]}" stroke="#1a1020" stroke-width="6"/><rect x="24" y="24" width="252" height="402" rx="13" fill="none" stroke="${v.cor[0]}" stroke-width="9"/>${[[62, 62], [238, 62], [62, 388], [238, 388]].map(([x, y]) => `<path d="M${x} ${y - 15}l15 15-15 15-15-15z" fill="${v.cor[0]}"/>`).join('')}<circle cx="150" cy="225" r="88" fill="${v.cor[0]}" stroke="#1a1020" stroke-width="6"/>${desenho({ d: v.d }, 84, 159, 5.5)}`;
+export const costas = () => { const v = emUso('verso'); return v ? `<svg class="dorso" viewBox="0 0 300 450" preserveAspectRatio="none" aria-hidden="true">${frente(v)}</svg>` : ''; };
+// Moldura das cartas de criatura do jogador, em qualquer tela.
+export function vesteCartas() { const m = emUso('moldura'), S = $('#stage'); S.classList.toggle('moldurada', !!m); S.style.setProperty('--mol', m ? m.cor[0] : ''); }
 // Pinta a mesa com o que o jogador escolheu. Sem escolha, tudo volta ao original.
 export function vestePremios(nome) {
   const v = emUso('verso'), m = emUso('moldura'), s = emUso('sineta'), t = emUso('titulo'), P = $('#eu .plaq'), D = $('#deck svg'), S = $('#sineta');
   P.innerHTML = `${t ? `<small>${t.nome}</small>` : ''}${nome}`; P.style.background = m ? m.cor[0] : ''; P.style.color = m ? m.cor[1] : '';
-  D.querySelector('.verso')?.remove(); D.classList.toggle('vestido', !!v);
-  if (v) { D.style.setProperty('--v1', v.cor[0]); D.style.setProperty('--v2', v.cor[1]); D.children[1].insertAdjacentHTML('afterend', `<g class="verso">${desenho(v, 66, 30, 1.15)}</g>`); }
+  D.querySelector('.verso')?.remove(); D.classList.toggle('vestido', !!v); vesteCartas();
+  if (v) D.insertAdjacentHTML('beforeend', `<g class="verso">${[[40, 2, 7], [31, 1, -3], [24, 0, 1]].map(([x, y, g]) => `<g transform="translate(${x} ${y}) rotate(${g} 50 78) scale(.35)">${frente(v)}</g>`).join('')}</g>`);
   S.classList.toggle('vestida', !!s); if (s) ['--s1', '--s2', '--s3'].forEach((k, i) => S.style.setProperty(k, s.cor[i]));
 }
 // Som da sineta escolhida.
@@ -78,7 +83,7 @@ export const amostra = p => ({
 }[p.tipo]());
 
 /* ---------- tela ---------- */
-const COR = { combate: '#e8503a', numeros: '#3fb6c9', carreira: '#c98a2c', progresso: '#4fb286', colecao: '#5b7fe0', dificil: '#4b3a78', secreta: '#1a1020', graca: '#ee7a9b', classe: '#e0a63a' };
+const COR = { combate: '#e8503a', numeros: '#3fb6c9', carreira: '#c98a2c', progresso: '#4fb286', colecao: '#5b7fe0', dificil: '#4b3a78', secreta: '#1a1020', classe: '#e0a63a' };
 // Conquista progressiva: um cartão por grupo, no primeiro patamar que falta. O prêmio é o do último.
 const ultimo = id => { const c = CONQUISTAS[id]; return c.grupo ? c.grupo + c.de : id; };
 const cartoes = k => { const l = ids.filter(id => CONQUISTAS[id].cat === k); return l.filter(id => { const c = CONQUISTAS[id]; return !c.grupo || (feito(id) ? c.grau === c.de : c.grau === 1 || feito(c.grupo + (c.grau - 1))); }); };
@@ -98,4 +103,4 @@ export const trocaAba = k => { aba = k; };
 export const mostraTudo = () => { tudo = !tudo; };
 // Usar de novo o prêmio que já está em uso tira ele.
 export const temPremio = tem;
-export function usaPremio(id) { const t = CONQUISTAS[id].premio.tipo; if (!tem(id)) return; if (ficha.uso[t] === id) delete ficha.uso[t]; else ficha.uso[t] = id; salvaFicha(ficha); }
+export function usaPremio(id) { const t = CONQUISTAS[id].premio.tipo; if (!tem(id)) return; if (ficha.uso[t] === id) delete ficha.uso[t]; else ficha.uso[t] = id; salvaFicha(ficha); vesteCartas(); }

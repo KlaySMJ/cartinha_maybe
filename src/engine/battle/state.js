@@ -25,8 +25,8 @@ function makeSide(b, id, name, baseHp, ids, passives) {
 // Vida do chefe com as características do contrato. A tela de missão mostra este número.
 export const vidaDoChefe = (id, caracteristicas = []) => ENEMIES[id].hp + (caracteristicas.includes('vida') ? 3 : 0) + (caracteristicas.includes('final') && ENEMIES[id].round === LAST_ROUND ? 10 : 0);
 
-export function createBattle({ deck, enemyId, passives = [], cls = 'cacador', seed = 1, bonusHp = 0, novas = false, poder = null, caracteristicas = [], record = false }) {
-  const b = { rng: seed | 0, nextUid: 1, entered: 0, phase: 'mulligan', active: 'player', winner: null, endReason: '', enemyId, cls, novas, poder, escolha: null, regras: caracteristicas, record, events: [], sides: {} };
+export function createBattle({ deck, enemyId, passives = [], cls = 'cacador', seed = 1, bonusHp = 0, novas = false, descobertas = [], poder = null, caracteristicas = [], record = false }) {
+  const b = { rng: seed | 0, nextUid: 1, entered: 0, phase: 'mulligan', active: 'player', winner: null, endReason: '', enemyId, cls, novas, descobertas, poder, escolha: null, regras: caracteristicas, record, events: [], sides: {} };
   const e = ENEMIES[enemyId], regra = k => caracteristicas.includes(k); // Características da Guilda, em data/contratos.js
   const enemyDeck = Object.entries(e.deck).flatMap(([id, n]) => Array(n).fill(id));
   b.sides.player = makeSide(b, 'player', 'Você', playerHp(e.round) + bonusHp - (regra('fragil') ? 2 : 0), deck, [CLASSES[cls].passive, ...passives]);

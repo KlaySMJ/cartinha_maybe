@@ -22,7 +22,7 @@ function setup(cls, { hand = [], mine = [], foes = [], passives = [], weapon, de
 
 test('quarto grupo: 6 cartas por classe, com desenho e texto, e os pacotes sorteiam 3 dos 4 grupos', () => {
   for (const [cls, a] of [['shinobi', 'arremesso'], ['cacador', 'equipados'], ['hacker', 'nuvem']]) {
-    const ids = Object.keys(CARDS).filter(id => CARDS[id].arch === a && !CARDS[id].novo); assert.equal(ids.length, 6);
+    const ids = Object.keys(CARDS).filter(id => CARDS[id].arch === a && !CARDS[id].novo && !CARDS[id].descoberta); assert.equal(ids.length, 6);
     for (const id of ids) { assert.ok(drawn().includes(id), id); assert.ok(CARDS[id].text && CARDS[id].fine, id); }
     const vistos = new Set(); for (let s = 1; s < 60; s++) { const o = makePacks(newRun(s, cls)); assert.equal(new Set(o.map(x => x.arch)).size, 3); o.forEach(x => vistos.add(x.arch)); }
     assert.deepEqual([...vistos].sort(), Object.keys(CLASSES[cls].archetypes).filter(x => x !== CLASSES[cls].novo.arch).sort());

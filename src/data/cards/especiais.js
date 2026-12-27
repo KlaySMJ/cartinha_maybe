@@ -1,4 +1,4 @@
-// Cartas especiais comuns (as que o jogador libera estão em descobertas.js): uma entre três após as rodadas de SPECIAL_ROUNDS. Não aparecem nos pacotes.
+// Cartas especiais: uma entre três após as rodadas de SPECIAL_ROUNDS. Não aparecem nos pacotes.
 import { arma, campo, criatura, equipamento, magia } from './helpers.js';
 
 const da = (cls, cards) => Object.fromEntries(Object.entries(cards).map(([id, c]) => [id, { ...c, special: cls }]));

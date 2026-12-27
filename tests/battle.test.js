@@ -186,7 +186,7 @@ test('cartas nunca se perdem nem se duplicam durante lutas completas', () => {
 });
 
 test('neutras: dez no total, cada uma com desenho, e as novas fazem o que dizem', async () => {
-  const { drawn } = await import('../src/ui/art/index.js'), ids = Object.keys(CARDS).filter(id => CARDS[id].arch === 'neutra');
+  const { drawn } = await import('../src/ui/art/index.js'), ids = Object.keys(CARDS).filter(id => CARDS[id].arch === 'neutra' && !CARDS[id].descoberta);
   assert.equal(ids.length, 10); for (const id of ids) assert.ok(drawn().includes(id), id);
   const luta = (id, foes = 0) => {
     const b = B.createBattle({ cls: 'cacador', deck: Array(20).fill('cavaleiro'), enemyId: 'troll', passives: [], seed: 3, record: true }), p = b.sides.player, e = b.sides.enemy;

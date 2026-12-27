@@ -108,8 +108,8 @@ Simulador rápido, runs completas (200 por linha; 150 nas de baixo; margem de un
 |---|---|---|---|
 | Antes, baralho original (150) | 30% | 51% | 9% |
 | Agora, baralho original | 38% | 59% | 6% |
-| Com as descobertas liberadas | 29% | 55% | 8% |
-| Segundo baralho, com descobertas | 38% | 37% | 47% |
+| Com as descobertas liberadas, já como cartas comuns dos pacotes (150) | 32% | 49% | 9% |
+| Segundo baralho, com descobertas ainda como especiais | 38% | 37% | 47% |
 | Primeiro poder alternativo | Entrevista 36% | Troca de Mão 42% | Desfazer 34% |
 | Segundo poder alternativo | Promoção 37% | Tempero 46% | Botnet 7% |
 
