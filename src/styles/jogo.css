@@ -401,3 +401,13 @@ svg .f{stroke:var(--ink);stroke-width:3;stroke-linejoin:round;stroke-linecap:rou
 .premiado .am{flex:none;display:block;height:34px;font-style:normal}.premiado .am svg{height:100%}.premiado .am.mol{height:auto;padding:1px 4px 3px;border:3px solid var(--ink);border-radius:7px;font:800 13px/1.2 Gra}
 /* Conquistas progressivas */
 .cq.meia{background:#4d3f60;box-shadow:inset 12px 0 0 var(--cor)}.cq.meia em{color:#e6d9f2}.cq .med{position:relative}.pinos{position:absolute;left:0;right:0;bottom:-12px;display:flex;justify-content:center;gap:5px}.pinos i{width:17px;height:17px;border-radius:50%;background:#77708f;border:3px solid var(--ink)}.pinos .on{background:var(--manila)}.cqs{max-height:660px;overflow-y:auto;touch-action:pan-y;padding-right:10px;scrollbar-color:var(--latao) #3b2f4a}
+
+/* Celular (classe cel, posta por ajusta): a carta dá mais espaço ao texto e menos ao desenho, e a carta em foco cresce. As letras das telas crescem por --t. */
+.cel .carta .jan{height:146px}.cel .carta .tipo{top:188px;font-size:19px}
+.cel .carta .texto{top:202px;bottom:20px;padding:18px 6px 4px;font-size:32px;line-height:1.1}.cel .criatura .texto,.cel .arma .texto{padding-bottom:26px}
+.cel .carta .texto.med{font-size:26px}.cel .carta .texto.mini{font-size:24.5px}
+.cel .carta .nome{font-size:25px;left:62px;right:10px}.cel .carta .nome.longo{font-size:21.5px}
+.cel #foco{width:450px;height:675px;top:60px}.cel #foco .carta{transform:scale(1.5)}
+.cel #tela .deck b{font-size:34px}.cel #tela .deck span{font-size:25px;line-height:1.15}
+.cel .info{font-size:28px;line-height:1.22}.cel .contrato{top:930px}.cel .contrato .diz{font-size:24px;line-height:1.12}.cel .contrato .diz b{font-size:29px}
+.cel .pedido{top:172px;padding-top:52px}.cel #tela .pedido h1{font-size:80px}.cel .pedido .car{margin-top:16px;font-size:35px}.cel .acoes{margin-top:28px}.cel .hab{margin-top:26px;padding-top:26px}
