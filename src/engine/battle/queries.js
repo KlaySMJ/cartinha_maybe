@@ -1,4 +1,5 @@
 // Perguntas sobre o estado. Nada aqui altera a luta.
+import { t } from '../../idiomas/index.js';
 import { CARDS } from '../../data/cards/index.js';
 import { poderDe } from '../../data/classes/index.js';
 import { PASSIVES } from '../../data/passives/index.js';
@@ -76,26 +77,26 @@ export function validTargets(b, s, spec, d) {
 // Devolve '' se a carta pode ser jogada, ou o motivo de não poder.
 export function whyNotPlay(b, s, uid) {
   const side = b.sides[s], card = side.hand.find(c => c.uid === uid);
-  if (b.phase !== 'main' || b.winner || b.active !== s) return 'Não é a sua vez.';
-  if (b.escolha) return 'Escolha uma carta primeiro.';
-  if (!card) return 'A carta não está na mão.';
+  if (b.phase !== 'main' || b.winner || b.active !== s) return t('Não é a sua vez.');
+  if (b.escolha) return t('Escolha uma carta primeiro.');
+  if (!card) return t('A carta não está na mão.');
   const d = def(card);
-  if (d.type === 'arma' && side.weapon && def(side.weapon).forever) return 'Javali não segura arma.';
-  if (getCost(b, s, card) > side.mana) return 'Mana insuficiente.';
+  if (d.type === 'arma' && side.weapon && def(side.weapon).forever) return t('Javali não segura arma.');
+  if (getCost(b, s, card) > side.mana) return t('Mana insuficiente.');
   if (d.type === 'criatura') {
-    if (d.tribute && side.board.length < d.tribute) return `Precisa de ${d.tribute} criatura${d.tribute > 1 ? 's' : ''} sua${d.tribute > 1 ? 's' : ''} para o tributo.`;
-    if (!d.tribute && side.board.length >= SLOTS) return 'Sua mesa está cheia.';
+    if (d.tribute && side.board.length < d.tribute) return t('Precisa de {0} {0|criatura sua|criaturas suas} para o tributo.', d.tribute);
+    if (!d.tribute && side.board.length >= SLOTS) return t('Sua mesa está cheia.');
   } else {
-    for (const spec of d.target || []) if (!validTargets(b, s, spec, d).length) return LIMITE[spec] ? `Precisa de uma criatura inimiga com até ${LIMITE[spec]} de vida.` : spec === 'envenenada' ? 'Precisa de uma criatura inimiga com Veneno.' : spec === 'aliada' ? 'Precisa de uma criatura sua em campo.' : 'Precisa de uma criatura inimiga em campo.';
-    if (d.needsSpace && side.board.length >= SLOTS) return 'Sua mesa está cheia.';
-    if (d.needsSmoke && !side.smoke) return 'Você não tem Fumaça.';
-    if (d.needsFoeCreature && !b.sides[other(s)].board.length) return 'Precisa de uma criatura inimiga em campo.';
-    if (d.needsFoeHand && !b.sides[other(s)].hand.length) return 'O inimigo está sem cartas na mão.';
-    if (d.needsDeck && !side.deck.some(c => c.id === d.needsDeck)) return `Não há ${def({ id: d.needsDeck }).name} no seu baralho.`;
-    if (d.needsScripts && !side.scripts) return 'Você ainda não jogou um Script Pronto nesta luta.';
-    if (d.needsFallen && !side.fallenIds.length) return 'Nenhuma criatura sua morreu ainda.';
-    if (d.needsCaught && !side.caught) return 'Você ainda não capturou ninguém nesta luta.';
-    if (d.needsDead && !side.lastDead) return 'Nenhuma criatura morreu ainda.';
+    for (const spec of d.target || []) if (!validTargets(b, s, spec, d).length) return LIMITE[spec] ? t('Precisa de uma criatura inimiga com até {0} de vida.', LIMITE[spec]) : spec === 'envenenada' ? t('Precisa de uma criatura inimiga com Veneno.') : spec === 'aliada' ? t('Precisa de uma criatura sua em campo.') : t('Precisa de uma criatura inimiga em campo.');
+    if (d.needsSpace && side.board.length >= SLOTS) return t('Sua mesa está cheia.');
+    if (d.needsSmoke && !side.smoke) return t('Você não tem Fumaça.');
+    if (d.needsFoeCreature && !b.sides[other(s)].board.length) return t('Precisa de uma criatura inimiga em campo.');
+    if (d.needsFoeHand && !b.sides[other(s)].hand.length) return t('O inimigo está sem cartas na mão.');
+    if (d.needsDeck && !side.deck.some(c => c.id === d.needsDeck)) return t('Não há {0} no seu baralho.', def({ id: d.needsDeck }).name);
+    if (d.needsScripts && !side.scripts) return t('Você ainda não jogou um Script Pronto nesta luta.');
+    if (d.needsFallen && !side.fallenIds.length) return t('Nenhuma criatura sua morreu ainda.');
+    if (d.needsCaught && !side.caught) return t('Você ainda não capturou ninguém nesta luta.');
+    if (d.needsDead && !side.lastDead) return t('Nenhuma criatura morreu ainda.');
   }
   return '';
 }
@@ -116,9 +117,9 @@ export function attackTargets(b, c) {
 }
 export function whyNotPower(b) {
   const p = b.sides.player, pw = poderDe(b.cls, b.poder);
-  if (b.active !== 'player' || b.winner || b.phase !== 'main') return 'Não é a sua vez.';
-  if (b.escolha) return 'Escolha uma carta primeiro.';
-  if (p.power.progress < pw.req) return `Falta cumprir o requisito: ${p.power.progress}/${pw.req}.`;
-  if (p.power.cooldown > 0) return `Em recarga: ${p.power.cooldown} turno(s).`;
+  if (b.active !== 'player' || b.winner || b.phase !== 'main') return t('Não é a sua vez.');
+  if (b.escolha) return t('Escolha uma carta primeiro.');
+  if (p.power.progress < pw.req) return t('Falta cumprir o requisito: {0}/{1}.', p.power.progress, pw.req);
+  if (p.power.cooldown > 0) return t('Em recarga: {0} {0|turno|turnos}.', p.power.cooldown);
   return pw.whyNot?.(ctx(b, 'player')) || '';
 }

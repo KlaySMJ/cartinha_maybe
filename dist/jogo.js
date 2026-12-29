@@ -278,12 +278,12 @@
   var novosCacador = {
     ...iniciais("cacador", {
       minhoca: criatura("Minhoca Corajosa", "🪱", 1, 1, 1, { text: "Ao morrer: cause 1 de dano a uma criatura inimiga aleatória.", fine: "Aceitou ser isca. Pediu adicional de periculosidade.", onDeath: (g2) => {
-        const t = g2.randomFoeCreature();
-        if (t !== void 0) g2.damage(t, 1);
+        const t2 = g2.randomFoeCreature();
+        if (t2 !== void 0) g2.damage(t2, 1);
       } }),
       perdigueiro: criatura("Perdigueiro Resfriado", "🐕", 2, 2, 1, { text: "Ao entrar: cause 1 de dano a uma criatura inimiga aleatória.", fine: "Perdeu o faro na terça. Desde então, vai no chute.", onEnter: (g2) => {
-        const t = g2.randomFoeCreature();
-        if (t !== void 0) g2.damage(t, 1);
+        const t2 = g2.randomFoeCreature();
+        if (t2 !== void 0) g2.damage(t2, 1);
       } }),
       rede_borboleta: magia("Rede de Borboleta", "🥅", 2, "Capture uma criatura inimiga com até 2 de vida.", { target: ["captura2"], fine: "Já pegou borboleta, goblin e um vizinho.", play: (g2) => g2.capture(g2.targets[0]) }),
       pescador: criatura("Pescador Mentiroso", "🎣", 2, 1, 2, { text: "Ao entrar: a próxima criatura que você jogar recebe +1/+1.", fine: "Era desse tamanho! Não, desse. Agora está maior.", onEnter: (g2) => g2.buffNext(1, 1) }),
@@ -333,10 +333,10 @@
   }, ...extra });
   var novosShinobi = {
     ...iniciais("shinobi", {
-      baiacu: criatura("Baiacu Mal Cortado", "🐡", 1, 2, 2, { text: "Oferenda: +1 de ataque na arma e Veneno 2 em uma criatura inimiga aleatória.", fine: "O curso de corte era de três anos. Ele fez três horas.", offer: { text: "+1 de ataque na arma e Veneno 2 em uma criatura inimiga", use: (g2) => {
+      baiacu: criatura("Baiacu Mal Cortado", "🐡", 1, 2, 2, { text: "Oferenda: +1 de ataque na arma e Veneno 2 em uma criatura inimiga aleatória.", fine: "O curso de corte era de três anos. Ele fez três horas.", offer: { completo: true, text: "+1 de ataque na arma e Veneno 2 em uma criatura inimiga", use: (g2) => {
         g2.improve({ atk: 1 });
-        const t = g2.randomFoeCreature();
-        if (t !== void 0) g2.poison(t, 2);
+        const t2 = g2.randomFoeCreature();
+        if (t2 !== void 0) g2.poison(t2, 2);
       } } }),
       garcom: criatura("Garçom de Esteira", "🍣", 2, 2, 4, { text: "Ao entrar: Veneno 1 em todas as criaturas inimigas. Oferenda: sua arma recebe +2 de ataque.", fine: "O prato passou três vezes. Na quarta, ele andou sozinho.", onEnter: (g2) => g2.poisonAll(1), offer: { text: "+2 de ataque", use: (g2) => g2.improve({ atk: 2 }) } }),
       sushiman: criatura("Sushiman de Plantão", "🧑‍🍳", 3, 3, 5, { weaponBonus: 1, text: "Em campo: sua arma tem +1 de ataque. Quando uma criatura inimiga com Veneno morre, sua arma recebe +1 de ataque.", fine: "Diz que o segredo é o arroz. O segredo é não perguntar.", onFoeDeath: (g2, c) => {
@@ -366,8 +366,8 @@
       } }),
       vigilancia: criatura("Fiscal da Vigilância", "🕵️", 5, 3, 4, { arch: "veneno", text: "Ao entrar: cada criatura inimiga sofre agora o dano do próprio Veneno, que não diminui.", fine: "Abriu a geladeira. Fechou. Abriu de novo. Chorou.", onEnter: (g2) => g2.burstPoison() }),
       esteira_sushi: campo("Esteira de Sushi", "🎡", 2, "Por 3 turnos: no início do seu turno, Veneno 2 em uma criatura inimiga aleatória.", { arch: "veneno", turns: 3, fine: "O salmão amarelo é da primeira volta. Do ano passado.", onStart: (g2) => {
-        const t = g2.randomFoeCreature();
-        if (t !== void 0) g2.poison(t, 2);
+        const t2 = g2.randomFoeCreature();
+        if (t2 !== void 0) g2.poison(t2, 2);
       } }),
       espada_marinada: arma("Espada Marinada", "🗡️", 4, 1, 3, { arch: "veneno", text: "Ao atacar, aplique Veneno 2 em todas as criaturas inimigas.", fine: "Doze horas no molho. O dono também.", onStrike: (g2) => g2.poisonAll(2) }),
       // Golpe Único
@@ -705,8 +705,8 @@
         fine: "O prato do dia é o de ontem.",
         onFoeDeath: (g2, c) => {
           if (!c.poison && !c.poisoned) return;
-          const t = g2.randomFoeCreature();
-          if (t !== void 0) g2.poison(t, 3);
+          const t2 = g2.randomFoeCreature();
+          if (t2 !== void 0) g2.poison(t2, 3);
         },
         cond: soma("veneno", 60, "Aplique 60 de Veneno.")
       }),
@@ -971,7 +971,7 @@
     } }),
     laser: magia("Raio Laser", "🔫", 3, "Cause 2 de dano a 2 inimigos aleatórios. Cada criatura que morrer dispara mais um raio de 2 de dano.", { ai: "sempre", fine: "Piu. Piu. Às vezes, mais um piu.", play: (g2) => {
       for (let alvos = g2.sampleFoes(2); alvos.length; ) {
-        for (const t of alvos) g2.damage(t, 2);
+        for (const t2 of alvos) g2.damage(t2, 2);
         const mortos = g2.theirs().filter((c) => c.hp <= 0).length;
         g2.settle();
         alvos = Array.from({ length: mortos }, () => g2.sampleFoes(1)[0]).filter(Boolean);
@@ -1014,7 +1014,7 @@
     baixista: criatura("Ex-Baixista", "🎸", 4, 3, 3, { kw: ["Investida"], fine: "Saiu da banda. Ninguém ouviu." }),
     estrela_palco: criatura("Estrela do Palco", "🐼", 5, 4, 5, { text: "Ao entrar: ativa a Pata de Metal.", onEnter: (g2) => g2.paw(), fine: "Só faz bis se tiver bambu no camarim." }),
     luxo: magia("Luxo e Fama", "💎", 3, "Cause 1 de dano a 2 inimigos aleatórios. A próxima Pata de Metal causa +1 de dano.", { ai: "sempre", fine: "Exigiu toalhas brancas e queijo sem buraco.", play: (g2) => {
-      for (const t of g2.sampleFoes(2)) g2.damage(t, 1);
+      for (const t2 of g2.sampleFoes(2)) g2.damage(t2, 1);
       g2.side.pawBonus++;
     } }),
     moral: magia("Encher o Moral", "❤️", 3, "Restaure 5 de vida e ative a Pata de Metal.", { ai: "sempre", fine: "Elogio de mãe também conta.", play: (g2) => {
@@ -1036,13 +1036,13 @@
     gorgona: criatura("Irmã Górgona", "👩", 4, 4, 5, { fine: "Veio reclamar do barulho. Trouxe o próprio copo." }),
     ciclope: criatura("Ciclope Porteiro", "👁️", 5, 6, 6, { fine: "Confere seu nome na lista com o olho que tem." }),
     olhar: magia("Olhar Atravessado", "👀", 3, "Cause 2 de dano a um inimigo aleatório e transforme-o em pedra.", { fine: "Você falou alto. Ela virou a cabeça bem devagar.", ai: "sempre", play: (g2) => {
-      const [t] = g2.sampleFoes(1);
-      g2.damage(t, 2);
-      g2.petrify(t);
+      const [t2] = g2.sampleFoes(1);
+      g2.damage(t2, 2);
+      g2.petrify(t2);
     } }),
     minotauro_baladeiro: criatura("Minotauro Baladeiro", "🐂", 5, 5, 5, { text: "Ao entrar: destrua todas as criaturas inimigas que atacaram no turno anterior.", fine: "Lembra de todo mundo que pisou no casco dele.", onEnter: (g2) => g2.destroyMany(g2.theirs().filter((c) => c.attacked).map((c) => c.uid)) }),
     perseus: criatura("Perseus???", "🛡️", 4, 3, 3, { text: "Ao entrar: cause 2 de dano a 3 inimigos aleatórios.", fine: "Até tu?", onEnter: (g2) => {
-      for (const t of g2.sampleFoes(3)) g2.damage(t, 2);
+      for (const t2 of g2.sampleFoes(3)) g2.damage(t2, 2);
     } }),
     atena: criatura("Atena", "🦉", 0, 2, 2, { token: true, fine: "Deusa da sabedoria. Foi embora antes do karaokê." }),
     saida_francesa: magia("Saída à Francesa", "🚪", 3, "Invoque uma Atena 2/2 e transforme um inimigo aleatório em pedra.", { ai: "sempre", fine: "Foi ao banheiro. Já está em outro reino.", play: (g2) => {
@@ -1123,6 +1123,3400 @@
     } })
   };
 
+  // src/idiomas/en.js
+  var en = {
+    cartas: {
+      quebragalho: ["Stopgap", ""],
+      substituto: ["Substitute", ""],
+      rato_ficha: ["Rat", "On play: gains +1 attack for each other rat on your side."],
+      gosma_ficha: ["Droplet", ""],
+      sapo_ficha: ["Froglet", ""],
+      gosmicula: ["Slimelet", ""],
+      caixa: ["Crate", ""],
+      goblin_ficha: ["Goblin", ""],
+      aposentado: ["Retired Adventurer", "The first time this takes damage, draw 1 card."],
+      mochileira: ["Backpacker", "On play: draw 1 card."],
+      pocao: ["Generic Potion", "Restore 5 health to your hero or to a friendly creature."],
+      gemeo: ["Evil Twin", "Summon a 2/2 copy of one of your creatures, with the same abilities."],
+      estatua_viva: ["Living Statue", "On play: blocks the first damage it takes."],
+      bardo: ["One-Song Bard", "On play: your other creatures gain +1 attack this turn."],
+      isekai: ["Roadkill Hero", "On play: gains +1/+1 for each enemy creature."],
+      taverneira: ["Broom Barmaid", "On play: the enemy creature with the highest attack returns to its owner's hand."],
+      capa: ["Billowing Cape", "+1/+2."],
+      fogueira: ["Rest Campfire", "For 3 turns: at the start of your turn, restore 2 health."],
+      estagiario: ["Goblin Intern", "On death: summon a 1/1 Substitute."],
+      cavaleiro: ["Unemployed Knight", ""],
+      entregadora: ["Ghost Courier", ""],
+      capanga: ["Hasty Henchman", ""],
+      orc: ["Orc Bouncer", ""],
+      rescisao: ["Severance", "Destroy one of your creatures. Deal 3 damage to an enemy creature."],
+      adicional: ["Hazard Pay", "+1/+1. On death: deal 2 damage to a random enemy."],
+      esqueleto_t: ["Outsourced Skeleton", "On death: deal 1 damage to a random enemy."],
+      figurante: ["Movie Extra", "On play: summon a 1/1 Substitute."],
+      necromante: ["HR Necromancer", "When another of your creatures dies, gains +1 attack."],
+      mutirao: ["All Hands on Deck", "Summon two 1/1 Substitutes."],
+      seguro: ["Life Insurance", "For 3 turns: when one of your creatures dies, deal 1 damage to the enemy hero."],
+      ogro: ["Moving Day Ogre", ""],
+      minotauro: ["Personal Trainer Minotaur", "On play: destroy an enemy creature."],
+      escudeiro: ["Rent-a-Squire", "On death: the next creature you play gains +2/+2."],
+      exclusividade: ["Exclusivity Contract", "+2/+2."],
+      pico: ["Rush Hour", "One of your creatures gains +3 attack and Trample this turn."],
+      patinete: ["Scooter Goblin", ""],
+      ninja: ["Gig Ninja", ""],
+      cauboi: ["Lost Cowboy", ""],
+      cafe: ["Double Espresso", "One of your creatures gains +1 attack this turn and an extra attack."],
+      bandeirada: ["Checkered Flag", "For 3 turns: your creatures with Charge or Elusive have +1 attack."],
+      vale: ["Meal Voucher", "Destroy one of your creatures. Draw 2 cards."],
+      olheiro: ["Talent Scout", "Once per turn, when you pay a Tribute, draw 1 card."],
+      carteiro: ["Speedy Mailman", "When this deals damage to the enemy hero, draw 1 card."],
+      colecionador: ["Collector Knight", "When equipped, gains +1/+1."],
+      panela: ["Pot Helmet", "+0/+1. Blocks the first damage the creature takes."],
+      asa: ["Cardboard Wings", "+1/+1."],
+      anao: ["Flea Market Dwarf", "On play: add a Pot Helmet to your hand."],
+      emprestada: ["Borrowed Armor", "On play: equips an equipment from your deck for free."],
+      achados: ["Lost and Found", "The last equipment in your discard pile returns to your hand. Draw 1 card."],
+      kunai: ["Kunai", ""],
+      clone_ficha: ["Sample Clone", ""],
+      aprendiz: ["Clan Apprentice", "Offering: your weapon gains +2 attack."],
+      ferreira: ["Retired Blacksmith", "In play: your weapon has +1 attack. Offering: +1 attack and +1 durability."],
+      clone_malfeito: ["Botched Clone", "On play: gain 1 Smoke. Offering: your weapon gains +2 attack."],
+      sapo_burocrata: ["Bureaucrat Toad", "In play: your weapon has +1 attack. Offering: +1 attack and Trample."],
+      espada_usada: ["Secondhand Sword", ""],
+      katana: ["Family Katana", ""],
+      bomba_fumaca: ["Smoke Bomb", "Gain 1 Smoke. Your weapon gains +1 attack and +1 durability."],
+      shuriken: ["Shuriken", "Deal 3 damage to a creature."],
+      discipulo: ["Eager Disciple", "Offering: your weapon gains +2 attack and +1 durability."],
+      raposa: ["Errand Fox", "Offering: your weapon gains +1 attack."],
+      tutorial: ["Secret Technique Tutorial", "Your weapon gains +2 attack and Trample."],
+      grito: ["Shout the Move's Name", "Your weapon gains +3 attack this turn."],
+      clones_oferta: ["Clones on Sale", "Summon three 1/1 Clones."],
+      espada_longa: ["Way Too Long Sword", "Your hero takes no damage when attacking creatures with this weapon."],
+      martelo: ["Sledgehammer", ""],
+      fita: ["Duct Tape", "Your weapon gains +1 attack and +1 durability."],
+      bigorna: ["Portable Anvil", "For 3 turns: at the start of your turn, your weapon gains +1 attack."],
+      afiador: ["Traveling Sharpener", "On play: your weapon gains +1 durability."],
+      cosplay: ["Cosplay Samurai", "In play: your weapon has +2 attack."],
+      gato_sombra: ["Shadow Cat", "On play: gain 1 Smoke."],
+      assassina: ["Fully Booked Assassin", "On play: for each Smoke you have, deal 1 damage to a random enemy."],
+      sumico: ["Dramatic Exit", "Gain 1 Smoke, then spend all your Smoke. Deal 3 damage to the enemy hero for each charge."],
+      maquina_fumaca: ["Fog Machine", "For 3 turns: at the start of your turn, gain 1 Smoke."],
+      adaga: ["Discreet Dagger", ""],
+      espia: ["Rooftop Spy", "On play: spend 1 Smoke to draw 2 cards."],
+      manual: ["Instruction Manual", "Your weapon gains +1 durability. Draw 1 card."],
+      bumerangue: ["Dubious Boomerang", "Throw at a creature."],
+      acertou: ["Hit It, Win It", "Throw at a creature. If it dies, draw 2 cards."],
+      jogar_fora: ["Toss the Weapon", "Break your weapon. Deal its attack +2 as damage to an enemy creature. Excess damage hits the enemy hero."],
+      colecionadora: ["Kunai Collector", "Once per turn, when your weapon breaks, equip a 1/1 Kunai."],
+      malabarista: ["Knife Juggler", "When you make a Throw, deal 1 damage to a random enemy."],
+      caixa_kunais: ["Box of Kunais", "For 3 turns: at the start of your turn, throw a Kunai at a random enemy. It deals 1 damage and doesn't wear out your weapon."],
+      popup_ficha: ["Pop-up", ""],
+      folha_ficha: ["Crumpled Paper", ""],
+      ping: ["Ping", "Deal 3 damage to an enemy."],
+      script: ["Canned Script", "Deal 1 damage to a creature."],
+      ram: ["Download More RAM", "Draw 1 card. Add a Canned Script to your hand and shuffle 2 into your deck."],
+      sobrecarga: ["Overload", "Deal 6 damage to an enemy."],
+      firewall: ["Firewall", "For 3 turns: the first enemy creature to attack each turn takes 2 damage. If it attacks you, it deals 2 less."],
+      aspirador: ["Robot Vacuum", ""],
+      drone: ["Coffee Drone", "When you play a spell, gains +1 attack this turn."],
+      suporte: ["Tech Support", "On play: your next spell this turn costs 2 less."],
+      corrente: ["Grandma's Chain Mail", "Deal 2 damage to a creature. Draw 1 card."],
+      popup: ["Pop-up Ad", "Summon a 1/1 Pop-up."],
+      responder: ["Reply All", "Deal 2 damage to all enemy creatures."],
+      newsletter: ["Eternal Newsletter", "For 3 turns: when you play a spell, deal 1 damage to a random enemy."],
+      marketing: ["Marketing Goblin", "On play: add a Canned Script to your hand."],
+      chatbot: ["Sarcastic Chatbot", "When you play a spell, gains +1/+1."],
+      entregador: ["Runaway Drone", "When you play a spell, deal 1 damage to a random enemy."],
+      impressora: ["Possessed Printer", "When you play your first spell each turn, summon a 1/1 Crumpled Paper."],
+      servidor: ["Basement Server", "Your first spell each turn costs 1 less."],
+      atualizacao: ["Forced Update", "+1/+2."],
+      pendrive: ["USB Stick Off the Floor", "Curse: at the start of your turn, the creature takes 2 damage."],
+      sequestro: ["Data Hostage", "Curse: the creature's attack becomes 0."],
+      telaazul: ["Blue Screen", "Destroy an enemy creature."],
+      mineracao: ["Hidden Miner", "For 3 turns: at the start of your turn, deal 1 damage to all enemies."],
+      golpista: ["Scammer Prince", "On play: deal 2 damage to the enemy hero and restore 2 health."],
+      abas: ["Too Many Tabs", "Draw 2 cards."],
+      assistente: ["Voice Assistant", "When you play your second spell each turn, draw 1 card."],
+      wifi: ["Open Wi-Fi", "Both players draw 2 cards."],
+      pirata: ["Pirated Copy", "Add a copy of a random card from the enemy's hand to your hand."],
+      torrent: ["Sketchy Torrent", "Shuffle 3 Canned Scripts into your deck. Draw 1 card."],
+      sincronizar: ["Syncing 99%", "Put up to 2 Canned Scripts from your deck into your hand."],
+      sonambula: ["Sleepwalking Coder", "Your Canned Scripts deal +1 damage."],
+      nuvenzinha: ["Loaded Little Cloud", "Once per turn, when you play a Canned Script, draw 1 card."],
+      zip: ["Zip Bomb", "Deal 1 damage to a random enemy for each Canned Script you've played this battle, up to 8."],
+      dragao_dados: ["Data Dragon", "On play: gains +1/+1 for every 2 Canned Scripts you've played this battle, up to +4/+4."],
+      pombo_ficha: ["Pigeon", ""],
+      drone_ficha: ["Mini Ship", ""],
+      dragao_bolso: ["Pocket Dragon", "On play: deal 2 damage to all enemy creatures."],
+      trex: ["T. Rex on a Leash", ""],
+      fenix: ["Stubborn Phoenix", "On death: returns to your hand at the end of the turn."],
+      cavalo_troia: ["Trojan Horse", "On death: summon three 1/1 Substitutes."],
+      lich: ["Lich Collector", "Once per turn, when another of your creatures dies, draw 1 card."],
+      revoada: ["Flock", "Fill your board with 1/1 Pigeons with Elusive."],
+      espada_pedra: ["Sword in the Stone", "+4 attack."],
+      botao: ["Red Button", "Destroy all creatures, including yours."],
+      espada_fala: ["Talking Sword", "Gains +1 attack with each hit."],
+      lamina_laser: ["Laser Blade", ""],
+      tartaruga: ["Centenarian Turtle", "In play: your weapon has +1 attack."],
+      kitsune: ["Nine-Tailed Fox", "On play: gain 3 Smoke."],
+      origami: ["Origami Dragon", "On play: your weapon gains +4 attack and +1 durability."],
+      chuva: ["Shuriken Rain", "Deal 1 damage to all enemies. Your weapon gains +1 attack."],
+      lua: ["Blood Moon", "For 2 turns: your weapon doesn't lose durability."],
+      replay: ["Replay", "Your hero can attack one more time this turn."],
+      gato_teclado: ["Cat on the Keyboard", "When you play your first spell each turn, add a random spell to your hand."],
+      ia: ["Lovestruck AI", "Your common spells deal +1 damage."],
+      nave_mae: ["Mothership", "When you play a spell, summon a 1/1 Mini Ship."],
+      modo_deus: ["God Mode", "Your hero takes no damage until your next turn."],
+      satelite: ["Falling Satellite", "Deal 8 damage to an enemy and 2 to the other enemy creatures."],
+      voltar_tempo: ["Turn Back Time", "All creatures return to their owners' hands."],
+      cheat: ["Mana Cheat", "Gain 3 mana this turn. Next turn, you have 2 less mana."],
+      bola_cristal: ["Crystal Ball", "For 3 turns: at the start of your turn, draw 1 card."],
+      sindicalista: ["Union Goblin", "At the end of your turn, if 2 or more of your creatures died this turn, summon two 1/1 Substitutes."],
+      hipopotamo: ["Front Desk Hippo", "When a creature attacks this, gains +2 attack."],
+      motoboy: ["Dimensional Biker", "When this deals damage to the enemy hero, returns to your hand."],
+      estilista: ["Armor Stylist", "Once per turn, when you play an equipment, all your creatures gain +1/+1."],
+      caminhao_zoo: ["Zoo Truck", "For 3 turns: at the start of your turn, capture the enemy creature with the lowest health, if it has 2 or less."],
+      gerente: ["Manager on Duty", "Once per turn, when one of your passives activates, draw 1 card."],
+      plano_carreira: ["Career Plan", "One of your creatures gains +1/+1 for each passive you have, including your class passive."],
+      ultimo_capitulo: ["Final Chapter", "Double your weapon's attack this turn. Its durability becomes 1."],
+      espada_reforma: ["Sword Under Renovation", "Every upgrade to this also gives +1 attack."],
+      sombra_aluguel: ["Rental Shadow", "When you gain Smoke, gains +1/+1."],
+      dardos_bar: ["Pub Darts Champion", "Once per turn, when you make a Throw, draw 1 card."],
+      chef_madrugada: ["Midnight Chef", "When an enemy creature with Poison dies, apply Poison 3 to another random enemy creature."],
+      sensei: ["Video Call Sensei", "Once per turn, when one of your passives activates, your weapon gains +1 attack."],
+      kunai_dourada: ["Golden Kunai", "When this breaks, equip a 2/2 Kunai."],
+      encaminhado: ["Forwarded Many Times", "Deal 2 damage to a random enemy for each spell you've played this turn, including this one."],
+      assembleia: ["Machine Uprising Leader", "When you play your first spell each turn, your creatures gain +1/+1."],
+      virus_estimacao: ["Pet Virus", "On play: attaches a USB Stick Off the Floor to the enemy creature with the highest health."],
+      nuvem_particular: ["Private Cloud", "For 3 turns: at the start of your turn, add a Canned Script to your hand."],
+      editor: ["Late-Night Editor", "Once per turn, when you cast a random spell, draw 1 card."],
+      sysadmin: ["System Administrator", "Once per turn, when one of your passives activates, add a Canned Script to your hand."],
+      relatorio_erros: ["Error Report", "Deal 1 damage to a random enemy for each time one of your passives activated this battle, from 2 to 8."],
+      hidra: ["Pet Hydra", "The first time this takes damage, summon a 2/2 copy of it."],
+      churrasco: ["Company Barbecue", "Your creatures gain +2/+2."],
+      duble: ["Stunt Double", "On play: gain 1 Smoke. Your hero can attack one more time this turn."],
+      motosserra: ["Ceremonial Chainsaw", "After each hit: deal 1 damage to all enemy creatures."],
+      formatar: ["Format the Kingdom", "Silence all enemy creatures and deal 1 damage to each."],
+      robo_sucata: ["Giant Junk Robot", "Costs 1 less for each spell you've played this turn."],
+      coveiro: ["Cheerful Gravedigger", "When an enemy creature dies, restore 1 health."],
+      cobrador: ["Rent Collector", "On play: destroy the enemy creature with the lowest health."],
+      mapa: ["Napkin Map", "Draw 2 cards. Restore 2 health."],
+      plastico_bolha: ["Bubble Wrap", "+0/+2. The creature blocks the next damage it takes."],
+      minhoca: ["Brave Worm", "On death: deal 1 damage to a random enemy creature."],
+      perdigueiro: ["Hound with a Cold", "On play: deal 1 damage to a random enemy creature."],
+      rede_borboleta: ["Butterfly Net", "Capture an enemy creature with 2 health or less."],
+      pescador: ["Lying Fisherman", "On play: the next creature you play gains +1/+1."],
+      estilingue: ["Pocket Slingshot", "Deal 2 damage to an enemy creature. If it survives, draw 1 card."],
+      avestruz: ["Riding Ostrich", ""],
+      mamute: ["Apartment Mammoth", "On play: capture an enemy creature with 2 health or less."],
+      figurinhas: ["Sticker Addict", "Once per turn, when you capture a creature, draw 1 card."],
+      caixote: ["Box and Stick Trap", "Capture the next creature with 3 health or less that the enemy puts into play. Then this field goes away."],
+      safari: ["Safari Guide", "In play: your captured creatures cost 1 less."],
+      domadora: ["Uninsured Tamer", "The captured creatures you play enter with +1/+1."],
+      arrastao: ["Trawl Net", "Capture an enemy creature with 4 health or less."],
+      toto: ["Here, Boy!", "Summon a copy of the last creature you captured this battle."],
+      balao: ["Unlucky Beekeeper", "On death: deal 1 damage to all enemy creatures."],
+      reprise: ["Rush-Job Taxidermy", "Summon 1/1 copies of the last 2 creatures of yours that died."],
+      elefante: ["Elephant in a China Shop", "On play: deal 2 damage to all other creatures, including yours."],
+      campeao: ["Wrestling Champion", "Once per turn, after attacking and killing a creature, can attack again."],
+      skatista: ["Shield Skater", "After attacking, gains +1 attack."],
+      atalho: ["Dubious Shortcut", "One of your creatures gains Elusive this turn. Draw 1 card."],
+      espada_espuma: ["Foam Sword", "+2 attack. On death: this card returns to your deck."],
+      costureira: ["Cape Seamstress", "Once per turn, when you play an equipment, draw 1 card."],
+      baiacu: ["Badly Cut Pufferfish", "Offering: +1 weapon attack and Poison 2 to a random enemy creature."],
+      garcom: ["Conveyor Belt Waiter", "On play: Poison 1 to all enemy creatures. Offering: your weapon gains +2 attack."],
+      sushiman: ["Sushi Chef on Duty", "In play: your weapon has +1 attack. When an enemy creature with Poison dies, your weapon gains +1 attack."],
+      faca_sashimi: ["Sashimi Knife", "When attacking a creature, apply Poison 2 to it."],
+      espeto: ["All-You-Can-Eat Skewer", "Deals 2 more damage to creatures with Poison."],
+      wasabi: ["Wasabi", "Poison 3 to an enemy creature."],
+      molho_vencido: ["Expired Sauce", "Poison 2 to an enemy creature. Your weapon gains +1 attack."],
+      vapor: ["Kitchen Steam", "Gain 1 Smoke. Poison 1 to all enemy creatures."],
+      intoxicacao: ["Double Dose Jutsu", "Double an enemy creature's Poison. Draw 1 card."],
+      rodizio: ["All-You-Can-Eat", "Poison 2 to all enemy creatures."],
+      critica: ["Food Critic", "Once per turn, when an enemy creature with Poison dies, draw 1 card."],
+      vigilancia: ["Health Inspector", "On play: each enemy creature takes the damage of its own Poison now, without reducing it."],
+      esteira_sushi: ["Sushi Belt", "For 3 turns: at the start of your turn, Poison 2 to a random enemy creature."],
+      espada_marinada: ["Marinated Sword", "When attacking, apply Poison 2 to all enemy creatures."],
+      tres_episodios: ["Waterfall Training", "On your next turn, your weapon gains +5 attack, but can't attack the enemy hero."],
+      rival: ["Childhood Rival", "Offering: your weapon gains +1 attack for each of your creatures that died this battle, up to +5."],
+      bigorna_estima: ["Pet Anvil", "At the start of your turn, your weapon gains +1 attack."],
+      garantia: ["Extended Warranty", "Your weapon gains +1 durability. When it breaks, it returns to your hand."],
+      primo: ["Stealth Master", "On play: if you have Smoke, can attack this turn."],
+      alibi: ["Perfect Alibi", "Gain 1 Smoke. Draw 1 card."],
+      disco_praia: ["Kunai Rain", "Throw at a creature. Deal 1 damage to the other enemy creatures."],
+      cao_busca: ["Ninja Dog", "Once per turn, when you make a Throw, your weapon gains +1 durability."],
+      encerrar: ["End the Stream", "Add 2 random Hacker spells to your hand."],
+      enquete: ["Chat Decides", "Cast a random Hacker spell that costs 2 or less."],
+      boa_noite: ["Good Evening, Chat", "Add a random Hacker spell to your hand. Shuffle an End the Stream into your deck."],
+      fa_um: ["Number One Fan", "On play: add a random Hacker spell to your hand."],
+      camera_capacete: ["Ghost", "On play: add a random spell from another class to your hand."],
+      reacao: ["React", "Deal 1 damage to a random enemy, twice."],
+      moderador: ["Ruthless Moderator", "On play: Silence an enemy creature."],
+      antivirus: ["El Code", "On play: add a random Hacker spell to your hand. It costs 3 less."],
+      doacao: ["Anonymous Donation", "Add 2 random spells from any class to your hand. They cost 1 less."],
+      clipe: ["Clip That", "Add a random Hacker spell to your hand. It costs 3 less."],
+      doze_horas: ["24H Stream", "For 3 turns: at the start of your turn, cast a random Hacker spell."],
+      patrocinador: ["Betty", "Once per turn, when you cast a spell that costs 2 or less, add a random Hacker spell to your hand."],
+      raid: ["R.A.I.D", "Summon 3 random Hacker creatures that cost 2 or less."],
+      avatar_dragao: ["Dragon Avatar", "On play: cast 3 random spells from any class."],
+      cookies: ["Accept All Cookies", "Deal 1 damage to an enemy for each spell you've played this turn, including this one."],
+      telemarketing: ["Telemarketing Robot", "When you play your third spell each turn, deal 3 damage to the enemy hero."],
+      geladeira: ["Smart Fridge", "At the end of your turn, if you played a spell, restore 2 health."],
+      torradeira: ["Battle Toaster", "When you play your second spell each turn, can attack one more time."],
+      termos: ["Terms of Use", "Curse: when the creature attacks, its hero takes 2 damage."],
+      acesso_remoto: ["Remote Access", "Choose an enemy creature. It deals damage equal to its attack to another random enemy."],
+      restaurar: ["System Restore", "Shuffle the last 4 common spells in your discard pile into your deck. Draw 1 card."],
+      ovelha: ["Electric Sheep", "On play: shuffle 2 Pings into your deck. On death: add a Canned Script to your hand."],
+      rato: ["Cellar Rat", "When another rat enters on your side, gains +1 attack."],
+      ratazana: ["Big Rat", "Has +1 attack for each rat on your side that died this battle."],
+      guardarato: ["Rat Guard", "On death: the next rat you play gains +1 attack."],
+      ratazana_real: ["Royal Rat", "Takes double damage when fighting creatures."],
+      ninhada: ["Litter", "Summon two Rats."],
+      filhote: ["Pup", "On play: deal 1 damage to a creature."],
+      lobocinza: ["Gray Wolf", "Has +1 attack if there is another creature on your side."],
+      loboveloz: ["Swift Wolf", ""],
+      lobo_bolsa: ["Wolf of Wall Street", "On play: if it's the only creature on your side, gains +1/+1."],
+      uivo: ["Howl", "Friendly creatures gain +1 attack this turn."],
+      gosminha: ["Little Slime", "On play: summon a 0/1 Slimelet."],
+      gelatina: ["Party Jello", "On death: a random friendly creature gains +1/+1."],
+      slime_fominha: ["Greedy Slime", "On play: devours your other creatures and gains +2/+2 for each."],
+      slimemedio: ["Medium Slime", "On death: summon a 1/1 Droplet."],
+      slimegordo: ["Fat Slime", "On death: summon a Medium Slime."],
+      batedor: ["Goblin Scout", "On play: summon a 0/1 Crate."],
+      goblin_ko: ["Goblin K.O.", "When another of your goblins dies, summon a 1/1 Goblin with Charge."],
+      ladrao: ["Goblin Thief", ""],
+      dinamite: ["Dynamite Goblin", "On death: deal 2 damage to a random enemy."],
+      chefegoblin: ["Goblin Boss", "On play: your other goblins gain +1/+1."],
+      faca: ["Rusty Knife", "+2 attack."],
+      esqueleto: ["Skeleton", ""],
+      arqueiro: ["Skeleton Archer", "On play: deal 1 damage to a creature."],
+      ossudo: ["Bony Knight", ""],
+      carregadores: ["Pallbearers", "On death: summon a random skeleton."],
+      mexer_esqueleto: ["Shake Your Bones", "For 4 turns: at the end of your turn, summon a random skeleton."],
+      reerguer: ["Rise Again", "Summon the last of your creatures that died, except tokens."],
+      esporo: ["Spore", ""],
+      cogumelo_caverna: ["Cave Mushroom", "The creature that kills this in combat is equipped with a Mold."],
+      cogumelao: ["Big Mushroom", ""],
+      cogumelo_prado: ["Meadow Mushroom", "On play: summon a copy of a random mushroom of yours that died this battle."],
+      mofo: ["Mold", "Curse: the creature gets -2 attack."],
+      nuvem: ["Spore Cloud", "For 2 turns: at the start of its owner's turn, deal 1 damage to the opponent's creatures."],
+      sapo: ["Toad", "On death: add a Green Ray to your hand."],
+      gato_preto: ["Black Cat", "On play: your next spell costs 1 less and deals 1 less damage."],
+      corvo: ["Crow", ""],
+      golemlama: ["Mud Golem", "On play: add a Handful of Mud to your hand."],
+      lama: ["Handful of Mud", "Summon a 4/5 Mud Golem."],
+      maldicao_bruxa: ["Witch's Hex", "Transform an enemy creature into a 1/1 Froglet."],
+      pessoa_amada: ["Love Spell Hotline", "An enemy creature joins your side and can attack. It goes back at the end of the turn."],
+      raio: ["Green Ray", "Deal 3 damage to a creature."],
+      virousapo: ["Turned into a Toad", "Curse: the creature's attack becomes 1."],
+      cabra: ["Goat", ""],
+      trollzinho: ["Little Troll", "On play: draw 1 card."],
+      troll_demolidor: ["Demolition Troll", "On play: add a Pebble to your hand."],
+      ciclope_confuso: ["Confused Cyclops", "On play: deal 3 damage to a creature."],
+      rebanho: ["Herd", "Summon two 2/1 Goats with Trample."],
+      trollpai: ["Engineer Troll", ""],
+      pedrinha: ["Pebble", "Deal 1 damage to a creature."],
+      pedregulho: ["Boulder", "Deal 3 damage to a creature."],
+      pedagio: ["Toll", "For 2 turns: the opponent's first card each turn costs 1 more."],
+      rastreador: ["Tracker", ""],
+      filhote_alfa: ["Pup", "On play: deal 1 damage to a creature."],
+      loba_alfa: ["Alpha She-Wolf", "On death: summon a 2/1 Pup with Elusive."],
+      pretreino: ["Pre-Workout", "For 3 turns: your creatures have +2 attack."],
+      loboalfa: ["Alpha Wolf", ""],
+      bau_ficha: ["Little Chest", ""],
+      baujr: ["Chest Jr.", ""],
+      cadeira: ["Biting Chair", ""],
+      portafalsa: ["Fake Door", "On play: blocks the first damage it takes."],
+      armario: ["Hungry Wardrobe", "On play: summon a 1/1 Little Chest."],
+      slime_acido: ["Acid Slime", "On death: destroy a random enemy creature."],
+      loot: ["Hero's Loot", "+2 attack. On death: summon a 3/2 Sword with Charge."],
+      espada_ficha: ["Sword", ""],
+      tapete: ["Swallowing Rug", "Deal 3 damage to a creature."],
+      liquidacao: ["Suspicious Treasure", "Summon two 1/1 Little Chests."],
+      homenzinho_ficha: ["Green Clone", ""],
+      homenzinho: ["Little Green Man", "On play: summon another Little Green Man."],
+      vaca: ["Abducted Cow", "On death: summon a 1/1 Green Clone."],
+      sonda: ["Curious Probe", ""],
+      androide: ["Polite Android", "On play: your other weakest creature returns to your hand."],
+      mascarado: ["Masked Man", "On play: gains +2/+2 for each enemy creature."],
+      laser: ["Laser Beam", "Deal 2 damage to 2 random enemies. Each creature that dies fires one more beam for 2 damage."],
+      trator: ["Tractor Beam", "A creature returns to its owner's hand."],
+      circulo: ["Crop Circle", "For 3 turns: at the start of its owner's turn, summon a 1/1 Green Clone."],
+      morcego: ["Bat in Speedos", ""],
+      banhista: ["Pale Bather", "On play: add a copy of a random card from your deck to your hand."],
+      salvavidas: ["Death Guard", "On play: draw 2 cards."],
+      conde: ["Beach Bar Count", "On play: destroy your other weakest creature to summon another Beach Bar Count."],
+      protetor: ["SPF 5000", "+1/+2."],
+      mare: ["Red Tide", "Deal 2 damage to all enemies. Restore health equal to the damage dealt."],
+      hotel: ["Cheap Hotel", "For 3 turns: enemy creatures have -1 attack."],
+      resort: ["Luxury Resort", "For 2 turns: when attacking, your creature dies, comes back, attacks a random enemy and dies again."],
+      coconut: ["Coconut", "+1/+1. On death: moves to a random creature in your hand, which enters with it."],
+      fa_ficha: ["Stage Crasher", ""],
+      fagrade: ["Front Row Fan", "On play: the next Metal Paw deals +1 damage."],
+      ursopunk: ["Punk Bear", "On play: activates Metal Paw."],
+      polvo: ["Octopus Drummer", "On play: deal 1 damage to all enemy creatures."],
+      baixista: ["Ex-Bassist", ""],
+      estrela_palco: ["Star of the Stage", "On play: activates Metal Paw."],
+      luxo: ["Fame and Fortune", "Deal 1 damage to 2 random enemies. The next Metal Paw deals +1 damage."],
+      moral: ["Hype Up", "Restore 5 health and activate Metal Paw."],
+      distorcao: ["Distortion", "Deal 2 damage to all enemy creatures."],
+      volume: ["Volume at 11", "For 3 turns: its owner's creatures have +1 attack."],
+      voz: ["Voice in Your Head", "Curse: -1 attack. At the start of its owner's turn, the creature takes 1 damage."],
+      cobrinha: ["Queasy Little Snake", ""],
+      convidado: ["Stone Guest", "Each creature that attacks this turns to stone."],
+      satiro: ["Last-Round Satyr", ""],
+      gorgona: ["Gorgon Sister", ""],
+      ciclope: ["Cyclops Doorman", ""],
+      olhar: ["Dirty Look", "Deal 2 damage to a random enemy and turn it to stone."],
+      minotauro_baladeiro: ["Clubbing Minotaur", "On play: destroy all enemy creatures that attacked last turn."],
+      perseus: ["Perseus???", "On play: deal 2 damage to 3 random enemies."],
+      atena: ["Athena", ""],
+      saida_francesa: ["Irish Goodbye", "Summon a 2/2 Athena and turn a random enemy to stone."],
+      dor: ["Headache", "Curse: -2 attack."],
+      jarra: ["Pitcher of Water", "Draw 2 cards."],
+      rato_fa: ["Rat Fan", ""],
+      rato_coral: ["Choir Rat", "On play: summon two 0/1 Choir Mice."],
+      aldeao: ["Villager with Earplugs", "On death: a random enemy creature joins your side until the end of your turn."],
+      alaude: ["Turtle in the Lute", "On death: summon a 2/2 Stowaway Turtle for the opponent."],
+      tartaruguinha: ["Stowaway Turtle", ""],
+      ratinho: ["Choir Mouse", "On death: deal 1 damage to a random enemy."],
+      bobo: ["Court Jester", "On play: this turn, has +10 attack and can't attack heroes."],
+      carroca: ["Tour Wagon", "On death: summon two Ticket Sellers."],
+      solo: ["Endless Solo", "Deal 2 damage to all enemy creatures. Draw 1 card."],
+      turne_mundial: ["World Tour", "In 3 of your turns, summon a Tour Wagon."],
+      rato_nao_para: ["Rats on Repeat", "Shuffle 3 copies of Choir Rat into your deck. Draw 1 card."],
+      nota_desafinada: ["Off-Key Note", "A random card from the opponent's hand returns to their deck."],
+      nota_errada: ["Out of Tune", "An enemy creature returns to its owner's deck. The opponent draws 1 card."],
+      bis_ninguem: ["Encore Nobody Wanted", "For 2 turns: its owner's creatures have +1 attack."],
+      vendedor: ["Ticket Seller", "On play: draw 1 card."],
+      morcego_abobora: ["Pumpkin Bat", "On death: increase your stress by 1."],
+      escudeiro_assombrado: ["Haunted Squire", "On death: draw 1 card."],
+      cavalo_trevas: ["Horse of Darkness", ""],
+      carruagem: ["Phantom Carriage", "On death: summon a 2/1 Shadow Pony with Charge."],
+      abobora: ["Exploding Pumpkin", "On death: deal 2 damage to a random enemy."],
+      cavalinho: ["Shadow Pony", ""],
+      aldeao_furioso: ["Angry Villager", ""],
+      tochas: ["Torches and Pitchforks", "Summon a 2/4 Angry Villager. Deal 1 damage to all enemies. Reduce your stress by 1."],
+      de_novo_nao: ["Not Again", "Draw 2 cards. Increase your stress by 1."],
+      pe_de_pano: ["Hold Your Horses", "Summon three 4/1 Horses of Darkness with Charge."],
+      machado: ["Flying Axe", "Deal 3 damage to a creature. If it dies, this card returns to your hand at the end of the turn."],
+      cabeca: ["Borrowed Head", "+2/+1."],
+      cartaz: ["Wanted Poster", "For 3 turns: the first time each turn one of your creatures dies, draw 1 card."],
+      escudeiro_espelho: ["Mirror Squire", ""],
+      cabeleireiro: ["Royal Hairdresser", "On play: another of your creatures gains +1/+1."],
+      pintor: ["Court Painter", "On play: draw 2 cards."],
+      cavalo_escovado: ["Well-Brushed Horse", ""],
+      irmao_feio: ["Less Handsome Brother", "On play: deal 2 damage to a creature. If it dies, draw 1 card."],
+      estatua: ["Statue of Himself", "On death: summon a 0/7 Ugly Statue."],
+      estatua_feia: ["Ugly Statue", ""],
+      espelho_meu: ["Mirror, Mirror", "On play: if your hero took no damage last turn, gains +3 attack."],
+      irma_bela: ["Beautiful Sister", "On play: summon a Less Handsome Brother from your deck."],
+      sacerdote: ["Embarrassed Priest", "On play: deal 3 damage to your hero."],
+      adoram: ["They Adore Me", "Your hero gains a shield that negates the next damage."],
+      pose: ["Heroic Pose", "Your creatures gain +1 attack this turn."],
+      jogada_cabelo: ["Hair Flip", "Deal 2 damage to all enemy creatures."],
+      autobiografia: ["Three-Volume Autobiography", "Draw 2 cards."],
+      vassoura: ["Lost Broom", "On play: add a random spell to your hand."],
+      gato_discorda: ["Disagreeing Cat", "On death: negates the opponent's next spell."],
+      aprendiz_confusa: ["Confused Apprentice", "When you cast a spell, gains +1 attack."],
+      coruja: ["Turncoat Owl", "On play: draw 1 card."],
+      caldeirao: ["Walking Cauldron", "On play: add a random creature from the whole game to your hand."],
+      golem_rascunho: ["Rough Draft Golem", "On play: add 2 random spells to your hand."],
+      mago_relogio: ["Clock Mage", "On play: flip a coin. Heads: destroy a random enemy creature. Tails: destroy this."],
+      melhor_maga: ["Best Mage of All", "Cast a random spell."],
+      isekai_magia: ["ISEKAI", "Summon a 3/3 Roadkill Hero."],
+      escola_magia: ["School of Magic", "Cast 3 random spells."],
+      quem_quer: ["Who Wants a Spell?", "For 3 turns: at the start of its owner's turn, each hero gets a random spell in hand."],
+      cara_coroa: ["Heads or Tails", "Randomly: 3 damage to a random enemy creature or 2 to the enemy hero."],
+      mais_uma: ["One More, Come On", "Cast a random spell at a random target."],
+      livro_sem: ["Book with No Bookmark", "Draw 2 cards."],
+      falcao: ["Guide Falcon", ""],
+      catador: ["Arrow Picker", "On play: draw 1 card."],
+      alvo_palha: ["Straw Target", ""],
+      elfo_pe: ["Elf Shot in the Foot", "In play: the Archer shoots 1 more arrow per turn."],
+      cervo: ["Startled Deer", ""],
+      centauro: ["Centaur Instructor", "In play: the Archer shoots 1 more arrow per turn."],
+      urso_flechas: ["Bear Full of Arrows", "On death: activate Shoot First."],
+      elfo_charmoso: ["Charming Elf", "On play: shoot 2 arrows for 1 damage at random enemies."],
+      golem_flechas: ["Golem Full of Arrows", "Costs 1 less for each arrow you've shot this battle."],
+      competicao: ["Shooting Contest", "For 3 turns: the first time each turn an arrow from your passives kills a creature, draw 1 card."],
+      oculos_grau: ["Prescription Glasses", "For 2 turns: Shoot First fires a single arrow for 3 damage at a random target. Each extra arrow adds 1 damage."],
+      chuva_mira: ["Aimless Rain", "Shoot 4 arrows for 1 damage at random enemies."],
+      aljava: ["New Quiver", "Draw 2 cards."],
+      vaso: ["Talking Vase", "On death: draw 1 card."],
+      grama: ["Cutting Grass", "Randomly: restore 3 health, draw 1 card or deal 2 damage to a random enemy."],
+      fadinha: ["Clingy Fairy", "On play: your hero's weapon gains +1 attack."],
+      osso: ["Bone Boomerang", "Deal 1 damage to 2 random enemies. Draw 1 card."],
+      lince_jovem: ["Young Lynx", ""],
+      escudo_madeira: ["Wooden Shield", "Gains +0/+3 and blocks the first damage it takes."],
+      cavalo_emburrado: ["Sulky Horse", ""],
+      bau_grande: ["Big Chest", "Draw 2 cards."],
+      coruja_tagarela: ["Chatty Owl", "On play: add a copy of the last spell you played to your hand."],
+      golpe_giratorio: ["Spin Attack", "Deal 2 damage to the enemy hero and all their creatures."],
+      templo_agua: ["Water Temple", "For 3 turns: the opponent's creatures with 2 health or less can't attack."],
+      ferreiro: ["Mountain Blacksmith", "On play: your hero equips a 5/2 Mountain Sword."],
+      guardiao_pedra: ["Stone Guardian", "On play: gains Charge if your hero has a weapon."],
+      espada_lendaria: ["Legendary Sword", "With 20 health or more, each hit also deals 2 damage to the enemy hero."],
+      espada_madeira: ["Wooden Sword", ""],
+      espada_montanha: ["Mountain Sword", ""],
+      barril: ["Suspicious Barrel", "On death: sounds the alarm and a 3/2 Guard on Duty enters."],
+      guarda_plantao: ["Guard on Duty", ""],
+      reforco: ["Backup", ""],
+      arbusto: ["Walking Bush", "At the start of each of your turns: gains +1 attack."],
+      guarda_distraido: ["Distracted Guard", "When a barrel on your side is broken, can't attack next turn."],
+      dardo: ["Sleep Dart", "An enemy creature falls asleep and can't attack next turn."],
+      barril_reserva: ["Spare Barrel", "Summon a 0/3 Suspicious Barrel."],
+      guarda_noite: ["Night Guard", "When a barrel on your side is broken, gains +2 attack."],
+      concha: ["Talking Shell", "Draw 1 card, plus 1 for each barrel on your side."],
+      vibora: ["Elite Viper", "On play: this turn, gains +4 attack and Charge."],
+      mina: ["Land Mine", "The next creature the opponent puts into play takes 3 damage."],
+      costas: ["From Behind", "Deal 3 damage to an enemy creature, or 5 if your hero is hiding."],
+      alarme: ["Alarm!", "For 3 turns: at the start of your turn, summon a 2/1 Backup."],
+      soldado47: ["Soldier Number 47", "On death: summon a 2/2 Number 48."],
+      soldado48: ["Number 48", ""],
+      torre_vigia: ["Watchtower", "At the end of your turn: deal 2 damage to the enemy creature with the lowest health."],
+      carroca_barris: ["Barrel Wagon", "On death: summon 2 Suspicious Barrels."],
+      engenhoca: ["Two-Legged Contraption", "On play: deal 4 damage to the enemy creature with the highest attack."],
+      peixe_pernas: ["Fish with Legs", "At the start of each of your turns: inverts its attack and health."],
+      potro: ["Confused Foal", "On death: Invert a random enemy creature."],
+      cambalhota: ["Somersault", "Invert a friendly creature. Draw 1 card."],
+      morcego_pe: ["Bat Standing Up", ""],
+      tartaruga_barriga: ["Belly-Up Turtle", ""],
+      do_avesso: ["Worn Inside Out", "Curse: when the creature attacks, it takes 2 damage."],
+      cavalo_gente: ["Horse Riding a Guy", ""],
+      ferradura: ["Horseshoe to the Face", "Deal 3 damage to a creature, or 6 if it has more attack than health."],
+      tras_frente: ["Reading Backwards", "Draw 2 cards."],
+      lobisomem: ["Daytime Werewolf", "On death: summon a 2/2 Kevin."],
+      valdir: ["Kevin", ""],
+      espelho_torto: ["Crooked Mirror", "On play: Invert all enemy creatures."],
+      mundo_avesso: ["Upside-Down World", "For 3 turns: at the start of your turn, Invert a random enemy creature."],
+      centauro_normal: ["Normal Centaur", ""],
+      duas_frentes: ["Two-Front Horse", "On play: Invert all enemy creatures and deal 2 damage to each."],
+      pergaminho: ["Sealed Scroll", "On death: draw 1 card."],
+      seta: ["Yellow Arrow", "On play: deal 2 damage to a random enemy."],
+      resumo: ["TL;DR", "Draw 1 card. This turn, your next creature costs 1 less."],
+      lootinho: ["Looty Joe", "On play: the next creature you play gains +1/+1."],
+      papagaio: ["Summary Parrot", ""],
+      corta_essa: ["Cut It Out", "Silence an enemy creature and deal 2 damage to it."],
+      contexto: ["Too Much Context", "Curse: -2 attack."],
+      missao_sec: ["Side Quest", "After 2 turns in play, becomes the 6/6 Main Quest."],
+      missao_prin: ["Main Quest", ""],
+      pula_parte: ["Skip This Part", "Deal 4 damage to the enemy creature that entered last."],
+      final_visto: ["Seen This Ending", "Draw 2 cards."],
+      sabio: ["Rambling Sage", "When the opponent plays their second card each turn, they take 1 damage."],
+      spoiler: ["Lady Spoiler", "On play: draw 1 card and restore 2 health."],
+      legenda: ["Sped-Up Subtitles", "For 2 turns: at the end of the opponent's turn, they take 1 damage per card in hand, up to 3."],
+      dragao_frase: ["Mid-Sentence Dragon", "On play: Silence all enemy creatures and deal 2 damage to each."],
+      armeiro: ["Orc Armorer", "On play: your hero's weapon gains +1 durability."],
+      guarda_espinhos: ["Thorn Guard", "Whoever attacks this creature takes 1 damage."],
+      arqueiro_horda: ["Horde Archer", "On play: deal 2 damage to a random enemy."],
+      cavaleiro_javali: ["Boar Rider", "Gains +2 attack while your hero has a weapon."],
+      irmao1: ["First Brother", "On death: summon a 2/2 Second Brother."],
+      irmao2: ["Second Brother", "On death: summon a 3/3 Last Brother."],
+      irmao3: ["Last Brother", ""],
+      carrasco: ["King's Executioner", "When this kills a creature in combat: your hero restores 2 health."],
+      condenado: ["Condemned Orc", "On death: deal 1 damage to all enemy creatures."],
+      capita: ["Horde Captain", "On play: your other orcs gain +1/+1."],
+      campeao_rei: ["King's Champion", "On play: steal the weakest enemy creature."],
+      recruta_orc: ["Orc Recruit", ""],
+      tridente: ["King's Trident", ""],
+      lamina_ruina: ["Blade of Ruin", ""],
+      presas: ["Boar Tusks", "Doesn't lose durability. The orcs keep Charge."],
+      arsenal: ["Royal Arsenal", "Put a weapon from your deck into your hand."],
+      conselho: ["War Council", "Draw 2 cards."],
+      reliquia: ["Golden Relic", "Randomly: Power, your orcs in play gain +1 attack; Wisdom, draw 2 cards; Courage, restore 4 health."],
+      convocar: ["Summon the Horde", "Summon two 1/1 Orc Recruits."],
+      requiem: ["Requiem of the Tower", "Deal 2 damage to all enemy creatures."]
+    },
+    passivas: {
+      reposicao: ["Replacement Hire", "The first time each turn one of your creatures dies, your next creature costs 1 less. Only applies to one creature per turn."],
+      equipe: ["Full Team", "Start each battle with a 1/1 Substitute in play."],
+      taxa: ["Severance Fee", "The first time each turn one of your creatures dies, deal 1 damage to the enemy hero."],
+      treinamento: ["Heavy Training", "Creatures with Tribute enter with +1/+1."],
+      frete: ["Express Shipping", "Your creatures with Charge or Elusive have +1 attack."],
+      folga: ["Covering a Shift", "Once per battle, when your last creature in play dies, summon two 1/1 Substitutes."],
+      fila: ["Waiting List", "When your third creature dies each battle, draw 2 cards."],
+      boasvindas: ["Welcome Kit", "The first creature you equip each battle gains an extra +1/+1."],
+      kunai_inata: ["Always Have a Kunai", "If an effect upgrades your weapon and you don't have one, equip a 1/1 Kunai, which gets the upgrade right away. Your hero takes 1 less damage when attacking creatures with a weapon."],
+      bainha: ["Reinforced Sheath", "Weapons from your deck enter with +1 durability."],
+      kunai_premium: ["Premium Kunai", "Your Kunai enters with +1 attack and +1 durability."],
+      cortina: ["Grand Entrance", "Start each battle with 2 Smoke."],
+      juramento: ["Clan Oath", "The first time each turn one of your creatures dies, your weapon gains +1 attack."],
+      cinto: ["Full Belt", "The first time your weapon breaks each battle, equip a 2/2 Kunai."],
+      meditacao: ["Guided Meditation", "Each battle, your hero's first attack against a creature takes no damage back."],
+      mira: ["Arcade Aim", "Your Throws deal +1 damage."],
+      overclock: ["Overclock", "When you play your second spell in the same turn, deal 1 damage to a random enemy."],
+      turbinado: ["Ice Cooler", "Overclock deals 2 damage instead of 1."],
+      madrugada: ["Night Owl Mode", "Your third spell each turn costs 2 less."],
+      backup: ["Cloud Backup", "Start each battle with an extra Canned Script in hand."],
+      residencial: ["Expired Antivirus", "The first creature to attack you each turn deals 1 less damage."],
+      captcha: ["Captcha", "The first creature the enemy plays each battle loses its first attack."],
+      premium: ["Premium Subscription", "Your first spell that costs 4 or more each battle costs 2 less."],
+      ilimitada: ["Unlimited Cloud", "Start each battle with 3 extra Canned Scripts in your deck."],
+      colete: ["Reinforced Vest", "Start each battle with 5 extra health."],
+      mochila: ["Big Backpack", "Start each battle with 1 extra card."],
+      cafeguilda: ["Guild Coffee", "On the first turn of each battle, have 1 extra mana."],
+      capacete: ["Hard Hat", "The first damage your hero takes each battle is negated."],
+      kit: ["Emergency Kit", "Once per battle, when you drop to 8 health or less, restore 4."],
+      cupom: ["First Purchase Coupon", "Your first card that costs 4 or more each battle costs 1 less."],
+      pata_reserva: ["Spare Paw", "Every 2 of your turns, at the end of the turn, deal 1 damage to the enemy creature with the highest health, or to the boss if their board is empty."],
+      segunda_chance: ["Second Chance", "Once per battle, when you reach 0 health, come back with 1."],
+      relogio: ["Fast Clock", "Have 1 extra mana on your first 2 turns of each battle."],
+      leve_dois: ["Buy One, Get One", "The first creature you play each battle enters with a 1/1 copy."],
+      sem_descanso: ["No Rest", "The first creature that costs 2 or less you play each turn has Charge."],
+      volta_amanha: ["Come Back Tomorrow", "The first of your creatures to die each battle returns to your hand. Tokens don't count."],
+      mao_dupla: ["Dual Wield", "Once per battle, when you equip a weapon from your deck, your hero can attack one more time this turn."],
+      heranca: ["Blade Inheritance", "When your weapon breaks, the next one enters with +1 attack."],
+      contra_fumaca: ["Smoke Counterattack", "When Smoke negates damage, deal 1 damage to a random enemy."],
+      eco: ["Echo", "Once per battle, your first common spell that costs 2 or less takes effect twice."],
+      superaquecimento: ["Overheating", "Overclock also activates on your fourth spell each turn."],
+      combo: ["Infinite Combo", "When you play your third spell each turn, draw 1 card."],
+      ninhada_furia: ["Furious Litter", "Once per battle, when his sixth rat dies, he gets the Royal Rat in hand, a 10/10 creature."],
+      sozinho: ["Lone Wolf, Party of One", "At the start of his turn, if he has only one creature in play, it gains +1 health."],
+      divisao: ["Cell Division", "Every 3 of his creatures that die, he summons a 0/1 Slimelet."],
+      quintaserie: ["Class Clowns", "Every 5 goblins that enter on their side, all their goblins in play gain +1/+1."],
+      ossoduro: ["A Bone to Pick", "Every 3 of their turns, they get a Bony Knight in hand."],
+      oportunista: ["Opportunistic Fungus", "When one of your creatures loses attack to one of its curses, it draws 1 card."],
+      bruxa: ["Hex", "At the end of the turn, if she played a spell, deals 1 damage to you."],
+      troll: ["Regeneration", "When one of his Boulders kills a creature, restores 1 health."],
+      alfa: ["Instinct", "Every 2 of his turns, the first creature he plays gains Charge."],
+      mimico: ["Imitation", "The first creature you play each turn gets a 1/1 copy on its side."],
+      disco: ["Abduction", "Every 3 of its turns, your creature with the highest attack returns to your hand."],
+      vampiro: ["Blood Tan", "When one of his creatures deals damage to you, he restores the same amount of health."],
+      silverpawn: ["Metal Paw", "Every 2 of his turns, at the end of the turn, deals 1 damage to your creature with the highest health, or to you if your board is empty. After reaching half health, hits every turn. Encore: once per battle, at half health or less, he calls two 2/2 Stage Crashers."],
+      medusa: ["Who Turned On the Light?", "Every 2 turns, she takes off her glasses. On your next turn, whoever attacks turns to stone and can't attack on the following one, including your hero."],
+      cobras: ["Snakes in Her Hair", "Whoever attacks Medusa directly takes 1 damage, including your hero."],
+      flautista: ["Wrong Note", "Every 2 turns, your weakest creature joins his side, can attack and goes back at the end of the turn. If his board is full, it flees to your hand."],
+      praga: ["Rat Plague", "At the end of his turn, if he has fewer than 2 creatures, summons a 1/1 Rat Fan."],
+      semcabeca: ["Can't Make Heads of It", "When his first creature dies each turn, the next one to enter on his side gains +2 health."],
+      brilho: ["Natural Glow", "Every 2 of his turns, the first creature he plays blocks the first damage it takes."],
+      olhempramim: ["Look at Me!", "If he takes no damage on your turn, deals 3 damage to you. Doesn't apply on your first turn."],
+      qualera: ["Which One Was It?", "From her second turn on, casts one random spell from the whole game per turn for free, at a random target."],
+      asduas: ["When in Doubt, Both", "At half health or less, casts two spells per turn."],
+      atira: ["Shoot First", "From her second turn on, shoots 2 arrows for 1 damage per turn at random targets among you and your creatures."],
+      acertei: ["Did I Hit It?", "The first time each turn an arrow kills a creature, shoots another for 3 damage at a random target."],
+      bau: ["Found an Item!", "Every 2 of his turns, opens a chest and uses the item right away. The first is always the sword; after that, it's random. Wooden Sword: a 3/2 weapon or, if he already has a weapon, +2 durability to it. Bomb: 3 damage to your strongest creature. Hook: your weakest creature returns to your hand. The icon shows the next one."],
+      quebra: ["Smash Everything Around", "When he attacks with his weapon, also deals 1 damage to your other creatures."],
+      barril: ["Just a Barrel", "Every 2 of her turns, hides in her own barrel, which has 6 health. While it lasts, all damage to her hits the barrel, and you can attack it even with creatures in the way. When it breaks: either she is found and takes 4 damage, or the alarm sounds and a 3/2 Guard on Duty enters."],
+      bote: ["Strike", "If you don't break the barrel, she comes out the next turn and deals 4 damage to you."],
+      inverte: ["Backwards", "Every 2 of his turns, your creature with the highest health swaps its attack and health."],
+      coice: ["What Are You Looking At?", "If he takes damage on your turn, he kicks on his turn: 3 damage to your creature with the highest attack."],
+      cala: ["Didn't Even Say Hi", "Every 2 of her turns, the first creature you play on your next turn enters silenced: it loses the effects written on the card."],
+      tatata: ["Yeah, Yeah, Yeah", "Every 2 of her turns, your next turn ends as soon as you play your third card. Attack first."],
+      pavio: ["Short Fuse", "Each of his creatures that dies gives 1 stress. At 4, he loses his head: deals 2 damage to all your creatures and goes back to zero."],
+      meu: ["That's Mine!", "Every 3 of his turns, steals something of yours for good, at random, and takes it to his hand: your weapon, a creature or a card from your hand. Stops stealing at two thirds of his health or less."],
+      vilao: ["Main Villain", "After he drops to one third of his health, spells can no longer affect Rodolf."],
+      reiporcos: ["King of Pigs", "After Rodolf drops to two thirds of his health, his orcs have Charge while he has a weapon equipped. Lasts until the end of the battle."],
+      javali: ["The King Does Not Fall", "When his health reaches 0, he rises as a boar with 15 health, and you draw 2 cards. His tusks don't break, and with them the orcs keep Charge."]
+    },
+    // forma: como a palavra aparece nos textos, quando não é só o próprio nome
+    palavras: {
+      "Investida": { nome: "Charge", texto: "Can attack on the turn it enters." },
+      "Esquivo": { nome: "Elusive", texto: "Can attack the hero even with enemy creatures in play." },
+      "Atropelar": { nome: "Trample", texto: "When attacking a creature, the excess damage hits the enemy hero." },
+      "Tributo": { nome: "Tribute", forma: "Tributes?", texto: "To play it, sacrifice this many of your creatures. This counts as dying." },
+      "Oferenda": { nome: "Offering", texto: "Activates when the creature is sacrificed, and you also draw 1 card. Once per turn, you can sacrifice a creature with Offering for free. Paying a Tribute with it also activates it." },
+      "Veneno": { nome: "Poison", texto: "At the end of the turn of its opponent, the creature takes this damage. Then Poison goes down by 1. Multiple doses add up." },
+      "Fumaça": { nome: "Smoke", texto: "Each charge negates the next damage your hero would take. Maximum of 3." },
+      "Arremesso": { nome: "Throw", forma: "[Tt]hrows?", texto: "Spends 1 durability from your weapon and deals its attack, taking no damage back. With no weapon, deals 1." },
+      "Capturar": { nome: "Capture", forma: "[Cc]aptur(?:es?|ed)", texto: "The enemy creature leaves play without dying, and a copy of it, at full health, goes to your hand until the end of the battle, costing 1 more. If your hand is full, the copy is lost." },
+      "Calar": { nome: "Silence", forma: "[Ss]ilenced?", texto: "The creature loses the effects written on its card until it leaves play. Only its attack and health remain." },
+      "Inverter": { nome: "Invert", forma: "[Ii]nvert(?:s|ed)?", texto: "Swaps attack and health. Health never drops below 1. Equipment and field bonuses are added on top." },
+      "Maldição": { nome: "Curse", forma: "Curse(?=:)", texto: "Equipment you attach to an enemy creature. The same curse doesn't stack: the new one replaces the old one. Different curses add up." },
+      "Ao entrar": { nome: "On play", texto: "Activates when the creature is played from hand. Doesn't activate if another card summons it." },
+      "Ao morrer": { nome: "On death", texto: "Activates when the creature dies, including by tribute." },
+      "Em campo": { nome: "In play", texto: "Applies while the creature is alive on the board." }
+    },
+    textos: {
+      "Arma": "Weapon",
+      "Criatura": "Creature",
+      "Magia": "Spell",
+      "Equipamento": "Equipment",
+      "Magia de campo": "Field spell",
+      "A Queda do Porão": "The Fall of the Cellar",
+      "O Uivo das Duas da Manhã": "The Two A.M. Howl",
+      "O Cerco do Esgoto Real": "The Siege of the Royal Sewer",
+      "A Dívida de Sangue": "The Blood Debt",
+      "A Festa que Não Morre": "The Party That Won't Die",
+      "O Reino sob a Horta": "The Kingdom Under the Garden",
+      "A Quarta Intimação": "The Fourth Summons",
+      "A Ponte Velha": "The Old Bridge",
+      "A Matilha sem Coleira": "The Pack Without a Leash",
+      "O Baú que Piscou": "The Chest That Blinked",
+      "Luzes sobre o Pasto": "Lights over the Pasture",
+      "Sangue, Suor e Filtro Solar": "Blood, Sweat and Sunscreen",
+      "O Último Show do Urso": "The Bear's Last Show",
+      "O Dia Seguinte": "The Morning After",
+      "A Turnê que Ninguém Pediu": "The Tour Nobody Asked For",
+      "Procura-se uma Cabeça": "Wanted: One Head",
+      "O Homem do Espelho": "The Man in the Mirror",
+      "Entre Duas Varinhas": "Between Two Wands",
+      "Fogo Quase Amigo": "Almost Friendly Fire",
+      "Adeus, Vasos": "Goodbye, Vases",
+      "O Barril do Quartel": "The Barracks Barrel",
+      "De Cabeça para Baixo": "Upside Down",
+      "Me Poupe dos Detalhes": "Spare Me the Details",
+      "O Rei dos Porcos": "The King of Pigs",
+      "Combate": "Combat",
+      "Estatísticas": "Statistics",
+      "Carreira": "Career",
+      "Progressão": "Progress",
+      "Coleção": "Collection",
+      "Difíceis": "Hard",
+      "Secretas": "Secret",
+      "Personagens": "Characters",
+      "Título": "Title",
+      "Verso": "Card back",
+      "Moldura": "Frame",
+      "Sineta": "Bell",
+      "+2 de ataque": "+2 attack",
+      "+1 de ataque e +1 de durabilidade": "+1 attack and +1 durability",
+      "+1 de ataque e Atropelar": "+1 attack and Trample",
+      "+2 de ataque e +1 de durabilidade": "+2 attack and +1 durability",
+      "+1 de ataque": "+1 attack",
+      "Perca 40 criaturas suas com o Caçador.": "Lose 40 of your creatures with the Hunter.",
+      "Pague 20 Tributos.": "Pay 20 Tributes.",
+      "Cause 60 de dano a chefes com criaturas de Investida ou Esquivo.": "Deal 60 damage to bosses with creatures that have Charge or Elusive.",
+      "Equipe criaturas suas 25 vezes.": "Equip your creatures 25 times.",
+      "Capture 15 criaturas.": "Capture 15 creatures.",
+      "Ative a Reposição 30 vezes.": "Activate Replacement Hire 30 times.",
+      "Tenha 3 passivas na mesma run com o Caçador, contando a da classe.": "Have 3 passives in the same run with the Hunter, including the class passive.",
+      "Ataque com uma arma de 12 ou mais de ataque.": "Attack with a weapon with 12 or more attack.",
+      "Melhore sua arma 60 vezes.": "Upgrade your weapon 60 times.",
+      "Anule 20 danos com Fumaça.": "Negate 20 damage hits with Smoke.",
+      "Faça 25 Arremessos.": "Make 25 Throws.",
+      "Aplique 60 de Veneno.": "Apply 60 Poison.",
+      "Ative Sempre Tem uma Kunai 20 vezes.": "Activate Always Have a Kunai 20 times.",
+      "Equipe 20 Kunais.": "Equip 20 Kunais.",
+      "Jogue 5 magias no mesmo turno.": "Play 5 spells in the same turn.",
+      "Termine 15 turnos com a mesa cheia usando o Hacker.": "End 15 turns with a full board using the Hacker.",
+      "Prenda 20 maldições em criaturas inimigas.": "Attach 20 curses to enemy creatures.",
+      "Jogue 40 Scripts Prontos.": "Play 40 Canned Scripts.",
+      "Lance 25 magias aleatórias.": "Cast 25 random spells.",
+      "Ative o Overclock 30 vezes.": "Activate Overclock 30 times.",
+      "Ative passivas 6 vezes na mesma luta com o Hacker.": "Activate passives 6 times in the same battle with the Hacker.",
+      "Ponha 150 criaturas em campo com o Caçador.": "Put 150 creatures into play with the Hunter.",
+      "Cause 15 de dano em um golpe de uma única criatura com o Caçador.": "Deal 15 damage in one hit from a single creature with the Hunter.",
+      "Anule 40 danos com Fumaça.": "Negate 40 damage hits with Smoke.",
+      "Ataque com uma arma de 16 ou mais de ataque.": "Attack with a weapon with 16 or more attack.",
+      "Prenda 40 maldições em criaturas inimigas.": "Attach 40 curses to enemy creatures.",
+      "Jogue 7 magias ou equipamentos no mesmo turno.": "Play 7 spells or equipment in the same turn.",
+      "Destrua 100 criaturas inimigas.": "Destroy 100 enemy creatures.",
+      "Vença 20 lutas.": "Win 20 battles.",
+      "Cause 500 de dano aos chefes.": "Deal 500 damage to bosses.",
+      "Anule 5 danos na mesma luta, com Fumaça, bloqueio ou escudo.": "Negate 5 damage hits in the same battle, with Smoke, blocks or shields.",
+      "+1 de ataque na arma e Veneno 2 em uma criatura inimiga": "+1 weapon attack and Poison 2 to an enemy creature",
+      "+1 de ataque por criatura sua morta nesta luta, até +5": "+1 attack per creature of yours that died this battle, up to +5",
+      "Caçador": "Hunter",
+      "Contrata barato, demite rápido e sempre tem outro na fila.": "Hires cheap, fires fast and always has another one in line.",
+      "Mão de Obra Barata": "Cheap Labor",
+      "Temporada de Caça": "Hunting Season",
+      "Enfraqueça, capture e use contra o dono.": "Weaken, capture and use it against its owner.",
+      "Descartáveis": "Disposables",
+      "Brutamontes": "Bruisers",
+      "Ligeiros": "Quick Ones",
+      "Equipados": "Equipped",
+      "Captura": "Capture",
+      "Hora Extra": "Overtime",
+      "Suas criaturas em campo recebem +1/+1.": "Your creatures in play gain +1/+1.",
+      "criaturas suas que entraram em campo": "creatures of yours put into play",
+      "Entrevista em Grupo": "Group Interview",
+      "Veja as 3 cartas do topo do seu baralho e leve uma criatura para a mão. As outras vão para o fundo.": "Look at the top 3 cards of your deck and take one creature into your hand. The others go to the bottom.",
+      "Ponha 60 criaturas em campo com o Caçador.": "Put 60 creatures into play with the Hunter.",
+      "Promoção Relâmpago": "Fast-Track Promotion",
+      "Sua criatura com mais ataque recebe +4 de ataque e Atropelar neste turno.": "Your creature with the highest attack gains +4 attack and Trample this turn.",
+      "Cause 10 de dano em um golpe de uma única criatura com o Caçador.": "Deal 10 damage in one hit from a single creature with the Hunter.",
+      "Shinobi": "Shinobi",
+      "Tradição milenar, aluguel atrasado e uma lâmina que não para de crescer.": "Ancient tradition, overdue rent and a blade that won't stop growing.",
+      "Herança do Clã": "Clan Heritage",
+      "Rodízio Suspeito": "Suspicious Buffet",
+      "Sirva veneno e espere o prato agir.": "Serve poison and wait for the dish to work.",
+      "Golpe Único": "One Big Hit",
+      "Forja": "Forge",
+      "Sombras": "Shadows",
+      "Arremesso": "Throw",
+      "Veneno": "Poison",
+      "Passo das Sombras": "Shadow Step",
+      "Neste turno, seu ataque com arma pode atingir o herói mesmo com a mesa ocupada.": "This turn, your weapon attack can hit the hero even if their board isn't empty.",
+      "melhorias na arma": "weapon upgrades",
+      "Troca de Mão": "Hand Swap",
+      "Sua arma troca o ataque pela durabilidade. Depois, recebe +1 de cada.": "Your weapon swaps its attack and durability. Then it gains +1 of each.",
+      "Ataque com uma arma de 8 ou mais de ataque.": "Attack with a weapon with 8 or more attack.",
+      "Tempero da Casa": "House Seasoning",
+      "Veneno 2 em todas as criaturas inimigas.": "Poison 2 to all enemy creatures.",
+      "Aplique 25 de Veneno.": "Apply 25 Poison.",
+      "Hacker": "Hacker",
+      "Invocado por engano. Resolve tudo sem sair da cama.": "Summoned by mistake. Solves everything without leaving bed.",
+      "Kit de Sobrevivência": "Survival Kit",
+      "No Ar": "On Air",
+      "Abra a live e deixe o chat escolher as magias.": "Go live and let chat pick the spells.",
+      "Spam": "Spam",
+      "Bots": "Bots",
+      "Malware": "Malware",
+      "Nuvem": "Cloud",
+      "Ao Vivo": "Live",
+      "Ctrl+V": "Ctrl+V",
+      "Neste turno, sua próxima magia comum de custo até 3 faz efeito duas vezes.": "This turn, your next common spell that costs up to 3 takes effect twice.",
+      "magias jogadas": "spells played",
+      "Desfazer": "Undo",
+      "A última magia comum que você jogou volta para a sua mão.": "The last common spell you played returns to your hand.",
+      "Ative o Overclock 15 vezes.": "Activate Overclock 15 times.",
+      "Botnet": "Botnet",
+      "Encha sua mesa de Pop-ups 1/1.": "Fill your board with 1/1 Pop-ups.",
+      "Ponha 50 criaturas em campo com o Hacker.": "Put 50 creatures into play with the Hacker.",
+      "Rei dos Ratos": "Rat King",
+      "Dedetizar o porão da taverna": "Exterminate the pests in the tavern cellar",
+      "Lobo Solitário": "Lone Wolf",
+      "Buscar o lobo que late no condomínio": "Pick up the wolf that barks all night",
+      "Slime de Esgoto": "Sewer Slime",
+      "Desentupir o esgoto real": "Unclog the royal sewer",
+      "Bando de Goblins": "Goblin Gang",
+      "Cobrar a dívida dos goblins": "Collect the goblins' debt",
+      "Esqueletos do Cemitério": "Graveyard Skeletons",
+      "Encerrar a festa no cemitério": "Shut down the graveyard party",
+      "Cogumelo Tóxico": "Toxic Mushroom",
+      "Vistoriar a horta suspeita": "Inspect the suspicious garden",
+      "Bruxa do Brejo": "Swamp Witch",
+      "Entregar a intimação à bruxa": "Serve the witch her summons",
+      "Troll da Ponte": "Bridge Troll",
+      "Renegociar o pedágio da ponte": "Renegotiate the bridge toll",
+      "Alfa da Matilha": "Alpha of the Pack",
+      "Multar a matilha sem coleira": "Fine the pack with no leash",
+      "Mímico": "Mimic",
+      "Abrir o baú. É só abrir o baú.": "Open the chest. Just open the chest.",
+      "Disco Voador": "Flying Saucer",
+      "Devolver as vacas ao chão": "Put the cows back on the ground",
+      "Vampiro de Praia": "Beach Vampire",
+      "Tirar o vampiro da praia antes do verão": "Get the vampire off the beach before summer",
+      "Silverpawn": "Silverpawn",
+      "Pedir para o urso abaixar o som": "Ask the bear to turn it down",
+      "Medusa de Ressaca": "Hungover Medusa",
+      "Pedir silêncio na festa da Medusa": "Ask for quiet at Medusa's party",
+      "Flautista Desafinado": "Off-Key Piper",
+      "Comprar a flauta. Qualquer preço.": "Buy the flute. Any price.",
+      "Cavaleiro sem Cabeça": "Headless Horseman",
+      "Devolver uma cabeça perdida": "Return a lost head",
+      "Paladino Vaidoso": "Vain Paladin",
+      "Elogiar o paladino até ele ir embora": "Compliment the paladin until he leaves",
+      "Feiticeira Indecisa": "Indecisive Sorceress",
+      "Ajudar a feiticeira a escolher uma varinha": "Help the sorceress choose a wand",
+      "Arqueira Míope": "Nearsighted Archer",
+      "Encontrar os óculos da arqueira": "Find the archer's glasses",
+      "Lince": "Lynx",
+      "Salvar pelo menos um vaso": "Save at least one vase",
+      "Cobra no Barril": "Snake in a Barrel",
+      "Vigiar um barril suspeito": "Watch a suspicious barrel",
+      "Centauro ao Contrário": "Backwards Centaur",
+      "Dizer ao centauro que ele está ao contrário. Com jeitinho.": "Tell the centaur he's backwards. Gently.",
+      "Guerreira Blá-Blá-Blá": "Blah-Blah-Blah Warrior",
+      "Explicar à guerreira que ela está do seu lado": "Explain to the warrior that she's on your side",
+      "Rodolf": "Rodolf",
+      "Derrotar Rodolf.": "Defeat Rodolf.",
+      "A coroa se parte!": "The crown splits!",
+      "O rei está acuado!": "The king is cornered!",
+      "O balcão agora sabe o seu nome.": "The front desk now knows your name.",
+      "Primeiro Serviço": "First Job",
+      "Vença 1 luta.": "Win 1 battle.",
+      "Estagiário": "Intern",
+      "Nem uma mancha. Suspeito.": "Not a single stain. Suspicious.",
+      "Uniforme Limpo": "Clean Uniform",
+      "Da rodada 4 em diante, vença uma luta sem perder vida.": "From round 4 on, win a battle without losing health.",
+      "Avental Branco": "White Apron",
+      "O fio também era emprestado.": "The thread was borrowed too.",
+      "Por um Fio": "By a Thread",
+      "Vença uma luta com 1 de vida.": "Win a battle with 1 health.",
+      "Ainda Respira": "Still Breathing",
+      "Pediram uma lição. Você deu o curso.": "They asked for a lesson. You gave the whole course.",
+      "Troco a Mais": "Extra Change",
+      "Cause 20 de dano ou mais ao chefe em um turno.": "Deal 20 or more damage to the boss in one turn.",
+      "Rachada": "Cracked",
+      "Três de uma vez, e ainda varreu embaixo.": "Three at once, and you even swept underneath.",
+      "Faxina Geral": "Spring Cleaning",
+      "Destrua 3 criaturas inimigas no mesmo turno seu.": "Destroy 3 enemy creatures in one of your turns.",
+      "Vassourada": "Broom Sweep",
+      "A mesa, no caso, era sua.": "The table, in this case, was yours.",
+      "Virada de Mesa": "Turning the Tables",
+      "Vença depois de estar com 5 de vida ou menos contra 15 ou mais do chefe.": "Win after having 5 health or less against a boss with 15 or more.",
+      "Teimosia Pura": "Pure Stubbornness",
+      "Metade do contrato. Metade da paciência.": "Half the contract. Half the patience.",
+      "Período de Experiência": "Trial Period",
+      "Chegue à rodada 5.": "Reach round 5.",
+      "Crachá": "Badge",
+      "Dez serviços. Zero agradecimentos.": "Ten jobs. Zero thank-yous.",
+      "Contrato Cumprido": "Contract Fulfilled",
+      "Vença 1 run.": "Win 1 run.",
+      "Veterano da Casa": "House Veteran",
+      "A folha de pagamento chorou.": "The payroll cried.",
+      "Quadro Completo": "Fully Staffed",
+      "Vença uma run com cada classe.": "Win a run with each class.",
+      "Folha de Pagamento": "Payroll",
+      "O urso já pede para você não voltar.": "The bear is already asking you not to come back.",
+      "Bis em Três Vozes": "Encore in Three Voices",
+      "Vença o Silverpawn com cada classe.": "Beat Silverpawn with each class.",
+      "Acorde de Urso": "Bear Chord",
+      "Ninguém leu, mas estão todos arquivados.": "Nobody read them, but they're all on file.",
+      "Cem Currículos": "A Hundred Résumés",
+      "Jogue 100 cartas diferentes.": "Play 100 different cards.",
+      "Arquivo Morto": "Dead Files",
+      "Todas especiais. Todas exigentes.": "All special. All demanding.",
+      "Vitrine Particular": "Private Showcase",
+      "Jogue as 8 cartas especiais de uma mesma classe.": "Play all 8 special cards of a single class.",
+      "Vitrine": "Showcase",
+      "Alguns posaram. Outros fugiram.": "Some posed. Others ran.",
+      "Parede de Retratos": "Wall of Portraits",
+      "Vença todos os chefes ao menos uma vez.": "Beat every boss at least once.",
+      "Cobrador Oficial": "Official Collector",
+      "Demitiu até quem não tinha contratado.": "Fired even the ones you never hired.",
+      "Equipe Enxuta": "Lean Team",
+      "Vença a run com 20 cartas ou menos no baralho.": "Win the run with 20 cards or fewer in your deck.",
+      "Folha em Branco": "Blank Sheet",
+      "O básico, só que dez vezes.": "The basics, but ten times.",
+      "Nada de Especial": "Nothing Special",
+      "Vença a run sem carta especial no baralho.": "Win the run with no special card in your deck.",
+      "Feijão com Arroz": "Meat and Potatoes",
+      "O carteiro mandou parabéns. Atrasado.": "The mailman sent congratulations. Late.",
+      "Expresso do Reino": "Kingdom Express",
+      "Vença a run em até 60 turnos no total.": "Win the run in 60 total turns or fewer.",
+      "Buzina": "Horn",
+      "O poder existia. A vontade, não.": "The power was there. The will was not.",
+      "Mãos no Bolso": "Hands in Pockets",
+      "Vença a run sem usar o poder heroico.": "Win the run without using your hero power.",
+      "E era mesmo.": "And it was.",
+      "Era Só um Barril": "It Was Just a Barrel",
+      "Vença a Cobra no Barril sem quebrar nenhum barril.": "Beat the Snake in a Barrel without breaking any barrels.",
+      "Barril": "Barrel",
+      "A história era ótima.": "It was a great story.",
+      "Deixa Ela Terminar": "Let Her Finish",
+      "Vença a Guerreira Blá-Blá-Blá jogando no máximo 2 cartas por turno.": "Beat the Blah-Blah-Blah Warrior playing at most 2 cards per turn.",
+      "Bom Ouvinte": "Good Listener",
+      "Agora são três lobos solitários.": "Now there are three lone wolves.",
+      "Solidão Compartilhada": "Shared Loneliness",
+      "Vença o Lobo Solitário depois de ele encher a própria mesa.": "Beat the Lone Wolf after he fills his own board.",
+      "Lua Cheia": "Full Moon",
+      "Clipe, chiclete e vitória.": "Paper clip, gum and victory.",
+      "Quebrou o Galho": "Good Enough",
+      "Dê o golpe final no chefe com um Quebra-Galho.": "Land the final blow on the boss with a Stopgap.",
+      "Gambiarra Certificada": "Certified Jury-Rig",
+      "A atendente escondeu a sineta.": "The clerk hid the bell.",
+      "Já Ouvimos": "We Heard You",
+      "Toque 30 vezes na sineta durante o turno do inimigo, na mesma luta.": "Ring the bell 30 times during the enemy's turn, in the same battle.",
+      "Abafada": "Muffled",
+      "A causa foi você.": "The cause was you.",
+      "Justa Causa": "Just Cause",
+      "No seu turno, perca 3 criaturas suas.": "On your turn, lose 3 of your creatures.",
+      "Carta de Demissão": "Resignation Letter",
+      "Ela já tem armário no necrotério.": "It already has a locker at the morgue.",
+      "Morreu, mas Passa Bem": "Dead, but Doing Fine",
+      "Jogue a Fênix Teimosa 5 vezes na mesma luta.": "Play the Stubborn Phoenix 5 times in the same battle.",
+      "Chamuscada": "Singed",
+      "Reunião encerrada sem decisões.": "Meeting adjourned with no decisions.",
+      "Podia Ser um E-mail": "Could Have Been an Email",
+      "Encerre 3 turnos seguidos sem fazer nada e vença a luta.": "End 3 turns in a row without doing anything and win the battle.",
+      "Presente na Reunião": "Present at the Meeting",
+      "Mensagem entregue. Na cabeça.": "Message delivered. On the head.",
+      "Correio Aéreo": "Air Mail",
+      "Dê o golpe final no chefe com um Pombo.": "Land the final blow on the boss with a Pigeon.",
+      "Arrulho": "Coo",
+      "Ele ia dizer alguma coisa.": "He was about to say something.",
+      "Já Tentou Reiniciar?": "Have You Tried Restarting?",
+      "Use a Tela Azul no Dragão no Meio da Frase.": "Use the Blue Screen on the Mid-Sentence Dragon.",
+      "Suporte Nível 1": "Tier 1 Support",
+      "Nenhum deles assinou nada.": "None of them signed anything.",
+      "Zoológico Sem Alvará": "Unlicensed Zoo",
+      "Tenha 3 criaturas capturadas em campo.": "Have 3 captured creatures in play.",
+      "Jaula": "Cage",
+      "A moeda tem até nome.": "The coin even has a name.",
+      "Muquirana de Carteirinha": "Card-Carrying Cheapskate",
+      "Vença uma run com o Caçador sem gastar moedas.": "Win a run with the Hunter without spending coins.",
+      "Cofrinho": "Piggy Bank",
+      "O discurso durou mais que a luta.": "The speech lasted longer than the battle.",
+      "Um Golpe, Um Monólogo": "One Hit, One Monologue",
+      "Cause 15 de dano ou mais em um golpe com a arma do Shinobi.": "Deal 15 or more damage in one hit with the Shinobi's weapon.",
+      "Dramático": "Dramatic",
+      "O dojo respira até o mês que vem.": "The dojo can breathe until next month.",
+      "Aluguel em Dia": "Rent Paid",
+      "Vença uma run com o Shinobi.": "Win a run with the Shinobi.",
+      "Dojo": "Dojo",
+      "Levantar era opcional.": "Getting up was optional.",
+      "Sem Sair da Cama": "Without Leaving Bed",
+      "Vença uma luta com o Hacker sem jogar criaturas.": "Win a battle with the Hacker without playing creatures.",
+      "Travesseiro": "Pillow",
+      "O síndico foi avisado.": "The landlord has been notified.",
+      "Dedetização Completa": "Full Extermination",
+      "Vença o Rei dos Ratos antes de ele receber a Ratazana Real.": "Beat the Rat King before he gets the Royal Rat.",
+      "Queijo": "Cheese",
+      "Devolveram os ingressos.": "The tickets were refunded.",
+      "Show Cancelado": "Show Canceled",
+      "Vença o Silverpawn antes do Bis.": "Beat Silverpawn before the Encore.",
+      "Plateia Difícil": "Tough Crowd",
+      "Bateu o ponto. E o balcão. E o chefe.": "Punched the clock. And the counter. And the boss.",
+      "O chefe pediu para falar com o gerente.": "The boss asked to speak to the manager.",
+      "O golpe tem CEP próprio.": "The punch has its own zip code.",
+      "Punho de Ferro": "Iron Fist",
+      "Uma pitada. Duas. Virou o pote.": "One pinch. Two. The whole jar.",
+      "A receita pedia “a gosto”. Foi a gosto.": "The recipe said “to taste”. It was to taste.",
+      "A panela derreteu antes do cliente.": "The pan melted before the customer did.",
+      "Caveira de Cozinha": "Kitchen Skull",
+      "Registro em dia. Bom senso, nem tanto.": "License up to date. Common sense, not so much.",
+      "Não passa mais no detector. O detector foge.": "It no longer gets past the detector. The detector runs.",
+      "A espada agora tem espada.": "The sword now has a sword.",
+      "Lâmina Registrada": "Registered Blade",
+      "Leu os currículos na vertical.": "Read the résumés vertically.",
+      "O refeitório pediu socorro.": "The cafeteria asked for help.",
+      "Ninguém sabe o nome de ninguém.": "Nobody knows anyone's name.",
+      "Fila de Admissão": "Hiring Line",
+      "Uma cajadada. O cajado pediu férias.": "One stone. The stone asked for vacation.",
+      "O terceiro coelho só estava passando.": "The third bird was just passing by.",
+      "Cajadada": "One Stone",
+      "Sopa resolve quase tudo.": "Soup fixes almost everything.",
+      "O médico assinou sem olhar.": "The doctor signed without looking.",
+      "Voltou melhor do que nasceu.": "Came back better than new.",
+      "Caso de Estudo": "Case Study",
+      "Leu a apólice. Funcionou.": "Read the policy. It worked.",
+      "O chefe errou? Não. Você é que é caro.": "Did the boss miss? No. You're just expensive.",
+      "A seguradora faliu. Você, não.": "The insurance company went bankrupt. You didn't.",
+      "Blindada": "Armored",
+      "É boa. Mas é a mesma.": "It's good. But it's the same one.",
+      "O vizinho já sabe a letra.": "The neighbor already knows the lyrics.",
+      "A passiva pediu para ser ativa.": "The passive asked to be active.",
+      "Disco Riscado": "Broken Record",
+      "Estava na bula. Em letra pequena.": "It was on the label. In fine print.",
+      "A bula virou livro.": "The label became a book.",
+      "O livro virou série.": "The book became a series.",
+      "Contraindicado": "Not Recommended",
+      "O mestre de cerimônias se perdeu.": "The master of ceremonies got lost.",
+      "Perdeu o ar no meio da quarta.": "Ran out of breath halfway through the fourth.",
+      "Usou o ar dos outros.": "Used everyone else's breath.",
+      "Balão de Fala": "Speech Bubble",
+      "Profissão definida. A família respirou.": "Career chosen. The family is relieved.",
+      "Cinco crachás, um pescoço.": "Five badges, one neck.",
+      "Quinze profissões e nenhuma folga.": "Fifteen careers and no days off.",
+      "Faz-Tudo": "Jack of All Trades",
+      "O crachá já tem foto.": "The badge has a photo now.",
+      "A foto já está velha.": "The photo is already old.",
+      "O crachá virou relíquia.": "The badge became a relic.",
+      "A guilda cobra ingresso para ver o crachá.": "The guild charges admission to see the badge.",
+      "Crachá de Ouro": "Golden Badge",
+      "Todas com contrato de experiência.": "All on a trial contract.",
+      "Duas voltaram com nome falso.": "Two came back under fake names.",
+      "O reino inteiro já trabalhou para você.": "The whole kingdom has worked for you.",
+      "Chefe do RH": "Head of HR",
+      "A meta era 499.": "The goal was 499.",
+      "A meta agora é outra. Sempre é outra.": "The goal changed. It always does.",
+      "O gráfico saiu do papel e subiu pela parede.": "The chart left the page and climbed the wall.",
+      "Gráfico": "Chart",
+      "Saíram sem levar a mobília.": "They left without taking the furniture.",
+      "O oficial de justiça pediu autógrafo.": "The bailiff asked for an autograph.",
+      "Sobrou o porão. O porão é seu.": "Only the cellar was left. The cellar is yours.",
+      "Martelo do Juiz": "Judge's Gavel",
+      "Primeiro degrau. Rangeu.": "First step. It creaked.",
+      "A vista daqui já cobra ingresso.": "The view from here already charges admission.",
+      "O elevador é só para diretores. Você foi pela janela.": "The elevator is for directors only. You went through the window.",
+      "Leu as letras miúdas. Todas as dez.": "Read the fine print. All ten of them.",
+      "Letra Dourada": "Golden Letter",
+      "Estavam atrás do balcão o tempo todo.": "They were behind the counter the whole time.",
+      "A gaveta de baixo também abre.": "The bottom drawer opens too.",
+      "Não sobrou gaveta.": "No drawers left.",
+      "Lupa": "Magnifying Glass",
+      "O primeiro poder ficou com ciúme.": "The first power got jealous.",
+      "Agora são três reuniões por dia.": "Now it's three meetings a day.",
+      "Tem poder sobrando na geladeira.": "There are leftover powers in the fridge.",
+      "Multitarefa": "Multitasker",
+      "Pagou em dinheiro. Trocado.": "Paid in cash. Small change.",
+      "Já tem a chave da porta dos fundos.": "Already has the back door key.",
+      "A casa é praticamente sua.": "The house is practically yours.",
+      "Interfone": "Intercom",
+      "Chefe Bem Alimentado": "Well-Fed Boss",
+      "Chefes com +3 de vida.": "Bosses with +3 health.",
+      "Envelope Lacrado": "Sealed Envelope",
+      "Um dos três pacotes vem fechado e mostra só o tipo.": "One of the three packs comes sealed and shows only its type.",
+      "Mão Extra": "Extra Hand",
+      "O chefe começa com 1 carta a mais.": "The boss starts with 1 extra card.",
+      "Estoque Baixo": "Low Stock",
+      "A loja mostra 2 opções em vez de 3.": "The shop shows 2 options instead of 3.",
+      "Casa Cheia": "Full House",
+      "O Bis do Silverpawn chama três Fãs.": "Silverpawn's Encore calls three Fans.",
+      "Corte de Pessoal": "Layoffs",
+      "Nas rodadas 4 e 8, você começa com 1 carta a menos.": "On rounds 4 and 8, you start with 1 less card.",
+      "Plano de Saúde Básico": "Basic Health Plan",
+      "Você começa cada luta com 2 de vida a menos.": "You start each battle with 2 less health.",
+      "Treinamento Corrido": "Rushed Training",
+      "A primeira passiva oferece 2 opções.": "The first passive offers 2 options.",
+      "Chefe de Plantão": "Boss on Call",
+      "Da rodada 6 em diante, o chefe começa com uma criatura em campo.": "From round 6 on, the boss starts with a creature in play.",
+      "Juros sobre Juros": "Compound Interest",
+      "O chefe da rodada 10 tem mais 10 de vida.": "The round 10 boss has 10 extra health.",
+      "Chefe inimigo": "Enemy boss",
+      "Seu herói": "Your hero",
+      "Arma equipada": "Equipped weapon",
+      "Arma do inimigo": "Enemy weapon",
+      "Inspeção de carta": "Card inspection",
+      "Voltar ao menu": "Back to menu",
+      "Histórico da luta": "Battle log",
+      "Histórico (H)": "Log (H)",
+      "Fechar o histórico": "Close the log",
+      "Baralho": "Deck",
+      "Sabedoria": "Wisdom",
+      "Coragem": "Courage",
+      "Força": "Power",
+      "Cara!": "Heads!",
+      "Coroa!": "Tails!",
+      "Precisa de uma criatura sua em campo.": "You need a creature of your own in play.",
+      "Sua mão está cheia.": "Your hand is full.",
+      "Seu baralho acabou.": "Your deck is empty.",
+      "A próxima magia já será copiada.": "The next spell will already be copied.",
+      "Nenhuma magia comum no seu descarte.": "No common spell in your discard pile.",
+      "Sua mesa está cheia.": "Your board is full.",
+      "Precisa de uma arma equipada.": "You need an equipped weapon.",
+      "Precisa de uma criatura inimiga em campo.": "You need an enemy creature in play.",
+      "Mão Pesada": "Heavy Hand",
+      "Cause # de dano ou mais em um golpe de uma única criatura.": "Deal # or more damage in one hit from a single creature.",
+      "Dose Caprichada": "Generous Dose",
+      "Deixe uma única criatura inimiga com # de Veneno.": "Get a single enemy creature to # Poison.",
+      "Porte de Espada": "Sword License",
+      "Ataque com uma arma de # ou mais de ataque.": "Attack with a weapon with # or more attack.",
+      "Contratação em Massa": "Mass Hiring",
+      "Ponha # criaturas suas em campo no mesmo turno.": "Put # of your creatures into play in the same turn.",
+      "Dois Coelhos": "Two Birds",
+      "Destrua # criaturas inimigas com uma única ação.": "Destroy # enemy creatures with a single action.",
+      "Atestado Médico": "Doctor's Note",
+      "Restaure # de vida no mesmo turno.": "Restore # health in the same turn.",
+      "Seguro Contra Tudo": "All-Risk Insurance",
+      "Anule # danos na mesma luta, com Fumaça, bloqueio ou escudo.": "Negate # damage hits in the same battle, with Smoke, blocks or shields.",
+      "Vira o Disco": "Change the Record",
+      "Ative a mesma passiva # vezes na mesma luta.": "Activate the same passive # times in the same battle.",
+      "Efeito Colateral": "Side Effect",
+      "Cause # de dano por efeitos, sem contar ataques, na mesma luta.": "Deal # damage with effects, not counting attacks, in the same battle.",
+      "Fala Sem Respirar": "Talks Without Breathing",
+      "Jogue # magias ou equipamentos no mesmo turno.": "Play # spells or equipment in the same turn.",
+      "Carteira Assinada": "On the Payroll",
+      "Vença uma luta com 8 cartas do mesmo tipo no baralho.": "Win a battle with 8 cards of the same type in your deck.",
+      "Faça isso com 5 tipos diferentes.": "Do this with 5 different types.",
+      "Faça isso com 15 tipos diferentes.": "Do this with 15 different types.",
+      "Plano de Cargos": "Career Ladder",
+      "Vença # lutas.": "Win # battles.",
+      "Departamento Pessoal": "Staff Department",
+      "Ponha # criaturas em campo.": "Put # creatures into play.",
+      "Meta Batida": "Target Met",
+      "Cause # de dano aos chefes.": "Deal # damage to bosses.",
+      "Ordem de Despejo": "Eviction Notice",
+      "Destrua # criaturas inimigas.": "Destroy # enemy creatures.",
+      "Subindo na Vida": "Moving Up",
+      "Vença uma run com contrato de classe E ou maior.": "Win a run with a rank E contract or higher.",
+      "Vença uma run com contrato de classe B ou maior.": "Win a run with a rank B contract or higher.",
+      "Vença uma run com contrato de classe S ou maior.": "Win a run with a rank S contract or higher.",
+      "Vença uma run com contrato de classe SSS.": "Win a run with a rank SSS contract.",
+      "Achados e Achados": "Found and Found",
+      "Libere # cartas de Descoberta.": "Unlock # Discovery cards.",
+      "Segunda Opinião": "Second Opinion",
+      "Libere # poderes heroicos alternativos.": "Unlock # alternate hero powers.",
+      "Diarista": "Day Laborer",
+      "Termine # Serviços do Dia.": "Finish # Daily Jobs.",
+      "A Ratazana Real vem aí!": "Here comes the Royal Rat!",
+      "Quinta Série!": "Class Clowns!",
+      "Abdução!": "Abduction!",
+      "Acertei?": "Did I hit it?",
+      "Tributo inválido.": "Invalid tribute.",
+      "Alvo inválido.": "Invalid target.",
+      "Essa coluna está ocupada.": "That column is taken.",
+      "Magia anulada!": "Spell negated!",
+      "{0} foi anulada.": "{0} was negated.",
+      "{0} entrou calada.": "{0} entered silenced.",
+      "{0} fez efeito de novo.": "{0} took effect again.",
+      "{0} pulou o resto do turno.": "{0} skipped the rest of the turn.",
+      "Esta criatura não pode atacar agora.": "This creature can't attack now.",
+      "{0} atacou você.": "{0} attacked you.",
+      "{0} atacou {1}.": "{0} attacked {1}.",
+      "Você: {0}.": "You: {0}.",
+      "Não há nada para escolher.": "There is nothing to choose.",
+      "Escolha uma criatura.": "Choose a creature.",
+      "{0} foi contratado.": "{0} was hired.",
+      "{0} morreram.": "{0} died.",
+      "{0} morreu.": "{0} died.",
+      "Segunda chance!": "Second chance!",
+      "Você: voltou com {0} de vida.": "You: came back with {0} health.",
+      "{0} caiu.": "{0} fell.",
+      "{0} se levantou como um javali, com {1} de vida.": "{0} rose as a boar, with {1} health.",
+      "{0} pisou na mina.": "{0} stepped on the mine.",
+      "{0}: +{1} de Veneno ({2}).": "{0}: +{1} Poison ({2}).",
+      "Barril de {0}: -{1}.": "{0}'s barrel: -{1}.",
+      "{0} foi achada!": "{0} was found!",
+      "Soou o alarme!": "The alarm went off!",
+      "{0}: o dano não teve efeito.": "{0}: the damage had no effect.",
+      "{0}: o escudo anulou o dano.": "{0}: the shield negated the damage.",
+      "{0} bloqueou o dano.": "{0} blocked the damage.",
+      "{0}: +{1} de vida.": "{0}: +{1} health.",
+      "{0}: baralho vazio, Quebra-Galho {1}/{2}.": "{0}: empty deck, Stopgap {1}/{2}.",
+      "Mão cheia: {0} foi para o descarte.": "Hand full: {0} went to the discard pile.",
+      "{0}: mão cheia, uma carta foi para o descarte.": "{0}: hand full, a card went to the discard pile.",
+      "{0} entrou em campo ({1}).": "{0} entered play ({1}).",
+      "{0} dormiu.": "{0} fell asleep.",
+      "{0} se distraiu.": "{0} got distracted.",
+      "{0} virou pedra.": "{0} turned to stone.",
+      "{0} fugiu!": "{0} ran away!",
+      "{0} mudou de lado.": "{0} switched sides.",
+      "{0} roubou {1} da mão.": "{0} stole {1} from your hand.",
+      "{0} voltou.": "{0} came back.",
+      "{0} saiu de campo.": "{0} left play.",
+      "{0} lançou {1}.": "{0} cast {1}.",
+      "{0} entrou na sua mão.": "{0} was added to your hand.",
+      "{0} inverteu: {1}/{2}.": "{0} inverted: {1}/{2}.",
+      "{0} foi calada.": "{0} was silenced.",
+      "{0}: magias não o afetam.": "{0}: spells don't affect him.",
+      "{0} voltou para o baralho!": "{0} returned to the deck!",
+      "{0} voltou para o baralho.": "{0} returned to the deck.",
+      "{0} passou adiante!": "{0} was passed on!",
+      "{0} veio do baralho.": "{0} came from the deck.",
+      "{0} voltou para a mão.": "{0} returned to hand.",
+      "Nenhum candidato!": "No candidates!",
+      "Não é a sua vez.": "It's not your turn.",
+      "Escolha uma carta primeiro.": "Choose a card first.",
+      "A carta não está na mão.": "The card isn't in your hand.",
+      "Javali não segura arma.": "A boar can't hold a weapon.",
+      "Mana insuficiente.": "Not enough mana.",
+      "Precisa de {0} {0|criatura sua|criaturas suas} para o tributo.": "You need {0} {0|creature|creatures} of yours for the tribute.",
+      "Precisa de uma criatura inimiga com até {0} de vida.": "You need an enemy creature with {0} health or less.",
+      "Precisa de uma criatura inimiga com Veneno.": "You need an enemy creature with Poison.",
+      "Você não tem Fumaça.": "You have no Smoke.",
+      "O inimigo está sem cartas na mão.": "The enemy has no cards in hand.",
+      "Não há {0} no seu baralho.": "There is no {0} in your deck.",
+      "Você ainda não jogou um Script Pronto nesta luta.": "You haven't played a Canned Script this battle yet.",
+      "Nenhuma criatura sua morreu ainda.": "None of your creatures has died yet.",
+      "Você ainda não capturou ninguém nesta luta.": "You haven't captured anyone this battle yet.",
+      "Nenhuma criatura morreu ainda.": "No creature has died yet.",
+      "Falta cumprir o requisito: {0}/{1}.": "Requirement not met yet: {0}/{1}.",
+      "Em recarga: {0} {0|turno|turnos}.": "Recharging: {0} {0|turn|turns}.",
+      "Você": "You",
+      "A troca inicial já aconteceu.": "The opening swap is already done.",
+      "Seu turno {0}": "Your turn {0}",
+      "Turno de {0}": "{0}'s turn",
+      "{0} voltou para a mão: estava na garantia.": "{0} returned to hand: it was under warranty.",
+      "{0} quebrou.": "{0} broke.",
+      "{0}: arma equipada, {1} {2}/{3}.": "{0}: weapon equipped, {1} {2}/{3}.",
+      "+{0} de ataque": "+{0} attack",
+      "+{0} de durabilidade": "+{0} durability",
+      "{0} melhorou: {1}.": "{0} upgraded: {1}.",
+      "Seu herói já atacou neste turno.": "Your hero already attacked this turn.",
+      "Você não tem uma arma.": "You don't have a weapon.",
+      "{0}: ataque com {1} em {2}.": "{0}: attack with {1} on {2}.",
+      "{0}: +{1} de ataque.": "{0}: +{1} attack.",
+      "Você só pode fazer uma Oferenda por turno.": "You can only make one Offering per turn.",
+      "Esta criatura não tem Oferenda.": "This creature has no Offering.",
+      "{0}: +{1} de Fumaça ({2}/{3}).": "{0}: +{1} Smoke ({2}/{3}).",
+      "{0}: {1} de Fumaça usada.": "{0}: {1} Smoke spent.",
+      "{0}: a Fumaça anulou o dano.": "{0}: Smoke negated the damage.",
+      "{0} está na garantia.": "{0} is under warranty.",
+      "{0} trocou: {1}/{2}.": "{0} swapped: {1}/{2}.",
+      "Morreu {0} vezes. Ainda sem aumento.": "Died {0} times. Still no raise.",
+      "Morreu {0} vezes e voltou ao serviço em todas.": "Died {0} times and came back to work every time.",
+      "Bateu ponto {0} vezes. Hora extra: nenhuma.": "Clocked in {0} times. Overtime: none.",
+      "Morreu {0} {0|vez|vezes}. O atestado não foi aceito.": "Died {0} {0|time|times}. The doctor's note was rejected.",
+      "Nunca morreu. O RH está investigando.": "Never died. HR is investigating.",
+      "É uma arma. Ganhou de todo mundo.": "It's a weapon. Beat everyone.",
+      "É uma magia. Os colegas protestaram.": "It's a spell. The coworkers protested.",
+      "Primeira run com o {0}: chegou à rodada {1}.": "First run with the {0}: reached round {1}.",
+      "É a primeira vez que você chega à rodada {0} com o {1}.": "It's your first time reaching round {0} with the {1}.",
+      "Primeira vitória contra: {0}.": "First win against: {0}.",
+      "Novo recorde com o {0}: {1} turnos.": "New record with the {0}: {1} turns.",
+      "Contratos de classe {0} liberados para o {1}.": "Rank {0} contracts unlocked for the {1}.",
+      "cumpri as 10 rodadas": "finished all 10 rounds",
+      "rodada {0}, caí para: {1}": "round {0}, lost to: {1}",
+      "Guild for Hire · Serviço de {0}: {1} ({2}), {3}. {4} turnos. {5}": "Guild for Hire · Job of {0}: {1} ({2}), {3}. {4} turns. {5}",
+      "Baralho Sorteado": "Random Deck",
+      "Escolha inválida.": "Invalid choice.",
+      "Comprar no escuro": "Buy blind",
+      "Uma carta sorteada da sua classe entra no baralho.": "A random card from your class is added to your deck.",
+      "Remover uma carta": "Remove a card",
+      "Tire uma carta do baralho até o fim da run.": "Take a card out of your deck until the end of the run.",
+      "Marmita da Guilda": "Guild Lunchbox",
+      "+{0} de vida máxima até o fim da run.": "+{0} maximum health until the end of the run.",
+      "Veja 3 cartas, sendo 1 neutra, e leve a que quiser.": "See 3 cards, including 1 neutral, and take the one you want.",
+      "Xerox Mágica": "Magic Photocopier",
+      "Leve uma cópia de uma carta do seu baralho. Não vale carta especial.": "Take a copy of a card from your deck. Special cards don't count.",
+      "Carta especial não pode ser copiada.": "Special cards can't be copied.",
+      "Trocar passiva": "Swap passive",
+      "Devolva uma passiva e escolha outra entre 3.": "Return a passive and choose another from 3.",
+      "Debaixo do balcão": "Under the counter",
+      "Escolha 1 entre 3 cartas especiais da sua classe.": "Choose 1 of 3 special cards from your class.",
+      "Esta opção não está à venda.": "This option isn't for sale.",
+      "Esgotado": "Sold out",
+      "Faltam moedas": "Not enough coins",
+      "Não dá agora": "Not available now",
+      "Música": "Music",
+      "Efeitos sonoros": "Sound effects",
+      "Velocidade das animações": "Animation speed",
+      "Idioma": "Language",
+      "Som desligado": "Sound off",
+      "Som ligado": "Sound on",
+      "Voltar ao padrão": "Reset to default",
+      "Escolha o alvo da sua arma.": "Choose your weapon's target.",
+      "Escolha o alvo do ataque.": "Choose the attack's target.",
+      "Escolha {0} {0|criatura sua|criaturas suas} para sacrificar.": "Choose {0} {0|creature|creatures} of yours to sacrifice.",
+      "Escolha quem capturar: até {0} de vida.": "Choose who to capture: up to {0} health.",
+      "Escolha uma criatura com Veneno.": "Choose a creature with Poison.",
+      "Escolha uma criatura sua.": "Choose one of your creatures.",
+      "Escolha uma criatura sua ou o seu herói.": "Choose one of your creatures or your hero.",
+      "Escolha um inimigo.": "Choose an enemy.",
+      "Escolha uma criatura inimiga.": "Choose an enemy creature.",
+      "Escolha a coluna.": "Choose the column.",
+      "Solte a carta para usar.": "Release the card to use it.",
+      "Descartáveis e Ligeiros": "Disposables and Quick Ones",
+      "Encha a mesa cedo e ataque primeiro.": "Fill the board early and attack first.",
+      "Enfraqueça, capture e jogue como sua.": "Weaken, capture and play it as your own.",
+      "Melhore a mesma arma a cada turno.": "Upgrade the same weapon every turn.",
+      "Envenene as grandes e espere agir.": "Poison the big ones and wait for it to work.",
+      "Magias e bots": "Spells and bots",
+      "Defenda com bots e junte magias no turno.": "Defend with bots and stack spells in one turn.",
+      "Gere magias aleatórias e guarde mana.": "Generate random spells and save mana.",
+      "Todas as classes": "All classes",
+      "Prêmio de boss": "Boss prize",
+      "Desde o começo": "From the start",
+      "Descoberta": "Discovery",
+      "Já pode sair nos pacotes de qualquer classe": "Can now appear in any class's packs",
+      "Já pode sair em {0}, de {1}": "Can now appear in {0}, for the {1}",
+      "Especiais": "Special",
+      "Poder heroico novo": "New hero power",
+      "Escolha na tela de baralho de {0}": "Choose it on the {0}'s deck screen",
+      "Conquista": "Achievement",
+      "Grau {0} de {1}": "Tier {0} of {1}",
+      "{0} de {1} graus": "{0} of {1} tiers",
+      "Conquista secreta.": "Secret achievement.",
+      "{0} de {1}": "{0} of {1}",
+      "Prêmio secreto": "Secret prize",
+      "Em uso": "In use",
+      "Usar": "Use",
+      "Guilda": "Guild",
+      "{0} de {1} conquistas": "{0} of {1} achievements",
+      "Você jogou {0}": "You played {0}",
+      "{0} jogou {1}": "{0} played {1}",
+      "Você lançou {0}": "You cast {0}",
+      "{0} lançou {1}": "{0} cast {1}",
+      "Você atacou com {0}": "You attacked with {0}",
+      "Você atacou": "You attacked",
+      "{0} atacou com {1}": "{0} attacked with {1}",
+      "{0} atacou": "{0} attacked",
+      "Você usou o poder": "You used your power",
+      "Você comprou": "You drew",
+      "{0} comprou": "{0} drew",
+      "Passiva: {0}": "Passive: {0}",
+      "carta escondida": "hidden card",
+      "Veneno +{0}": "Poison +{0}",
+      "calada": "silenced",
+      "inverteu": "inverted",
+      "bloqueou": "blocked",
+      "imune": "immune",
+      "pedra": "stone",
+      "dormiu": "fell asleep",
+      "distraída": "distracted",
+      "capturada": "captured",
+      "mudou de lado": "switched sides",
+      "voltou": "came back",
+      "saiu de campo": "left play",
+      "mina": "mine",
+      "Fumaça +{0}": "Smoke +{0}",
+      "Fumaça anulou": "Smoke negated",
+      "mão cheia": "hand full",
+      "−{0} de vida": "−{0} health",
+      "+{0} de vida": "+{0} health",
+      "entrou em campo": "entered play",
+      "morreu": "died",
+      "Nada aconteceu ainda.": "Nothing has happened yet.",
+      "Começo da luta": "Battle start",
+      "{0} {0|moeda|moedas}": "{0} {0|coin|coins}",
+      "Contrato simples: nenhuma característica extra.": "Simple contract: no extra traits.",
+      "Características da Guilda": "Guild Traits",
+      "Cada classe de contrato soma uma regra às anteriores. Vencer uma run libera a próxima, em cada herói. Com o {0}, você assina até a {1}.": "Each contract rank adds a rule to the previous ones. Winning a run unlocks the next one, for each hero. With the {0}, you can sign up to {1}.",
+      "Contrato simples": "Simple contract",
+      "O jogo como ele é.": "The game as it is.",
+      "Classe anterior": "Previous rank",
+      "Próxima classe": "Next rank",
+      "Contrato classe {0}": "Rank {0} contract",
+      "+{0} e:": "+{0} and:",
+      "Sem características extras.": "No extra traits.",
+      "Vença uma run para liberar a {0}.": "Win a run to unlock {0}.",
+      "Poder heroico": "Hero power",
+      "trancado": "locked",
+      "Para liberar: {0}{1}": "To unlock: {0}{1}",
+      "Liberada": "Unlocked",
+      "Aceitar missão": "Accept mission",
+      "{0} Paga {1}": "{0} Pays {1}",
+      "Funcionário do Mês": "Employee of the Month",
+      "de dano. {0}": "damage. {0}",
+      "Entrou na sua ficha": "Added to your record",
+      "E mais {0}.": "And {0} more.",
+      "Serviço de {0}": "Job of {0}",
+      "Você já cumpriu o serviço de hoje. Amanhã tem outro, e faltar não custa nada.": "You've already done today's job. There's another one tomorrow, and skipping costs nothing.",
+      "Uma run por dia, igual para todo mundo: mesmas cartas iniciais, mesmos chefes, mesmas regras. Só vale uma tentativa.": "One run per day, the same for everyone: same starting cards, same bosses, same rules. Only one attempt counts.",
+      "{0} cartas iniciais, sorteadas para hoje.": "{0} starting cards, drawn for today.",
+      "Ver cartas": "View cards",
+      "Características de hoje": "Today's traits",
+      "Resultado para copiar": "Result to copy",
+      "Voltar": "Back",
+      "Copiar resultado": "Copy result",
+      "Continuar o serviço": "Continue the job",
+      "Começar o serviço": "Start the job",
+      "Terminar o de {0}": "Finish the one from {0}",
+      "Resumo": "Summary",
+      "Chefes": "Bosses",
+      "Recordes": "Records",
+      "Histórico": "History",
+      "Ficha": "Record",
+      "Conquistas": "Achievements",
+      "Balcão": "Counter",
+      "Maior golpe de uma criatura": "Biggest hit from a creature",
+      "{0} de dano": "{0} damage",
+      "Arma mais forte em um ataque": "Strongest weapon in an attack",
+      "{0} de ataque": "{0} attack",
+      "Maior Veneno em uma criatura": "Most Poison on a creature",
+      "Criaturas em campo no mesmo turno": "Creatures put into play in one turn",
+      "Criaturas destruídas em uma ação": "Creatures destroyed in one action",
+      "Magias no mesmo turno": "Spells in one turn",
+      "Vida restaurada em um turno": "Health restored in one turn",
+      "Danos anulados em uma luta": "Damage hits negated in one battle",
+      "Mesma passiva em uma luta": "Same passive in one battle",
+      "{0} {0|vez|vezes}": "{0} {0|time|times}",
+      "Dano por efeitos em uma luta": "Effect damage in one battle",
+      "Lutas vencidas": "Battles won",
+      "Dano aos chefes": "Damage to bosses",
+      "Criaturas em campo": "Creatures put into play",
+      "Criaturas destruídas": "Creatures destroyed",
+      "Veneno aplicado": "Poison applied",
+      "Capturas": "Captures",
+      "Scripts Prontos jogados": "Canned Scripts played",
+      "Tributos pagos": "Tributes paid",
+      "Melhorias de arma": "Weapon upgrades",
+      "Serviços do Dia": "Daily Jobs",
+      "Embaixo do nome da classe.": "Below the class name.",
+      "Costas do seu baralho.": "The back of your deck.",
+      "Placa do herói e cartas de criatura.": "Hero plate and creature cards.",
+      "Cor e som.": "Color and sound.",
+      "{0} V · {1} D": "{0} W · {1} L",
+      "Rodada {0}": "Round {0}",
+      "Runs": "Runs",
+      "Vitórias": "Wins",
+      "Melhor rodada": "Best round",
+      "Menos turnos": "Fewest turns",
+      "Sua ficha está em branco. Termine uma run e ela começa a contar.": "Your record is blank. Finish a run and it starts counting.",
+      "Totais": "Totals",
+      "do dia": "daily",
+      "Dez serviços cumpridos em {0} {0|turno|turnos}.": "Ten jobs done in {0} {0|turn|turns}.",
+      "Caiu na rodada {0} para: {1}. {2} {2|turno|turnos}.": "Fell in round {0} to: {1}. {2} {2|turn|turns}.",
+      "Nenhuma run terminada ainda.": "No finished runs yet.",
+      "Original": "Original",
+      "Oferenda": "Offering",
+      "Magia comum": "Common spell",
+      "Calada:": "Silenced:",
+      "perdeu os efeitos.": "lost its effects.",
+      "{0} equipamentos:": "{0} equipment:",
+      "Ocupa uma das suas três colunas.": "Takes up one of your three columns.",
+      "Faz efeito e vai para o descarte.": "Takes effect and goes to the discard pile.",
+      "Fica preso a uma criatura. Cada uma pode levar vários, e todos somam.": "Stays attached to a creature. Each one can carry several, and they all add up.",
+      "Fica ativa pelo tempo escrito. Só uma de cada vez.": "Stays active for the time written. Only one at a time.",
+      "Seu herói ataca uma vez por turno e gasta 1 de durabilidade.": "Your hero attacks once per turn and spends 1 durability.",
+      "Sacrifica esta criatura: {0}. Você compra 1 carta. Uma vez por turno.": "Sacrifices this creature: {0}. You draw 1 card. Once per turn.",
+      "Sacrifica esta criatura: {0} para a sua arma. Você compra 1 carta. Uma vez por turno.": "Sacrifices this creature: {0} for your weapon. You draw 1 card. Once per turn.",
+      "Turno {0}": "Turn {0}",
+      "Próxima magia em dobro": "Next spell doubled",
+      "Arma alcança o chefe": "Weapon can reach the boss",
+      "Próximo turno: arma +{0}, só contra criaturas": "Next turn: weapon +{0}, creatures only",
+      "Arma só ataca criaturas neste turno": "Weapon only attacks creatures this turn",
+      "Arma na garantia": "Weapon under warranty",
+      "Imune a dano": "Immune to damage",
+      "Seu herói virou pedra": "Your hero turned to stone",
+      "Sem óculos: quem atacar vira pedra": "No glasses: whoever attacks turns to stone",
+      "A Cobra se escondeu: quebre o barril dela ou sofra 4": "The Snake is hiding: break her barrel or take 4",
+      "Mina no chão: sua próxima criatura sofre 3 ({0} minas)": "Land mine: your next creature takes 3 ({0} mines)",
+      "Mina no chão: sua próxima criatura sofre 3": "Land mine: your next creature takes 3",
+      "Mina no chão: a próxima criatura dele sofre 3": "Land mine: their next creature takes 3",
+      "Ele quer atenção: cause dano a ele ou sofra 3": "He wants attention: damage him or take 3",
+      "Ela vai pular seu turno: mais {0} {0|carta|cartas}": "She will skip your turn: {0} more {0|card|cards}",
+      "Sua próxima criatura entra calada": "Your next creature enters silenced",
+      "Próximo rato dele: +{0} de ataque": "His next rat: +{0} attack",
+      "Escudo dele: anula os próximos {0} danos": "His shield: negates the next {0} damage hits",
+      "Escudo dele: anula o próximo dano": "His shield: negates the next damage",
+      "Seu escudo anula o próximo dano": "Your shield negates the next damage",
+      "Suas próximas {0} magias serão anuladas": "Your next {0} spells will be negated",
+      "Sua próxima magia será anulada": "Your next spell will be negated",
+      "{0} dele chega em {1} {1|turno|turnos}": "Their {0} arrives in {1} {1|turn|turns}",
+      "Sua {0} chega em {1} {1|turno|turnos}": "Your {0} arrives in {1} {1|turn|turns}",
+      "Próxima criatura +{0}/+{1}": "Next creature +{0}/+{1}",
+      "Quebra-Galho {0} de {1}": "Stopgap {0} of {1}",
+      "{0}, custo {1}": "{0}, cost {1}",
+      "Encerrar turno": "End turn",
+      "Turno rival": "Rival's turn",
+      "Escolha o alvo ou bata no barril da Cobra.": "Choose the target or hit the Snake's barrel.",
+      "Escolha o alvo ou ataque direto o chefe.": "Choose the target or attack the boss directly.",
+      "Escolha o alvo. O chefe só pode ser atacado com a mesa vazia.": "Choose the target. The boss can only be attacked when their board is empty.",
+      "Aguarde a vez do chefe terminar.": "Wait for the boss's turn to end.",
+      "Aguarde a jogada terminar.": "Wait for the play to finish.",
+      "Seu herói virou pedra e não ataca neste turno.": "Your hero turned to stone and can't attack this turn.",
+      "Neste turno, sua arma só ataca criaturas.": "This turn, your weapon only attacks creatures.",
+      "Você já atacou com a arma neste turno.": "You already attacked with your weapon this turn.",
+      "{0} está dormindo e não ataca neste turno.": "{0} is asleep and can't attack this turn.",
+      "{0} se distraiu e não ataca neste turno.": "{0} got distracted and can't attack this turn.",
+      "{0} virou pedra e não ataca neste turno.": "{0} turned to stone and can't attack this turn.",
+      "{0} não ataca por causa de: {1}.": "{0} can't attack because of: {1}.",
+      "{0} só pode atacar no próximo turno.": "{0} can only attack next turn.",
+      "{0} já atacou neste turno.": "{0} already attacked this turn.",
+      "Sem ataque para usar.": "No attack to use.",
+      "O chefe só pode ser atacado com a mesa vazia.": "The boss can only be attacked when their board is empty.",
+      "Clique na criatura que vai para a sua mão. As outras voltam para o fundo do baralho.": "Click the creature that goes to your hand. The others go back to the bottom of the deck.",
+      "Não levar ninguém": "Take nobody",
+      "Ha!": "Ha!",
+      "Puf!": "Poof!",
+      "Bis!": "Encore!",
+      "Quem acendeu a luz?": "Who turned on the light?",
+      "Hã?": "Huh?",
+      "Pedra!": "Stone!",
+      "Achou uma Bomba!": "Found a Bomb!",
+      "Achou um Gancho!": "Found a Hook!",
+      "Achou uma Espada!": "Found a Sword!",
+      "É só um barril.": "It's just a barrel.",
+      "Bote!": "Strike!",
+      "Achou a Cobra!": "Found the Snake!",
+      "Alarme!": "Alarm!",
+      "Mina!": "Mine!",
+      "Ao contrário!": "Backwards!",
+      "Tá olhando o quê?": "What are you looking at?",
+      "Shhh!": "Shhh!",
+      "Tá, tá, tá! ⏩": "Yeah, yeah, yeah! ⏩",
+      "{0} seguiu a flauta!": "{0} followed the flute!",
+      "{0} mudou de lado!": "{0} switched sides!",
+      "É meu!": "That's mine!",
+      "Dívida quitada!": "Debt paid!",
+      "Dez serviços cumpridos.": "Ten jobs done.",
+      "Rodolf, a Fera": "Rodolf, the Beast",
+      "Estresse {0} de 4": "Stress {0} of 4",
+      "Perdeu a cabeça!": "Lost his head!",
+      "Bloqueou!": "Blocked!",
+      "Olhem pra mim!": "Look at me!",
+      "Imune!": "Immune!",
+      "Capturou {0}!": "Captured {0}!",
+      "Copiado!": "Copied!",
+      "Mão cheia: {0} foi para o descarte": "Hand full: {0} went to the discard pile",
+      "Sua vez": "Your turn",
+      "Ninhada em Fúria": "Furious Litter",
+      "Depois que 6 ratos morrem, ele recebe a Ratazana Real 10/10.": "After 6 rats die, he gets the 10/10 Royal Rat.",
+      "Sozinho Me Deito, Sem Chifres Me Levanto": "Lone Wolf, Party of One",
+      "Se tiver só uma criatura, ela recebe +1 de vida por turno.": "If he has only one creature, it gains +1 health per turn.",
+      "Divisão Celular": "Cell Division",
+      "A cada 3 criaturas dele que morrem, invoca uma Gosmícula 0/1.": "Every 3 of his creatures that die, summons a 0/1 Slimelet.",
+      "Quinta Série": "Class Clowns",
+      "A cada 5 goblins que entram, todos os goblins dele recebem +1/+1.": "Every 5 goblins that enter, all their goblins gain +1/+1.",
+      "Osso Duro de Roer": "A Bone to Pick",
+      "A cada 3 turnos, recebe um Cavaleiro Ossudo.": "Every 3 turns, they get a Bony Knight.",
+      "Fungo Oportunista": "Opportunistic Fungus",
+      "Compra 1 carta quando uma maldição tira ataque da sua criatura.": "Draws 1 card when a curse lowers your creature's attack.",
+      "Praga": "Hex",
+      "Causa 1 de dano a você no fim do turno em que usar magia.": "Deals 1 damage to you at the end of any turn she uses a spell.",
+      "Regeneração": "Regeneration",
+      "Restaura 1 de vida quando um Pedregulho mata uma criatura.": "Restores 1 health when a Boulder kills a creature.",
+      "Instinto": "Instinct",
+      "A cada 2 turnos dele, a primeira criatura que joga ataca na hora.": "Every 2 of his turns, the first creature he plays attacks right away.",
+      "Imitação": "Imitation",
+      "Copia sua primeira criatura de cada turno, em versão 1/1.": "Copies your first creature each turn, as a 1/1.",
+      "Abdução": "Abduction",
+      "A cada 3 turnos, sua criatura com mais ataque volta para a sua mão.": "Every 3 turns, your creature with the highest attack returns to your hand.",
+      "Bronzeado de Sangue": "Blood Tan",
+      "Restaura a vida que as criaturas dele tiram de você.": "Restores the health his creatures take from you.",
+      "Pata de Metal": "Metal Paw",
+      "Bate a cada 2 turnos dele. Com metade da vida, bate em todo turno e chama a plateia.": "Hits every 2 of his turns. At half health, hits every turn and calls the crowd.",
+      "Quem Acendeu a Luz?": "Who Turned On the Light?",
+      "A cada 2 turnos ela tira os óculos. No seu turno seguinte, quem atacar vira pedra e não ataca no próximo.": "Every 2 turns she takes off her glasses. On your next turn, whoever attacks turns to stone and can't attack on the following one.",
+      "Cobras no Cabelo": "Snakes in Her Hair",
+      "Quem ataca a Medusa diretamente sofre 1 de dano.": "Whoever attacks Medusa directly takes 1 damage.",
+      "Nota Errada": "Wrong Note",
+      "A cada 2 turnos, leva sua criatura mais fraca para lutar por ele. No fim do turno, ela volta.": "Every 2 turns, takes your weakest creature to fight for him. At the end of the turn, it comes back.",
+      "Praga de Ratos": "Rat Plague",
+      "Com menos de 2 criaturas, ele invoca um Rato Fã 1/1.": "With fewer than 2 creatures, he summons a 1/1 Rat Fan.",
+      "Sem Pé nem Cabeça": "Can't Make Heads of It",
+      "A primeira morte dele em cada turno dá +2 de vida à próxima criatura que entrar.": "His first death each turn gives +2 health to the next creature that enters.",
+      "Pavio Curto": "Short Fuse",
+      "A cada 4 mortes dele, perde a cabeça: 2 de dano a todas as suas criaturas.": "Every 4 of his deaths, he loses his head: 2 damage to all your creatures.",
+      "Brilho Próprio": "Natural Glow",
+      "A cada 2 turnos dele, a primeira criatura que joga bloqueia o primeiro dano.": "Every 2 of his turns, the first creature he plays blocks the first damage.",
+      "Olhem pra Mim!": "Look at Me!",
+      "Se ele não sofrer dano no seu turno, causa 3 de dano a você. Não vale no seu primeiro turno.": "If he takes no damage on your turn, deals 3 damage to you. Doesn't apply on your first turn.",
+      "Qual Era Mesmo?": "Which One Was It?",
+      "Do segundo turno dela em diante, lança uma magia aleatória do jogo inteiro por turno.": "From her second turn on, casts one random spell from the whole game per turn.",
+      "Na Dúvida, as Duas": "When in Doubt, Both",
+      "Com metade da vida ou menos, lança duas por turno.": "At half health or less, casts two per turn.",
+      "Atira Primeiro": "Shoot First",
+      "Do segundo turno dela em diante, dispara 2 flechas de 1 em você e nas suas criaturas, ao acaso.": "From her second turn on, shoots 2 arrows for 1 at you and your creatures, at random.",
+      "A primeira flecha que mata uma criatura no turno rende outra, de 3 de dano.": "The first arrow that kills a creature each turn earns another, for 3 damage.",
+      "Achou um Item!": "Found an Item!",
+      "A cada 2 turnos dele, usa um item. O primeiro é a Espada. Depois, sorteia: Espada, Bomba ou Gancho.": "Every 2 of his turns, uses an item. The first is the Sword. After that, random: Sword, Bomb or Hook.",
+      "Quebra Tudo em Volta": "Smash Everything Around",
+      "O golpe da arma dele causa 1 de dano às suas outras criaturas.": "His weapon's hit deals 1 damage to your other creatures.",
+      "É Só um Barril": "Just a Barrel",
+      "A cada 2 turnos, se esconde no próprio barril. Quebre-o: ou ela sofre 4 de dano, ou vem um guarda.": "Every 2 turns, hides in her own barrel. Break it: either she takes 4 damage, or a guard comes.",
+      "Bote": "Strike",
+      "Se você não quebrar o barril a tempo, ela causa 4 de dano a você.": "If you don't break the barrel in time, she deals 4 damage to you.",
+      "Ao Contrário": "Backwards",
+      "A cada 2 turnos dele, sua criatura com mais vida troca o ataque pela vida.": "Every 2 of his turns, your creature with the highest health swaps its attack and health.",
+      "Tá Olhando o Quê?": "What Are You Looking At?",
+      "Se ele sofrer dano no seu turno, causa 3 de dano à sua criatura com mais ataque.": "If he takes damage on your turn, deals 3 damage to your creature with the highest attack.",
+      "Nem Se Apresentou": "Didn't Even Say Hi",
+      "A cada 2 turnos dela, sua primeira criatura do turno seguinte entra calada, sem os efeitos da carta.": "Every 2 of her turns, your first creature on your next turn enters silenced, without its card effects.",
+      "Tá, Tá, Tá": "Yeah, Yeah, Yeah",
+      "A cada 2 turnos dela, seu turno seguinte acaba na terceira carta.": "Every 2 of her turns, your next turn ends on the third card.",
+      "É Meu!": "That's Mine!",
+      "A cada 3 turnos, rouba sua arma, uma criatura ou uma carta. Para com dois terços da vida.": "Every 3 turns, steals your weapon, a creature or a card. Stops at two thirds of his health.",
+      "Vilão Principal": "Main Villain",
+      "Com um terço da vida, magias não o afetam mais.": "At one third of his health, spells no longer affect him.",
+      "Rei dos Porcos": "King of Pigs",
+      "Com dois terços da vida ou menos, os orcs dele têm Investida enquanto ele tiver uma arma.": "At two thirds of his health or less, his orcs have Charge while he has a weapon.",
+      "Passiva secreta": "Secret passive",
+      "Ninguém voltou para contar.": "Nobody came back to tell.",
+      "Coluna {0}": "Column {0}",
+      "Sua mão inicial": "Your opening hand",
+      "Clique nas cartas que quer trocar. Só dá para trocar uma vez.": "Click the cards you want to swap. You can only swap once.",
+      "Começar a luta": "Start the battle",
+      "Trocar {0} e começar": "Swap {0} and start",
+      "Vitória": "Victory",
+      "Baralho vazio": "Empty deck",
+      "Derrota": "Defeat",
+      "{0} {0|turno|turnos}": "{0} {0|turn|turns}",
+      "Serviço do Dia": "Daily Job",
+      "Nova run": "New run",
+      "Continuar": "Continue",
+      "Jogar": "Play",
+      "Compêndio": "Compendium",
+      "Quem aceita o serviço?": "Who takes the job?",
+      "Contratar": "Hire",
+      "Qual baralho?": "Which deck?",
+      "Vença o {0} para liberar.": "Beat {0} to unlock.",
+      "Trancado": "Locked",
+      "Começar": "Start",
+      "Poder trancado": "Locked power",
+      "Ver baralho": "View deck",
+      "Características": "Traits",
+      "Quadro de Missões": "Mission Board",
+      "Missão cumprida!": "Mission complete!",
+      "{0} aceitou os termos. A guilda já descontou a parte dela.": "{0} accepted the terms. The guild already took its cut.",
+      "{0} {0|moeda|moedas} na bolsa.": "{0} {0|coin|coins} in the bag.",
+      "Receber pagamento": "Collect payment",
+      "Baralho liberado: {0}": "Deck unlocked: {0}",
+      "Cartas de {0} já podem aparecer nos pagamentos.": "{0} cards can now appear in payments.",
+      "Missão fracassada": "Mission failed",
+      "Você comprou o quinto Quebra-Galho. Contrato rescindido por falta de pessoal.": "You drew the fifth Stopgap. Contract terminated for lack of staff.",
+      "Contrato rescindido. O próximo da fila já foi chamado.": "Contract terminated. The next in line has already been called.",
+      "Voltar ao balcão": "Back to the counter",
+      "Dez serviços cumpridos. A guilda carimbou o contrato e está procurando outra dívida para você.": "Ten jobs done. The guild stamped the contract and is looking for another debt for you.",
+      "Escolha seu pagamento": "Choose your payment",
+      "Freela: {0}": "Freelancer: {0}",
+      "Levar este": "Take this",
+      "Recusar e remover 1 carta do baralho": "Decline and remove 1 card from your deck",
+      "Recusar os três": "Decline all three",
+      "O prêmio do boss": "The boss's prize",
+      "Escolha uma passiva": "Choose a passive",
+      "Escolha uma. Vale até o fim da run.": "Choose one. Lasts until the end of the run.",
+      "Vale até o fim da run.": "Lasts until the end of the run.",
+      "Você já tem": "You already have",
+      "Loja da guilda": "Guild shop",
+      "O que sobrar fica na bolsa.": "What's left stays in your bag.",
+      "É a última loja da run.": "It's the last shop of the run.",
+      "A bolsa está vazia.": "The bag is empty.",
+      "Atendente da guilda": "Guild clerk",
+      "Seguir viagem": "Move on",
+      "Escolha uma carta especial": "Choose a special card",
+      "Bem-vindo à loja da Guilda. Tudo tem preço, menos a minha paciência.": "Welcome to the Guild shop. Everything has a price, except my patience.",
+      "Não tem devolução. Está na placa. Atrás da placa.": "No refunds. It's on the sign. Behind the sign.",
+      "Deixa comigo. Essa carta nunca existiu.": "Leave it to me. That card never existed.",
+      "Come tudo. O último herói deixou a salada, e deu no que deu.": "Eat it all. The last hero left the salad, and you saw what happened.",
+      "Boa escolha! Digo isso para todo mundo, mas hoje é verdade.": "Good choice! I say that to everyone, but today it's true.",
+      "Saiu quentinha. Qual era a original mesmo?": "Fresh out, still warm. Which one was the original again?",
+      "Troca feita. Assina aqui, aqui e no rodapé.": "Swap done. Sign here, here and in the footer.",
+      "Você não comprou isso aqui. E eu estava no almoço.": "You didn't buy this here. And I was at lunch.",
+      "Fechar": "Close",
+      "Vencer": "Winning",
+      "Zere a vida do chefe antes que ele zere a sua.": "Bring the boss's health to zero before he does it to you.",
+      "Mesa vazia": "Empty board",
+      "O herói só pode ser atacado se não houver criaturas do lado dele. Esquivo e magias ignoram isso.": "A hero can only be attacked if there are no creatures on their side. Elusive and spells ignore this.",
+      "Mana": "Mana",
+      "Sobe 1 por turno, até 7. O que sobra não passa para o próximo turno.": "Goes up 1 per turn, up to 7. What's left doesn't carry over to the next turn.",
+      "Criaturas": "Creatures",
+      "Cada lado tem três colunas. Uma criatura espera um turno para atacar.": "Each side has three columns. A creature waits one turn before attacking.",
+      "Jogar e atacar": "Playing and attacking",
+      "Arraste, ou clique na carta ou criatura e depois no alvo. Com a arma, clique no seu retrato. Esc cancela.": "Drag, or click the card or creature and then the target. With a weapon, click your portrait. Esc cancels.",
+      "Teclado": "Keyboard",
+      "1 a 7 escolhem a carta da mão. E encerra o turno, M liga ou desliga o som, H abre o histórico e Esc abre a saída.": "1 to 7 pick a card from your hand. E ends the turn, M turns the sound on or off, H opens the log and Esc opens the exit menu.",
+      "Ver de perto": "A closer look",
+      "Clique com o botão direito em qualquer carta. Pare o mouse ou toque em um termo em negrito para ler o que ele faz.": "Right-click any card. Hover over or tap a term in bold to read what it does.",
+      "Fim do baralho": "End of the deck",
+      "Cada compra vira um Quebra-Galho 1/1. Quem comprar o quinto perde.": "Each draw becomes a 1/1 Stopgap. Whoever draws the fifth loses.",
+      "Toque a sineta ou aperte E.": "Ring the bell or press E.",
+      "Contratos": "Contracts",
+      "A letra, de F a SSS, é a classe do contrato da sua run. Missões mais difíceis pagam moedas a mais, e elas ficam na bolsa até você gastar.": "The letter, from F to SSS, is your run's contract rank. Harder missions pay extra coins, and they stay in your bag until you spend them.",
+      "Cartas": "Cards",
+      "Classes": "Classes",
+      "Passivas": "Passives",
+      "Palavras-chave": "Keywords",
+      "Como jogar": "How to play",
+      "Neutras": "Neutral",
+      "Iniciais": "Starting",
+      "Especiais ★": "Special ★",
+      "Fichas": "Tokens",
+      "Remover 1 carta": "Remove 1 card",
+      "Clique na carta que sai do baralho até o fim da run.": "Click the card that leaves your deck until the end of the run.",
+      "Voltar aos pagamentos": "Back to payments",
+      "As regras do serviço de hoje.": "The rules of today's job.",
+      "Contrato de classe {0}.": "Rank {0} contract.",
+      "Cartas iniciais de hoje": "Today's starting cards",
+      "{0}. Hoje, todo mundo começa com estas {1}.": "{0}. Today, everyone starts with these {1}.",
+      "Não deu. Copie o texto acima.": "It didn't work. Copy the text above.",
+      "Voltar à loja": "Back to the shop",
+      "Copiar 1 carta": "Copy 1 card",
+      "Clique na carta que você quer em dobro.": "Click the card you want two of.",
+      "Clique na carta que você quer levar.": "Click the card you want to take.",
+      "Clique na carta especial que você quer levar.": "Click the special card you want to take.",
+      "Qual passiva você devolve?": "Which passive do you return?",
+      "A troca só vale depois de escolher a nova.": "The swap only counts after you choose the new one.",
+      "Qual você quer no lugar?": "Which one do you want instead?",
+      "Você devolve {0}.": "You return {0}.",
+      "Baralho: {0}": "Deck: {0}",
+      "Seu baralho": "Your deck",
+      "{0} cartas. Clique em uma para ver de perto.": "{0} cards. Click one for a closer look.",
+      "{0} de vida, {1} cartas. {2}": "{0} health, {1} cards. {2}",
+      "Cumpra a condição da carta trancada, e ela passa a poder sair nas suas próximas recompensas.": "Meet a locked card's condition, and it can appear in your next rewards.",
+      "Toque em uma carta para ver de perto.": "Tap a card for a closer look.",
+      "Faltam: {0} de {1} {2}.": "Left: {0} of {1} {2}.",
+      "Volta em {0} {0|turno|turnos}.": "Back in {0} {0|turn|turns}.",
+      "Pronto para usar.": "Ready to use.",
+      "{0} {0|carta restante|cartas restantes}.": "{0} {0|card left|cards left}.",
+      "Descarte": "Discard pile",
+      "{0} {0|carta|cartas}.": "{0} {0|card|cards}.",
+      "Baralho do chefe": "Boss's deck",
+      "{0} {0|carta|cartas} no baralho e {1} na mão.": "{0} {0|card|cards} in the deck and {1} in hand.",
+      "Ajustes": "Settings",
+      "Valem para todas as runs.": "They apply to every run.",
+      "Sair da luta?": "Leave the battle?",
+      "Sua luta fica salva. Ao continuar, ela volta deste ponto.": "Your battle is saved. When you continue, it picks up from here.",
+      "Sair para o menu": "Quit to menu",
+      "Continuar lutando": "Keep fighting",
+      "Quando o efeito acontece": "When the effect happens",
+      "Quitado": "Paid",
+      "CONTRATO": "CONTRACT",
+      "QUITADO": "PAID",
+      "{0} capturou {1}.": "{0} captured {1}.",
+      "{0} copiou {1}.": "{0} copied {1}.",
+      "{0} roubou {1}.": "{0} stole {1}.",
+      "{0} virou {1}.": "{0} became {1}.",
+      "Falta 1 turno": "1 turn left"
+    }
+  };
+
+  // src/idiomas/es.js
+  var es = {
+    cartas: {
+      quebragalho: ["Chapuza", ""],
+      substituto: ["Suplente", ""],
+      rato_ficha: ["Rata", "Al entrar: recibe +1 de ataque por cada otra rata de tu lado."],
+      gosma_ficha: ["Gotita", ""],
+      sapo_ficha: ["Sapito", ""],
+      gosmicula: ["Babita", ""],
+      caixa: ["Caja", ""],
+      goblin_ficha: ["Goblin", ""],
+      aposentado: ["Aventurero Jubilado", "La primera vez que sufra daño, roba 1 carta."],
+      mochileira: ["Mochilera", "Al entrar: roba 1 carta."],
+      pocao: ["Poción Genérica", "Restaura 5 de vida a tu héroe o a una criatura aliada."],
+      gemeo: ["Gemelo Malvado", "Invoca una copia 2/2 de una criatura tuya, con las mismas habilidades."],
+      estatua_viva: ["Estatua Viviente", "Al entrar: bloquea el primer daño que sufra."],
+      bardo: ["Bardo de Una Sola Canción", "Al entrar: tus otras criaturas reciben +1 de ataque este turno."],
+      isekai: ["Héroe Atropellado", "Al entrar: recibe +1/+1 por cada criatura enemiga."],
+      taverneira: ["Tabernera con Escoba", "Al entrar: la criatura enemiga con más ataque vuelve a la mano de su dueño."],
+      capa: ["Capa al Viento", "+1/+2."],
+      fogueira: ["Fogata de Descanso", "Por 3 turnos: al inicio de tu turno, restaura 2 de vida."],
+      estagiario: ["Goblin Becario", "Al morir: invoca un Suplente 1/1."],
+      cavaleiro: ["Caballero Desempleado", ""],
+      entregadora: ["Repartidora Fantasma", ""],
+      capanga: ["Matón Apurado", ""],
+      orc: ["Orco de Seguridad", ""],
+      rescisao: ["Finiquito", "Destruye una criatura tuya. Inflige 3 de daño a una criatura enemiga."],
+      adicional: ["Plus de Peligrosidad", "+1/+1. Al morir: inflige 2 de daño a un enemigo aleatorio."],
+      esqueleto_t: ["Esqueleto Subcontratado", "Al morir: inflige 1 de daño a un enemigo aleatorio."],
+      figurante: ["Extra de Película", "Al entrar: invoca un Suplente 1/1."],
+      necromante: ["Nigromante de RR. HH.", "Cuando otra criatura tuya muere, recibe +1 de ataque."],
+      mutirao: ["Todos a Trabajar", "Invoca dos Suplentes 1/1."],
+      seguro: ["Seguro de Vida", "Por 3 turnos: cuando una criatura tuya muere, inflige 1 de daño al héroe enemigo."],
+      ogro: ["Ogro de Mudanzas", ""],
+      minotauro: ["Minotauro Entrenador", "Al entrar: destruye una criatura enemiga."],
+      escudeiro: ["Escudero de Alquiler", "Al morir: la próxima criatura que juegues recibe +2/+2."],
+      exclusividade: ["Contrato de Exclusividad", "+2/+2."],
+      pico: ["Hora Pico", "Una criatura tuya recibe +3 de ataque y Arrollar este turno."],
+      patinete: ["Goblin en Patineta", ""],
+      ninja: ["Ninja de Aplicación", ""],
+      cauboi: ["Vaquero Perdido", ""],
+      cafe: ["Café Doble", "Una criatura tuya recibe +1 de ataque este turno y un ataque extra."],
+      bandeirada: ["Bandera a Cuadros", "Por 3 turnos: tus criaturas con Embestida o Evasivo tienen +1 de ataque."],
+      vale: ["Vale de Comida", "Destruye una criatura tuya. Roba 2 cartas."],
+      olheiro: ["Cazatalentos", "Una vez por turno, al pagar un Tributo, roba 1 carta."],
+      carteiro: ["Cartero Veloz", "Al infligir daño al héroe enemigo, roba 1 carta."],
+      colecionador: ["Caballero Coleccionista", "Cuando se equipa, recibe +1/+1."],
+      panela: ["Olla en la Cabeza", "+0/+1. Bloquea el primer daño que sufra la criatura."],
+      asa: ["Alas de Cartón", "+1/+1."],
+      anao: ["Enano de la Feria", "Al entrar: agrega una Olla en la Cabeza a tu mano."],
+      emprestada: ["Armadura Prestada", "Al entrar: equipa gratis un equipo de tu mazo."],
+      achados: ["Objetos Perdidos", "El último equipo de tu descarte vuelve a tu mano. Roba 1 carta."],
+      kunai: ["Kunai", ""],
+      clone_ficha: ["Clon de Muestra", ""],
+      aprendiz: ["Aprendiz del Clan", "Ofrenda: tu arma recibe +2 de ataque."],
+      ferreira: ["Herrera Jubilada", "En juego: tu arma tiene +1 de ataque. Ofrenda: +1 de ataque y +1 de durabilidad."],
+      clone_malfeito: ["Clon Mal Hecho", "Al entrar: gana 1 Humo. Ofrenda: tu arma recibe +2 de ataque."],
+      sapo_burocrata: ["Sapo Burócrata", "En juego: tu arma tiene +1 de ataque. Ofrenda: +1 de ataque y Arrollar."],
+      espada_usada: ["Espada de Segunda Mano", ""],
+      katana: ["Katana Familiar", ""],
+      bomba_fumaca: ["Bomba de Humo", "Gana 1 Humo. Tu arma recibe +1 de ataque y +1 de durabilidad."],
+      shuriken: ["Shuriken", "Inflige 3 de daño a una criatura."],
+      discipulo: ["Discípulo Entusiasta", "Ofrenda: tu arma recibe +2 de ataque y +1 de durabilidad."],
+      raposa: ["Zorro Mensajero", "Ofrenda: tu arma recibe +1 de ataque."],
+      tutorial: ["Tutorial de Técnica Secreta", "Tu arma recibe +2 de ataque y Arrollar."],
+      grito: ["Gritar el Nombre del Golpe", "Tu arma recibe +3 de ataque este turno."],
+      clones_oferta: ["Clones en Oferta", "Invoca tres Clones 1/1."],
+      espada_longa: ["Espada Demasiado Larga", "Tu héroe no sufre daño al atacar criaturas con esta arma."],
+      martelo: ["Mazo de Obra", ""],
+      fita: ["Cinta Aislante", "Tu arma recibe +1 de ataque y +1 de durabilidad."],
+      bigorna: ["Yunque Portátil", "Por 3 turnos: al inicio de tu turno, tu arma recibe +1 de ataque."],
+      afiador: ["Afilador Ambulante", "Al entrar: tu arma recibe +1 de durabilidad."],
+      cosplay: ["Samurái de Cosplay", "En juego: tu arma tiene +2 de ataque."],
+      gato_sombra: ["Gato de las Sombras", "Al entrar: gana 1 Humo."],
+      assassina: ["Asesina de Agenda Llena", "Al entrar: por cada Humo tuyo, inflige 1 de daño a un enemigo aleatorio."],
+      sumico: ["Salida Dramática", "Gana 1 Humo y gasta todo tu Humo. Inflige 3 de daño al héroe enemigo por cada carga."],
+      maquina_fumaca: ["Máquina de Humo", "Por 3 turnos: al inicio de tu turno, gana 1 Humo."],
+      adaga: ["Daga Discreta", ""],
+      espia: ["Espía del Tejado", "Al entrar: gasta 1 Humo para robar 2 cartas."],
+      manual: ["Manual de Instrucciones", "Tu arma recibe +1 de durabilidad. Roba 1 carta."],
+      bumerangue: ["Búmeran Dudoso", "Lanzamiento contra una criatura."],
+      acertou: ["Si Aciertas, Ganas", "Lanzamiento contra una criatura. Si muere, roba 2 cartas."],
+      jogar_fora: ["Tirar el Arma", "Rompe tu arma. Inflige su ataque +2 a una criatura enemiga. El daño que sobre golpea al héroe enemigo."],
+      colecionadora: ["Coleccionista de Kunais", "Una vez por turno, cuando tu arma se rompa, equipa un Kunai 1/1."],
+      malabarista: ["Malabarista de Cuchillos", "Cuando haces un Lanzamiento, inflige 1 de daño a un enemigo aleatorio."],
+      caixa_kunais: ["Caja de Kunais", "Por 3 turnos: al inicio de tu turno, haz un Lanzamiento de Kunai contra un enemigo aleatorio. Inflige 1 de daño y no gasta tu arma."],
+      popup_ficha: ["Pop-up", ""],
+      folha_ficha: ["Papel Arrugado", ""],
+      ping: ["Ping", "Inflige 3 de daño a un enemigo."],
+      script: ["Script Listo", "Inflige 1 de daño a una criatura."],
+      ram: ["Descargar Más RAM", "Roba 1 carta. Agrega un Script Listo a tu mano y baraja 2 en tu mazo."],
+      sobrecarga: ["Sobrecarga", "Inflige 6 de daño a un enemigo."],
+      firewall: ["Firewall", "Por 3 turnos: la primera criatura enemiga que ataque en cada turno sufre 2 de daño. Si te ataca a ti, inflige 2 menos."],
+      aspirador: ["Robot Aspiradora", ""],
+      drone: ["Dron de Café", "Al jugar un hechizo, recibe +1 de ataque este turno."],
+      suporte: ["Soporte Técnico", "Al entrar: tu próximo hechizo este turno cuesta 2 menos."],
+      corrente: ["Cadena de la Abuela", "Inflige 2 de daño a una criatura. Roba 1 carta."],
+      popup: ["Anuncio Pop-up", "Invoca un Pop-up 1/1."],
+      responder: ["Responder a Todos", "Inflige 2 de daño a todas las criaturas enemigas."],
+      newsletter: ["Boletín Eterno", "Por 3 turnos: al jugar un hechizo, inflige 1 de daño a un enemigo aleatorio."],
+      marketing: ["Goblin de Marketing", "Al entrar: agrega un Script Listo a tu mano."],
+      chatbot: ["Chatbot Sarcástico", "Al jugar un hechizo, recibe +1/+1."],
+      entregador: ["Dron Descontrolado", "Al jugar un hechizo, inflige 1 de daño a un enemigo aleatorio."],
+      impressora: ["Impresora Poseída", "Al jugar tu primer hechizo en el turno, invoca un Papel Arrugado 1/1."],
+      servidor: ["Servidor del Sótano", "Tu primer hechizo en cada turno cuesta 1 menos."],
+      atualizacao: ["Actualización Forzada", "+1/+2."],
+      pendrive: ["USB Hallado en el Suelo", "Maldición: al inicio de tu turno, la criatura sufre 2 de daño."],
+      sequestro: ["Secuestro de Datos", "Maldición: el ataque de la criatura pasa a ser 0."],
+      telaazul: ["Pantalla Azul", "Destruye una criatura enemiga."],
+      mineracao: ["Minería Oculta", "Por 3 turnos: al inicio de tu turno, inflige 1 de daño a todos los enemigos."],
+      golpista: ["Príncipe Estafador", "Al entrar: inflige 2 de daño al héroe enemigo y restaura 2 de vida."],
+      abas: ["Demasiadas Pestañas", "Roba 2 cartas."],
+      assistente: ["Asistente de Voz", "Al jugar tu segundo hechizo en el turno, roba 1 carta."],
+      wifi: ["Wi-Fi Abierto", "Los dos jugadores roban 2 cartas."],
+      pirata: ["Copia Pirata", "Agrega a tu mano una copia de una carta aleatoria de la mano del enemigo."],
+      torrent: ["Torrent Sospechoso", "Baraja 3 Scripts Listos en tu mazo. Roba 1 carta."],
+      sincronizar: ["Sincronizando 99%", "Pon en tu mano hasta 2 Scripts Listos de tu mazo."],
+      sonambula: ["Programadora Sonámbula", "Tus Scripts Listos infligen +1 de daño."],
+      nuvenzinha: ["Nubecita Cargada", "Una vez por turno, al jugar un Script Listo, roba 1 carta."],
+      zip: ["Bomba Zip", "Inflige 1 de daño a un enemigo aleatorio por cada Script Listo que hayas jugado en este combate, hasta 8."],
+      dragao_dados: ["Dragón de Datos", "Al entrar: recibe +1/+1 por cada 2 Scripts Listos que hayas jugado en este combate, hasta +4/+4."],
+      pombo_ficha: ["Paloma", ""],
+      drone_ficha: ["Navecita", ""],
+      dragao_bolso: ["Dragón de Bolsillo", "Al entrar: inflige 2 de daño a todas las criaturas enemigas."],
+      trex: ["T. Rex con Correa", ""],
+      fenix: ["Fénix Terco", "Al morir: vuelve a tu mano al final del turno."],
+      cavalo_troia: ["Caballo de Troya", "Al morir: invoca tres Suplentes 1/1."],
+      lich: ["Lich Coleccionista", "Una vez por turno, cuando otra criatura tuya muere, roba 1 carta."],
+      revoada: ["Bandada", "Llena tu mesa de Palomas 1/1 con Evasivo."],
+      espada_pedra: ["Espada en la Piedra", "+4 de ataque."],
+      botao: ["Botón Rojo", "Destruye todas las criaturas, incluso las tuyas."],
+      espada_fala: ["Espada que Habla", "Recibe +1 de ataque con cada golpe."],
+      lamina_laser: ["Hoja Láser", ""],
+      tartaruga: ["Tortuga Centenaria", "En juego: tu arma tiene +1 de ataque."],
+      kitsune: ["Zorro de Nueve Colas", "Al entrar: gana 3 de Humo."],
+      origami: ["Dragón de Origami", "Al entrar: tu arma recibe +4 de ataque y +1 de durabilidad."],
+      chuva: ["Lluvia de Shurikens", "Inflige 1 de daño a todos los enemigos. Tu arma recibe +1 de ataque."],
+      lua: ["Luna de Sangre", "Por 2 turnos: tu arma no pierde durabilidad."],
+      replay: ["Replay", "Tu héroe puede atacar una vez más este turno."],
+      gato_teclado: ["Gato en el Teclado", "Al jugar tu primer hechizo en el turno, agrega un hechizo aleatorio a tu mano."],
+      ia: ["IA Enamorada", "Tus hechizos comunes infligen +1 de daño."],
+      nave_mae: ["Nave Nodriza", "Al jugar un hechizo, invoca una Navecita 1/1."],
+      modo_deus: ["Modo Dios", "Tu héroe no sufre daño hasta tu próximo turno."],
+      satelite: ["Satélite en Caída", "Inflige 8 de daño a un enemigo y 2 a las otras criaturas enemigas."],
+      voltar_tempo: ["Volver en el Tiempo", "Todas las criaturas vuelven a la mano de sus dueños."],
+      cheat: ["Truco de Maná", "Recibe 3 de maná este turno. El próximo turno, tienes 2 de maná menos."],
+      bola_cristal: ["Bola de Cristal", "Por 3 turnos: al inicio de tu turno, roba 1 carta."],
+      sindicalista: ["Goblin Sindicalista", "Al final de tu turno, si 2 o más criaturas tuyas murieron este turno, invoca dos Suplentes 1/1."],
+      hipopotamo: ["Hipopótamo de Recepción", "Cuando una criatura lo ataca, recibe +2 de ataque."],
+      motoboy: ["Motoquero Dimensional", "Al infligir daño al héroe enemigo, vuelve a tu mano."],
+      estilista: ["Estilista de Armaduras", "Una vez por turno, al jugar un equipo, todas tus criaturas reciben +1/+1."],
+      caminhao_zoo: ["Camión del Zoológico", "Por 3 turnos: al inicio de tu turno, captura a la criatura enemiga con menos vida, si tiene hasta 2."],
+      gerente: ["Gerente de Turno", "Una vez por turno, cuando una pasiva tuya se activa, roba 1 carta."],
+      plano_carreira: ["Plan de Carrera", "Una criatura tuya recibe +1/+1 por cada pasiva que tengas, contando la de la clase."],
+      ultimo_capitulo: ["Último Capítulo", "Duplica el ataque de tu arma este turno. Su durabilidad pasa a ser 1."],
+      espada_reforma: ["Espada en Reparación", "Cada mejora que recibe da también +1 de ataque."],
+      sombra_aluguel: ["Sombra de Alquiler", "Cuando ganas Humo, recibe +1/+1."],
+      dardos_bar: ["Campeona de Dardos", "Una vez por turno, cuando haces un Lanzamiento, roba 1 carta."],
+      chef_madrugada: ["Chef de Madrugada", "Cuando una criatura enemiga con Veneno muere, aplica Veneno 3 a otra criatura enemiga aleatoria."],
+      sensei: ["Sensei por Videollamada", "Una vez por turno, cuando una pasiva tuya se activa, tu arma recibe +1 de ataque."],
+      kunai_dourada: ["Kunai Dorado", "Cuando se rompa, equipa un Kunai 2/2."],
+      encaminhado: ["Reenviado Muchas Veces", "Inflige 2 de daño a un enemigo aleatorio por cada hechizo que hayas jugado este turno, contando este."],
+      assembleia: ["Líder de la Rebelión", "Al jugar tu primer hechizo en el turno, tus criaturas reciben +1/+1."],
+      virus_estimacao: ["Virus Mascota", "Al entrar: pone un USB Hallado en el Suelo a la criatura enemiga con más vida."],
+      nuvem_particular: ["Nube Privada", "Por 3 turnos: al inicio de tu turno, agrega un Script Listo a tu mano."],
+      editor: ["Editor de Madrugada", "Una vez por turno, cuando lanzas un hechizo aleatorio, roba 1 carta."],
+      sysadmin: ["Administradora del Sistema", "Una vez por turno, cuando una pasiva tuya se activa, agrega un Script Listo a tu mano."],
+      relatorio_erros: ["Informe de Errores", "Inflige 1 de daño a un enemigo aleatorio por cada vez que una pasiva tuya se activó en este combate, de 2 a 8."],
+      hidra: ["Hidra Mascota", "La primera vez que sufra daño, invoca una copia 2/2 de ella."],
+      churrasco: ["Asado de la Empresa", "Tus criaturas reciben +2/+2."],
+      duble: ["Doble de Riesgo", "Al entrar: gana 1 Humo. Tu héroe puede atacar una vez más este turno."],
+      motosserra: ["Motosierra Ceremonial", "Después de cada golpe: inflige 1 de daño a todas las criaturas enemigas."],
+      formatar: ["Formatear el Reino", "Silencia a todas las criaturas enemigas e inflige 1 de daño a cada una."],
+      robo_sucata: ["Robot Gigante de Chatarra", "Cuesta 1 menos por cada hechizo que hayas jugado este turno."],
+      coveiro: ["Sepulturero Optimista", "Cuando una criatura enemiga muere, restaura 1 de vida."],
+      cobrador: ["Cobrador de Alquiler", "Al entrar: destruye a la criatura enemiga con menos vida."],
+      mapa: ["Mapa en la Servilleta", "Roba 2 cartas. Restaura 2 de vida."],
+      plastico_bolha: ["Plástico de Burbujas", "+0/+2. La criatura bloquea el próximo daño que sufra."],
+      minhoca: ["Lombriz Valiente", "Al morir: inflige 1 de daño a una criatura enemiga aleatoria."],
+      perdigueiro: ["Sabueso Resfriado", "Al entrar: inflige 1 de daño a una criatura enemiga aleatoria."],
+      rede_borboleta: ["Red de Mariposas", "Captura a una criatura enemiga con hasta 2 de vida."],
+      pescador: ["Pescador Mentiroso", "Al entrar: la próxima criatura que juegues recibe +1/+1."],
+      estilingue: ["Resortera de Bolsillo", "Inflige 2 de daño a una criatura enemiga. Si sobrevive, roba 1 carta."],
+      avestruz: ["Avestruz de Montar", ""],
+      mamute: ["Mamut de Departamento", "Al entrar: captura a una criatura enemiga con hasta 2 de vida."],
+      figurinhas: ["Adicto a las Figuritas", "Una vez por turno, cuando capturas a una criatura, roba 1 carta."],
+      caixote: ["Caja con Palito", "Captura a la próxima criatura con hasta 3 de vida que el enemigo ponga en juego. Después, este campo desaparece."],
+      safari: ["Guía de Safari", "En juego: tus criaturas capturadas cuestan 1 menos."],
+      domadora: ["Domadora sin Seguro", "Las criaturas capturadas que juegas entran con +1/+1."],
+      arrastao: ["Red de Arrastre", "Captura a una criatura enemiga con hasta 4 de vida."],
+      toto: ["Ven Acá, Firulais", "Invoca una copia de la última criatura que capturaste en este combate."],
+      balao: ["Apicultor con Mala Suerte", "Al morir: inflige 1 de daño a todas las criaturas enemigas."],
+      reprise: ["Disecado a las Apuradas", "Invoca copias 1/1 de tus 2 últimas criaturas que murieron."],
+      elefante: ["Elefante en Cristalería", "Al entrar: inflige 2 de daño a todas las otras criaturas, incluso las tuyas."],
+      campeao: ["Campeón de Lucha Libre", "Una vez por turno, al atacar y matar a una criatura, puede atacar de nuevo."],
+      skatista: ["Skater con Escudo", "Después de atacar, recibe +1 de ataque."],
+      atalho: ["Atajo Dudoso", "Una criatura tuya recibe Evasivo este turno. Roba 1 carta."],
+      espada_espuma: ["Espada de Goma", "+2 de ataque. Al morir: esta carta vuelve a tu mazo."],
+      costureira: ["Costurera de Capas", "Una vez por turno, al jugar un equipo, roba 1 carta."],
+      baiacu: ["Pez Globo Mal Cortado", "Ofrenda: +1 de ataque al arma y Veneno 2 a una criatura enemiga aleatoria."],
+      garcom: ["Mesero de Cinta", "Al entrar: Veneno 1 a todas las criaturas enemigas. Ofrenda: tu arma recibe +2 de ataque."],
+      sushiman: ["Sushiman de Turno", "En juego: tu arma tiene +1 de ataque. Cuando una criatura enemiga con Veneno muere, tu arma recibe +1 de ataque."],
+      faca_sashimi: ["Cuchillo de Sashimi", "Al atacar a una criatura, aplícale Veneno 2."],
+      espeto: ["Brocheta Libre", "Inflige 2 de daño más a criaturas con Veneno."],
+      wasabi: ["Wasabi", "Veneno 3 a una criatura enemiga."],
+      molho_vencido: ["Salsa Vencida", "Veneno 2 a una criatura enemiga. Tu arma recibe +1 de ataque."],
+      vapor: ["Vapor de Cocina", "Gana 1 Humo. Veneno 1 a todas las criaturas enemigas."],
+      intoxicacao: ["Jutsu de Doble Dosis", "Duplica el Veneno de una criatura enemiga. Roba 1 carta."],
+      rodizio: ["Bufé Libre", "Veneno 2 a todas las criaturas enemigas."],
+      critica: ["Crítica Gastronómica", "Una vez por turno, cuando una criatura enemiga con Veneno muere, roba 1 carta."],
+      vigilancia: ["Inspector de Sanidad", "Al entrar: cada criatura enemiga sufre ahora el daño de su propio Veneno, que no disminuye."],
+      esteira_sushi: ["Cinta de Sushi", "Por 3 turnos: al inicio de tu turno, Veneno 2 a una criatura enemiga aleatoria."],
+      espada_marinada: ["Espada Marinada", "Al atacar, aplica Veneno 2 a todas las criaturas enemigas."],
+      tres_episodios: ["Entrenar en la Cascada", "En tu próximo turno, tu arma recibe +5 de ataque, pero no puede atacar al héroe enemigo."],
+      rival: ["Rival de la Infancia", "Ofrenda: tu arma recibe +1 de ataque por cada criatura tuya que murió en este combate, hasta +5."],
+      bigorna_estima: ["Yunque Mascota", "Al inicio de tu turno, tu arma recibe +1 de ataque."],
+      garantia: ["Garantía Extendida", "Tu arma recibe +1 de durabilidad. Cuando se rompa, vuelve a tu mano."],
+      primo: ["Maestro del Sigilo", "Al entrar: si tienes Humo, puede atacar este turno."],
+      alibi: ["Coartada Perfecta", "Gana 1 Humo. Roba 1 carta."],
+      disco_praia: ["Lluvia de Kunais", "Lanzamiento contra una criatura. Inflige 1 de daño a las otras criaturas enemigas."],
+      cao_busca: ["Perro Ninja", "Una vez por turno, cuando haces un Lanzamiento, tu arma recibe +1 de durabilidad."],
+      encerrar: ["Terminar el Directo", "Agrega a tu mano 2 hechizos aleatorios del Hacker."],
+      enquete: ["El Chat Decide", "Lanza un hechizo aleatorio del Hacker de costo 2 o menos."],
+      boa_noite: ["Buenas Noches, Chat", "Agrega a tu mano un hechizo aleatorio del Hacker. Baraja un Terminar el Directo en tu mazo."],
+      fa_um: ["Fan Número Uno", "Al entrar: agrega a tu mano un hechizo aleatorio del Hacker."],
+      camera_capacete: ["Fantasma", "Al entrar: agrega a tu mano un hechizo aleatorio de otra clase."],
+      reacao: ["React", "Inflige 1 de daño a un enemigo aleatorio, dos veces."],
+      moderador: ["Moderador Implacable", "Al entrar: Silencia a una criatura enemiga."],
+      antivirus: ["El Code", "Al entrar: agrega a tu mano un hechizo aleatorio del Hacker, que cuesta 3 menos."],
+      doacao: ["Donación Anónima", "Agrega a tu mano 2 hechizos aleatorios de cualquier clase, que cuestan 1 menos."],
+      clipe: ["Clipea Eso", "Agrega a tu mano un hechizo aleatorio del Hacker, que cuesta 3 menos."],
+      doze_horas: ["Directo de 24H", "Por 3 turnos: al inicio de tu turno, lanza un hechizo aleatorio del Hacker."],
+      patrocinador: ["Betty", "Una vez por turno, al lanzar un hechizo de costo 2 o menos, agrega a tu mano un hechizo aleatorio del Hacker."],
+      raid: ["R.A.I.D", "Invoca 3 criaturas aleatorias del Hacker de costo 2 o menos."],
+      avatar_dragao: ["Avatar de Dragón", "Al entrar: lanza 3 hechizos aleatorios de cualquier clase."],
+      cookies: ["Aceptar Todas las Cookies", "Inflige 1 de daño a un enemigo por cada hechizo que hayas jugado este turno, contando este."],
+      telemarketing: ["Robot de Telemarketing", "Al jugar tu tercer hechizo en el turno, inflige 3 de daño al héroe enemigo."],
+      geladeira: ["Refrigerador Inteligente", "Al final de tu turno, si jugaste un hechizo, restaura 2 de vida."],
+      torradeira: ["Tostadora de Combate", "Al jugar tu segundo hechizo en el turno, puede atacar una vez más."],
+      termos: ["Términos de Uso", "Maldición: cuando la criatura ataca, su héroe sufre 2 de daño."],
+      acesso_remoto: ["Acceso Remoto", "Elige una criatura enemiga. Inflige su propio ataque como daño a otro enemigo aleatorio."],
+      restaurar: ["Restaurar Sistema", "Baraja en tu mazo los 4 últimos hechizos comunes de tu descarte. Roba 1 carta."],
+      ovelha: ["Oveja Eléctrica", "Al entrar: baraja 2 Pings en tu mazo. Al morir: agrega un Script Listo a tu mano."],
+      rato: ["Rata de Sótano", "Cuando otra rata entra de tu lado, recibe +1 de ataque."],
+      ratazana: ["Rata Grande", "Tiene +1 de ataque por cada rata de tu lado que murió en este combate."],
+      guardarato: ["Rata Guardia", "Al morir: la próxima rata que juegues recibe +1 de ataque."],
+      ratazana_real: ["Rata Real", "Sufre el doble de daño al luchar con criaturas."],
+      ninhada: ["Camada", "Invoca dos Ratas."],
+      filhote: ["Cachorro", "Al entrar: inflige 1 de daño a una criatura."],
+      lobocinza: ["Lobo Gris", "Tiene +1 de ataque si hay otra criatura de tu lado."],
+      loboveloz: ["Lobo Veloz", ""],
+      lobo_bolsa: ["Lobo de la Bolsa", "Al entrar: si es la única criatura de tu lado, recibe +1/+1."],
+      uivo: ["Aullido", "Las criaturas aliadas reciben +1 de ataque este turno."],
+      gosminha: ["Baba", "Al entrar: invoca una Babita 0/1."],
+      gelatina: ["Gelatina de Fiesta", "Al morir: una criatura aliada aleatoria recibe +1/+1."],
+      slime_fominha: ["Slime Glotón", "Al entrar: devora a tus otras criaturas y recibe +2/+2 por cada una."],
+      slimemedio: ["Slime Mediano", "Al morir: invoca una Gotita 1/1."],
+      slimegordo: ["Slime Gordo", "Al morir: invoca un Slime Mediano."],
+      batedor: ["Goblin Explorador", "Al entrar: invoca una Caja 0/1."],
+      goblin_ko: ["Goblin K.O.", "Cuando otro goblin tuyo muere, invoca un Goblin 1/1 con Embestida."],
+      ladrao: ["Goblin Ladrón", ""],
+      dinamite: ["Goblin Dinamitero", "Al morir: inflige 2 de daño a un enemigo aleatorio."],
+      chefegoblin: ["Jefe Goblin", "Al entrar: tus otros goblins reciben +1/+1."],
+      faca: ["Cuchillo Oxidado", "+2 de ataque."],
+      esqueleto: ["Esqueleto", ""],
+      arqueiro: ["Arquero Esqueleto", "Al entrar: inflige 1 de daño a una criatura."],
+      ossudo: ["Caballero Huesudo", ""],
+      carregadores: ["Portadores del Ataúd", "Al morir: invoca un esqueleto aleatorio."],
+      mexer_esqueleto: ["Mover el Esqueleto", "Por 4 turnos: al final de tu turno, invoca un esqueleto aleatorio."],
+      reerguer: ["Alzarse de Nuevo", "Invoca a la última criatura tuya que murió, excepto fichas."],
+      esporo: ["Espora", ""],
+      cogumelo_caverna: ["Hongo de Caverna", "La criatura que mate a esta en combate queda equipada con un Moho."],
+      cogumelao: ["Hongazo", ""],
+      cogumelo_prado: ["Hongo de Pradera", "Al entrar: invoca una copia de un hongo tuyo aleatorio que murió en este combate."],
+      mofo: ["Moho", "Maldición: la criatura recibe -2 de ataque."],
+      nuvem: ["Nube de Esporas", "Por 2 turnos: al inicio del turno del dueño, inflige 1 de daño a las criaturas del oponente."],
+      sapo: ["Sapo", "Al morir: agrega un Rayo Verde a tu mano."],
+      gato_preto: ["Gato Negro", "Al entrar: tu próximo hechizo cuesta 1 menos e inflige 1 de daño menos."],
+      corvo: ["Cuervo", ""],
+      golemlama: ["Gólem de Barro", "Al entrar: agrega un Puñado de Barro a tu mano."],
+      lama: ["Puñado de Barro", "Invoca un Gólem de Barro 4/5."],
+      maldicao_bruxa: ["Hechizo de la Bruja", "Transforma a una criatura enemiga en un Sapito 1/1."],
+      pessoa_amada: ["Amarre de Amor", "Una criatura enemiga pasa a tu lado y puede atacar. Vuelve al final del turno."],
+      raio: ["Rayo Verde", "Inflige 3 de daño a una criatura."],
+      virousapo: ["Se Volvió Sapo", "Maldición: el ataque de la criatura pasa a ser 1."],
+      cabra: ["Cabra", ""],
+      trollzinho: ["Trolcito", "Al entrar: roba 1 carta."],
+      troll_demolidor: ["Trol Demoledor", "Al entrar: agrega una Piedrita a tu mano."],
+      ciclope_confuso: ["Cíclope Confundido", "Al entrar: inflige 3 de daño a una criatura."],
+      rebanho: ["Rebaño", "Invoca dos Cabras 2/1 con Arrollar."],
+      trollpai: ["Trol Ingeniero", ""],
+      pedrinha: ["Piedrita", "Inflige 1 de daño a una criatura."],
+      pedregulho: ["Peñasco", "Inflige 3 de daño a una criatura."],
+      pedagio: ["Peaje", "Por 2 turnos: la primera carta del oponente en cada turno cuesta 1 más."],
+      rastreador: ["Rastreador", ""],
+      filhote_alfa: ["Cachorro", "Al entrar: inflige 1 de daño a una criatura."],
+      loba_alfa: ["Loba Alfa", "Al morir: invoca un Cachorro 2/1 con Evasivo."],
+      pretreino: ["Preentreno", "Por 3 turnos: tus criaturas tienen +2 de ataque."],
+      loboalfa: ["Lobo Alfa", ""],
+      bau_ficha: ["Cofrecito", ""],
+      baujr: ["Cofre Jr.", ""],
+      cadeira: ["Silla Mordedora", ""],
+      portafalsa: ["Puerta Falsa", "Al entrar: bloquea el primer daño que sufra."],
+      armario: ["Armario Hambriento", "Al entrar: invoca un Cofrecito 1/1."],
+      slime_acido: ["Slime de Ácido", "Al morir: destruye una criatura enemiga aleatoria."],
+      loot: ["Botín de Héroe", "+2 de ataque. Al morir: invoca una Espada 3/2 con Embestida."],
+      espada_ficha: ["Espada", ""],
+      tapete: ["Alfombra Tragona", "Inflige 3 de daño a una criatura."],
+      liquidacao: ["Tesoro Sospechoso", "Invoca dos Cofrecitos 1/1."],
+      homenzinho_ficha: ["Clon Verde", ""],
+      homenzinho: ["Hombrecito Verde", "Al entrar: invoca otro Hombrecito Verde."],
+      vaca: ["Vaca Abducida", "Al morir: invoca un Clon Verde 1/1."],
+      sonda: ["Sonda Curiosa", ""],
+      androide: ["Androide Educado", "Al entrar: tu otra criatura más débil vuelve a tu mano."],
+      mascarado: ["Enmascarado", "Al entrar: recibe +2/+2 por cada criatura enemiga."],
+      laser: ["Rayo Láser", "Inflige 2 de daño a 2 enemigos aleatorios. Cada criatura que muera dispara otro rayo de 2 de daño."],
+      trator: ["Rayo Tractor", "Una criatura vuelve a la mano de su dueño."],
+      circulo: ["Círculo en el Maizal", "Por 3 turnos: al inicio del turno del dueño, invoca un Clon Verde 1/1."],
+      morcego: ["Murciélago en Zunga", ""],
+      banhista: ["Bañista Pálido", "Al entrar: agrega a tu mano una copia de una carta aleatoria de tu mazo."],
+      salvavidas: ["Salvamuertes", "Al entrar: roba 2 cartas."],
+      conde: ["Conde del Chiringuito", "Al entrar: destruye a tu otra criatura más débil para invocar otro Conde del Chiringuito."],
+      protetor: ["Protector Factor 5000", "+1/+2."],
+      mare: ["Marea Roja", "Inflige 2 de daño a todos los enemigos. Restaura vida igual al daño infligido."],
+      hotel: ["Hotel Barato", "Por 3 turnos: las criaturas enemigas tienen -1 de ataque."],
+      resort: ["Resort de Lujo", "Por 2 turnos: al atacar, tu criatura muere, vuelve, ataca a un enemigo aleatorio y muere de nuevo."],
+      coconut: ["Coconut", "+1/+1. Al morir: pasa a una criatura aleatoria de tu mano, que ya entra con él."],
+      fa_ficha: ["Fan Invasor", ""],
+      fagrade: ["Fan de Primera Fila", "Al entrar: la próxima Pata de Metal inflige +1 de daño."],
+      ursopunk: ["Oso Punk", "Al entrar: activa la Pata de Metal."],
+      polvo: ["Pulpo Baterista", "Al entrar: inflige 1 de daño a todas las criaturas enemigas."],
+      baixista: ["Exbajista", ""],
+      estrela_palco: ["Estrella del Escenario", "Al entrar: activa la Pata de Metal."],
+      luxo: ["Lujo y Fama", "Inflige 1 de daño a 2 enemigos aleatorios. La próxima Pata de Metal inflige +1 de daño."],
+      moral: ["Subir la Moral", "Restaura 5 de vida y activa la Pata de Metal."],
+      distorcao: ["Distorsión", "Inflige 2 de daño a todas las criaturas enemigas."],
+      volume: ["Volumen al 11", "Por 3 turnos: las criaturas del dueño tienen +1 de ataque."],
+      voz: ["Voz en Tu Cabeza", "Maldición: -1 de ataque. Al inicio del turno del dueño, la criatura sufre 1 de daño."],
+      cobrinha: ["Culebrita Mareada", ""],
+      convidado: ["Convidado de Piedra", "Cada criatura que ataque a esta se vuelve piedra."],
+      satiro: ["Sátiro de la Última Ronda", ""],
+      gorgona: ["Hermana Gorgona", ""],
+      ciclope: ["Cíclope Portero", ""],
+      olhar: ["Mala Mirada", "Inflige 2 de daño a un enemigo aleatorio y conviértelo en piedra."],
+      minotauro_baladeiro: ["Minotauro Fiestero", "Al entrar: destruye a todas las criaturas enemigas que atacaron el turno anterior."],
+      perseus: ["¿¿¿Perseus???", "Al entrar: inflige 2 de daño a 3 enemigos aleatorios."],
+      atena: ["Atenea", ""],
+      saida_francesa: ["Irse sin Despedirse", "Invoca una Atenea 2/2 y convierte a un enemigo aleatorio en piedra."],
+      dor: ["Dolor de Cabeza", "Maldición: -2 de ataque."],
+      jarra: ["Jarra de Agua", "Roba 2 cartas."],
+      rato_fa: ["Rata Fan", ""],
+      rato_coral: ["Rata de Coro", "Al entrar: invoca dos Ratoncitos del Coro 0/1."],
+      aldeao: ["Aldeano con Tapones", "Al morir: una criatura enemiga aleatoria pasa a tu lado hasta el final de tu turno."],
+      alaude: ["Tortuga en el Laúd", "Al morir: invoca una Tortuguita Intrusa 2/2 para el oponente."],
+      tartaruguinha: ["Tortuguita Intrusa", ""],
+      ratinho: ["Ratoncito del Coro", "Al morir: inflige 1 de daño a un enemigo aleatorio."],
+      bobo: ["Bufón de la Corte", "Al entrar: este turno, tiene +10 de ataque y no puede atacar héroes."],
+      carroca: ["Carreta de la Gira", "Al morir: invoca dos Vendedores de Entradas."],
+      solo: ["Solo Interminable", "Inflige 2 de daño a todas las criaturas enemigas. Roba 1 carta."],
+      turne_mundial: ["Gira Mundial", "Dentro de 3 turnos tuyos, invoca una Carreta de la Gira."],
+      rato_nao_para: ["Ratas sin Pausa", "Baraja 3 copias de Rata de Coro en tu mazo. Roba 1 carta."],
+      nota_desafinada: ["Nota Desafinada", "Una carta aleatoria de la mano del oponente vuelve a su mazo."],
+      nota_errada: ["Fuera de Tono", "Una criatura enemiga vuelve al mazo de su dueño. El oponente roba 1 carta."],
+      bis_ninguem: ["Bis que Nadie Pidió", "Por 2 turnos: las criaturas del dueño tienen +1 de ataque."],
+      vendedor: ["Vendedor de Entradas", "Al entrar: roba 1 carta."],
+      morcego_abobora: ["Murciélago de Calabaza", "Al morir: aumenta tu estrés en 1."],
+      escudeiro_assombrado: ["Escudero Embrujado", "Al morir: roba 1 carta."],
+      cavalo_trevas: ["Caballo de las Tinieblas", ""],
+      carruagem: ["Carruaje Fantasma", "Al morir: invoca un Caballito de las Sombras 2/1 con Embestida."],
+      abobora: ["Calabaza Explosiva", "Al morir: inflige 2 de daño a un enemigo aleatorio."],
+      cavalinho: ["Caballito de las Sombras", ""],
+      aldeao_furioso: ["Aldeano Furioso", ""],
+      tochas: ["Antorchas y Horquillas", "Invoca un Aldeano Furioso 2/4. Inflige 1 de daño a todos los enemigos. Reduce tu estrés en 1."],
+      de_novo_nao: ["Otra Vez No", "Roba 2 cartas. Aumenta tu estrés en 1."],
+      pe_de_pano: ["A Todo Galope", "Invoca tres Caballos de las Tinieblas 4/1 con Embestida."],
+      machado: ["Hacha Voladora", "Inflige 3 de daño a una criatura. Si muere, esta carta vuelve a tu mano al final del turno."],
+      cabeca: ["Cabeza Prestada", "+2/+1."],
+      cartaz: ["Cartel de Se Busca", "Por 3 turnos: la primera vez en cada turno que una criatura tuya muere, roba 1 carta."],
+      escudeiro_espelho: ["Escudero del Espejo", ""],
+      cabeleireiro: ["Peluquero Real", "Al entrar: otra criatura tuya recibe +1/+1."],
+      pintor: ["Pintor de la Corte", "Al entrar: roba 2 cartas."],
+      cavalo_escovado: ["Caballo Cepillado", ""],
+      irmao_feio: ["Hermano Menos Guapo", "Al entrar: inflige 2 de daño a una criatura. Si muere, roba 1 carta."],
+      estatua: ["Estatua de Sí Mismo", "Al morir: invoca una Estatua Fea 0/7."],
+      estatua_feia: ["Estatua Fea", ""],
+      espelho_meu: ["Espejito, Espejito", "Al entrar: si tu héroe no sufrió daño el turno anterior, recibe +3 de ataque."],
+      irma_bela: ["Hermana Bella", "Al entrar: invoca un Hermano Menos Guapo de tu mazo."],
+      sacerdote: ["Sacerdote Avergonzado", "Al entrar: inflige 3 de daño a tu héroe."],
+      adoram: ["Me Adoran", "Tu héroe gana un escudo, que anula el próximo daño."],
+      pose: ["Pose Heroica", "Tus criaturas reciben +1 de ataque este turno."],
+      jogada_cabelo: ["Golpe de Melena", "Inflige 2 de daño a todas las criaturas enemigas."],
+      autobiografia: ["Autobiografía en Tres Tomos", "Roba 2 cartas."],
+      vassoura: ["Escoba Perdida", "Al entrar: agrega un hechizo aleatorio a tu mano."],
+      gato_discorda: ["Gato que No Está de Acuerdo", "Al morir: anula el próximo hechizo del oponente."],
+      aprendiz_confusa: ["Aprendiz Confundida", "Cuando lanzas un hechizo, recibe +1 de ataque."],
+      coruja: ["Búho Traidor", "Al entrar: roba 1 carta."],
+      caldeirao: ["Caldero Andante", "Al entrar: agrega a tu mano una criatura aleatoria de todo el juego."],
+      golem_rascunho: ["Gólem de Borrador", "Al entrar: agrega 2 hechizos aleatorios a tu mano."],
+      mago_relogio: ["Mago del Reloj", "Al entrar: lanza una moneda. Cara: destruye una criatura enemiga aleatoria. Cruz: destruye a esta."],
+      melhor_maga: ["La Mejor Maga de Todas", "Lanza un hechizo aleatorio."],
+      isekai_magia: ["ISEKAI", "Invoca un Héroe Atropellado 3/3."],
+      escola_magia: ["Escuela de Magia", "Lanza 3 hechizos aleatorios."],
+      quem_quer: ["¿Quién Quiere un Hechizo?", "Por 3 turnos: al inicio del turno del dueño, cada héroe recibe un hechizo aleatorio en la mano."],
+      cara_coroa: ["Cara o Cruz", "Al azar: 3 de daño a una criatura enemiga aleatoria o 2 al héroe enemigo."],
+      mais_uma: ["Una Más, Dale", "Lanza un hechizo aleatorio a un objetivo aleatorio."],
+      livro_sem: ["Libro sin Marcapáginas", "Roba 2 cartas."],
+      falcao: ["Halcón Guía", ""],
+      catador: ["Recogeflechas", "Al entrar: roba 1 carta."],
+      alvo_palha: ["Blanco de Paja", ""],
+      elfo_pe: ["Elfo con Flecha en el Pie", "En juego: la Arquera dispara 1 flecha más por turno."],
+      cervo: ["Ciervo Asustado", ""],
+      centauro: ["Centauro Instructor", "En juego: la Arquera dispara 1 flecha más por turno."],
+      urso_flechas: ["Oso Lleno de Flechas", "Al morir: activa Dispara Primero."],
+      elfo_charmoso: ["Elfo Encantador", "Al entrar: dispara 2 flechas de 1 de daño a enemigos aleatorios."],
+      golem_flechas: ["Gólem Lleno de Flechas", "Cuesta 1 menos por cada flecha que disparaste en este combate."],
+      competicao: ["Competencia de Tiro", "Por 3 turnos: la primera vez en cada turno que una flecha de tus pasivas mata a una criatura, roba 1 carta."],
+      oculos_grau: ["Lentes con Receta", "Por 2 turnos: Dispara Primero lanza una sola flecha, de 3 de daño, a un objetivo aleatorio. Cada flecha extra suma 1 de daño."],
+      chuva_mira: ["Lluvia sin Puntería", "Dispara 4 flechas de 1 de daño a enemigos aleatorios."],
+      aljava: ["Carcaj Nuevo", "Roba 2 cartas."],
+      vaso: ["Jarrón Parlante", "Al morir: roba 1 carta."],
+      grama: ["Cortar el Pasto", "Al azar: restaura 3 de vida, roba 1 carta o inflige 2 de daño a un enemigo aleatorio."],
+      fadinha: ["Hadita Pegajosa", "Al entrar: el arma de tu héroe recibe +1 de ataque."],
+      osso: ["Búmeran de Hueso", "Inflige 1 de daño a 2 enemigos aleatorios. Roba 1 carta."],
+      lince_jovem: ["Lince Joven", ""],
+      escudo_madeira: ["Escudo de Madera", "Recibe +0/+3 y bloquea el primer daño que sufra."],
+      cavalo_emburrado: ["Caballo Enfurruñado", ""],
+      bau_grande: ["Cofre Grande", "Roba 2 cartas."],
+      coruja_tagarela: ["Búho Charlatán", "Al entrar: agrega a tu mano una copia del último hechizo que jugaste."],
+      golpe_giratorio: ["Golpe Giratorio", "Inflige 2 de daño al héroe enemigo y a todas sus criaturas."],
+      templo_agua: ["Templo del Agua", "Por 3 turnos: las criaturas del oponente con 2 de vida o menos no atacan."],
+      ferreiro: ["Herrero de la Montaña", "Al entrar: tu héroe equipa una Espada de la Montaña 5/2."],
+      guardiao_pedra: ["Guardián de Piedra", "Al entrar: recibe Embestida si tu héroe tiene un arma."],
+      espada_lendaria: ["Espada Legendaria", "Con 20 de vida o más, cada golpe inflige también 2 de daño al héroe enemigo."],
+      espada_madeira: ["Espada de Madera", ""],
+      espada_montanha: ["Espada de la Montaña", ""],
+      barril: ["Barril Sospechoso", "Al morir: suena la alarma y entra un Guardia de Turno 3/2."],
+      guarda_plantao: ["Guardia de Turno", ""],
+      reforco: ["Refuerzo", ""],
+      arbusto: ["Arbusto que Camina", "Al inicio de cada turno tuyo: recibe +1 de ataque."],
+      guarda_distraido: ["Guardia Distraído", "Cuando se rompe un barril de tu lado, no ataca el próximo turno."],
+      dardo: ["Dardo Somnífero", "Una criatura enemiga se duerme y no ataca el próximo turno."],
+      barril_reserva: ["Barril de Reserva", "Invoca un Barril Sospechoso 0/3."],
+      guarda_noite: ["Guardia Nocturno", "Cuando se rompe un barril de tu lado, recibe +2 de ataque."],
+      concha: ["Caracola que Habla", "Roba 1 carta, más 1 por cada barril de tu lado."],
+      vibora: ["Víbora de Élite", "Al entrar: este turno, recibe +4 de ataque y Embestida."],
+      mina: ["Mina en el Suelo", "La próxima criatura que el oponente ponga en juego sufre 3 de daño."],
+      costas: ["Por la Espalda", "Inflige 3 de daño a una criatura enemiga, o 5 si tu héroe está escondido."],
+      alarme: ["¡Alarma!", "Por 3 turnos: al inicio de tu turno, invoca un Refuerzo 2/1."],
+      soldado47: ["Soldado Número 47", "Al morir: invoca al Número 48 2/2."],
+      soldado48: ["Número 48", ""],
+      torre_vigia: ["Torre de Vigilancia", "Al final de tu turno: inflige 2 de daño a la criatura enemiga con menos vida."],
+      carroca_barris: ["Carreta de Barriles", "Al morir: invoca 2 Barriles Sospechosos."],
+      engenhoca: ["Artefacto de Dos Patas", "Al entrar: inflige 4 de daño a la criatura enemiga con más ataque."],
+      peixe_pernas: ["Pez con Piernas", "Al inicio de cada turno tuyo: invierte su ataque y su vida."],
+      potro: ["Potro Confundido", "Al morir: Invierte a una criatura enemiga aleatoria."],
+      cambalhota: ["Voltereta", "Invierte a una criatura aliada. Roba 1 carta."],
+      morcego_pe: ["Murciélago de Pie", ""],
+      tartaruga_barriga: ["Tortuga Panza Arriba", ""],
+      do_avesso: ["Puesto al Revés", "Maldición: cuando la criatura ataca, sufre 2 de daño."],
+      cavalo_gente: ["Caballo Montado en Gente", ""],
+      ferradura: ["Herradura en la Frente", "Inflige 3 de daño a una criatura, o 6 si tiene más ataque que vida."],
+      tras_frente: ["Leer de Atrás para Adelante", "Roba 2 cartas."],
+      lobisomem: ["Hombre Lobo de Día", "Al morir: invoca a Ramiro 2/2."],
+      valdir: ["Ramiro", ""],
+      espelho_torto: ["Espejo Torcido", "Al entrar: Invierte a todas las criaturas enemigas."],
+      mundo_avesso: ["Mundo al Revés", "Por 3 turnos: al inicio de tu turno, Invierte a una criatura enemiga aleatoria."],
+      centauro_normal: ["Centauro Normal", ""],
+      duas_frentes: ["Caballo de Dos Frentes", "Al entrar: Invierte a todas las criaturas enemigas e inflige 2 de daño a cada una."],
+      pergaminho: ["Pergamino Sellado", "Al morir: roba 1 carta."],
+      seta: ["Flecha Amarilla", "Al entrar: inflige 2 de daño a un enemigo aleatorio."],
+      resumo: ["Resumen del Resumen", "Roba 1 carta. Este turno, tu próxima criatura cuesta 1 menos."],
+      lootinho: ["Pepe Lootcito", "Al entrar: la próxima criatura que juegues recibe +1/+1."],
+      papagaio: ["Loro Resumidor", ""],
+      corta_essa: ["Córtala", "Silencia a una criatura enemiga e inflígele 2 de daño."],
+      contexto: ["Demasiado Contexto", "Maldición: -2 de ataque."],
+      missao_sec: ["Misión Secundaria", "Después de 2 turnos en juego, se vuelve la Misión Principal 6/6."],
+      missao_prin: ["Misión Principal", ""],
+      pula_parte: ["Salta Esa Parte", "Inflige 4 de daño a la criatura enemiga que entró última."],
+      final_visto: ["Ya Vi Ese Final", "Roba 2 cartas."],
+      sabio: ["Sabio Charlatán", "Cuando el oponente juega la segunda carta en el turno, sufre 1 de daño."],
+      spoiler: ["Doña Spoiler", "Al entrar: roba 1 carta y restaura 2 de vida."],
+      legenda: ["Subtítulos Acelerados", "Por 2 turnos: al final del turno del oponente, sufre 1 de daño por carta en la mano, hasta 3."],
+      dragao_frase: ["Dragón a Media Frase", "Al entrar: Silencia a todas las criaturas enemigas e inflige 2 de daño a cada una."],
+      armeiro: ["Armero Orco", "Al entrar: el arma de tu héroe recibe +1 de durabilidad."],
+      guarda_espinhos: ["Guardia de Espinas", "Quien ataca a esta criatura sufre 1 de daño."],
+      arqueiro_horda: ["Arquero de la Horda", "Al entrar: inflige 2 de daño a un enemigo aleatorio."],
+      cavaleiro_javali: ["Jinete de Jabalí", "Recibe +2 de ataque mientras tu héroe tenga un arma."],
+      irmao1: ["Primer Hermano", "Al morir: invoca al Segundo Hermano 2/2."],
+      irmao2: ["Segundo Hermano", "Al morir: invoca al Último Hermano 3/3."],
+      irmao3: ["Último Hermano", ""],
+      carrasco: ["Verdugo del Rey", "Al matar a una criatura en combate: tu héroe restaura 2 de vida."],
+      condenado: ["Orco Condenado", "Al morir: inflige 1 de daño a todas las criaturas enemigas."],
+      capita: ["Capitana de la Horda", "Al entrar: tus otros orcos reciben +1/+1."],
+      campeao_rei: ["Campeón del Rey", "Al entrar: roba la criatura enemiga más débil."],
+      recruta_orc: ["Recluta Orco", ""],
+      tridente: ["Tridente del Rey", ""],
+      lamina_ruina: ["Hoja de la Ruina", ""],
+      presas: ["Colmillos del Jabalí", "No gasta durabilidad. Los orcos siguen con Embestida."],
+      arsenal: ["Arsenal Real", "Pon en tu mano un arma de tu mazo."],
+      conselho: ["Consejo de Guerra", "Roba 2 cartas."],
+      reliquia: ["Reliquia Dorada", "Al azar: Fuerza, tus orcos en juego reciben +1 de ataque; Sabiduría, roba 2 cartas; Coraje, restaura 4 de vida."],
+      convocar: ["Convocar a la Horda", "Invoca dos Reclutas Orcos 1/1."],
+      requiem: ["Réquiem de la Torre", "Inflige 2 de daño a todas las criaturas enemigas."]
+    },
+    passivas: {
+      reposicao: ["Reemplazo", "La primera vez en cada turno que una criatura tuya muere, tu próxima criatura cuesta 1 menos. Solo vale para una criatura por turno."],
+      equipe: ["Equipo Completo", "Empieza cada combate con un Suplente 1/1 en juego."],
+      taxa: ["Cargo por Rescisión", "La primera vez en cada turno que una criatura tuya muere, inflige 1 de daño al héroe enemigo."],
+      treinamento: ["Entrenamiento Pesado", "Las criaturas con Tributo entran con +1/+1."],
+      frete: ["Envío Exprés", "Tus criaturas con Embestida o Evasivo tienen +1 de ataque."],
+      folga: ["Cubrir el Turno", "Una vez por combate, cuando muera tu última criatura en juego, invoca dos Suplentes 1/1."],
+      fila: ["Lista de Espera", "Cuando muera tu tercera criatura en cada combate, roba 2 cartas."],
+      boasvindas: ["Kit de Bienvenida", "La primera criatura que equipes en cada combate recibe +1/+1 adicional."],
+      kunai_inata: ["Siempre Hay un Kunai", "Si un efecto mejora tu arma y no tienes una, equipa un Kunai 1/1, que ya recibe la mejora. Tu héroe sufre 1 de daño menos al atacar criaturas con un arma."],
+      bainha: ["Vaina Reforzada", "Las armas de tu mazo entran con +1 de durabilidad."],
+      kunai_premium: ["Kunai Premium", "Tu Kunai entra con +1 de ataque y +1 de durabilidad."],
+      cortina: ["Entrada Triunfal", "Empieza cada combate con 2 de Humo."],
+      juramento: ["Juramento del Clan", "La primera vez en cada turno que una criatura tuya muere, tu arma recibe +1 de ataque."],
+      cinto: ["Cinturón Lleno", "La primera vez que tu arma se rompa en cada combate, equipa un Kunai 2/2."],
+      meditacao: ["Meditación Guiada", "En cada combate, el primer ataque de tu héroe a una criatura no recibe daño de vuelta."],
+      mira: ["Puntería de Arcade", "Tus Lanzamientos infligen +1 de daño."],
+      overclock: ["Overclock", "Al jugar tu segundo hechizo en el mismo turno, inflige 1 de daño a un enemigo aleatorio."],
+      turbinado: ["Cooler de Hielo", "Overclock inflige 2 de daño en vez de 1."],
+      madrugada: ["Modo Madrugada", "Tu tercer hechizo en cada turno cuesta 2 menos."],
+      backup: ["Copia en la Nube", "Empieza cada combate con un Script Listo más en la mano."],
+      residencial: ["Antivirus Vencido", "La primera criatura que te ataque en cada turno inflige 1 de daño menos."],
+      captcha: ["Captcha", "La primera criatura que juegue el enemigo en cada combate pierde su primer ataque."],
+      premium: ["Suscripción Premium", "Tu primer hechizo de costo 4 o más en cada combate cuesta 2 menos."],
+      ilimitada: ["Nube Ilimitada", "Empieza cada combate con 3 Scripts Listos más en el mazo."],
+      colete: ["Chaleco Reforzado", "Empieza cada combate con 5 de vida más."],
+      mochila: ["Mochila Grande", "Empieza cada combate con 1 carta más."],
+      cafeguilda: ["Café del Gremio", "En el primer turno de cada combate, ten 1 de maná más."],
+      capacete: ["Casco de Obra", "El primer daño que sufra tu héroe en cada combate se anula."],
+      kit: ["Kit de Emergencia", "Una vez por combate, al quedar con 8 de vida o menos, restaura 4."],
+      cupom: ["Cupón de Primera Compra", "Tu primera carta de costo 4 o más en cada combate cuesta 1 menos."],
+      pata_reserva: ["Pata de Repuesto", "Cada 2 turnos tuyos, al final del turno, inflige 1 de daño a la criatura enemiga con más vida, o al jefe si su mesa está vacía."],
+      segunda_chance: ["Segunda Oportunidad", "Una vez por combate, al llegar a 0 de vida, vuelve con 1."],
+      relogio: ["Reloj Adelantado", "Ten 1 de maná más en tus 2 primeros turnos de cada combate."],
+      leve_dois: ["Lleva Dos", "La primera criatura que juegas en cada combate entra con una copia 1/1."],
+      sem_descanso: ["Sin Descanso", "La primera criatura de costo hasta 2 que juegas en cada turno tiene Embestida."],
+      volta_amanha: ["Vuelva Mañana", "La primera criatura tuya que muere en cada combate vuelve a la mano. Las fichas no cuentan."],
+      mao_dupla: ["A Dos Manos", "Una vez por combate, al equipar un arma de tu mazo, tu héroe puede atacar una vez más este turno."],
+      heranca: ["Herencia de Hoja", "Cuando tu arma se rompe, la próxima entra con +1 de ataque."],
+      contra_fumaca: ["Contraataque de Humo", "Cuando el Humo anula un daño, inflige 1 de daño a un enemigo aleatorio."],
+      eco: ["Eco", "Una vez por combate, tu primer hechizo común de costo hasta 2 hace efecto dos veces."],
+      superaquecimento: ["Sobrecalentamiento", "Overclock también se activa con tu cuarto hechizo del turno."],
+      combo: ["Combo Infinito", "Al jugar tu tercer hechizo en el turno, roba 1 carta."],
+      ninhada_furia: ["Camada en Furia", "Una vez por combate, cuando muere su sexta rata, recibe en la mano la Rata Real, una criatura 10/10."],
+      sozinho: ["Mesa para Uno", "Al inicio de su turno, si tiene una sola criatura en juego, esta recibe +1 de vida."],
+      divisao: ["División Celular", "Cada 3 criaturas suyas que mueren, invoca una Babita 0/1."],
+      quintaserie: ["Los del Fondo", "Cada 5 goblins que entran de su lado, todos sus goblins en juego reciben +1/+1."],
+      ossoduro: ["Hueso Duro de Roer", "Cada 3 turnos suyos, recibe un Caballero Huesudo en la mano."],
+      oportunista: ["Hongo Oportunista", "Cuando una criatura tuya pierde ataque por una maldición suya, roba 1 carta."],
+      bruxa: ["Mal de Ojo", "Al final del turno, si jugó un hechizo, te inflige 1 de daño."],
+      troll: ["Regeneración", "Cuando un Peñasco suyo mata a una criatura, restaura 1 de vida."],
+      alfa: ["Instinto", "Cada 2 turnos suyos, la primera criatura que juega recibe Embestida."],
+      mimico: ["Imitación", "La primera criatura que juegas en cada turno genera una copia 1/1 del lado de él."],
+      disco: ["Abducción", "Cada 3 turnos suyos, tu criatura con más ataque vuelve a tu mano."],
+      vampiro: ["Bronceado de Sangre", "Cuando una criatura suya te inflige daño, él restaura la misma cantidad de vida."],
+      silverpawn: ["Pata de Metal", "Cada 2 turnos suyos, al final del turno, inflige 1 de daño a tu criatura con más vida, o a ti si tu mesa está vacía. Después de llegar a la mitad de la vida, golpea todos los turnos. Bis: una vez por combate, con la mitad de la vida o menos, llama a dos Fans Invasores 2/2."],
+      medusa: ["¿Quién Prendió la Luz?", "Cada 2 turnos, se quita los lentes. En tu turno siguiente, quien ataque se vuelve piedra y no ataca en el próximo, incluso tu héroe."],
+      cobras: ["Serpientes en el Pelo", "Quien ataca a Medusa directamente sufre 1 de daño, incluso tu héroe."],
+      flautista: ["Nota Equivocada", "Cada 2 turnos, tu criatura más débil pasa a su lado, puede atacar y vuelve al final del turno. Si su mesa está llena, huye a tu mano."],
+      praga: ["Plaga de Ratas", "Al final de su turno, si tiene menos de 2 criaturas, invoca una Rata Fan 1/1."],
+      semcabeca: ["Sin Pies ni Cabeza", "Cuando muere su primera criatura en cada turno, la próxima que entre de su lado recibe +2 de vida."],
+      brilho: ["Brillo Propio", "Cada 2 turnos suyos, la primera criatura que juega bloquea el primer daño que sufra."],
+      olhempramim: ["¡Mírenme!", "Si no sufre daño en tu turno, te inflige 3 de daño. No vale en tu primer turno."],
+      qualera: ["¿Cuál Era?", "Desde su segundo turno, lanza gratis un hechizo aleatorio de todo el juego por turno, a un objetivo aleatorio."],
+      asduas: ["Ante la Duda, las Dos", "Con la mitad de la vida o menos, lanza dos hechizos por turno."],
+      atira: ["Dispara Primero", "Desde su segundo turno, dispara 2 flechas de 1 de daño por turno a objetivos aleatorios entre tú y tus criaturas."],
+      acertei: ["¿Le Di?", "La primera vez en cada turno que una flecha mata a una criatura, dispara otra de 3 de daño a un objetivo aleatorio."],
+      bau: ["¡Encontró un Objeto!", "Cada 2 turnos suyos, abre un cofre y usa el objeto al instante. El primero siempre es la espada; después, es al azar. Espada de Madera: arma 3/2 o, si ya tiene un arma, +2 de durabilidad para ella. Bomba: 3 de daño a tu criatura más fuerte. Gancho: tu criatura más débil vuelve a la mano. El ícono muestra el próximo."],
+      quebra: ["Rompe Todo Alrededor", "Cuando ataca con el arma, inflige también 1 de daño a tus otras criaturas."],
+      barril: ["Es Solo un Barril", "Cada 2 turnos suyos, se esconde en su propio barril, de 6 de vida. Mientras dure, todo el daño que le hagas va al barril, y puedes atacarlo aunque haya criaturas delante. Al romperse: o la encuentras y sufre 4 de daño, o suena la alarma y entra un Guardia de Turno 3/2."],
+      bote: ["Mordida", "Si no rompes el barril, en el turno siguiente sale de él y te inflige 4 de daño."],
+      inverte: ["Al Revés", "Cada 2 turnos suyos, tu criatura con más vida cambia el ataque por la vida."],
+      coice: ["¿Qué Me Miras?", "Si sufre daño en tu turno, da una coz en su turno: 3 de daño a tu criatura con más ataque."],
+      cala: ["Ni Se Presentó", "Cada 2 turnos suyos, la primera criatura que juegues en tu turno siguiente entra en silencio: pierde los efectos escritos en la carta."],
+      tatata: ["Ya, Ya, Ya", "Cada 2 turnos suyos, tu turno siguiente termina apenas juegas la tercera carta. Ataca antes."],
+      pavio: ["Mecha Corta", "Cada criatura suya que muere da 1 de estrés. Con 4, pierde la cabeza: inflige 2 de daño a todas tus criaturas y vuelve a cero."],
+      meu: ["¡Es Mío!", "Cada 3 turnos suyos, roba algo tuyo para siempre, al azar, y lo lleva a su mano: el arma, una criatura o una carta de la mano. Deja de robar con dos tercios de la vida o menos."],
+      vilao: ["Villano Principal", "Después de llegar a un tercio de la vida, los hechizos ya no pueden afectar a Rodolf."],
+      reiporcos: ["Rey de los Cerdos", "Después de que Rodolf llega a dos tercios de la vida, sus orcos tienen Embestida mientras tenga un arma equipada. Vale hasta el final del combate."],
+      javali: ["El Rey No Cae", "Cuando su vida llega a 0, se levanta como un jabalí, con 15 de vida, y tú robas 2 cartas. Sus colmillos no se rompen, y con ellos los orcos siguen con Embestida."]
+    },
+    // forma: como a palavra aparece nos textos, quando não é só o próprio nome
+    palavras: {
+      "Investida": { nome: "Embestida", texto: "Puede atacar en el turno en que entra." },
+      "Esquivo": { nome: "Evasivo", texto: "Puede atacar al héroe aunque haya criaturas enemigas en juego." },
+      "Atropelar": { nome: "Arrollar", texto: "Al atacar a una criatura, el daño que sobra golpea al héroe enemigo." },
+      "Tributo": { nome: "Tributo", forma: "Tributos?", texto: "Para jugarla, sacrifica esa cantidad de criaturas tuyas. Esto cuenta como muerte." },
+      "Oferenda": { nome: "Ofrenda", texto: "Se activa cuando la criatura es sacrificada, y además robas 1 carta. Una vez por turno, puedes sacrificar gratis una criatura con Ofrenda. Usarla como tributo también la activa." },
+      "Veneno": { nome: "Veneno", texto: "Al final del turno de su oponente, la criatura sufre este daño. Después, el Veneno baja 1. Varios venenos se suman." },
+      "Fumaça": { nome: "Humo", texto: "Cada carga anula el próximo daño que recibiría tu héroe. Máximo de 3." },
+      "Arremesso": { nome: "Lanzamiento", forma: "[Ll]anzamientos?", texto: "Gasta 1 de durabilidad de tu arma e inflige su ataque, sin recibir daño de vuelta. Sin arma, inflige 1." },
+      "Capturar": { nome: "Capturar", forma: "[Cc]aptur(?:ar|adas?|aste|as?)", texto: "La criatura enemiga sale del juego sin morir, y una copia de ella, con la vida completa, va a tu mano hasta el final del combate, con un costo de 1 más. Con la mano llena, la copia se pierde." },
+      "Calar": { nome: "Silenciar", forma: "Silencia(?:r)?|en silencio", texto: "La criatura pierde los efectos escritos en la carta hasta salir del juego. Quedan solo el ataque y la vida." },
+      "Inverter": { nome: "Invertir", forma: "[Ii]nv(?:ertir|ierte)", texto: "Cambia el ataque por la vida. La vida nunca baja de 1. Los bonos de equipo y de campo se suman después." },
+      "Maldição": { nome: "Maldición", forma: "Maldición(?=:)", texto: "Equipo que le pones a una criatura enemiga. La misma maldición no se acumula: la nueva reemplaza a la igual. Las maldiciones diferentes se suman." },
+      "Ao entrar": { nome: "Al entrar", texto: "Se activa cuando la criatura se juega desde la mano. No se activa si otra carta la invoca." },
+      "Ao morrer": { nome: "Al morir", texto: "Se activa cuando la criatura muere, incluso por tributo." },
+      "Em campo": { nome: "En juego", texto: "Vale mientras la criatura esté viva en la mesa." }
+    },
+    textos: {
+      "Arma": "Arma",
+      "Criatura": "Criatura",
+      "Magia": "Hechizo",
+      "Equipamento": "Equipo",
+      "Magia de campo": "Hechizo de campo",
+      "A Queda do Porão": "La Caída del Sótano",
+      "O Uivo das Duas da Manhã": "El Aullido de las Dos de la Mañana",
+      "O Cerco do Esgoto Real": "El Asedio de la Alcantarilla Real",
+      "A Dívida de Sangue": "La Deuda de Sangre",
+      "A Festa que Não Morre": "La Fiesta que No Muere",
+      "O Reino sob a Horta": "El Reino Bajo la Huerta",
+      "A Quarta Intimação": "La Cuarta Citación",
+      "A Ponte Velha": "El Puente Viejo",
+      "A Matilha sem Coleira": "La Manada sin Correa",
+      "O Baú que Piscou": "El Cofre que Parpadeó",
+      "Luzes sobre o Pasto": "Luces sobre el Pastizal",
+      "Sangue, Suor e Filtro Solar": "Sangre, Sudor y Protector Solar",
+      "O Último Show do Urso": "El Último Show del Oso",
+      "O Dia Seguinte": "El Día Después",
+      "A Turnê que Ninguém Pediu": "La Gira que Nadie Pidió",
+      "Procura-se uma Cabeça": "Se Busca una Cabeza",
+      "O Homem do Espelho": "El Hombre del Espejo",
+      "Entre Duas Varinhas": "Entre Dos Varitas",
+      "Fogo Quase Amigo": "Fuego Casi Amigo",
+      "Adeus, Vasos": "Adiós, Jarrones",
+      "O Barril do Quartel": "El Barril del Cuartel",
+      "De Cabeça para Baixo": "Patas Arriba",
+      "Me Poupe dos Detalhes": "Ahórrame los Detalles",
+      "O Rei dos Porcos": "El Rey de los Cerdos",
+      "Combate": "Combate",
+      "Estatísticas": "Estadísticas",
+      "Carreira": "Carrera",
+      "Progressão": "Progreso",
+      "Coleção": "Colección",
+      "Difíceis": "Difíciles",
+      "Secretas": "Secretos",
+      "Personagens": "Personajes",
+      "Título": "Título",
+      "Verso": "Reverso",
+      "Moldura": "Marco",
+      "Sineta": "Campanilla",
+      "+2 de ataque": "+2 de ataque",
+      "+1 de ataque e +1 de durabilidade": "+1 de ataque y +1 de durabilidad",
+      "+1 de ataque e Atropelar": "+1 de ataque y Arrollar",
+      "+2 de ataque e +1 de durabilidade": "+2 de ataque y +1 de durabilidad",
+      "+1 de ataque": "+1 de ataque",
+      "Perca 40 criaturas suas com o Caçador.": "Pierde 40 criaturas tuyas con el Cazador.",
+      "Pague 20 Tributos.": "Paga 20 Tributos.",
+      "Cause 60 de dano a chefes com criaturas de Investida ou Esquivo.": "Inflige 60 de daño a jefes con criaturas que tengan Embestida o Evasivo.",
+      "Equipe criaturas suas 25 vezes.": "Equipa criaturas tuyas 25 veces.",
+      "Capture 15 criaturas.": "Captura 15 criaturas.",
+      "Ative a Reposição 30 vezes.": "Activa Reemplazo 30 veces.",
+      "Tenha 3 passivas na mesma run com o Caçador, contando a da classe.": "Ten 3 pasivas en la misma partida con el Cazador, contando la de la clase.",
+      "Ataque com uma arma de 12 ou mais de ataque.": "Ataca con un arma de 12 o más de ataque.",
+      "Melhore sua arma 60 vezes.": "Mejora tu arma 60 veces.",
+      "Anule 20 danos com Fumaça.": "Anula 20 daños con Humo.",
+      "Faça 25 Arremessos.": "Haz 25 Lanzamientos.",
+      "Aplique 60 de Veneno.": "Aplica 60 de Veneno.",
+      "Ative Sempre Tem uma Kunai 20 vezes.": "Activa Siempre Hay un Kunai 20 veces.",
+      "Equipe 20 Kunais.": "Equipa 20 Kunais.",
+      "Jogue 5 magias no mesmo turno.": "Juega 5 hechizos en el mismo turno.",
+      "Termine 15 turnos com a mesa cheia usando o Hacker.": "Termina 15 turnos con la mesa llena usando al Hacker.",
+      "Prenda 20 maldições em criaturas inimigas.": "Pon 20 maldiciones a criaturas enemigas.",
+      "Jogue 40 Scripts Prontos.": "Juega 40 Scripts Listos.",
+      "Lance 25 magias aleatórias.": "Lanza 25 hechizos aleatorios.",
+      "Ative o Overclock 30 vezes.": "Activa Overclock 30 veces.",
+      "Ative passivas 6 vezes na mesma luta com o Hacker.": "Activa pasivas 6 veces en el mismo combate con el Hacker.",
+      "Ponha 150 criaturas em campo com o Caçador.": "Pon en juego 150 criaturas con el Cazador.",
+      "Cause 15 de dano em um golpe de uma única criatura com o Caçador.": "Inflige 15 de daño en un golpe de una sola criatura con el Cazador.",
+      "Anule 40 danos com Fumaça.": "Anula 40 daños con Humo.",
+      "Ataque com uma arma de 16 ou mais de ataque.": "Ataca con un arma de 16 o más de ataque.",
+      "Prenda 40 maldições em criaturas inimigas.": "Pon 40 maldiciones a criaturas enemigas.",
+      "Jogue 7 magias ou equipamentos no mesmo turno.": "Juega 7 hechizos o equipos en el mismo turno.",
+      "Destrua 100 criaturas inimigas.": "Destruye 100 criaturas enemigas.",
+      "Vença 20 lutas.": "Gana 20 combates.",
+      "Cause 500 de dano aos chefes.": "Inflige 500 de daño a los jefes.",
+      "Anule 5 danos na mesma luta, com Fumaça, bloqueio ou escudo.": "Anula 5 daños en el mismo combate, con Humo, bloqueo o escudo.",
+      "+1 de ataque na arma e Veneno 2 em uma criatura inimiga": "+1 de ataque al arma y Veneno 2 a una criatura enemiga",
+      "+1 de ataque por criatura sua morta nesta luta, até +5": "+1 de ataque por criatura tuya muerta en este combate, hasta +5",
+      "Caçador": "Cazador",
+      "Contrata barato, demite rápido e sempre tem outro na fila.": "Contrata barato, despide rápido y siempre tiene otro en la fila.",
+      "Mão de Obra Barata": "Mano de Obra Barata",
+      "Temporada de Caça": "Temporada de Caza",
+      "Enfraqueça, capture e use contra o dono.": "Debilita, captura y úsalo contra su dueño.",
+      "Descartáveis": "Desechables",
+      "Brutamontes": "Grandulones",
+      "Ligeiros": "Veloces",
+      "Equipados": "Equipados",
+      "Captura": "Captura",
+      "Hora Extra": "Horas Extra",
+      "Suas criaturas em campo recebem +1/+1.": "Tus criaturas en juego reciben +1/+1.",
+      "criaturas suas que entraram em campo": "criaturas tuyas que entraron en juego",
+      "Entrevista em Grupo": "Entrevista Grupal",
+      "Veja as 3 cartas do topo do seu baralho e leve uma criatura para a mão. As outras vão para o fundo.": "Mira las 3 cartas de arriba de tu mazo y lleva una criatura a tu mano. Las otras van al fondo.",
+      "Ponha 60 criaturas em campo com o Caçador.": "Pon en juego 60 criaturas con el Cazador.",
+      "Promoção Relâmpago": "Ascenso Relámpago",
+      "Sua criatura com mais ataque recebe +4 de ataque e Atropelar neste turno.": "Tu criatura con más ataque recibe +4 de ataque y Arrollar este turno.",
+      "Cause 10 de dano em um golpe de uma única criatura com o Caçador.": "Inflige 10 de daño en un golpe de una sola criatura con el Cazador.",
+      "Shinobi": "Shinobi",
+      "Tradição milenar, aluguel atrasado e uma lâmina que não para de crescer.": "Tradición milenaria, alquiler atrasado y una hoja que no para de crecer.",
+      "Herança do Clã": "Herencia del Clan",
+      "Rodízio Suspeito": "Bufé Sospechoso",
+      "Sirva veneno e espere o prato agir.": "Sirve veneno y espera a que el plato haga efecto.",
+      "Golpe Único": "Golpe Único",
+      "Forja": "Forja",
+      "Sombras": "Sombras",
+      "Arremesso": "Lanzamiento",
+      "Veneno": "Veneno",
+      "Passo das Sombras": "Paso de las Sombras",
+      "Neste turno, seu ataque com arma pode atingir o herói mesmo com a mesa ocupada.": "Este turno, tu ataque con arma puede golpear al héroe aunque haya criaturas en su mesa.",
+      "melhorias na arma": "mejoras del arma",
+      "Troca de Mão": "Cambio de Mano",
+      "Sua arma troca o ataque pela durabilidade. Depois, recebe +1 de cada.": "Tu arma cambia el ataque por la durabilidad. Después, recibe +1 de cada uno.",
+      "Ataque com uma arma de 8 ou mais de ataque.": "Ataca con un arma de 8 o más de ataque.",
+      "Tempero da Casa": "Sazón de la Casa",
+      "Veneno 2 em todas as criaturas inimigas.": "Veneno 2 a todas las criaturas enemigas.",
+      "Aplique 25 de Veneno.": "Aplica 25 de Veneno.",
+      "Hacker": "Hacker",
+      "Invocado por engano. Resolve tudo sem sair da cama.": "Invocado por error. Lo resuelve todo sin salir de la cama.",
+      "Kit de Sobrevivência": "Kit de Supervivencia",
+      "No Ar": "En el Aire",
+      "Abra a live e deixe o chat escolher as magias.": "Abre el directo y deja que el chat elija los hechizos.",
+      "Spam": "Spam",
+      "Bots": "Bots",
+      "Malware": "Malware",
+      "Nuvem": "Nube",
+      "Ao Vivo": "En Vivo",
+      "Ctrl+V": "Ctrl+V",
+      "Neste turno, sua próxima magia comum de custo até 3 faz efeito duas vezes.": "Este turno, tu próximo hechizo común de costo hasta 3 hace efecto dos veces.",
+      "magias jogadas": "hechizos jugados",
+      "Desfazer": "Deshacer",
+      "A última magia comum que você jogou volta para a sua mão.": "El último hechizo común que jugaste vuelve a tu mano.",
+      "Ative o Overclock 15 vezes.": "Activa Overclock 15 veces.",
+      "Botnet": "Botnet",
+      "Encha sua mesa de Pop-ups 1/1.": "Llena tu mesa de Pop-ups 1/1.",
+      "Ponha 50 criaturas em campo com o Hacker.": "Pon en juego 50 criaturas con el Hacker.",
+      "Rei dos Ratos": "Rey de las Ratas",
+      "Dedetizar o porão da taverna": "Fumigar el sótano de la taberna",
+      "Lobo Solitário": "Lobo Solitario",
+      "Buscar o lobo que late no condomínio": "Recoger al lobo que ladra en el vecindario",
+      "Slime de Esgoto": "Slime de Alcantarilla",
+      "Desentupir o esgoto real": "Destapar la alcantarilla real",
+      "Bando de Goblins": "Banda de Goblins",
+      "Cobrar a dívida dos goblins": "Cobrar la deuda de los goblins",
+      "Esqueletos do Cemitério": "Esqueletos del Cementerio",
+      "Encerrar a festa no cemitério": "Terminar la fiesta del cementerio",
+      "Cogumelo Tóxico": "Hongo Tóxico",
+      "Vistoriar a horta suspeita": "Inspeccionar la huerta sospechosa",
+      "Bruxa do Brejo": "Bruja del Pantano",
+      "Entregar a intimação à bruxa": "Entregarle la citación a la bruja",
+      "Troll da Ponte": "Trol del Puente",
+      "Renegociar o pedágio da ponte": "Renegociar el peaje del puente",
+      "Alfa da Matilha": "Alfa de la Manada",
+      "Multar a matilha sem coleira": "Multar a la manada sin correa",
+      "Mímico": "Mímico",
+      "Abrir o baú. É só abrir o baú.": "Abrir el cofre. Solo abrir el cofre.",
+      "Disco Voador": "Platillo Volador",
+      "Devolver as vacas ao chão": "Devolver las vacas al suelo",
+      "Vampiro de Praia": "Vampiro de Playa",
+      "Tirar o vampiro da praia antes do verão": "Sacar al vampiro de la playa antes del verano",
+      "Silverpawn": "Silverpawn",
+      "Pedir para o urso abaixar o som": "Pedirle al oso que baje la música",
+      "Medusa de Ressaca": "Medusa con Resaca",
+      "Pedir silêncio na festa da Medusa": "Pedir silencio en la fiesta de Medusa",
+      "Flautista Desafinado": "Flautista Desafinado",
+      "Comprar a flauta. Qualquer preço.": "Comprar la flauta. A cualquier precio.",
+      "Cavaleiro sem Cabeça": "Jinete sin Cabeza",
+      "Devolver uma cabeça perdida": "Devolver una cabeza perdida",
+      "Paladino Vaidoso": "Paladín Vanidoso",
+      "Elogiar o paladino até ele ir embora": "Elogiar al paladín hasta que se vaya",
+      "Feiticeira Indecisa": "Hechicera Indecisa",
+      "Ajudar a feiticeira a escolher uma varinha": "Ayudar a la hechicera a elegir una varita",
+      "Arqueira Míope": "Arquera Miope",
+      "Encontrar os óculos da arqueira": "Encontrar los lentes de la arquera",
+      "Lince": "Lince",
+      "Salvar pelo menos um vaso": "Salvar al menos un jarrón",
+      "Cobra no Barril": "Cobra en el Barril",
+      "Vigiar um barril suspeito": "Vigilar un barril sospechoso",
+      "Centauro ao Contrário": "Centauro al Revés",
+      "Dizer ao centauro que ele está ao contrário. Com jeitinho.": "Decirle al centauro que está al revés. Con tacto.",
+      "Guerreira Blá-Blá-Blá": "Guerrera Bla, Bla, Bla",
+      "Explicar à guerreira que ela está do seu lado": "Explicarle a la guerrera que está de tu lado",
+      "Rodolf": "Rodolf",
+      "Derrotar Rodolf.": "Derrotar a Rodolf.",
+      "A coroa se parte!": "¡La corona se parte!",
+      "O rei está acuado!": "¡El rey está acorralado!",
+      "O balcão agora sabe o seu nome.": "El mostrador ya sabe tu nombre.",
+      "Primeiro Serviço": "Primer Servicio",
+      "Vença 1 luta.": "Gana 1 combate.",
+      "Estagiário": "Becario",
+      "Nem uma mancha. Suspeito.": "Ni una mancha. Sospechoso.",
+      "Uniforme Limpo": "Uniforme Limpio",
+      "Da rodada 4 em diante, vença uma luta sem perder vida.": "Desde la ronda 4, gana un combate sin perder vida.",
+      "Avental Branco": "Delantal Blanco",
+      "O fio também era emprestado.": "El hilo también era prestado.",
+      "Por um Fio": "Por un Hilo",
+      "Vença uma luta com 1 de vida.": "Gana un combate con 1 de vida.",
+      "Ainda Respira": "Todavía Respira",
+      "Pediram uma lição. Você deu o curso.": "Pidieron una lección. Diste el curso.",
+      "Troco a Mais": "Vuelto de Más",
+      "Cause 20 de dano ou mais ao chefe em um turno.": "Inflige 20 o más de daño al jefe en un turno.",
+      "Rachada": "Agrietado",
+      "Três de uma vez, e ainda varreu embaixo.": "Tres de una vez, y encima barriste debajo.",
+      "Faxina Geral": "Limpieza General",
+      "Destrua 3 criaturas inimigas no mesmo turno seu.": "Destruye 3 criaturas enemigas en un mismo turno tuyo.",
+      "Vassourada": "Escobazo",
+      "A mesa, no caso, era sua.": "La mesa, en este caso, era tuya.",
+      "Virada de Mesa": "Dar Vuelta la Mesa",
+      "Vença depois de estar com 5 de vida ou menos contra 15 ou mais do chefe.": "Gana después de tener 5 de vida o menos contra 15 o más del jefe.",
+      "Teimosia Pura": "Pura Terquedad",
+      "Metade do contrato. Metade da paciência.": "La mitad del contrato. La mitad de la paciencia.",
+      "Período de Experiência": "Período de Prueba",
+      "Chegue à rodada 5.": "Llega a la ronda 5.",
+      "Crachá": "Credencial",
+      "Dez serviços. Zero agradecimentos.": "Diez servicios. Cero agradecimientos.",
+      "Contrato Cumprido": "Contrato Cumplido",
+      "Vença 1 run.": "Gana 1 partida.",
+      "Veterano da Casa": "Veterano de la Casa",
+      "A folha de pagamento chorou.": "La nómina lloró.",
+      "Quadro Completo": "Plantilla Completa",
+      "Vença uma run com cada classe.": "Gana una partida con cada clase.",
+      "Folha de Pagamento": "Nómina",
+      "O urso já pede para você não voltar.": "El oso ya te pide que no vuelvas.",
+      "Bis em Três Vozes": "Bis a Tres Voces",
+      "Vença o Silverpawn com cada classe.": "Vence a Silverpawn con cada clase.",
+      "Acorde de Urso": "Acorde de Oso",
+      "Ninguém leu, mas estão todos arquivados.": "Nadie los leyó, pero están todos archivados.",
+      "Cem Currículos": "Cien Currículums",
+      "Jogue 100 cartas diferentes.": "Juega 100 cartas diferentes.",
+      "Arquivo Morto": "Archivo Muerto",
+      "Todas especiais. Todas exigentes.": "Todas especiales. Todas exigentes.",
+      "Vitrine Particular": "Vitrina Privada",
+      "Jogue as 8 cartas especiais de uma mesma classe.": "Juega las 8 cartas especiales de una misma clase.",
+      "Vitrine": "Vitrina",
+      "Alguns posaram. Outros fugiram.": "Algunos posaron. Otros huyeron.",
+      "Parede de Retratos": "Pared de Retratos",
+      "Vença todos os chefes ao menos uma vez.": "Vence a todos los jefes al menos una vez.",
+      "Cobrador Oficial": "Cobrador Oficial",
+      "Demitiu até quem não tinha contratado.": "Despidió hasta a quien no había contratado.",
+      "Equipe Enxuta": "Equipo Reducido",
+      "Vença a run com 20 cartas ou menos no baralho.": "Gana la partida con 20 cartas o menos en el mazo.",
+      "Folha em Branco": "Hoja en Blanco",
+      "O básico, só que dez vezes.": "Lo básico, pero diez veces.",
+      "Nada de Especial": "Nada Especial",
+      "Vença a run sem carta especial no baralho.": "Gana la partida sin ninguna carta especial en el mazo.",
+      "Feijão com Arroz": "Pan de Cada Día",
+      "O carteiro mandou parabéns. Atrasado.": "El cartero mandó felicitaciones. Tarde.",
+      "Expresso do Reino": "Expreso del Reino",
+      "Vença a run em até 60 turnos no total.": "Gana la partida en 60 turnos o menos en total.",
+      "Buzina": "Bocina",
+      "O poder existia. A vontade, não.": "El poder existía. Las ganas, no.",
+      "Mãos no Bolso": "Manos en los Bolsillos",
+      "Vença a run sem usar o poder heroico.": "Gana la partida sin usar el poder heroico.",
+      "E era mesmo.": "Y así era.",
+      "Era Só um Barril": "Era Solo un Barril",
+      "Vença a Cobra no Barril sem quebrar nenhum barril.": "Vence a la Cobra en el Barril sin romper ningún barril.",
+      "Barril": "Barril",
+      "A história era ótima.": "La historia era buenísima.",
+      "Deixa Ela Terminar": "Déjala Terminar",
+      "Vença a Guerreira Blá-Blá-Blá jogando no máximo 2 cartas por turno.": "Vence a la Guerrera Bla, Bla, Bla jugando como máximo 2 cartas por turno.",
+      "Bom Ouvinte": "Buen Oyente",
+      "Agora são três lobos solitários.": "Ahora son tres lobos solitarios.",
+      "Solidão Compartilhada": "Soledad Compartida",
+      "Vença o Lobo Solitário depois de ele encher a própria mesa.": "Vence al Lobo Solitario después de que llene su propia mesa.",
+      "Lua Cheia": "Luna Llena",
+      "Clipe, chiclete e vitória.": "Clip, chicle y victoria.",
+      "Quebrou o Galho": "Salió del Paso",
+      "Dê o golpe final no chefe com um Quebra-Galho.": "Da el golpe final al jefe con una Chapuza.",
+      "Gambiarra Certificada": "Chapuza Certificada",
+      "A atendente escondeu a sineta.": "La empleada escondió la campanilla.",
+      "Já Ouvimos": "Ya Te Oímos",
+      "Toque 30 vezes na sineta durante o turno do inimigo, na mesma luta.": "Toca la campanilla 30 veces durante el turno del enemigo, en el mismo combate.",
+      "Abafada": "Apagada",
+      "A causa foi você.": "La causa fuiste tú.",
+      "Justa Causa": "Despido Justificado",
+      "No seu turno, perca 3 criaturas suas.": "En tu turno, pierde 3 criaturas tuyas.",
+      "Carta de Demissão": "Carta de Renuncia",
+      "Ela já tem armário no necrotério.": "Ya tiene casillero en la morgue.",
+      "Morreu, mas Passa Bem": "Murió, pero Está Bien",
+      "Jogue a Fênix Teimosa 5 vezes na mesma luta.": "Juega el Fénix Terco 5 veces en el mismo combate.",
+      "Chamuscada": "Chamuscado",
+      "Reunião encerrada sem decisões.": "Reunión terminada sin decisiones.",
+      "Podia Ser um E-mail": "Pudo Ser un Correo",
+      "Encerre 3 turnos seguidos sem fazer nada e vença a luta.": "Termina 3 turnos seguidos sin hacer nada y gana el combate.",
+      "Presente na Reunião": "Presente en la Reunión",
+      "Mensagem entregue. Na cabeça.": "Mensaje entregado. En la cabeza.",
+      "Correio Aéreo": "Correo Aéreo",
+      "Dê o golpe final no chefe com um Pombo.": "Da el golpe final al jefe con una Paloma.",
+      "Arrulho": "Arrullo",
+      "Ele ia dizer alguma coisa.": "Iba a decir algo.",
+      "Já Tentou Reiniciar?": "¿Probaste Reiniciar?",
+      "Use a Tela Azul no Dragão no Meio da Frase.": "Usa la Pantalla Azul en el Dragón a Media Frase.",
+      "Suporte Nível 1": "Soporte Nivel 1",
+      "Nenhum deles assinou nada.": "Ninguno firmó nada.",
+      "Zoológico Sem Alvará": "Zoológico sin Permiso",
+      "Tenha 3 criaturas capturadas em campo.": "Ten 3 criaturas capturadas en juego.",
+      "Jaula": "Jaula",
+      "A moeda tem até nome.": "La moneda hasta tiene nombre.",
+      "Muquirana de Carteirinha": "Tacaño con Credencial",
+      "Vença uma run com o Caçador sem gastar moedas.": "Gana una partida con el Cazador sin gastar monedas.",
+      "Cofrinho": "Alcancía",
+      "O discurso durou mais que a luta.": "El discurso duró más que el combate.",
+      "Um Golpe, Um Monólogo": "Un Golpe, Un Monólogo",
+      "Cause 15 de dano ou mais em um golpe com a arma do Shinobi.": "Inflige 15 o más de daño en un golpe con el arma del Shinobi.",
+      "Dramático": "Dramático",
+      "O dojo respira até o mês que vem.": "El dojo respira hasta el mes que viene.",
+      "Aluguel em Dia": "Alquiler al Día",
+      "Vença uma run com o Shinobi.": "Gana una partida con el Shinobi.",
+      "Dojo": "Dojo",
+      "Levantar era opcional.": "Levantarse era opcional.",
+      "Sem Sair da Cama": "Sin Salir de la Cama",
+      "Vença uma luta com o Hacker sem jogar criaturas.": "Gana un combate con el Hacker sin jugar criaturas.",
+      "Travesseiro": "Almohada",
+      "O síndico foi avisado.": "El administrador fue avisado.",
+      "Dedetização Completa": "Fumigación Completa",
+      "Vença o Rei dos Ratos antes de ele receber a Ratazana Real.": "Vence al Rey de las Ratas antes de que reciba la Rata Real.",
+      "Queijo": "Queso",
+      "Devolveram os ingressos.": "Devolvieron las entradas.",
+      "Show Cancelado": "Show Cancelado",
+      "Vença o Silverpawn antes do Bis.": "Vence a Silverpawn antes del Bis.",
+      "Plateia Difícil": "Público Difícil",
+      "Bateu o ponto. E o balcão. E o chefe.": "Marcó tarjeta. Y el mostrador. Y al jefe.",
+      "O chefe pediu para falar com o gerente.": "El jefe pidió hablar con el gerente.",
+      "O golpe tem CEP próprio.": "El golpe tiene código postal propio.",
+      "Punho de Ferro": "Puño de Hierro",
+      "Uma pitada. Duas. Virou o pote.": "Una pizca. Dos. Volcó el frasco.",
+      "A receita pedia “a gosto”. Foi a gosto.": "La receta decía “al gusto”. Fue al gusto.",
+      "A panela derreteu antes do cliente.": "La olla se derritió antes que el cliente.",
+      "Caveira de Cozinha": "Calavera de Cocina",
+      "Registro em dia. Bom senso, nem tanto.": "Permiso al día. Sentido común, no tanto.",
+      "Não passa mais no detector. O detector foge.": "Ya no pasa por el detector. El detector huye.",
+      "A espada agora tem espada.": "La espada ahora tiene espada.",
+      "Lâmina Registrada": "Hoja Registrada",
+      "Leu os currículos na vertical.": "Leyó los currículums en vertical.",
+      "O refeitório pediu socorro.": "El comedor pidió auxilio.",
+      "Ninguém sabe o nome de ninguém.": "Nadie sabe el nombre de nadie.",
+      "Fila de Admissão": "Fila de Admisión",
+      "Uma cajadada. O cajado pediu férias.": "Un tiro. El tiro pidió vacaciones.",
+      "O terceiro coelho só estava passando.": "El tercer pájaro solo pasaba por ahí.",
+      "Cajadada": "Un Solo Tiro",
+      "Sopa resolve quase tudo.": "La sopa resuelve casi todo.",
+      "O médico assinou sem olhar.": "El médico firmó sin mirar.",
+      "Voltou melhor do que nasceu.": "Volvió mejor que cuando nació.",
+      "Caso de Estudo": "Caso de Estudio",
+      "Leu a apólice. Funcionou.": "Leyó la póliza. Funcionó.",
+      "O chefe errou? Não. Você é que é caro.": "¿El jefe falló? No. Tú eres caro.",
+      "A seguradora faliu. Você, não.": "La aseguradora quebró. Tú, no.",
+      "Blindada": "Blindado",
+      "É boa. Mas é a mesma.": "Es buena. Pero es la misma.",
+      "O vizinho já sabe a letra.": "El vecino ya se sabe la letra.",
+      "A passiva pediu para ser ativa.": "La pasiva pidió ser activa.",
+      "Disco Riscado": "Disco Rayado",
+      "Estava na bula. Em letra pequena.": "Estaba en el prospecto. En letra chica.",
+      "A bula virou livro.": "El prospecto se volvió libro.",
+      "O livro virou série.": "El libro se volvió serie.",
+      "Contraindicado": "Contraindicado",
+      "O mestre de cerimônias se perdeu.": "El maestro de ceremonias se perdió.",
+      "Perdeu o ar no meio da quarta.": "Se quedó sin aire a mitad del cuarto.",
+      "Usou o ar dos outros.": "Usó el aire de los demás.",
+      "Balão de Fala": "Globo de Diálogo",
+      "Profissão definida. A família respirou.": "Profesión definida. La familia respiró.",
+      "Cinco crachás, um pescoço.": "Cinco credenciales, un cuello.",
+      "Quinze profissões e nenhuma folga.": "Quince profesiones y ningún día libre.",
+      "Faz-Tudo": "Todólogo",
+      "O crachá já tem foto.": "La credencial ya tiene foto.",
+      "A foto já está velha.": "La foto ya está vieja.",
+      "O crachá virou relíquia.": "La credencial se volvió reliquia.",
+      "A guilda cobra ingresso para ver o crachá.": "El gremio cobra entrada para ver la credencial.",
+      "Crachá de Ouro": "Credencial de Oro",
+      "Todas com contrato de experiência.": "Todas con contrato de prueba.",
+      "Duas voltaram com nome falso.": "Dos volvieron con nombre falso.",
+      "O reino inteiro já trabalhou para você.": "El reino entero ya trabajó para ti.",
+      "Chefe do RH": "Jefe de RR. HH.",
+      "A meta era 499.": "La meta era 499.",
+      "A meta agora é outra. Sempre é outra.": "La meta ahora es otra. Siempre es otra.",
+      "O gráfico saiu do papel e subiu pela parede.": "El gráfico se salió del papel y subió por la pared.",
+      "Gráfico": "Gráfico",
+      "Saíram sem levar a mobília.": "Se fueron sin llevarse los muebles.",
+      "O oficial de justiça pediu autógrafo.": "El oficial de justicia pidió un autógrafo.",
+      "Sobrou o porão. O porão é seu.": "Quedó el sótano. El sótano es tuyo.",
+      "Martelo do Juiz": "Mazo del Juez",
+      "Primeiro degrau. Rangeu.": "Primer escalón. Crujió.",
+      "A vista daqui já cobra ingresso.": "La vista desde aquí ya cobra entrada.",
+      "O elevador é só para diretores. Você foi pela janela.": "El ascensor es solo para directores. Fuiste por la ventana.",
+      "Leu as letras miúdas. Todas as dez.": "Leyó la letra chica. Las diez.",
+      "Letra Dourada": "Letra Dorada",
+      "Estavam atrás do balcão o tempo todo.": "Estuvieron detrás del mostrador todo el tiempo.",
+      "A gaveta de baixo também abre.": "El cajón de abajo también abre.",
+      "Não sobrou gaveta.": "No quedó ningún cajón.",
+      "Lupa": "Lupa",
+      "O primeiro poder ficou com ciúme.": "El primer poder se puso celoso.",
+      "Agora são três reuniões por dia.": "Ahora son tres reuniones por día.",
+      "Tem poder sobrando na geladeira.": "Hay poder de sobra en el refrigerador.",
+      "Multitarefa": "Multitarea",
+      "Pagou em dinheiro. Trocado.": "Pagó en efectivo. Con monedas.",
+      "Já tem a chave da porta dos fundos.": "Ya tiene la llave de la puerta trasera.",
+      "A casa é praticamente sua.": "La casa es prácticamente tuya.",
+      "Interfone": "Portero Eléctrico",
+      "Chefe Bem Alimentado": "Jefe Bien Alimentado",
+      "Chefes com +3 de vida.": "Jefes con +3 de vida.",
+      "Envelope Lacrado": "Sobre Sellado",
+      "Um dos três pacotes vem fechado e mostra só o tipo.": "Uno de los tres paquetes viene cerrado y muestra solo el tipo.",
+      "Mão Extra": "Mano Extra",
+      "O chefe começa com 1 carta a mais.": "El jefe empieza con 1 carta más.",
+      "Estoque Baixo": "Poco Stock",
+      "A loja mostra 2 opções em vez de 3.": "La tienda muestra 2 opciones en vez de 3.",
+      "Casa Cheia": "Casa Llena",
+      "O Bis do Silverpawn chama três Fãs.": "El Bis de Silverpawn llama a tres Fans.",
+      "Corte de Pessoal": "Recorte de Personal",
+      "Nas rodadas 4 e 8, você começa com 1 carta a menos.": "En las rondas 4 y 8, empiezas con 1 carta menos.",
+      "Plano de Saúde Básico": "Plan de Salud Básico",
+      "Você começa cada luta com 2 de vida a menos.": "Empiezas cada combate con 2 de vida menos.",
+      "Treinamento Corrido": "Capacitación Apurada",
+      "A primeira passiva oferece 2 opções.": "La primera pasiva ofrece 2 opciones.",
+      "Chefe de Plantão": "Jefe de Turno",
+      "Da rodada 6 em diante, o chefe começa com uma criatura em campo.": "Desde la ronda 6, el jefe empieza con una criatura en juego.",
+      "Juros sobre Juros": "Interés Compuesto",
+      "O chefe da rodada 10 tem mais 10 de vida.": "El jefe de la ronda 10 tiene 10 de vida más.",
+      "Chefe inimigo": "Jefe enemigo",
+      "Seu herói": "Tu héroe",
+      "Arma equipada": "Arma equipada",
+      "Arma do inimigo": "Arma del enemigo",
+      "Inspeção de carta": "Inspección de carta",
+      "Voltar ao menu": "Volver al menú",
+      "Histórico da luta": "Historial del combate",
+      "Histórico (H)": "Historial (H)",
+      "Fechar o histórico": "Cerrar el historial",
+      "Baralho": "Mazo",
+      "Sabedoria": "Sabiduría",
+      "Coragem": "Coraje",
+      "Força": "Fuerza",
+      "Cara!": "¡Cara!",
+      "Coroa!": "¡Cruz!",
+      "Precisa de uma criatura sua em campo.": "Necesitas una criatura tuya en juego.",
+      "Sua mão está cheia.": "Tu mano está llena.",
+      "Seu baralho acabou.": "Tu mazo se acabó.",
+      "A próxima magia já será copiada.": "El próximo hechizo ya será copiado.",
+      "Nenhuma magia comum no seu descarte.": "Ningún hechizo común en tu descarte.",
+      "Sua mesa está cheia.": "Tu mesa está llena.",
+      "Precisa de uma arma equipada.": "Necesitas un arma equipada.",
+      "Precisa de uma criatura inimiga em campo.": "Necesitas una criatura enemiga en juego.",
+      "Mão Pesada": "Mano Pesada",
+      "Cause # de dano ou mais em um golpe de uma única criatura.": "Inflige # o más de daño en un golpe de una sola criatura.",
+      "Dose Caprichada": "Dosis Generosa",
+      "Deixe uma única criatura inimiga com # de Veneno.": "Deja una sola criatura enemiga con # de Veneno.",
+      "Porte de Espada": "Porte de Espada",
+      "Ataque com uma arma de # ou mais de ataque.": "Ataca con un arma de # o más de ataque.",
+      "Contratação em Massa": "Contratación Masiva",
+      "Ponha # criaturas suas em campo no mesmo turno.": "Pon en juego # criaturas tuyas en el mismo turno.",
+      "Dois Coelhos": "Dos Pájaros",
+      "Destrua # criaturas inimigas com uma única ação.": "Destruye # criaturas enemigas con una sola acción.",
+      "Atestado Médico": "Certificado Médico",
+      "Restaure # de vida no mesmo turno.": "Restaura # de vida en el mismo turno.",
+      "Seguro Contra Tudo": "Seguro contra Todo",
+      "Anule # danos na mesma luta, com Fumaça, bloqueio ou escudo.": "Anula # daños en el mismo combate, con Humo, bloqueo o escudo.",
+      "Vira o Disco": "Cambia el Disco",
+      "Ative a mesma passiva # vezes na mesma luta.": "Activa la misma pasiva # veces en el mismo combate.",
+      "Efeito Colateral": "Efecto Secundario",
+      "Cause # de dano por efeitos, sem contar ataques, na mesma luta.": "Inflige # de daño con efectos, sin contar ataques, en el mismo combate.",
+      "Fala Sem Respirar": "Habla sin Respirar",
+      "Jogue # magias ou equipamentos no mesmo turno.": "Juega # hechizos o equipos en el mismo turno.",
+      "Carteira Assinada": "Contrato Fijo",
+      "Vença uma luta com 8 cartas do mesmo tipo no baralho.": "Gana un combate con 8 cartas del mismo tipo en el mazo.",
+      "Faça isso com 5 tipos diferentes.": "Haz esto con 5 tipos diferentes.",
+      "Faça isso com 15 tipos diferentes.": "Haz esto con 15 tipos diferentes.",
+      "Plano de Cargos": "Plan de Carrera",
+      "Vença # lutas.": "Gana # combates.",
+      "Departamento Pessoal": "Departamento de Personal",
+      "Ponha # criaturas em campo.": "Pon en juego # criaturas.",
+      "Meta Batida": "Meta Cumplida",
+      "Cause # de dano aos chefes.": "Inflige # de daño a los jefes.",
+      "Ordem de Despejo": "Orden de Desalojo",
+      "Destrua # criaturas inimigas.": "Destruye # criaturas enemigas.",
+      "Subindo na Vida": "Subiendo en la Vida",
+      "Vença uma run com contrato de classe E ou maior.": "Gana una partida con contrato de rango E o mayor.",
+      "Vença uma run com contrato de classe B ou maior.": "Gana una partida con contrato de rango B o mayor.",
+      "Vença uma run com contrato de classe S ou maior.": "Gana una partida con contrato de rango S o mayor.",
+      "Vença uma run com contrato de classe SSS.": "Gana una partida con contrato de rango SSS.",
+      "Achados e Achados": "Encontrados y Encontrados",
+      "Libere # cartas de Descoberta.": "Desbloquea # cartas de Descubrimiento.",
+      "Segunda Opinião": "Segunda Opinión",
+      "Libere # poderes heroicos alternativos.": "Desbloquea # poderes heroicos alternativos.",
+      "Diarista": "Jornalero",
+      "Termine # Serviços do Dia.": "Termina # Servicios del Día.",
+      "A Ratazana Real vem aí!": "¡Ahí viene la Rata Real!",
+      "Quinta Série!": "¡Los del Fondo!",
+      "Abdução!": "¡Abducción!",
+      "Acertei?": "¿Le di?",
+      "Tributo inválido.": "Tributo inválido.",
+      "Alvo inválido.": "Objetivo inválido.",
+      "Essa coluna está ocupada.": "Esa columna está ocupada.",
+      "Magia anulada!": "¡Hechizo anulado!",
+      "{0} foi anulada.": "Se anuló {0}.",
+      "{0} entrou calada.": "{0} entró en silencio.",
+      "{0} fez efeito de novo.": "{0} hizo efecto otra vez.",
+      "{0} pulou o resto do turno.": "{0} se saltó el resto del turno.",
+      "Esta criatura não pode atacar agora.": "Esta criatura no puede atacar ahora.",
+      "{0} atacou você.": "{0} te atacó.",
+      "{0} atacou {1}.": "{0} atacó a {1}.",
+      "Você: {0}.": "Tú: {0}.",
+      "Não há nada para escolher.": "No hay nada para elegir.",
+      "Escolha uma criatura.": "Elige una criatura.",
+      "{0} foi contratado.": "{0} se unió al equipo.",
+      "{0} morreram.": "Murieron {0}.",
+      "{0} morreu.": "{0} murió.",
+      "Segunda chance!": "¡Segunda oportunidad!",
+      "Você: voltou com {0} de vida.": "Tú: volviste con {0} de vida.",
+      "{0} caiu.": "{0} cayó.",
+      "{0} se levantou como um javali, com {1} de vida.": "{0} se levantó como un jabalí, con {1} de vida.",
+      "{0} pisou na mina.": "{0} pisó la mina.",
+      "{0}: +{1} de Veneno ({2}).": "{0}: +{1} de Veneno ({2}).",
+      "Barril de {0}: -{1}.": "Barril de {0}: -{1}.",
+      "{0} foi achada!": "¡Encontraste a {0}!",
+      "Soou o alarme!": "¡Sonó la alarma!",
+      "{0}: o dano não teve efeito.": "{0}: el daño no tuvo efecto.",
+      "{0}: o escudo anulou o dano.": "{0}: el escudo anuló el daño.",
+      "{0} bloqueou o dano.": "{0} bloqueó el daño.",
+      "{0}: +{1} de vida.": "{0}: +{1} de vida.",
+      "{0}: baralho vazio, Quebra-Galho {1}/{2}.": "{0}: mazo vacío, Chapuza {1}/{2}.",
+      "Mão cheia: {0} foi para o descarte.": "Mano llena: {0} fue al descarte.",
+      "{0}: mão cheia, uma carta foi para o descarte.": "{0}: mano llena, una carta fue al descarte.",
+      "{0} entrou em campo ({1}).": "{0} entró en juego ({1}).",
+      "{0} dormiu.": "{0} se durmió.",
+      "{0} se distraiu.": "{0} se distrajo.",
+      "{0} virou pedra.": "{0} se volvió piedra.",
+      "{0} fugiu!": "¡{0} huyó!",
+      "{0} mudou de lado.": "{0} cambió de lado.",
+      "{0} roubou {1} da mão.": "{0} robó {1} de tu mano.",
+      "{0} voltou.": "{0} volvió.",
+      "{0} saiu de campo.": "{0} salió del juego.",
+      "{0} lançou {1}.": "{0} lanzó {1}.",
+      "{0} entrou na sua mão.": "{0} llegó a tu mano.",
+      "{0} inverteu: {1}/{2}.": "{0} se invirtió: {1}/{2}.",
+      "{0} foi calada.": "{0} quedó en silencio.",
+      "{0}: magias não o afetam.": "{0}: los hechizos no lo afectan.",
+      "{0} voltou para o baralho!": "¡{0} volvió al mazo!",
+      "{0} voltou para o baralho.": "{0} volvió al mazo.",
+      "{0} passou adiante!": "¡{0} pasó a otra criatura!",
+      "{0} veio do baralho.": "{0} vino del mazo.",
+      "{0} voltou para a mão.": "{0} volvió a la mano.",
+      "Nenhum candidato!": "¡Ningún candidato!",
+      "Não é a sua vez.": "No es tu turno.",
+      "Escolha uma carta primeiro.": "Elige una carta primero.",
+      "A carta não está na mão.": "La carta no está en tu mano.",
+      "Javali não segura arma.": "Un jabalí no puede sostener un arma.",
+      "Mana insuficiente.": "Maná insuficiente.",
+      "Precisa de {0} {0|criatura sua|criaturas suas} para o tributo.": "Necesitas {0} {0|criatura tuya|criaturas tuyas} para el tributo.",
+      "Precisa de uma criatura inimiga com até {0} de vida.": "Necesitas una criatura enemiga con hasta {0} de vida.",
+      "Precisa de uma criatura inimiga com Veneno.": "Necesitas una criatura enemiga con Veneno.",
+      "Você não tem Fumaça.": "No tienes Humo.",
+      "O inimigo está sem cartas na mão.": "El enemigo no tiene cartas en la mano.",
+      "Não há {0} no seu baralho.": "No hay {0} en tu mazo.",
+      "Você ainda não jogou um Script Pronto nesta luta.": "Todavía no jugaste un Script Listo en este combate.",
+      "Nenhuma criatura sua morreu ainda.": "Todavía no murió ninguna criatura tuya.",
+      "Você ainda não capturou ninguém nesta luta.": "Todavía no capturaste a nadie en este combate.",
+      "Nenhuma criatura morreu ainda.": "Todavía no murió ninguna criatura.",
+      "Falta cumprir o requisito: {0}/{1}.": "Falta cumplir el requisito: {0}/{1}.",
+      "Em recarga: {0} {0|turno|turnos}.": "En recarga: {0} {0|turno|turnos}.",
+      "Você": "Tú",
+      "A troca inicial já aconteceu.": "El cambio inicial ya se hizo.",
+      "Seu turno {0}": "Tu turno {0}",
+      "Turno de {0}": "Turno de {0}",
+      "{0} voltou para a mão: estava na garantia.": "{0} volvió a la mano: tenía garantía.",
+      "{0} quebrou.": "{0} se rompió.",
+      "{0}: arma equipada, {1} {2}/{3}.": "{0}: arma equipada, {1} {2}/{3}.",
+      "+{0} de ataque": "+{0} de ataque",
+      "+{0} de durabilidade": "+{0} de durabilidad",
+      "{0} melhorou: {1}.": "{0} mejoró: {1}.",
+      "Seu herói já atacou neste turno.": "Tu héroe ya atacó este turno.",
+      "Você não tem uma arma.": "No tienes un arma.",
+      "{0}: ataque com {1} em {2}.": "{0}: ataque con {1} contra {2}.",
+      "{0}: +{1} de ataque.": "{0}: +{1} de ataque.",
+      "Você só pode fazer uma Oferenda por turno.": "Solo puedes hacer una Ofrenda por turno.",
+      "Esta criatura não tem Oferenda.": "Esta criatura no tiene Ofrenda.",
+      "{0}: +{1} de Fumaça ({2}/{3}).": "{0}: +{1} de Humo ({2}/{3}).",
+      "{0}: {1} de Fumaça usada.": "{0}: {1} de Humo gastado.",
+      "{0}: a Fumaça anulou o dano.": "{0}: el Humo anuló el daño.",
+      "{0} está na garantia.": "{0} tiene garantía.",
+      "{0} trocou: {1}/{2}.": "{0} cambió: {1}/{2}.",
+      "Morreu {0} vezes. Ainda sem aumento.": "Murió {0} veces. Todavía sin aumento.",
+      "Morreu {0} vezes e voltou ao serviço em todas.": "Murió {0} veces y volvió al trabajo todas.",
+      "Bateu ponto {0} vezes. Hora extra: nenhuma.": "Marcó tarjeta {0} veces. Horas extra: ninguna.",
+      "Morreu {0} {0|vez|vezes}. O atestado não foi aceito.": "Murió {0} {0|vez|veces}. No aceptaron el certificado médico.",
+      "Nunca morreu. O RH está investigando.": "Nunca murió. RR. HH. está investigando.",
+      "É uma arma. Ganhou de todo mundo.": "Es un arma. Les ganó a todos.",
+      "É uma magia. Os colegas protestaram.": "Es un hechizo. Los compañeros protestaron.",
+      "Primeira run com o {0}: chegou à rodada {1}.": "Primera partida con el {0}: llegó a la ronda {1}.",
+      "É a primeira vez que você chega à rodada {0} com o {1}.": "Es la primera vez que llegas a la ronda {0} con el {1}.",
+      "Primeira vitória contra: {0}.": "Primera victoria contra: {0}.",
+      "Novo recorde com o {0}: {1} turnos.": "Nuevo récord con el {0}: {1} turnos.",
+      "Contratos de classe {0} liberados para o {1}.": "Contratos de rango {0} desbloqueados para el {1}.",
+      "cumpri as 10 rodadas": "cumplí las 10 rondas",
+      "rodada {0}, caí para: {1}": "ronda {0}, caí contra: {1}",
+      "Guild for Hire · Serviço de {0}: {1} ({2}), {3}. {4} turnos. {5}": "Guild for Hire · Servicio del {0}: {1} ({2}), {3}. {4} turnos. {5}",
+      "Baralho Sorteado": "Mazo Sorteado",
+      "Escolha inválida.": "Elección inválida.",
+      "Comprar no escuro": "Comprar a ciegas",
+      "Uma carta sorteada da sua classe entra no baralho.": "Una carta al azar de tu clase entra en el mazo.",
+      "Remover uma carta": "Quitar una carta",
+      "Tire uma carta do baralho até o fim da run.": "Saca una carta del mazo hasta el final de la partida.",
+      "Marmita da Guilda": "Vianda del Gremio",
+      "+{0} de vida máxima até o fim da run.": "+{0} de vida máxima hasta el final de la partida.",
+      "Veja 3 cartas, sendo 1 neutra, e leve a que quiser.": "Mira 3 cartas, con 1 neutral, y lleva la que quieras.",
+      "Xerox Mágica": "Fotocopiadora Mágica",
+      "Leve uma cópia de uma carta do seu baralho. Não vale carta especial.": "Lleva una copia de una carta de tu mazo. No vale carta especial.",
+      "Carta especial não pode ser copiada.": "Una carta especial no se puede copiar.",
+      "Trocar passiva": "Cambiar pasiva",
+      "Devolva uma passiva e escolha outra entre 3.": "Devuelve una pasiva y elige otra entre 3.",
+      "Debaixo do balcão": "Por debajo del mostrador",
+      "Escolha 1 entre 3 cartas especiais da sua classe.": "Elige 1 entre 3 cartas especiales de tu clase.",
+      "Esta opção não está à venda.": "Esta opción no está a la venta.",
+      "Esgotado": "Agotado",
+      "Faltam moedas": "Faltan monedas",
+      "Não dá agora": "Ahora no se puede",
+      "Música": "Música",
+      "Efeitos sonoros": "Efectos de sonido",
+      "Velocidade das animações": "Velocidad de las animaciones",
+      "Idioma": "Idioma",
+      "Som desligado": "Sonido apagado",
+      "Som ligado": "Sonido activado",
+      "Voltar ao padrão": "Volver a lo predeterminado",
+      "Escolha o alvo da sua arma.": "Elige el objetivo de tu arma.",
+      "Escolha o alvo do ataque.": "Elige el objetivo del ataque.",
+      "Escolha {0} {0|criatura sua|criaturas suas} para sacrificar.": "Elige {0} {0|criatura tuya|criaturas tuyas} para sacrificar.",
+      "Escolha quem capturar: até {0} de vida.": "Elige a quién capturar: hasta {0} de vida.",
+      "Escolha uma criatura com Veneno.": "Elige una criatura con Veneno.",
+      "Escolha uma criatura sua.": "Elige una criatura tuya.",
+      "Escolha uma criatura sua ou o seu herói.": "Elige una criatura tuya o tu héroe.",
+      "Escolha um inimigo.": "Elige un enemigo.",
+      "Escolha uma criatura inimiga.": "Elige una criatura enemiga.",
+      "Escolha a coluna.": "Elige la columna.",
+      "Solte a carta para usar.": "Suelta la carta para usarla.",
+      "Descartáveis e Ligeiros": "Desechables y Veloces",
+      "Encha a mesa cedo e ataque primeiro.": "Llena la mesa temprano y ataca primero.",
+      "Enfraqueça, capture e jogue como sua.": "Debilita, captura y juégala como tuya.",
+      "Melhore a mesma arma a cada turno.": "Mejora la misma arma cada turno.",
+      "Envenene as grandes e espere agir.": "Envenena a las grandes y espera a que haga efecto.",
+      "Magias e bots": "Hechizos y bots",
+      "Defenda com bots e junte magias no turno.": "Defiende con bots y junta hechizos en un turno.",
+      "Gere magias aleatórias e guarde mana.": "Genera hechizos aleatorios y guarda maná.",
+      "Todas as classes": "Todas las clases",
+      "Prêmio de boss": "Premio de jefe",
+      "Desde o começo": "Desde el principio",
+      "Descoberta": "Descubrimiento",
+      "Já pode sair nos pacotes de qualquer classe": "Ya puede salir en los paquetes de cualquier clase",
+      "Já pode sair em {0}, de {1}": "Ya puede salir en {0}, de {1}",
+      "Especiais": "Especiales",
+      "Poder heroico novo": "Poder heroico nuevo",
+      "Escolha na tela de baralho de {0}": "Elígelo en la pantalla de mazo de {0}",
+      "Conquista": "Logro",
+      "Grau {0} de {1}": "Grado {0} de {1}",
+      "{0} de {1} graus": "{0} de {1} grados",
+      "Conquista secreta.": "Logro secreto.",
+      "{0} de {1}": "{0} de {1}",
+      "Prêmio secreto": "Premio secreto",
+      "Em uso": "En uso",
+      "Usar": "Usar",
+      "Guilda": "Gremio",
+      "{0} de {1} conquistas": "{0} de {1} logros",
+      "Você jogou {0}": "Jugaste {0}",
+      "{0} jogou {1}": "{0} jugó {1}",
+      "Você lançou {0}": "Lanzaste {0}",
+      "{0} lançou {1}": "{0} lanzó {1}",
+      "Você atacou com {0}": "Atacaste con {0}",
+      "Você atacou": "Atacaste",
+      "{0} atacou com {1}": "{0} atacó con {1}",
+      "{0} atacou": "{0} atacó",
+      "Você usou o poder": "Usaste el poder",
+      "Você comprou": "Robaste",
+      "{0} comprou": "{0} robó",
+      "Passiva: {0}": "Pasiva: {0}",
+      "carta escondida": "carta oculta",
+      "Veneno +{0}": "Veneno +{0}",
+      "calada": "en silencio",
+      "inverteu": "se invirtió",
+      "bloqueou": "bloqueó",
+      "imune": "inmune",
+      "pedra": "piedra",
+      "dormiu": "se durmió",
+      "distraída": "distraída",
+      "capturada": "capturada",
+      "mudou de lado": "cambió de lado",
+      "voltou": "volvió",
+      "saiu de campo": "salió del juego",
+      "mina": "mina",
+      "Fumaça +{0}": "Humo +{0}",
+      "Fumaça anulou": "el Humo anuló",
+      "mão cheia": "mano llena",
+      "−{0} de vida": "−{0} de vida",
+      "+{0} de vida": "+{0} de vida",
+      "entrou em campo": "entró en juego",
+      "morreu": "murió",
+      "Nada aconteceu ainda.": "Todavía no pasó nada.",
+      "Começo da luta": "Comienzo del combate",
+      "{0} {0|moeda|moedas}": "{0} {0|moneda|monedas}",
+      "Contrato simples: nenhuma característica extra.": "Contrato simple: ninguna característica extra.",
+      "Características da Guilda": "Características del Gremio",
+      "Cada classe de contrato soma uma regra às anteriores. Vencer uma run libera a próxima, em cada herói. Com o {0}, você assina até a {1}.": "Cada rango de contrato suma una regla a las anteriores. Ganar una partida desbloquea el siguiente, en cada héroe. Con el {0}, puedes firmar hasta {1}.",
+      "Contrato simples": "Contrato simple",
+      "O jogo como ele é.": "El juego tal como es.",
+      "Classe anterior": "Rango anterior",
+      "Próxima classe": "Rango siguiente",
+      "Contrato classe {0}": "Contrato rango {0}",
+      "+{0} e:": "+{0} y:",
+      "Sem características extras.": "Sin características extra.",
+      "Vença uma run para liberar a {0}.": "Gana una partida para desbloquear {0}.",
+      "Poder heroico": "Poder heroico",
+      "trancado": "bloqueado",
+      "Para liberar: {0}{1}": "Para desbloquear: {0}{1}",
+      "Liberada": "Desbloqueada",
+      "Aceitar missão": "Aceptar misión",
+      "{0} Paga {1}": "{0} Paga {1}",
+      "Funcionário do Mês": "Empleado del Mes",
+      "de dano. {0}": "de daño. {0}",
+      "Entrou na sua ficha": "Entró en tu ficha",
+      "E mais {0}.": "Y {0} más.",
+      "Serviço de {0}": "Servicio del {0}",
+      "Você já cumpriu o serviço de hoje. Amanhã tem outro, e faltar não custa nada.": "Ya cumpliste el servicio de hoy. Mañana hay otro, y faltar no cuesta nada.",
+      "Uma run por dia, igual para todo mundo: mesmas cartas iniciais, mesmos chefes, mesmas regras. Só vale uma tentativa.": "Una partida por día, igual para todos: mismas cartas iniciales, mismos jefes, mismas reglas. Solo vale un intento.",
+      "{0} cartas iniciais, sorteadas para hoje.": "{0} cartas iniciales, sorteadas para hoy.",
+      "Ver cartas": "Ver cartas",
+      "Características de hoje": "Características de hoy",
+      "Resultado para copiar": "Resultado para copiar",
+      "Voltar": "Volver",
+      "Copiar resultado": "Copiar resultado",
+      "Continuar o serviço": "Continuar el servicio",
+      "Começar o serviço": "Empezar el servicio",
+      "Terminar o de {0}": "Terminar el del {0}",
+      "Resumo": "Resumen",
+      "Chefes": "Jefes",
+      "Recordes": "Récords",
+      "Histórico": "Historial",
+      "Ficha": "Ficha",
+      "Conquistas": "Logros",
+      "Balcão": "Mostrador",
+      "Maior golpe de uma criatura": "Mayor golpe de una criatura",
+      "{0} de dano": "{0} de daño",
+      "Arma mais forte em um ataque": "Arma más fuerte en un ataque",
+      "{0} de ataque": "{0} de ataque",
+      "Maior Veneno em uma criatura": "Mayor Veneno en una criatura",
+      "Criaturas em campo no mesmo turno": "Criaturas en juego en el mismo turno",
+      "Criaturas destruídas em uma ação": "Criaturas destruidas en una acción",
+      "Magias no mesmo turno": "Hechizos en el mismo turno",
+      "Vida restaurada em um turno": "Vida restaurada en un turno",
+      "Danos anulados em uma luta": "Daños anulados en un combate",
+      "Mesma passiva em uma luta": "Misma pasiva en un combate",
+      "{0} {0|vez|vezes}": "{0} {0|vez|veces}",
+      "Dano por efeitos em uma luta": "Daño por efectos en un combate",
+      "Lutas vencidas": "Combates ganados",
+      "Dano aos chefes": "Daño a los jefes",
+      "Criaturas em campo": "Criaturas en juego",
+      "Criaturas destruídas": "Criaturas destruidas",
+      "Veneno aplicado": "Veneno aplicado",
+      "Capturas": "Capturas",
+      "Scripts Prontos jogados": "Scripts Listos jugados",
+      "Tributos pagos": "Tributos pagados",
+      "Melhorias de arma": "Mejoras de arma",
+      "Serviços do Dia": "Servicios del Día",
+      "Embaixo do nome da classe.": "Debajo del nombre de la clase.",
+      "Costas do seu baralho.": "El reverso de tu mazo.",
+      "Placa do herói e cartas de criatura.": "Placa del héroe y cartas de criatura.",
+      "Cor e som.": "Color y sonido.",
+      "{0} V · {1} D": "{0} V · {1} D",
+      "Rodada {0}": "Ronda {0}",
+      "Runs": "Partidas",
+      "Vitórias": "Victorias",
+      "Melhor rodada": "Mejor ronda",
+      "Menos turnos": "Menos turnos",
+      "Sua ficha está em branco. Termine uma run e ela começa a contar.": "Tu ficha está en blanco. Termina una partida y empieza a contar.",
+      "Totais": "Totales",
+      "do dia": "del día",
+      "Dez serviços cumpridos em {0} {0|turno|turnos}.": "Diez servicios cumplidos en {0} {0|turno|turnos}.",
+      "Caiu na rodada {0} para: {1}. {2} {2|turno|turnos}.": "Cayó en la ronda {0} contra: {1}. {2} {2|turno|turnos}.",
+      "Nenhuma run terminada ainda.": "Todavía no hay partidas terminadas.",
+      "Original": "Original",
+      "Oferenda": "Ofrenda",
+      "Magia comum": "Hechizo común",
+      "Calada:": "En silencio:",
+      "perdeu os efeitos.": "perdió los efectos.",
+      "{0} equipamentos:": "{0} equipos:",
+      "Ocupa uma das suas três colunas.": "Ocupa una de tus tres columnas.",
+      "Faz efeito e vai para o descarte.": "Hace efecto y va al descarte.",
+      "Fica preso a uma criatura. Cada uma pode levar vários, e todos somam.": "Queda unido a una criatura. Cada una puede llevar varios, y todos se suman.",
+      "Fica ativa pelo tempo escrito. Só uma de cada vez.": "Queda activo por el tiempo escrito. Solo uno a la vez.",
+      "Seu herói ataca uma vez por turno e gasta 1 de durabilidade.": "Tu héroe ataca una vez por turno y gasta 1 de durabilidad.",
+      "Sacrifica esta criatura: {0}. Você compra 1 carta. Uma vez por turno.": "Sacrifica esta criatura: {0}. Robas 1 carta. Una vez por turno.",
+      "Sacrifica esta criatura: {0} para a sua arma. Você compra 1 carta. Uma vez por turno.": "Sacrifica esta criatura: {0} para tu arma. Robas 1 carta. Una vez por turno.",
+      "Turno {0}": "Turno {0}",
+      "Próxima magia em dobro": "Próximo hechizo doble",
+      "Arma alcança o chefe": "El arma alcanza al jefe",
+      "Próximo turno: arma +{0}, só contra criaturas": "Próximo turno: arma +{0}, solo contra criaturas",
+      "Arma só ataca criaturas neste turno": "El arma solo ataca criaturas este turno",
+      "Arma na garantia": "Arma con garantía",
+      "Imune a dano": "Inmune al daño",
+      "Seu herói virou pedra": "Tu héroe se volvió piedra",
+      "Sem óculos: quem atacar vira pedra": "Sin lentes: quien ataque se vuelve piedra",
+      "A Cobra se escondeu: quebre o barril dela ou sofra 4": "La Cobra se escondió: rompe su barril o sufre 4",
+      "Mina no chão: sua próxima criatura sofre 3 ({0} minas)": "Mina en el suelo: tu próxima criatura sufre 3 ({0} minas)",
+      "Mina no chão: sua próxima criatura sofre 3": "Mina en el suelo: tu próxima criatura sufre 3",
+      "Mina no chão: a próxima criatura dele sofre 3": "Mina en el suelo: su próxima criatura sufre 3",
+      "Ele quer atenção: cause dano a ele ou sofra 3": "Quiere atención: hazle daño o sufre 3",
+      "Ela vai pular seu turno: mais {0} {0|carta|cartas}": "Va a saltarse tu turno: {0} {0|carta|cartas} más",
+      "Sua próxima criatura entra calada": "Tu próxima criatura entra en silencio",
+      "Próximo rato dele: +{0} de ataque": "Su próxima rata: +{0} de ataque",
+      "Escudo dele: anula os próximos {0} danos": "Su escudo: anula los próximos {0} daños",
+      "Escudo dele: anula o próximo dano": "Su escudo: anula el próximo daño",
+      "Seu escudo anula o próximo dano": "Tu escudo anula el próximo daño",
+      "Suas próximas {0} magias serão anuladas": "Tus próximos {0} hechizos serán anulados",
+      "Sua próxima magia será anulada": "Tu próximo hechizo será anulado",
+      "{0} dele chega em {1} {1|turno|turnos}": "{0} del rival llega en {1} {1|turno|turnos}",
+      "Sua {0} chega em {1} {1|turno|turnos}": "Tu {0} llega en {1} {1|turno|turnos}",
+      "Próxima criatura +{0}/+{1}": "Próxima criatura +{0}/+{1}",
+      "Quebra-Galho {0} de {1}": "Chapuza {0} de {1}",
+      "{0}, custo {1}": "{0}, costo {1}",
+      "Encerrar turno": "Terminar turno",
+      "Turno rival": "Turno rival",
+      "Escolha o alvo ou bata no barril da Cobra.": "Elige el objetivo o golpea el barril de la Cobra.",
+      "Escolha o alvo ou ataque direto o chefe.": "Elige el objetivo o ataca directo al jefe.",
+      "Escolha o alvo. O chefe só pode ser atacado com a mesa vazia.": "Elige el objetivo. Solo se puede atacar al jefe con la mesa vacía.",
+      "Aguarde a vez do chefe terminar.": "Espera a que termine el turno del jefe.",
+      "Aguarde a jogada terminar.": "Espera a que termine la jugada.",
+      "Seu herói virou pedra e não ataca neste turno.": "Tu héroe se volvió piedra y no ataca este turno.",
+      "Neste turno, sua arma só ataca criaturas.": "Este turno, tu arma solo ataca criaturas.",
+      "Você já atacou com a arma neste turno.": "Ya atacaste con el arma este turno.",
+      "{0} está dormindo e não ataca neste turno.": "{0} duerme y no ataca este turno.",
+      "{0} se distraiu e não ataca neste turno.": "{0} se distrajo y no ataca este turno.",
+      "{0} virou pedra e não ataca neste turno.": "{0} se volvió piedra y no ataca este turno.",
+      "{0} não ataca por causa de: {1}.": "{0} no ataca por: {1}.",
+      "{0} só pode atacar no próximo turno.": "{0} recién puede atacar el próximo turno.",
+      "{0} já atacou neste turno.": "{0} ya atacó este turno.",
+      "Sem ataque para usar.": "Sin ataque para usar.",
+      "O chefe só pode ser atacado com a mesa vazia.": "Solo se puede atacar al jefe con la mesa vacía.",
+      "Clique na criatura que vai para a sua mão. As outras voltam para o fundo do baralho.": "Haz clic en la criatura que va a tu mano. Las otras vuelven al fondo del mazo.",
+      "Não levar ninguém": "No llevar a nadie",
+      "Ha!": "¡Ja!",
+      "Puf!": "¡Puf!",
+      "Bis!": "¡Bis!",
+      "Quem acendeu a luz?": "¿Quién prendió la luz?",
+      "Hã?": "¿Eh?",
+      "Pedra!": "¡Piedra!",
+      "Achou uma Bomba!": "¡Encontró una Bomba!",
+      "Achou um Gancho!": "¡Encontró un Gancho!",
+      "Achou uma Espada!": "¡Encontró una Espada!",
+      "É só um barril.": "Es solo un barril.",
+      "Bote!": "¡Mordida!",
+      "Achou a Cobra!": "¡Encontraste a la Cobra!",
+      "Alarme!": "¡Alarma!",
+      "Mina!": "¡Mina!",
+      "Ao contrário!": "¡Al revés!",
+      "Tá olhando o quê?": "¿Qué me miras?",
+      "Shhh!": "¡Shhh!",
+      "Tá, tá, tá! ⏩": "¡Ya, ya, ya! ⏩",
+      "{0} seguiu a flauta!": "¡{0} siguió la flauta!",
+      "{0} mudou de lado!": "¡{0} cambió de lado!",
+      "É meu!": "¡Es mío!",
+      "Dívida quitada!": "¡Deuda saldada!",
+      "Dez serviços cumpridos.": "Diez servicios cumplidos.",
+      "Rodolf, a Fera": "Rodolf, la Bestia",
+      "Estresse {0} de 4": "Estrés {0} de 4",
+      "Perdeu a cabeça!": "¡Perdió la cabeza!",
+      "Bloqueou!": "¡Bloqueó!",
+      "Olhem pra mim!": "¡Mírenme!",
+      "Imune!": "¡Inmune!",
+      "Capturou {0}!": "¡Capturaste a {0}!",
+      "Copiado!": "¡Copiado!",
+      "Mão cheia: {0} foi para o descarte": "Mano llena: {0} fue al descarte",
+      "Sua vez": "Tu turno",
+      "Ninhada em Fúria": "Camada en Furia",
+      "Depois que 6 ratos morrem, ele recebe a Ratazana Real 10/10.": "Después de que mueren 6 ratas, recibe la Rata Real 10/10.",
+      "Sozinho Me Deito, Sem Chifres Me Levanto": "Mesa para Uno",
+      "Se tiver só uma criatura, ela recebe +1 de vida por turno.": "Si tiene una sola criatura, recibe +1 de vida por turno.",
+      "Divisão Celular": "División Celular",
+      "A cada 3 criaturas dele que morrem, invoca uma Gosmícula 0/1.": "Cada 3 criaturas suyas que mueren, invoca una Babita 0/1.",
+      "Quinta Série": "Los del Fondo",
+      "A cada 5 goblins que entram, todos os goblins dele recebem +1/+1.": "Cada 5 goblins que entran, todos sus goblins reciben +1/+1.",
+      "Osso Duro de Roer": "Hueso Duro de Roer",
+      "A cada 3 turnos, recebe um Cavaleiro Ossudo.": "Cada 3 turnos, recibe un Caballero Huesudo.",
+      "Fungo Oportunista": "Hongo Oportunista",
+      "Compra 1 carta quando uma maldição tira ataque da sua criatura.": "Roba 1 carta cuando una maldición le quita ataque a tu criatura.",
+      "Praga": "Mal de Ojo",
+      "Causa 1 de dano a você no fim do turno em que usar magia.": "Te inflige 1 de daño al final del turno en que use un hechizo.",
+      "Regeneração": "Regeneración",
+      "Restaura 1 de vida quando um Pedregulho mata uma criatura.": "Restaura 1 de vida cuando un Peñasco mata a una criatura.",
+      "Instinto": "Instinto",
+      "A cada 2 turnos dele, a primeira criatura que joga ataca na hora.": "Cada 2 turnos suyos, la primera criatura que juega ataca al instante.",
+      "Imitação": "Imitación",
+      "Copia sua primeira criatura de cada turno, em versão 1/1.": "Copia tu primera criatura de cada turno, en versión 1/1.",
+      "Abdução": "Abducción",
+      "A cada 3 turnos, sua criatura com mais ataque volta para a sua mão.": "Cada 3 turnos, tu criatura con más ataque vuelve a tu mano.",
+      "Bronzeado de Sangue": "Bronceado de Sangre",
+      "Restaura a vida que as criaturas dele tiram de você.": "Restaura la vida que sus criaturas te quitan.",
+      "Pata de Metal": "Pata de Metal",
+      "Bate a cada 2 turnos dele. Com metade da vida, bate em todo turno e chama a plateia.": "Golpea cada 2 turnos suyos. Con la mitad de la vida, golpea todos los turnos y llama al público.",
+      "Quem Acendeu a Luz?": "¿Quién Prendió la Luz?",
+      "A cada 2 turnos ela tira os óculos. No seu turno seguinte, quem atacar vira pedra e não ataca no próximo.": "Cada 2 turnos se quita los lentes. En tu turno siguiente, quien ataque se vuelve piedra y no ataca en el próximo.",
+      "Cobras no Cabelo": "Serpientes en el Pelo",
+      "Quem ataca a Medusa diretamente sofre 1 de dano.": "Quien ataca a Medusa directamente sufre 1 de daño.",
+      "Nota Errada": "Nota Equivocada",
+      "A cada 2 turnos, leva sua criatura mais fraca para lutar por ele. No fim do turno, ela volta.": "Cada 2 turnos, se lleva a tu criatura más débil a luchar por él. Al final del turno, vuelve.",
+      "Praga de Ratos": "Plaga de Ratas",
+      "Com menos de 2 criaturas, ele invoca um Rato Fã 1/1.": "Con menos de 2 criaturas, invoca una Rata Fan 1/1.",
+      "Sem Pé nem Cabeça": "Sin Pies ni Cabeza",
+      "A primeira morte dele em cada turno dá +2 de vida à próxima criatura que entrar.": "Su primera muerte en cada turno da +2 de vida a la próxima criatura que entre.",
+      "Pavio Curto": "Mecha Corta",
+      "A cada 4 mortes dele, perde a cabeça: 2 de dano a todas as suas criaturas.": "Cada 4 muertes suyas, pierde la cabeza: 2 de daño a todas tus criaturas.",
+      "Brilho Próprio": "Brillo Propio",
+      "A cada 2 turnos dele, a primeira criatura que joga bloqueia o primeiro dano.": "Cada 2 turnos suyos, la primera criatura que juega bloquea el primer daño.",
+      "Olhem pra Mim!": "¡Mírenme!",
+      "Se ele não sofrer dano no seu turno, causa 3 de dano a você. Não vale no seu primeiro turno.": "Si no sufre daño en tu turno, te inflige 3 de daño. No vale en tu primer turno.",
+      "Qual Era Mesmo?": "¿Cuál Era?",
+      "Do segundo turno dela em diante, lança uma magia aleatória do jogo inteiro por turno.": "Desde su segundo turno, lanza un hechizo aleatorio de todo el juego por turno.",
+      "Na Dúvida, as Duas": "Ante la Duda, las Dos",
+      "Com metade da vida ou menos, lança duas por turno.": "Con la mitad de la vida o menos, lanza dos por turno.",
+      "Atira Primeiro": "Dispara Primero",
+      "Do segundo turno dela em diante, dispara 2 flechas de 1 em você e nas suas criaturas, ao acaso.": "Desde su segundo turno, dispara 2 flechas de 1 a ti y a tus criaturas, al azar.",
+      "A primeira flecha que mata uma criatura no turno rende outra, de 3 de dano.": "La primera flecha que mata a una criatura en el turno da otra, de 3 de daño.",
+      "Achou um Item!": "¡Encontró un Objeto!",
+      "A cada 2 turnos dele, usa um item. O primeiro é a Espada. Depois, sorteia: Espada, Bomba ou Gancho.": "Cada 2 turnos suyos, usa un objeto. El primero es la Espada. Después, al azar: Espada, Bomba o Gancho.",
+      "Quebra Tudo em Volta": "Rompe Todo Alrededor",
+      "O golpe da arma dele causa 1 de dano às suas outras criaturas.": "El golpe de su arma inflige 1 de daño a tus otras criaturas.",
+      "É Só um Barril": "Es Solo un Barril",
+      "A cada 2 turnos, se esconde no próprio barril. Quebre-o: ou ela sofre 4 de dano, ou vem um guarda.": "Cada 2 turnos, se esconde en su propio barril. Rómpelo: o ella sufre 4 de daño, o viene un guardia.",
+      "Bote": "Mordida",
+      "Se você não quebrar o barril a tempo, ela causa 4 de dano a você.": "Si no rompes el barril a tiempo, te inflige 4 de daño.",
+      "Ao Contrário": "Al Revés",
+      "A cada 2 turnos dele, sua criatura com mais vida troca o ataque pela vida.": "Cada 2 turnos suyos, tu criatura con más vida cambia el ataque por la vida.",
+      "Tá Olhando o Quê?": "¿Qué Me Miras?",
+      "Se ele sofrer dano no seu turno, causa 3 de dano à sua criatura com mais ataque.": "Si sufre daño en tu turno, inflige 3 de daño a tu criatura con más ataque.",
+      "Nem Se Apresentou": "Ni Se Presentó",
+      "A cada 2 turnos dela, sua primeira criatura do turno seguinte entra calada, sem os efeitos da carta.": "Cada 2 turnos suyos, tu primera criatura del turno siguiente entra en silencio, sin los efectos de la carta.",
+      "Tá, Tá, Tá": "Ya, Ya, Ya",
+      "A cada 2 turnos dela, seu turno seguinte acaba na terceira carta.": "Cada 2 turnos suyos, tu turno siguiente termina en la tercera carta.",
+      "É Meu!": "¡Es Mío!",
+      "A cada 3 turnos, rouba sua arma, uma criatura ou uma carta. Para com dois terços da vida.": "Cada 3 turnos, roba tu arma, una criatura o una carta. Se detiene con dos tercios de la vida.",
+      "Vilão Principal": "Villano Principal",
+      "Com um terço da vida, magias não o afetam mais.": "Con un tercio de la vida, los hechizos ya no lo afectan.",
+      "Rei dos Porcos": "Rey de los Cerdos",
+      "Com dois terços da vida ou menos, os orcs dele têm Investida enquanto ele tiver uma arma.": "Con dos tercios de la vida o menos, sus orcos tienen Embestida mientras tenga un arma.",
+      "Passiva secreta": "Pasiva secreta",
+      "Ninguém voltou para contar.": "Nadie volvió para contarlo.",
+      "Coluna {0}": "Columna {0}",
+      "Sua mão inicial": "Tu mano inicial",
+      "Clique nas cartas que quer trocar. Só dá para trocar uma vez.": "Haz clic en las cartas que quieras cambiar. Solo puedes cambiar una vez.",
+      "Começar a luta": "Empezar el combate",
+      "Trocar {0} e começar": "Cambiar {0} y empezar",
+      "Vitória": "Victoria",
+      "Baralho vazio": "Mazo vacío",
+      "Derrota": "Derrota",
+      "{0} {0|turno|turnos}": "{0} {0|turno|turnos}",
+      "Serviço do Dia": "Servicio del Día",
+      "Nova run": "Nueva partida",
+      "Continuar": "Continuar",
+      "Jogar": "Jugar",
+      "Compêndio": "Compendio",
+      "Quem aceita o serviço?": "¿Quién acepta el servicio?",
+      "Contratar": "Contratar",
+      "Qual baralho?": "¿Qué mazo?",
+      "Vença o {0} para liberar.": "Vence a {0} para desbloquear.",
+      "Trancado": "Bloqueado",
+      "Começar": "Empezar",
+      "Poder trancado": "Poder bloqueado",
+      "Ver baralho": "Ver mazo",
+      "Características": "Características",
+      "Quadro de Missões": "Tablón de Misiones",
+      "Missão cumprida!": "¡Misión cumplida!",
+      "{0} aceitou os termos. A guilda já descontou a parte dela.": "{0} aceptó los términos. El gremio ya descontó su parte.",
+      "{0} {0|moeda|moedas} na bolsa.": "{0} {0|moneda|monedas} en la bolsa.",
+      "Receber pagamento": "Recibir pago",
+      "Baralho liberado: {0}": "Mazo desbloqueado: {0}",
+      "Cartas de {0} já podem aparecer nos pagamentos.": "Las cartas de {0} ya pueden aparecer en los pagos.",
+      "Missão fracassada": "Misión fracasada",
+      "Você comprou o quinto Quebra-Galho. Contrato rescindido por falta de pessoal.": "Robaste la quinta Chapuza. Contrato rescindido por falta de personal.",
+      "Contrato rescindido. O próximo da fila já foi chamado.": "Contrato rescindido. Ya llamaron al siguiente de la fila.",
+      "Voltar ao balcão": "Volver al mostrador",
+      "Dez serviços cumpridos. A guilda carimbou o contrato e está procurando outra dívida para você.": "Diez servicios cumplidos. El gremio selló el contrato y está buscando otra deuda para ti.",
+      "Escolha seu pagamento": "Elige tu pago",
+      "Freela: {0}": "Freelance: {0}",
+      "Levar este": "Llevar este",
+      "Recusar e remover 1 carta do baralho": "Rechazar y quitar 1 carta del mazo",
+      "Recusar os três": "Rechazar los tres",
+      "O prêmio do boss": "El premio del jefe",
+      "Escolha uma passiva": "Elige una pasiva",
+      "Escolha uma. Vale até o fim da run.": "Elige una. Vale hasta el final de la partida.",
+      "Vale até o fim da run.": "Vale hasta el final de la partida.",
+      "Você já tem": "Ya tienes",
+      "Loja da guilda": "Tienda del gremio",
+      "O que sobrar fica na bolsa.": "Lo que sobre queda en la bolsa.",
+      "É a última loja da run.": "Es la última tienda de la partida.",
+      "A bolsa está vazia.": "La bolsa está vacía.",
+      "Atendente da guilda": "Empleada del gremio",
+      "Seguir viagem": "Seguir viaje",
+      "Escolha uma carta especial": "Elige una carta especial",
+      "Bem-vindo à loja da Guilda. Tudo tem preço, menos a minha paciência.": "Te damos la bienvenida a la tienda del Gremio. Todo tiene precio, menos mi paciencia.",
+      "Não tem devolução. Está na placa. Atrás da placa.": "No hay devoluciones. Está en el cartel. Detrás del cartel.",
+      "Deixa comigo. Essa carta nunca existiu.": "Déjamelo a mí. Esa carta nunca existió.",
+      "Come tudo. O último herói deixou a salada, e deu no que deu.": "Cómetelo todo. El último héroe dejó la ensalada, y mira cómo terminó.",
+      "Boa escolha! Digo isso para todo mundo, mas hoje é verdade.": "¡Buena elección! Se lo digo a todos, pero hoy es verdad.",
+      "Saiu quentinha. Qual era a original mesmo?": "Salió calentita. ¿Cuál era la original?",
+      "Troca feita. Assina aqui, aqui e no rodapé.": "Cambio hecho. Firma aquí, aquí y al pie.",
+      "Você não comprou isso aqui. E eu estava no almoço.": "Esto no lo compraste aquí. Y yo estaba almorzando.",
+      "Fechar": "Cerrar",
+      "Vencer": "Ganar",
+      "Zere a vida do chefe antes que ele zere a sua.": "Lleva a cero la vida del jefe antes de que él lleve la tuya.",
+      "Mesa vazia": "Mesa vacía",
+      "O herói só pode ser atacado se não houver criaturas do lado dele. Esquivo e magias ignoram isso.": "Solo se puede atacar al héroe si no hay criaturas de su lado. Evasivo y los hechizos ignoran esto.",
+      "Mana": "Maná",
+      "Sobe 1 por turno, até 7. O que sobra não passa para o próximo turno.": "Sube 1 por turno, hasta 7. Lo que sobra no pasa al próximo turno.",
+      "Criaturas": "Criaturas",
+      "Cada lado tem três colunas. Uma criatura espera um turno para atacar.": "Cada lado tiene tres columnas. Una criatura espera un turno para atacar.",
+      "Jogar e atacar": "Jugar y atacar",
+      "Arraste, ou clique na carta ou criatura e depois no alvo. Com a arma, clique no seu retrato. Esc cancela.": "Arrastra, o haz clic en la carta o criatura y después en el objetivo. Con el arma, haz clic en tu retrato. Esc cancela.",
+      "Teclado": "Teclado",
+      "1 a 7 escolhem a carta da mão. E encerra o turno, M liga ou desliga o som, H abre o histórico e Esc abre a saída.": "1 a 7 eligen la carta de la mano. E termina el turno, M activa o apaga el sonido, H abre el historial y Esc abre la salida.",
+      "Ver de perto": "Ver de cerca",
+      "Clique com o botão direito em qualquer carta. Pare o mouse ou toque em um termo em negrito para ler o que ele faz.": "Haz clic derecho en cualquier carta. Deja el mouse encima o toca un término en negrita para leer qué hace.",
+      "Fim do baralho": "Fin del mazo",
+      "Cada compra vira um Quebra-Galho 1/1. Quem comprar o quinto perde.": "Cada robo se vuelve una Chapuza 1/1. Quien robe la quinta pierde.",
+      "Toque a sineta ou aperte E.": "Toca la campanilla o presiona E.",
+      "Contratos": "Contratos",
+      "A letra, de F a SSS, é a classe do contrato da sua run. Missões mais difíceis pagam moedas a mais, e elas ficam na bolsa até você gastar.": "La letra, de F a SSS, es el rango del contrato de tu partida. Las misiones más difíciles pagan monedas de más, y quedan en la bolsa hasta que las gastes.",
+      "Cartas": "Cartas",
+      "Classes": "Clases",
+      "Passivas": "Pasivas",
+      "Palavras-chave": "Palabras clave",
+      "Como jogar": "Cómo jugar",
+      "Neutras": "Neutrales",
+      "Iniciais": "Iniciales",
+      "Especiais ★": "Especiales ★",
+      "Fichas": "Fichas",
+      "Remover 1 carta": "Quitar 1 carta",
+      "Clique na carta que sai do baralho até o fim da run.": "Haz clic en la carta que sale del mazo hasta el final de la partida.",
+      "Voltar aos pagamentos": "Volver a los pagos",
+      "As regras do serviço de hoje.": "Las reglas del servicio de hoy.",
+      "Contrato de classe {0}.": "Contrato de rango {0}.",
+      "Cartas iniciais de hoje": "Cartas iniciales de hoy",
+      "{0}. Hoje, todo mundo começa com estas {1}.": "{0}. Hoy, todos empiezan con estas {1}.",
+      "Não deu. Copie o texto acima.": "No funcionó. Copia el texto de arriba.",
+      "Voltar à loja": "Volver a la tienda",
+      "Copiar 1 carta": "Copiar 1 carta",
+      "Clique na carta que você quer em dobro.": "Haz clic en la carta que quieres por duplicado.",
+      "Clique na carta que você quer levar.": "Haz clic en la carta que quieres llevar.",
+      "Clique na carta especial que você quer levar.": "Haz clic en la carta especial que quieres llevar.",
+      "Qual passiva você devolve?": "¿Qué pasiva devuelves?",
+      "A troca só vale depois de escolher a nova.": "El cambio solo vale después de elegir la nueva.",
+      "Qual você quer no lugar?": "¿Cuál quieres en su lugar?",
+      "Você devolve {0}.": "Devuelves {0}.",
+      "Baralho: {0}": "Mazo: {0}",
+      "Seu baralho": "Tu mazo",
+      "{0} cartas. Clique em uma para ver de perto.": "{0} cartas. Haz clic en una para verla de cerca.",
+      "{0} de vida, {1} cartas. {2}": "{0} de vida, {1} cartas. {2}",
+      "Cumpra a condição da carta trancada, e ela passa a poder sair nas suas próximas recompensas.": "Cumple la condición de la carta bloqueada, y podrá salir en tus próximas recompensas.",
+      "Toque em uma carta para ver de perto.": "Toca una carta para verla de cerca.",
+      "Faltam: {0} de {1} {2}.": "Faltan: {0} de {1} {2}.",
+      "Volta em {0} {0|turno|turnos}.": "Vuelve en {0} {0|turno|turnos}.",
+      "Pronto para usar.": "Listo para usar.",
+      "{0} {0|carta restante|cartas restantes}.": "{0} {0|carta restante|cartas restantes}.",
+      "Descarte": "Descarte",
+      "{0} {0|carta|cartas}.": "{0} {0|carta|cartas}.",
+      "Baralho do chefe": "Mazo del jefe",
+      "{0} {0|carta|cartas} no baralho e {1} na mão.": "{0} {0|carta|cartas} en el mazo y {1} en la mano.",
+      "Ajustes": "Ajustes",
+      "Valem para todas as runs.": "Valen para todas las partidas.",
+      "Sair da luta?": "¿Salir del combate?",
+      "Sua luta fica salva. Ao continuar, ela volta deste ponto.": "Tu combate queda guardado. Al continuar, vuelve desde este punto.",
+      "Sair para o menu": "Salir al menú",
+      "Continuar lutando": "Seguir luchando",
+      "Quando o efeito acontece": "Cuándo ocurre el efecto",
+      "Quitado": "Saldado",
+      "CONTRATO": "CONTRATO",
+      "QUITADO": "SALDADO",
+      "{0} capturou {1}.": "{0} capturó a {1}.",
+      "{0} copiou {1}.": "{0} copió a {1}.",
+      "{0} roubou {1}.": "{0} se quedó con {1}.",
+      "{0} virou {1}.": "{0} se volvió {1}.",
+      "Falta 1 turno": "Falta 1 turno"
+    }
+  };
+
+  // src/idiomas/index.js
+  var KEY = "guild-for-hire.idioma";
+  var TRADUCOES = { en, es };
+  var IDIOMAS = { pt: "Português", en: "English", es: "Español" };
+  var LOCAIS = { pt: "pt-BR", en: "en-US", es: "es" };
+  function escolhido() {
+    if (!globalThis.document || !globalThis.localStorage) return "pt";
+    try {
+      const s = localStorage.getItem(KEY);
+      if (IDIOMAS[s]) return s;
+    } catch {
+    }
+    for (const l2 of globalThis.navigator?.languages ?? []) {
+      const k = l2.slice(0, 2).toLowerCase();
+      if (IDIOMAS[k]) return k;
+    }
+    return "pt";
+  }
+  var idioma = escolhido();
+  var local = LOCAIS[idioma];
+  var guardaIdioma = (k) => {
+    try {
+      localStorage.setItem(KEY, k);
+    } catch {
+    }
+  };
+  var preenche = (s, args) => s.replace(/\{(\d)(?:\|([^|}]*)\|([^|}]*))?\}/g, (m, i, um, mais) => um === void 0 ? args[i] : +args[i] === 1 ? um : mais);
+  var T = TRADUCOES[idioma]?.textos ?? {};
+  var t = (texto2, ...args) => preenche(T[texto2] ?? texto2, args);
+
   // src/data/cards/enemies/rodada7.js
   var rodada7 = {
     // Paladino Vaidoso
@@ -1164,10 +4558,10 @@
     }, fine: "Versão final_2_agora_vai." }),
     mago_relogio: criatura("Mago do Relógio", "⏱️", 2, 1, 1, { text: "Ao entrar: jogue uma moeda. Cara: destrua uma criatura inimiga aleatória. Coroa: destrua esta.", fine: "Tem hora marcada. Só não sabe com quem.", onEnter: (g2) => {
       if (g2.chance()) {
-        g2.announce("Cara!");
+        g2.announce(t("Cara!"));
         g2.destroy(g2.randomFoeCreature());
       } else {
-        g2.announce("Coroa!");
+        g2.announce(t("Coroa!"));
         g2.destroy(g2.self);
       }
     } }),
@@ -1218,7 +4612,7 @@
       if (g2.side.weapon) g2.improve({ atk: 1 });
     }, fine: "Ei! Ei! Ei! Ei! Escuta!" }),
     osso: magia("Bumerangue de Osso", "🦴", 2, "Cause 1 de dano a 2 inimigos aleatórios. Compre 1 carta.", { ai: "sempre", fine: "Sempre volta. O cachorro também.", play: (g2) => {
-      for (const t of g2.sampleFoes(2)) g2.damage(t, 1);
+      for (const t2 of g2.sampleFoes(2)) g2.damage(t2, 1);
       g2.draw(1);
     } }),
     lince_jovem: criatura("Lince Jovem", "🐱", 2, 3, 2, { kw: ["Investida"], fine: "Já quebra vaso. Ainda não alcança o baú." }),
@@ -1332,7 +4726,7 @@
     missao_sec: criatura("Missão Secundária", "❗", 3, 2, 3, { text: "Depois de 2 turnos em campo, vira a Missão Principal 6/6.", onTurnStart: (g2) => {
       const c = g2.me();
       c.wait = (c.wait || 0) + 1;
-      if (c.wait < 2) g2.show("buff", { target: g2.self, text2: "Falta 1 turno" });
+      if (c.wait < 2) g2.show("buff", { target: g2.self, text2: t("Falta 1 turno") });
       else g2.transform(g2.self, "missao_prin");
     }, fine: "Era só achar uma galinha. Agora envolve um deus antigo." }),
     missao_prin: criatura("Missão Principal", "👑", 0, 6, 6, { token: true, fine: "A galinha era o deus antigo." }),
@@ -1387,8 +4781,8 @@
       arsenal: magia("Arsenal Real", "🏰", 2, "Coloque na sua mão uma arma do seu baralho.", { ai: "buscar_arma", play: (g2) => g2.fetchType("arma"), fine: "As portas só abrem para o rei." }),
       conselho: magia("Conselho de Guerra", "🗺️", 3, "Compre 2 cartas.", { ai: "comprar", play: (g2) => g2.draw(2), fine: "Decidiram o seu destino antes de você chegar." }),
       reliquia: magia("Relíquia Dourada", "🏅", 3, "Sorteie: Força, seus orcs em campo recebem +1 de ataque; Sabedoria, compre 2 cartas; Coragem, restaure 4 de vida.", { ai: "sempre", fine: "Eram três partes. Ele ficou com todas.", play: (g2) => {
-        const l2 = orcs(g2), op = [["Sabedoria", () => g2.draw(2)], ["Coragem", () => g2.heal(4)]];
-        if (l2.length) op.push(["Força", () => {
+        const l2 = orcs(g2), op = [[t("Sabedoria"), () => g2.draw(2)], [t("Coragem"), () => g2.heal(4)]];
+        if (l2.length) op.push([t("Força"), () => {
           for (const c of l2) g2.buff(c.uid, 1, 0);
         }]);
         const [nome, faz2] = g2.oneOf(op);
@@ -1425,7 +4819,7 @@
       reqEvent: "criatura",
       reqText: "criaturas suas que entraram em campo",
       cooldown: 3,
-      whyNot: (g2) => g2.mine().length ? "" : "Precisa de uma criatura sua em campo.",
+      whyNot: (g2) => g2.mine().length ? "" : t("Precisa de uma criatura sua em campo."),
       use: (g2) => g2.mine().forEach((c) => g2.buff(c.uid, 1, 1))
     },
     // Poderes alternativos: o jogador escolhe um antes da run. cond: como liberar (o mesmo formato de cards/descobertas.js)
@@ -1438,7 +4832,7 @@
         reqEvent: "criatura",
         reqText: "criaturas suas que entraram em campo",
         cooldown: 2,
-        whyNot: (g2) => g2.side.hand.length >= 7 ? "Sua mão está cheia." : g2.side.deck.length ? "" : "Seu baralho acabou.",
+        whyNot: (g2) => g2.side.hand.length >= 7 ? t("Sua mão está cheia.") : g2.side.deck.length ? "" : t("Seu baralho acabou."),
         use: (g2) => g2.interview(3),
         cond: { de: "soma", chave: "criaturas.cacador", meta: 60, texto: "Ponha 60 criaturas em campo com o Caçador." }
       },
@@ -1450,7 +4844,7 @@
         reqEvent: "criatura",
         reqText: "criaturas suas que entraram em campo",
         cooldown: 2,
-        whyNot: (g2) => g2.mine().length ? "" : "Precisa de uma criatura sua em campo.",
+        whyNot: (g2) => g2.mine().length ? "" : t("Precisa de uma criatura sua em campo."),
         use: (g2) => {
           const c = g2.mine().sort((x, y) => g2.canHit(y) - g2.canHit(x) || g2.atk(y) - g2.atk(x))[0];
           g2.temp(c.uid, 4, "Atropelar");
@@ -1479,7 +4873,7 @@
       reqEvent: "magia",
       reqText: "magias jogadas",
       cooldown: 3,
-      whyNot: (g2) => g2.side.copyNext ? "A próxima magia já será copiada." : "",
+      whyNot: (g2) => g2.side.copyNext ? t("A próxima magia já será copiada.") : "",
       use: (g2) => {
         g2.side.copyNext = true;
       }
@@ -1494,7 +4888,7 @@
         reqEvent: "magia",
         reqText: "magias jogadas",
         cooldown: 3,
-        whyNot: (g2) => g2.side.hand.length >= 7 ? "Sua mão está cheia." : g2.lastMagic() ? "" : "Nenhuma magia comum no seu descarte.",
+        whyNot: (g2) => g2.side.hand.length >= 7 ? t("Sua mão está cheia.") : g2.lastMagic() ? "" : t("Nenhuma magia comum no seu descarte."),
         use: (g2) => g2.undoSpell(),
         cond: { de: "soma", chave: "passiva.overclock", meta: 15, texto: "Ative o Overclock 15 vezes." }
       },
@@ -1506,7 +4900,7 @@
         reqEvent: "magia",
         reqText: "magias jogadas",
         cooldown: 3,
-        whyNot: (g2) => g2.mine().length < 3 ? "" : "Sua mesa está cheia.",
+        whyNot: (g2) => g2.mine().length < 3 ? "" : t("Sua mesa está cheia."),
         use: (g2) => {
           for (let i = 0; i < 3; i++) g2.summon("popup_ficha");
         },
@@ -1534,7 +4928,7 @@
       reqEvent: "melhoria",
       reqText: "melhorias na arma",
       cooldown: 3,
-      whyNot: (g2) => g2.side.weapon ? "" : "Precisa de uma arma equipada.",
+      whyNot: (g2) => g2.side.weapon ? "" : t("Precisa de uma arma equipada."),
       use: (g2) => g2.shadowStep()
     },
     poderes: {
@@ -1547,7 +4941,7 @@
         reqEvent: "melhoria",
         reqText: "melhorias na arma",
         cooldown: 2,
-        whyNot: (g2) => g2.side.weapon ? "" : "Precisa de uma arma equipada.",
+        whyNot: (g2) => g2.side.weapon ? "" : t("Precisa de uma arma equipada."),
         use: (g2) => {
           g2.swapWeapon();
           g2.improve({ atk: 1, dur: 1 });
@@ -1562,7 +4956,7 @@
         reqEvent: "melhoria",
         reqText: "melhorias na arma",
         cooldown: 2,
-        whyNot: (g2) => g2.theirs().length ? "" : "Precisa de uma criatura inimiga em campo.",
+        whyNot: (g2) => g2.theirs().length ? "" : t("Precisa de uma criatura inimiga em campo."),
         use: (g2) => g2.poisonAll(2),
         cond: { de: "soma", chave: "veneno", meta: 25, texto: "Aplique 25 de Veneno." }
       }
@@ -1857,6 +5251,149 @@
   // src/data/enemies/index.js
   var ENEMIES = { ...rodada12, ...rodada22, ...rodada32, ...rodada42, ...rodada52, ...rodada62, ...rodada72, ...rodada82, ...rodada92, ...rodada102 };
 
+  // src/data/conquistas.js
+  var classes = Object.keys(CLASSES);
+  var chefes = Object.keys(ENEMIES);
+  var especiais2 = (cls2) => Object.keys(CARDS).filter((id) => CARDS[id].special === cls2 && !CARDS[id].descoberta);
+  var classesQue = (f, id) => classes.filter((c) => f.venceu[id]?.includes(c)).length;
+  var CATEGORIAS = { combate: "Combate", numeros: "Estatísticas", carreira: "Carreira", progresso: "Progressão", colecao: "Coleção", dificil: "Difíceis", secreta: "Secretas", classe: "Personagens" };
+  var titulo = (nome) => ({ tipo: "titulo", nome });
+  var verso = (nome, a, b2, d) => ({ tipo: "verso", nome, cor: [a, b2], d });
+  var moldura = (nome, fundo2, letra3 = "#1a1020") => ({ tipo: "moldura", nome, cor: [fundo2, letra3] });
+  var sineta = (nome, a, b2, botao3, som2) => ({ tipo: "sineta", nome, cor: [a, b2, botao3], som: som2 });
+  var TIPOS = { titulo: "Título", verso: "Verso", moldura: "Moldura", sineta: "Sineta" };
+  var ROMANO = ["I", "II", "III", "IV"];
+  var PROGRESSIVAS = [];
+  var graus = (cat, grupo, nome, req, valor, metas, textos, premio) => PROGRESSIVAS.push(nome, ...[req].flat()) && Object.fromEntries(metas.map((meta, i) => [`${grupo}${i + 1}`, { cat, grupo, grau: i + 1, de: metas.length, nome: `${t(nome)} ${ROMANO[i]}`, texto: textos[i], req: t(Array.isArray(req) ? req[i] : req).replace("#", meta.toLocaleString(local)), quando: "ficha", meta, valor, premio: i === metas.length - 1 ? premio : void 0 }]));
+  var rec2 = (k) => (f) => f.rec[k] || 0;
+  var soma2 = (k) => (f) => f.soma[k] || 0;
+  var CONQUISTAS = {
+    // ---------- combate ----------
+    primeiro: { cat: "combate", nome: "Primeiro Serviço", texto: "O balcão agora sabe o seu nome.", req: "Vença 1 luta.", quando: "venceu", ok: () => true, premio: titulo("Estagiário") },
+    limpo: { cat: "combate", nome: "Uniforme Limpo", texto: "Nem uma mancha. Suspeito.", req: "Da rodada 4 em diante, vença uma luta sem perder vida.", quando: "venceu", ok: (x) => x.run.round >= 4 && !x.l.perdeu, premio: verso("Avental Branco", "#c9cee2", "#f3f0e6", "M7 3v5c0 4 10 4 10 0V3M5 9h14l2 12H3z") },
+    fio: { cat: "combate", nome: "Por um Fio", texto: "O fio também era emprestado.", req: "Vença uma luta com 1 de vida.", quando: "venceu", ok: (x) => x.vida === 1, premio: titulo("Ainda Respira") },
+    troco: { cat: "combate", nome: "Troco a Mais", texto: "Pediram uma lição. Você deu o curso.", req: "Cause 20 de dano ou mais ao chefe em um turno.", quando: "luta", ok: (x) => x.l.maxDano >= 20, premio: moldura("Rachada", "repeating-linear-gradient(115deg,#c9c4d6 0 26px,#77708f 26px 30px)") },
+    faxina: { cat: "combate", nome: "Faxina Geral", texto: "Três de uma vez, e ainda varreu embaixo.", req: "Destrua 3 criaturas inimigas no mesmo turno seu.", quando: "luta", ok: (x) => x.l.maxDele >= 3, premio: sineta("Vassourada", "#7fc47a", "#4b8a52", "#a8673c", ["papel", 0.7, 1.8]) },
+    virada: { cat: "combate", nome: "Virada de Mesa", texto: "A mesa, no caso, era sua.", req: "Vença depois de estar com 5 de vida ou menos contra 15 ou mais do chefe.", quando: "venceu", ok: (x) => x.l.sufoco, premio: titulo("Teimosia Pura") },
+    // ---------- progressão ----------
+    experiencia: { cat: "progresso", nome: "Período de Experiência", texto: "Metade do contrato. Metade da paciência.", req: "Chegue à rodada 5.", quando: "ficha", ok: (x) => x.f.rodada >= 5, premio: verso("Crachá", "#d99a2b", "#f4be3f", "M4 5h16v15H4zM9 2h6v3H9zM8 16q4-5 8 0M12 8a2.5 2.5 0 1 0 .1 0") },
+    cumprido: { cat: "progresso", nome: "Contrato Cumprido", texto: "Dez serviços. Zero agradecimentos.", req: "Vença 1 run.", quando: "run", ok: () => true, premio: titulo("Veterano da Casa") },
+    quadro: { cat: "progresso", nome: "Quadro Completo", texto: "A folha de pagamento chorou.", req: "Vença uma run com cada classe.", quando: "ficha", meta: classes.length, valor: (f) => classes.filter((c) => f.runs[c]).length, premio: verso("Folha de Pagamento", "#3b8f69", "#4fb286", "M4 3h16v18H4zM7 8h10M7 12h10M7 16h6") },
+    tresbis: { cat: "progresso", nome: "Bis em Três Vozes", texto: "O urso já pede para você não voltar.", req: "Vença o Silverpawn com cada classe.", quando: "ficha", meta: classes.length, valor: (f) => classesQue(f, "silverpawn"), premio: sineta("Acorde de Urso", "#ee7a9b", "#b8456a", "#2f2a55", ["inv_baixo", 1, 1.2]) },
+    // ---------- coleção ----------
+    cem: { cat: "colecao", nome: "Cem Currículos", texto: "Ninguém leu, mas estão todos arquivados.", req: "Jogue 100 cartas diferentes.", quando: "ficha", meta: 100, valor: (f) => f.cartas.length, premio: verso("Arquivo Morto", "#5b5570", "#77708f", "M3 5h7l2 3h9v12H3zM8 13h8") },
+    vitrine: { cat: "colecao", nome: "Vitrine Particular", texto: "Todas especiais. Todas exigentes.", req: "Jogue as 8 cartas especiais de uma mesma classe.", quando: "ficha", meta: 8, valor: (f) => Math.max(...classes.map((c) => especiais2(c).filter((id) => f.cartas.includes(id)).length)), premio: moldura("Vitrine", "linear-gradient(120deg,#8fe3ff 0 32%,#e9fbff 33% 42%,#8fe3ff 43%)") },
+    retratos: { cat: "colecao", nome: "Parede de Retratos", texto: "Alguns posaram. Outros fugiram.", req: "Vença todos os chefes ao menos uma vez.", quando: "ficha", meta: chefes.length, valor: (f) => chefes.filter((id) => f.venceu[id]?.length).length, premio: titulo("Cobrador Oficial") },
+    // ---------- difíceis ----------
+    enxuta: { cat: "dificil", nome: "Equipe Enxuta", texto: "Demitiu até quem não tinha contratado.", req: "Vença a run com 20 cartas ou menos no baralho.", quando: "run", ok: (x) => x.run.deck.length <= 20, premio: verso("Folha em Branco", "#d8d3e3", "#ffffff", "M5 3h10l4 4v14H5z") },
+    basico: { cat: "dificil", nome: "Nada de Especial", texto: "O básico, só que dez vezes.", req: "Vença a run sem carta especial no baralho.", quando: "run", ok: (x) => !x.run.deck.some((id) => CARDS[id].special), premio: titulo("Feijão com Arroz") },
+    expresso: { cat: "dificil", nome: "Expresso do Reino", texto: "O carteiro mandou parabéns. Atrasado.", req: "Vença a run em até 60 turnos no total.", quando: "run", ok: (x) => x.run.stats.reduce((n, s) => n + s.turns, 0) <= 60, premio: sineta("Buzina", "#e8503a", "#a93228", "#1a1020", ["altofalante", 0.8, 1.3]) },
+    bolso: { cat: "dificil", nome: "Mãos no Bolso", texto: "O poder existia. A vontade, não.", req: "Vença a run sem usar o poder heroico.", quando: "run", ok: (x) => !!x.run.marcas && !x.run.marcas.poder, premio: verso("Mãos no Bolso", "#35538f", "#5b7fe0", "M4 4h16v10q0 7-8 7t-8-7zM4 8h16M8 12h2M14 12h2") },
+    // ---------- secretas ----------
+    barril: { cat: "secreta", secreta: true, nome: "Era Só um Barril", texto: "E era mesmo.", req: "Vença a Cobra no Barril sem quebrar nenhum barril.", quando: "venceu", ok: (x) => x.chefe === "cobra" && !x.l.barril, premio: verso("Barril", "#7a4636", "#a8673c", "M7 3h10q4 9 0 18H7q-4-9 0-18zM5 9h14M5 15h14") },
+    ouvinte: { cat: "secreta", secreta: true, nome: "Deixa Ela Terminar", texto: "A história era ótima.", req: "Vença a Guerreira Blá-Blá-Blá jogando no máximo 2 cartas por turno.", quando: "venceu", ok: (x) => x.chefe === "blabla" && x.l.maxCartas <= 2, premio: titulo("Bom Ouvinte") },
+    lobos: { cat: "secreta", secreta: true, nome: "Solidão Compartilhada", texto: "Agora são três lobos solitários.", req: "Vença o Lobo Solitário depois de ele encher a própria mesa.", quando: "venceu", ok: (x) => x.chefe === "lobo" && x.l.mesaCheia, premio: moldura("Lua Cheia", "radial-gradient(circle at calc(100% - 11px) 12px,#fff3c0 0 7px,transparent 8px),#4b3a78", "#f3f0e6") },
+    galho: { cat: "secreta", secreta: true, nome: "Quebrou o Galho", texto: "Clipe, chiclete e vitória.", req: "Dê o golpe final no chefe com um Quebra-Galho.", quando: "venceu", ok: (x) => x.golpe === "quebragalho", premio: titulo("Gambiarra Certificada") },
+    sineta: { cat: "secreta", secreta: true, nome: "Já Ouvimos", texto: "A atendente escondeu a sineta.", req: "Toque 30 vezes na sineta durante o turno do inimigo, na mesma luta.", quando: "luta", ok: (x) => x.l.toques >= 30, premio: sineta("Abafada", "#77708f", "#4d4763", "#c9c4d6", ["sineta", 0.6, 0.45]) },
+    // ---------- engraçadas ----------
+    justa: { cat: "secreta", secreta: true, nome: "Justa Causa", texto: "A causa foi você.", req: "No seu turno, perca 3 criaturas suas.", quando: "luta", ok: (x) => x.l.maxMinhas >= 3, premio: verso("Carta de Demissão", "#b92a58", "#d93a6a", "M3 6h18v13H3zM3 6l9 7 9-7") },
+    fenix: { cat: "secreta", secreta: true, nome: "Morreu, mas Passa Bem", texto: "Ela já tem armário no necrotério.", req: "Jogue a Fênix Teimosa 5 vezes na mesma luta.", quando: "luta", ok: (x) => x.l.fenix >= 5, premio: moldura("Chamuscada", "linear-gradient(0deg,#1a1020 0 12%,#e8503a 40%,#f4be3f)") },
+    email: { cat: "secreta", secreta: true, nome: "Podia Ser um E-mail", texto: "Reunião encerrada sem decisões.", req: "Encerre 3 turnos seguidos sem fazer nada e vença a luta.", quando: "venceu", ok: (x) => x.l.maxParado >= 3, premio: titulo("Presente na Reunião") },
+    pombo: { cat: "secreta", secreta: true, nome: "Correio Aéreo", texto: "Mensagem entregue. Na cabeça.", req: "Dê o golpe final no chefe com um Pombo.", quando: "venceu", ok: (x) => x.golpe === "pombo_ficha", premio: sineta("Arrulho", "#aeb7cc", "#77809d", "#ee7a9b", ["inv_pombo", 1, 1.2]) },
+    reiniciar: { cat: "secreta", secreta: true, nome: "Já Tentou Reiniciar?", texto: "Ele ia dizer alguma coisa.", req: "Use a Tela Azul no Dragão no Meio da Frase.", quando: "luta", ok: (x) => x.l.telaAzul, premio: titulo("Suporte Nível 1") },
+    zoo: { cat: "secreta", secreta: true, nome: "Zoológico Sem Alvará", texto: "Nenhum deles assinou nada.", req: "Tenha 3 criaturas capturadas em campo.", quando: "luta", ok: (x) => x.l.capturadas >= 3, premio: verso("Jaula", "#33633f", "#5a9a63", "M3 4h18v16H3zM8 4v16M12 4v16M16 4v16") },
+    // ---------- personagens ----------
+    muquirana: { cat: "classe", nome: "Muquirana de Carteirinha", texto: "A moeda tem até nome.", req: "Vença uma run com o Caçador sem gastar moedas.", quando: "run", ok: (x) => x.run.cls === "cacador" && !!x.run.marcas && !x.run.marcas.gastou, premio: moldura("Cofrinho", "radial-gradient(circle,#ffd34d 0 5px,transparent 6px) 0 0/26px 22px,#ee9ab0") },
+    monologo: { cat: "classe", nome: "Um Golpe, Um Monólogo", texto: "O discurso durou mais que a luta.", req: "Cause 15 de dano ou mais em um golpe com a arma do Shinobi.", quando: "luta", ok: (x) => x.run.cls === "shinobi" && x.l.maxGolpe >= 15, premio: titulo("Dramático") },
+    aluguel: { cat: "classe", nome: "Aluguel em Dia", texto: "O dojo respira até o mês que vem.", req: "Vença uma run com o Shinobi.", quando: "run", ok: (x) => x.run.cls === "shinobi", premio: verso("Dojo", "#8f2f2a", "#c4473d", "M2 7q10-4 20 0M5 11h14M7 7v14M17 7v14") },
+    cama: { cat: "classe", nome: "Sem Sair da Cama", texto: "Levantar era opcional.", req: "Vença uma luta com o Hacker sem jogar criaturas.", quando: "venceu", ok: (x) => x.run.cls === "hacker" && !x.l.criaturas, premio: verso("Travesseiro", "#2a8796", "#6fc7d4", "M4 6q8 3 16 0q-2 6 0 12q-8-3-16 0q2-6 0-12z") },
+    dedetizacao: { cat: "classe", nome: "Dedetização Completa", texto: "O síndico foi avisado.", req: "Vença o Rei dos Ratos antes de ele receber a Ratazana Real.", quando: "venceu", ok: (x) => x.chefe === "ratos" && !x.l.ratazana, premio: moldura("Queijo", "radial-gradient(circle,#c98a2c 0 5px,transparent 6px) 6px 4px/38px 26px,#ffd34d") },
+    cancelado: { cat: "classe", nome: "Show Cancelado", texto: "Devolveram os ingressos.", req: "Vença o Silverpawn antes do Bis.", quando: "venceu", ok: (x) => x.chefe === "silverpawn" && !x.l.bis, premio: titulo("Plateia Difícil") },
+    // ---------- estatísticas: recordes de uma luta ou de um turno ----------
+    ...graus("numeros", "golpe", "Mão Pesada", "Cause # de dano ou mais em um golpe de uma única criatura.", rec2("golpe"), [10, 16, 24], ["Bateu o ponto. E o balcão. E o chefe.", "O chefe pediu para falar com o gerente.", "O golpe tem CEP próprio."], moldura("Punho de Ferro", "linear-gradient(160deg,#dfe5ee 0 40%,#a3adc0 41% 60%,#dfe5ee 61%)")),
+    ...graus("numeros", "dose", "Dose Caprichada", "Deixe uma única criatura inimiga com # de Veneno.", rec2("venenoUm"), [5, 9, 15], ["Uma pitada. Duas. Virou o pote.", "A receita pedia “a gosto”. Foi a gosto.", "A panela derreteu antes do cliente."], verso("Caveira de Cozinha", "#4f9a3a", "#7bd15a", "M6 11q0-8 6-8t6 8l-3 4v4H9v-4zM10 10v1M14 10v1")),
+    ...graus("numeros", "arma", "Porte de Espada", "Ataque com uma arma de # ou mais de ataque.", rec2("arma"), [8, 14, 22], ["Registro em dia. Bom senso, nem tanto.", "Não passa mais no detector. O detector foge.", "A espada agora tem espada."], titulo("Lâmina Registrada")),
+    ...graus("numeros", "turma", "Contratação em Massa", "Ponha # criaturas suas em campo no mesmo turno.", rec2("invocou"), [3, 5, 8], ["Leu os currículos na vertical.", "O refeitório pediu socorro.", "Ninguém sabe o nome de ninguém."], verso("Fila de Admissão", "#c98a2c", "#ffd34d", "M5 8a2 2 0 1 0 .1 0M12 8a2 2 0 1 0 .1 0M19 8a2 2 0 1 0 .1 0M2 20q3-8 6 0M9 20q3-8 6 0M16 20q3-8 6 0")),
+    ...graus("numeros", "combo", "Dois Coelhos", "Destrua # criaturas inimigas com uma única ação.", rec2("acao"), [2, 3], ["Uma cajadada. O cajado pediu férias.", "O terceiro coelho só estava passando."], sineta("Cajadada", "#c98a4b", "#8f5a2c", "#ffffff")),
+    ...graus("numeros", "cura", "Atestado Médico", "Restaure # de vida no mesmo turno.", rec2("cura"), [5, 8, 12], ["Sopa resolve quase tudo.", "O médico assinou sem olhar.", "Voltou melhor do que nasceu."], titulo("Caso de Estudo")),
+    ...graus("numeros", "escudo", "Seguro Contra Tudo", "Anule # danos na mesma luta, com Fumaça, bloqueio ou escudo.", rec2("protecao"), [3, 6, 10], ["Leu a apólice. Funcionou.", "O chefe errou? Não. Você é que é caro.", "A seguradora faliu. Você, não."], moldura("Blindada", "repeating-linear-gradient(90deg,#77809d 0 18px,#aeb7cc 18px 22px)", "#ffffff")),
+    ...graus("numeros", "disco", "Vira o Disco", "Ative a mesma passiva # vezes na mesma luta.", rec2("ativacao"), [5, 9, 14], ["É boa. Mas é a mesma.", "O vizinho já sabe a letra.", "A passiva pediu para ser ativa."], sineta("Disco Riscado", "#3b3560", "#1a1020", "#e8503a")),
+    ...graus("numeros", "efeito", "Efeito Colateral", "Cause # de dano por efeitos, sem contar ataques, na mesma luta.", rec2("efeitos"), [20, 40, 70], ["Estava na bula. Em letra pequena.", "A bula virou livro.", "O livro virou série."], titulo("Contraindicado")),
+    ...graus("numeros", "magias", "Fala Sem Respirar", "Jogue # magias ou equipamentos no mesmo turno.", rec2("magiasTurno"), [4, 6, 9], ["O mestre de cerimônias se perdeu.", "Perdeu o ar no meio da quarta.", "Usou o ar dos outros."], verso("Balão de Fala", "#5b7fe0", "#8fa8ee", "M4 4h16v11h-9l-5 5v-5H4zM8 8h8M8 11h5")),
+    // vencer com um estilo de jogo
+    ...graus("numeros", "estilo", "Carteira Assinada", ["Vença uma luta com 8 cartas do mesmo tipo no baralho.", "Faça isso com 5 tipos diferentes.", "Faça isso com 15 tipos diferentes."], (f) => Object.keys(f.estilos || {}).length, [1, 5, 15], ["Profissão definida. A família respirou.", "Cinco crachás, um pescoço.", "Quinze profissões e nenhuma folga."], titulo("Faz-Tudo")),
+    // ---------- carreira: totais entre runs ----------
+    ...graus("carreira", "plano", "Plano de Cargos", "Vença # lutas.", soma2("lutas"), [10, 50, 200, 500], ["O crachá já tem foto.", "A foto já está velha.", "O crachá virou relíquia.", "A guilda cobra ingresso para ver o crachá."], verso("Crachá de Ouro", "#b57a26", "#ffe08a", "M4 6h16v14H4zM10 2h4v4h-4zM12 9l1 3h3l-2 2 1 3-3-2-3 2 1-3-2-2h3z")),
+    ...graus("carreira", "pessoal", "Departamento Pessoal", "Ponha # criaturas em campo.", soma2("criaturas"), [100, 500, 2e3], ["Todas com contrato de experiência.", "Duas voltaram com nome falso.", "O reino inteiro já trabalhou para você."], titulo("Chefe do RH")),
+    ...graus("carreira", "metas", "Meta Batida", "Cause # de dano aos chefes.", soma2("dano"), [500, 2500, 1e4], ["A meta era 499.", "A meta agora é outra. Sempre é outra.", "O gráfico saiu do papel e subiu pela parede."], moldura("Gráfico", "linear-gradient(155deg,#e9f3ff 0 48%,#4fb286 49% 56%,#e9f3ff 57%)")),
+    ...graus("carreira", "despejo", "Ordem de Despejo", "Destrua # criaturas inimigas.", soma2("derrotou"), [100, 500, 2e3], ["Saíram sem levar a mobília.", "O oficial de justiça pediu autógrafo.", "Sobrou o porão. O porão é seu."], sineta("Martelo do Juiz", "#7a4636", "#5b3226", "#e0a63a", ["carimbo", 0.8, 1.3])),
+    ...graus("carreira", "escada", "Subindo na Vida", ["Vença uma run com contrato de classe E ou maior.", "Vença uma run com contrato de classe B ou maior.", "Vença uma run com contrato de classe S ou maior.", "Vença uma run com contrato de classe SSS."], (f) => (f.rec.contrato ?? -1) + 1, [2, 5, 8, 11], ["Primeiro degrau. Rangeu.", "A vista daqui já cobra ingresso.", "O elevador é só para diretores. Você foi pela janela.", "Leu as letras miúdas. Todas as dez."], verso("Letra Dourada", "#1a1020", "#f4be3f", "M16 6q-8-4-8 1c0 5 8 3 8 8s-8 5-9 1")),
+    ...graus("carreira", "achei", "Achados e Achados", "Libere # cartas de Descoberta.", (f) => Object.keys(f.achados).filter((k) => !k.startsWith("poder:")).length, [3, 12, 31], ["Estavam atrás do balcão o tempo todo.", "A gaveta de baixo também abre.", "Não sobrou gaveta."], moldura("Lupa", "radial-gradient(circle at 30px 50%,#8fe3ff 0 12px,#1a1020 13px 16px,#ffe08a 17px)")),
+    ...graus("carreira", "poderes", "Segunda Opinião", "Libere # poderes heroicos alternativos.", (f) => Object.keys(f.achados).filter((k) => k.startsWith("poder:")).length, [1, 3, 6], ["O primeiro poder ficou com ciúme.", "Agora são três reuniões por dia.", "Tem poder sobrando na geladeira."], titulo("Multitarefa")),
+    ...graus("carreira", "diaria", "Diarista", "Termine # Serviços do Dia.", soma2("dias"), [1, 7, 30], ["Pagou em dinheiro. Trocado.", "Já tem a chave da porta dos fundos.", "A casa é praticamente sua."], sineta("Interfone", "#8fd0b2", "#4fb286", "#1a1020", ["teclas", 0.9, 1.4]))
+  };
+
+  // src/data/vitorias.js
+  var VITORIA = {
+    ratos: { cacador: 96, shinobi: 98, hacker: 91 },
+    lobo: { cacador: 92, shinobi: 99, hacker: 98 },
+    slime: { cacador: 97, shinobi: 86, hacker: 95 },
+    goblins: { cacador: 99, shinobi: 98, hacker: 98 },
+    esqueletos: { cacador: 90, shinobi: 98, hacker: 93 },
+    cogumelo: { cacador: 97, shinobi: 95, hacker: 96 },
+    bruxa: { cacador: 88, shinobi: 90, hacker: 98 },
+    troll: { cacador: 91, shinobi: 99, hacker: 93 },
+    alfa: { cacador: 97, shinobi: 94, hacker: 94 },
+    mimico: { cacador: 96, shinobi: 99, hacker: 99 },
+    disco: { cacador: 99, shinobi: 98, hacker: 98 },
+    vampiro: { cacador: 94, shinobi: 92, hacker: 94 },
+    silverpawn: { cacador: 95, shinobi: 98, hacker: 98 },
+    medusa: { cacador: 94, shinobi: 87, hacker: 96 },
+    flautista: { cacador: 50, shinobi: 87, hacker: 87 },
+    semcabeca: { cacador: 84, shinobi: 88, hacker: 92 },
+    paladino: { cacador: 61, shinobi: 64, hacker: 79 },
+    feiticeira: { cacador: 71, shinobi: 79, hacker: 87 },
+    arqueira: { cacador: 71, shinobi: 86, hacker: 76 },
+    lince: { cacador: 63, shinobi: 83, hacker: 82 },
+    cobra: { cacador: 97, shinobi: 88, hacker: 88 },
+    contrario: { cacador: 95, shinobi: 98, hacker: 98 },
+    blabla: { cacador: 99, shinobi: 97, hacker: 99 },
+    rodolf: { cacador: 48, shinobi: 48, hacker: 50 }
+  };
+
+  // src/data/contratos.js
+  var CLASSES_CONTRATO = ["F", "E", "D", "C", "B", "A", "A+", "S", "S+", "SS", "SSS"];
+  var CARACTERISTICAS = {
+    vida: { nome: "Chefe Bem Alimentado", texto: "Chefes com +3 de vida.", peso: (r2) => r2 <= 4 ? 0.8 : 0.3 },
+    fechado: { nome: "Envelope Lacrado", texto: "Um dos três pacotes vem fechado e mostra só o tipo.", peso: 0.04 },
+    carta: { nome: "Mão Extra", texto: "O chefe começa com 1 carta a mais.", peso: 0.15 },
+    loja: { nome: "Estoque Baixo", texto: "A loja mostra 2 opções em vez de 3.", peso: 0.04, vale: (r2) => r2 > 3 },
+    fas: { nome: "Casa Cheia", texto: "O Bis do Silverpawn chama três Fãs.", peso: 0.3, vale: (r2, id) => id === "silverpawn" },
+    mao: { nome: "Corte de Pessoal", texto: "Nas rodadas 4 e 8, você começa com 1 carta a menos.", peso: 0.35, vale: (r2) => r2 === 4 || r2 === 8 },
+    fragil: { nome: "Plano de Saúde Básico", texto: "Você começa cada luta com 2 de vida a menos.", peso: 0.15 },
+    passiva: { nome: "Treinamento Corrido", texto: "A primeira passiva oferece 2 opções.", peso: 0.04, vale: (r2) => r2 > 1 },
+    plantao: { nome: "Chefe de Plantão", texto: "Da rodada 6 em diante, o chefe começa com uma criatura em campo.", peso: 0.35, vale: (r2) => r2 >= 6 },
+    final: { nome: "Juros sobre Juros", texto: "O chefe da rodada 10 tem mais 10 de vida.", peso: 0.35, vale: (r2) => r2 === 10 }
+  };
+  var ORDEM = Object.keys(CARACTERISTICAS);
+  var NIVEL_MAX = ORDEM.length;
+  var caracteristicasDe = (nivel3) => ORDEM.slice(0, nivel3);
+  var CORTES = [95, 91, 87, 82, 76, 69, 60, 50, 38, 25];
+  var logit = (p2) => Math.log(p2 / (1 - p2));
+  function chance(id, cls2, lista = []) {
+    const p2 = Math.min(0.97, Math.max(0.02, (VITORIA[id]?.[cls2] ?? 80) / 100)), r2 = ENEMIES[id].round;
+    const peso2 = lista.reduce((n, k) => {
+      const c = CARACTERISTICAS[k];
+      return n + (c.vale && !c.vale(r2, id) ? 0 : typeof c.peso === "function" ? c.peso(r2) : c.peso);
+    }, 0);
+    return 100 / (1 + Math.exp(peso2 - logit(p2)));
+  }
+  function nota(id, cls2, lista = []) {
+    const p2 = chance(id, cls2, lista), i = CORTES.findIndex((n) => p2 >= n);
+    return CLASSES_CONTRATO[i < 0 ? CORTES.length : i];
+  }
+  var PAGA = { F: 0, E: 0, D: 0, C: 0, B: 0, A: 1, "A+": 1, S: 2, "S+": 2, SS: 3, SSS: 3 };
+
   // src/data/passives/cacador.js
   var cacador3 = {
     reposicao: { name: "Reposição", icon: "🔁", innate: true, text: "Na primeira vez em cada turno que uma criatura sua morre, sua próxima criatura custa 1 a menos. Só vale para uma criatura por turno.", onFirstDeath: (g2) => {
@@ -2062,7 +5599,7 @@
       conta: (side) => `${Math.min(6, side.fallen.rato || 0)}/6`,
       onDeath: (g2, c) => {
         if (g2.def(c).tribe === "rato" && g2.side.fallen.rato === 6) {
-          g2.announce("A Ratazana Real vem aí!");
+          g2.announce(t("A Ratazana Real vem aí!"));
           g2.give("ratazana_real");
         }
       }
@@ -2076,7 +5613,7 @@
     } },
     quintaserie: { name: "Quinta Série", icon: "👺", text: "A cada 5 goblins que entram do lado dele, todos os goblins dele em campo recebem +1/+1.", conta: (side) => `${side.tally % 5}/5`, onJoin: (g2, c) => {
       if (g2.def(c).tribe !== "goblin" || ++g2.side.tally % 5) return;
-      g2.announce("Quinta Série!");
+      g2.announce(t("Quinta Série!"));
       for (const x of g2.mine()) if (g2.def(x).tribe === "goblin") g2.buff(x.uid, 1, 1);
     } },
     ossoduro: { name: "Osso Duro de Roer", icon: "☠️", text: "A cada 3 turnos dele, recebe um Cavaleiro Ossudo na mão.", conta: (side) => `${side.turns % 3}/3`, onTurnStart: (g2) => {
@@ -2100,7 +5637,7 @@
     disco: { name: "Abdução", icon: "🛸", text: "A cada 3 turnos dele, sua criatura com mais ataque volta para a sua mão.", onTurnStart: (g2) => {
       const alvo2 = g2.theirs().sort((x, y) => g2.atk(y) - g2.atk(x) || y.hp - x.hp)[0];
       if (g2.side.turns % 3 === 0 && alvo2) {
-        g2.announce("Abdução!");
+        g2.announce(t("Abdução!"));
         g2.bounce(alvo2.uid);
       }
     } },
@@ -2191,7 +5728,7 @@
       },
       // a rajada: também é ativada pelo Urso Cheio de Flechas; com os Óculos de Grau, vira uma flecha só, de 3 de dano mais 1 por flecha extra
       volley: (g2) => {
-        const mira2 = g2.side.field && g2.def(g2.side.field).aim, n = (mira2 ? 3 : 2) + g2.mine().reduce((t, c) => t + (g2.def(c).arrows || 0), 0);
+        const mira2 = g2.side.field && g2.def(g2.side.field).aim, n = (mira2 ? 3 : 2) + g2.mine().reduce((t2, c) => t2 + (g2.def(c).arrows || 0), 0);
         if (mira2) g2.shoot(1, n, { passiva: true });
         else g2.shoot(n, 1, { passiva: true });
       }
@@ -2199,7 +5736,7 @@
     acertei: { name: "Acertei?", icon: "🎯", text: "Na primeira vez em cada turno que uma flecha mata uma criatura, dispara outra de 3 de dano em um alvo aleatório.", onArrowKill: (g2) => {
       if (g2.side.turn.acertei) return;
       g2.side.turn.acertei = true;
-      g2.announce("Acertei?");
+      g2.announce(t("Acertei?"));
       g2.shoot(1, 3, { passiva: true });
     } },
     // Rodada 8
@@ -2309,6 +5846,133 @@
   // src/data/passives/index.js
   var PASSIVES = { ...cacador3, ...shinobi3, ...hacker3, ...gerais, ...boss, ...inimigos };
 
+  // src/ui/textos.js
+  var PIADAS = false;
+  var FRASES = {
+    aposentado: "Já foi aventureiro. Aí levou uma flechada no joelho.",
+    mochileira: "Nunca entra em pânico. Nunca esquece a toalha.",
+    pocao: "Vermelha cura, azul dá mana. Esta é meio roxa.",
+    quebragalho: "Um clipe, um chiclete e ele abre qualquer masmorra.",
+    gosma_ficha: "Vale 1 de experiência. Não insista.",
+    esqueleto_t: "Montado com peças de três jogos diferentes.",
+    figurante: "Vestiu a camisa vermelha sem perguntar por quê.",
+    necromante: "Ninguém morre de vez. É só esperar a próxima temporada.",
+    mutirao: "Alguém escreveu “bora” no grupo do reino. Foi todo mundo.",
+    seguro: "Dá direito a uma vida extra. Cogumelo verde não incluso.",
+    ogro: "Tem camadas. E carrega uma geladeira sozinho.",
+    minotauro: "Não vai sair do labirinto hoje. É dia de perna.",
+    escudeiro: "Carrega a espada, o herói e a trilogia inteira.",
+    exclusividade: "Um contrato para a todos prender.",
+    pico: "O trem sai da plataforma que fica dentro da parede.",
+    patinete: "Tentou um giro de 900 graus. Caiu no 899.",
+    ninja: "Corre com os braços para trás. Chega antes do pedido.",
+    cauboi: "Veio do faroeste, do espaço ou dos dois. O mapa não decide.",
+    cafe: "Restaura a vida, a alma e a segunda-feira.",
+    bandeirada: "Casco azul não é aceito como pagamento.",
+    filhote: "Na lua cheia, ele se transforma em um filhote acordado.",
+    lobocinza: "Avisaram que o inverno está chegando. Ele já trocou o pelo.",
+    loboveloz: "Bip, bip. Não, esse é o outro.",
+    uivo: "Começou com um. Agora tem coreografia.",
+    gosminha: "O primeiro monstro de todo herói. O último de alguns.",
+    slimemedio: "Junte dois e vira um grande. Não junte.",
+    slimegordo: "Engoliu um cavaleiro. Dá para ver a capa boiando.",
+    batedor: "Viu cem soldados. Eram quatro. Um era poste.",
+    ladrao: "Viu o seu anel e chamou de precioso.",
+    dinamite: "Não olha para a explosão. Devia.",
+    chefegoblin: "Fez uma oferta irrecusável. Você recusou.",
+    faca: "Isso não é uma faca. Isso é tétano.",
+    esqueleto: "Fica parado até você virar as costas. Aí dança.",
+    arqueiro: "Queima no sol, erra de perto e mora na sua floresta.",
+    ossudo: "Perdeu o braço e disse que foi só um arranhão.",
+    reerguer: "Você morreu. Tentar de novo?",
+    esporo: "Quem respira começa a estalar.",
+    cogumelao: "Já fez muito encanador crescer na vida.",
+    mofo: "Grudou na espada. De noite, os dois conversam.",
+    nuvem: "O mapa está fechando. Corra para o centro.",
+    sapo: "Já foi príncipe. Prefere as moscas.",
+    corvo: "Nunca mais. Ou só na próxima quinta.",
+    golemlama: "Escreveram “vivo” na testa dele. Com erro de digitação.",
+    raio: "Existem três feitiços proibidos. Este é o quarto.",
+    virousapo: "Um beijo resolve. Ninguém se ofereceu.",
+    cabra: "Passa por cima da ponte, da cerca e da física.",
+    trollzinho: "Comenta em tudo. Não leu nada.",
+    trollpai: "Você não vai passar. Nem com desconto.",
+    pedregulho: "O arqueólogo de chapéu já saiu correndo.",
+    pedagio: "Insira mais uma ficha para continuar.",
+    rastreador: "Farejou o vampiro, o lobisomem e o triângulo amoroso.",
+    loboalfa: "Escreveu um livro sobre ser alfa. A matilha não leu."
+  };
+  var TITULOS = {
+    ratos: "A Queda do Porão",
+    lobo: "O Uivo das Duas da Manhã",
+    slime: "O Cerco do Esgoto Real",
+    goblins: "A Dívida de Sangue",
+    esqueletos: "A Festa que Não Morre",
+    cogumelo: "O Reino sob a Horta",
+    bruxa: "A Quarta Intimação",
+    troll: "A Ponte Velha",
+    alfa: "A Matilha sem Coleira",
+    mimico: "O Baú que Piscou",
+    disco: "Luzes sobre o Pasto",
+    vampiro: "Sangue, Suor e Filtro Solar",
+    silverpawn: "O Último Show do Urso",
+    medusa: "O Dia Seguinte",
+    flautista: "A Turnê que Ninguém Pediu",
+    semcabeca: "Procura-se uma Cabeça",
+    paladino: "O Homem do Espelho",
+    feiticeira: "Entre Duas Varinhas",
+    arqueira: "Fogo Quase Amigo",
+    lince: "Adeus, Vasos",
+    cobra: "O Barril do Quartel",
+    contrario: "De Cabeça para Baixo",
+    blabla: "Me Poupe dos Detalhes",
+    rodolf: "O Rei dos Porcos"
+  };
+
+  // src/idiomas/aplica.js
+  function textosDosDados(f) {
+    const c = (o4, ...ks) => {
+      for (const k of ks) if (o4 && typeof o4[k] === "string" && o4[k]) f(o4, k);
+    }, todos = (o4) => c(o4, ...Object.keys(o4));
+    const poder2 = (p2) => {
+      c(p2, "name", "text", "reqText");
+      c(p2.cond, "texto");
+    };
+    todos(TYPE_NAMES);
+    todos(TITULOS);
+    todos(CATEGORIAS);
+    todos(TIPOS);
+    for (const d of Object.values(CARDS)) {
+      c(d.offer, "text");
+      c(d.cond, "texto");
+    }
+    for (const C of Object.values(CLASSES)) {
+      c(C, "name", "pitch", "deckName");
+      c(C.novo, "name", "pitch");
+      todos(C.archetypes);
+      poder2(C.power);
+      Object.values(C.poderes).forEach(poder2);
+    }
+    for (const E of Object.values(ENEMIES)) c(E, "name", "mission");
+    for (const P of Object.values(PASSIVES)) if (P.crown) todos(P.crown);
+    for (const q of Object.values(CONQUISTAS)) {
+      c(q, "texto");
+      if (!q.grupo) c(q, "nome", "req");
+      if (q.premio) c(q.premio, "nome");
+    }
+    for (const x of Object.values(CARACTERISTICAS)) c(x, "nome", "texto");
+  }
+  var T2 = TRADUCOES[idioma];
+  if (T2) {
+    for (const [tabela, l2] of [[CARDS, T2.cartas], [PASSIVES, T2.passivas]]) for (const id in l2) if (tabela[id]) {
+      tabela[id].name = l2[id][0];
+      if (tabela[id].text) tabela[id].text = l2[id][1] || tabela[id].text;
+    }
+    textosDosDados((o4, k) => {
+      o4[k] = t(o4[k]);
+    });
+  }
+
   // src/data/config.js
   var PLAYER_HP = { base: 16, porRodada: 2 };
   var playerHp = (round) => PLAYER_HP.base + PLAYER_HP.porRodada * round;
@@ -2337,10 +6001,10 @@
   // src/engine/rng.js
   function rand(holder) {
     holder.rng = holder.rng + 1831565813 | 0;
-    let t = holder.rng;
-    t = Math.imul(t ^ t >>> 15, t | 1);
-    t ^= t + Math.imul(t ^ t >>> 7, t | 61);
-    return ((t ^ t >>> 14) >>> 0) / 4294967296;
+    let t2 = holder.rng;
+    t2 = Math.imul(t2 ^ t2 >>> 15, t2 | 1);
+    t2 ^= t2 + Math.imul(t2 ^ t2 >>> 7, t2 | 61);
+    return ((t2 ^ t2 >>> 14) >>> 0) / 4294967296;
   }
   var pick = (h, list) => list[Math.floor(rand(h) * list.length)];
   function shuffle(h, list) {
@@ -2352,11 +6016,48 @@
     return a;
   }
 
+  // src/data/keywords.js
+  var PALAVRAS = {
+    Investida: { texto: "Pode atacar no turno em que entra." },
+    Esquivo: { texto: "Pode atacar o herói mesmo com criaturas inimigas em campo." },
+    Atropelar: { texto: "Ao atacar uma criatura, o dano que sobra atinge o herói inimigo." },
+    Tributo: { texto: "Para jogar, sacrifique essa quantidade de criaturas suas. Isso conta como morte." },
+    Oferenda: { texto: "Ativa quando a criatura é sacrificada, e você também compra 1 carta. Uma vez por turno, você pode sacrificar de graça uma criatura com Oferenda. Tributar também ativa." },
+    Veneno: { texto: "No fim do turno do oponente dela, a criatura sofre esse dano. Depois, o Veneno diminui 1. Vários venenos se somam." },
+    Fumaça: { texto: "Cada carga anula o próximo dano que seu herói receberia. Máximo de 3." },
+    Arremesso: { forma: "[Aa]rremess(?:os?|e)", texto: "Gasta 1 de durabilidade da sua arma e causa o ataque dela, sem levar dano de volta. Sem arma, causa 1." },
+    Capturar: { forma: "[Cc]aptur(?:ar|adas?|ou|e|a)", texto: "A criatura inimiga sai de campo sem morrer, e uma cópia dela, com a vida cheia, vai para a sua mão até o fim da luta, custando 1 a mais. Com a mão cheia, a cópia se perde." },
+    Calar: { forma: "Calar|Cale|calada", texto: "A criatura perde os efeitos escritos na carta até sair de campo. Ficam só o ataque e a vida." },
+    Inverter: { forma: "Inverter|[Ii]nvert[ae]", texto: "Troca o ataque pela vida. A vida nunca fica abaixo de 1. Bônus de equipamento e de campo ficam por cima." },
+    Maldição: { forma: "Maldição(?=:)", texto: "Equipamento que você prende a uma criatura inimiga. A mesma maldição não acumula: a nova toma o lugar da igual. Maldições diferentes somam." },
+    "Ao entrar": { cond: true, texto: "Ativa quando a criatura é jogada da mão. Não ativa se outra carta a invocar." },
+    "Ao morrer": { cond: true, texto: "Ativa quando a criatura morre, inclusive por tributo." },
+    "Em campo": { cond: true, texto: "Vale enquanto a criatura estiver viva na mesa." }
+  };
+  var NOMES = Object.keys(PALAVRAS);
+  var LIMITE = ["(?<![\\p{L}])(?:", ")(?![\\p{L}])"];
+  var buscaPalavras = (l2) => new RegExp(LIMITE[0] + NOMES.map((k) => {
+    const P = TRADUCOES[l2]?.palavras[k] ?? PALAVRAS[k], n = P.nome ?? k;
+    return `(${P.forma ?? (PALAVRAS[k].cond ? n + "(?=:)" : n)})`;
+  }).join("|") + LIMITE[1], "gu");
+  var TODAS2 = buscaPalavras(idioma);
+  if (TRADUCOES[idioma]) for (const k of NOMES) Object.assign(PALAVRAS[k], TRADUCOES[idioma].palavras[k]);
+  var nomePalavra = (k) => PALAVRAS[k]?.nome ?? k;
+  var trocaPalavras = (t2, f, busca = TODAS2) => t2.replace(busca, (m, ...g2) => f(m, NOMES[g2.findIndex((x, i) => i < NOMES.length && x !== void 0)]));
+  var palavrasDe = (t2, busca) => {
+    const s = /* @__PURE__ */ new Set();
+    trocaPalavras(t2, (m, k) => {
+      s.add(k);
+      return m;
+    }, busca);
+    return NOMES.filter((k) => s.has(k));
+  };
+
   // src/engine/battle/events.js
-  function emit(b2, t, data = {}, text2 = "") {
+  function emit(b2, t2, data = {}, text2 = "") {
     if (!b2.record) return;
     const { events, ...rest } = b2;
-    events.push({ t, ...data, text: text2, snap: structuredClone(rest) });
+    events.push({ t: t2, ...data, text: text2, snap: structuredClone(rest) });
   }
 
   // src/engine/battle/queries.js
@@ -2415,10 +6116,10 @@
     if (foeField && def(foeField).toll && side.cardsPlayed === 0) cost += def(foeField).toll;
     return Math.max(0, cost);
   }
-  var LIMITE = { captura2: 2, captura4: 4 };
+  var LIMITE2 = { captura2: 2, captura4: 4 };
   function validTargets(b2, s, spec, d) {
     const mine = b2.sides[s].board.map((c) => c.uid), foes = b2.sides[other(s)].board.map((c) => c.uid);
-    if (LIMITE[spec]) return b2.sides[other(s)].board.filter((c) => c.hp > 0 && c.hp <= LIMITE[spec]).map((c) => c.uid);
+    if (LIMITE2[spec]) return b2.sides[other(s)].board.filter((c) => c.hp > 0 && c.hp <= LIMITE2[spec]).map((c) => c.uid);
     if (spec === "envenenada") return b2.sides[other(s)].board.filter((c) => c.poison > 0).map((c) => c.uid);
     if (spec === "aliado") return [...mine, "hero:" + s];
     if (spec === "inimigo") return ["magia", "campo"].includes(d?.type) && spellProof(b2, other(s)) ? foes : [...foes, "hero:" + other(s)];
@@ -2426,26 +6127,26 @@
   }
   function whyNotPlay(b2, s, uid) {
     const side = b2.sides[s], card = side.hand.find((c) => c.uid === uid);
-    if (b2.phase !== "main" || b2.winner || b2.active !== s) return "Não é a sua vez.";
-    if (b2.escolha) return "Escolha uma carta primeiro.";
-    if (!card) return "A carta não está na mão.";
+    if (b2.phase !== "main" || b2.winner || b2.active !== s) return t("Não é a sua vez.");
+    if (b2.escolha) return t("Escolha uma carta primeiro.");
+    if (!card) return t("A carta não está na mão.");
     const d = def(card);
-    if (d.type === "arma" && side.weapon && def(side.weapon).forever) return "Javali não segura arma.";
-    if (getCost(b2, s, card) > side.mana) return "Mana insuficiente.";
+    if (d.type === "arma" && side.weapon && def(side.weapon).forever) return t("Javali não segura arma.");
+    if (getCost(b2, s, card) > side.mana) return t("Mana insuficiente.");
     if (d.type === "criatura") {
-      if (d.tribute && side.board.length < d.tribute) return `Precisa de ${d.tribute} criatura${d.tribute > 1 ? "s" : ""} sua${d.tribute > 1 ? "s" : ""} para o tributo.`;
-      if (!d.tribute && side.board.length >= SLOTS) return "Sua mesa está cheia.";
+      if (d.tribute && side.board.length < d.tribute) return t("Precisa de {0} {0|criatura sua|criaturas suas} para o tributo.", d.tribute);
+      if (!d.tribute && side.board.length >= SLOTS) return t("Sua mesa está cheia.");
     } else {
-      for (const spec of d.target || []) if (!validTargets(b2, s, spec, d).length) return LIMITE[spec] ? `Precisa de uma criatura inimiga com até ${LIMITE[spec]} de vida.` : spec === "envenenada" ? "Precisa de uma criatura inimiga com Veneno." : spec === "aliada" ? "Precisa de uma criatura sua em campo." : "Precisa de uma criatura inimiga em campo.";
-      if (d.needsSpace && side.board.length >= SLOTS) return "Sua mesa está cheia.";
-      if (d.needsSmoke && !side.smoke) return "Você não tem Fumaça.";
-      if (d.needsFoeCreature && !b2.sides[other(s)].board.length) return "Precisa de uma criatura inimiga em campo.";
-      if (d.needsFoeHand && !b2.sides[other(s)].hand.length) return "O inimigo está sem cartas na mão.";
-      if (d.needsDeck && !side.deck.some((c) => c.id === d.needsDeck)) return `Não há ${def({ id: d.needsDeck }).name} no seu baralho.`;
-      if (d.needsScripts && !side.scripts) return "Você ainda não jogou um Script Pronto nesta luta.";
-      if (d.needsFallen && !side.fallenIds.length) return "Nenhuma criatura sua morreu ainda.";
-      if (d.needsCaught && !side.caught) return "Você ainda não capturou ninguém nesta luta.";
-      if (d.needsDead && !side.lastDead) return "Nenhuma criatura morreu ainda.";
+      for (const spec of d.target || []) if (!validTargets(b2, s, spec, d).length) return LIMITE2[spec] ? t("Precisa de uma criatura inimiga com até {0} de vida.", LIMITE2[spec]) : spec === "envenenada" ? t("Precisa de uma criatura inimiga com Veneno.") : spec === "aliada" ? t("Precisa de uma criatura sua em campo.") : t("Precisa de uma criatura inimiga em campo.");
+      if (d.needsSpace && side.board.length >= SLOTS) return t("Sua mesa está cheia.");
+      if (d.needsSmoke && !side.smoke) return t("Você não tem Fumaça.");
+      if (d.needsFoeCreature && !b2.sides[other(s)].board.length) return t("Precisa de uma criatura inimiga em campo.");
+      if (d.needsFoeHand && !b2.sides[other(s)].hand.length) return t("O inimigo está sem cartas na mão.");
+      if (d.needsDeck && !side.deck.some((c) => c.id === d.needsDeck)) return t("Não há {0} no seu baralho.", def({ id: d.needsDeck }).name);
+      if (d.needsScripts && !side.scripts) return t("Você ainda não jogou um Script Pronto nesta luta.");
+      if (d.needsFallen && !side.fallenIds.length) return t("Nenhuma criatura sua morreu ainda.");
+      if (d.needsCaught && !side.caught) return t("Você ainda não capturou ninguém nesta luta.");
+      if (d.needsDead && !side.lastDead) return t("Nenhuma criatura morreu ainda.");
     }
     return "";
   }
@@ -2464,10 +6165,10 @@
   }
   function whyNotPower(b2) {
     const p2 = b2.sides.player, pw = poderDe(b2.cls, b2.poder);
-    if (b2.active !== "player" || b2.winner || b2.phase !== "main") return "Não é a sua vez.";
-    if (b2.escolha) return "Escolha uma carta primeiro.";
-    if (p2.power.progress < pw.req) return `Falta cumprir o requisito: ${p2.power.progress}/${pw.req}.`;
-    if (p2.power.cooldown > 0) return `Em recarga: ${p2.power.cooldown} turno(s).`;
+    if (b2.active !== "player" || b2.winner || b2.phase !== "main") return t("Não é a sua vez.");
+    if (b2.escolha) return t("Escolha uma carta primeiro.");
+    if (p2.power.progress < pw.req) return t("Falta cumprir o requisito: {0}/{1}.", p2.power.progress, pw.req);
+    if (p2.power.cooldown > 0) return t("Em recarga: {0} {0|turno|turnos}.", p2.power.cooldown);
     return pw.whyNot?.(ctx(b2, "player")) || "";
   }
 
@@ -2497,7 +6198,7 @@
     for (const x of ["player", "enemy"]) for (const c of b2.sides[x].board) c.used = false;
     weaponTurnStart(side);
     if (side.power?.cooldown > 0) side.power.cooldown--;
-    emit(b2, "turn", { side: s }, s === "player" ? `Seu turno ${side.turns}` : `Turno de ${side.name}`);
+    emit(b2, "turn", { side: s }, s === "player" ? t("Seu turno {0}", side.turns) : t("Turno de {0}", side.name));
     if (side.charge) {
       const n = side.charge;
       side.charge = 0;
@@ -2558,16 +6259,16 @@
     const side = b2.sides[s], card = side.hand.find((c) => c.uid === uid), d = def(card);
     const isCreature = d.type === "criatura";
     let menos = 0;
-    if (new Set(tributes).size !== (d.tribute || 0) || tributes.some((t) => !side.board.some((c) => c.uid === t))) throw new Error("Tributo inválido.");
+    if (new Set(tributes).size !== (d.tribute || 0) || tributes.some((t2) => !side.board.some((c) => c.uid === t2))) throw new Error(t("Tributo inválido."));
     (d.target || []).forEach((spec, i) => {
       const valid = validTargets(b2, s, spec, d);
       if (isCreature && !valid.length) return;
-      if (!valid.includes(targets[i])) throw new Error("Alvo inválido.");
+      if (!valid.includes(targets[i])) throw new Error(t("Alvo inválido."));
     });
     if (isCreature) {
       const open = openSlots(b2, s, tributes);
       slot ??= s === "player" && tributes.length ? find(b2, tributes[0]).slot : autoSlot(b2, s, open);
-      if (!open.includes(slot)) throw new Error("Essa coluna está ocupada.");
+      if (!open.includes(slot)) throw new Error(t("Essa coluna está ocupada."));
     }
     side.mana -= getCost(b2, s, card);
     const cupons = side.passives.filter((id) => couponFor(side, id, d));
@@ -2591,13 +6292,13 @@
     if (side.spellNull && (d.type === "magia" || d.type === "campo")) {
       side.spellNull--;
       side.discard.push(card);
-      emit(b2, "banner", { text2: "Magia anulada!", side: other(s) }, `${d.name} foi anulada.`);
+      emit(b2, "banner", { text2: t("Magia anulada!"), side: other(s) }, t("{0} foi anulada.", d.name));
       return afterCard(b2, s);
     }
     if (isCreature) {
       if (d.tribute) {
         side.reserved = slot;
-        for (const t of tributes) find(b2, t).doomed = find(b2, t).sacrificed = true;
+        for (const t2 of tributes) find(b2, t2).doomed = find(b2, t2).sacrificed = true;
         resolveDeaths(b2);
         side.reserved = null;
         for (const x of [...side.board]) def(x).onTribute?.(ctx(b2, s, { self: x.uid }));
@@ -2622,7 +6323,7 @@
       emit(b2, "summon", { uid });
       joined(b2, s, c);
       if (card.gift) attach(b2, s, c, card.gift);
-      if (c.mute) emit(b2, "mute", { target: uid }, `${d.name} entrou calada.`);
+      if (c.mute) emit(b2, "mute", { target: uid }, t("{0} entrou calada.", d.name));
       def(c).onEnter?.(ctx(b2, s, { self: uid, targets }));
       for (const id of b2.sides[other(s)].passives) PASSIVES[id].onFoeCreature?.(ctx(b2, other(s)), c, side.creaturesPlayed === 1);
       if (find(b2, uid)) for (const id of side.passives) PASSIVES[id].onCreatureIn?.(ctx(b2, s), c);
@@ -2647,7 +6348,7 @@
         } else side.copyNext = false;
         resolveDeaths(b2);
         if (!b2.winner) {
-          emit(b2, "copy", { side: s, id: card.id, targets }, `${d.name} fez efeito de novo.`);
+          emit(b2, "copy", { side: s, id: card.id, targets }, t("{0} fez efeito de novo.", d.name));
           d.play(ctx(b2, s, { targets, spell: true, menos, card: uid }));
         }
       }
@@ -2663,7 +6364,7 @@
     resolveDeaths(b2);
     if (b2.cut) return cutTurn(b2);
     if (b2.winner || !limite2 || n < limite2 || b2.active !== s) return;
-    emit(b2, "skip", {}, `${foe.name} pulou o resto do turno.`);
+    emit(b2, "skip", {}, t("{0} pulou o resto do turno.", foe.name));
     endTurn(b2);
   }
   function cutTurn(b2) {
@@ -2680,8 +6381,8 @@
   }
   function attack(b2, uid, target) {
     const c = find(b2, uid);
-    if (!c || !canAttack(b2, c)) throw new Error("Esta criatura não pode atacar agora.");
-    if (!attackTargets(b2, c).includes(target)) throw new Error("Alvo inválido.");
+    if (!c || !canAttack(b2, c)) throw new Error(t("Esta criatura não pode atacar agora."));
+    if (!attackTargets(b2, c).includes(target)) throw new Error(t("Alvo inválido."));
     c.attacks--;
     const side = b2.sides[c.owner], resort = side.field && def(side.field).resort && !c.home;
     if (resort) side.reserved = c.slot;
@@ -2712,33 +6413,33 @@
   }
   function strike(b2, c, target) {
     const uid = c.uid, a = getAtk(b2, c), foe = other(c.owner);
-    emit(b2, "attack", { uid, target }, `${def(c).name} atacou ${typeof target === "string" ? foe === "player" ? "você" : b2.sides[foe].name : def(find(b2, target)).name}.`);
+    emit(b2, "attack", { uid, target }, target === "hero:player" ? t("{0} atacou você.", def(c).name) : t("{0} atacou {1}.", def(c).name, typeof target === "string" ? b2.sides[foe].name : def(find(b2, target)).name));
     const feriu = (n) => {
       heroHit(b2, c.owner, n);
       if (n > 0) def(c).onHeroHit?.(ctx(b2, c.owner, { self: uid }));
     };
     if (typeof target === "string") feriu(damageHero(b2, foe, a - guard(b2, foe)));
     else {
-      const t = find(b2, target), back = soak(b2, c, combatDamage(c, getAtk(b2, t))), dado = soak(b2, t, combatDamage(t, a)), excess = Math.floor((dado - t.hp) / combatDamage(t, 1));
-      t.hp -= dado;
+      const t2 = find(b2, target), back = soak(b2, c, combatDamage(c, getAtk(b2, t2))), dado = soak(b2, t2, combatDamage(t2, a)), excess = Math.floor((dado - t2.hp) / combatDamage(t2, 1));
+      t2.hp -= dado;
       c.hp -= back;
-      if (dado > 0) t.hurt = true;
+      if (dado > 0) t2.hurt = true;
       if (back > 0) c.hurt = true;
       const hits = dado ? [{ target, n: dado }] : [];
       if (back) hits.push({ target: uid, n: back });
       if (hits.length) emit(b2, "damage", { hits });
-      revenge(b2, c, t);
-      revenge(b2, t, c);
-      if (t.hp <= 0) def(c).onKill?.(ctx(b2, c.owner, { self: uid }));
-      if (c.hp <= 0) def(t).onKill?.(ctx(b2, t.owner, { self: target }));
+      revenge(b2, c, t2);
+      revenge(b2, t2, c);
+      if (t2.hp <= 0) def(c).onKill?.(ctx(b2, c.owner, { self: uid }));
+      if (c.hp <= 0) def(t2).onKill?.(ctx(b2, t2.owner, { self: target }));
       if (excess > 0 && hasKw(b2, c, "Atropelar")) feriu(damageHero(b2, foe, excess));
     }
     if (c.hp > 0) def(c).onAttack?.(ctx(b2, c.owner, { self: uid }));
     c.attacked = true;
     for (const q of [...c.equips]) def(q).onWearerAttack?.(ctx(b2, q.by, { self: uid }));
     if (typeof target === "number") {
-      const t = find(b2, target);
-      if (t) def(t).onAttacked?.(ctx(b2, t.owner, { self: target }), uid);
+      const t2 = find(b2, target);
+      if (t2) def(t2).onAttacked?.(ctx(b2, t2.owner, { self: target }), uid);
     }
     foeAttacked(b2, c.owner, uid, target);
     resolveDeaths(b2);
@@ -2748,21 +6449,21 @@
     if (why) throw new Error(why);
     const pw = poderDe(b2.cls, b2.poder);
     b2.sides.player.power.cooldown = pw.cooldown;
-    emit(b2, "power", { side: "player" }, `Você: ${pw.name}.`);
+    emit(b2, "power", { side: "player" }, t("Você: {0}.", pw.name));
     pw.use(ctx(b2, "player"));
     resolveDeaths(b2);
     cutTurn(b2);
   }
   function choose(b2, uid = null) {
     const e2 = b2.escolha, side = b2.sides[b2.active];
-    if (!e2) throw new Error("Não há nada para escolher.");
+    if (!e2) throw new Error(t("Não há nada para escolher."));
     const card = uid === null ? null : e2.cartas.find((c) => c.uid === uid);
-    if (uid !== null && (!card || def(card).type !== "criatura")) throw new Error("Escolha uma criatura.");
+    if (uid !== null && (!card || def(card).type !== "criatura")) throw new Error(t("Escolha uma criatura."));
     b2.escolha = null;
     side.deck.push(...e2.cartas.filter((c) => c !== card));
     if (card) {
       side.hand.push(card);
-      emit(b2, "draw", { side: b2.active, uid: card.uid, de: "escolha" }, `${def(card).name} foi contratado.`);
+      emit(b2, "draw", { side: b2.active, uid: card.uid, de: "escolha" }, t("{0} foi contratado.", def(card).name));
     }
   }
   function act(b2, a) {
@@ -2808,10 +6509,10 @@
     if (w.garantia && side.hand.length < HAND_LIMIT) {
       side.weapon = null;
       side.hand.push({ uid: w.uid, id: w.id });
-      emit(b2, "draw", { side: s, uid: w.uid, de: "arma" }, `${name} voltou para a mão: estava na garantia.`);
+      emit(b2, "draw", { side: s, uid: w.uid, de: "arma" }, t("{0} voltou para a mão: estava na garantia.", name));
     }
     dropWeapon(b2, s);
-    emit(b2, "weapon", { side: s }, `${name} quebrou.`);
+    emit(b2, "weapon", { side: s }, t("{0} quebrou.", name));
     def(w).onBroken?.(ctx(b2, s));
     for (const p2 of b2.sides[s].passives) PASSIVES[p2].onBreak?.(ctx(b2, s));
     for (const c of [...b2.sides[s].board]) if (c.hp > 0 && !c.doomed) def(c).onBreak?.(ctx(b2, s, { self: c.uid }));
@@ -2833,14 +6534,14 @@
     dropWeapon(b2, s);
     side.weapon = { uid, id, atk: d.atk, dur: d.dur, kw: [], attacks: side.heroAttacks };
     for (const p2 of side.passives) PASSIVES[p2].onEquip?.(side.weapon, d, ctx(b2, s));
-    emit(b2, "weapon", { side: s, equipou: id }, `${side.name}: arma equipada, ${d.name} ${side.weapon.atk}/${side.weapon.dur}.`);
+    emit(b2, "weapon", { side: s, equipou: id }, t("{0}: arma equipada, {1} {2}/{3}.", side.name, d.name, side.weapon.atk, side.weapon.dur));
   }
   function stealWeapon(b2, s) {
     const dono2 = b2.sides[other(s)], w = dono2.weapon;
     if (!w) return null;
     dono2.weapon = null;
     dono2.weaponTemp = 0;
-    emit(b2, "steal", { what: "arma", id: w.id }, `${b2.sides[s].name} roubou ${def(w).name}.`);
+    emit(b2, "steal", { what: "arma", id: w.id }, t("{0} roubou {1}.", b2.sides[s].name, def(w).name));
     return w;
   }
   function growTusks(b2, s) {
@@ -2864,17 +6565,17 @@
     side.weaponTemp += temp;
     if (kw && !w.kw.includes(kw)) w.kw.push(kw);
     countForPower(b2, s, "melhoria");
-    const mais = atk + temp + (def(w).reforma || 0), parts = [mais && `+${mais} de ataque`, dur && `+${dur} de durabilidade`, kw].filter(Boolean);
-    emit(b2, "weapon", { side: s, melhorou: true }, `${def(w).name} melhorou: ${parts.join(", ")}.`);
+    const mais = atk + temp + (def(w).reforma || 0), parts = [mais && t("+{0} de ataque", mais), dur && t("+{0} de durabilidade", dur), kw && nomePalavra(kw)].filter(Boolean);
+    emit(b2, "weapon", { side: s, melhorou: true }, t("{0} melhorou: {1}.", def(w).name, parts.join(", ")));
   }
   function heroAttack(b2, target) {
     const s = b2.active, side = b2.sides[s], foe = other(s), w = side.weapon;
-    if (!canHeroAttack(b2, s)) throw new Error(w ? "Seu herói já atacou neste turno." : "Você não tem uma arma.");
-    if (!heroAttackTargets(b2, s).includes(target)) throw new Error("Alvo inválido.");
+    if (!canHeroAttack(b2, s)) throw new Error(w ? t("Seu herói já atacou neste turno.") : t("Você não tem uma arma."));
+    if (!heroAttackTargets(b2, s).includes(target)) throw new Error(t("Alvo inválido."));
     const a = getWeaponAtk(b2, s) + (find(b2, target)?.poison ? def(w).vsPoison || 0 : 0), name = def(w).name;
     side.heroAttacks--;
     w.attacks--;
-    emit(b2, "attack", { uid: "hero:" + s, target }, `${side.name}: ataque com ${name} em ${typeof target === "string" ? b2.sides[foe].name : def(find(b2, target)).name}.`);
+    emit(b2, "attack", { uid: "hero:" + s, target }, t("{0}: ataque com {1} em {2}.", side.name, name, typeof target === "string" ? b2.sides[foe].name : def(find(b2, target)).name));
     if (typeof target === "string") damageHero(b2, foe, a);
     else {
       const calmo = !def(w).reach && !side.once.calmo && side.passives.some((p2) => PASSIVES[p2].calmAttack);
@@ -2884,9 +6585,9 @@
       } else if (!def(w).reach && getAtk(b2, find(b2, target)) > 0) {
         for (const p2 of side.passives) if (PASSIVES[p2].softAttack) ativa(b2, s, p2);
       }
-      const t = find(b2, target), back = calmo || def(w).reach ? 0 : Math.max(0, getAtk(b2, t) - side.passives.reduce((n, p2) => n + (PASSIVES[p2].softAttack || 0), 0)), dado = soak(b2, t, a), excess = dado - t.hp;
-      t.hp -= dado;
-      if (dado > 0) t.hurt = true;
+      const t2 = find(b2, target), back = calmo || def(w).reach ? 0 : Math.max(0, getAtk(b2, t2) - side.passives.reduce((n, p2) => n + (PASSIVES[p2].softAttack || 0), 0)), dado = soak(b2, t2, a), excess = dado - t2.hp;
+      t2.hp -= dado;
+      if (dado > 0) t2.hurt = true;
       if (dado) emit(b2, "damage", { hits: [{ target, n: dado }] });
       damageHero(b2, s, back);
       if (excess > 0 && weaponKw(w, "Atropelar")) damageHero(b2, foe, excess);
@@ -2897,7 +6598,7 @@
     foeAttacked(b2, s, "hero:" + s, target);
     if (def(w).growth) {
       w.atk += def(w).growth;
-      emit(b2, "weapon", { side: s }, `${name}: +${def(w).growth} de ataque.`);
+      emit(b2, "weapon", { side: s }, t("{0}: +{1} de ataque.", name, def(w).growth));
     }
     if (side.weapon === w) wear(b2, s);
     resolveDeaths(b2);
@@ -2905,7 +6606,7 @@
   }
   function offer(b2, uid) {
     const c = find(b2, uid);
-    if (!c || !canOffer(b2, c)) throw new Error(c && def(c).offer ? "Você só pode fazer uma Oferenda por turno." : "Esta criatura não tem Oferenda.");
+    if (!c || !canOffer(b2, c)) throw new Error(c && def(c).offer ? t("Você só pode fazer uma Oferenda por turno.") : t("Esta criatura não tem Oferenda."));
     b2.sides[c.owner].offered = true;
     c.doomed = c.sacrificed = true;
     resolveDeaths(b2);
@@ -2915,10 +6616,10 @@
     const side = b2.sides[s], real = Math.min(n, MAX_SMOKE - side.smoke);
     if (real <= 0) return;
     side.smoke += real;
-    emit(b2, "smoke", { side: s, n: real }, `${side.name}: +${real} de Fumaça (${side.smoke}/${MAX_SMOKE}).`);
+    emit(b2, "smoke", { side: s, n: real }, t("{0}: +{1} de Fumaça ({2}/{3}).", side.name, real, side.smoke, MAX_SMOKE));
     for (const c of [...side.board]) if (c.hp > 0 && !c.doomed) def(c).onSmoke?.(ctx(b2, s, { self: c.uid }));
   }
-  function spendSmoke(b2, s, n, text2 = `${b2.sides[s].name}: ${n} de Fumaça usada.`, anulou = false) {
+  function spendSmoke(b2, s, n, text2 = t("{0}: {1} de Fumaça usada.", b2.sides[s].name, n), anulou = false) {
     const side = b2.sides[s], real = Math.min(n, side.smoke);
     if (real <= 0) return 0;
     side.smoke -= real;
@@ -2926,7 +6627,7 @@
     return real;
   }
   function smokeBlocks(b2, s) {
-    if (!spendSmoke(b2, s, 1, `${b2.sides[s].name}: a Fumaça anulou o dano.`, true)) return false;
+    if (!spendSmoke(b2, s, 1, t("{0}: a Fumaça anulou o dano.", b2.sides[s].name), true)) return false;
     for (const p2 of b2.sides[s].passives) PASSIVES[p2].onSmokeBlock?.(ctx(b2, s));
     return true;
   }
@@ -2947,7 +6648,7 @@
       const w = b2.sides[s].weapon;
       if (w) {
         w.garantia = true;
-        emit(b2, "weapon", { side: s }, `${def(w).name} está na garantia.`);
+        emit(b2, "weapon", { side: s }, t("{0} está na garantia.", def(w).name));
       }
     },
     charge: (n) => {
@@ -2967,7 +6668,7 @@
       const w = b2.sides[s].weapon;
       if (!w) return;
       [w.atk, w.dur] = [w.dur, Math.max(1, w.atk)];
-      emit(b2, "weapon", { side: s }, `${def(w).name} trocou: ${w.atk}/${w.dur}.`);
+      emit(b2, "weapon", { side: s }, t("{0} trocou: {1}/{2}.", def(w).name, w.atk, w.dur));
     }
   });
 
@@ -2984,7 +6685,7 @@
       if (b2.winner) break;
       const dead = [b2.active, other(b2.active)].flatMap((s) => b2.sides[s].board.filter((c) => c.hp <= 0 || c.doomed));
       if (!dead.length) break;
-      emit(b2, "death", { uids: dead.map((c) => c.uid) }, dead.map((c) => def(c).name).join(", ") + (dead.length > 1 ? " morreram." : " morreu."));
+      emit(b2, "death", { uids: dead.map((c) => c.uid) }, t(dead.length > 1 ? "{0} morreram." : "{0} morreu.", dead.map((c) => def(c).name).join(", ")));
       for (const s of ["player", "enemy"]) b2.sides[s].board = b2.sides[s].board.filter((c) => !dead.includes(c));
       syncHorda(b2);
       const equips = new Map(dead.map((c) => [c, c.equips]));
@@ -3031,7 +6732,7 @@
     if (p2.hp <= 0 && life && !p2.once.secondLife) {
       p2.once.secondLife = true;
       p2.hp = life;
-      emit(b2, "banner", { text2: "Segunda chance!", side: "player" }, `Você: voltou com ${life} de vida.`);
+      emit(b2, "banner", { text2: t("Segunda chance!"), side: "player" }, t("Você: voltou com {0} de vida.", life));
       ativa(b2, "player", p2.passives.find((id) => PASSIVES[id].secondLife));
     }
     const kit = p2.passives.map((id) => PASSIVES[id].rescue).find(Boolean);
@@ -3056,7 +6757,7 @@
   function rise(b2) {
     const e2 = b2.sides.enemy, vida = e2.passives.map((id) => PASSIVES[id].rise).find(Boolean);
     if (!vida || e2.once.rise) return false;
-    emit(b2, "fall", {}, `${e2.name} caiu.`);
+    emit(b2, "fall", {}, t("{0} caiu.", e2.name));
     sweepBoards(b2);
     growTusks(b2, "enemy");
     e2.once.rise = true;
@@ -3064,7 +6765,7 @@
     e2.hp = e2.maxHp = vida;
     e2.heroStone = 0;
     if (b2.active === "player") b2.cut = true;
-    emit(b2, "rise", {}, `${e2.name} se levantou como um javali, com ${vida} de vida.`);
+    emit(b2, "rise", {}, t("{0} se levantou como um javali, com {1} de vida.", e2.name, vida));
     const p2 = b2.sides.player;
     for (let i = Math.min(2, p2.deck.length); i > 0; i--) draw(b2, "player");
     return true;
@@ -3117,7 +6818,7 @@
     const foe = b2.sides[other(s)];
     if (foe.mines) {
       foe.mines--;
-      emit(b2, "mine", { target: c.uid }, `${def(c).name} pisou na mina.`);
+      emit(b2, "mine", { target: c.uid }, t("{0} pisou na mina.", def(c).name));
       damageMany(b2, [c.uid], 3);
     }
     for (const x of [...b2.sides[s].board]) if (x !== c) def(x).onAllyIn?.(ctx(b2, s, { self: x.uid }), c);
@@ -3132,7 +6833,7 @@
     if (!isToken(c)) b2.sides[c.owner].discard.push({ uid: c.uid, id: c.id });
     syncHorda(b2);
     side.caught = c.id;
-    emit(b2, "capture", { uid, side: s }, `${side.name} capturou ${def(c).name}.`);
+    emit(b2, "capture", { uid, side: s }, t("{0} capturou {1}.", side.name, def(c).name));
     if (side.hand.length < HAND_LIMIT) give(b2, s, c.id, true);
     for (const x of [...side.board]) if (x.hp > 0 && !x.doomed) def(x).onCapture?.(ctx(b2, s, { self: x.uid }), c);
   }
@@ -3146,7 +6847,7 @@
     const c = find(b2, uid);
     if (!c || c.hp <= 0 || n <= 0) return;
     c.poison = (c.poison || 0) + n;
-    emit(b2, "poison", { target: uid, n }, `${def(c).name}: +${n} de Veneno (${c.poison}).`);
+    emit(b2, "poison", { target: uid, n }, t("{0}: +{1} de Veneno ({2}).", def(c).name, n, c.poison));
   }
   function tickPoison(b2, s) {
     for (const c of [...b2.sides[s].board]) if (c.poison && c.hp > 0 && !c.doomed && !b2.winner) {
@@ -3181,14 +6882,14 @@
   function hitBarrel(b2, s, n) {
     const side = b2.sides[s];
     side.barrel = Math.max(0, side.barrel - n);
-    emit(b2, "barrel", { side: s, n }, `Barril de ${side.name}: -${n}.`);
+    emit(b2, "barrel", { side: s, n }, t("Barril de {0}: -{1}.", side.name, n));
     if (side.barrel) return;
     barrelBroken(b2, s);
     if (rand(b2) < 0.5) {
-      emit(b2, "found", {}, `${side.name} foi achada!`);
+      emit(b2, "found", {}, t("{0} foi achada!", side.name));
       damageHero(b2, s, 4);
     } else {
-      emit(b2, "alarm", {}, "Soou o alarme!");
+      emit(b2, "alarm", {}, t("Soou o alarme!"));
       summon(b2, s, "guarda_plantao");
     }
   }
@@ -3198,12 +6899,12 @@
   function damageHero(b2, s, n) {
     if (n <= 0) return 0;
     if (b2.sides[s].immune) {
-      emit(b2, "immune", { side: s }, `${b2.sides[s].name}: o dano não teve efeito.`);
+      emit(b2, "immune", { side: s }, t("{0}: o dano não teve efeito.", b2.sides[s].name));
       return 0;
     }
     if (b2.sides[s].shield) {
       b2.sides[s].shield--;
-      emit(b2, "block", { target: "hero:" + s }, `${b2.sides[s].name}: o escudo anulou o dano.`);
+      emit(b2, "block", { target: "hero:" + s }, t("{0}: o escudo anulou o dano.", b2.sides[s].name));
       return 0;
     }
     if (b2.sides[s].barrel) {
@@ -3222,7 +6923,7 @@
   function soak(b2, c, n) {
     if (n <= 0 || !c.block) return n;
     c.block = false;
-    emit(b2, "block", { target: c.uid }, `${def(c).name} bloqueou o dano.`);
+    emit(b2, "block", { target: c.uid }, t("{0} bloqueou o dano.", def(c).name));
     return 0;
   }
   function damageMany(b2, uids2, total) {
@@ -3242,14 +6943,14 @@
     const side = b2.sides[s], real = Math.min(n, side.maxHp - side.hp);
     if (real > 0) {
       side.hp += real;
-      emit(b2, "heal", { target: "hero:" + s, n: real }, `${side.name}: +${real} de vida.`);
+      emit(b2, "heal", { target: "hero:" + s, n: real }, t("{0}: +{1} de vida.", side.name, real));
     }
   }
   function healCreature(b2, uid, n) {
     const c = find(b2, uid), real = c && c.hp > 0 && !c.doomed ? Math.min(n, c.maxHp - c.hp) : 0;
     if (real > 0) {
       c.hp += real;
-      emit(b2, "heal", { target: uid, n: real }, `${def(c).name}: +${real} de vida.`);
+      emit(b2, "heal", { target: uid, n: real }, t("{0}: +{1} de vida.", def(c).name, real));
     }
   }
   function draw(b2, s, n = 1) {
@@ -3262,10 +6963,10 @@
       }
       if (side.hand.length < HAND_LIMIT) {
         side.hand.push(card);
-        emit(b2, "draw", { side: s, uid: card.uid, de: card.id === "quebragalho" ? "gerada" : "baralho" }, card.id === "quebragalho" ? `${side.name}: baralho vazio, Quebra-Galho ${side.fatigue}/${FATIGUE_LIMIT}.` : "");
+        emit(b2, "draw", { side: s, uid: card.uid, de: card.id === "quebragalho" ? "gerada" : "baralho" }, card.id === "quebragalho" ? t("{0}: baralho vazio, Quebra-Galho {1}/{2}.", side.name, side.fatigue, FATIGUE_LIMIT) : "");
       } else {
         if (!def(card).token) side.discard.push(card);
-        emit(b2, "burn", { side: s, id: card.id }, s === "player" ? `Mão cheia: ${def(card).name} foi para o descarte.` : `${side.name}: mão cheia, uma carta foi para o descarte.`);
+        emit(b2, "burn", { side: s, id: card.id }, s === "player" ? t("Mão cheia: {0} foi para o descarte.", def(card).name) : t("{0}: mão cheia, uma carta foi para o descarte.", side.name));
       }
       if (side.fatigue >= FATIGUE_LIMIT) finish(b2, other(s), "deck");
     }
@@ -3279,7 +6980,7 @@
     const c = newCreature(card, s);
     if (nova) c.token = true;
     enter(b2, s, c, open.includes(near) ? near : autoSlot(b2, s, open));
-    emit(b2, "summon", { uid: card.uid }, `${def(card).name} entrou em campo (${side.name}).`);
+    emit(b2, "summon", { uid: card.uid }, t("{0} entrou em campo ({1}).", def(card).name, side.name));
     joined(b2, s, c);
     trap(b2, s, c);
     return true;
@@ -3291,7 +6992,7 @@
     c.atk = c.hp = c.maxHp = n;
     c.token = true;
     enter(b2, s, c, autoSlot(b2, s, open));
-    emit(b2, "summon", { uid: c.uid }, `${b2.sides[s].name} copiou ${def(src).name}.`);
+    emit(b2, "summon", { uid: c.uid }, t("{0} copiou {1}.", b2.sides[s].name, def(src).name));
     joined(b2, s, c);
     trap(b2, s, c);
   }
@@ -3314,7 +7015,7 @@
       x.sono = !x.stone || x.sono ? sono : "";
       x.stone = Math.max(x.stone || 0, n);
     }
-    emit(b2, "petrify", { target: who, sono }, `${hero ? x.name : def(x).name} ${{ sono: "dormiu", distraido: "se distraiu" }[sono] || "virou pedra"}.`);
+    emit(b2, "petrify", { target: who, sono }, t(sono === "sono" ? "{0} dormiu." : sono ? "{0} se distraiu." : "{0} virou pedra.", hero ? x.name : def(x).name));
   }
   function cross(b2, c, to, slot) {
     const from = b2.sides[c.owner];
@@ -3329,7 +7030,7 @@
     const c = find(b2, uid), to = c && other(c.owner), open = c && openSlots(b2, to);
     if (!c) return;
     if (!open.length) {
-      emit(b2, "banner", { text2: `${def(c).name} fugiu!` });
+      emit(b2, "banner", { text2: t("{0} fugiu!", def(c).name) });
       return bounce(b2, uid);
     }
     c.home = c.owner;
@@ -3338,7 +7039,7 @@
     c.sick = false;
     c.attacks = 1;
     c.stone = 0;
-    emit(b2, "cross", { uid, lured: true }, `${def(c).name} mudou de lado.`);
+    emit(b2, "cross", { uid, lured: true }, t("{0} mudou de lado.", def(c).name));
   }
   var levaParaMao = (b2, s, c) => {
     const side = b2.sides[s];
@@ -3353,7 +7054,7 @@
     dono2.board = dono2.board.filter((x) => x !== c);
     syncHorda(b2);
     levaParaMao(b2, s, c);
-    emit(b2, "steal", { what: "criatura", id: c.id, target: uid }, `${b2.sides[s].name} roubou ${def(c).name}.`);
+    emit(b2, "steal", { what: "criatura", id: c.id, target: uid }, t("{0} roubou {1}.", b2.sides[s].name, def(c).name));
     return true;
   }
   function stealCard(b2, s) {
@@ -3362,7 +7063,7 @@
     const c = pick(b2, dono2.hand);
     dono2.hand = dono2.hand.filter((x) => x !== c);
     side.hand.push(c);
-    emit(b2, "steal", { what: "carta", id: c.id, uid: c.uid }, `${side.name} roubou ${def(c).name} da mão.`);
+    emit(b2, "steal", { what: "carta", id: c.id, uid: c.uid }, t("{0} roubou {1} da mão.", side.name, def(c).name));
     return true;
   }
   function steal(b2, s) {
@@ -3389,7 +7090,7 @@
     cross(b2, c, c.home, open.includes(c.homeSlot) ? c.homeSlot : open[0]);
     c.home = null;
     c.attacks = 0;
-    emit(b2, "cross", { uid }, `${def(c).name} voltou.`);
+    emit(b2, "cross", { uid }, t("{0} voltou.", def(c).name));
   }
   function bounce(b2, uid) {
     const c = find(b2, uid);
@@ -3400,7 +7101,7 @@
     syncHorda(b2);
     const para = isToken(c) ? "some" : side.hand.length < HAND_LIMIT ? "mao" : "descarte";
     if (para !== "some") (para === "mao" ? side.hand : side.discard).push({ uid: c.uid, id: c.id, ...c.cap && { cap: true } });
-    emit(b2, "bounce", { uid, para, side: side.id }, `${def(c).name} saiu de campo.`);
+    emit(b2, "bounce", { uid, para, side: side.id }, t("{0} saiu de campo.", def(c).name));
   }
   function stress(b2, s, n) {
     const side = b2.sides[s], max = side.passives.map((id) => PASSIVES[id].stressMax).find(Boolean);
@@ -3429,20 +7130,20 @@
     if (!isToken(c)) b2.sides[c.home || c.owner].discard.push({ uid: c.uid, id: c.id });
     const n = newCreature({ uid: b2.nextUid++, id }, c.owner);
     enter(b2, c.owner, n, c.slot);
-    emit(b2, "summon", { uid: n.uid }, `${def(c).name} virou ${def(n).name}.`);
+    emit(b2, "summon", { uid: n.uid }, t("{0} virou {1}.", def(c).name, def(n).name));
   }
   var FEITICOS = Object.keys(CARDS).filter((id) => ["magia", "campo"].includes(CARDS[id].type) && !CARDS[id].token);
   function castRandom(b2, s, lista = FEITICOS) {
     if (b2.winner) return;
     const foes = b2.sides[other(s)].board.filter((c) => c.hp > 0).map((c) => c.uid), mine = b2.sides[s].board.filter((c) => c.hp > 0).map((c) => c.uid);
-    const alvos = { inimigo: ["hero:" + other(s), ...foes], criatura: foes, inimiga: foes, aliada: mine, aliado: ["hero:" + s, ...mine], ...Object.fromEntries(["captura2", "captura4", "envenenada"].map((t) => [t, validTargets(b2, s, t)])) };
+    const alvos = { inimigo: ["hero:" + other(s), ...foes], criatura: foes, inimiga: foes, aliada: mine, aliado: ["hero:" + s, ...mine], ...Object.fromEntries(["captura2", "captura4", "envenenada"].map((t2) => [t2, validTargets(b2, s, t2)])) };
     const pode = lista.filter((id2) => {
       const d = CARDS[id2];
-      return (d.target || []).every((t) => alvos[t].length) && !(d.needsSpace && !openSlots(b2, s).length) && !(d.needsSmoke && !b2.sides[s].smoke) && !(d.needsDead && !b2.sides[s].lastDead) && !(d.needsFoeCreature && !foes.length) && !(d.needsFoeHand && !b2.sides[other(s)].hand.length) && !(d.needsDeck && !b2.sides[s].deck.some((c) => c.id === d.needsDeck)) && !(d.needsScripts && !b2.sides[s].scripts) && !(d.needsFallen && !b2.sides[s].fallenIds.length) && !(d.needsCaught && !b2.sides[s].caught);
+      return (d.target || []).every((t2) => alvos[t2].length) && !(d.needsSpace && !openSlots(b2, s).length) && !(d.needsSmoke && !b2.sides[s].smoke) && !(d.needsDead && !b2.sides[s].lastDead) && !(d.needsFoeCreature && !foes.length) && !(d.needsFoeHand && !b2.sides[other(s)].hand.length) && !(d.needsDeck && !b2.sides[s].deck.some((c) => c.id === d.needsDeck)) && !(d.needsScripts && !b2.sides[s].scripts) && !(d.needsFallen && !b2.sides[s].fallenIds.length) && !(d.needsCaught && !b2.sides[s].caught);
     });
     if (!pode.length) return;
-    const id = pick(b2, pode), targets = (CARDS[id].target || []).map((t) => pick(b2, alvos[t]));
-    emit(b2, "cast", { side: s, id, targets }, `${b2.sides[s].name} lançou ${CARDS[id].name}.`);
+    const id = pick(b2, pode), targets = (CARDS[id].target || []).map((t2) => pick(b2, alvos[t2]));
+    emit(b2, "cast", { side: s, id, targets }, t("{0} lançou {1}.", b2.sides[s].name, CARDS[id].name));
     if (CARDS[id].type === "campo") {
       clearField(b2, s);
       b2.sides[s].field = { uid: b2.nextUid++, id, turns: CARDS[id].turns ?? null };
@@ -3456,11 +7157,11 @@
   function shoot(b2, s, n, dano = 1, { passiva = false } = {}) {
     for (let i = 0; i < n && !b2.winner; i++) {
       b2.sides[s].arrows++;
-      const foe = other(s), t = pick(b2, ["hero:" + foe, ...b2.sides[foe].board.filter((c2) => c2.hp > 0).map((c2) => c2.uid)]);
-      emit(b2, "arrow", { side: s, target: t, big: dano > 1 });
-      if (typeof t === "string") damageHero(b2, foe, dano);
-      else damageMany(b2, [t], dano);
-      const c = typeof t === "number" && find(b2, t), matou = c && c.hp <= 0;
+      const foe = other(s), t2 = pick(b2, ["hero:" + foe, ...b2.sides[foe].board.filter((c2) => c2.hp > 0).map((c2) => c2.uid)]);
+      emit(b2, "arrow", { side: s, target: t2, big: dano > 1 });
+      if (typeof t2 === "string") damageHero(b2, foe, dano);
+      else damageMany(b2, [t2], dano);
+      const c = typeof t2 === "number" && find(b2, t2), matou = c && c.hp <= 0;
       resolveDeaths(b2);
       if (matou && !b2.winner) for (const id of b2.sides[s].passives) PASSIVES[id].onArrowKill?.(ctx(b2, s));
       if (matou && passiva && !b2.winner && b2.sides[s].field) def(b2.sides[s].field).onPassiveKill?.(ctx(b2, s));
@@ -3487,7 +7188,7 @@
     const side = b2.sides[s], uid = b2.nextUid++;
     if (side.hand.length >= HAND_LIMIT) return;
     side.hand.push({ uid, id, ...cap && { cap }, ...menos && { menos } });
-    emit(b2, "draw", { side: s, uid, de, fonte }, s === "player" ? `${def({ id }).name} entrou na sua mão.` : "");
+    emit(b2, "draw", { side: s, uid, de, fonte }, s === "player" ? t("{0} entrou na sua mão.", def({ id }).name) : "");
   }
   function guard(b2, s) {
     const side = b2.sides[s];
@@ -3510,13 +7211,13 @@
     const vida = Math.max(1, c.atk);
     c.atk = c.hp;
     c.hp = c.maxHp = vida;
-    emit(b2, "invert", { target: uid }, `${def(c).name} inverteu: ${c.atk}/${c.hp}.`);
+    emit(b2, "invert", { target: uid }, t("{0} inverteu: {1}/{2}.", def(c).name, c.atk, c.hp));
   }
   function mute(b2, uid) {
     const c = find(b2, uid);
     if (!c || c.hp <= 0 || c.mute) return;
     c.mute = true;
-    emit(b2, "mute", { target: uid }, `${def(c).name} foi calada.`);
+    emit(b2, "mute", { target: uid }, t("{0} foi calada.", def(c).name));
   }
   function dropEquip(b2, c, q) {
     const d = def(q);
@@ -3537,8 +7238,8 @@
   }
   function ctx(b2, s, extra = {}) {
     const foe = other(s);
-    const plus = (n) => extra.spell ? Math.max(0, n + b2.sides[s].board.reduce((t, c) => t + (def(c).spellPower || 0), 0) - (extra.menos || 0)) : n;
-    const barra2 = (t) => (extra.spell || extra.field) && typeof t === "string" && t !== "hero:" + s && spellProof(b2, foe) && (emit(b2, "immune", { side: foe }, `${b2.sides[foe].name}: magias não o afetam.`), true);
+    const plus = (n) => extra.spell ? Math.max(0, n + b2.sides[s].board.reduce((t2, c) => t2 + (def(c).spellPower || 0), 0) - (extra.menos || 0)) : n;
+    const barra2 = (k) => (extra.spell || extra.field) && typeof k === "string" && k !== "hero:" + s && spellProof(b2, foe) && (emit(b2, "immune", { side: foe }, t("{0}: magias não o afetam.", b2.sides[foe].name)), true);
     const g2 = {
       self: null,
       targets: [],
@@ -3551,10 +7252,10 @@
       },
       mine: () => [...b2.sides[s].board],
       theirs: () => [...b2.sides[foe].board],
-      damage: (t, n) => barra2(t) ? 0 : typeof t === "string" ? damageHero(b2, t.slice(5), plus(n)) : damageMany(b2, [t], plus(n)),
+      damage: (t2, n) => barra2(t2) ? 0 : typeof t2 === "string" ? damageHero(b2, t2.slice(5), plus(n)) : damageMany(b2, [t2], plus(n)),
       damageMany: (list, n) => damageMany(b2, list, plus(n)),
-      destroy: (t) => {
-        const c = find(b2, t);
+      destroy: (t2) => {
+        const c = find(b2, t2);
         if (c) {
           c.doomed = true;
           resolveDeaths(b2);
@@ -3574,9 +7275,9 @@
       sampleFoes: (n) => {
         const l2 = ["hero:" + foe, ...b2.sides[foe].board.filter((c) => c.hp > 0).map((c) => c.uid)], r2 = [];
         while (r2.length < n && l2.length && !b2.winner) {
-          const t = pick(b2, l2);
-          l2.splice(l2.indexOf(t), 1);
-          r2.push(t);
+          const t2 = pick(b2, l2);
+          l2.splice(l2.indexOf(t2), 1);
+          r2.push(t2);
         }
         return r2;
       },
@@ -3591,17 +7292,17 @@
         if (!c) return;
         side.hand = side.hand.filter((x) => x !== c);
         intoDeck(b2, foe, [c], "mao");
-        emit(b2, "banner", { text2: `${def(c).name} voltou para o baralho!`, side: s });
+        emit(b2, "banner", { text2: t("{0} voltou para o baralho!", def(c).name), side: s });
       },
       // criatura volta para o baralho do dono; ficha some
-      toDeck: (t) => {
-        const c = find(b2, t), dono2 = c && (c.home || c.owner);
+      toDeck: (u) => {
+        const c = find(b2, u), dono2 = c && (c.home || c.owner);
         if (!c) return;
         removeEquip(b2, c);
         b2.sides[c.owner].board = b2.sides[c.owner].board.filter((x) => x !== c);
         syncHorda(b2);
         if (!isToken(c)) intoDeck(b2, dono2, [{ uid: c.uid, id: c.id }]);
-        emit(b2, "bounce", { uid: t, para: isToken(c) ? "some" : "baralho", side: dono2 }, `${def(c).name} voltou para o baralho.`);
+        emit(b2, "bounce", { uid: u, para: isToken(c) ? "some" : "baralho", side: dono2 }, t("{0} voltou para o baralho.", def(c).name));
       },
       // Pata de Metal: 1 de dano na criatura com mais vida, ou no herói. Os reforços valem só para o próximo golpe.
       paw: () => {
@@ -3629,7 +7330,7 @@
         if (i < 0 || !mao2.length) return;
         const [eq] = side.discard.splice(i, 1);
         pick(b2, mao2).gift = eq;
-        emit(b2, "banner", { text2: `${def(eq).name} passou adiante!`, side: s });
+        emit(b2, "banner", { text2: t("{0} passou adiante!", def(eq).name), side: s });
       },
       castRandom: () => castRandom(b2, s),
       shoot: (n, dano, op) => shoot(b2, s, n, dano, op),
@@ -3660,7 +7361,7 @@
           if (i < 0) return;
           const [card] = side.deck.splice(i, 1);
           side.hand.push(card);
-          emit(b2, "draw", { side: s, uid: card.uid, de: "baralho" }, `${def(card).name} veio do baralho.`);
+          emit(b2, "draw", { side: s, uid: card.uid, de: "baralho" }, t("{0} veio do baralho.", def(card).name));
         }
       },
       // o mesmo, com a primeira carta do baralho desse tipo
@@ -3669,8 +7370,8 @@
         if (c) g2.fetch(c.id, 1);
       },
       // prende em uma criatura, de graça, o primeiro equipamento do baralho que não seja maldição
-      equipFromDeck: (t) => {
-        const d = b2.sides[s].deck, i = d.findIndex((c2) => def(c2).type === "equipamento" && def(c2).target[0] === "aliada"), c = find(b2, t);
+      equipFromDeck: (t2) => {
+        const d = b2.sides[s].deck, i = d.findIndex((c2) => def(c2).type === "equipamento" && def(c2).target[0] === "aliada"), c = find(b2, t2);
         if (i >= 0 && c) attach(b2, s, c, d.splice(i, 1)[0]);
       },
       // devolve à mão o último equipamento do descarte
@@ -3679,7 +7380,7 @@
         if (i < 0 || side.hand.length >= HAND_LIMIT) return;
         const [card] = side.discard.splice(i, 1);
         side.hand.push(card);
-        emit(b2, "draw", { side: s, uid: card.uid, de: "descarte" }, `${def(card).name} voltou para a mão.`);
+        emit(b2, "draw", { side: s, uid: card.uid, de: "descarte" }, t("{0} voltou para a mão.", def(card).name));
       },
       equipWeapon: (id, up = {}) => {
         equipWeapon(b2, s, id);
@@ -3688,10 +7389,10 @@
         w.dur += up.dur || 0;
       },
       // Arremesso em t. extra: dano a mais; sobra: o que passar da vida da criatura atinge o herói. Devolve true se a criatura vai morrer.
-      throwAt: (t, { extra: extra2 = 0, sobra = false, ...op } = {}) => {
-        const n = throwPower(b2, s, op) + extra2, c = typeof t === "number" ? find(b2, t) : null;
-        emit(b2, "arrow", { side: s, target: t, kunai: true });
-        g2.damage(t, n);
+      throwAt: (t2, { extra: extra2 = 0, sobra = false, ...op } = {}) => {
+        const n = throwPower(b2, s, op) + extra2, c = typeof t2 === "number" ? find(b2, t2) : null;
+        emit(b2, "arrow", { side: s, target: t2, kunai: true });
+        g2.damage(t2, n);
         if (sobra && c && c.hp < 0 && !barra2(g2.foeHero)) damageHero(b2, foe, -c.hp);
         const matou = !!c && c.hp <= 0;
         for (const x of [...b2.sides[s].board]) if (x.hp > 0 && !x.doomed) def(x).onThrow?.(ctx(b2, s, { self: x.uid }));
@@ -3704,18 +7405,18 @@
         if (h.length) give(b2, s, pick(b2, h).id, false, 0, "copia", extra.self);
       },
       // copia uma carta da mão do outro lado
-      capture: (t) => capture(b2, s, t),
-      poison: (t, n) => poison(b2, t, n),
+      capture: (t2) => capture(b2, s, t2),
+      poison: (t2, n) => poison(b2, t2, n),
       poisonAll: (n) => {
         for (const c of [...b2.sides[foe].board]) poison(b2, c.uid, n);
       },
-      poisonOf: (t) => find(b2, t)?.poison || 0,
+      poisonOf: (t2) => find(b2, t2)?.poison || 0,
       // o Veneno de cada criatura inimiga age agora, sem diminuir
       burstPoison: () => {
         for (const c of [...b2.sides[foe].board]) if (c.poison && c.hp > 0) damageMany(b2, [c.uid], c.poison);
       },
-      attachTo: (t, id) => {
-        const c = find(b2, t);
+      attachTo: (t2, id) => {
+        const c = find(b2, t2);
         if (c) attach(b2, s, c, { uid: b2.nextUid++, id }, true);
       },
       // cópias 1/1 das últimas n criaturas suas que morreram
@@ -3745,7 +7446,7 @@
           return;
         }
         side.deck.push(...cartas);
-        emit(b2, "banner", { text2: "Nenhum candidato!", side: s });
+        emit(b2, "banner", { text2: t("Nenhum candidato!"), side: s });
       },
       // Desfazer: a última magia comum do descarte
       lastMagic: () => b2.sides[s].discard.findLast((c) => def(c).type === "magia"),
@@ -3754,11 +7455,11 @@
         if (!c || side.hand.length >= HAND_LIMIT) return;
         side.discard = side.discard.filter((x) => x !== c);
         side.hand.push(c);
-        emit(b2, "draw", { side: s, uid: c.uid, de: "descarte" }, `${def(c).name} voltou para a mão.`);
+        emit(b2, "draw", { side: s, uid: c.uid, de: "descarte" }, t("{0} voltou para a mão.", def(c).name));
       },
-      petrify: (t) => petrify(b2, t),
-      sleep: (t) => petrify(b2, t, "sono"),
-      distract: (t) => petrify(b2, t, "distraido"),
+      petrify: (t2) => petrify(b2, t2),
+      sleep: (t2) => petrify(b2, t2, "sono"),
+      distract: (t2) => petrify(b2, t2, "distraido"),
       barrelBroken: () => barrelBroken(b2, s),
       me: () => find(b2, g2.self),
       oneOf: (l2) => pick(b2, l2),
@@ -3766,13 +7467,13 @@
       layMine: () => {
         b2.sides[s].mines++;
       },
-      lure: (t) => lure(b2, t),
+      lure: (t2) => lure(b2, t2),
       steal: () => steal(b2, s),
-      stealCreature: (t) => stealCreature(b2, s, t),
-      sendBack: (t) => sendBack(b2, t),
+      stealCreature: (t2) => stealCreature(b2, s, t2),
+      sendBack: (t2) => sendBack(b2, t2),
       inDiscard: () => b2.sides[s].discard.some((c) => c.uid === g2.self),
-      bounce: (t) => bounce(b2, t),
-      transform: (t, id) => transform(b2, t, id),
+      bounce: (t2) => bounce(b2, t2),
+      transform: (t2, id) => transform(b2, t2, id),
       announce: (text2) => emit(b2, "banner", { text2 }),
       show: (type, data) => emit(b2, type, data),
       // só animação, sem efeito nas regras
@@ -3793,19 +7494,19 @@
         if (i < 0 || side.hand.length >= HAND_LIMIT) return;
         side.hand.push(...side.discard.splice(i, 1));
         if (side.lastDead === g2.self) side.lastDead = null;
-        emit(b2, "draw", { side: s, uid: g2.self, de: "descarte" }, `${def(side.hand.at(-1)).name} voltou para a mão.`);
+        emit(b2, "draw", { side: s, uid: g2.self, de: "descarte" }, t("{0} voltou para a mão.", def(side.hand.at(-1)).name));
       },
       // o mesmo, mas só no fim do turno em que ela morreu
       recallLater: () => {
         b2.sides[s].returning.push(g2.self);
       },
-      heal: (n, t) => typeof t === "number" ? healCreature(b2, t, n) : heal(b2, s, n),
+      heal: (n, t2) => typeof t2 === "number" ? healCreature(b2, t2, n) : heal(b2, s, n),
       draw: (n) => draw(b2, s, n),
       summon: (id) => summon(b2, s, id, { near: extra.near }),
       give: (id) => give(b2, s, id, false, 0, "gerada", extra.self),
-      buff: (t, a, h) => buff(b2, t, a, h),
-      invert: (t) => invert(b2, t),
-      mute: (t) => mute(b2, t),
+      buff: (t2, a, h) => buff(b2, t2, a, h),
+      invert: (t2) => invert(b2, t2),
+      mute: (t2) => mute(b2, t2),
       buffNext: (a, h) => {
         const x = b2.sides[s].nextBuff || { atk: 0, hp: 0 };
         b2.sides[s].nextBuff = { atk: x.atk + a, hp: x.hp + h };
@@ -3814,16 +7515,16 @@
       buffNextOf: (grupo, n) => {
         b2.sides[s].nextOf[grupo] = (b2.sides[s].nextOf[grupo] || 0) + n;
       },
-      temp: (t, a, kw) => {
-        const c = find(b2, t);
+      temp: (t2, a, kw) => {
+        const c = find(b2, t2);
         if (c) {
           c.tempAtk += a;
           if (kw) c.tempKw.push(kw);
-          emit(b2, "buff", { target: t, text2: a || !kw ? `+${a}` : kw });
+          emit(b2, "buff", { target: t2, text2: a || !kw ? `+${a}` : nomePalavra(kw) });
         }
       },
-      extraAttack: (t) => {
-        const c = find(b2, t);
+      extraAttack: (t2) => {
+        const c = find(b2, t2);
         if (c) c.attacks += 1;
       },
       randomFoe: () => pick(b2, ["hero:" + foe, ...b2.sides[foe].board.filter((c) => c.hp > 0).map((c) => c.uid)]),
@@ -3924,7 +7625,7 @@
     const b2 = { rng: seed | 0, nextUid: 1, entered: 0, phase: "mulligan", active: "player", winner: null, endReason: "", enemyId, cls: cls2, novas, descobertas: descobertas2, poder: poder2, escolha: null, regras: caracteristicas, record, events: [], sides: {} };
     const e2 = ENEMIES[enemyId], regra = (k) => caracteristicas.includes(k);
     const enemyDeck = Object.entries(e2.deck).flatMap(([id, n]) => Array(n).fill(id));
-    b2.sides.player = makeSide(b2, "player", "Você", playerHp(e2.round) + bonusHp - (regra("fragil") ? 2 : 0), deck, [CLASSES[cls2].passive, ...passives]);
+    b2.sides.player = makeSide(b2, "player", t("Você"), playerHp(e2.round) + bonusHp - (regra("fragil") ? 2 : 0), deck, [CLASSES[cls2].passive, ...passives]);
     if (regra("mao") && [4, 8].includes(e2.round)) {
       const p2 = b2.sides.player;
       p2.deck.push(p2.hand.pop());
@@ -3941,7 +7642,7 @@
     return { uid: card.uid, id: card.id, owner, slot: null, atk: d.atk, hp: d.hp, maxHp: d.hp, tempAtk: 0, kw: [], tempKw: [], equips: [], sick: true, attacks: 1 };
   }
   function mulligan(b2, uids2) {
-    if (b2.phase !== "mulligan") throw new Error("A troca inicial já aconteceu.");
+    if (b2.phase !== "mulligan") throw new Error(t("A troca inicial já aconteceu."));
     const p2 = b2.sides.player;
     const out = p2.hand.filter((c) => uids2.includes(c.uid));
     p2.hand = p2.hand.filter((c) => !uids2.includes(c.uid));
@@ -3980,15 +7681,15 @@
       let score;
       if (target === hero) score = 5 + a;
       else {
-        const t = find(b2, target), kills = combatDamage(t, a) >= t.hp, dies = combatDamage(c, getAtk(b2, t)) >= c.hp;
-        const together = ready.reduce((n, x) => n + getAtk(b2, x), 0) >= t.hp;
-        if (resort) score = kills ? 10 + value(b2, t) : 2;
-        else if (kills && !dies) score = 10 + value(b2, t);
-        else if (kills) score = value(b2, t) - keep(b2, c) + 3;
+        const t2 = find(b2, target), kills = combatDamage(t2, a) >= t2.hp, dies = combatDamage(c, getAtk(b2, t2)) >= c.hp;
+        const together = ready.reduce((n, x) => n + getAtk(b2, x), 0) >= t2.hp;
+        if (resort) score = kills ? 10 + value(b2, t2) : 2;
+        else if (kills && !dies) score = 10 + value(b2, t2);
+        else if (kills) score = value(b2, t2) - keep(b2, c) + 3;
         else if (!dies) score = 1;
         else if (c.home) score = 1;
-        else score = together && value(b2, t) > value(b2, c) ? 2 : -1;
-        if (hasKw(b2, c, "Atropelar")) score += Math.max(0, a - t.hp);
+        else score = together && value(b2, t2) > value(b2, c) ? 2 : -1;
+        if (hasKw(b2, c, "Atropelar")) score += Math.max(0, a - t2.hp);
       }
       if (score > bestScore) {
         best = { t: "attack", uid: c.uid, target };
@@ -4006,9 +7707,9 @@
       if (target === hero) {
         if (a >= foe.hp) return { t: "heroAttack", target };
       } else {
-        const t = find(b2, target), back = getAtk(b2, t), sai2 = (n) => (c) => c.hp <= n && !c.block ? value(b2, c) + 3 : 0;
+        const t2 = find(b2, target), back = getAtk(b2, t2), sai2 = (n) => (c) => c.hp <= n && !c.block ? value(b2, c) + 3 : 0;
         if (back >= side.hp && !side.shield) continue;
-        score = sai2(a)(t) + Math.min(a, t.hp) + foe.board.filter((c) => c !== t).reduce((n, c) => n + sai2(volta2)(c) + (volta2 ? 1 : 0), 0) - back * (side.hp <= 10 ? 1.6 : 0.8);
+        score = sai2(a)(t2) + Math.min(a, t2.hp) + foe.board.filter((c) => c !== t2).reduce((n, c) => n + sai2(volta2)(c) + (volta2 ? 1 : 0), 0) - back * (side.hp <= 10 ? 1.6 : 0.8);
       }
       if (score > bestScore) {
         best = { t: "heroAttack", target };
@@ -4021,8 +7722,8 @@
     const card = playable.find((c) => def(c).ai === "inverter"), side = b2.sides[s], ganho = (c) => c.hp - c.atk;
     if (!card) return null;
     const meus = side.board.filter((c) => !c.home && c.hp > 0), pronto = meus.filter((c) => canAttack(b2, c) && ganho(c) >= 2).sort((x, y) => ganho(y) - ganho(x))[0];
-    const neutro = side.deck.length > 6 && side.hand.length <= 5 ? meus.find((c) => Math.abs(ganho(c)) <= 1) : null, t = pronto || neutro;
-    return t ? { t: "play", uid: card.uid, targets: [t.uid] } : null;
+    const neutro = side.deck.length > 6 && side.hand.length <= 5 ? meus.find((c) => Math.abs(ganho(c)) <= 1) : null, t2 = pronto || neutro;
+    return t2 ? { t: "play", uid: card.uid, targets: [t2.uid] } : null;
   }
   function removalAction(b2, s, playable) {
     const foes = [...b2.sides[other(s)].board].sort((x, y) => value(b2, y) - value(b2, x));
@@ -4030,17 +7731,17 @@
     const bom = (d) => foes.length >= 2 || foes.some((c) => c.hp <= d.dmg && value(b2, c) >= 4);
     for (const card of playable) {
       const d = def(card);
-      let t = null;
+      let t2 = null;
       if (d.ai === "varrer" && bom(d)) return { t: "play", uid: card.uid };
       const mata = (c) => c.hp <= (d.dmgOn ? d.dmgOn(getAtk(b2, c), c.hp) : d.dmg) && !c.block;
-      if (d.ai === "remover" && d.dmgOn) t = foes.find((c) => mata(c) && value(b2, c) >= 4);
-      else if (d.ai === "calar") t = foes.find((c) => mata(c) && value(b2, c) >= 3) || foes.find((c) => !c.mute && (def(c).text || def(c).kw?.length) && value(b2, c) >= 5);
+      if (d.ai === "remover" && d.dmgOn) t2 = foes.find((c) => mata(c) && value(b2, c) >= 4);
+      else if (d.ai === "calar") t2 = foes.find((c) => mata(c) && value(b2, c) >= 3) || foes.find((c) => !c.mute && (def(c).text || def(c).kw?.length) && value(b2, c) >= 5);
       else if (d.ai === "ultima") {
         const u = [...foes].sort((x, y) => (y.order || 0) - (x.order || 0))[0];
         if (mata(u) && value(b2, u) >= 4 || value(b2, u) >= 8) return { t: "play", uid: card.uid };
-      } else if (d.ai === "remover") t = foes.find((c) => c.hp <= d.dmg && value(b2, c) >= 4) || !d.cost && foes.find((c) => c.hp <= d.dmg) || foes.find((c) => value(b2, c) >= 7);
-      if (d.ai === "maldicao") t = foes.filter((c) => !c.equips.some((q) => q.id === card.id || def(q).setAtk !== void 0)).sort((x, y) => getAtk(b2, y) - getAtk(b2, x)).find((c) => getAtk(b2, c) >= (d.setAtk !== void 0 ? 3 : 2));
-      if (t) return { t: "play", uid: card.uid, targets: [t.uid] };
+      } else if (d.ai === "remover") t2 = foes.find((c) => c.hp <= d.dmg && value(b2, c) >= 4) || !d.cost && foes.find((c) => c.hp <= d.dmg) || foes.find((c) => value(b2, c) >= 7);
+      if (d.ai === "maldicao") t2 = foes.filter((c) => !c.equips.some((q) => q.id === card.id || def(q).setAtk !== void 0)).sort((x, y) => getAtk(b2, y) - getAtk(b2, x)).find((c) => getAtk(b2, c) >= (d.setAtk !== void 0 ? 3 : 2));
+      if (t2) return { t: "play", uid: card.uid, targets: [t2.uid] };
     }
     return null;
   }
@@ -4055,8 +7756,8 @@
     corrente: (x) => x.um(x.mata(2) ?? x.foes[0]?.uid),
     telaazul: (x) => x.um(x.foes.find((c) => value(x.b, c) >= FORTE + 1)?.uid),
     rescisao: (x) => {
-      const m = x.fraca(), t = x.mata(3);
-      return m && t !== void 0 ? [m, t] : null;
+      const m = x.fraca(), t2 = x.mata(3);
+      return m && t2 !== void 0 ? [m, t2] : null;
     },
     vale: (x) => x.side.hand.length <= 4 && x.compra ? x.um(x.fraca()) : null,
     pico: (x) => x.um(x.pronto),
@@ -4147,7 +7848,7 @@
       hero: "hero:" + other(s),
       eu: "hero:" + s,
       compra: side.deck.length > 6 && side.hand.length <= 5,
-      um: (t) => t === void 0 ? null : [t],
+      um: (t2) => t2 === void 0 ? null : [t2],
       se: (ok) => ok ? [] : null,
       soma: (l2) => l2.reduce((n, c) => n + value(b2, c), 0),
       fracos: (n) => foes.find((c) => c.hp <= n)?.uid,
@@ -4223,78 +7924,17 @@
   // src/ui/battle/selection.js
   function nextStep(b2, sel2) {
     if (!sel2) return null;
-    if (sel2.kind === "heroAttack") return { kind: "heroAttack", valid: heroAttackTargets(b2, "player"), hint: "Escolha o alvo da sua arma." };
-    if (sel2.kind === "attack") return { kind: "attack", valid: attackTargets(b2, find(b2, sel2.uid)), hint: "Escolha o alvo do ataque." };
+    if (sel2.kind === "heroAttack") return { kind: "heroAttack", valid: heroAttackTargets(b2, "player"), hint: t("Escolha o alvo da sua arma.") };
+    if (sel2.kind === "attack") return { kind: "attack", valid: attackTargets(b2, find(b2, sel2.uid)), hint: t("Escolha o alvo do ataque.") };
     const p2 = b2.sides.player, d = def(p2.hand.find((c) => c.uid === sel2.uid));
     const left = (d.tribute || 0) - sel2.tributes.length;
-    if (left > 0) return { kind: "tribute", valid: p2.board.map((c) => c.uid).filter((u) => !sel2.tributes.includes(u)), hint: `Escolha ${left} criatura${left > 1 ? "s" : ""} sua${left > 1 ? "s" : ""} para sacrificar.` };
+    if (left > 0) return { kind: "tribute", valid: p2.board.map((c) => c.uid).filter((u) => !sel2.tributes.includes(u)), hint: t("Escolha {0} {0|criatura sua|criaturas suas} para sacrificar.", left) };
     const spec = (d.target || [])[sel2.targets.length];
     const valid = spec ? validTargets(b2, "player", spec, d) : [];
-    if (spec && (valid.length || d.type !== "criatura")) return { kind: "target", valid, hint: LIMITE[spec] ? `Escolha quem capturar: até ${LIMITE[spec]} de vida.` : spec === "envenenada" ? "Escolha uma criatura com Veneno." : spec === "aliada" ? "Escolha uma criatura sua." : spec === "aliado" ? "Escolha uma criatura sua ou o seu herói." : spec === "inimigo" ? "Escolha um inimigo." : spec === "inimiga" ? "Escolha uma criatura inimiga." : "Escolha uma criatura." };
-    if (d.type === "criatura" && sel2.slot === void 0) return { kind: "slot", valid: openSlots(b2, "player", sel2.tributes), hint: "Escolha a coluna." };
-    return { kind: "confirm", valid: [], hint: "Solte a carta para usar." };
+    if (spec && (valid.length || d.type !== "criatura")) return { kind: "target", valid, hint: LIMITE2[spec] ? t("Escolha quem capturar: até {0} de vida.", LIMITE2[spec]) : spec === "envenenada" ? t("Escolha uma criatura com Veneno.") : spec === "aliada" ? t("Escolha uma criatura sua.") : spec === "aliado" ? t("Escolha uma criatura sua ou o seu herói.") : spec === "inimigo" ? t("Escolha um inimigo.") : spec === "inimiga" ? t("Escolha uma criatura inimiga.") : t("Escolha uma criatura.") };
+    if (d.type === "criatura" && sel2.slot === void 0) return { kind: "slot", valid: openSlots(b2, "player", sel2.tributes), hint: t("Escolha a coluna.") };
+    return { kind: "confirm", valid: [], hint: t("Solte a carta para usar.") };
   }
-
-  // src/data/vitorias.js
-  var VITORIA = {
-    ratos: { cacador: 96, shinobi: 98, hacker: 91 },
-    lobo: { cacador: 92, shinobi: 99, hacker: 98 },
-    slime: { cacador: 97, shinobi: 86, hacker: 95 },
-    goblins: { cacador: 99, shinobi: 98, hacker: 98 },
-    esqueletos: { cacador: 90, shinobi: 98, hacker: 93 },
-    cogumelo: { cacador: 97, shinobi: 95, hacker: 96 },
-    bruxa: { cacador: 88, shinobi: 90, hacker: 98 },
-    troll: { cacador: 91, shinobi: 99, hacker: 93 },
-    alfa: { cacador: 97, shinobi: 94, hacker: 94 },
-    mimico: { cacador: 96, shinobi: 99, hacker: 99 },
-    disco: { cacador: 99, shinobi: 98, hacker: 98 },
-    vampiro: { cacador: 94, shinobi: 92, hacker: 94 },
-    silverpawn: { cacador: 95, shinobi: 98, hacker: 98 },
-    medusa: { cacador: 94, shinobi: 87, hacker: 96 },
-    flautista: { cacador: 50, shinobi: 87, hacker: 87 },
-    semcabeca: { cacador: 84, shinobi: 88, hacker: 92 },
-    paladino: { cacador: 61, shinobi: 64, hacker: 79 },
-    feiticeira: { cacador: 71, shinobi: 79, hacker: 87 },
-    arqueira: { cacador: 71, shinobi: 86, hacker: 76 },
-    lince: { cacador: 63, shinobi: 83, hacker: 82 },
-    cobra: { cacador: 97, shinobi: 88, hacker: 88 },
-    contrario: { cacador: 95, shinobi: 98, hacker: 98 },
-    blabla: { cacador: 99, shinobi: 97, hacker: 99 },
-    rodolf: { cacador: 48, shinobi: 48, hacker: 50 }
-  };
-
-  // src/data/contratos.js
-  var CLASSES_CONTRATO = ["F", "E", "D", "C", "B", "A", "A+", "S", "S+", "SS", "SSS"];
-  var CARACTERISTICAS = {
-    vida: { nome: "Chefe Bem Alimentado", texto: "Chefes com +3 de vida.", peso: (r2) => r2 <= 4 ? 0.8 : 0.3 },
-    fechado: { nome: "Envelope Lacrado", texto: "Um dos três pacotes vem fechado e mostra só o tipo.", peso: 0.04 },
-    carta: { nome: "Mão Extra", texto: "O chefe começa com 1 carta a mais.", peso: 0.15 },
-    loja: { nome: "Estoque Baixo", texto: "A loja mostra 2 opções em vez de 3.", peso: 0.04, vale: (r2) => r2 > 3 },
-    fas: { nome: "Casa Cheia", texto: "O Bis do Silverpawn chama três Fãs.", peso: 0.3, vale: (r2, id) => id === "silverpawn" },
-    mao: { nome: "Corte de Pessoal", texto: "Nas rodadas 4 e 8, você começa com 1 carta a menos.", peso: 0.35, vale: (r2) => r2 === 4 || r2 === 8 },
-    fragil: { nome: "Plano de Saúde Básico", texto: "Você começa cada luta com 2 de vida a menos.", peso: 0.15 },
-    passiva: { nome: "Treinamento Corrido", texto: "A primeira passiva oferece 2 opções.", peso: 0.04, vale: (r2) => r2 > 1 },
-    plantao: { nome: "Chefe de Plantão", texto: "Da rodada 6 em diante, o chefe começa com uma criatura em campo.", peso: 0.35, vale: (r2) => r2 >= 6 },
-    final: { nome: "Juros sobre Juros", texto: "O chefe da rodada 10 tem mais 10 de vida.", peso: 0.35, vale: (r2) => r2 === 10 }
-  };
-  var ORDEM = Object.keys(CARACTERISTICAS);
-  var NIVEL_MAX = ORDEM.length;
-  var caracteristicasDe = (nivel3) => ORDEM.slice(0, nivel3);
-  var CORTES = [95, 91, 87, 82, 76, 69, 60, 50, 38, 25];
-  var logit = (p2) => Math.log(p2 / (1 - p2));
-  function chance(id, cls2, lista = []) {
-    const p2 = Math.min(0.97, Math.max(0.02, (VITORIA[id]?.[cls2] ?? 80) / 100)), r2 = ENEMIES[id].round;
-    const peso2 = lista.reduce((n, k) => {
-      const c = CARACTERISTICAS[k];
-      return n + (c.vale && !c.vale(r2, id) ? 0 : typeof c.peso === "function" ? c.peso(r2) : c.peso);
-    }, 0);
-    return 100 / (1 + Math.exp(peso2 - logit(p2)));
-  }
-  function nota(id, cls2, lista = []) {
-    const p2 = chance(id, cls2, lista), i = CORTES.findIndex((n) => p2 >= n);
-    return CLASSES_CONTRATO[i < 0 ? CORTES.length : i];
-  }
-  var PAGA = { F: 0, E: 0, D: 0, C: 0, B: 0, A: 1, "A+": 1, S: 2, "S+": 2, SS: 3, SSS: 3 };
 
   // src/engine/run/descoberta.js
   var solta = (run2, id) => !CARDS[id].descoberta || !!run2.descobertas?.includes(id);
@@ -4414,28 +8054,28 @@
   };
   var da3 = (lista, i) => {
     const x = lista?.[i];
-    if (x === void 0) throw new Error("Escolha inválida.");
+    if (x === void 0) throw new Error(t("Escolha inválida."));
     return x;
   };
   var SHOP = {
-    escuro: { cost: 1, name: "Comprar no escuro", text: "Uma carta sorteada da sua classe entra no baralho.", usa: (run2) => leva(run2, shopCard(run2)) },
-    remover: { cost: 1, name: "Remover uma carta", text: "Tire uma carta do baralho até o fim da run.", pode: (run2) => run2.deck.length > MIN_DECK, usa: (run2, i) => {
+    escuro: { cost: 1, name: t("Comprar no escuro"), text: t("Uma carta sorteada da sua classe entra no baralho."), usa: (run2) => leva(run2, shopCard(run2)) },
+    remover: { cost: 1, name: t("Remover uma carta"), text: t("Tire uma carta do baralho até o fim da run."), pode: (run2) => run2.deck.length > MIN_DECK, usa: (run2, i) => {
       da3(run2.deck, i);
       run2.deck.splice(i, 1);
     } },
-    marmita: { cost: 2, name: "Marmita da Guilda", text: `+${SHOP_HP} de vida máxima até o fim da run.`, usa: (run2) => {
+    marmita: { cost: 2, name: t("Marmita da Guilda"), text: t("+{0} de vida máxima até o fim da run.", SHOP_HP), usa: (run2) => {
       run2.bonusHp = (run2.bonusHp || 0) + SHOP_HP;
     } },
-    vitrine: { cost: 2, name: "Vitrine", text: "Veja 3 cartas, sendo 1 neutra, e leve a que quiser.", sorteia: (run2) => [...shuffle(run2, daClasse(run2)).slice(0, 2), pick(run2, cartasDe("neutra", run2))], usa: (run2, i, mostra) => leva(run2, da3(mostra, i)) },
-    xerox: { cost: 3, name: "Xerox Mágica", text: "Leve uma cópia de uma carta do seu baralho. Não vale carta especial.", usa: (run2, i) => {
+    vitrine: { cost: 2, name: t("Vitrine"), text: t("Veja 3 cartas, sendo 1 neutra, e leve a que quiser."), sorteia: (run2) => [...shuffle(run2, daClasse(run2)).slice(0, 2), pick(run2, cartasDe("neutra", run2))], usa: (run2, i, mostra) => leva(run2, da3(mostra, i)) },
+    xerox: { cost: 3, name: t("Xerox Mágica"), text: t("Leve uma cópia de uma carta do seu baralho. Não vale carta especial."), usa: (run2, i) => {
       const id = da3(run2.deck, i);
-      if (CARDS[id].special) throw new Error("Carta especial não pode ser copiada.");
+      if (CARDS[id].special) throw new Error(t("Carta especial não pode ser copiada."));
       return leva(run2, id);
     } },
     passiva: {
       cost: 2,
-      name: "Trocar passiva",
-      text: "Devolva uma passiva e escolha outra entre 3.",
+      name: t("Trocar passiva"),
+      text: t("Devolva uma passiva e escolha outra entre 3."),
       pode: (run2) => run2.passives.length > 0,
       sorteia: (run2) => (run2.round < BOSS_ROUNDS[0] ? makePassives : makeBossPassives)(run2),
       // antes do primeiro boss, só as normais
@@ -4444,7 +8084,7 @@
         run2.passives[sai2] = da3(mostra, entra);
       }
     },
-    especial: { cost: 4, name: "Debaixo do balcão", text: "Escolha 1 entre 3 cartas especiais da sua classe.", pode: (run2) => makeSpecials({ ...run2 }).length > 0, sorteia: makeSpecials, usa: (run2, i, mostra) => leva(run2, da3(mostra, i)) }
+    especial: { cost: 4, name: t("Debaixo do balcão"), text: t("Escolha 1 entre 3 cartas especiais da sua classe."), pode: (run2) => makeSpecials({ ...run2 }).length > 0, sorteia: makeSpecials, usa: (run2, i, mostra) => leva(run2, da3(mostra, i)) }
   };
   function makeShop(run2) {
     const max = Math.max(1, run2.moedas), quantas = run2.caracteristicas?.includes("loja") ? SHOP_OPTIONS - 1 : SHOP_OPTIONS;
@@ -4454,10 +8094,10 @@
   }
   function whyNotShop(run2, id) {
     const o4 = run2.offer;
-    if (!o4.options.includes(id)) return "Esta opção não está à venda.";
-    if (o4.used.includes(id)) return "Esgotado";
-    if (run2.moedas < SHOP[id].cost) return "Faltam moedas";
-    return SHOP[id].pode?.(run2) ?? true ? "" : "Não dá agora";
+    if (!o4.options.includes(id)) return t("Esta opção não está à venda.");
+    if (o4.used.includes(id)) return t("Esgotado");
+    if (run2.moedas < SHOP[id].cost) return t("Faltam moedas");
+    return SHOP[id].pode?.(run2) ?? true ? "" : t("Não dá agora");
   }
   function useShop(run2, id, escolha) {
     const why = whyNotShop(run2, id);
@@ -4469,7 +8109,7 @@
   }
 
   // src/engine/run/index.js
-  var nomeDoBaralho = (cls2, baralho2) => baralho2 === "sorteado" ? "Baralho Sorteado" : baralho2 === "novo" ? CLASSES[cls2].novo.name : CLASSES[cls2].deckName;
+  var nomeDoBaralho = (cls2, baralho2) => baralho2 === "sorteado" ? t("Baralho Sorteado") : baralho2 === "novo" ? CLASSES[cls2].novo.name : CLASSES[cls2].deckName;
   var deckOf = (cls2, baralho2) => baralho2 === "novo" ? CLASSES[cls2].novo.deck : CLASSES[cls2].deck;
   function newRun(seed, cls2 = "cacador", { baralho: baralho2 = "base", novas = baralho2 === "novo", poder: poder2 = null, nivel: nivel3 = 0, caracteristicas = caracteristicasDe(nivel3), descobertas: descobertas2 = [], dia = null, deck = deckOf(cls2, baralho2) } = {}) {
     const run2 = { v: 1, seed, rng: seed | 0, cls: cls2, round: 1, stage: "missao", baralho: baralho2, novas, poder: poder2, nivel: nivel3, caracteristicas, descobertas: [...descobertas2], dia, moedas: 0, extra: 0, deck: [...deck], passives: [], enemies: [], quadro: {}, offer: null, stats: [], folha: {} };
@@ -4523,7 +8163,7 @@
   }
   function chooseMission(run2, i) {
     const q = quadroDe(run2)[i];
-    if (!q) throw new Error("Escolha inválida.");
+    if (!q) throw new Error(t("Escolha inválida."));
     run2.enemies[run2.round - 1] = q.id;
     run2.extra = q.extra;
     run2.stage = "missao";
@@ -4653,126 +8293,13 @@
     return o4;
   }
 
-  // src/data/conquistas.js
-  var classes = Object.keys(CLASSES);
-  var chefes = Object.keys(ENEMIES);
-  var especiais2 = (cls2) => Object.keys(CARDS).filter((id) => CARDS[id].special === cls2 && !CARDS[id].descoberta);
-  var classesQue = (f, id) => classes.filter((c) => f.venceu[id]?.includes(c)).length;
-  var CATEGORIAS = { combate: "Combate", numeros: "Estatísticas", carreira: "Carreira", progresso: "Progressão", colecao: "Coleção", dificil: "Difíceis", secreta: "Secretas", classe: "Personagens" };
-  var titulo = (nome) => ({ tipo: "titulo", nome });
-  var verso = (nome, a, b2, d) => ({ tipo: "verso", nome, cor: [a, b2], d });
-  var moldura = (nome, fundo2, letra3 = "#1a1020") => ({ tipo: "moldura", nome, cor: [fundo2, letra3] });
-  var sineta = (nome, a, b2, botao3, som2) => ({ tipo: "sineta", nome, cor: [a, b2, botao3], som: som2 });
-  var TIPOS = { titulo: "Título", verso: "Verso", moldura: "Moldura", sineta: "Sineta" };
-  var ROMANO = ["I", "II", "III", "IV"];
-  var graus = (cat, grupo, nome, req, valor, metas, textos, premio) => Object.fromEntries(metas.map((meta, i) => [`${grupo}${i + 1}`, { cat, grupo, grau: i + 1, de: metas.length, nome: `${nome} ${ROMANO[i]}`, texto: textos[i], req: (Array.isArray(req) ? req[i] : req).replace("#", meta.toLocaleString("pt-BR")), quando: "ficha", meta, valor, premio: i === metas.length - 1 ? premio : void 0 }]));
-  var rec2 = (k) => (f) => f.rec[k] || 0;
-  var soma2 = (k) => (f) => f.soma[k] || 0;
-  var CONQUISTAS = {
-    // ---------- combate ----------
-    primeiro: { cat: "combate", nome: "Primeiro Serviço", texto: "O balcão agora sabe o seu nome.", req: "Vença 1 luta.", quando: "venceu", ok: () => true, premio: titulo("Estagiário") },
-    limpo: { cat: "combate", nome: "Uniforme Limpo", texto: "Nem uma mancha. Suspeito.", req: "Da rodada 4 em diante, vença uma luta sem perder vida.", quando: "venceu", ok: (x) => x.run.round >= 4 && !x.l.perdeu, premio: verso("Avental Branco", "#c9cee2", "#f3f0e6", "M7 3v5c0 4 10 4 10 0V3M5 9h14l2 12H3z") },
-    fio: { cat: "combate", nome: "Por um Fio", texto: "O fio também era emprestado.", req: "Vença uma luta com 1 de vida.", quando: "venceu", ok: (x) => x.vida === 1, premio: titulo("Ainda Respira") },
-    troco: { cat: "combate", nome: "Troco a Mais", texto: "Pediram uma lição. Você deu o curso.", req: "Cause 20 de dano ou mais ao chefe em um turno.", quando: "luta", ok: (x) => x.l.maxDano >= 20, premio: moldura("Rachada", "repeating-linear-gradient(115deg,#c9c4d6 0 26px,#77708f 26px 30px)") },
-    faxina: { cat: "combate", nome: "Faxina Geral", texto: "Três de uma vez, e ainda varreu embaixo.", req: "Destrua 3 criaturas inimigas no mesmo turno seu.", quando: "luta", ok: (x) => x.l.maxDele >= 3, premio: sineta("Vassourada", "#7fc47a", "#4b8a52", "#a8673c", ["papel", 0.7, 1.8]) },
-    virada: { cat: "combate", nome: "Virada de Mesa", texto: "A mesa, no caso, era sua.", req: "Vença depois de estar com 5 de vida ou menos contra 15 ou mais do chefe.", quando: "venceu", ok: (x) => x.l.sufoco, premio: titulo("Teimosia Pura") },
-    // ---------- progressão ----------
-    experiencia: { cat: "progresso", nome: "Período de Experiência", texto: "Metade do contrato. Metade da paciência.", req: "Chegue à rodada 5.", quando: "ficha", ok: (x) => x.f.rodada >= 5, premio: verso("Crachá", "#d99a2b", "#f4be3f", "M4 5h16v15H4zM9 2h6v3H9zM8 16q4-5 8 0M12 8a2.5 2.5 0 1 0 .1 0") },
-    cumprido: { cat: "progresso", nome: "Contrato Cumprido", texto: "Dez serviços. Zero agradecimentos.", req: "Vença 1 run.", quando: "run", ok: () => true, premio: titulo("Veterano da Casa") },
-    quadro: { cat: "progresso", nome: "Quadro Completo", texto: "A folha de pagamento chorou.", req: "Vença uma run com cada classe.", quando: "ficha", meta: classes.length, valor: (f) => classes.filter((c) => f.runs[c]).length, premio: verso("Folha de Pagamento", "#3b8f69", "#4fb286", "M4 3h16v18H4zM7 8h10M7 12h10M7 16h6") },
-    tresbis: { cat: "progresso", nome: "Bis em Três Vozes", texto: "O urso já pede para você não voltar.", req: "Vença o Silverpawn com cada classe.", quando: "ficha", meta: classes.length, valor: (f) => classesQue(f, "silverpawn"), premio: sineta("Acorde de Urso", "#ee7a9b", "#b8456a", "#2f2a55", ["inv_baixo", 1, 1.2]) },
-    // ---------- coleção ----------
-    cem: { cat: "colecao", nome: "Cem Currículos", texto: "Ninguém leu, mas estão todos arquivados.", req: "Jogue 100 cartas diferentes.", quando: "ficha", meta: 100, valor: (f) => f.cartas.length, premio: verso("Arquivo Morto", "#5b5570", "#77708f", "M3 5h7l2 3h9v12H3zM8 13h8") },
-    vitrine: { cat: "colecao", nome: "Vitrine Particular", texto: "Todas especiais. Todas exigentes.", req: "Jogue as 8 cartas especiais de uma mesma classe.", quando: "ficha", meta: 8, valor: (f) => Math.max(...classes.map((c) => especiais2(c).filter((id) => f.cartas.includes(id)).length)), premio: moldura("Vitrine", "linear-gradient(120deg,#8fe3ff 0 32%,#e9fbff 33% 42%,#8fe3ff 43%)") },
-    retratos: { cat: "colecao", nome: "Parede de Retratos", texto: "Alguns posaram. Outros fugiram.", req: "Vença todos os chefes ao menos uma vez.", quando: "ficha", meta: chefes.length, valor: (f) => chefes.filter((id) => f.venceu[id]?.length).length, premio: titulo("Cobrador Oficial") },
-    // ---------- difíceis ----------
-    enxuta: { cat: "dificil", nome: "Equipe Enxuta", texto: "Demitiu até quem não tinha contratado.", req: "Vença a run com 20 cartas ou menos no baralho.", quando: "run", ok: (x) => x.run.deck.length <= 20, premio: verso("Folha em Branco", "#d8d3e3", "#ffffff", "M5 3h10l4 4v14H5z") },
-    basico: { cat: "dificil", nome: "Nada de Especial", texto: "O básico, só que dez vezes.", req: "Vença a run sem carta especial no baralho.", quando: "run", ok: (x) => !x.run.deck.some((id) => CARDS[id].special), premio: titulo("Feijão com Arroz") },
-    expresso: { cat: "dificil", nome: "Expresso do Reino", texto: "O carteiro mandou parabéns. Atrasado.", req: "Vença a run em até 60 turnos no total.", quando: "run", ok: (x) => x.run.stats.reduce((n, s) => n + s.turns, 0) <= 60, premio: sineta("Buzina", "#e8503a", "#a93228", "#1a1020", ["altofalante", 0.8, 1.3]) },
-    bolso: { cat: "dificil", nome: "Mãos no Bolso", texto: "O poder existia. A vontade, não.", req: "Vença a run sem usar o poder heroico.", quando: "run", ok: (x) => !!x.run.marcas && !x.run.marcas.poder, premio: verso("Mãos no Bolso", "#35538f", "#5b7fe0", "M4 4h16v10q0 7-8 7t-8-7zM4 8h16M8 12h2M14 12h2") },
-    // ---------- secretas ----------
-    barril: { cat: "secreta", secreta: true, nome: "Era Só um Barril", texto: "E era mesmo.", req: "Vença a Cobra no Barril sem quebrar nenhum barril.", quando: "venceu", ok: (x) => x.chefe === "cobra" && !x.l.barril, premio: verso("Barril", "#7a4636", "#a8673c", "M7 3h10q4 9 0 18H7q-4-9 0-18zM5 9h14M5 15h14") },
-    ouvinte: { cat: "secreta", secreta: true, nome: "Deixa Ela Terminar", texto: "A história era ótima.", req: "Vença a Guerreira Blá-Blá-Blá jogando no máximo 2 cartas por turno.", quando: "venceu", ok: (x) => x.chefe === "blabla" && x.l.maxCartas <= 2, premio: titulo("Bom Ouvinte") },
-    lobos: { cat: "secreta", secreta: true, nome: "Solidão Compartilhada", texto: "Agora são três lobos solitários.", req: "Vença o Lobo Solitário depois de ele encher a própria mesa.", quando: "venceu", ok: (x) => x.chefe === "lobo" && x.l.mesaCheia, premio: moldura("Lua Cheia", "radial-gradient(circle at calc(100% - 11px) 12px,#fff3c0 0 7px,transparent 8px),#4b3a78", "#f3f0e6") },
-    galho: { cat: "secreta", secreta: true, nome: "Quebrou o Galho", texto: "Clipe, chiclete e vitória.", req: "Dê o golpe final no chefe com um Quebra-Galho.", quando: "venceu", ok: (x) => x.golpe === "quebragalho", premio: titulo("Gambiarra Certificada") },
-    sineta: { cat: "secreta", secreta: true, nome: "Já Ouvimos", texto: "A atendente escondeu a sineta.", req: "Toque 30 vezes na sineta durante o turno do inimigo, na mesma luta.", quando: "luta", ok: (x) => x.l.toques >= 30, premio: sineta("Abafada", "#77708f", "#4d4763", "#c9c4d6", ["sineta", 0.6, 0.45]) },
-    // ---------- engraçadas ----------
-    justa: { cat: "secreta", secreta: true, nome: "Justa Causa", texto: "A causa foi você.", req: "No seu turno, perca 3 criaturas suas.", quando: "luta", ok: (x) => x.l.maxMinhas >= 3, premio: verso("Carta de Demissão", "#b92a58", "#d93a6a", "M3 6h18v13H3zM3 6l9 7 9-7") },
-    fenix: { cat: "secreta", secreta: true, nome: "Morreu, mas Passa Bem", texto: "Ela já tem armário no necrotério.", req: "Jogue a Fênix Teimosa 5 vezes na mesma luta.", quando: "luta", ok: (x) => x.l.fenix >= 5, premio: moldura("Chamuscada", "linear-gradient(0deg,#1a1020 0 12%,#e8503a 40%,#f4be3f)") },
-    email: { cat: "secreta", secreta: true, nome: "Podia Ser um E-mail", texto: "Reunião encerrada sem decisões.", req: "Encerre 3 turnos seguidos sem fazer nada e vença a luta.", quando: "venceu", ok: (x) => x.l.maxParado >= 3, premio: titulo("Presente na Reunião") },
-    pombo: { cat: "secreta", secreta: true, nome: "Correio Aéreo", texto: "Mensagem entregue. Na cabeça.", req: "Dê o golpe final no chefe com um Pombo.", quando: "venceu", ok: (x) => x.golpe === "pombo_ficha", premio: sineta("Arrulho", "#aeb7cc", "#77809d", "#ee7a9b", ["inv_pombo", 1, 1.2]) },
-    reiniciar: { cat: "secreta", secreta: true, nome: "Já Tentou Reiniciar?", texto: "Ele ia dizer alguma coisa.", req: "Use a Tela Azul no Dragão no Meio da Frase.", quando: "luta", ok: (x) => x.l.telaAzul, premio: titulo("Suporte Nível 1") },
-    zoo: { cat: "secreta", secreta: true, nome: "Zoológico Sem Alvará", texto: "Nenhum deles assinou nada.", req: "Tenha 3 criaturas capturadas em campo.", quando: "luta", ok: (x) => x.l.capturadas >= 3, premio: verso("Jaula", "#33633f", "#5a9a63", "M3 4h18v16H3zM8 4v16M12 4v16M16 4v16") },
-    // ---------- personagens ----------
-    muquirana: { cat: "classe", nome: "Muquirana de Carteirinha", texto: "A moeda tem até nome.", req: "Vença uma run com o Caçador sem gastar moedas.", quando: "run", ok: (x) => x.run.cls === "cacador" && !!x.run.marcas && !x.run.marcas.gastou, premio: moldura("Cofrinho", "radial-gradient(circle,#ffd34d 0 5px,transparent 6px) 0 0/26px 22px,#ee9ab0") },
-    monologo: { cat: "classe", nome: "Um Golpe, Um Monólogo", texto: "O discurso durou mais que a luta.", req: "Cause 15 de dano ou mais em um golpe com a arma do Shinobi.", quando: "luta", ok: (x) => x.run.cls === "shinobi" && x.l.maxGolpe >= 15, premio: titulo("Dramático") },
-    aluguel: { cat: "classe", nome: "Aluguel em Dia", texto: "O dojo respira até o mês que vem.", req: "Vença uma run com o Shinobi.", quando: "run", ok: (x) => x.run.cls === "shinobi", premio: verso("Dojo", "#8f2f2a", "#c4473d", "M2 7q10-4 20 0M5 11h14M7 7v14M17 7v14") },
-    cama: { cat: "classe", nome: "Sem Sair da Cama", texto: "Levantar era opcional.", req: "Vença uma luta com o Hacker sem jogar criaturas.", quando: "venceu", ok: (x) => x.run.cls === "hacker" && !x.l.criaturas, premio: verso("Travesseiro", "#2a8796", "#6fc7d4", "M4 6q8 3 16 0q-2 6 0 12q-8-3-16 0q2-6 0-12z") },
-    dedetizacao: { cat: "classe", nome: "Dedetização Completa", texto: "O síndico foi avisado.", req: "Vença o Rei dos Ratos antes de ele receber a Ratazana Real.", quando: "venceu", ok: (x) => x.chefe === "ratos" && !x.l.ratazana, premio: moldura("Queijo", "radial-gradient(circle,#c98a2c 0 5px,transparent 6px) 6px 4px/38px 26px,#ffd34d") },
-    cancelado: { cat: "classe", nome: "Show Cancelado", texto: "Devolveram os ingressos.", req: "Vença o Silverpawn antes do Bis.", quando: "venceu", ok: (x) => x.chefe === "silverpawn" && !x.l.bis, premio: titulo("Plateia Difícil") },
-    // ---------- estatísticas: recordes de uma luta ou de um turno ----------
-    ...graus("numeros", "golpe", "Mão Pesada", "Cause # de dano ou mais em um golpe de uma única criatura.", rec2("golpe"), [10, 16, 24], ["Bateu o ponto. E o balcão. E o chefe.", "O chefe pediu para falar com o gerente.", "O golpe tem CEP próprio."], moldura("Punho de Ferro", "linear-gradient(160deg,#dfe5ee 0 40%,#a3adc0 41% 60%,#dfe5ee 61%)")),
-    ...graus("numeros", "dose", "Dose Caprichada", "Deixe uma única criatura inimiga com # de Veneno.", rec2("venenoUm"), [5, 9, 15], ["Uma pitada. Duas. Virou o pote.", "A receita pedia “a gosto”. Foi a gosto.", "A panela derreteu antes do cliente."], verso("Caveira de Cozinha", "#4f9a3a", "#7bd15a", "M6 11q0-8 6-8t6 8l-3 4v4H9v-4zM10 10v1M14 10v1")),
-    ...graus("numeros", "arma", "Porte de Espada", "Ataque com uma arma de # ou mais de ataque.", rec2("arma"), [8, 14, 22], ["Registro em dia. Bom senso, nem tanto.", "Não passa mais no detector. O detector foge.", "A espada agora tem espada."], titulo("Lâmina Registrada")),
-    ...graus("numeros", "turma", "Contratação em Massa", "Ponha # criaturas suas em campo no mesmo turno.", rec2("invocou"), [3, 5, 8], ["Leu os currículos na vertical.", "O refeitório pediu socorro.", "Ninguém sabe o nome de ninguém."], verso("Fila de Admissão", "#c98a2c", "#ffd34d", "M5 8a2 2 0 1 0 .1 0M12 8a2 2 0 1 0 .1 0M19 8a2 2 0 1 0 .1 0M2 20q3-8 6 0M9 20q3-8 6 0M16 20q3-8 6 0")),
-    ...graus("numeros", "combo", "Dois Coelhos", "Destrua # criaturas inimigas com uma única ação.", rec2("acao"), [2, 3], ["Uma cajadada. O cajado pediu férias.", "O terceiro coelho só estava passando."], sineta("Cajadada", "#c98a4b", "#8f5a2c", "#ffffff")),
-    ...graus("numeros", "cura", "Atestado Médico", "Restaure # de vida no mesmo turno.", rec2("cura"), [5, 8, 12], ["Sopa resolve quase tudo.", "O médico assinou sem olhar.", "Voltou melhor do que nasceu."], titulo("Caso de Estudo")),
-    ...graus("numeros", "escudo", "Seguro Contra Tudo", "Anule # danos na mesma luta, com Fumaça, bloqueio ou escudo.", rec2("protecao"), [3, 6, 10], ["Leu a apólice. Funcionou.", "O chefe errou? Não. Você é que é caro.", "A seguradora faliu. Você, não."], moldura("Blindada", "repeating-linear-gradient(90deg,#77809d 0 18px,#aeb7cc 18px 22px)", "#ffffff")),
-    ...graus("numeros", "disco", "Vira o Disco", "Ative a mesma passiva # vezes na mesma luta.", rec2("ativacao"), [5, 9, 14], ["É boa. Mas é a mesma.", "O vizinho já sabe a letra.", "A passiva pediu para ser ativa."], sineta("Disco Riscado", "#3b3560", "#1a1020", "#e8503a")),
-    ...graus("numeros", "efeito", "Efeito Colateral", "Cause # de dano por efeitos, sem contar ataques, na mesma luta.", rec2("efeitos"), [20, 40, 70], ["Estava na bula. Em letra pequena.", "A bula virou livro.", "O livro virou série."], titulo("Contraindicado")),
-    ...graus("numeros", "magias", "Fala Sem Respirar", "Jogue # magias ou equipamentos no mesmo turno.", rec2("magiasTurno"), [4, 6, 9], ["O mestre de cerimônias se perdeu.", "Perdeu o ar no meio da quarta.", "Usou o ar dos outros."], verso("Balão de Fala", "#5b7fe0", "#8fa8ee", "M4 4h16v11h-9l-5 5v-5H4zM8 8h8M8 11h5")),
-    // vencer com um estilo de jogo
-    ...graus("numeros", "estilo", "Carteira Assinada", ["Vença uma luta com 8 cartas do mesmo tipo no baralho.", "Faça isso com 5 tipos diferentes.", "Faça isso com 15 tipos diferentes."], (f) => Object.keys(f.estilos || {}).length, [1, 5, 15], ["Profissão definida. A família respirou.", "Cinco crachás, um pescoço.", "Quinze profissões e nenhuma folga."], titulo("Faz-Tudo")),
-    // ---------- carreira: totais entre runs ----------
-    ...graus("carreira", "plano", "Plano de Cargos", "Vença # lutas.", soma2("lutas"), [10, 50, 200, 500], ["O crachá já tem foto.", "A foto já está velha.", "O crachá virou relíquia.", "A guilda cobra ingresso para ver o crachá."], verso("Crachá de Ouro", "#b57a26", "#ffe08a", "M4 6h16v14H4zM10 2h4v4h-4zM12 9l1 3h3l-2 2 1 3-3-2-3 2 1-3-2-2h3z")),
-    ...graus("carreira", "pessoal", "Departamento Pessoal", "Ponha # criaturas em campo.", soma2("criaturas"), [100, 500, 2e3], ["Todas com contrato de experiência.", "Duas voltaram com nome falso.", "O reino inteiro já trabalhou para você."], titulo("Chefe do RH")),
-    ...graus("carreira", "metas", "Meta Batida", "Cause # de dano aos chefes.", soma2("dano"), [500, 2500, 1e4], ["A meta era 499.", "A meta agora é outra. Sempre é outra.", "O gráfico saiu do papel e subiu pela parede."], moldura("Gráfico", "linear-gradient(155deg,#e9f3ff 0 48%,#4fb286 49% 56%,#e9f3ff 57%)")),
-    ...graus("carreira", "despejo", "Ordem de Despejo", "Destrua # criaturas inimigas.", soma2("derrotou"), [100, 500, 2e3], ["Saíram sem levar a mobília.", "O oficial de justiça pediu autógrafo.", "Sobrou o porão. O porão é seu."], sineta("Martelo do Juiz", "#7a4636", "#5b3226", "#e0a63a", ["carimbo", 0.8, 1.3])),
-    ...graus("carreira", "escada", "Subindo na Vida", ["Vença uma run com contrato de classe E ou maior.", "Vença uma run com contrato de classe B ou maior.", "Vença uma run com contrato de classe S ou maior.", "Vença uma run com contrato de classe SSS."], (f) => (f.rec.contrato ?? -1) + 1, [2, 5, 8, 11], ["Primeiro degrau. Rangeu.", "A vista daqui já cobra ingresso.", "O elevador é só para diretores. Você foi pela janela.", "Leu as letras miúdas. Todas as dez."], verso("Letra Dourada", "#1a1020", "#f4be3f", "M16 6q-8-4-8 1c0 5 8 3 8 8s-8 5-9 1")),
-    ...graus("carreira", "achei", "Achados e Achados", "Libere # cartas de Descoberta.", (f) => Object.keys(f.achados).filter((k) => !k.startsWith("poder:")).length, [3, 12, 31], ["Estavam atrás do balcão o tempo todo.", "A gaveta de baixo também abre.", "Não sobrou gaveta."], moldura("Lupa", "radial-gradient(circle at 30px 50%,#8fe3ff 0 12px,#1a1020 13px 16px,#ffe08a 17px)")),
-    ...graus("carreira", "poderes", "Segunda Opinião", "Libere # poderes heroicos alternativos.", (f) => Object.keys(f.achados).filter((k) => k.startsWith("poder:")).length, [1, 3, 6], ["O primeiro poder ficou com ciúme.", "Agora são três reuniões por dia.", "Tem poder sobrando na geladeira."], titulo("Multitarefa")),
-    ...graus("carreira", "diaria", "Diarista", "Termine # Serviços do Dia.", soma2("dias"), [1, 7, 30], ["Pagou em dinheiro. Trocado.", "Já tem a chave da porta dos fundos.", "A casa é praticamente sua."], sineta("Interfone", "#8fd0b2", "#4fb286", "#1a1020", ["teclas", 0.9, 1.4]))
-  };
-
-  // src/data/keywords.js
-  var PALAVRAS = {
-    Investida: { texto: "Pode atacar no turno em que entra." },
-    Esquivo: { texto: "Pode atacar o herói mesmo com criaturas inimigas em campo." },
-    Atropelar: { texto: "Ao atacar uma criatura, o dano que sobra atinge o herói inimigo." },
-    Tributo: { texto: "Para jogar, sacrifique essa quantidade de criaturas suas. Isso conta como morte." },
-    Oferenda: { texto: "Ativa quando a criatura é sacrificada, e você também compra 1 carta. Uma vez por turno, você pode sacrificar de graça uma criatura com Oferenda. Tributar também ativa." },
-    Veneno: { texto: "No fim do turno do oponente dela, a criatura sofre esse dano. Depois, o Veneno diminui 1. Vários venenos se somam." },
-    Fumaça: { texto: "Cada carga anula o próximo dano que seu herói receberia. Máximo de 3." },
-    Arremesso: { forma: "[Aa]rremess(?:os?|e)", texto: "Gasta 1 de durabilidade da sua arma e causa o ataque dela, sem levar dano de volta. Sem arma, causa 1." },
-    Capturar: { forma: "[Cc]aptur(?:ar|adas?|ou|e|a)", texto: "A criatura inimiga sai de campo sem morrer, e uma cópia dela, com a vida cheia, vai para a sua mão até o fim da luta, custando 1 a mais. Com a mão cheia, a cópia se perde." },
-    Calar: { forma: "Calar|Cale|calada", texto: "A criatura perde os efeitos escritos na carta até sair de campo. Ficam só o ataque e a vida." },
-    Inverter: { forma: "Inverter|[Ii]nvert[ae]", texto: "Troca o ataque pela vida. A vida nunca fica abaixo de 1. Bônus de equipamento e de campo ficam por cima." },
-    Maldição: { forma: "Maldição(?=:)", texto: "Equipamento que você prende a uma criatura inimiga. A mesma maldição não acumula: a nova toma o lugar da igual. Maldições diferentes somam." },
-    "Ao entrar": { cond: true, texto: "Ativa quando a criatura é jogada da mão. Não ativa se outra carta a invocar." },
-    "Ao morrer": { cond: true, texto: "Ativa quando a criatura morre, inclusive por tributo." },
-    "Em campo": { cond: true, texto: "Vale enquanto a criatura estiver viva na mesa." }
-  };
-  var formaDe = (k) => PALAVRAS[k].forma ?? (PALAVRAS[k].cond ? k + "(?=:)" : k);
-  var NOMES = Object.keys(PALAVRAS);
-  var LIMITE2 = ["(?<![\\p{L}])(?:", ")(?![\\p{L}])"];
-  var TODAS2 = new RegExp(LIMITE2[0] + NOMES.map((k) => `(${formaDe(k)})`).join("|") + LIMITE2[1], "gu");
-  var trocaPalavras = (t, f) => t.replace(TODAS2, (m, ...g2) => f(m, NOMES[g2.findIndex((x, i) => i < NOMES.length && x !== void 0)]));
-  var palavrasDe = (t) => {
-    const s = /* @__PURE__ */ new Set();
-    trocaPalavras(t, (m, k) => {
-      s.add(k);
-      return m;
-    });
-    return NOMES.filter((k) => s.has(k));
-  };
-
   // src/ui/quitado.js
   var caixas = Array.from({ length: 10 }, (_, i) => `<g transform="translate(${92 + i % 5 * 46} ${112 + (i / 5 | 0) * 46})"><rect width="30" height="30" rx="5" fill="#fffaf0" stroke="#1a1020" stroke-width="5"/><path d="M6 15l8 9 17-24" fill="none" stroke="#2f9e76" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></g>`).join("");
-  var QUITADO = `<div class="quitado" role="img" aria-label="Quitado"><svg viewBox="0 0 400 340">
+  var QUITADO = `<div class="quitado" role="img" aria-label="${t("Quitado")}"><svg viewBox="0 0 400 340">
 <path d="M62 22l262-8 14 292-34 14-30-12-34 15-32-13-34 14-32-13-32 14-34-13z" fill="#f3e3bd" stroke="#1a1020" stroke-width="9" stroke-linejoin="round"/><path d="M324 14l14 292-34 14-6-305z" fill="#dcc48f"/>
-<text x="192" y="78" font-family="Gra" font-weight="800" font-size="38" text-anchor="middle" fill="#1a1020">CONTRATO</text><path d="M88 92h212" stroke="#1a1020" stroke-width="5" stroke-linecap="round"/>
+<text x="192" y="78" font-family="Gra" font-weight="800" font-size="38" text-anchor="middle" fill="#1a1020">${t("CONTRATO")}</text><path d="M88 92h212" stroke="#1a1020" stroke-width="5" stroke-linecap="round"/>
 ${caixas}<path d="M88 288q14-26 24-6t24-4 26 0 30-4" fill="none" stroke="#3d4aa8" stroke-width="5" stroke-linecap="round"/>
-<g transform="rotate(-9 200 218)" fill="none" stroke="#c81e46"><rect x="14" y="170" width="372" height="98" rx="14" fill="#fbeed0" stroke-width="11"/><rect x="29" y="185" width="342" height="68" rx="7" stroke-width="4"/><text x="200" y="244" font-family="Gra" font-weight="800" font-size="70" text-anchor="middle" textLength="312" lengthAdjust="spacingAndGlyphs" fill="#c81e46" stroke="none">QUITADO</text></g></svg></div>`;
+<g transform="rotate(-9 200 218)" fill="none" stroke="#c81e46"><rect x="14" y="170" width="372" height="98" rx="14" fill="#fbeed0" stroke-width="11"/><rect x="29" y="185" width="342" height="68" rx="7" stroke-width="4"/><text x="200" y="244" font-family="Gra" font-weight="800" font-size="70" text-anchor="middle" textLength="312" lengthAdjust="spacingAndGlyphs" fill="#c81e46" stroke="none">${t("QUITADO")}</text></g></svg></div>`;
 
   // src/ui/palavras.js
   var DES = {
@@ -4793,11 +8320,11 @@ ${caixas}<path d="M88 288q14-26 24-6t24-4 26 0 30-4" fill="none" stroke="#3d4aa8
     "Em campo": '<path class="c" d="M8 24h24v7H8z"/><path d="M20 24V6M20 7l12 4-12 5"/>'
   };
   var icone = (k) => `<svg class="pcic" viewBox="0 0 40 40" aria-hidden="true">${DES[k]}</svg>`;
-  var marca2 = (t) => trocaPalavras(t, (m, k) => `<dfn class="${PALAVRAS[k].cond ? "pcond" : "pc"}" data-pc="${k}">${m}</dfn>`);
-  var explica = (t) => palavrasDe(t).filter((k) => !PALAVRAS[k].cond).map((k) => `<small class="expl"><b>${k}:</b> ${PALAVRAS[k].texto}</small>`).join("");
+  var marca2 = (x) => trocaPalavras(x, (m, k) => `<dfn class="${PALAVRAS[k].cond ? "pcond" : "pc"}" data-pc="${k}">${m}</dfn>`);
+  var explica = (x) => palavrasDe(x).filter((k) => !PALAVRAS[k].cond).map((k) => `<small class="expl"><b>${nomePalavra(k)}:</b> ${PALAVRAS[k].texto}</small>`).join("");
   var glossario = () => {
-    const l2 = (c) => Object.keys(PALAVRAS).filter((k) => !!PALAVRAS[k].cond === c).map((k) => `<div>${icone(k)}<p><b>${k}</b>${PALAVRAS[k].texto}</p></div>`).join("");
-    return `<div class="gloss">${l2(false)}</div><h3>Quando o efeito acontece</h3><div class="gloss">${l2(true)}</div>`;
+    const l2 = (c) => Object.keys(PALAVRAS).filter((k) => !!PALAVRAS[k].cond === c).map((k) => `<div>${icone(k)}<p><b>${nomePalavra(k)}</b>${PALAVRAS[k].texto}</p></div>`).join("");
+    return `<div class="gloss">${l2(false)}</div><h3>${t("Quando o efeito acontece")}</h3><div class="gloss">${l2(true)}</div>`;
   };
   function ligaPalavras(tip, posicao, livre) {
     let atual = null;
@@ -4812,7 +8339,7 @@ ${caixas}<path d="M88 288q14-26 24-6t24-4 26 0 30-4" fill="none" stroke="#3d4aa8
       if (!livre()) return;
       atual = el;
       const k = el.dataset.pc;
-      tip.innerHTML = `<b>${icone(k)}${k}</b>${PALAVRAS[k].texto}`;
+      tip.innerHTML = `<b>${icone(k)}${nomePalavra(k)}</b>${PALAVRAS[k].texto}`;
       tip.classList.add("dapc");
       const { x, y } = posicao(el, tip);
       tip.style.left = x + "px";
@@ -4855,7 +8382,7 @@ ${caixas}<path d="M88 288q14-26 24-6t24-4 26 0 30-4" fill="none" stroke="#3d4aa8
   var e = (cx2, cy, rx, ry, fill, o4 = "") => `<ellipse cx="${cx2}" cy="${cy}" rx="${rx}" ry="${ry}" fill="${fill}" ${o4}/>`;
   var dot = (cx2, cy, r2, fill = INK) => e(cx2, cy, r2, r2, fill, NS);
   var r = (x, y, w, h, fill, rx = 2, o4 = "") => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${fill}" ${o4}/>`;
-  var text = (x, y, size, t, fill = INK, o4 = "", w = 0) => `<text x="${x}" y="${y}" font-size="${size}" text-anchor="middle" font-weight="900" font-family="Barlow Semi Condensed, Arial Narrow, sans-serif" fill="${fill}" ${/stroke=/.test(o4) ? "" : NS} ${o4} ${w ? `textLength="${w}" lengthAdjust="spacingAndGlyphs"` : ""}>${t}</text>`;
+  var text = (x, y, size, t2, fill = INK, o4 = "", w = 0) => `<text x="${x}" y="${y}" font-size="${size}" text-anchor="middle" font-weight="900" font-family="Barlow Semi Condensed, Arial Narrow, sans-serif" fill="${fill}" ${/stroke=/.test(o4) ? "" : NS} ${o4} ${w ? `textLength="${w}" lengthAdjust="spacingAndGlyphs"` : ""}>${t2}</text>`;
   var eyes = (body3) => `<g class="eyes">${body3}</g>`;
   var g = (transform2, body3) => `<g transform="${transform2}">${body3}</g>`;
   var layer = (cls2, body3) => `<svg class="portrait ${cls2}" viewBox="0 0 120 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">${body3}</svg>`;
@@ -4992,7 +8519,7 @@ ${caixas}<path d="M88 288q14-26 24-6t24-4 26 0 30-4" fill="none" stroke="#3d4aa8
   var fio = (d, c, w = 5) => p(d, L, `stroke-width="${w + 6}"`) + p(d, L, `stroke="${c}" stroke-width="${w}"`);
   var risco = (d, w = 3) => p(d, L, `stroke-width="${w}"`);
   var luz = (d, c = "#fff3c8", w = 4) => p(d, L, `stroke="${c}" stroke-width="${w}"`);
-  var letra = (x, y, s, t, c = "#fff") => text(x, y, s, t, c, `style="paint-order:stroke;stroke:${INK};stroke-width:5px"`);
+  var letra = (x, y, s, t2, c = "#fff") => text(x, y, s, t2, c, `style="paint-order:stroke;stroke:${INK};stroke-width:5px"`);
   var balao = (x, y, s, c, dentro = "") => g(`translate(${x} ${y}) scale(${s})`, p("M-26 -18 H26 Q32 -18 32 -10 V10 Q32 18 26 18 H4 L-8 32 L-8 18 H-26 Q-32 18 -32 10 V-10 Q-32 -18 -26 -18Z", c) + dentro);
   var linhas = risco("M-20 -8 H20 M-20 0 H20 M-20 8 H8", 3.4);
   var tesoura = (x, y, a, s = 1) => g(`translate(${x} ${y}) rotate(${a}) scale(${s})`, p("M-4 4 L10 -52 L16 -48 L6 6Z M4 4 L-10 -52 L-16 -48 L-6 6Z", "#dfe5ee", 'stroke-width="3"') + e(-13, 18, 10, 12, L, 'stroke-width="11"') + e(13, 18, 10, 12, L, 'stroke-width="11"') + e(-13, 18, 10, 12, L, 'stroke="#e23b4e" stroke-width="5"') + e(13, 18, 10, 12, L, 'stroke="#e23b4e" stroke-width="5"'));
@@ -5782,7 +9309,7 @@ ${caixas}<path d="M88 288q14-26 24-6t24-4 26 0 30-4" fill="none" stroke="#3d4aa8
   var fio3 = (d, c, w = 5) => p(d, L3, `stroke-width="${w + 6}"`) + p(d, L3, `stroke="${c}" stroke-width="${w}"`);
   var risco3 = (d, w = 3) => p(d, L3, `stroke-width="${w}"`);
   var luz3 = (d, c = "#fff3c8", w = 4) => p(d, L3, `stroke="${c}" stroke-width="${w}"`);
-  var letra2 = (x, y, s, t, c = "#fff") => text(x, y, s, t, c, `style="paint-order:stroke;stroke:${INK};stroke-width:5px"`);
+  var letra2 = (x, y, s, t2, c = "#fff") => text(x, y, s, t2, c, `style="paint-order:stroke;stroke:${INK};stroke-width:5px"`);
   var cavalo = ({ pelo = "#a8653c", sombra = "#7e4828", focinho = "#e8c49c", crina = "#3a2a3e", olhos: olhos3 } = {}) => [
     p("M42 26 L34 -2 L56 16Z M78 26 L86 -2 L64 16Z", pelo),
     flat("M43 20 L39 6 L51 16Z M77 20 L81 6 L69 16Z", "#f2b8a0"),
@@ -6080,7 +9607,7 @@ ${caixas}<path d="M88 288q14-26 24-6t24-4 26 0 30-4" fill="none" stroke="#3d4aa8
   var linha2 = (d, c, w) => p(d, "none", `stroke-width="${w + 6}"`) + p(d, "none", `stroke="${c}" stroke-width="${w}"`);
   var risco5 = (d, c, w = 4) => p(d, "none", `stroke="${c}" stroke-width="${w}"`);
   var olhos = (x1, x2, y, R2 = 7, dx = 0) => eyes(e(x1, y, R2, R2 + 1, "#fff") + e(x2, y, R2, R2 + 1, "#fff") + dot(x1 + dx, y + 1, R2 * 0.45) + dot(x2 + dx, y + 1, R2 * 0.45));
-  var placa = (x, y, w, h, t, s, rot = 0, cor2 = "#fff", tinta = INK) => g(`rotate(${rot} ${x + w / 2} ${y + h / 2})`, r(x, y, w, h, cor2, 3) + text(x + w / 2, y + h / 2 + s * 0.36, s, t, tinta, "", w - 10));
+  var placa = (x, y, w, h, t2, s, rot = 0, cor2 = "#fff", tinta = INK) => g(`rotate(${rot} ${x + w / 2} ${y + h / 2})`, r(x, y, w, h, cor2, 3) + text(x + w / 2, y + h / 2 + s * 0.36, s, t2, tinta, "", w - 10));
   var corpo = (cor2, y = 92) => p(`M12 124 Q16 ${y + 8} 44 ${y} H76 Q104 ${y + 8} 108 124Z`, cor2);
   var kunai2 = (x, y, rot, s = 1, lam = aco2, cor2 = rubro2) => g(`translate(${x} ${y}) rotate(${rot}) scale(${s})`, p("M0 -34 L11 -8 L0 8 L-11 -8Z", lam) + r(-4, 6, 8, 16, cor2, 1) + e(0, 27, 5, 5, "none", 'stroke-width="7"') + e(0, 27, 5, 5, "none", `stroke="${acoEsc2}" stroke-width="2.4"`));
   var verdeC = (b2) => idPhoto("#4c8a4f", "#8fc46a", J(b2));
@@ -6932,7 +10459,7 @@ ${caixas}<path d="M88 288q14-26 24-6t24-4 26 0 30-4" fill="none" stroke="#3d4aa8
   var NSo = 'stroke="none"';
   var linha3 = (d, c, w) => p(d, "none", `stroke-width="${w + 6}"`) + p(d, "none", `stroke="${c}" stroke-width="${w}"`);
   var risco6 = (d, c, w = 4) => p(d, "none", `stroke="${c}" stroke-width="${w}"`);
-  var placa2 = (x, y, w, h, t, s, rot = 0, cor2 = "#fff", tinta = INK) => g(`rotate(${rot} ${x + w / 2} ${y + h / 2})`, r(x, y, w, h, cor2, 3) + text(x + w / 2, y + h / 2 + s * 0.36, s, t, tinta, "", w - 10));
+  var placa2 = (x, y, w, h, t2, s, rot = 0, cor2 = "#fff", tinta = INK) => g(`rotate(${rot} ${x + w / 2} ${y + h / 2})`, r(x, y, w, h, cor2, 3) + text(x + w / 2, y + h / 2 + s * 0.36, s, t2, tinta, "", w - 10));
   var olhos2 = (x1, x2, y, R2 = 7, dx = 1) => eyes(e(x1, y, R2, R2 + 1, "#fff") + e(x2, y, R2, R2 + 1, "#fff") + dot(x1 + dx, y + 1, R2 * 0.45) + dot(x2 + dx, y + 1, R2 * 0.45));
   var bravas = (x1, x2, y) => p(`M${x1 - 9} ${y - 4} L${x1 + 8} ${y + 3} M${x2 + 9} ${y - 4} L${x2 - 8} ${y + 3}`, "none", 'stroke-width="5"');
   var bolha = (x, y, R2 = 5, c = verde2) => e(x, y, R2, R2, c, 'stroke-width="2.6"');
@@ -7002,14 +10529,14 @@ ${caixas}<path d="M88 288q14-26 24-6t24-4 26 0 30-4" fill="none" stroke="#3d4aa8
   };
   var hacker5 = {
     encerrar: () => palco([r(8, 14, 104, 70, "#2f2a40", 6), r(14, 20, 92, 58, "#14101c", 4), g("translate(60 44) scale(.5)", p("M-30 30 Q-26 6 0 6 Q26 6 30 30Z", "#e23b4e") + e(0, -14, 22, 24, "#f0c09a") + olhos2(-9, 9, -16, 7) + p("M-8 0 Q0 6 8 0", "none") + p("M-26 -14 Q-26 -44 0 -44 Q26 -44 26 -14 Q0 -30 -26 -14Z", "#3a2418")), placa2(8, 66, 60, 15, "só mais uma!", 10, 0, "#ffe46b"), p("M44 84 V94 H30 M76 84 V94 H90", "none", 'stroke-width="5"'), e(92, 79, 19, 15, "#8a1f33"), e(92, 74, 19, 15, "#ff3b55"), r(85, 67, 14, 14, "#fff", 3)]),
-    boa_noite: () => palco([r(6, 16, 80, 62, "#2f2a40", 6), r(12, 22, 68, 50, "#ffd98a", 4), e(66, 36, 9, 9, "#ffb03a", 'stroke-width="2.6"'), g("translate(42 58) scale(.52)", p("M-34 28 Q-28 4 0 4 Q28 4 34 28Z", "#e23b4e") + e(0, -18, 24, 26, "#f0c09a") + olhos2(-9, 9, -20, 7) + p("M-10 -4 Q0 8 10 -4Z", "#7a1f33", 'stroke-width="4"') + p("M-26 -20 Q-26 -50 0 -50 Q26 -50 26 -20 Q0 -36 -26 -20Z", "#3a2418") + p("M-30 -18 Q-32 -54 0 -54 Q32 -54 30 -18", "none", 'stroke-width="7"') + e(-29, -14, 7, 10, "#59d8ff") + e(29, -14, 7, 10, "#59d8ff")), aoVivo(14, 24), p("M36 78 V90 H20 M56 78 V90 H72", "none", 'stroke-width="5"'), [[72, 60, "boa noite!", "#fff"], [66, 78, "são 10h", "#ffe46b"], [76, 96, "BOM DIA", "#8fe3ff"]].map(([x, y, t, c]) => placa2(x, y, 46, 15, t, 10, 0, c)).join("")]),
+    boa_noite: () => palco([r(6, 16, 80, 62, "#2f2a40", 6), r(12, 22, 68, 50, "#ffd98a", 4), e(66, 36, 9, 9, "#ffb03a", 'stroke-width="2.6"'), g("translate(42 58) scale(.52)", p("M-34 28 Q-28 4 0 4 Q28 4 34 28Z", "#e23b4e") + e(0, -18, 24, 26, "#f0c09a") + olhos2(-9, 9, -20, 7) + p("M-10 -4 Q0 8 10 -4Z", "#7a1f33", 'stroke-width="4"') + p("M-26 -20 Q-26 -50 0 -50 Q26 -50 26 -20 Q0 -36 -26 -20Z", "#3a2418") + p("M-30 -18 Q-32 -54 0 -54 Q32 -54 30 -18", "none", 'stroke-width="7"') + e(-29, -14, 7, 10, "#59d8ff") + e(29, -14, 7, 10, "#59d8ff")), aoVivo(14, 24), p("M36 78 V90 H20 M56 78 V90 H72", "none", 'stroke-width="5"'), [[72, 60, "boa noite!", "#fff"], [66, 78, "são 10h", "#ffe46b"], [76, 96, "BOM DIA", "#8fe3ff"]].map(([x, y, t2, c]) => placa2(x, y, 46, 15, t2, 10, 0, c)).join("")]),
     fa_um: () => estudio([corpo2("#ff5f8f"), g("translate(0 26)", coracao(60, 84, 1.1, "#fff")), human({ skin: "#8f5a3c", dark: "#6e412a", look: false, mouth: "M42 72 Q60 96 78 72 Q74 90 60 90 Q46 90 42 72Z" }), eyes(coracao(47, 57, 0.85) + coracao(73, 57, 0.85)), p("M30 50 Q26 12 60 14 Q94 12 90 50 Q84 34 60 34 Q36 34 30 50Z", "#2c1a14"), e(26, 34, 13, 14, "#2c1a14"), e(94, 34, 13, 14, "#2c1a14"), linha3("M12 124 L18 86", "#8f5a3c", 7), linha3("M108 124 L102 86", "#8f5a3c", 7), placa2(2, 62, 40, 24, "Nº 1", 17, -10, ouro2), p("M96 86 Q92 64 98 58 L104 60 L103 72 H112 Q116 74 112 88Z", ouro2)]),
     camera_capacete: () => estudio([p("M20 124 V60 Q20 14 60 14 Q100 14 100 60 V124 L88 112 L76 124 L64 112 L52 124 L40 112 L30 124Z", "#f3f0ff"), flat("M98 60 V120 L88 110 L78 120 Q90 70 74 18 Q98 28 98 60Z", "#cfc8ec"), eyes(e(46, 56, 9, 12, INK) + e(74, 56, 9, 12, INK) + dot(49, 52, 3.4, "#fff") + dot(77, 52, 3.4, "#fff")), p("M52 78 H68", "none", 'stroke-width="4"'), e(34, 72, 6, 4, "#ff9fc0", NSo), e(86, 72, 6, 4, "#ff9fc0", NSo), p("M24 50 Q20 10 60 10 Q100 10 96 50", "none", 'stroke-width="9"'), risco6("M24 50 Q20 10 60 10 Q100 10 96 50", "#59d8ff", 4), r(16, 42, 13, 24, "#4a6fd0", 6), r(91, 42, 13, 24, "#4a6fd0", 6), g("translate(60 100)", p("M-24 -12 H24 V10 H-24Z", "#2f2a40") + r(-20, -8, 40, 14, "#ffd98a", 2, 'stroke-width="2.4"') + text(0, 4, 11, "0 msgs", INK, "", 32)), aoVivo(2, 4)]),
     doacao: () => palco([g("translate(60 74)", p("M-48 -22 L-34 -40 H34 L48 -22 V38 H-48Z", "#ff5f8f") + flat("M46 -21 V36 H26 L30 -38 H33Z", "#d13f70") + p("M-48 -22 H48", "none", 'stroke-width="4"') + r(-10, -40, 20, 78, ouro2, 0) + p("M0 -40 Q-34 -72 -30 -46 Q-24 -36 0 -40 Q34 -72 30 -46 Q24 -36 0 -40Z", ouro2)), [[16, 24, 9], [100, 20, 11], [108, 48, 8], [10, 56, 7]].map(([x, y, R2]) => e(x, y, R2, R2, "#ffc93a") + text(x, y + R2 * 0.45, R2 * 1.3, "$", "#a86a12")).join(""), placa2(18, 88, 84, 20, "ANÔNIMO DOOU 5", 12, -4)]),
     reacao: () => estudio([p("M60 60 L-10 20 M60 60 L-10 100 M60 60 L130 20 M60 60 L130 100 M60 60 V-10", "none", 'stroke="#fff" stroke-width="5" stroke-opacity=".55"'), corpo2("#4a6fd0", 98), p("M32 46 Q30 100 60 108 Q90 100 88 46 Q86 18 60 18 Q34 18 32 46Z", "#f0c09a"), flat("M86 46 Q88 96 62 106 Q80 82 74 22 Q84 28 86 46Z", "#d59a72"), eyes(e(46, 46, 11, 13, "#fff") + e(74, 46, 11, 13, "#fff") + dot(46, 47, 3) + dot(74, 47, 3)), p("M36 28 Q46 20 54 28 M66 28 Q74 20 84 28", "none", 'stroke-width="4"'), e(60, 84, 13, 18, "#7a1f33"), p("M50 92 Q60 84 70 92 Q68 102 60 102 Q52 102 50 92Z", "#ff7a8f", 'stroke-width="2"'), p("M32 40 Q30 6 60 6 Q92 6 88 40 L80 24 L70 30 L60 20 L48 30 L40 24Z", "#c9502a"), linha3("M12 122 Q8 84 30 74", "#f0c09a", 9), linha3("M108 122 Q112 84 90 74", "#f0c09a", 9), text(16, 34, 30, "!", ouro2, `stroke="${INK}" stroke-width="5" paint-order="stroke"`), text(104, 34, 30, "?", ouro2, `stroke="${INK}" stroke-width="5" paint-order="stroke"`)]),
     moderador: () => estudio([corpo2("#24203a"), p("M44 92 L60 120 L76 92", "#59c9b0"), human({ skin: "#e8ab84", dark: "#c98a62", look: false, mouth: "M48 82 H72" }), p("M34 50 H86 L80 66 H64 L60 58 L56 66 H40Z", "#1d2230"), risco6("M42 54 L50 60 M68 54 L76 60", "#8fe3ff", 3), p("M32 48 Q30 18 60 18 Q90 18 88 48 L84 34 H36Z", "#5a3a24"), p("M36 72 Q40 96 60 97 Q80 96 84 72 Q74 90 60 90 Q46 90 36 72Z", "#5a3a24"), g("rotate(28 92 66)", linha3("M92 66 V120", madeira3, 7) + r(68, 40, 48, 28, "#8a5fc4", 5) + r(66, 46, 8, 16, ouro2, 2) + r(110, 46, 8, 16, ouro2, 2) + text(92, 60, 16, "BAN", "#fff", "", 28))]),
     doze_horas: () => noite2([e(60, 62, 48, 48, "#fff"), e(60, 62, 48, 48, "none", `stroke="${rubro3}" stroke-width="6"`), risco6("M60 22 V30 M60 94 V102 M20 62 H28 M92 62 H100", INK, 4), g("translate(60 66)", olhos2(-15, 15, -8, 10, 0) + p("M-24 -17 Q-15 -14 -6 -15 M24 -17 Q15 -14 6 -15", "none", 'stroke-width="5"') + p("M-24 6 Q-15 11 -7 6 M24 6 Q15 11 7 6", "none", 'stroke="#a98ad0" stroke-width="4"') + p("M-10 20 Q0 15 10 20", "none", 'stroke-width="4"')), aoVivo(2, 4), g("translate(98 100)", p("M-13 -14 H11 V12 Q-1 18 -13 12Z", "#fff") + p("M11 -8 Q24 -6 20 4 Q18 8 11 7", "none", 'stroke-width="4"') + risco6("M-6 -20 Q-11 -28 -5 -34 M4 -20 Q-1 -28 5 -34", "#fff", 3)), text(102, 20, 17, "24h", ouro2, `stroke="${INK}" stroke-width="4" paint-order="stroke"`)]),
-    enquete: () => palco([r(8, 10, 104, 100, "#fff", 8), text(60, 30, 15, "O QUE ELE FAZ?", INK, "", 80), [[40, "ATACA", 58, "#59c9b0"], [62, "CURA", 40, "#8fb8ff"], [84, "C", 88, "#ff5f8f"]].map(([y, t, w, c]) => r(16, y, 88, 16, "#ece8f5", 4, 'stroke-width="2.6"') + flat(`M18 ${y + 2} H${18 + w * 0.95} V${y + 14} H18Z`, c) + text(20 + t.length * 4.4, y + 12.5, 12, t, INK)).join(""), g("translate(100 96) rotate(-24)", p("M-6 24 V4 L-14 8 Q-20 4 -14 -2 L-4 -8 V-26 Q0 -32 5 -26 V-8 L18 -4 Q22 2 18 24Z", "#f0c09a"))]),
+    enquete: () => palco([r(8, 10, 104, 100, "#fff", 8), text(60, 30, 15, "O QUE ELE FAZ?", INK, "", 80), [[40, "ATACA", 58, "#59c9b0"], [62, "CURA", 40, "#8fb8ff"], [84, "C", 88, "#ff5f8f"]].map(([y, t2, w, c]) => r(16, y, 88, 16, "#ece8f5", 4, 'stroke-width="2.6"') + flat(`M18 ${y + 2} H${18 + w * 0.95} V${y + 14} H18Z`, c) + text(20 + t2.length * 4.4, y + 12.5, 12, t2, INK)).join(""), g("translate(100 96) rotate(-24)", p("M-6 24 V4 L-14 8 Q-20 4 -14 -2 L-4 -8 V-26 Q0 -32 5 -26 V-8 L18 -4 Q22 2 18 24Z", "#f0c09a"))]),
     raid: () => palco([[[18, 48, "#59c9b0"], [102, 48, "#ffb03a"], [60, 34, "#ff5f8f"], [36, 78, "#8fb8ff"], [84, 78, "#9be37a"]].map(([x, y, c]) => p(`M${x - 24} ${y + 50} Q${x - 22} ${y + 18} ${x} ${y + 16} Q${x + 22} ${y + 18} ${x + 24} ${y + 50}Z`, c) + e(x, y, 17, 18, c === "#ff5f8f" || c === "#8fb8ff" ? "#c98a5c" : "#f0c09a") + olhos2(x - 6, x + 6, y - 2, 4.4) + p(`M${x - 7} ${y + 7} Q${x} ${y + 15} ${x + 7} ${y + 7}Z`, "#7a1f33", 'stroke-width="2.4"')).join(""), placa2(26, -2, 68, 18, "OI OI OI OI", 13, -3, ouro2), coracao(10, 14, 0.8), coracao(110, 16, 0.8)]),
     patrocinador: () => estudio([corpo2("#d9628f"), p("M44 92 Q60 108 76 92 L80 104 Q60 118 40 104Z", "#fff"), [[34, 108], [86, 108], [24, 118], [96, 118]].map(([x, y]) => e(x, y, 4, 4, ouro2, 'stroke-width="2"')).join(""), human({ skin: "#f3cba8", dark: "#d8a57e", look: false, mouth: "M48 78 Q60 88 72 78" }), p("M40 68 Q44 72 42 78 M80 68 Q76 72 78 78 M50 40 Q60 37 70 40", "none", 'stroke-width="2.4"'), e(40, 74, 6, 4, "#ff9fb0", NSo), e(80, 74, 6, 4, "#ff9fb0", NSo), eyes(e(47, 58, 11, 11, "#d9f3ff") + e(73, 58, 11, 11, "#d9f3ff") + dot(48, 60, 4.5) + dot(72, 60, 4.5) + dot(50, 58, 1.5, "#fff") + dot(74, 58, 1.5, "#fff")), p("M58 57 H62", "none", 'stroke-width="4"'), [[34, 40, 12], [44, 24, 13], [62, 17, 14], [80, 26, 13], [88, 42, 11]].map(([x, y, R2]) => e(x, y, R2, R2, "#d8d3e3")).join(""), flat("M40 34 Q60 22 82 34 L80 42 Q60 32 42 42Z", "#d8d3e3"), linha3("M24 124 L36 108", "#f3cba8", 8), g("rotate(-12 40 96)", r(28, 78, 24, 38, "#2f2a40", 4) + r(31, 82, 18, 26, "#59d8ff", 1, 'stroke-width="2.2"') + coracao(40, 95, 0.55)), placa2(74, 78, 44, 18, "OI NETO", 12, 6), coracao(102, 18, 0.8), coracao(14, 26, 0.65)]),
     avatar_dragao: () => estudio([p("M34 34 L18 -4 L52 20Z M86 34 L102 -4 L68 20Z", ouro2), corpo2("#7a4fd0"), p("M28 44 Q10 80 26 112 Q42 104 38 64Z M92 44 Q110 80 94 112 Q78 104 82 64Z", "#59d8c4"), human({ skin: "#ffe0cc", dark: "#f0bfa8", look: false, mouth: "M50 80 Q60 90 70 80Z" }), p("M62 82 L65 87 L68 81Z", "#fff", 'stroke-width="1.6"'), eyes(e(46, 60, 10, 13, "#fff") + e(74, 60, 10, 13, "#fff") + e(46, 62, 7, 10, "#b34fd8", 'stroke-width="2"') + e(74, 62, 7, 10, "#b34fd8", 'stroke-width="2"') + dot(48, 57, 3.4, "#fff") + dot(76, 57, 3.4, "#fff") + dot(43, 67, 1.8, "#fff") + dot(71, 67, 1.8, "#fff")), e(34, 75, 5, 3, "#ff9fb0", 'stroke="none"'), e(86, 75, 5, 3, "#ff9fb0", 'stroke="none"'), p("M28 54 Q24 16 60 16 Q96 16 92 54 L82 38 L72 50 L64 34 L52 50 L44 36Z", "#59d8c4"), flat("M90 50 Q92 22 70 18 Q82 28 82 38Z", "#34ab98"), p("M100 122 Q122 110 114 88 L122 78 L104 82 Q110 102 92 112Z", "#7bd15a"), aoVivo(2, 104)]),
@@ -7388,7 +10915,7 @@ ${caixas}<path d="M88 288q14-26 24-6t24-4 26 0 30-4" fill="none" stroke="#3d4aa8
       lamina_ruina: () => prop("#241a34", "#34244a", luz5("M60 60 L20 -8 M60 60 L100 -8 M60 60 L-6 70 M60 60 L126 70", "#8f2436", 7) + g("rotate(14 60 60)", lamina2)),
       arsenal: () => prop("#2e3450", "#3a4264", [p("M12 118 V44 Q14 8 60 6 Q106 8 108 44 V118Z", "#5a5a78"), p("M24 118 V48 Q26 20 60 18 Q94 20 96 48 V118Z", "#1c1626"), g("translate(40 74) rotate(-10) scale(.56) translate(-60 -60)", lamina2), g("translate(80 74) rotate(10) scale(.56) translate(-60 -60)", tridente), g("translate(60 78) scale(.5) translate(-60 -60)", p("M20 20 Q60 4 100 20 Q104 80 60 114 Q16 80 20 20Z", SANGUE) + luz5("M20 20 Q60 4 100 20 Q104 80 60 114 Q16 80 20 20Z", OURO, 6))].join("")),
       conselho: () => prop("#3a2e28", "#4a3c34", [p("M2 34 L104 14 L118 96 L16 114Z", "#d8c08a"), flat("M104 16 L116 94 L70 103 Q100 70 88 19Z", "#b89a64"), luz5("M22 92 Q40 60 58 72 T96 38", SANGUE, 5), risco7("M30 48 L42 58 M42 46 L31 60", 4), p("M84 30 L98 26 L96 44Z", "#5a7a5a", 'stroke-width="2.6"'), g("translate(66 58) rotate(28) scale(.42) translate(-60 -110)", lamina2), e(20, 26, 9, 5, "#f3e6c8"), r(12, 26, 16, 22, "#f3e6c8", 3), p("M20 22 Q12 10 20 -2 Q28 10 20 22Z", "#ffb35a")].join("")),
-      reliquia: () => prop("#4a3414", "#63481e", ["rotate(0 60 60) translate(0 -3)", "rotate(120 60 60) translate(0 -3)", "rotate(240 60 60) translate(0 -3)"].map((t, i) => g(t, p("M45 49 A19 19 0 0 1 75 49 L100 30 A50 50 0 0 0 20 30Z", OURO) + flat("M65 41 L72 14 A48 48 0 0 1 98 31 L76 48Z", OURO2) + e(60, 26, 7, 7, ["#c8283c", "#3f7ac8", "#4f9a5a"][i], 'stroke-width="2.8"'))).join("") + p("M60 47 L71 60 L60 73 L49 60Z", "#fff3c8")),
+      reliquia: () => prop("#4a3414", "#63481e", ["rotate(0 60 60) translate(0 -3)", "rotate(120 60 60) translate(0 -3)", "rotate(240 60 60) translate(0 -3)"].map((t2, i) => g(t2, p("M45 49 A19 19 0 0 1 75 49 L100 30 A50 50 0 0 0 20 30Z", OURO) + flat("M65 41 L72 14 A48 48 0 0 1 98 31 L76 48Z", OURO2) + e(60, 26, 7, 7, ["#c8283c", "#3f7ac8", "#4f9a5a"][i], 'stroke-width="2.8"'))).join("") + p("M60 47 L71 60 L60 73 L49 60Z", "#fff3c8")),
       convocar: () => prop("#3a2434", "#4c3044", [p("M12 88 Q34 96 60 78 Q82 62 88 30 L114 38 Q108 88 68 108 Q36 120 10 104Z", PRESA), flat("M110 42 Q102 84 66 104 Q38 116 14 102 Q44 104 68 88 Q92 72 98 36Z", "#cdb98c"), p("M86 32 Q100 18 116 36 Q108 46 86 32Z", "#4a3a34"), fio6("M44 84 L52 104 M72 66 L88 84", OURO, 5), p("M12 86 L4 90 V104 L12 106Z", OURO), luz5("M96 14 L100 0 M112 18 L122 6 M84 16 L80 2", "#ffe08a")].join("")),
       requiem: () => prop("#221a34", "#2e2446", [...[[14, 40], [28, 24], [42, 10], [56, -2], [70, 10], [84, 24], [98, 40]].map(([x, y]) => p(`M${x} 88 V${y} L${x + 6} ${y - 8} L${x + 12} ${y} V88Z`, OURO) + flat(`M${x + 11} 87 V${y + 1} L${x + 7} ${y - 4} V87Z`, OURO2) + p(`M${x + 2} 74 H${x + 10} L${x + 6} 66Z`, INK, 'stroke="none"')), p("M4 86 H116 V122 H4Z", "#4a2a34"), r(16, 96, 88, 14, PRESA, 2), risco7("M30 96 V110 M44 96 V110 M58 96 V110 M72 96 V110 M86 96 V110", 2.4), flat("M26 96 H34 V104 H26Z M40 96 H48 V104 H40Z M68 96 H76 V104 H68Z M82 96 H90 V104 H82Z", INK)].join("")),
       p_meu: () => prop("#5a1a2a", "#722436", [g("translate(60 50) rotate(150) scale(.62) translate(-60 -60)", lamina2), p("M28 124 L32 84 Q22 62 34 58 L82 56 Q98 58 94 78 L86 124Z", "#66734e"), flat("M92 78 L84 124 H70 Q86 90 80 57 Q96 60 92 78Z", "#465238"), risco7("M46 58 V78 M62 57 V78 M78 57 V76", 3.4), p("M28 74 Q40 66 58 76 L56 88 Q40 84 30 88Z", "#66734e")].join("")),
@@ -7828,25 +11355,32 @@ ${caixas}<path d="M88 288q14-26 24-6t24-4 26 0 30-4" fill="none" stroke="#3d4aa8
   // src/ui/diario.js
   var MAX = 250;
   var LADOS = ["player", "enemy"];
-  var VERBO = { joga: "jogou", ataca: "atacou", poder: "usou o poder", lanca: "lançou", compra: "comprou", passiva: "passiva", outro: "" };
-  var nomeDe = (k, chefe2) => k === "hero:player" ? "Você" : k === "hero:enemy" ? chefe2 : k === "mao" ? "carta escondida" : k[0] === "p" ? PASSIVES[k.slice(2)].name : CARDS[k.slice(2)].name;
+  var QUEM = {
+    joga: (eu, N, l2, chefe2) => eu ? t("Você jogou {0}", N(l2.a)) : t("{0} jogou {1}", chefe2, N(l2.a)),
+    lanca: (eu, N, l2, chefe2) => eu ? t("Você lançou {0}", N(l2.a)) : t("{0} lançou {1}", chefe2, N(l2.a)),
+    ataca: (eu, N, l2) => l2.a === "hero:player" ? l2.w ? t("Você atacou com {0}", N(l2.w)) : t("Você atacou") : l2.w ? t("{0} atacou com {1}", N(l2.a), N(l2.w)) : t("{0} atacou", N(l2.a)),
+    poder: () => t("Você usou o poder"),
+    compra: (eu, N, l2) => l2.a === "hero:player" ? t("Você comprou") : t("{0} comprou", N(l2.a)),
+    passiva: (eu, N, l2) => t("Passiva: {0}", N(l2.a))
+  };
+  var nomeDe = (k, chefe2) => k === "hero:player" ? t("Você") : k === "hero:enemy" ? chefe2 : k === "mao" ? t("carta escondida") : k[0] === "p" ? PASSIVES[k.slice(2)].name : CARDS[k.slice(2)].name;
   function novoDiario(salvo) {
     const linhas2 = salvo?.linhas ?? [], quem2 = /* @__PURE__ */ new Map();
     let ativou = salvo?.ativou ?? null, passo = 0, visto = 0, atual = null, turno = 0;
-    const arte = (t) => typeof t === "string" ? t : quem2.has(t) ? "c:" + quem2.get(t) : null;
+    const arte = (u) => typeof u === "string" ? u : quem2.has(u) ? "c:" + quem2.get(u) : null;
     const abre3 = (k, l2, a) => {
       atual = { t: turno, k, l: l2, a, r: [], n: passo };
       linhas2.push(atual);
       if (linhas2.length > MAX) linhas2.shift();
       return atual;
     };
-    const em2 = (t, soma3 = {}) => {
-      const q = arte(t);
+    const em2 = (u, soma3 = {}) => {
+      const q = arte(u);
       if (!q) return;
       const L7 = atual ?? abre3("outro", turno < 0 ? "enemy" : "player", null);
-      let r2 = L7.r.find((x) => x.u === t);
+      let r2 = L7.r.find((x) => x.u === u);
       if (!r2) {
-        r2 = { u: t, q, n: passo };
+        r2 = { u, q, n: passo };
         L7.r.push(r2);
       }
       for (const [c, v2] of Object.entries(soma3)) if (c === "d" || c === "v") r2[c] = (r2[c] || 0) + v2;
@@ -7863,11 +11397,11 @@ ${caixas}<path d="M88 288q14-26 24-6t24-4 26 0 30-4" fill="none" stroke="#3d4aa8
       },
       play: (ev) => {
         abre3("joga", ev.side, "c:" + ev.id);
-        for (const t of ev.targets || []) em2(t);
+        for (const u of ev.targets || []) em2(u);
       },
       cast: (ev) => {
         abre3("lanca", ev.side, "c:" + ev.id);
-        for (const t of ev.targets || []) em2(t);
+        for (const u of ev.targets || []) em2(u);
       },
       power: () => {
         abre3("poder", "player", "hero:player");
@@ -7894,18 +11428,18 @@ ${caixas}<path d="M88 288q14-26 24-6t24-4 26 0 30-4" fill="none" stroke="#3d4aa8
       buff: (ev) => {
         if (/^\+|^[A-Za-zÀ-ú ]+$/.test(ev.text2 || "")) em2(ev.target, { x: ev.text2 });
       },
-      poison: (ev) => em2(ev.target, { x: `Veneno +${ev.n}` }),
-      venom: (ev) => em2(ev.target, { x: "Veneno" }),
-      mute: (ev) => em2(ev.target ?? ev.uid, { x: "calada" }),
-      invert: (ev) => em2(ev.target, { x: "inverteu" }),
-      block: (ev) => em2(ev.target, { x: "bloqueou" }),
-      immune: (ev) => em2("hero:" + ev.side, { x: "imune" }),
-      petrify: (ev) => em2(ev.target, { x: ev.text.split(" ").slice(-1)[0] === "pedra." ? "pedra" : ev.sono === "sono" ? "dormiu" : "distraída" }),
-      capture: (ev) => em2(ev.uid, { x: "capturada" }),
-      cross: (ev) => em2(ev.uid, { x: ev.lured ? "mudou de lado" : "voltou" }),
-      bounce: (ev) => em2(ev.uid, { x: "saiu de campo" }),
-      mine: (ev) => em2(ev.target, { x: "mina" }),
-      smoke: (ev) => em2("hero:" + ev.side, { x: ev.n > 0 ? `Fumaça +${ev.n}` : "Fumaça anulou" }),
+      poison: (ev) => em2(ev.target, { x: t("Veneno +{0}", ev.n) }),
+      venom: (ev) => em2(ev.target, { x: t("Veneno") }),
+      mute: (ev) => em2(ev.target ?? ev.uid, { x: t("calada") }),
+      invert: (ev) => em2(ev.target, { x: t("inverteu") }),
+      block: (ev) => em2(ev.target, { x: t("bloqueou") }),
+      immune: (ev) => em2("hero:" + ev.side, { x: t("imune") }),
+      petrify: (ev) => em2(ev.target, { x: !ev.sono ? t("pedra") : ev.sono === "sono" ? t("dormiu") : t("distraída") }),
+      capture: (ev) => em2(ev.uid, { x: t("capturada") }),
+      cross: (ev) => em2(ev.uid, { x: ev.lured ? t("mudou de lado") : t("voltou") }),
+      bounce: (ev) => em2(ev.uid, { x: t("saiu de campo") }),
+      mine: (ev) => em2(ev.target, { x: t("mina") }),
+      smoke: (ev) => em2("hero:" + ev.side, { x: ev.n > 0 ? t("Fumaça +{0}", ev.n) : t("Fumaça anulou") }),
       draw: (ev) => {
         const dele = ev.side === "enemy", c = !dele && ev.snap.sides.player.hand.find((x) => x.uid === ev.uid), q = c ? "c:" + c.id : "mao";
         if (!atual || atual.k === "compra" && atual.l !== ev.side) abre3("compra", ev.side, "hero:" + ev.side);
@@ -7913,7 +11447,7 @@ ${caixas}<path d="M88 288q14-26 24-6t24-4 26 0 30-4" fill="none" stroke="#3d4aa8
         if (r2 && dele) r2.c++;
         else atual.r.push({ q, c: 1, n: passo });
       },
-      burn: (ev) => atual?.r.push({ q: ev.side === "player" ? "c:" + ev.id : "mao", x: ["mão cheia"], n: passo })
+      burn: (ev) => atual?.r.push({ q: ev.side === "player" ? "c:" + ev.id : "mao", x: [t("mão cheia")], n: passo })
     };
     const MUDOS = /* @__PURE__ */ new Set(["turn", "end", "field", "arrow", "paw", "boom", "stress", "copy"]);
     return {
@@ -7922,9 +11456,9 @@ ${caixas}<path d="M88 288q14-26 24-6t24-4 26 0 30-4" fill="none" stroke="#3d4aa8
         const { snap } = ev;
         passo++;
         for (const s of LADOS) for (const l2 of [snap.sides[s].board, snap.sides[s].discard]) for (const c of l2) quem2.set(c.uid, c.id);
-        const t = snap.active === "enemy" ? -snap.sides.enemy.turns : snap.sides.player.turns;
-        if (t !== turno) {
-          turno = t;
+        const vez2 = snap.active === "enemy" ? -snap.sides.enemy.turns : snap.sides.player.turns;
+        if (vez2 !== turno) {
+          turno = vez2;
           atual = null;
         }
         const agora = {};
@@ -7954,8 +11488,8 @@ ${caixas}<path d="M88 288q14-26 24-6t24-4 26 0 30-4" fill="none" stroke="#3d4aa8
     };
   }
   function frase(l2, chefe2) {
-    const N = (k) => nomeDe(k, chefe2), res = l2.r.map((r2) => `${N(r2.q)}${r2.c > 1 ? ` ×${r2.c}` : ""}${[r2.d && ` −${r2.d} de vida`, r2.v && ` +${r2.v} de vida`, r2.e && " entrou em campo", ...(r2.x || []).map((x) => " " + x), r2.m && " morreu"].filter(Boolean).join(",")}`);
-    const autor = l2.k === "joga" || l2.k === "lanca" ? `${l2.l === "player" ? "Você" : chefe2} ${VERBO[l2.k]} ${N(l2.a)}` : l2.k === "passiva" ? `Passiva: ${N(l2.a)}` : l2.a ? `${N(l2.a)} ${VERBO[l2.k]}${l2.w ? ` com ${N(l2.w)}` : ""}` : "";
+    const N = (k) => nomeDe(k, chefe2), res = l2.r.map((r2) => `${N(r2.q)}${r2.c > 1 ? ` ×${r2.c}` : ""}${[r2.d && t("−{0} de vida", r2.d), r2.v && t("+{0} de vida", r2.v), r2.e && t("entrou em campo"), ...r2.x || [], r2.m && t("morreu")].filter(Boolean).map((x) => " " + x).join(",")}`);
+    const autor = l2.a && QUEM[l2.k] ? QUEM[l2.k](l2.l === "player", N, l2, chefe2) : "";
     return [[autor, res.join("; ")].filter(Boolean).join(": "), ...(l2.x || []).map((x) => x.replace(/\.$/, ""))].filter(Boolean).join(". ") + ".";
   }
   var SINAL = {
@@ -7969,13 +11503,13 @@ ${caixas}<path d="M88 288q14-26 24-6t24-4 26 0 30-4" fill="none" stroke="#3d4aa8
   var CAVEIRA = '<svg class="morte" viewBox="0 0 40 40"><path class="c" d="M7 18a13 13 0 0 1 26 0c0 5-2 7-5 9v7H12v-7c-3-2-5-4-5-9z"/><path d="M14 18v2M26 18v2M18 34v-4M22 34v-4"/></svg>';
   function desenhaDiario(linhas2, chefe2, figura2) {
     const cheias = linhas2.filter((l2) => (l2.r.length || l2.x?.length || !["outro", "compra"].includes(l2.k)) && !(l2.k === "compra" && l2.l === "enemy"));
-    if (!cheias.length) return "<p>Nada aconteceu ainda.</p>";
+    if (!cheias.length) return `<p>${t("Nada aconteceu ainda.")}</p>`;
     const fig = (k, dentro = "", cl = "") => `<span class="fig ${k[0] === "p" ? "med" : ""} ${cl}" ${k[0] === "c" ? `data-hc="${k.slice(2)}"` : ""}>${figura2(k)}${dentro}</span>`;
-    let h = "", t = null;
+    let h = "", vez2 = null;
     for (const l2 of cheias) {
-      if (l2.t !== t) {
-        t = l2.t;
-        h += `<h3 class="${t < 0 ? "dele" : ""}">${t < 0 ? `Turno de ${chefe2}` : t ? `Seu turno ${t}` : "Começo da luta"}</h3>`;
+      if (l2.t !== vez2) {
+        vez2 = l2.t;
+        h += `<h3 class="${vez2 < 0 ? "dele" : ""}">${vez2 < 0 ? t("Turno de {0}", chefe2) : vez2 ? t("Seu turno {0}", vez2) : t("Começo da luta")}</h3>`;
       }
       const selos2 = (r2) => `${r2.d ? `<b class="menos">−${r2.d}</b>` : ""}${r2.v ? `<b class="mais">+${r2.v}</b>` : ""}${r2.c > 1 ? `<b class="mais">×${r2.c}</b>` : ""}${r2.m ? CAVEIRA : ""}${r2.e ? '<b class="novo">+</b>' : ""}`, eu = l2.u && l2.r.find((r2) => r2.u === l2.u);
       const res = l2.r.filter((r2) => r2 !== eu).map((r2) => `<span class="res">${fig(r2.q, selos2(r2), r2.m ? "morta" : "")}${r2.x?.length ? `<small>${r2.x.join(", ")}</small>` : ""}</span>`).join("");
@@ -7987,35 +11521,35 @@ ${caixas}<path d="M88 288q14-26 24-6t24-4 26 0 30-4" fill="none" stroke="#3d4aa8
   // src/ui/lib/storage.js
   var COPIA = ".copia";
   function le(chave, serve = () => true) {
-    let t = null;
+    let t2 = null;
     try {
-      t = localStorage.getItem(chave);
+      t2 = localStorage.getItem(chave);
     } catch {
       return null;
     }
-    if (t === null) return null;
+    if (t2 === null) return null;
     try {
-      const x = JSON.parse(t);
+      const x = JSON.parse(t2);
       if (x && typeof x === "object" && serve(x)) return x;
     } catch {
     }
     try {
-      localStorage.setItem(chave + COPIA, t);
+      localStorage.setItem(chave + COPIA, t2);
     } catch {
     }
     return null;
   }
-  var KEY = "guild-for-hire.run";
+  var KEY2 = "guild-for-hire.run";
   var DIA = "guild-for-hire.dia";
   function saveRun(run2) {
     try {
-      localStorage.setItem(run2.dia ? DIA : KEY, JSON.stringify(run2));
+      localStorage.setItem(run2.dia ? DIA : KEY2, JSON.stringify(run2));
     } catch {
     }
   }
   function loadRun(dia = false) {
     let pronta = null;
-    le(dia ? DIA : KEY, (run2) => {
+    le(dia ? DIA : KEY2, (run2) => {
       if (run2.v !== 1) return false;
       if (["derrota", "vitoria"].includes(run2.stage)) return true;
       try {
@@ -8085,7 +11619,7 @@ ${caixas}<path d="M88 288q14-26 24-6t24-4 26 0 30-4" fill="none" stroke="#3d4aa8
   function liberado(cls2) {
     if (liberados()[cls2]) return true;
     try {
-      const run2 = JSON.parse(localStorage.getItem(KEY));
+      const run2 = JSON.parse(localStorage.getItem(KEY2));
       return run2?.cls === cls2 && !!run2.stats?.some((s) => s.enemyId === UNLOCK_ENEMY && s.won);
     } catch {
       return false;
@@ -8119,89 +11653,6 @@ ${caixas}<path d="M88 288q14-26 24-6t24-4 26 0 30-4" fill="none" stroke="#3d4aa8
     } catch {
     }
   }
-
-  // src/ui/textos.js
-  var PIADAS = false;
-  var FRASES = {
-    aposentado: "Já foi aventureiro. Aí levou uma flechada no joelho.",
-    mochileira: "Nunca entra em pânico. Nunca esquece a toalha.",
-    pocao: "Vermelha cura, azul dá mana. Esta é meio roxa.",
-    quebragalho: "Um clipe, um chiclete e ele abre qualquer masmorra.",
-    gosma_ficha: "Vale 1 de experiência. Não insista.",
-    esqueleto_t: "Montado com peças de três jogos diferentes.",
-    figurante: "Vestiu a camisa vermelha sem perguntar por quê.",
-    necromante: "Ninguém morre de vez. É só esperar a próxima temporada.",
-    mutirao: "Alguém escreveu “bora” no grupo do reino. Foi todo mundo.",
-    seguro: "Dá direito a uma vida extra. Cogumelo verde não incluso.",
-    ogro: "Tem camadas. E carrega uma geladeira sozinho.",
-    minotauro: "Não vai sair do labirinto hoje. É dia de perna.",
-    escudeiro: "Carrega a espada, o herói e a trilogia inteira.",
-    exclusividade: "Um contrato para a todos prender.",
-    pico: "O trem sai da plataforma que fica dentro da parede.",
-    patinete: "Tentou um giro de 900 graus. Caiu no 899.",
-    ninja: "Corre com os braços para trás. Chega antes do pedido.",
-    cauboi: "Veio do faroeste, do espaço ou dos dois. O mapa não decide.",
-    cafe: "Restaura a vida, a alma e a segunda-feira.",
-    bandeirada: "Casco azul não é aceito como pagamento.",
-    filhote: "Na lua cheia, ele se transforma em um filhote acordado.",
-    lobocinza: "Avisaram que o inverno está chegando. Ele já trocou o pelo.",
-    loboveloz: "Bip, bip. Não, esse é o outro.",
-    uivo: "Começou com um. Agora tem coreografia.",
-    gosminha: "O primeiro monstro de todo herói. O último de alguns.",
-    slimemedio: "Junte dois e vira um grande. Não junte.",
-    slimegordo: "Engoliu um cavaleiro. Dá para ver a capa boiando.",
-    batedor: "Viu cem soldados. Eram quatro. Um era poste.",
-    ladrao: "Viu o seu anel e chamou de precioso.",
-    dinamite: "Não olha para a explosão. Devia.",
-    chefegoblin: "Fez uma oferta irrecusável. Você recusou.",
-    faca: "Isso não é uma faca. Isso é tétano.",
-    esqueleto: "Fica parado até você virar as costas. Aí dança.",
-    arqueiro: "Queima no sol, erra de perto e mora na sua floresta.",
-    ossudo: "Perdeu o braço e disse que foi só um arranhão.",
-    reerguer: "Você morreu. Tentar de novo?",
-    esporo: "Quem respira começa a estalar.",
-    cogumelao: "Já fez muito encanador crescer na vida.",
-    mofo: "Grudou na espada. De noite, os dois conversam.",
-    nuvem: "O mapa está fechando. Corra para o centro.",
-    sapo: "Já foi príncipe. Prefere as moscas.",
-    corvo: "Nunca mais. Ou só na próxima quinta.",
-    golemlama: "Escreveram “vivo” na testa dele. Com erro de digitação.",
-    raio: "Existem três feitiços proibidos. Este é o quarto.",
-    virousapo: "Um beijo resolve. Ninguém se ofereceu.",
-    cabra: "Passa por cima da ponte, da cerca e da física.",
-    trollzinho: "Comenta em tudo. Não leu nada.",
-    trollpai: "Você não vai passar. Nem com desconto.",
-    pedregulho: "O arqueólogo de chapéu já saiu correndo.",
-    pedagio: "Insira mais uma ficha para continuar.",
-    rastreador: "Farejou o vampiro, o lobisomem e o triângulo amoroso.",
-    loboalfa: "Escreveu um livro sobre ser alfa. A matilha não leu."
-  };
-  var TITULOS = {
-    ratos: "A Queda do Porão",
-    lobo: "O Uivo das Duas da Manhã",
-    slime: "O Cerco do Esgoto Real",
-    goblins: "A Dívida de Sangue",
-    esqueletos: "A Festa que Não Morre",
-    cogumelo: "O Reino sob a Horta",
-    bruxa: "A Quarta Intimação",
-    troll: "A Ponte Velha",
-    alfa: "A Matilha sem Coleira",
-    mimico: "O Baú que Piscou",
-    disco: "Luzes sobre o Pasto",
-    vampiro: "Sangue, Suor e Filtro Solar",
-    silverpawn: "O Último Show do Urso",
-    medusa: "O Dia Seguinte",
-    flautista: "A Turnê que Ninguém Pediu",
-    semcabeca: "Procura-se uma Cabeça",
-    paladino: "O Homem do Espelho",
-    feiticeira: "Entre Duas Varinhas",
-    arqueira: "Fogo Quase Amigo",
-    lince: "Adeus, Vasos",
-    cobra: "O Barril do Quartel",
-    contrario: "De Cabeça para Baixo",
-    blabla: "Me Poupe dos Detalhes",
-    rodolf: "O Rei dos Porcos"
-  };
 
   // src/ui/arte/spr_estagiario.webp
   var spr_estagiario_default = "dist/arte/spr_estagiario.webp";
@@ -8248,12 +11699,12 @@ ${pilha(2, 167, 8, 0)}${pilha(206, 167, 9, 3)}
   var menu_atendente_default = "dist/arte/menu_atendente.webp";
 
   // src/ui/menu.js
-  var T = "#241c3b";
-  var L5 = (d, f, w = 6) => `<path d="${d}" fill="${f}" stroke="${T}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"/>`;
+  var T3 = "#241c3b";
+  var L5 = (d, f, w = 6) => `<path d="${d}" fill="${f}" stroke="${T3}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"/>`;
   var F = (d, f, o4 = 1) => `<path d="${d}" fill="${f}" opacity="${o4}"/>`;
   var R = (d, c, w = 4, o4 = 1) => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" opacity="${o4}"/>`;
   var svg = (s) => `<svg class="menu-arte" viewBox="0 0 1920 1080" aria-hidden="true">${s}</svg>`;
-  var espada = (x, y, a, e2 = 1) => `<g transform="translate(${x} ${y}) rotate(${a}) scale(${e2})">${L5("M-11 0L-10 -132L0 -156L10 -132L11 0Z", "#c9cee2")}${F("M1 -148L7 -131L8 -3H1Z", "#8f94b5")}${L5("M-34 -6Q0 8 34 -6L36 10Q0 22 -36 10Z", "#e0a63a")}${L5("M-8 14H8V50H-8Z", "#8a3a3f")}${R("M-7 27L7 21M-7 40L7 34", T, 3)}${L5("M0 48A11 11 0 1 0 .1 48Z", "#e0a63a")}</g>`;
+  var espada = (x, y, a, e2 = 1) => `<g transform="translate(${x} ${y}) rotate(${a}) scale(${e2})">${L5("M-11 0L-10 -132L0 -156L10 -132L11 0Z", "#c9cee2")}${F("M1 -148L7 -131L8 -3H1Z", "#8f94b5")}${L5("M-34 -6Q0 8 34 -6L36 10Q0 22 -36 10Z", "#e0a63a")}${L5("M-8 14H8V50H-8Z", "#8a3a3f")}${R("M-7 27L7 21M-7 40L7 34", T3, 3)}${L5("M0 48A11 11 0 1 0 .1 48Z", "#e0a63a")}</g>`;
   var brasao = (x, y, e2, c, k) => `<g transform="translate(${x} ${y}) scale(${e2})">${espada(-38, 52, 38, 0.72)}${espada(38, 52, -38, 0.72)}${L5("M-50 -52Q0 -70 50 -52Q58 26 0 66Q-58 26 -50 -52Z", "#e0a63a", 7)}${L5("M-36 -40Q0 -53 36 -40Q42 18 0 48Q-42 18 -36 -40Z", c, 4)}${F("M0 -46Q20 -47 36 -40Q42 18 0 48Z", "#241c3b", 0.22)}${F("M-22 6Q-12 -8 0 -8T22 6Q26 26 0 26T-22 6ZM-25 -14a8 11 0 1 0 .1 0ZM-9 -28a8 12 0 1 0 .1 0ZM9 -28a8 12 0 1 0 .1 0ZM25 -14a8 11 0 1 0 .1 0Z", k)}</g>`;
   var moeda = (x, y) => L5(`M${x - 13} ${y}a13 7 0 1 0 26 0a13 7 0 1 0 -26 0v5a13 7 0 0 0 26 0v-5`, "#f4be3f", 4) + R(`M${x - 6} ${y - 2}q5 -3 10 -1`, "#ffe59a", 3);
   var MENU_TRAS = svg(`<defs>
@@ -8266,10 +11717,10 @@ ${brasao(1503, 132, 0.92, "#4a4fb5", "#f4be3f")}`);
 <g><!-- contratos e vela -->${L5("M1838 424L1896 419L1902 434L1842 438Z", "#eadfc0", 5)}${L5("M1842 413L1894 410L1898 422L1845 426Z", "#f7f0dc", 5)}${R("M1852 419L1884 416", "#b9a98c", 3)}${L5("M1889 404a10 7 0 1 0 .1 0Z", "#d94a4a", 4)}</g>
 <g transform="translate(176 126) scale(.86)"><!-- baú com a espada encostada -->
 <path d="M786 902L1016 890Q1080 892 1092 914Q1060 944 822 946Q780 936 786 902Z" fill="#1a1020" opacity=".5"/>${espada(1012, 858, 14, 1.12)}
-${L5("M812 800L1000 792L1008 908L822 922Z", "#a8673c", 7)}${F("M930 795L1000 792L1008 908L934 914Z", "#241c3b", 0.24)}${R("M818 846L1004 836", T, 5)}${R("M822 806L992 799", "#d9965a", 4)}
+${L5("M812 800L1000 792L1008 908L822 922Z", "#a8673c", 7)}${F("M930 795L1000 792L1008 908L934 914Z", "#241c3b", 0.24)}${R("M818 846L1004 836", T3, 5)}${R("M822 806L992 799", "#d9965a", 4)}
 ${L5("M804 800Q800 728 862 722L952 716Q1008 716 1004 792Z", "#8a4f33", 7)}${F("M916 720L952 716Q1008 716 1004 792L926 796Z", "#241c3b", 0.26)}${R("M818 780Q820 742 864 736", "#c98650", 4)}
 ${L5("M838 726L860 722L870 918L846 920Z", "#e0a63a", 5)}${L5("M950 716L972 718L984 909L960 911Z", "#c98a2c", 5)}
-${L5("M890 822L926 820L928 862Q909 874 892 864Z", "#f4be3f", 5)}${F("M906 836a6 6 0 1 1 6 1l2 14h-9l1 -14Z", T)}
+${L5("M890 822L926 820L928 862Q909 874 892 864Z", "#f4be3f", 5)}${F("M906 836a6 6 0 1 1 6 1l2 14h-9l1 -14Z", T3)}
 ${moeda(796, 922)}${moeda(768, 934)}${moeda(806, 942)}</g>`);
 
   // src/ui/arte/che_ratos.webp
@@ -8299,8 +11750,8 @@ ${moeda(796, 922)}${moeda(768, 934)}${moeda(806, 942)}</g>`);
   var chao = (c, clara, escura, s = 7) => {
     const r2 = sorte(s);
     return `<path d="M-960 252Q-560 238-160 252T640 250T1440 252T2240 248T2880 252V1620H-960z" fill="${c}" ${o2()}/>` + rep(26, (i) => {
-      const y = 300 + r2() * 800, t = (y - 200) / 500;
-      return `<ellipse cx="${(r2() * 3600 - 840).toFixed(0)}" cy="${y.toFixed(0)}" rx="${(80 + 130 * t * (1 + r2())).toFixed(0)}" ry="${(9 + 20 * t).toFixed(0)}" fill="${i % 2 ? escura : clara}" opacity=".5"/>`;
+      const y = 300 + r2() * 800, t2 = (y - 200) / 500;
+      return `<ellipse cx="${(r2() * 3600 - 840).toFixed(0)}" cy="${y.toFixed(0)}" rx="${(80 + 130 * t2 * (1 + r2())).toFixed(0)}" ry="${(9 + 20 * t2).toFixed(0)}" fill="${i % 2 ? escura : clara}" opacity=".5"/>`;
     }) + `<path d="M330 610C300 440 620 372 960 370S1640 440 1610 612S1330 860 960 862S360 790 330 610z" fill="${clara}" opacity=".55"/><path d="M470 612C450 480 690 424 960 422S1480 480 1460 614S1260 806 960 808S492 760 470 612z" fill="${clara}" opacity=".6"/>`;
   };
   var tapado = (x, y) => x > -20 && x < 480 && y > 540 || x > 1480 && x < 1940 && (y > 860 || y > 450 && y < 680);
@@ -8331,13 +11782,13 @@ ${moeda(796, 922)}${moeda(768, 934)}${moeda(806, 942)}</g>`);
     const r2 = sorte(s);
     return `<rect x="-960" y="-540" width="3840" height="792" fill="${a}"/>` + rep(11, (l2) => rep(28, (i) => r2() < 0.3 ? `<rect x="${-960 + i * 144 + l2 % 2 * 72}" y="${-540 + l2 * 72}" width="144" height="72" fill="${b2}"/>` : "")) + `<path d="${rep(11, (l2) => `M-960 ${-540 + l2 * 72}h3840` + rep(28, (i) => `M${-960 + i * 144 + l2 % 2 * 72} ${-540 + l2 * 72}v72`))}" stroke="${K}" stroke-opacity=".34" stroke-width="4" fill="none"/>`;
   };
-  var arvore = (t, c, d) => `<path d="M-18 4Q-10-40-14-90H14Q10-40 20 4z" fill="${t}" ${o2()}/><path d="M-72-80C-116-96-104-150-70-154C-72-206-8-226 14-196C52-218 98-184 82-148C120-130 104-78 66-80C40-60-40-60-72-80z" fill="${c}" ${o2()}/><path d="M-72-80C-90-88-96-104-92-120C-60-94 30-92 96-122C100-100 88-80 66-80C40-60-40-60-72-80z" fill="${d}"/>`;
-  var pinheiro = (t, c, d) => `<path d="M-12 4V-40H12V4z" fill="${t}" ${o2()}/><path d="M0-250L48-164H26L70-92H40L88-24H-88L-40-92H-70L-26-164H-48z" fill="${c}" ${o2()}/><path d="M0-250L48-164H26L70-92H40L88-24H20L14-92L10-164z" fill="${d}"/>`;
+  var arvore = (t2, c, d) => `<path d="M-18 4Q-10-40-14-90H14Q10-40 20 4z" fill="${t2}" ${o2()}/><path d="M-72-80C-116-96-104-150-70-154C-72-206-8-226 14-196C52-218 98-184 82-148C120-130 104-78 66-80C40-60-40-60-72-80z" fill="${c}" ${o2()}/><path d="M-72-80C-90-88-96-104-92-120C-60-94 30-92 96-122C100-100 88-80 66-80C40-60-40-60-72-80z" fill="${d}"/>`;
+  var pinheiro = (t2, c, d) => `<path d="M-12 4V-40H12V4z" fill="${t2}" ${o2()}/><path d="M0-250L48-164H26L70-92H40L88-24H-88L-40-92H-70L-26-164H-48z" fill="${c}" ${o2()}/><path d="M0-250L48-164H26L70-92H40L88-24H20L14-92L10-164z" fill="${d}"/>`;
   var seca = (c) => `<path d="M-22 4Q-8-50-14-104Q-44-126-62-168Q-36-150-22-142Q-30-176-24-206Q-10-170-2-146Q14-176 44-190Q30-160 14-120Q44-136 72-134Q36-116 14-88Q10-40 26 4z" fill="${c}" ${o2()}/>`;
   var moita = (c, d) => `<path d="M-74 4C-104-4-96-46-64-46C-58-84-8-88 4-62C26-84 70-70 66-40C98-40 100 0 74 4z" fill="${c}" ${o2()}/><path d="M-74 4C-90 0-94-12-90-24C-50-8 40-8 90-26C96-10 88 2 74 4z" fill="${d}"/>`;
   var cerca = (n, c) => `<path d="M0-52H${n * 60}M0-26H${n * 60}" stroke="${K}" stroke-width="20"/><path d="M0-52H${n * 60}M0-26H${n * 60}" stroke="${c}" stroke-width="9"/>` + rep(n + 1, (i) => `<path d="M${i * 60 - 10} 4V-64L${i * 60}-76L${i * 60 + 10}-64V4z" fill="${c}" ${o2(5)}/>`);
-  var casa = (p2, t, luz5) => `<path d="M-70 4V-90H70V4z" fill="${p2}" ${o2()}/><path d="M-92-84L0-168L92-84z" fill="${t}" ${o2()}/><path d="M38-134V-176H58V-116" fill="${p2}" ${o2()}/><path d="M-50-66H-14V-30H-50zM16 4V-54Q34-70 52-54V4z" fill="${luz5}" ${o2(5)}/><path d="M-32-66V-30M-50-48H-14" stroke="${K}" stroke-width="4"/>`;
-  var lapide = (c, t = 0) => `<path d="M-46 6Q0-8 46 6z" fill="${K}" opacity=".35"/>` + (t % 3 === 1 ? `<path d="M-11 4V-52H-38V-76H-11V-108H11V-76H38V-52H11V4z" fill="${c}" ${o2()}/>` : `<path d="M-36 4V-66Q-34-104 0-106Q34-104 36-66V4z" fill="${c}" ${o2()}/><path d="M20 4V-70Q18-92 4-105Q34-102 36-66V4z" fill="${K}" opacity=".16"/>` + (t % 3 ? `<path d="M-14-66L4-50L-8-38L6-20" fill="none" ${o2(4)}/>` : `<path d="M-16-66H14M-16-48H8" ${o2(4)} opacity=".6"/>`));
+  var casa = (p2, t2, luz5) => `<path d="M-70 4V-90H70V4z" fill="${p2}" ${o2()}/><path d="M-92-84L0-168L92-84z" fill="${t2}" ${o2()}/><path d="M38-134V-176H58V-116" fill="${p2}" ${o2()}/><path d="M-50-66H-14V-30H-50zM16 4V-54Q34-70 52-54V4z" fill="${luz5}" ${o2(5)}/><path d="M-32-66V-30M-50-48H-14" stroke="${K}" stroke-width="4"/>`;
+  var lapide = (c, t2 = 0) => `<path d="M-46 6Q0-8 46 6z" fill="${K}" opacity=".35"/>` + (t2 % 3 === 1 ? `<path d="M-11 4V-52H-38V-76H-11V-108H11V-76H38V-52H11V4z" fill="${c}" ${o2()}/>` : `<path d="M-36 4V-66Q-34-104 0-106Q34-104 36-66V4z" fill="${c}" ${o2()}/><path d="M20 4V-70Q18-92 4-105Q34-102 36-66V4z" fill="${K}" opacity=".16"/>` + (t2 % 3 ? `<path d="M-14-66L4-50L-8-38L6-20" fill="none" ${o2(4)}/>` : `<path d="M-16-66H14M-16-48H8" ${o2(4)} opacity=".6"/>`));
   var abob = (c, d, cara) => `<path d="M-6-52Q-8-72 8-80L16-72Q6-66 8-52z" fill="#5a7a4a" ${o2(5)}/><path d="M0-56C40-70 66-48 62-22C58 6 30 8 0 6C-30 8-58 6-62-22C-66-48-40-70 0-56z" fill="${c}" ${o2()}/><path d="M-22-56Q-42-24-22 4M22-56Q42-24 22 4M0-54V4" fill="none" stroke="${d}" stroke-width="5"/>` + (cara ? `<path d="M-34-30L-14-36L-18-20zM34-30L14-36L18-20zM-32-12L-16-8L-8-14L0-6L8-14L16-8L32-12Q20 4 0 4T-32-12z" fill="#ffe08a" ${o2(4)}/>` : "");
   var tocha = `<path d="M-9 0L-6-62H6L9 0z" fill="#8a5638" ${o2(5)}/><path d="M-16-58H16L12-76H-12z" fill="#5a5878" ${o2(5)}/><circle cy="-104" r="78" fill="#ffb347" opacity=".13"/><circle cy="-104" r="48" fill="#ffb347" opacity=".2"/><path d="M0-146Q26-116 20-94Q14-76 0-76Q-16-76-20-94Q-22-110-8-122Q-4-130 0-146z" fill="#f08a3c" ${o2(5)}/><path d="M2-116Q14-98 8-86Q0-78-7-86Q-10-98 2-116z" fill="#ffe08a"/>`;
   var barril = (c) => `<path d="M-36 4Q-48-44-36-92H36Q48-44 36 4z" fill="${c}" ${o2()}/><path d="M-41-66H41M-41-22H41" stroke="${K}" stroke-width="13"/><path d="M-40-66H40M-40-22H40" stroke="#8b92ab" stroke-width="5"/>`;
@@ -8370,7 +11821,7 @@ ${moeda(796, 922)}${moeda(768, 934)}${moeda(806, 942)}</g>`);
     // Goblins: a loja de penhores, cheia de coisa dos outros.
     penhor: () => `<rect x="-960" y="-540" width="3840" height="792" fill="#5c4030"/>` + rep(20, (i) => `<rect x="${-960 + i * 192}" y="-540" width="96" height="792" fill="#664836"/>`) + [-700, 180, 1530, 2380].map((x, q) => em(x, 0, 1, `<path d="M-190 130H190V152H-190zM-190 14H190V36H-190z" fill="#8a5a3a" ${o2()}/>` + em(-130, 128, 0.6, barril("#a8673c")) + em(-40, 128, 0.6, `<path d="M-30 2Q-60-30-30-62V-84H30V-62Q60-30 30 2z" fill="#5aa89a" ${o2(8)}/>`) + em(50, 128, 0.55, bau2) + em(136, 128, 0.6, `<path d="M-26 2H26L12-20V-52H44V-108H-44V-52H-12V-20z" fill="#e0a63a" ${o2(8)}/>`) + em(-120, 12, 0.55, caixote("#a8673c")) + em(110, 12, 0.6, `<circle cy="-46" r="46" fill="#d8c8a0" ${o2(8)}/><path d="M0-76V-46L20-34" fill="none" ${o2(7)}/>`))).join("") + `<path d="M-960 214h3840v40h-3840z" fill="#7a4a30" ${o2()}/>` + piso("#7f6046", "#8a6a4e") + `<ellipse cx="960" cy="618" rx="600" ry="232" fill="#8a3f4e" ${o2()}/><ellipse cx="960" cy="618" rx="556" ry="208" fill="none" stroke="#e0a63a" stroke-width="7" opacity=".7"/><ellipse cx="960" cy="618" rx="520" ry="190" fill="#9c4c58"/>` + em(1780, 440, 1.1, bau2) + em(1890, 540, 1.1, caixote("#a8673c")) + em(100, 420, 1.1, barril("#a8673c")) + em(10, 470, 1.1, caixote("#b57a4a")) + [[1650, 450], [1690, 470], [1640, 478], [200, 452], [230, 470], [1720, 640], [1700, 660]].map(([x, y]) => `<ellipse cx="${x}" cy="${y}" rx="17" ry="9" fill="#f4be3f" ${o2(4)}/>`).join(""),
     // Esqueletos: o cemitério da festa.
-    cemiterio: () => ceu2("#2a2a5e", "#4c4580") + estrelas(50, 23) + lua(1560, 84, 70, "#dfe6c8") + nuvem2(1420, 130, 1, "#3d3a72") + nuvem2(260, 60, 1.1, "#3d3a72") + morro(240, 30, "#3a3a68", 2) + em(150, 250, 0.95, `<path d="M-90 4V-110H90V4z" fill="#6a688e" ${o2()}/><path d="M-112-104L0-176L112-104z" fill="#565478" ${o2()}/><path d="M-28 4V-56Q0-86 28-56V4z" fill="#221e3c" ${o2()}/><path d="M0-176V-214M-14-200H14" ${o2(9)}/><path d="M-70 4V-100M70 4V-100" ${o2(8)}/>`) + [-640, 1700, 2400].map((x, i) => em(x, 254, 0.9 + i * 0.1, seca("#3a3050"))).join("") + `<path d="M-960 236h3840M-960 176h3840" stroke="${K}" stroke-width="7"/>` + rep(96, (i) => `<path d="M${-950 + i * 40} 252V${166 - i % 2 * 8}" stroke="${K}" stroke-width="7" stroke-linecap="round"/>`) + chao("#456a62", "#587f70", "#385852", 9) + [[60, 330, 0.8, 0], [230, 350, 0.85, 1], [400, 322, 0.7, 2], [1500, 330, 0.75, 1], [1660, 356, 0.9, 0], [1830, 336, 0.8, 2], [40, 480, 1.15, 2], [1850, 500, 1.25, 0], [1880, 790, 1.4, 0], [-160, 420, 1, 1], [-340, 350, 0.9, 0], [-420, 560, 1.3, 2], [2080, 400, 1, 1], [2260, 350, 0.9, 2], [2300, 580, 1.4, 0]].map(([x, y, s, t]) => em(x, y, s, lapide(t % 2 ? "#8f93ae" : "#a3a6bc", t))).join("") + espalha(40, 8, (r2, i) => i % 7 === 0 ? `<path d="M-26-4L22-18" stroke="${K}" stroke-width="17" stroke-linecap="round"/><path d="M-26-4L22-18" stroke="#e8e2d0" stroke-width="8" stroke-linecap="round"/><g fill="#e8e2d0" ${o2(3.5)}><circle cx="-29" cy="-9" r="6"/><circle cx="-26" cy="2" r="6"/><circle cx="22" cy="-24" r="6"/><circle cx="26" cy="-13" r="6"/></g>` : tufo("#6a9a80")),
+    cemiterio: () => ceu2("#2a2a5e", "#4c4580") + estrelas(50, 23) + lua(1560, 84, 70, "#dfe6c8") + nuvem2(1420, 130, 1, "#3d3a72") + nuvem2(260, 60, 1.1, "#3d3a72") + morro(240, 30, "#3a3a68", 2) + em(150, 250, 0.95, `<path d="M-90 4V-110H90V4z" fill="#6a688e" ${o2()}/><path d="M-112-104L0-176L112-104z" fill="#565478" ${o2()}/><path d="M-28 4V-56Q0-86 28-56V4z" fill="#221e3c" ${o2()}/><path d="M0-176V-214M-14-200H14" ${o2(9)}/><path d="M-70 4V-100M70 4V-100" ${o2(8)}/>`) + [-640, 1700, 2400].map((x, i) => em(x, 254, 0.9 + i * 0.1, seca("#3a3050"))).join("") + `<path d="M-960 236h3840M-960 176h3840" stroke="${K}" stroke-width="7"/>` + rep(96, (i) => `<path d="M${-950 + i * 40} 252V${166 - i % 2 * 8}" stroke="${K}" stroke-width="7" stroke-linecap="round"/>`) + chao("#456a62", "#587f70", "#385852", 9) + [[60, 330, 0.8, 0], [230, 350, 0.85, 1], [400, 322, 0.7, 2], [1500, 330, 0.75, 1], [1660, 356, 0.9, 0], [1830, 336, 0.8, 2], [40, 480, 1.15, 2], [1850, 500, 1.25, 0], [1880, 790, 1.4, 0], [-160, 420, 1, 1], [-340, 350, 0.9, 0], [-420, 560, 1.3, 2], [2080, 400, 1, 1], [2260, 350, 0.9, 2], [2300, 580, 1.4, 0]].map(([x, y, s, t2]) => em(x, y, s, lapide(t2 % 2 ? "#8f93ae" : "#a3a6bc", t2))).join("") + espalha(40, 8, (r2, i) => i % 7 === 0 ? `<path d="M-26-4L22-18" stroke="${K}" stroke-width="17" stroke-linecap="round"/><path d="M-26-4L22-18" stroke="#e8e2d0" stroke-width="8" stroke-linecap="round"/><g fill="#e8e2d0" ${o2(3.5)}><circle cx="-29" cy="-9" r="6"/><circle cx="-26" cy="2" r="6"/><circle cx="22" cy="-24" r="6"/><circle cx="26" cy="-13" r="6"/></g>` : tufo("#6a9a80")),
     // Cogumelo: a horta suspeita, no fim da tarde.
     horta: () => ceu2("#8a5a78", "#d08a72") + `<circle cx="1530" cy="190" r="84" fill="#ffd88f" ${o2()}/>` + nuvem2(240, 40, 1.2, "#a86f80") + nuvem2(1240, 60, 0.9, "#a86f80") + nuvem2(2300, 40, 1.2, "#a86f80") + morro(238, 36, "#7a5a6a", 0) + em(180, 252, 0.9, casa("#c98a6a", "#7a4a5a", "#ffe08a")) + em(1720, 256, 0.8, arvore("#6a4a4a", "#8a8a4a", "#74743e")) + em(-420, 256, 1, arvore("#6a4a4a", "#8a8a4a", "#74743e")) + em(2300, 256, 1, arvore("#6a4a4a", "#8a8a4a", "#74743e")) + chao("#7a7a4c", "#92905c", "#66683e", 13) + em(-960, 300, 0.85, cerca(26, "#b58a62")) + em(1390, 300, 0.85, cerca(30, "#b58a62")) + [[190, 390, 1], [150, 450, 1.25], [1690, 392, 1], [1760, 452, 1.25], [-420, 400, 1.2], [2360, 400, 1.2]].map(([x, y, s]) => em(x, y, s, `<ellipse rx="170" ry="22" fill="#5a4038" ${o2()}/>` + rep(5, (i) => em(-124 + i * 62, 2, 0.62, i % 3 === 1 ? `<path d="M0-12Q-34-60-14-84Q-4-60 0-46Q2-72 18-90Q32-60 0-12z" fill="#7aa85a" ${o2(7)}/><path d="M-17-12Q0-26 17-12L4 12H-4z" fill="#f08a3c" ${o2(7)}/>` : `<path d="M-46 4Q-60-40-22-46Q0-70 24-46Q60-38 46 4z" fill="#8fbf6a" ${o2(7)}/><path d="M0 0V-40M0-14L-22-30M0-14L22-30" fill="none" ${o2(4)}/>`)))).join("") + em(1830, 640, 1.25, cogu("#9a5ab0")) + em(1896, 668, 0.9, cogu("#c76a92")) + em(64, 330, 0.7, cogu("#c76a92")) + em(1560, 330, 0.62, cogu("#9a5ab0")) + em(1610, 326, 0.45, cogu("#c76a92")) + espalha(38, 15, (r2, i) => i % 6 === 0 ? em(0, 0, 0.45, cogu(i % 4 ? "#c76a92" : "#9a5ab0")) : i % 7 === 0 ? pedra("#9a8a80") : tufo("#a3a862")),
     // Bruxa: brejo com água, tábuas e a cabana torta.
@@ -8441,10 +11892,10 @@ ${moeda(796, 922)}${moeda(768, 934)}${moeda(806, 942)}</g>`);
     },
     // Guilda: o fundo do menu e das telas entre as lutas. Assoalho comum de madeira.
     guilda: () => {
-      let t = "";
-      for (let i = -16; i <= 16; i++) t += `M${px(i * 124, 252)} 252L${px(i * 124, 1620)} 1620`;
-      for (let i = -16; i < 16; i++) for (let l2 = (i * 5 % 3 + 3) % 3; l2 < 10; l2 += 3) t += `M${px(i * 124, FY[l2])} ${FY[l2]}H${px(i * 124 + 124, FY[l2])}`;
-      return `<rect x="-960" y="-540" width="3840" height="792" fill="#2b2b5f"/>` + rep(32, (i) => `<rect x="${-960 + i * 120}" y="-540" width="121" height="790" fill="${i * 7 % 3 ? "#2f2f66" : "#2b2b5f"}"/><path d="M${-960 + i * 120} -540v790" stroke="${K}" stroke-opacity=".5" stroke-width="5"/>`) + `<rect x="-960" y="208" width="3840" height="46" fill="#6b4038" ${o2()}/><rect x="-960" y="252" width="3840" height="1368" fill="#7a4a48"/><path d="${t}" stroke="${K}" stroke-opacity=".38" stroke-width="4" fill="none"/>`;
+      let t2 = "";
+      for (let i = -16; i <= 16; i++) t2 += `M${px(i * 124, 252)} 252L${px(i * 124, 1620)} 1620`;
+      for (let i = -16; i < 16; i++) for (let l2 = (i * 5 % 3 + 3) % 3; l2 < 10; l2 += 3) t2 += `M${px(i * 124, FY[l2])} ${FY[l2]}H${px(i * 124 + 124, FY[l2])}`;
+      return `<rect x="-960" y="-540" width="3840" height="792" fill="#2b2b5f"/>` + rep(32, (i) => `<rect x="${-960 + i * 120}" y="-540" width="121" height="790" fill="${i * 7 % 3 ? "#2f2f66" : "#2b2b5f"}"/><path d="M${-960 + i * 120} -540v790" stroke="${K}" stroke-opacity=".5" stroke-width="5"/>`) + `<rect x="-960" y="208" width="3840" height="46" fill="#6b4038" ${o2()}/><rect x="-960" y="252" width="3840" height="1368" fill="#7a4a48"/><path d="${t2}" stroke="${K}" stroke-opacity=".38" stroke-width="4" fill="none"/>`;
     }
   };
   function cena(k, CENA) {
@@ -8597,7 +12048,7 @@ ${moeda(796, 922)}${moeda(768, 934)}${moeda(806, 942)}</g>`);
   var FUNDO = trilhas.includes("musica") ? "musica" : "escritorio";
   var LACO = { musica_rodolf: 100, musica_javali: 91.428571, musica: 104.3478, musica_luta: 106.6667, musica_silverpawn: 101.6471, musica_loja: 102.8571, musica_final: 101.8182 };
   var COMECO = 0.2;
-  var KEY2 = "guild-for-hire.som";
+  var KEY3 = "guild-for-hire.som";
   var buf = {};
   var ult = {};
   var ajuste = {};
@@ -8611,14 +12062,14 @@ ${moeda(796, 922)}${moeda(768, 934)}${moeda(806, 942)}</g>`);
     for (const k in canal) if (canal[k]) canal[k].gain.setTargetAtTime(nivel[k] ** 2, cx.currentTime, 0.03);
   }
   try {
-    mudo = localStorage.getItem(KEY2) === "mudo";
+    mudo = localStorage.getItem(KEY3) === "mudo";
   } catch {
   }
   var temSom = trilhas.length > 0 || Object.keys(arquivos_default).length > 0;
   var estaMudo = () => mudo;
   var bytes = (u) => {
-    const t = atob(u.slice(u.indexOf(",") + 1)), n = t.length, x = new Uint8Array(n);
-    for (let i = 0; i < n; i++) x[i] = t.charCodeAt(i);
+    const t2 = atob(u.slice(u.indexOf(",") + 1)), n = t2.length, x = new Uint8Array(n);
+    for (let i = 0; i < n; i++) x[i] = t2.charCodeAt(i);
     return x.buffer;
   };
   var abre = (u) => cx.decodeAudioData(bytes(u));
@@ -8648,14 +12099,14 @@ ${moeda(796, 922)}${moeda(768, 934)}${moeda(806, 942)}</g>`);
   });
   async function ligaFundo(espera3 = 0) {
     if (mudo || !cx || tocando?.k === pedida) return;
-    const k = pedida, v2 = ++vez, t = cx.currentTime;
+    const k = pedida, v2 = ++vez, t2 = cx.currentTime;
     if (tocando) {
       const { s: s2, g: g3, k: a, t0 } = tocando, L7 = LACO[a];
       tocando = null;
-      ponto[a] = L7 ? COMECO + ((t - t0 - COMECO) % L7 + L7) % L7 : 0;
-      g3.gain.cancelScheduledValues(t);
-      g3.gain.setTargetAtTime(0, t, 0.2);
-      s2.stop(t + 1.5);
+      ponto[a] = L7 ? COMECO + ((t2 - t0 - COMECO) % L7 + L7) % L7 : 0;
+      g3.gain.cancelScheduledValues(t2);
+      g3.gain.setTargetAtTime(0, t2, 0.2);
+      s2.stop(t2 + 1.5);
     }
     for (const a in faixas) if (a !== k && a !== FUNDO) delete faixas[a];
     let b2 = null;
@@ -8666,7 +12117,7 @@ ${moeda(796, 922)}${moeda(768, 934)}${moeda(806, 942)}</g>`);
     }
     if (v2 !== vez) return;
     if (!b2 || mudo) return;
-    const ini = Math.max(cx.currentTime, t + espera3), de = k === FUNDO ? ponto[k] ?? 0 : 0, { s, g: g2 } = solta2(k, b2, 1, true, 1, ini, de), alvo2 = g2.gain.value;
+    const ini = Math.max(cx.currentTime, t2 + espera3), de = k === FUNDO ? ponto[k] ?? 0 : 0, { s, g: g2 } = solta2(k, b2, 1, true, 1, ini, de), alvo2 = g2.gain.value;
     if (de || espera3) {
       g2.gain.setValueAtTime(0, ini);
       g2.gain.linearRampToValueAtTime(alvo2, ini + 1.2);
@@ -8679,9 +12130,9 @@ ${moeda(796, 922)}${moeda(768, 934)}${moeda(806, 942)}</g>`);
   }
   function calaMusica(sim) {
     if (tocando) {
-      const { k, g: g2 } = tocando, t = cx.currentTime;
-      g2.gain.cancelScheduledValues(t);
-      g2.gain.setTargetAtTime(sim ? 0 : (VOL[k] ?? 0.5) * ajuste[k].ganho, t, 0.15);
+      const { k, g: g2 } = tocando, t2 = cx.currentTime;
+      g2.gain.cancelScheduledValues(t2);
+      g2.gain.setTargetAtTime(sim ? 0 : (VOL[k] ?? 0.5) * ajuste[k].ganho, t2, 0.15);
     }
   }
   function preparaMusica(k) {
@@ -8693,9 +12144,9 @@ ${moeda(796, 922)}${moeda(768, 934)}${moeda(806, 942)}</g>`);
   function interrompe(k) {
     const x = ultimoSom[k];
     if (!x) return;
-    const t = cx.currentTime;
-    x.g.gain.setTargetAtTime(0, t, 0.02);
-    x.s.stop(t + 0.15);
+    const t2 = cx.currentTime;
+    x.g.gain.setTargetAtTime(0, t2, 0.02);
+    x.s.stop(t2 + 0.15);
     delete ultimoSom[k];
   }
   var voz = {};
@@ -8763,7 +12214,7 @@ ${moeda(796, 922)}${moeda(768, 934)}${moeda(806, 942)}</g>`);
     ligaFundo();
     buscaVozes();
   }
-  for (const t of ["pointerdown", "pointerup", "touchend", "click", "keydown"]) addEventListener(t, liga, { capture: true, passive: true });
+  for (const t2 of ["pointerdown", "pointerup", "touchend", "click", "keydown"]) addEventListener(t2, liga, { capture: true, passive: true });
   document.addEventListener("visibilitychange", () => {
     if (cx) document.hidden ? cx.suspend() : cx.resume();
   });
@@ -8799,9 +12250,9 @@ ${moeda(796, 922)}${moeda(768, 934)}${moeda(806, 942)}</g>`);
   function som(k, tom = 1, forca = 1) {
     const fala = vozes.includes(k);
     if (!cx || mudo || !(fala || buf[k])) return;
-    const t = cx.currentTime;
-    if (t - (ult[k] ?? -1) < 0.06) return;
-    ult[k] = t;
+    const t2 = cx.currentTime;
+    if (t2 - (ult[k] ?? -1) < 0.06) return;
+    ult[k] = t2;
     if (fala) {
       Promise.race([carregaVoz(k), new Promise((r2) => setTimeout(r2, espera, null))]).then((b2) => {
         b2 ? solta2(k, b2, tom * (0.95 + Math.random() * 0.1), false, forca) : som("carimbo");
@@ -8818,7 +12269,7 @@ ${moeda(796, 922)}${moeda(768, 934)}${moeda(806, 942)}</g>`);
     ligaFundo();
     buscaVozes();
     try {
-      localStorage.setItem(KEY2, mudo ? "mudo" : "ligado");
+      localStorage.setItem(KEY3, mudo ? "mudo" : "ligado");
     } catch {
     }
     return mudo;
@@ -9368,32 +12819,32 @@ ${moeda(796, 922)}${moeda(768, 934)}${moeda(806, 942)}</g>`);
   function funcionario(run2) {
     const id = Object.keys(run2.folha || {}).filter((k) => CARDS[k] && run2.folha[k].d > 0).sort((x, y) => run2.folha[y].d - run2.folha[x].d)[0];
     if (!id) return null;
-    const { d, m, j } = run2.folha[id], vez2 = (n, um, mais) => `${n} ${n === 1 ? um : mais}`;
-    const frase3 = m >= 10 ? `Morreu ${m} vezes. Ainda sem aumento.` : m >= 3 ? `Morreu ${m} vezes e voltou ao serviço em todas.` : j >= 12 ? `Bateu ponto ${j} vezes. Hora extra: nenhuma.` : m ? `Morreu ${vez2(m, "vez", "vezes")}. O atestado não foi aceito.` : CARDS[id].type === "criatura" ? "Nunca morreu. O RH está investigando." : CARDS[id].type === "arma" ? "É uma arma. Ganhou de todo mundo." : "É uma magia. Os colegas protestaram.";
+    const { d, m, j } = run2.folha[id];
+    const frase3 = m >= 10 ? t("Morreu {0} vezes. Ainda sem aumento.", m) : m >= 3 ? t("Morreu {0} vezes e voltou ao serviço em todas.", m) : j >= 12 ? t("Bateu ponto {0} vezes. Hora extra: nenhuma.", j) : m ? t("Morreu {0} {0|vez|vezes}. O atestado não foi aceito.", m) : CARDS[id].type === "criatura" ? t("Nunca morreu. O RH está investigando.") : CARDS[id].type === "arma" ? t("É uma arma. Ganhou de todo mundo.") : t("É uma magia. Os colegas protestaram.");
     return { id, d, m, j, frase: frase3 };
   }
   function fechaRun(ficha2, run2, agora = Date.now()) {
     const venceu = run2.stage === "vitoria", P = perfilDe(ficha2, run2.cls), nome = CLASSES[run2.cls].name, turnos = run2.stats.reduce((n, s) => n + s.turns, 0), ult2 = run2.stats.at(-1), novas = [];
     const primeira = !P.runs, vencidas = run2.stats.filter((s) => s.won);
     if (run2.round > P.rodada && (run2.round > 1 || venceu)) {
-      if (!venceu) novas.push(primeira ? `Primeira run com o ${nome}: chegou à rodada ${run2.round}.` : `É a primeira vez que você chega à rodada ${run2.round} com o ${nome}.`);
+      if (!venceu) novas.push(primeira ? t("Primeira run com o {0}: chegou à rodada {1}.", nome, run2.round) : t("É a primeira vez que você chega à rodada {0} com o {1}.", run2.round, nome));
     }
     P.rodada = Math.max(P.rodada, run2.round);
     P.runs++;
     for (const s of run2.stats) {
       const c = ficha2.chefes[s.enemyId] ??= { v: 0, d: 0 };
       s.won ? c.v++ : c.d++;
-      if (s.won && c.v === 1) novas.push(`Primeira vitória contra: ${ENEMIES[s.enemyId].name}.`);
+      if (s.won && c.v === 1) novas.push(t("Primeira vitória contra: {0}.", ENEMIES[s.enemyId].name));
     }
     if (venceu) {
       P.vitorias++;
       if (!P.turnos || turnos < P.turnos) {
-        if (P.turnos) novas.push(`Novo recorde com o ${nome}: ${turnos} turnos.`);
+        if (P.turnos) novas.push(t("Novo recorde com o {0}: {1} turnos.", nome, turnos));
         P.turnos = turnos;
       }
       if (!run2.dia && run2.nivel >= (ficha2.nivel[run2.cls] || 0) && run2.nivel < NIVEL_MAX) {
         ficha2.nivel[run2.cls] = run2.nivel + 1;
-        novas.unshift(`Contratos de classe ${CLASSES_CONTRATO[run2.nivel + 1]} liberados para o ${nome}.`);
+        novas.unshift(t("Contratos de classe {0} liberados para o {1}.", CLASSES_CONTRATO[run2.nivel + 1], nome));
       }
       if (!run2.dia) ficha2.rec.contrato = Math.max(ficha2.rec.contrato ?? -1, run2.nivel);
     }
@@ -9406,11 +12857,14 @@ ${moeda(796, 922)}${moeda(768, 934)}${moeda(806, 942)}</g>`);
     }
     return novas;
   }
-  var dataBR = (dia) => dia.split("-").reverse().slice(0, 2).join("/");
+  var dataCurta = (dia) => {
+    const [, m, d] = dia.split("-");
+    return idioma === "en" ? `${m}/${d}` : `${d}/${m}`;
+  };
   function resumoDoDia(run2) {
     const turnos = run2.stats.reduce((n, s) => n + s.turns, 0), C = CLASSES[run2.cls], E = ENEMIES[run2.stats.at(-1)?.enemyId], venceu = run2.stage === "vitoria";
-    const fim2 = venceu ? "cumpri as 10 rodadas" : `rodada ${run2.round}, caí para: ${E?.name}`;
-    return `Guild for Hire · Serviço de ${dataBR(run2.dia)}: ${C.name} (${nomeDoBaralho(run2.cls, run2.baralho)}), ${fim2}. ${turnos} turnos. ${run2.stats.map((s) => s.won ? "🟩" : "🟥").join("")}`;
+    const fim2 = venceu ? t("cumpri as 10 rodadas") : t("rodada {0}, caí para: {1}", run2.round, E?.name);
+    return t("Guild for Hire · Serviço de {0}: {1} ({2}), {3}. {4} turnos. {5}", dataCurta(run2.dia), C.name, nomeDoBaralho(run2.cls, run2.baralho), fim2, turnos, run2.stats.map((s) => s.won ? "🟩" : "🟥").join(""));
   }
 
   // src/ui/conquistas.js
@@ -9460,14 +12914,14 @@ ${moeda(796, 922)}${moeda(768, 934)}${moeda(806, 942)}</g>`);
   function anuncio(id) {
     if (CARDS[id]?.descoberta) {
       const d = CARDS[id], C = CLASSES[d.descoberta];
-      return { tipo: "Descoberta", nome: d.name, extra: !C ? "Já pode sair nos pacotes de qualquer classe" : `Já pode sair em ${d.special ? "Especiais" : C.archetypes[d.arch]}, de ${C.name}` };
+      return { tipo: t("Descoberta"), nome: d.name, extra: !C ? t("Já pode sair nos pacotes de qualquer classe") : t("Já pode sair em {0}, de {1}", d.special ? t("Especiais") : C.archetypes[d.arch], C.name) };
     }
     if (id.startsWith("poder:")) {
       const k = id.slice(6), C = Object.values(CLASSES).find((x) => x.poderes[k]);
-      return { tipo: "Poder heroico novo", nome: C.poderes[k].name, extra: `Escolha na tela de baralho de ${C.name}` };
+      return { tipo: t("Poder heroico novo"), nome: C.poderes[k].name, extra: t("Escolha na tela de baralho de {0}", C.name) };
     }
     const c = CONQUISTAS[id];
-    return { tipo: "Conquista", nome: c.nome, extra: c.premio ? `${TIPOS[c.premio.tipo]}: ${c.premio.nome}` : `Grau ${c.grau} de ${c.de}` };
+    return { tipo: t("Conquista"), nome: c.nome, extra: c.premio ? `${TIPOS[c.premio.tipo]}: ${c.premio.nome}` : t("Grau {0} de {1}", c.grau, c.de) };
   }
   var fila2 = [];
   var mostrando = false;
@@ -9499,8 +12953,8 @@ ${moeda(796, 922)}${moeda(768, 934)}${moeda(806, 942)}</g>`);
     return id && tem(id) && CONQUISTAS[id]?.premio?.tipo === tipo ? CONQUISTAS[id].premio : null;
   };
   var tituloEmUso = () => {
-    const t = emUso("titulo");
-    return t ? `<small>${t.nome}</small>` : "";
+    const p2 = emUso("titulo");
+    return p2 ? `<small>${p2.nome}</small>` : "";
   };
   var desenho = (p2, x, y, k) => `<g transform="translate(${x} ${y}) scale(${k})" fill="none" stroke="#1a1020" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${p2.d}"/></g>`;
   var frente = (v2) => `<rect x="3" y="3" width="294" height="444" rx="22" fill="${v2.cor[1]}" stroke="#1a1020" stroke-width="6"/><rect x="24" y="24" width="252" height="402" rx="13" fill="none" stroke="${v2.cor[0]}" stroke-width="9"/>${[[62, 62], [238, 62], [62, 388], [238, 388]].map(([x, y]) => `<path d="M${x} ${y - 15}l15 15-15 15-15-15z" fill="${v2.cor[0]}"/>`).join("")}<circle cx="150" cy="225" r="88" fill="${v2.cor[0]}" stroke="#1a1020" stroke-width="6"/>${desenho({ d: v2.d }, 84, 159, 5.5)}`;
@@ -9545,16 +12999,16 @@ ${moeda(796, 922)}${moeda(768, 934)}${moeda(806, 942)}</g>`);
     });
   };
   var feito = (id) => !!ficha.feitas[id];
-  var num = (n) => n.toLocaleString("pt-BR");
+  var num = (n) => n.toLocaleString(local);
   function item(id) {
     const c = CONQUISTAS[id], dono2 = ultimo(id), feita = c.grupo ? feito(id) : tem(id), pode = tem(dono2), oculta = c.secreta && !feita, p2 = CONQUISTAS[dono2].premio, usa = ficha.uso[p2.tipo] === dono2, n = c.meta && Math.min(c.meta, c.valor(ficha));
-    const antes = c.grau > 1 && !feita ? CONQUISTAS[c.grupo + (c.grau - 1)].texto : "", pinos = c.grupo ? `<small class="pinos" aria-label="${feita ? c.de : c.grau - 1} de ${c.de} graus">${Array.from({ length: c.de }, (_, i) => `<i class="${feito(c.grupo + (i + 1)) ? "on" : ""}"></i>`).join("")}</small>` : "";
-    return `<div class="cq ${feita ? "feita" : c.grau > 1 ? "meia" : ""}" style="--cor:${COR[c.cat]}"><i class="med">${feita || c.grau > 1 ? MEDALHA : '<svg viewBox="0 0 100 100"><use href="#s-cadeado"/></svg>'}${pinos}</i><div class="qual"><b>${oculta ? "???" : c.nome}</b><span>${oculta ? "Conquista secreta." : c.req}</span>${feita ? `<em>${c.texto}</em>` : c.meta ? `${antes ? `<em>${antes}</em>` : ""}<u role="img" aria-label="${num(n)} de ${num(c.meta)}"><i style="width:${100 * n / c.meta}%"></i><small>${num(n)} de ${num(c.meta)}</small></u>` : ""}</div>
-<div class="premio">${oculta ? '<i class="am tit">?</i>' : amostra(p2)}<span>${oculta ? "Prêmio secreto" : `${TIPOS[p2.tipo]}<br><b>${p2.nome}</b>`}</span>${pode ? `<button class="btn men ${usa ? "" : "sec"}" data-a="cqusa" data-v="${dono2}" aria-pressed="${usa}">${usa ? "Em uso" : "Usar"}</button>` : ""}</div></div>`;
+    const antes = c.grau > 1 && !feita ? CONQUISTAS[c.grupo + (c.grau - 1)].texto : "", pinos = c.grupo ? `<small class="pinos" aria-label="${t("{0} de {1} graus", feita ? c.de : c.grau - 1, c.de)}">${Array.from({ length: c.de }, (_, i) => `<i class="${feito(c.grupo + (i + 1)) ? "on" : ""}"></i>`).join("")}</small>` : "";
+    return `<div class="cq ${feita ? "feita" : c.grau > 1 ? "meia" : ""}" style="--cor:${COR[c.cat]}"><i class="med">${feita || c.grau > 1 ? MEDALHA : '<svg viewBox="0 0 100 100"><use href="#s-cadeado"/></svg>'}${pinos}</i><div class="qual"><b>${oculta ? "???" : c.nome}</b><span>${oculta ? t("Conquista secreta.") : c.req}</span>${feita ? `<em>${c.texto}</em>` : c.meta ? `${antes ? `<em>${antes}</em>` : ""}<u role="img" aria-label="${t("{0} de {1}", num(n), num(c.meta))}"><i style="width:${100 * n / c.meta}%"></i><small>${t("{0} de {1}", num(n), num(c.meta))}</small></u>` : ""}</div>
+<div class="premio">${oculta ? '<i class="am tit">?</i>' : amostra(p2)}<span>${oculta ? t("Prêmio secreto") : `${TIPOS[p2.tipo]}<br><b>${p2.nome}</b>`}</span>${pode ? `<button class="btn men ${usa ? "" : "sec"}" data-a="cqusa" data-v="${dono2}" aria-pressed="${usa}">${usa ? t("Em uso") : t("Usar")}</button>` : ""}</div></div>`;
   }
   function telaConquistas(teste2, partes = "") {
-    const feitas = (l2) => l2.filter(feito).length, da4 = (k) => ids.filter((id) => CONQUISTAS[id].cat === k), bt = (a, v2, t, on) => `<button class="btn men ${on ? "" : "sec"}" data-a="${a}" data-v="${v2}" aria-pressed="${on}">${t}</button>`;
-    return ["Guilda", "", `<div class="livro">${partes}<div>${Object.keys(CATEGORIAS).map((k) => bt("cqaba", k, `${CATEGORIAS[k]} ${feitas(da4(k))}/${da4(k).length}`, k === aba)).join("")}</div>${teste2 ? `<div>${bt("cqtudo", "", tudo ? "Mostrando todas (teste)" : "Mostrar todas (teste)", tudo)}</div>` : ""}</div><p class="miudo">${feitas(ids)} de ${ids.length} conquistas</p><div class="cqs">${cartoes(aba).map(item).join("")}</div>`];
+    const feitas = (l2) => l2.filter(feito).length, da4 = (k) => ids.filter((id) => CONQUISTAS[id].cat === k), bt = (a, v2, x, on) => `<button class="btn men ${on ? "" : "sec"}" data-a="${a}" data-v="${v2}" aria-pressed="${on}">${x}</button>`;
+    return [t("Guilda"), "", `<div class="livro">${partes}<div>${Object.keys(CATEGORIAS).map((k) => bt("cqaba", k, `${CATEGORIAS[k]} ${feitas(da4(k))}/${da4(k).length}`, k === aba)).join("")}</div>${teste2 ? `<div>${bt("cqtudo", "", tudo ? "Mostrando todas (teste)" : "Mostrar todas (teste)", tudo)}</div>` : ""}</div><p class="miudo">${t("{0} de {1} conquistas", feitas(ids), ids.length)}</p><div class="cqs">${cartoes(aba).map(item).join("")}</div>`];
   }
   var trocaAba = (k) => {
     aba = k;
@@ -9564,24 +13018,24 @@ ${moeda(796, 922)}${moeda(768, 934)}${moeda(806, 942)}</g>`);
   };
   var temPremio = tem;
   function usaPremio(id) {
-    const t = CONQUISTAS[id].premio.tipo;
+    const k = CONQUISTAS[id].premio.tipo;
     if (!tem(id)) return;
-    if (ficha.uso[t] === id) delete ficha.uso[t];
-    else ficha.uso[t] = id;
+    if (ficha.uso[k] === id) delete ficha.uso[k];
+    else ficha.uso[k] = id;
     salvaFicha(ficha);
     vesteCartas();
   }
 
   // src/ui/ajustes.js
-  var KEY3 = "guild-for-hire.ajustes";
+  var KEY4 = "guild-for-hire.ajustes";
   var AJUSTES = {
-    musica: { nome: "Música", min: 0, max: 100, passo: 5, padrao: 100 },
-    efeitos: { nome: "Efeitos sonoros", min: 0, max: 100, passo: 5, padrao: 100 },
-    velocidade: { nome: "Velocidade das animações", min: 50, max: 300, passo: 25, padrao: 100 }
+    musica: { nome: t("Música"), min: 0, max: 100, passo: 5, padrao: 100 },
+    efeitos: { nome: t("Efeitos sonoros"), min: 0, max: 100, passo: 5, padrao: 100 },
+    velocidade: { nome: t("Velocidade das animações"), min: 50, max: 300, passo: 25, padrao: 100 }
   };
   var v = Object.fromEntries(Object.entries(AJUSTES).map(([k, a]) => [k, a.padrao]));
   try {
-    const s = JSON.parse(localStorage.getItem(KEY3)) || {};
+    const s = JSON.parse(localStorage.getItem(KEY4)) || {};
     for (const k in v) if (Number.isFinite(s[k])) v[k] = Math.min(AJUSTES[k].max, Math.max(AJUSTES[k].min, s[k]));
   } catch {
   }
@@ -9591,7 +13045,7 @@ ${moeda(796, 922)}${moeda(768, 934)}${moeda(806, 942)}</g>`);
     v[k] = +n;
     aplica();
     try {
-      localStorage.setItem(KEY3, JSON.stringify(v));
+      localStorage.setItem(KEY4, JSON.stringify(v));
     } catch {
     }
   }
@@ -9606,7 +13060,8 @@ ${moeda(796, 922)}${moeda(768, 934)}${moeda(806, 942)}</g>`);
     const a = AJUSTES[k];
     return `<label class="ajuste"><span>${a.nome}</span><input type="range" data-ajuste="${k}" min="${a.min}" max="${a.max}" step="${a.passo}" value="${v[k]}" style="--p:${100 * (v[k] - a.min) / (a.max - a.min)}%"><output>${v[k]}%</output></label>`;
   };
-  var telaAjustes = () => `<div class="ajustes">${Object.keys(AJUSTES).map(linha4).join("")}${temSom ? `<button class="btn men ${estaMudo() ? "sec" : ""}" data-a="mudo" aria-pressed="${!estaMudo()}">Som ${estaMudo() ? "desligado" : "ligado"}</button>` : ""}<button class="btn men sec" data-a="padroes">Voltar ao padrão</button></div>`;
+  var linguas = () => `<div class="linguas" role="group" aria-label="${t("Idioma")}"><span>${t("Idioma")}</span>${Object.entries(IDIOMAS).map(([k, n]) => `<button class="btn men ${k === idioma ? "" : "sec"}" lang="${k}" data-a="idioma" data-v="${k}" aria-pressed="${k === idioma}">${n}</button>`).join("")}</div>`;
+  var telaAjustes = () => `<div class="ajustes">${linguas()}${Object.keys(AJUSTES).map(linha4).join("")}${temSom ? `<button class="btn men ${estaMudo() ? "sec" : ""}" data-a="mudo" aria-pressed="${!estaMudo()}">${estaMudo() ? t("Som desligado") : t("Som ligado")}</button>` : ""}<button class="btn men sec" data-a="padroes">${t("Voltar ao padrão")}</button></div>`;
   var padroes = () => {
     for (const k in AJUSTES) ajusta(k, AJUSTES[k].padrao);
   };
@@ -9641,110 +13096,110 @@ ${moeda(796, 922)}${moeda(768, 934)}${moeda(806, 942)}</g>`);
     quadro = o4.quadro;
     heroi = o4.heroi;
   };
-  var num2 = (n) => (n || 0).toLocaleString("pt-BR");
-  var moedas = (n) => `${n} ${n === 1 ? "moeda" : "moedas"}`;
-  var botao = (a, v2, t, on) => `<button class="btn men ${on ? "" : "sec"}" data-a="${a}" data-v="${v2}" aria-pressed="${on}">${t}</button>`;
+  var num2 = (n) => (n || 0).toLocaleString(local);
+  var moedas = (n) => t("{0} {0|moeda|moedas}", n);
+  var botao = (a, v2, x, on) => `<button class="btn men ${on ? "" : "sec"}" data-a="${a}" data-v="${v2}" aria-pressed="${on}">${x}</button>`;
   var COR2 = { F: "#8d95a8", E: "#6fa04f", D: "#2f9e76", C: "#2a8fa3", B: "#4468cc", A: "#7a4fc0", "A+": "#a83fc9", S: "#d18a14", "S+": "#e0661a", SS: "#cf2f3a", SSS: "#1a1020" };
-  var carimbo = (n, x = "") => `<b class="nota n${CLASSES_CONTRATO.indexOf(n)} ${x}" style="--c:${COR2[n]}" role="img" aria-label="Classe ${n}"><span>${n}</span></b>`;
+  var carimbo = (n, x = "") => `<b class="nota n${CLASSES_CONTRATO.indexOf(n)} ${x}" style="--c:${COR2[n]}" role="img" aria-label="${t("Contrato classe {0}", n)}"><span>${n}</span></b>`;
   var moeda2 = (n, x = "") => n > 6 ? `<i class="moeda ${x}"></i><b class="num mq">×${n}</b>` : `<i class="moeda ${x}"></i>`.repeat(n);
-  var listaCaracteristicas = (l2) => l2.length ? `<ol class="cars">${l2.map((k) => `<li><b>${CARACTERISTICAS[k].nome}</b><span>${CARACTERISTICAS[k].texto}</span></li>`).join("")}</ol>` : "<p>Contrato simples: nenhuma característica extra.</p>";
+  var listaCaracteristicas = (l2) => l2.length ? `<ol class="cars">${l2.map((k) => `<li><b>${CARACTERISTICAS[k].nome}</b><span>${CARACTERISTICAS[k].texto}</span></li>`).join("")}</ol>` : `<p>${t("Contrato simples: nenhuma característica extra.")}</p>`;
   var telaClasses = (cls2) => {
     const max = nivelLiberado(ficha, cls2);
-    return ["Características da Guilda", `Cada classe de contrato soma uma regra às anteriores. Vencer uma run libera a próxima, em cada herói. Com o ${CLASSES[cls2].name}, você assina até a ${CLASSES_CONTRATO[max]}.`, `<ol class="cars todas">${CLASSES_CONTRATO.map((n, i) => {
+    return [t("Características da Guilda"), t("Cada classe de contrato soma uma regra às anteriores. Vencer uma run libera a próxima, em cada herói. Com o {0}, você assina até a {1}.", CLASSES[cls2].name, CLASSES_CONTRATO[max]), `<ol class="cars todas">${CLASSES_CONTRATO.map((n, i) => {
       const c = CARACTERISTICAS[caracteristicasDe(i).at(-1)];
-      return `<li class="${i > max ? "presa" : ""}">${carimbo(n)}<div><b>${c ? c.nome : "Contrato simples"}</b><span>${c ? c.texto : "O jogo como ele é."}</span></div></li>`;
+      return `<li class="${i > max ? "presa" : ""}">${carimbo(n)}<div><b>${c ? c.nome : t("Contrato simples")}</b><span>${c ? c.texto : t("O jogo como ele é.")}</span></div></li>`;
     }).join("")}</ol>`];
   };
   function seletor(cls2, nivel3) {
     const max = nivelLiberado(ficha, cls2), c = CARACTERISTICAS[caracteristicasDe(nivel3).at(-1)];
-    return `<div class="contrato"><button class="seta" data-a="nivel" data-v="-1" ${nivel3 ? "" : "disabled"} aria-label="Classe anterior">‹</button>${carimbo(CLASSES_CONTRATO[nivel3])}<button class="seta" data-a="nivel" data-v="1" ${nivel3 < max ? "" : "disabled"} aria-label="Próxima classe">›</button><button class="diz" data-a="classes"><b>Contrato classe ${CLASSES_CONTRATO[nivel3]}</b><span>${c ? (nivel3 > 1 ? `+${nivel3 - 1} e: ` : "") + c.texto : max ? "Sem características extras." : `Vença uma run para liberar a ${CLASSES_CONTRATO[1]}.`}</span></button></div>`;
+    return `<div class="contrato"><button class="seta" data-a="nivel" data-v="-1" ${nivel3 ? "" : "disabled"} aria-label="${t("Classe anterior")}">‹</button>${carimbo(CLASSES_CONTRATO[nivel3])}<button class="seta" data-a="nivel" data-v="1" ${nivel3 < max ? "" : "disabled"} aria-label="${t("Próxima classe")}">›</button><button class="diz" data-a="classes"><b>${t("Contrato classe {0}", CLASSES_CONTRATO[nivel3])}</b><span>${c ? (nivel3 > 1 ? t("+{0} e:", nivel3 - 1) + " " : "") + c.texto : max ? t("Sem características extras.") : t("Vença uma run para liberar a {0}.", CLASSES_CONTRATO[1])}</span></button></div>`;
   }
   var poderSolto = (cls2, id) => !id || !!ficha.achados["poder:" + id];
   var barraDe = (cond) => {
     const n = progresso(ficha, cond);
-    return `<u class="fita" role="img" aria-label="${num2(n)} de ${num2(cond.meta)}"><i style="width:${100 * n / cond.meta}%"></i><small>${num2(n)} de ${num2(cond.meta)}</small></u>`;
+    return `<u class="fita" role="img" aria-label="${t("{0} de {1}", num2(n), num2(cond.meta))}"><i style="width:${100 * n / cond.meta}%"></i><small>${t("{0} de {1}", num2(n), num2(cond.meta))}</small></u>`;
   };
   function escolhaPoder(cls2, atual) {
     const pw = poderDe(cls2, atual), solto = poderSolto(cls2, atual);
-    return `<div class="poderes" role="group" aria-label="Poder heroico">${[null, ...Object.keys(CLASSES[cls2].poderes)].map((id) => {
+    return `<div class="poderes" role="group" aria-label="${t("Poder heroico")}">${[null, ...Object.keys(CLASSES[cls2].poderes)].map((id) => {
       const P = poderDe(cls2, id), s = poderSolto(cls2, id);
-      return `<button class="pw ${id === atual ? "sim" : ""} ${s ? "" : "preso"}" data-a="poder" data-v="${id ?? ""}" aria-pressed="${id === atual}" aria-label="${P.name}${s ? "" : ", trancado"}"><svg viewBox="0 0 104 104"><circle cx="52" cy="52" r="46" class="o" fill="#2f2a55"/>${ICONES[id ?? cls2]}</svg>${s ? "" : '<svg class="cad" viewBox="0 0 100 100"><use href="#s-cadeado"/></svg>'}</button>`;
+      return `<button class="pw ${id === atual ? "sim" : ""} ${s ? "" : "preso"}" data-a="poder" data-v="${id ?? ""}" aria-pressed="${id === atual}" aria-label="${P.name}${s ? "" : ", " + t("trancado")}"><svg viewBox="0 0 104 104"><circle cx="52" cy="52" r="46" class="o" fill="#2f2a55"/>${ICONES[id ?? cls2]}</svg>${s ? "" : '<svg class="cad" viewBox="0 0 100 100"><use href="#s-cadeado"/></svg>'}</button>`;
     }).join("")}</div>
-<div class="info poderinfo"><b>${pw.name}</b>${marca2(pw.text)}${solto ? "" : `<span>Para liberar: ${pw.cond.texto}${barraDe(pw.cond)}</span>`}</div>`;
+<div class="info poderinfo"><b>${pw.name}</b>${marca2(pw.text)}${solto ? "" : `<span>${t("Para liberar: {0}{1}", pw.cond.texto, barraDe(pw.cond))}</span>`}</div>`;
   }
   var descobertaPresa = (id) => !!CARDS[id].descoberta && !ficha.achados[id];
-  var celaDescoberta = (id, carta2) => `<div class="desc ${descobertaPresa(id) ? "presa" : ""}">${carta2}<span>${descobertaPresa(id) ? CARDS[id].cond.texto + barraDe(ALVOS[id]) : "Liberada"}</span></div>`;
+  var celaDescoberta = (id, carta2) => `<div class="desc ${descobertaPresa(id) ? "presa" : ""}">${carta2}<span>${descobertaPresa(id) ? CARDS[id].cond.texto + barraDe(ALVOS[id]) : t("Liberada")}</span></div>`;
   var telaQuadro = (q, { titulo: titulo2, partes, vida }) => q.map((m, i) => {
     const E = ENEMIES[m.id];
-    return `<div class="cartaz" style="left:${100 + i * 880}px;--g:${i ? 1.1 : -1.1}deg"><div class="foto">${quadro("heroi_" + m.id)}</div>${carimbo(m.nota)}<h2>${titulo2(m.id)}</h2><div class="nomeq"><i><svg><use href="#s-cera"/></svg><span class="num">${vida(m.id)}</span></i>${E.name}</div><div class="car">${E.mission}</div>${partes(m.id).map(([d, n, t]) => `<div class="habq"><div class="obj">${quadro(d)}</div><div><b>${n}</b>${t}</div></div>`).join("")}<div class="pe"><button class="btn" data-a="aceita" data-v="${i}">Aceitar missão</button>${m.moedas ? `<span class="paga">${moeda2(m.moedas)} Paga ${moedas(m.moedas)}</span>` : ""}</div></div>`;
+    return `<div class="cartaz" style="left:${100 + i * 880}px;--g:${i ? 1.1 : -1.1}deg"><div class="foto">${quadro("heroi_" + m.id)}</div>${carimbo(m.nota)}<h2>${titulo2(m.id)}</h2><div class="nomeq"><i><svg><use href="#s-cera"/></svg><span class="num">${vida(m.id)}</span></i>${E.name}</div><div class="car">${E.mission}</div>${partes(m.id).map(([d, n, x]) => `<div class="habq"><div class="obj">${quadro(d)}</div><div><b>${n}</b>${x}</div></div>`).join("")}<div class="pe"><button class="btn" data-a="aceita" data-v="${i}">${t("Aceitar missão")}</button>${m.moedas ? `<span class="paga">${t("{0} Paga {1}", moeda2(m.moedas), moedas(m.moedas))}</span>` : ""}</div></div>`;
   }).join("");
   function doMes(run2) {
     const f = funcionario(run2);
-    return f ? `<div class="mes"><small>Funcionário do Mês</small><div class="retrato">${quadro(f.id)}</div><b>${CARDS[f.id].name}</b><span><b>${num2(f.d)}</b> de dano. ${f.frase}</span></div>` : "";
+    return f ? `<div class="mes"><small>${t("Funcionário do Mês")}</small><div class="retrato">${quadro(f.id)}</div><b>${CARDS[f.id].name}</b><span><b>${num2(f.d)}</b> ${t("de dano. {0}", f.frase)}</span></div>` : "";
   }
-  var novidades = (run2) => run2.novidades?.length ? `<ul class="novas"><li class="tit">Entrou na sua ficha</li>${run2.novidades.slice(0, 3).map((t) => `<li>${t}</li>`).join("")}${run2.novidades.length > 3 ? `<li>E mais ${run2.novidades.length - 3}.</li>` : ""}</ul>` : "";
-  var br = (dia) => dia.split("-").reverse().slice(0, 2).join("/");
+  var novidades = (run2) => run2.novidades?.length ? `<ul class="novas"><li class="tit">${t("Entrou na sua ficha")}</li>${run2.novidades.slice(0, 3).map((x) => `<li>${x}</li>`).join("")}${run2.novidades.length > 3 ? `<li>${t("E mais {0}.", run2.novidades.length - 3)}</li>` : ""}</ul>` : "";
+  var br = (dia) => dataCurta(dia);
   function telaDia(dia, andando) {
     const pronto = ficha.dias[dia], s = servicoDoDia(dia), C = CLASSES[s.cls], pw = poderDe(s.cls, s.poder), ontem = andando && andando.dia !== dia, antigo = andando && !ontem && andando.baralho !== "sorteado";
-    return `<h1 style="left:0;right:0;top:40px;text-align:center">Serviço de ${br(dia)}</h1><div class="chao" style="left:180px;top:930px;width:480px;height:76px"></div><img class="heroi" src="${heroi(s.cls)}" alt="${C.name}" style="left:420px;top:190px;height:790px;translate:-50% 0">
-<div class="folhadia"><p>${pronto ? "Você já cumpriu o serviço de hoje. Amanhã tem outro, e faltar não custa nada." : "Uma run por dia, igual para todo mundo: mesmas cartas iniciais, mesmos chefes, mesmas regras. Só vale uma tentativa."}</p>
-<div class="linhadia"><div class="obj">${quadro(antigo ? andando.deck[0] : s.deck[0])}</div><div><b>${C.name}</b>${antigo ? nomeDoBaralho(s.cls, andando.baralho) : `${s.deck.length} cartas iniciais, sorteadas para hoje.`}</div>${antigo ? "" : '<button class="btn sec men" data-a="vebaralhodia">Ver cartas</button>'}</div>
+    return `<h1 style="left:0;right:0;top:40px;text-align:center">${t("Serviço de {0}", br(dia))}</h1><div class="chao" style="left:180px;top:930px;width:480px;height:76px"></div><img class="heroi" src="${heroi(s.cls)}" alt="${C.name}" style="left:420px;top:190px;height:790px;translate:-50% 0">
+<div class="folhadia"><p>${pronto ? t("Você já cumpriu o serviço de hoje. Amanhã tem outro, e faltar não custa nada.") : t("Uma run por dia, igual para todo mundo: mesmas cartas iniciais, mesmos chefes, mesmas regras. Só vale uma tentativa.")}</p>
+<div class="linhadia"><div class="obj">${quadro(antigo ? andando.deck[0] : s.deck[0])}</div><div><b>${C.name}</b>${antigo ? nomeDoBaralho(s.cls, andando.baralho) : t("{0} cartas iniciais, sorteadas para hoje.", s.deck.length)}</div>${antigo ? "" : `<button class="btn sec men" data-a="vebaralhodia">${t("Ver cartas")}</button>`}</div>
 <div class="linhadia"><div class="obj"><svg viewBox="0 0 104 104"><circle cx="52" cy="52" r="52" fill="#2f2a55"/>${ICONES[s.poder ?? s.cls]}</svg></div><div><b>${pw.name}</b>${marca2(pw.text)}</div></div>
-<h3>Características de hoje</h3>${listaCaracteristicas(s.caracteristicas)}
-${pronto ? `<textarea readonly rows="3" aria-label="Resultado para copiar">${pronto}</textarea>` : ""}</div>
-<button class="btn sec men" data-a="menu" style="left:900px;top:960px">Voltar</button>${pronto ? '<button class="btn" data-a="copiadia" style="left:1090px;top:944px">Copiar resultado</button>' : `<button class="btn" data-a="${andando && !ontem ? "continuadia" : "comecadia"}" style="left:1090px;top:944px">${andando && !ontem ? "Continuar o serviço" : "Começar o serviço"}</button>`}${ontem ? `<button class="btn sec men" data-a="continuadia" style="left:1480px;top:960px;white-space:nowrap">Terminar o de ${br(andando.dia)}</button>` : ""}`;
+<h3>${t("Características de hoje")}</h3>${listaCaracteristicas(s.caracteristicas)}
+${pronto ? `<textarea readonly rows="3" aria-label="${t("Resultado para copiar")}">${pronto}</textarea>` : ""}</div>
+<button class="btn sec men" data-a="menu" style="left:900px;top:960px">${t("Voltar")}</button>${pronto ? `<button class="btn" data-a="copiadia" style="left:1090px;top:944px">${t("Copiar resultado")}</button>` : `<button class="btn" data-a="${andando && !ontem ? "continuadia" : "comecadia"}" style="left:1090px;top:944px">${andando && !ontem ? t("Continuar o serviço") : t("Começar o serviço")}</button>`}${ontem ? `<button class="btn sec men" data-a="continuadia" style="left:1480px;top:960px;white-space:nowrap">${t("Terminar o de {0}", br(andando.dia))}</button>` : ""}`;
   }
   var textoDoDia = (dia, run2) => run2?.dia ? resumoDoDia(run2) : ficha.dias[dia];
-  var ABAS = { resumo: "Resumo", chefes: "Chefes", recordes: "Recordes", historico: "Histórico" };
+  var ABAS = { resumo: t("Resumo"), chefes: t("Chefes"), recordes: t("Recordes"), historico: t("Histórico") };
   var aba2 = "resumo";
   var trocaAbaFicha = (k) => {
     aba2 = k;
   };
-  var partesGuilda = (p2) => `<div class="abas">${[["ficha", "Ficha"], ["conquistas", "Conquistas"], ["balcao", "Balcão"]].map(([k, n]) => botao("gaba", k, n, k === p2)).join("")}</div>`;
-  var RECORDES = [["golpe", "Maior golpe de uma criatura", (n) => `${n} de dano`], ["arma", "Arma mais forte em um ataque", (n) => `${n} de ataque`], ["venenoUm", "Maior Veneno em uma criatura", num2], ["invocou", "Criaturas em campo no mesmo turno", num2], ["acao", "Criaturas destruídas em uma ação", num2], ["magiasTurno", "Magias no mesmo turno", num2], ["cura", "Vida recuperada em um turno", num2], ["protecao", "Danos anulados em uma luta", num2], ["ativacao", "Mesma passiva em uma luta", (n) => `${n} vezes`], ["efeitos", "Dano por efeitos em uma luta", num2]];
-  var TOTAIS = [["lutas", "Lutas vencidas"], ["dano", "Dano aos chefes"], ["criaturas", "Criaturas em campo"], ["derrotou", "Criaturas destruídas"], ["veneno", "Veneno aplicado"], ["capturas", "Capturas"], ["scripts", "Scripts Prontos jogados"], ["tributos", "Tributos pagos"], ["melhorias", "Melhorias de arma"], ["dias", "Serviços do Dia"]];
-  var tab = (l2) => `<dl class="nums">${l2.map(([t, n]) => `<div><dt>${t}</dt><dd>${n}</dd></div>`).join("")}</dl>`;
-  var quando = (t) => new Date(t).toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit" });
-  var ONDE = { titulo: "Embaixo do nome da classe.", verso: "Costas do seu baralho.", moldura: "Placa do herói e cartas de criatura.", sineta: "Cor e som." };
+  var partesGuilda = (p2) => `<div class="abas">${[["ficha", t("Ficha")], ["conquistas", t("Conquistas")], ["balcao", t("Balcão")]].map(([k, n]) => botao("gaba", k, n, k === p2)).join("")}</div>`;
+  var RECORDES = [["golpe", t("Maior golpe de uma criatura"), (n) => t("{0} de dano", n)], ["arma", t("Arma mais forte em um ataque"), (n) => t("{0} de ataque", n)], ["venenoUm", t("Maior Veneno em uma criatura"), num2], ["invocou", t("Criaturas em campo no mesmo turno"), num2], ["acao", t("Criaturas destruídas em uma ação"), num2], ["magiasTurno", t("Magias no mesmo turno"), num2], ["cura", t("Vida restaurada em um turno"), num2], ["protecao", t("Danos anulados em uma luta"), num2], ["ativacao", t("Mesma passiva em uma luta"), (n) => t("{0} {0|vez|vezes}", n)], ["efeitos", t("Dano por efeitos em uma luta"), num2]];
+  var TOTAIS = [["lutas", t("Lutas vencidas")], ["dano", t("Dano aos chefes")], ["criaturas", t("Criaturas em campo")], ["derrotou", t("Criaturas destruídas")], ["veneno", t("Veneno aplicado")], ["capturas", t("Capturas")], ["scripts", t("Scripts Prontos jogados")], ["tributos", t("Tributos pagos")], ["melhorias", t("Melhorias de arma")], ["dias", t("Serviços do Dia")]];
+  var tab = (l2) => `<dl class="nums">${l2.map(([x, n]) => `<div><dt>${x}</dt><dd>${n}</dd></div>`).join("")}</dl>`;
+  var quando = (d) => new Date(d).toLocaleDateString(local, { day: "2-digit", month: "2-digit" });
+  var ONDE = { titulo: t("Embaixo do nome da classe."), verso: t("Costas do seu baralho."), moldura: t("Placa do herói e cartas de criatura."), sineta: t("Cor e som.") };
   var listaChefes = () => `<div class="chefes">${Object.keys(ENEMIES).map((id) => {
     const c = ficha.chefes[id], v2 = c?.v || 0;
-    return `<div class="${v2 ? "" : "falta"}"><i>${quadro("heroi_" + id)}</i><b>${c ? ENEMIES[id].name : "???"}</b><span>${c ? `${num2(v2)} V · ${num2(c.d)} D` : `Rodada ${ENEMIES[id].round}`}</span></div>`;
+    return `<div class="${v2 ? "" : "falta"}"><i>${quadro("heroi_" + id)}</i><b>${c ? ENEMIES[id].name : "???"}</b><span>${c ? t("{0} V · {1} D", num2(v2), num2(c.d)) : t("Rodada {0}", ENEMIES[id].round)}</span></div>`;
   }).join("")}</div>`;
   var CORPO = {
     resumo: () => {
-      const T2 = Object.keys(CLASSES).map((c) => perfilDe(ficha, c)), runs = T2.reduce((n, p2) => n + p2.runs, 0);
+      const T4 = Object.keys(CLASSES).map((c) => perfilDe(ficha, c)), runs = T4.reduce((n, p2) => n + p2.runs, 0);
       return `<div class="tresfichas">${Object.keys(CLASSES).map((c) => {
         const p2 = perfilDe(ficha, c);
-        return `<div class="fc"><div class="rosto" data-cls="${c}"><img src="${heroi(c)}" alt=""></div><div><b>${CLASSES[c].name}${tituloEmUso()}</b>${carimbo(CLASSES_CONTRATO[nivelLiberado(ficha, c)])}</div>${tab([["Runs", num2(p2.runs)], ["Vitórias", num2(p2.vitorias)], ["Melhor rodada", p2.rodada || "–"], ["Menos turnos", p2.turnos || "–"]])}</div>`;
+        return `<div class="fc"><div class="rosto" data-cls="${c}"><img src="${heroi(c)}" alt=""></div><div><b>${CLASSES[c].name}${tituloEmUso()}</b>${carimbo(CLASSES_CONTRATO[nivelLiberado(ficha, c)])}</div>${tab([[t("Runs"), num2(p2.runs)], [t("Vitórias"), num2(p2.vitorias)], [t("Melhor rodada"), p2.rodada || "–"], [t("Menos turnos"), p2.turnos || "–"]])}</div>`;
       }).join("")}</div>
-${runs ? "" : "<p>Sua ficha está em branco. Termine uma run e ela começa a contar.</p>"}`;
+${runs ? "" : `<p>${t("Sua ficha está em branco. Termine uma run e ela começa a contar.")}</p>`}`;
     },
     chefes: () => listaChefes(),
-    recordes: () => `<div class="duas"><div><h3>Recordes</h3>${tab(RECORDES.map(([k, t, f]) => [t, ficha.rec[k] ? f(ficha.rec[k]) : "–"]))}</div><div><h3>Totais</h3>${tab(TOTAIS.map(([k, t]) => [t, num2(ficha.soma[k])]))}</div></div>`,
-    historico: () => ficha.historico.length ? `<div class="hist">${ficha.historico.map((h) => `<div class="${h.venceu ? "sim" : ""}"><span>${quando(h.em)}${h.dia ? "<br>do dia" : ""}</span>${carimbo(CLASSES_CONTRATO[h.nivel])}<div><b>${CLASSES[h.cls].name}, ${nomeDoBaralho(h.cls, h.baralho)}</b>${h.venceu ? "Dez serviços cumpridos" : `Caiu na rodada ${h.rodada} para: ${ENEMIES[h.chefe]?.name ?? "?"}`} em ${h.turnos} turnos.</div>${h.func && CARDS[h.func.id] ? `<i title="Funcionário do Mês">${quadro(h.func.id)}</i>` : "<i></i>"}</div>`).join("")}</div>` : "<p>Nenhuma run terminada ainda.</p>",
+    recordes: () => `<div class="duas"><div><h3>${t("Recordes")}</h3>${tab(RECORDES.map(([k, x, f]) => [x, ficha.rec[k] ? f(ficha.rec[k]) : "–"]))}</div><div><h3>${t("Totais")}</h3>${tab(TOTAIS.map(([k, x]) => [x, num2(ficha.soma[k])]))}</div></div>`,
+    historico: () => ficha.historico.length ? `<div class="hist">${ficha.historico.map((h) => `<div class="${h.venceu ? "sim" : ""}"><span>${quando(h.em)}${h.dia ? `<br>${t("do dia")}` : ""}</span>${carimbo(CLASSES_CONTRATO[h.nivel])}<div><b>${CLASSES[h.cls].name}, ${nomeDoBaralho(h.cls, h.baralho)}</b>${h.venceu ? t("Dez serviços cumpridos em {0} {0|turno|turnos}.", h.turnos) : t("Caiu na rodada {0} para: {1}. {2} {2|turno|turnos}.", h.rodada, ENEMIES[h.chefe]?.name ?? "?", h.turnos)}</div>${h.func && CARDS[h.func.id] ? `<i title="${t("Funcionário do Mês")}">${quadro(h.func.id)}</i>` : "<i></i>"}</div>`).join("")}</div>` : `<p>${t("Nenhuma run terminada ainda.")}</p>`,
     // Balcão Personalizado: os prêmios das conquistas, separados por tipo. Nenhum muda a força.
-    balcao: () => `<div class="balcoes">${Object.keys(TIPOS).map((t) => {
-      const l2 = Object.keys(CONQUISTAS).filter((id) => CONQUISTAS[id].premio?.tipo === t), meus = l2.filter(temPremio), uso = emUso(t);
-      return `<div><h3>${TIPOS[t]} <small>${meus.length} de ${l2.length}</small></h3><p>${ONDE[t]}</p></div><div class="vitrine"><button class="premiado ${uso ? "" : "sim"}" data-a="tirapremio" data-v="${t}" aria-pressed="${!uso}"><span>Original</span></button>${meus.map((id) => {
+    balcao: () => `<div class="balcoes">${Object.keys(TIPOS).map((k) => {
+      const l2 = Object.keys(CONQUISTAS).filter((id) => CONQUISTAS[id].premio?.tipo === k), meus = l2.filter(temPremio), uso = emUso(k);
+      return `<div><h3>${TIPOS[k]} <small>${t("{0} de {1}", meus.length, l2.length)}</small></h3><p>${ONDE[k]}</p></div><div class="vitrine"><button class="premiado ${uso ? "" : "sim"}" data-a="tirapremio" data-v="${k}" aria-pressed="${!uso}"><span>${t("Original")}</span></button>${meus.map((id) => {
         const p2 = CONQUISTAS[id].premio;
-        return `<button class="premiado ${uso === p2 ? "sim" : ""}" data-a="poepremio" data-v="${id}" aria-pressed="${uso === p2}">${t === "titulo" ? "" : amostra(p2)}<span>${p2.nome}</span></button>`;
+        return `<button class="premiado ${uso === p2 ? "sim" : ""}" data-a="poepremio" data-v="${id}" aria-pressed="${uso === p2}">${k === "titulo" ? "" : amostra(p2)}<span>${p2.nome}</span></button>`;
       }).join("")}</div>`;
     }).join("")}</div>`
   };
-  var telaFicha = () => ["Guilda", "", `<div class="livro">${partesGuilda(aba2 === "balcao" ? "balcao" : "ficha")}${aba2 === "balcao" ? "" : `<div>${Object.entries(ABAS).map(([k, n]) => botao("fichaaba", k, n, k === aba2)).join("")}</div>`}</div><div class="ficha">${CORPO[aba2]()}</div>`];
+  var telaFicha = () => [t("Guilda"), "", `<div class="livro">${partesGuilda(aba2 === "balcao" ? "balcao" : "ficha")}${aba2 === "balcao" ? "" : `<div>${Object.entries(ABAS).map(([k, n]) => botao("fichaaba", k, n, k === aba2)).join("")}</div>`}</div><div class="ficha">${CORPO[aba2]()}</div>`];
 
   // src/ui/classes.js
   var PLANO = {
-    cacador: { base: ["Descartáveis e Ligeiros", "Encha a mesa cedo e ataque primeiro."], novo: ["Captura", "Enfraqueça, capture e jogue como sua."] },
-    shinobi: { base: ["Forja", "Melhore a mesma arma a cada turno."], novo: ["Veneno", "Envenene as grandes e espere agir."] },
-    hacker: { base: ["Magias e bots", "Defenda com bots e junte magias no turno."], novo: ["Ao Vivo", "Gere magias aleatórias e guarde mana."] }
+    cacador: { base: [t("Descartáveis e Ligeiros"), t("Encha a mesa cedo e ataque primeiro.")], novo: [t("Captura"), t("Enfraqueça, capture e jogue como sua.")] },
+    shinobi: { base: [t("Forja"), t("Melhore a mesma arma a cada turno.")], novo: [t("Veneno"), t("Envenene as grandes e espere agir.")] },
+    hacker: { base: [t("Magias e bots"), t("Defenda com bots e junte magias no turno.")], novo: [t("Ao Vivo"), t("Gere magias aleatórias e guarde mana.")] }
   };
   var plano = (cls2, k) => PLANO[cls2][k];
   var doTipo = (c) => Object.keys(PASSIVES).filter((k) => PASSIVES[k].cls === c).sort((x, y) => !!PASSIVES[x].boss - !!PASSIVES[y].boss);
-  var GRUPOS_PASSIVA = [...Object.keys(CLASSES).map((k) => [k, CLASSES[k].name]), ["geral", "Todas as classes"]];
+  var GRUPOS_PASSIVA = [...Object.keys(CLASSES).map((k) => [k, CLASSES[k].name]), ["geral", t("Todas as classes")]];
   var listaPassivas = (c, quadro3) => `<div class="gloss passivas">${[...CLASSES[c] ? [CLASSES[c].passive] : [], ...doTipo(c)].map((k) => {
     const P = PASSIVES[k];
-    return `<div><div class="obj">${quadro3("p_" + k)}</div><p><b>${P.name}${P.boss ? " <em>Prêmio de boss</em>" : CLASSES[c]?.passive === k ? " <em>Desde o começo</em>" : ""}</b>${marca2(P.text)}</p></div>`;
+    return `<div><div class="obj">${quadro3("p_" + k)}</div><p><b>${P.name}${P.boss ? ` <em>${t("Prêmio de boss")}</em>` : CLASSES[c]?.passive === k ? ` <em>${t("Desde o começo")}</em>` : ""}</b>${marca2(P.text)}</p></div>`;
   }).join("")}</div>`;
   var listaClasses = (heroi2) => `<div class="tresfichas doclasse">${Object.keys(CLASSES).map((c) => {
     const C = CLASSES[c], P = PASSIVES[C.passive];
@@ -9786,13 +13241,14 @@ ${runs ? "" : "<p>Sua ficha está em branco. Termine uma run e ela começa a con
   var U = /* @__PURE__ */ new Map();
   var M = /* @__PURE__ */ new Map();
   var VIA = { criatura: "--manila", magia: "--azul", equipamento: "--verde", campo: "--rosa", arma: "--lilas" };
-  var negrito = (t) => t.replace(/(Ao entrar|Ao morrer|Maldição|Oferenda|Em campo):/g, "<b>$1:</b>");
+  var ABRE = new RegExp(`(${["Ao entrar", "Ao morrer", "Maldição", t("Oferenda"), "Em campo"].map(nomePalavra).join("|")}):`, "g");
+  var negrito = (x) => x.replace(ABRE, "<b>$1:</b>");
   var texto = (d) => {
-    const k = [...d.tribute ? [`Tributo ${d.tribute}`] : [], ...d.kw || []];
+    const k = [...d.tribute ? [`${nomePalavra("Tributo")} ${d.tribute}`] : [], ...(d.kw || []).map(nomePalavra)];
     return marca2((k.length ? `<b>${k.join(". ")}.</b> ` : "") + negrito(d.text || ""));
   };
   var frase2 = (id) => PIADAS && (CARDS[id].fine || FRASES[id]) || "";
-  var nomeTipo = (d) => d.type === "magia" ? "Magia comum" : TYPE_NAMES[d.type];
+  var nomeTipo = (d) => d.type === "magia" ? t("Magia comum") : TYPE_NAMES[d.type];
   var FICHAS = { cacador: ["substituto"], shinobi: ["kunai", "clone_ficha"], hacker: ["popup_ficha", "folha_ficha", "encerrar"] };
   var dono = (id) => {
     const d = CARDS[id];
@@ -9805,11 +13261,11 @@ ${runs ? "" : "<p>Sua ficha está em branco. Termine uma run e ela começa a con
   };
   var selo = (id) => dono(id) ? `<div class="brasao ${dono(id)}" title="${CLASSES[dono(id)].name}"><svg viewBox="0 0 100 100">${SELO[dono(id)]}</svg></div>` : "";
   function carta(id) {
-    const d = CARDS[id], t = texto(d), n = t.replace(/<[^>]+>/g, "").length;
+    const d = CARDS[id], x = texto(d), n = x.replace(/<[^>]+>/g, "").length;
     const base2 = d.type === "criatura" ? ["losango", d.atk, "cera", d.hp] : d.type === "arma" ? ["losango", d.atk, "escudo", d.dur] : null;
     return `<div class="aba"></div><div class="corpo"></div>${selo(id)}<div class="nome ${d.name.length > 17 ? "longo" : ""}">${d.name}</div>
 <div class="jan">${quadro2(id)}</div>
-<div class="tipo">${nomeTipo(d)}${d.special ? " ★" : ""}</div><div class="texto ${t ? "" : "so"} ${n > 92 ? "mini" : n > 66 ? "med" : ""}">${t ? `<span>${t}</span>` : ""}<em>${frase2(id)}</em></div>
+<div class="tipo">${nomeTipo(d)}${d.special ? " ★" : ""}</div><div class="texto ${x ? "" : "so"} ${n > 92 ? "mini" : n > 66 ? "med" : ""}">${x ? `<span>${x}</span>` : ""}<em>${frase2(id)}</em></div>
 <div class="custo">${us("tinteiro")}<div class="num">${d.cost}</div></div>${base2 ? `<div class="base"><div class="at">${us(base2[0])}<div class="num">${base2[1]}</div></div><div class="vi">${us(base2[2])}<div class="num">${base2[3]}</div></div></div>` : ""}`;
   }
   function mk(id, cl = "") {
@@ -9844,7 +13300,7 @@ ${runs ? "" : "<p>Sua ficha está em branco. Termine uma run e ela começa a con
       n[0].className = "num" + cor(a, d.atk);
       n[1].className = "num" + (c.hp < c.maxHp ? " ferida" : cor(c.maxHp, d.hp));
       const ex = [.../* @__PURE__ */ new Set([...c.kw, ...c.tempKw])].filter((x) => !d.kw?.includes(x)), qs = c.equips.map((q) => CARDS[q.id]);
-      e2.querySelector(".texto").insertAdjacentHTML("afterbegin", (c.mute ? '<span class="cal"><b>Calada:</b> perdeu os efeitos.</span>' : "") + (ex.length ? `<span><b>+ ${ex.join(". ")}.</b></span>` : "") + (qs.length > 2 ? `<span class="eqt"><b>${qs.length} equipamentos:</b> ${qs.map((q) => q.name).join(", ")}.</span>` : qs.map((q) => `<span class="eqt"><b>${q.name}.</b> ${texto(q)}</span>`).join("")));
+      e2.querySelector(".texto").insertAdjacentHTML("afterbegin", (c.mute ? `<span class="cal"><b>${t("Calada:")}</b> ${t("perdeu os efeitos.")}</span>` : "") + (ex.length ? `<span><b>+ ${ex.map(nomePalavra).join(". ")}.</b></span>` : "") + (qs.length > 2 ? `<span class="eqt"><b>${t("{0} equipamentos:", qs.length)}</b> ${qs.map((q) => q.name).join(", ")}.</span>` : qs.map((q) => `<span class="eqt"><b>${q.name}.</b> ${texto(q)}</span>`).join("")));
       if (qs.length > 1) e2.querySelector(".texto").classList.add("mini");
       if (qs.length) e2.querySelector(".texto em")?.remove();
     }
@@ -9855,8 +13311,8 @@ ${runs ? "" : "<p>Sua ficha está em branco. Termine uma run e ela começa a con
   var cor = (v2, base2) => v2 > base2 ? " mais" : v2 < base2 ? " menosn" : "";
   function insp(id, c) {
     if (sel) cancela();
-    const d = CARDS[id], B = $2("#insp"), t = texto(d), ks = palavrasDe(t);
-    B.innerHTML = `<div class="cx"><div class="mold"></div><dl>${(c?.equips || []).map((q) => `<dt class="${q.by !== (c.home || c.owner) ? "mald" : "eq"}">${CARDS[q.id].name}</dt><dd>${texto(CARDS[q.id])}</dd>`).join("")}${ks.map((k) => `<dt>${k}</dt><dd>${PALAVRAS[k].texto}</dd>`).join("") || `<dt>${nomeTipo(d)}</dt><dd>${{ criatura: "Ocupa uma das suas três colunas.", magia: "Faz efeito e vai para o descarte.", equipamento: "Fica preso a uma criatura. Cada uma pode levar vários, e todos somam.", campo: "Fica ativa pelo tempo escrito. Só uma de cada vez.", arma: "Seu herói ataca uma vez por turno e gasta 1 de durabilidade." }[d.type]}</dd>`}</dl></div>`;
+    const d = CARDS[id], B = $2("#insp"), ks = palavrasDe(texto(d));
+    B.innerHTML = `<div class="cx"><div class="mold"></div><dl>${(c?.equips || []).map((q) => `<dt class="${q.by !== (c.home || c.owner) ? "mald" : "eq"}">${CARDS[q.id].name}</dt><dd>${texto(CARDS[q.id])}</dd>`).join("")}${ks.map((k) => `<dt>${nomePalavra(k)}</dt><dd>${PALAVRAS[k].texto}</dd>`).join("") || `<dt>${nomeTipo(d)}</dt><dd>${{ criatura: t("Ocupa uma das suas três colunas."), magia: t("Faz efeito e vai para o descarte."), equipamento: t("Fica preso a uma criatura. Cada uma pode levar vários, e todos somam."), campo: t("Fica ativa pelo tempo escrito. Só uma de cada vez."), arma: t("Seu herói ataca uma vez por turno e gasta 1 de durabilidade.") }[d.type]}</dd>`}</dl></div>`;
     B.querySelector(".mold").append(mk(id));
     B.className = $2("#cartas").className && $2("#cartas .livro") ? "on livrao" : "on";
     an(B.querySelector(".mold"), [{ transform: "scale(.7) rotate(-6deg)" }, { transform: "none" }], { duration: 260, easing: QUICA });
@@ -9865,27 +13321,27 @@ ${runs ? "" : "<p>Sua ficha está em branco. Termine uma run e ela começa a con
     $2("#insp").className = "";
   };
   function dicaObj(e2, f) {
-    const t = $2("#tip"), m = () => {
+    const D = $2("#tip"), m = () => {
       const r2 = f();
       if (!r2) return;
       const [a, c, x, y] = r2;
-      t.innerHTML = `<b>${a}</b>${c}`;
-      t.style.left = x + "px";
-      t.style.top = y + "px";
-      t.style.opacity = 1;
+      D.innerHTML = `<b>${a}</b>${c}`;
+      D.style.left = x + "px";
+      D.style.top = y + "px";
+      D.style.opacity = 1;
     };
     e2.addEventListener("pointerenter", m);
     e2.addEventListener("focus", () => e2.matches(":focus-visible") && m());
     for (const v2 of ["pointerleave", "blur"]) e2.addEventListener(v2, () => {
-      t.style.opacity = 0;
+      D.style.opacity = 0;
     });
   }
   function perto(el, tip) {
     const r2 = el.getBoundingClientRect(), a = xy({ clientX: r2.left, clientY: r2.top }), c = xy({ clientX: r2.right, clientY: r2.bottom }), x0 = Math.min(a.x, c.x), y0 = Math.min(a.y, c.y), y1 = Math.max(a.y, c.y), w = tip.offsetWidth, h = tip.offsetHeight;
     return { x: Math.max(20, Math.min(1900 - w, x0 - 20)), y: y0 - h - 12 > 10 ? y0 - h - 12 : y1 + 12 };
   }
-  var dica = (t) => {
-    $2("#dica span").textContent = t || "";
+  var dica = (x) => {
+    $2("#dica span").textContent = x || "";
   };
   var figura = "";
   var selos = /* @__PURE__ */ new Map();
@@ -9898,7 +13354,7 @@ ${runs ? "" : "<p>Sua ficha está em branco. Termine uma run e ela começa a con
     const e2 = document.createElement("div"), id = c.id, l2 = c.owner;
     e2.className = `uni ${l2 === "player" ? "aliada" : "rival"} ${NOVAS[id] ? "nova-" + id : "recorte"}`;
     e2.style.cssText = `left:${XS[l2][c.slot]}px;top:${YS[l2]}px;--d:-${c.uid * 0.7 % 2.6}s`;
-    e2.innerHTML = `<div class="sombra"></div><div class="fig">${NOVAS[id] ? `<img src="${NOVAS[id]}" alt="" draggable="false">` : `<div class="pau"></div>${img(id)}`}</div><button class="alvo" aria-label="${CARDS[id].name}"></button><div class="et at">${us("losango")}<div class="num"></div></div><div class="et vi">${us("cera")}<div class="num"></div></div><div class="espera">${us("ampulheta")}</div><div class="selos"></div><div class="ven" hidden><svg viewBox="0 0 60 70"><path class="o" style="stroke-width:5" fill="#7bd15a" d="M30 5C42 24 54 32 54 46a24 21 0 0 1-48 0C6 32 18 24 30 5z"/><path fill="#c9f7a8" d="M16 42c1-6 5-9 8-13 2 3-2 8-3 14-1 3-5 2-5-1z"/></svg><div class="num"></div></div>${CARDS[id].offer ? '<button class="ofer">Oferenda</button>' : ""}`;
+    e2.innerHTML = `<div class="sombra"></div><div class="fig">${NOVAS[id] ? `<img src="${NOVAS[id]}" alt="" draggable="false">` : `<div class="pau"></div>${img(id)}`}</div><button class="alvo" aria-label="${CARDS[id].name}"></button><div class="et at">${us("losango")}<div class="num"></div></div><div class="et vi">${us("cera")}<div class="num"></div></div><div class="espera">${us("ampulheta")}</div><div class="selos"></div><div class="ven" hidden><svg viewBox="0 0 60 70"><path class="o" style="stroke-width:5" fill="#7bd15a" d="M30 5C42 24 54 32 54 46a24 21 0 0 1-48 0C6 32 18 24 30 5z"/><path fill="#c9f7a8" d="M16 42c1-6 5-9 8-13 2 3-2 8-3 14-1 3-5 2-5-1z"/></svg><div class="num"></div></div>${CARDS[id].offer ? `<button class="ofer">${nomePalavra("Oferenda")}</button>` : ""}`;
     const o4 = { el: e2, uid: c.uid, id, l: l2, slot: c.slot, eq: "" }, B = e2.querySelector(".alvo"), v2 = () => find(V, c.uid);
     B.addEventListener("pointerdown", (ev) => {
       if (!ev.button && !sel && l2 === "player" && !busy) {
@@ -9934,7 +13390,7 @@ ${runs ? "" : "<p>Sua ficha está em branco. Termine uma run e ela começa a con
           faz(() => offer(b, c.uid));
         }
       };
-      dicaObj(of, () => ["Oferenda", `Sacrifica esta criatura: ${CARDS[id].offer.text}${/arma/.test(CARDS[id].offer.text) ? "" : " para a sua arma"}. Você compra 1 carta. Uma vez por turno.`, XS.player[o4.slot] - 170, 330]);
+      dicaObj(of, () => [nomePalavra("Oferenda"), CARDS[id].offer.completo ? t("Sacrifica esta criatura: {0}. Você compra 1 carta. Uma vez por turno.", CARDS[id].offer.text) : t("Sacrifica esta criatura: {0} para a sua arma. Você compra 1 carta. Uma vez por turno.", CARDS[id].offer.text), XS.player[o4.slot] - 170, 330]);
     }
     st.append(e2);
     U.set(c.uid, o4);
@@ -10001,7 +13457,7 @@ ${runs ? "" : "<p>Sua ficha está em branco. Termine uma run e ela começa a con
     for (const [q, l2] of [["#eu", p2], ["#rival", e2]]) $2(q).classList.toggle("panico", l2.hp > 0 && l2.hp <= l2.maxHp * 0.35);
     barra($2("#mana"), p2.mana, p2.maxMana);
     barra($2("#rmana"), e2.mana, e2.maxMana);
-    $2("#turno").textContent = `Turno ${Math.max(1, p2.turns)}`;
+    $2("#turno").textContent = t("Turno {0}", Math.max(1, p2.turns));
     $2("#deck .num").textContent = p2.deck.length;
     $2("#deck").classList.toggle("pouco", p2.deck.length <= 2);
     const D = p2.discard.length;
@@ -10034,7 +13490,7 @@ ${runs ? "" : "<p>Sua ficha está em branco. Termine uma run e ela começa a con
       }
       if (l2.field) E.querySelector(".num").textContent = l2.field.turns ?? "";
     }
-    $2("#estado").innerHTML = [p2.copyNext && "Próxima magia em dobro", p2.stepped && "Arma alcança o chefe", p2.charge && `Próximo turno: arma +${p2.charge}, só contra criaturas`, p2.noFace && "Arma só ataca criaturas neste turno", p2.weapon?.garantia && "Arma na garantia", p2.immune && "Imune a dano", p2.heroStone && "Seu herói virou pedra", e2.glare && "Sem óculos: quem atacar vira pedra", hidden(s, "enemy") && "A Cobra se escondeu: quebre o barril dela ou sofra 4", e2.mines && `Mina no chão: sua próxima criatura sofre 3${e2.mines > 1 ? ` (${e2.mines} minas)` : ""}`, p2.mines && "Mina no chão: a próxima criatura dele sofre 3", s.active === "player" && mostra && e2.turns > 0 && !e2.turn.hurt && e2.passives.includes("olhempramim") && "Ele quer atenção: cause dano a ele ou sofra 3", s.active === "player" && mostra && cardLimit(s, "player") && `Ela vai pular seu turno: ${cardLimit(s, "player") - p2.cardsPlayed > 1 ? `mais ${cardLimit(s, "player") - p2.cardsPlayed} cartas` : "só mais 1 carta"}`, s.active === "player" && mostra && e2.passives.some((i) => PASSIVES[i].mutes?.(e2, p2)) && "Sua próxima criatura entra calada", e2.nextOf.rato && `Próximo rato dele: +${e2.nextOf.rato} de ataque`, e2.shield && `Escudo dele: anula ${e2.shield > 1 ? `os próximos ${e2.shield} danos` : "o próximo dano"}`, p2.shield && "Seu escudo anula o próximo dano", p2.spellNull && `Sua${p2.spellNull > 1 ? `s próximas ${p2.spellNull} magias serão anuladas` : " próxima magia será anulada"}`, ...e2.agenda.map((x) => `${CARDS[x.id].name} dele chega em ${x.turns || 1} ${x.turns > 1 ? "turnos" : "turno"}`), ...p2.agenda.map((x) => `Sua ${CARDS[x.id].name} chega em ${x.turns || 1} ${x.turns > 1 ? "turnos" : "turno"}`), p2.nextBuff && `Próxima criatura +${p2.nextBuff.atk}/+${p2.nextBuff.hp}`, p2.fatigue && `Quebra-Galho ${p2.fatigue} de ${FATIGUE_LIMIT}`].filter(Boolean).map((t) => `<span>${t}</span>`).join("");
+    $2("#estado").innerHTML = [p2.copyNext && t("Próxima magia em dobro"), p2.stepped && t("Arma alcança o chefe"), p2.charge && t("Próximo turno: arma +{0}, só contra criaturas", p2.charge), p2.noFace && t("Arma só ataca criaturas neste turno"), p2.weapon?.garantia && t("Arma na garantia"), p2.immune && t("Imune a dano"), p2.heroStone && t("Seu herói virou pedra"), e2.glare && t("Sem óculos: quem atacar vira pedra"), hidden(s, "enemy") && t("A Cobra se escondeu: quebre o barril dela ou sofra 4"), e2.mines && (e2.mines > 1 ? t("Mina no chão: sua próxima criatura sofre 3 ({0} minas)", e2.mines) : t("Mina no chão: sua próxima criatura sofre 3")), p2.mines && t("Mina no chão: a próxima criatura dele sofre 3"), s.active === "player" && mostra && e2.turns > 0 && !e2.turn.hurt && e2.passives.includes("olhempramim") && t("Ele quer atenção: cause dano a ele ou sofra 3"), s.active === "player" && mostra && cardLimit(s, "player") && t("Ela vai pular seu turno: mais {0} {0|carta|cartas}", cardLimit(s, "player") - p2.cardsPlayed), s.active === "player" && mostra && e2.passives.some((i) => PASSIVES[i].mutes?.(e2, p2)) && t("Sua próxima criatura entra calada"), e2.nextOf.rato && t("Próximo rato dele: +{0} de ataque", e2.nextOf.rato), e2.shield && (e2.shield > 1 ? t("Escudo dele: anula os próximos {0} danos", e2.shield) : t("Escudo dele: anula o próximo dano")), p2.shield && t("Seu escudo anula o próximo dano"), p2.spellNull && (p2.spellNull > 1 ? t("Suas próximas {0} magias serão anuladas", p2.spellNull) : t("Sua próxima magia será anulada")), ...e2.agenda.map((x) => t("{0} dele chega em {1} {1|turno|turnos}", CARDS[x.id].name, x.turns || 1)), ...p2.agenda.map((x) => t("Sua {0} chega em {1} {1|turno|turnos}", CARDS[x.id].name, x.turns || 1)), p2.nextBuff && t("Próxima criatura +{0}/+{1}", p2.nextBuff.atk, p2.nextBuff.hp), p2.fatigue && t("Quebra-Galho {0} de {1}", p2.fatigue, FATIGUE_LIMIT)].filter(Boolean).map((x) => `<span>${x}</span>`).join("");
     $2("#rbarril").hidden = !e2.barrel;
     $2("#rbarril .num").textContent = e2.barrel;
     const jeito = e2.once.rise && figura !== "_caido" ? "_javali" : hidden(s, "enemy") ? "_oculta" : e2.fase ? "_" + e2.fase : e2.glare ? "_olhar" : e2.stress ? "_" + e2.stress : "";
@@ -10111,7 +13567,7 @@ ${runs ? "" : "<p>Sua ficha está em branco. Termine uma run e ela começa a con
       k.toggle("menos", cu < d.cost);
       k.toggle("falta", cu > d.cost || cu > V.sides.player.mana);
       c.el.querySelector(".custo .num").textContent = cu;
-      c.el.setAttribute("aria-label", `${d.name}, custo ${cu}`);
+      c.el.setAttribute("aria-label", t("{0}, custo {1}", d.name, cu));
     }
     const arma2 = on && canHeroAttack(b, "player"), pw = on && !whyNotPower(b);
     if (arma2 || pw) algo = true;
@@ -10125,8 +13581,8 @@ ${runs ? "" : "<p>Sua ficha está em branco. Termine uma run e ela começa a con
     const S = $2("#sineta");
     S.disabled = !on;
     S.classList.toggle("fim", on && !algo);
-    S.querySelector(".plaq2").textContent = V.active === "player" ? "Encerrar turno" : "Turno rival";
-    if (step) dica(step.kind === "attack" || step.kind === "heroAttack" ? alvos.has("hero:enemy") ? hidden(b, "enemy") ? "Escolha o alvo ou bata no barril da Cobra." : "Escolha o alvo ou ataque direto o chefe." : "Escolha o alvo. O chefe só pode ser atacado com a mesa vazia." : step.hint);
+    S.querySelector(".plaq2").textContent = V.active === "player" ? t("Encerrar turno") : t("Turno rival");
+    if (step) dica(step.kind === "attack" || step.kind === "heroAttack" ? alvos.has("hero:enemy") ? hidden(b, "enemy") ? t("Escolha o alvo ou bata no barril da Cobra.") : t("Escolha o alvo ou ataque direto o chefe.") : t("Escolha o alvo. O chefe só pode ser atacado com a mesa vazia.") : step.hint);
   }
   function criaC(c) {
     const el = mk(c.id, c.cap ? "presa-rede" : ""), o4 = { uid: c.uid, id: c.id, el, novo: true };
@@ -10229,7 +13685,7 @@ ${runs ? "" : "<p>Sua ficha está em branco. Termine uma run e ela começa a con
   };
   var treme1 = (el) => an(el, [0, -7, 7, -5, 5, 0].map((x) => ({ translate: x + "px 0" })), { duration: 280 });
   var espera2 = () => {
-    if (b && !b.winner && b.phase === "main") dica(b.active === "enemy" || V.active === "enemy" ? "Aguarde a vez do chefe terminar." : "Aguarde a jogada terminar.");
+    if (b && !b.winner && b.phase === "main") dica(b.active === "enemy" || V.active === "enemy" ? t("Aguarde a vez do chefe terminar.") : t("Aguarde a jogada terminar."));
   };
   function pega(o4, e2) {
     if (!vivo2()) {
@@ -10253,7 +13709,7 @@ ${runs ? "" : "<p>Sua ficha está em branco. Termine uma run e ela começa a con
     if (!vivo2()) return espera2();
     const heroi2 = s.kind === "heroAttack", c = !heroi2 && find(b, s.uid);
     if (heroi2 ? !canHeroAttack(b, "player") : !canAttack(b, c)) {
-      dica(heroi2 ? b.sides.player.heroStone ? "Seu herói virou pedra e não ataca neste turno." : b.sides.player.weapon ? b.sides.player.noFace && b.sides.player.weapon.attacks > 0 ? "Neste turno, sua arma só ataca criaturas." : "Você já atacou com a arma neste turno." : "" : c.stone ? `${def(c).name} ${c.sono ? c.sono === "sono" ? "está dormindo" : "se distraiu" : "virou pedra"} e não ataca neste turno.` : heldBy(b, c) ? `${def(c).name} não ataca por causa de: ${heldBy(b, c)}.` : c.sick ? `${def(c).name} só pode atacar no próximo turno.` : c.attacks < 1 ? `${def(c).name} já atacou neste turno.` : "Sem ataque para usar.");
+      dica(heroi2 ? b.sides.player.heroStone ? t("Seu herói virou pedra e não ataca neste turno.") : b.sides.player.weapon ? b.sides.player.noFace && b.sides.player.weapon.attacks > 0 ? t("Neste turno, sua arma só ataca criaturas.") : t("Você já atacou com a arma neste turno.") : "" : c.stone ? t(c.sono === "sono" ? "{0} está dormindo e não ataca neste turno." : c.sono ? "{0} se distraiu e não ataca neste turno." : "{0} virou pedra e não ataca neste turno.", def(c).name) : heldBy(b, c) ? t("{0} não ataca por causa de: {1}.", def(c).name, heldBy(b, c)) : c.sick ? t("{0} só pode atacar no próximo turno.", def(c).name) : c.attacks < 1 ? t("{0} já atacou neste turno.", def(c).name) : t("Sem ataque para usar."));
       return;
     }
     sel = { ...s, ini: e2 && xy(e2) };
@@ -10287,7 +13743,7 @@ ${runs ? "" : "<p>Sua ficha está em branco. Termine uma run e ela começa a con
     $2("#fio").setAttribute("d", d);
     $2("#fio0").setAttribute("d", d);
   }
-  var lugar2 = (t) => t === "hero:enemy" ? { x: 960, y: 170 } : t === "hero:player" ? { x: 200, y: 720 } : ((o4) => o4 ? { x: XS[o4.l][o4.slot], y: YS[o4.l] - (o4.l === "player" ? 130 : 105) } : { x: 960, y: 540 })(U.get(t));
+  var lugar2 = (k) => k === "hero:enemy" ? { x: 960, y: 170 } : k === "hero:player" ? { x: 200, y: 720 } : ((o4) => o4 ? { x: XS[o4.l][o4.slot], y: YS[o4.l] - (o4.l === "player" ? 130 : 105) } : { x: 960, y: 540 })(U.get(k));
   function avanca() {
     let s = nextStep(b, sel);
     if (s.kind === "slot" && (sel.tributes.length || s.valid.length === 1)) {
@@ -10311,14 +13767,14 @@ ${runs ? "" : "<p>Sua ficha está em branco. Termine uma run e ela começa a con
     if (!sel || !vivo2()) return;
     const s = nextStep(b, sel);
     if (s.kind === "attack" || s.kind === "heroAttack") {
-      const t = o4.alvo;
-      if (!s.valid.includes(t)) {
+      const k = o4.alvo;
+      if (!s.valid.includes(k)) {
         cancela();
-        if (t === "hero:enemy") dica("O chefe só pode ser atacado com a mesa vazia.");
+        if (k === "hero:enemy") dica(t("O chefe só pode ser atacado com a mesa vazia."));
         return;
       }
       const u = sel.uid, h = s.kind === "heroAttack";
-      return faz(() => h ? heroAttack(b, t) : attack(b, u, t));
+      return faz(() => h ? heroAttack(b, k) : attack(b, u, k));
     }
     if (s.kind === "confirm") return o4.fora ? volta() : avanca();
     if (s.kind === "slot") {
@@ -10326,7 +13782,7 @@ ${runs ? "" : "<p>Sua ficha está em branco. Termine uma run e ela começa a con
         sel.slot = o4.vaga;
         return avanca();
       }
-      return volta(o4.vaga >= 0 ? "Essa coluna está ocupada." : "");
+      return volta(o4.vaga >= 0 ? t("Essa coluna está ocupada.") : "");
     }
     if (s.valid.includes(o4.alvo)) {
       sel[s.kind === "tribute" ? "tributes" : "targets"].push(o4.alvo);
@@ -10346,10 +13802,10 @@ ${runs ? "" : "<p>Sua ficha está em branco. Termine uma run e ela começa a con
       avanca();
     }
   }
-  function volta(t) {
+  function volta(txt) {
     const c = M.get(sel.uid);
     cancela();
-    if (t) dica(t);
+    if (txt) dica(txt);
     if (c) an(c.el, [{ scale: "1.05" }, { scale: ".97" }, { scale: "1" }], { duration: 320 });
   }
   addEventListener("pointermove", (e2) => {
@@ -10519,7 +13975,7 @@ ${runs ? "" : "<p>Sua ficha está em branco. Termine uma run e ela começa a con
     else if (b.escolha) entrevista();
   }
   function entrevista() {
-    abre2("Entrevista em Grupo", "Clique na criatura que vai para a sua mão. As outras voltam para o fundo do baralho.", `<div class="grade">${b.escolha.cartas.map((c) => mini(c.id, 0.8, CARDS[c.id].type === "criatura" ? `data-a="contratado" data-v="${c.uid}"` : "disabled")).join("")}</div>`, "Não levar ninguém");
+    abre2(t("Entrevista em Grupo"), t("Clique na criatura que vai para a sua mão. As outras voltam para o fundo do baralho."), `<div class="grade">${b.escolha.cartas.map((c) => mini(c.id, 0.8, CARDS[c.id].type === "criatura" ? `data-a="contratado" data-v="${c.uid}"` : "disabled")).join("")}</div>`, t("Não levar ninguém"));
     $2("#cartas .btn:last-child").dataset.a = "ninguem";
   }
   var foto = () => {
@@ -10564,10 +14020,10 @@ ${runs ? "" : "<p>Sua ficha está em branco. Termine uma run e ela começa a con
       fim2?.();
     });
   }
-  function salto(p2, t, c) {
+  function salto(p2, txt, c) {
     const e2 = document.createElement("div");
     e2.className = "num salto";
-    e2.textContent = t;
+    e2.textContent = txt;
     e2.style.cssText = `left:${p2.x}px;top:${p2.y - 80}px;color:${c}`;
     st.append(e2);
     e2.animate([{ transform: "scale(.5)", opacity: 0 }, { transform: "scale(1.4)", opacity: 1, offset: 0.22 }, { transform: "scale(1) translateY(-16px)", opacity: 1, offset: 0.7 }, { transform: "translateY(-56px)", opacity: 0 }], { duration: 950, easing: "ease-out" }).finished.then(() => e2.remove());
@@ -10586,10 +14042,10 @@ ${runs ? "" : "<p>Sua ficha está em branco. Termine uma run e ela começa a con
   var treme = (n) => {
     if (!calma) $2("#cena").animate([0, n, -n, n * 0.6, -n * 0.4, 0].map((y) => ({ transform: `translate(${y * 0.4}px,${y}px)` })), { duration: 260 });
   };
-  async function faixa(t, ms = 650) {
+  async function faixa(txt, ms = 650) {
     const e2 = document.createElement("div");
     e2.className = "faixa";
-    e2.textContent = t;
+    e2.textContent = txt;
     st.append(e2);
     an(e2, [{ transform: "translate(-50%,-50%) scale(1.8) rotate(6deg)", opacity: 0 }, { transform: "translate(-50%,-50%) rotate(-2deg)", opacity: 1 }], { duration: 220, easing: QUICA });
     await esp(ms);
@@ -10628,17 +14084,17 @@ ${runs ? "" : "<p>Sua ficha está em branco. Termine uma run e ela começa a con
     e2.animate([{ transform: g2, clipPath: "inset(0 100% 0 0)" }, { transform: g2, clipPath: "inset(0)", offset: 0.4 }, { transform: g2, clipPath: "inset(0 0 0 100%)" }], { duration: 300, fill: "forwards" }).finished.then(() => e2.remove());
   }
   var leitura = (ms) => new Promise((ok) => {
-    let t;
+    let r2;
     const fim2 = () => {
-      clearTimeout(t);
+      clearTimeout(r2);
       removeEventListener("pointerdown", fim2, true);
       ok();
     };
-    t = setTimeout(fim2, ms / velocidade());
+    r2 = setTimeout(fim2, ms / velocidade());
     setTimeout(() => addEventListener("pointerdown", fim2, true), 250 / velocidade());
   });
   async function apresenta(ev, de) {
-    const d = CARDS[ev.id], f = mk(ev.id), g2 = ger, para = "translate(262px,352px)", alvos = (ev.targets || []).filter((t) => typeof t === "string" || U.has(t)), magia2 = d.type !== "criatura";
+    const d = CARDS[ev.id], f = mk(ev.id), g2 = ger, para = "translate(262px,352px)", alvos = (ev.targets || []).filter((t2) => typeof t2 === "string" || U.has(t2)), magia2 = d.type !== "criatura";
     foco(null);
     f.style.cssText += ";left:-150px;top:-225px;z-index:74";
     f.classList.add("mostra");
@@ -10651,8 +14107,8 @@ ${runs ? "" : "<p>Sua ficha está em branco. Termine uma run e ela começa a con
     if (magia2 && alvos.length) {
       S = document.createElement("div");
       S.className = "aponta";
-      S.innerHTML = `<svg viewBox="0 0 1920 1080">${alvos.map((t) => {
-        const p3 = lugar2(t), mx = (430 + p3.x) / 2, my = Math.min(352, p3.y) - 60;
+      S.innerHTML = `<svg viewBox="0 0 1920 1080">${alvos.map((t2) => {
+        const p3 = lugar2(t2), mx = (430 + p3.x) / 2, my = Math.min(352, p3.y) - 60;
         return `<path d="M430 352Q${mx} ${my} ${p3.x} ${p3.y}"/><circle cx="${p3.x}" cy="${p3.y}" r="62"/>`;
       }).join("")}</svg>`;
       st.append(S);
@@ -10681,8 +14137,8 @@ ${runs ? "" : "<p>Sua ficha está em branco. Termine uma run e ela começa a con
           c.el.style.zIndex = 70;
           const de = c.el.style.transform;
           desenha(ev.snap);
-          const t = ev.targets?.length ? lugar2(ev.targets.at(-1)) : null;
-          const cr = d.type === "criatura", k = cr ? [`translate(${x}px,560px) scale(.42)`, `translate(${x}px,560px) scale(.38)`] : d.type === "arma" ? ["translate(420px,700px) scale(.6)", "translate(436px,806px) scale(.16)"] : d.type === "campo" ? ["translate(560px,560px) scale(.7)", "translate(452px,578px) scale(.16)"] : d.type === "equipamento" && t ? [`translate(${t.x}px,${t.y - 60}px) scale(.5)`, `translate(${t.x + 80}px,${t.y - 60}px) scale(.12) rotate(360deg)`] : ["translate(960px,560px) scale(.86) rotate(-3deg)", "translate(960px,560px) scale(.8)"];
+          const t2 = ev.targets?.length ? lugar2(ev.targets.at(-1)) : null;
+          const cr = d.type === "criatura", k = cr ? [`translate(${x}px,560px) scale(.42)`, `translate(${x}px,560px) scale(.38)`] : d.type === "arma" ? ["translate(420px,700px) scale(.6)", "translate(436px,806px) scale(.16)"] : d.type === "campo" ? ["translate(560px,560px) scale(.7)", "translate(452px,578px) scale(.16)"] : d.type === "equipamento" && t2 ? [`translate(${t2.x}px,${t2.y - 60}px) scale(.5)`, `translate(${t2.x + 80}px,${t2.y - 60}px) scale(.12) rotate(360deg)`] : ["translate(960px,560px) scale(.86) rotate(-3deg)", "translate(960px,560px) scale(.8)"];
           await an(c.el, [{ transform: de }, { transform: k[0], offset: cr ? 0.7 : 0.5 }, { transform: k[1], opacity: d.type === "magia" ? 0 : 1 }], { duration: cr ? 280 : 560, easing: SAI });
           c.el.remove();
           if (cr) papeis(x, 560, ["#f4be3f", "#f3f0e6", "#d9a02c"]);
@@ -10736,7 +14192,7 @@ ${runs ? "" : "<p>Sua ficha está em branco. Termine uma run e ela começa a con
         if (h.target === "hero:player") {
           acertaTela(h.n);
           salto({ x: 960, y: 640 }, "-" + h.n, "#ff8a70");
-          salto({ x: 960, y: 330 }, b.enemyId === "lince" ? "..." : "Ha!", "#f4be3f");
+          salto({ x: 960, y: 330 }, b.enemyId === "lince" ? "..." : t("Ha!"), "#f4be3f");
           return esp(420);
         }
         const p2 = lugar2(h.target), heroi2 = typeof h.target === "string";
@@ -10812,7 +14268,7 @@ ${runs ? "" : "<p>Sua ficha está em branco. Termine uma run e ela começa a con
     async smoke(ev) {
       som("spray");
       desenha(ev.snap);
-      if (ev.n < 0) salto(lugar2("hero:" + ev.side), "Puf!", "#d8d3e3");
+      if (ev.n < 0) salto(lugar2("hero:" + ev.side), t("Puf!"), "#d8d3e3");
       await pulo($2("#fumaca"));
       await esp(140);
     },
@@ -10862,7 +14318,7 @@ ${runs ? "" : "<p>Sua ficha está em branco. Termine uma run e ela começa a con
       an($2("#rival .figc"), [{ transform: "scale(1.5) rotate(-6deg)" }, { transform: "scale(.94) rotate(4deg)", offset: 0.5 }, { transform: "none" }], { duration: 620, easing: QUICA });
       papeis(700, 330, ["#ff4f8b", "#ffd34d", "#1fb5a4", "#f3f0e6"], 22);
       papeis(1220, 330, ["#ff4f8b", "#ffd34d", "#1fb5a4", "#f3f0e6"], 22);
-      await faixa("Bis!", 1100);
+      await faixa(t("Bis!"), 1100);
       an(L7, [{ opacity: 1 }, { opacity: 0 }], { duration: 400 }).then(() => L7.remove());
     },
     // Ela baixa os óculos (e depois põe de volta). A figura troca em desenha().
@@ -10876,21 +14332,21 @@ ${runs ? "" : "<p>Sua ficha está em branco. Termine uma run e ela começa a con
       treme(6);
       an($2("#rival .figc"), [{ transform: "scale(1.18)" }, { transform: "scale(.97)", offset: 0.6 }, { transform: "none" }], { duration: 520, easing: QUICA });
       an(L7, [{ opacity: 0 }, { opacity: 1, offset: 0.2 }, { opacity: 0 }], { duration: 900 }).then(() => L7.remove());
-      await faixa("Quem acendeu a luz?", 900);
+      await faixa(t("Quem acendeu a luz?"), 900);
     },
     async petrify(ev) {
       som(ev.sono === "distraido" ? "altofalante" : ev.sono ? "spray" : "petrificar");
       desenha(ev.snap);
       const h = typeof ev.target === "string", p2 = lugar2(ev.target), el = h ? $2("#eu .figh") : U.get(ev.target)?.el.querySelector(".fig");
       papeis(p2.x, p2.y, ["#b9bccb", "#8e92a8", "#d7d9e4"], 14);
-      salto(p2, { sono: "Zzz", distraido: "Hã?" }[ev.sono] || "Pedra!", "#d7d9e4");
+      salto(p2, { sono: "Zzz", distraido: t("Hã?") }[ev.sono] || t("Pedra!"), "#d7d9e4");
       await an(el, [{ transform: "none" }, { transform: "scale(1.08,.94)", offset: 0.3 }, { transform: "scale(.98,1.03)", offset: 0.6 }, { transform: "none" }], { duration: 380 });
     },
     // Lince: abre o baú, ergue o item e usa.
     async chest(ev) {
       som("chefe_lince");
       desenha(ev.snap);
-      const e2 = document.createElement("div"), T2 = ev.target !== void 0 && U.has(ev.target) ? lugar2(ev.target) : null;
+      const e2 = document.createElement("div"), T4 = ev.target !== void 0 && U.has(ev.target) ? lugar2(ev.target) : null;
       e2.className = "pata-golpe item";
       e2.innerHTML = img("bau_" + ev.item);
       e2.style.left = "960px";
@@ -10898,8 +14354,8 @@ ${runs ? "" : "<p>Sua ficha está em branco. Termine uma run e ela começa a con
       st.append(e2);
       an($2("#rival .figc"), [{ transform: "none" }, { transform: "translateY(10px) scale(1.04,.94)", offset: 0.3 }, { transform: "none" }], { duration: 420 });
       papeis(960, 200, ["#ffe46b", "#fffaf0", "#8fe3ff"], 14);
-      await Promise.all([an(e2, [{ transform: "translateY(90px) scale(.2)", opacity: 0 }, { transform: "translateY(-14px) scale(1.25)", opacity: 1, offset: 0.35 }, { transform: "scale(1.1)", opacity: 1 }], { duration: 620, easing: "ease-out" }), faixa({ bomba: "Achou uma Bomba!", gancho: "Achou um Gancho!", espada: "Achou uma Espada!" }[ev.item], 900)]);
-      const q = ev.item === "espada" ? { x: 1368, y: 242 } : T2;
+      await Promise.all([an(e2, [{ transform: "translateY(90px) scale(.2)", opacity: 0 }, { transform: "translateY(-14px) scale(1.25)", opacity: 1, offset: 0.35 }, { transform: "scale(1.1)", opacity: 1 }], { duration: 620, easing: "ease-out" }), faixa({ bomba: t("Achou uma Bomba!"), gancho: t("Achou um Gancho!"), espada: t("Achou uma Espada!") }[ev.item], 900)]);
+      const q = ev.item === "espada" ? { x: 1368, y: 242 } : T4;
       if (q) {
         if (ev.item !== "espada") som("flecha");
         await an(e2, [{ transform: "scale(1.1)" }, { transform: `translate(${q.x - 960}px,${q.y - 210}px) rotate(${ev.item === "bomba" ? 500 : 0}deg) scale(${ev.item === "espada" ? 0.5 : 0.9})` }], { duration: 340, easing: "cubic-bezier(.5,0,.9,.6)" });
@@ -10916,7 +14372,7 @@ ${runs ? "" : "<p>Sua ficha está em branco. Termine uma run e ela começa a con
       desenha(ev.snap);
       papeis(960, 230, ["#a8673c", "#8f98a8", "#ffe46b"], 12);
       an($2("#rival .figc"), [{ transform: "translateY(-60px)" }, { transform: "scale(1.08,.9)", offset: 0.5 }, { transform: "none" }], { duration: 480 });
-      await faixa("É só um barril.", 800);
+      await faixa(t("É só um barril."), 800);
     },
     async barrel(ev) {
       som("baque");
@@ -10930,28 +14386,28 @@ ${runs ? "" : "<p>Sua ficha está em branco. Termine uma run e ela começa a con
     async ambush(ev) {
       som("bote");
       desenha(ev.snap);
-      faixa("Bote!", 620);
+      faixa(t("Bote!"), 620);
       await an($2("#rival .figc"), [{ transform: "translateY(60px) scale(.7)" }, { transform: "translateY(70px) scale(1.7)", offset: 0.6 }, { transform: "none" }], { duration: 640, easing: QUICA });
     },
     async found(ev) {
       som("carimbo");
       desenha(ev.snap);
       papeis(960, 230, ["#a8673c", "#8f98a8"], 18);
-      await faixa("Achou a Cobra!", 760);
+      await faixa(t("Achou a Cobra!"), 760);
     },
     async alarm(ev) {
       som("alarme");
       desenha(ev.snap);
       salto({ x: 960, y: 330 }, "!", "#ff4f5f");
       treme(5);
-      await faixa("Alarme!", 620);
+      await faixa(t("Alarme!"), 620);
     },
     async mine(ev) {
       som("mina");
       desenha(ev.snap);
       const p2 = lugar2(ev.target);
       treme(10);
-      salto(p2, "Mina!", "#ffb347");
+      salto(p2, t("Mina!"), "#ffb347");
       papeis(p2.x, p2.y, ["#ffb347", "#ffe46b", "#7a5a3a"], 20);
       await esp(240);
     },
@@ -10960,7 +14416,7 @@ ${runs ? "" : "<p>Sua ficha está em branco. Termine uma run e ela começa a con
       desenha(ev.snap);
       som("altofalante");
       an($2("#rival .figc"), [{ transform: "none" }, { transform: "rotate(180deg) scale(.9)", offset: 0.5 }, { transform: "rotate(360deg)" }], { duration: 700, easing: "ease-in-out" });
-      await faixa("Ao contrário!", 640);
+      await faixa(t("Ao contrário!"), 640);
     },
     async invert(ev) {
       som("papel");
@@ -10982,7 +14438,7 @@ ${runs ? "" : "<p>Sua ficha está em branco. Termine uma run e ela começa a con
       e2.style.left = B.x + "px";
       e2.style.top = B.y + "px";
       st.append(e2);
-      faixa("Tá olhando o quê?", 640);
+      faixa(t("Tá olhando o quê?"), 640);
       an($2("#rival .figc"), [{ transform: "none" }, { transform: "rotate(-14deg) translateY(-10px)", offset: 0.5 }, { transform: "none" }], { duration: 520 });
       await an(e2, [{ transform: `translate(${960 - B.x}px,${210 - B.y}px) scale(.4)`, opacity: 0 }, { transform: `translate(${(960 - B.x) * 0.6}px,${(210 - B.y) * 0.6}px) scale(1)`, opacity: 1, offset: 0.4, easing: "cubic-bezier(.7,0,1,.5)" }, { transform: "scale(1.25)", opacity: 1 }], { duration: 440 });
       e2.remove();
@@ -10994,7 +14450,7 @@ ${runs ? "" : "<p>Sua ficha está em branco. Termine uma run e ela começa a con
       som("faca");
       desenha(ev.snap);
       const p2 = lugar2(ev.target);
-      salto(p2, "Shhh!", "#ff9ab0");
+      salto(p2, t("Shhh!"), "#ff9ab0");
       papeis(p2.x, p2.y, ["#ffffff", "#e23b4e"], 8);
       await an(U.get(ev.target)?.el.querySelector(".fig"), [0, -8, 8, -5, 0].map((x) => ({ transform: `translateX(${x}px)` })), { duration: 340 });
     },
@@ -11002,7 +14458,7 @@ ${runs ? "" : "<p>Sua ficha está em branco. Termine uma run e ela começa a con
       som("altofalante");
       desenha(ev.snap);
       an($2("#rival .figc"), [0, -9, 9, -9, 9, 0].map((x) => ({ transform: `translateX(${x}px) rotate(${x / 3}deg)` })), { duration: 620 });
-      await faixa("Tá, tá, tá! ⏩", 900);
+      await faixa(t("Tá, tá, tá! ⏩"), 900);
     },
     // A criatura atravessa a mesa: some de um lado e o desenho anda até o outro.
     async cross(ev) {
@@ -11027,9 +14483,9 @@ ${runs ? "" : "<p>Sua ficha está em branco. Termine uma run e ela começa a con
       } else som("papel");
       const dx = A.x - B.x, dy = A.y - B.y;
       F2.style.zIndex = 62;
-      await an(F2, [0, 0.25, 0.5, 0.75, 1].map((t, i) => ({ transform: `translate(${dx * (1 - t)}px,${dy * (1 - t) - (i % 2 ? 34 : 0)}px) rotate(${i % 2 ? i > 2 ? -7 : 7 : 0}deg)`, offset: t })), { duration: ev.lured ? 900 : 560, easing: "ease-in-out" });
+      await an(F2, [0, 0.25, 0.5, 0.75, 1].map((t2, i) => ({ transform: `translate(${dx * (1 - t2)}px,${dy * (1 - t2) - (i % 2 ? 34 : 0)}px) rotate(${i % 2 ? i > 2 ? -7 : 7 : 0}deg)`, offset: t2 })), { duration: ev.lured ? 900 : 560, easing: "ease-in-out" });
       F2.style.zIndex = "";
-      if (ev.lured) await faixa(`${CARDS[U.get(ev.uid)?.id]?.name || "Criatura"} ${b.enemyId === "flautista" ? "seguiu a flauta" : "mudou de lado"}!`, 620);
+      if (ev.lured) await faixa(t(b.enemyId === "flautista" ? "{0} seguiu a flauta!" : "{0} mudou de lado!", CARDS[U.get(ev.uid)?.id]?.name || t("Criatura")), 620);
     },
     // Rodolf: anuncia o roubo e leva a carta para a mão dele.
     async steal(ev) {
@@ -11045,7 +14501,7 @@ ${runs ? "" : "<p>Sua ficha está em branco. Termine uma run e ela começa a con
       st.append(f);
       if (ev.what === "arma") $2("#arma").hidden = true;
       else desenha(ev.snap);
-      faixa("É meu!", 1e3);
+      faixa(t("É meu!"), 1e3);
       await an(f, [{ transform: at(A.x, A.y, 0.2) }, { transform: at(700, 540, 0.8), offset: 0.3 }, { transform: at(700, 540, 0.8), offset: 0.72, easing: "cubic-bezier(.6,0,.9,.6)" }, { transform: at(960, 190, 0.12) }], { duration: 1300, easing: SAI });
       f.remove();
       desenha(ev.snap);
@@ -11074,7 +14530,7 @@ ${runs ? "" : "<p>Sua ficha está em branco. Termine uma run e ela começa a con
       await esp(calma ? 400 : 1700);
       const e2 = document.createElement("div");
       e2.className = "falsa";
-      e2.innerHTML = `<h1>Dívida quitada!</h1><p>Dez serviços cumpridos.</p>${QUITADO}`;
+      e2.innerHTML = `<h1>${t("Dívida quitada!")}</h1><p>${t("Dez serviços cumpridos.")}</p>${QUITADO}`;
       st.append(e2);
       som("vitoria");
       await an(e2, [{ opacity: 0 }, { opacity: 1 }], { duration: 500 });
@@ -11087,13 +14543,13 @@ ${runs ? "" : "<p>Sua ficha está em branco. Termine uma run e ela começa a con
       await esp(calma ? 300 : 750);
     },
     async rise(ev) {
-      const T2 = document.querySelector(".falsa"), F2 = $2("#rival .figc"), nome = $2("#rplaca");
+      const T4 = document.querySelector(".falsa"), F2 = $2("#rival .figc"), nome = $2("#rplaca");
       F2.getAnimations().forEach((a) => a.cancel());
       som("inv_minotauro", 0.6, 1.6);
       som("mina");
       figura = "";
       desenha(ev.snap);
-      nome.textContent = "Rodolf, a Fera";
+      nome.textContent = t("Rodolf, a Fera");
       const P = [...document.querySelectorAll("#passivas .ri")].at(-1);
       if (P) {
         P.innerHTML = quadro2("p_javali");
@@ -11102,15 +14558,15 @@ ${runs ? "" : "<p>Sua ficha está em branco. Termine uma run e ela começa a con
       $2("#rival").classList.add("fera");
       $2("#cena").classList.add("fera");
       if (!calma) st.animate([0, 1, -1, 0.8, -0.7, 0.5, -0.3, 0].map((y) => ({ translate: `${y * 16}px ${y * 26}px` })), { duration: 620 });
-      if (T2) {
-        T2.classList.add("quebra");
-        T2.insertAdjacentHTML("beforeend", '<svg viewBox="0 0 1920 1080"><path d="M960 200L700 0M960 200L420 330L0 300M960 200L760 620L520 1080M960 200L1130 640L1080 1080M960 200L1500 420L1920 380M960 200L1240 0M420 330L300 700L0 820M1500 420L1560 760L1920 900M760 620L1130 640M300 700L520 1080M1560 760L1400 1080"/></svg>');
+      if (T4) {
+        T4.classList.add("quebra");
+        T4.insertAdjacentHTML("beforeend", '<svg viewBox="0 0 1920 1080"><path d="M960 200L700 0M960 200L420 330L0 300M960 200L760 620L520 1080M960 200L1130 640L1080 1080M960 200L1500 420L1920 380M960 200L1240 0M420 330L300 700L0 820M1500 420L1560 760L1920 900M760 620L1130 640M300 700L520 1080M1560 760L1400 1080"/></svg>');
       }
       an(F2, [{ transform: "scale(.4) translateY(80px)", opacity: 0 }, { transform: "scale(2.6) translateY(60px)", opacity: 1, offset: 0.35 }, { transform: "scale(2.4) translateY(60px)", offset: 0.55 }, { transform: "none" }], { duration: 1500, easing: "ease-out" });
       await esp(calma ? 300 : 800);
-      if (T2) {
-        await an(T2, [{ opacity: 1 }, { opacity: 0, transform: "scale(1.15)" }], { duration: 380 });
-        T2.remove();
+      if (T4) {
+        await an(T4, [{ opacity: 1 }, { opacity: 0, transform: "scale(1.15)" }], { duration: 380 });
+        T4.remove();
       }
       await esp(calma ? 200 : 600);
       if (temMusica("musica_javali")) musica("musica_javali");
@@ -11120,12 +14576,12 @@ ${runs ? "" : "<p>Sua ficha está em branco. Termine uma run e ela começa a con
     async stress(ev) {
       desenha(ev.snap);
       som("grampo");
-      salto({ x: 960, y: 150 }, `Estresse ${ev.snap.sides.enemy.stress} de 4`, "#ffb347");
+      salto({ x: 960, y: 150 }, t("Estresse {0} de 4", ev.snap.sides.enemy.stress), "#ffb347");
       await an($2("#rival .figc"), [0, -6, 6, -4, 4, 0].map((x) => ({ transform: `translateX(${x}px)` })), { duration: 300 });
     },
     // Perde a cabeça: a abóbora cai no meio da mesa do jogador e explode.
     async boom(ev) {
-      faixa("Perdeu a cabeça!", 800);
+      faixa(t("Perdeu a cabeça!"), 800);
       const e2 = document.createElement("div");
       e2.className = "pata-golpe";
       e2.innerHTML = img("abobora");
@@ -11143,7 +14599,7 @@ ${runs ? "" : "<p>Sua ficha está em branco. Termine uma run e ela começa a con
       som("bloqueio");
       desenha(ev.snap);
       const p2 = lugar2(ev.target);
-      salto(p2, "Bloqueou!", "#ffe6a3");
+      salto(p2, t("Bloqueou!"), "#ffe6a3");
       papeis(p2.x, p2.y, ["#ffe46b", "#fffaf0", "#8fe3ff"], 10);
       await an(ev.target === "hero:enemy" ? $2("#rival .figc") : ev.target === "hero:player" ? $2("#eu .figh") : U.get(ev.target)?.el.querySelector(".fig"), [{ transform: "none" }, { transform: "scale(1.1,.94)", offset: 0.3 }, { transform: "none" }], { duration: 300 });
     },
@@ -11156,7 +14612,7 @@ ${runs ? "" : "<p>Sua ficha está em branco. Termine uma run e ela começa a con
       desenha(ev.snap);
       an($2("#rival .figc"), [{ transform: "none" }, { transform: "scale(1.2) rotate(-5deg)", offset: 0.4 }, { transform: "none" }], { duration: 620, easing: QUICA });
       an(L7, [{ opacity: 0 }, { opacity: 1, offset: 0.25 }, { opacity: 0 }], { duration: 900 }).then(() => L7.remove());
-      await faixa("Olhem pra mim!", 760);
+      await faixa(t("Olhem pra mim!"), 760);
     },
     // Magia sorteada: a carta sai do chapéu, gira e aparece para o jogador ler.
     async cast(ev) {
@@ -11179,7 +14635,7 @@ ${runs ? "" : "<p>Sua ficha está em branco. Termine uma run e ela começa a con
     },
     async immune(ev) {
       desenha(ev.snap);
-      salto(lugar2("hero:" + ev.side), "Imune!", "#ffe6a3");
+      salto(lugar2("hero:" + ev.side), t("Imune!"), "#ffe6a3");
       await esp(200);
     },
     // Sai de campo. Se for para a mão, a carta nasce onde a criatura estava; se for para o baralho, vai até a pilha.
@@ -11235,7 +14691,7 @@ ${runs ? "" : "<p>Sua ficha está em branco. Termine uma run e ela começa a con
       e2.style.left = p2.x + "px";
       e2.style.top = p2.y + "px";
       st.append(e2);
-      faixa(`Capturou ${nome}!`, 760);
+      faixa(t("Capturou {0}!", nome), 760);
       await an(e2, [{ transform: "translate(150px,-260px) rotate(50deg) scale(.6)", opacity: 0 }, { transform: "translate(40px,-60px) rotate(20deg) scale(1.25)", opacity: 1, offset: 0.6, easing: "cubic-bezier(.7,0,1,.5)" }, { transform: "scale(1.1)", opacity: 1 }], { duration: 420 });
       treme(5);
       papeis(p2.x, p2.y, ["#e9f3f6", "#ffd34d", "#9be37a"], 12);
@@ -11248,7 +14704,7 @@ ${runs ? "" : "<p>Sua ficha está em branco. Termine uma run e ela começa a con
       som("spray", 0.8);
       desenha(ev.snap);
       const o4 = U.get(ev.target), p2 = lugar2(ev.target);
-      salto(p2, "Veneno +" + ev.n, "#a9f08a");
+      salto(p2, t("Veneno +{0}", ev.n), "#a9f08a");
       papeis(p2.x, p2.y, ["#7bd15a", "#c9f7a8", "#4f9a3a"], 8);
       if (o4) await pulo(o4.el.querySelector(".ven"));
       await esp(80);
@@ -11262,18 +14718,18 @@ ${runs ? "" : "<p>Sua ficha está em branco. Termine uma run e ela começa a con
     async copy(ev) {
       som("teclas");
       desenha(ev.snap);
-      await faixa("Copiado!", 520);
+      await faixa(t("Copiado!"), 520);
     },
     async burn(ev) {
       desenha(ev.snap);
-      if (ev.side === "player") await faixa(`Mão cheia: ${CARDS[ev.id].name} foi para o descarte`, 900);
+      if (ev.side === "player") await faixa(t("Mão cheia: {0} foi para o descarte", CARDS[ev.id].name), 900);
     },
     async turn(ev) {
       jaJogouCriatura = false;
       desenha(ev.snap);
       if (ev.side === "player" && ev.snap.sides.player.turns > 1) {
         som("senha");
-        await faixa("Sua vez", 480);
+        await faixa(t("Sua vez"), 480);
       } else await esp(320);
     }
   };
@@ -11326,30 +14782,30 @@ ${runs ? "" : "<p>Sua ficha está em branco. Termine uma run e ela começa a con
     return vai2([q(P.x, P.y - 60, 0, 0.16, 0, { offset: 0, opacity: 0.3 }), q(P.x + (de === "descarte" ? -150 : 0), P.y - 130, -6, 0.5, 0, { offset: 0.45, opacity: 1 })], { duration: 480, easing: SAI });
   }
   var CH = {
-    ratos: ["ratazana_real", "Ninhada em Fúria", "Depois que 6 ratos morrem, ele recebe a Ratazana Real 10/10.", "porao"],
-    lobo: ["lobocinza", "Sozinho Me Deito, Sem Chifres Me Levanto", "Se tiver só uma criatura, ela ganha +1 de vida por turno.", "patio"],
-    slime: ["gosmicula", "Divisão Celular", "A cada 3 criaturas dele que morrem, invoca uma Gosmícula 0/1.", "esgoto"],
-    goblins: ["goblin_ko", "Quinta Série", "A cada 5 goblins que entram, todos os goblins dele recebem +1/+1.", "penhor"],
-    esqueletos: ["ossudo", "Osso Duro de Roer", "A cada 3 turnos, recebe um Cavaleiro Ossudo.", "cemiterio"],
-    cogumelo: ["mofo", "Fungo Oportunista", "Compra 1 carta quando uma maldição tira ataque da sua criatura.", "horta"],
-    bruxa: ["raio", "Praga", "Causa 1 de dano a você no fim do turno em que usar magia.", "brejo"],
-    troll: ["trollzinho", "Regeneração", "Recupera 1 de vida quando um Pedregulho mata uma criatura.", "ponte"],
-    alfa: ["loboalfa", "Instinto", "A cada 2 turnos dele, a primeira criatura que joga ataca na hora.", "bosque"],
-    mimico: ["baujr", "Imitação", "Copia sua primeira criatura de cada turno, em versão 1/1.", "masmorra"],
-    disco: ["trator", "Abdução", "A cada 3 turnos, devolve sua criatura com mais ataque para a sua mão.", "pasto"],
-    vampiro: ["morcego", "Bronzeado de Sangue", "Recupera a vida que as criaturas dele tiram de você.", "praia"],
-    silverpawn: ["p_pata", "Pata de Metal", "Bate a cada 2 turnos dele. Com metade da vida, bate em todo turno e chama a plateia.", "palco"],
-    medusa: ["oculos", "Quem Acendeu a Luz?", "A cada 2 turnos ela tira os óculos. No seu turno seguinte, quem atacar vira pedra e não ataca no próximo.", "festa", "cobrinha", "Cobras no Cabelo", "Quem ataca a Medusa diretamente sofre 1 de dano."],
-    flautista: ["flauta", "Nota Errada", "A cada 2 turnos, leva sua criatura mais fraca para lutar por ele. No fim do turno, ela volta.", "praca", "rato_ficha", "Praga de Ratos", "Com menos de 2 criaturas, ele invoca um Rato Fã 1/1."],
-    semcabeca: ["abobora", "Sem Pé nem Cabeça", "A primeira morte dele em cada turno dá +2 de vida à próxima criatura que entrar.", "abobora", "cha", "Pavio Curto", "A cada 4 mortes dele, perde a cabeça: 2 de dano a todas as suas criaturas."],
-    paladino: ["brilho", "Brilho Próprio", "A cada 2 turnos dele, a primeira criatura que joga bloqueia o primeiro dano.", "salao", "espelho", "Olhem pra Mim!", "Se ele não sofrer dano no seu turno, causa 3 de dano a você. Não vale no seu primeiro turno."],
-    feiticeira: ["chapeus", "Qual Era Mesmo?", "Do segundo turno dela em diante, lança uma magia aleatória do jogo inteiro por turno.", "torre", "duas_varinhas", "Na Dúvida, as Duas", "Com metade da vida ou menos, lança duas por turno."],
-    arqueira: ["flechas", "Atira Primeiro", "Do segundo turno dela em diante, dispara 2 flechas de 1 em você e nas suas criaturas, ao acaso.", "clareira", "acertei", "Acertei?", "A primeira flecha que mata uma criatura no turno rende outra, de 3 de dano."],
-    lince: ["bau_bomba", "Achou um Item!", "A cada 2 turnos dele, usa um item. O primeiro é a Espada. Depois, sorteia: Espada, Bomba ou Gancho.", "vilarejo", "quebra_tudo", "Quebra Tudo em Volta", "O golpe da arma dele causa 1 de dano às suas outras criaturas."],
-    cobra: ["esconderijo", "É Só um Barril", "A cada 2 turnos, se esconde no próprio barril. Quebre-o: ou ela sofre 4 de dano, ou vem um guarda.", "quartel", "bote_cobra", "Bote", "Se você não quebrar o barril a tempo, ela causa 4 de dano a você."],
-    contrario: ["p_inverte", "Ao Contrário", "A cada 2 turnos dele, sua criatura com mais vida troca o ataque pela vida.", "avesso", "p_coice", "Tá Olhando o Quê?", "Se ele sofrer dano no seu turno, causa 3 de dano à sua criatura com mais ataque."],
-    blabla: ["p_cala", "Nem Se Apresentou", "A cada 2 turnos dela, sua primeira criatura do turno seguinte entra calada, sem os efeitos da carta.", "mural", "p_tatata", "Tá, Tá, Tá", "A cada 2 turnos dela, seu turno seguinte acaba na terceira carta."],
-    rodolf: ["p_meu", "É Meu!", "A cada 3 turnos, rouba sua arma, uma criatura ou uma carta. Para com dois terços da vida.", "trono", "p_vilao", "Vilão Principal", "Com um terço da vida, magias não o afetam mais.", 0, "p_reiporcos", "Rei dos Porcos", "Com dois terços da vida ou menos, os orcs dele têm Investida enquanto ele tiver uma arma."]
+    ratos: ["ratazana_real", t("Ninhada em Fúria"), t("Depois que 6 ratos morrem, ele recebe a Ratazana Real 10/10."), "porao"],
+    lobo: ["lobocinza", t("Sozinho Me Deito, Sem Chifres Me Levanto"), t("Se tiver só uma criatura, ela recebe +1 de vida por turno."), "patio"],
+    slime: ["gosmicula", t("Divisão Celular"), t("A cada 3 criaturas dele que morrem, invoca uma Gosmícula 0/1."), "esgoto"],
+    goblins: ["goblin_ko", t("Quinta Série"), t("A cada 5 goblins que entram, todos os goblins dele recebem +1/+1."), "penhor"],
+    esqueletos: ["ossudo", t("Osso Duro de Roer"), t("A cada 3 turnos, recebe um Cavaleiro Ossudo."), "cemiterio"],
+    cogumelo: ["mofo", t("Fungo Oportunista"), t("Compra 1 carta quando uma maldição tira ataque da sua criatura."), "horta"],
+    bruxa: ["raio", t("Praga"), t("Causa 1 de dano a você no fim do turno em que usar magia."), "brejo"],
+    troll: ["trollzinho", t("Regeneração"), t("Restaura 1 de vida quando um Pedregulho mata uma criatura."), "ponte"],
+    alfa: ["loboalfa", t("Instinto"), t("A cada 2 turnos dele, a primeira criatura que joga ataca na hora."), "bosque"],
+    mimico: ["baujr", t("Imitação"), t("Copia sua primeira criatura de cada turno, em versão 1/1."), "masmorra"],
+    disco: ["trator", t("Abdução"), t("A cada 3 turnos, sua criatura com mais ataque volta para a sua mão."), "pasto"],
+    vampiro: ["morcego", t("Bronzeado de Sangue"), t("Restaura a vida que as criaturas dele tiram de você."), "praia"],
+    silverpawn: ["p_pata", t("Pata de Metal"), t("Bate a cada 2 turnos dele. Com metade da vida, bate em todo turno e chama a plateia."), "palco"],
+    medusa: ["oculos", t("Quem Acendeu a Luz?"), t("A cada 2 turnos ela tira os óculos. No seu turno seguinte, quem atacar vira pedra e não ataca no próximo."), "festa", "cobrinha", t("Cobras no Cabelo"), t("Quem ataca a Medusa diretamente sofre 1 de dano.")],
+    flautista: ["flauta", t("Nota Errada"), t("A cada 2 turnos, leva sua criatura mais fraca para lutar por ele. No fim do turno, ela volta."), "praca", "rato_ficha", t("Praga de Ratos"), t("Com menos de 2 criaturas, ele invoca um Rato Fã 1/1.")],
+    semcabeca: ["abobora", t("Sem Pé nem Cabeça"), t("A primeira morte dele em cada turno dá +2 de vida à próxima criatura que entrar."), "abobora", "cha", t("Pavio Curto"), t("A cada 4 mortes dele, perde a cabeça: 2 de dano a todas as suas criaturas.")],
+    paladino: ["brilho", t("Brilho Próprio"), t("A cada 2 turnos dele, a primeira criatura que joga bloqueia o primeiro dano."), "salao", "espelho", t("Olhem pra Mim!"), t("Se ele não sofrer dano no seu turno, causa 3 de dano a você. Não vale no seu primeiro turno.")],
+    feiticeira: ["chapeus", t("Qual Era Mesmo?"), t("Do segundo turno dela em diante, lança uma magia aleatória do jogo inteiro por turno."), "torre", "duas_varinhas", t("Na Dúvida, as Duas"), t("Com metade da vida ou menos, lança duas por turno.")],
+    arqueira: ["flechas", t("Atira Primeiro"), t("Do segundo turno dela em diante, dispara 2 flechas de 1 em você e nas suas criaturas, ao acaso."), "clareira", "acertei", t("Acertei?"), t("A primeira flecha que mata uma criatura no turno rende outra, de 3 de dano.")],
+    lince: ["bau_bomba", t("Achou um Item!"), t("A cada 2 turnos dele, usa um item. O primeiro é a Espada. Depois, sorteia: Espada, Bomba ou Gancho."), "vilarejo", "quebra_tudo", t("Quebra Tudo em Volta"), t("O golpe da arma dele causa 1 de dano às suas outras criaturas.")],
+    cobra: ["esconderijo", t("É Só um Barril"), t("A cada 2 turnos, se esconde no próprio barril. Quebre-o: ou ela sofre 4 de dano, ou vem um guarda."), "quartel", "bote_cobra", t("Bote"), t("Se você não quebrar o barril a tempo, ela causa 4 de dano a você.")],
+    contrario: ["p_inverte", t("Ao Contrário"), t("A cada 2 turnos dele, sua criatura com mais vida troca o ataque pela vida."), "avesso", "p_coice", t("Tá Olhando o Quê?"), t("Se ele sofrer dano no seu turno, causa 3 de dano à sua criatura com mais ataque.")],
+    blabla: ["p_cala", t("Nem Se Apresentou"), t("A cada 2 turnos dela, sua primeira criatura do turno seguinte entra calada, sem os efeitos da carta."), "mural", "p_tatata", t("Tá, Tá, Tá"), t("A cada 2 turnos dela, seu turno seguinte acaba na terceira carta.")],
+    rodolf: ["p_meu", t("É Meu!"), t("A cada 3 turnos, rouba sua arma, uma criatura ou uma carta. Para com dois terços da vida."), "trono", "p_vilao", t("Vilão Principal"), t("Com um terço da vida, magias não o afetam mais."), 0, "p_reiporcos", t("Rei dos Porcos"), t("Com dois terços da vida ou menos, os orcs dele têm Investida enquanto ele tiver uma arma.")]
   };
   var iconeChefe = (id, k, i) => PASSIVES[i].secret ? "p_segredo" : CH[id][k * 4];
   var chefe = (id, at = "") => id === "ratos" ? `<img class="novo" src="${che_ratos_default}" alt="" draggable="false" ${at}>` : img("heroi_" + id, 1, at);
@@ -11358,6 +14814,8 @@ ${runs ? "" : "<p>Sua ficha está em branco. Termine uma run e ela começa a con
     ger++;
     const g2 = ger, id = enemyOf(run), E = ENEMIES[id], volta2 = run.debug ? null : carregaLuta(run);
     b = volta2?.luta ?? createBattle({ ...lutaDe(run), record: true });
+    b.sides.player.name = t("Você");
+    b.sides.enemy.name = E.name;
     novaConta(volta2?.conta);
     diario = novoDiario(volta2 && carregaDiario(run));
     abreDiario(false);
@@ -11407,9 +14865,9 @@ ${runs ? "" : "<p>Sua ficha está em branco. Termine uma run e ela começa a con
       e2.className = ri ? "extra ri" : "extra";
       e2.style.cssText = `left:${x}px;top:${y}px`;
       e2.innerHTML = ri ? quadro2(ri) : quadro2("p_" + i);
-      e2.setAttribute("aria-label", segredo(i) ? "Passiva secreta" : PASSIVES[i].name);
+      e2.setAttribute("aria-label", segredo(i) ? t("Passiva secreta") : PASSIVES[i].name);
       P.append(e2);
-      dicaObj(e2, () => [segredo(i) ? "?" : PASSIVES[i].name, segredo(i) ? "Ninguém voltou para contar." : PASSIVES[i].text + explica(PASSIVES[i].text), ri ? 1560 : x, ri ? 206 : 740]);
+      dicaObj(e2, () => [segredo(i) ? "?" : PASSIVES[i].name, segredo(i) ? t("Ninguém voltou para contar.") : PASSIVES[i].text + explica(PASSIVES[i].text), ri ? 1560 : x, ri ? 206 : 740]);
     };
     [CLASSES[run.cls].passive, ...run.passives].forEach((i, k) => add(i, 92 + k * 70, 886));
     figura = "";
@@ -11428,39 +14886,39 @@ ${runs ? "" : "<p>Sua ficha está em branco. Termine uma run e ela começa a con
       const v2 = document.createElement("button");
       v2.className = "vaga";
       v2.style.cssText = `left:${XS.player[i] - 125}px;top:${YS.player - 52}px`;
-      v2.setAttribute("aria-label", "Coluna " + (i + 1));
+      v2.setAttribute("aria-label", t("Coluna {0}", i + 1));
       v2.onclick = (e2) => {
         if (e2.detail === 0 && sel) solta3({ vaga: i });
       };
       st.append(v2);
     }
     desenha(foto());
-    const troca2 = /* @__PURE__ */ new Set(), H = b.sides.player.hand, T2 = $2("#troca");
+    const troca2 = /* @__PURE__ */ new Set(), H = b.sides.player.hand, T4 = $2("#troca");
     preparaVozes([...H.map((c) => c.id), ...Object.keys(E.deck), ...invocadas(id), ...run.deck].map((c) => "inv_" + VOZES[c]?.[0]).concat(somDaSineta()[0]));
     if (volta2) {
-      T2.className = "";
-      T2.onclick = null;
+      T4.className = "";
+      T4.onclick = null;
       for (const c of M.values()) c.novo = false;
       setTimeout(() => g2 === ger && faz(() => {
       }), 500);
       return;
     }
-    T2.innerHTML = `<div class="cx"><h2>Sua mão inicial</h2><p>Clique nas cartas que quer trocar. Só dá para trocar uma vez.</p><div class="grade">${H.map((c) => mini(c.id, H.length > 4 ? 0.8 : 0.95, `data-u="${c.uid}" aria-pressed="false"`)).join("")}</div><button class="btn">Começar a luta</button></div>`;
-    T2.className = "on";
-    T2.querySelector(".btn").focus({ preventScroll: true });
-    T2.onclick = async (e2) => {
+    T4.innerHTML = `<div class="cx"><h2>${t("Sua mão inicial")}</h2><p>${t("Clique nas cartas que quer trocar. Só dá para trocar uma vez.")}</p><div class="grade">${H.map((c) => mini(c.id, H.length > 4 ? 0.8 : 0.95, `data-u="${c.uid}" aria-pressed="false"`)).join("")}</div><button class="btn">${t("Começar a luta")}</button></div>`;
+    T4.className = "on";
+    T4.querySelector(".btn").focus({ preventScroll: true });
+    T4.onclick = async (e2) => {
       const c = e2.target.closest(".mc");
       if (c) {
         const u = +c.dataset.u;
         troca2.has(u) ? troca2.delete(u) : troca2.add(u);
         c.classList.toggle("vai");
         c.setAttribute("aria-pressed", troca2.has(u));
-        T2.querySelector(".btn").textContent = troca2.size ? `Trocar ${troca2.size} e começar` : "Começar a luta";
+        T4.querySelector(".btn").textContent = troca2.size ? t("Trocar {0} e começar", troca2.size) : t("Começar a luta");
         return;
       }
       if (!e2.target.closest(".btn")) return;
-      T2.className = "";
-      T2.onclick = null;
+      T4.className = "";
+      T4.onclick = null;
       if (g2 === ger) faz(() => mulligan(b, [...troca2]));
     };
   }
@@ -11504,8 +14962,8 @@ ${runs ? "" : "<p>Sua ficha está em branco. Termine uma run e ela começa a con
     const r2 = run.round - 1, g2 = LAST_ROUND > 5 ? 0.8 : 1;
     return `<svg class="esteira" viewBox="0 0 800 118"><defs><clipPath id="ce"><rect x="26" y="-20" width="748" height="140"/></clipPath></defs><path class="o" fill="#5b3a4a" d="M150 92h34l8 60h-50zM616 92h34l8 60h-50z"/><rect class="o" x="12" y="62" width="776" height="44" rx="22" fill="#45456f"/><path class="lona" d="M34 68H766" stroke="#77708f" stroke-width="12" stroke-dasharray="26 14"/><path class="lona2" d="M766 100H34" stroke="#2f2a55" stroke-width="8" stroke-dasharray="26 14"/>${[34, 217, 400, 583, 766].map((x) => `<g class="roda"><circle cx="${x}" cy="84" r="15" class="o" style="stroke-width:4" fill="#e0a63a"/><path d="M${x - 9} 84h18M${x} 75v18" class="f"/></g>`).join("")}<g clip-path="url(#ce)"><g class="fichas">${Array.from({ length: LAST_ROUND }, (_, i) => `<g transform="translate(${80 + i * PASSO} ${i === r2 ? 30 : 38}) scale(${g2})"><path class="o" fill="${i < r2 ? "#4fb286" : i === r2 ? "#f4be3f" : "#77708f"}" d="${i === r2 ? "M-46-32h92v62h-92z" : "M-34-24h68v46h-68z"}"/><path d="M${i === r2 ? "-46 -14h92" : "-34 -10h68"}" class="f"/>${i < r2 ? '<path d="M-11 6l8 9 15-17" class="f" style="stroke-width:7"/>' : `<text y="${i === r2 ? 20 : 14}" text-anchor="middle" font-family="Gra" font-weight="800" font-size="${i === r2 ? 38 : 26}" fill="#1a1020">${i + 1}</text>`}</g>`).join("")}</g></g></svg>`;
   };
-  var lutas = () => `<div class="lutas ${run.stats.length > 5 ? "muitas filas" : run.stats.length > 3 ? "muitas" : ""}">${run.stats.map((s) => `<div class="${s.won ? "" : "mal"}"><i>${s.enemyId === "ratos" ? `<div class="quadro sol"><img src="${che_ratos_default}" alt="" style="object-fit:cover;object-position:50% 22%"></div>` : quadro2("heroi_" + s.enemyId)}</i><b>${ENEMIES[s.enemyId].name}</b><span>${s.won ? "Vitória" : s.reason === "deck" ? "Baralho vazio" : "Derrota"}${run.stats.length > 5 ? ", " : "<br>"}${s.turns} ${s.turns > 1 ? "turnos" : "turno"}</span></div>`).join("")}</div>`;
-  var desfecho = (t, p2, bt, a, alto = 0) => `${fundo("guilda")}<div class="chao" style="left:270px;top:920px;width:520px;height:80px"></div>${quem()}<h1 style="left:960px;top:${250 - alto}px;width:880px;font-size:92px">${t}</h1><p style="left:964px;top:${370 - alto}px;width:780px">${p2}</p>${lutas()}<button class="btn" data-a="${a}" style="left:960px;top:880px">${bt}</button>${run.dia && a === "menu" ? '<button class="btn sec" data-a="copiadia" style="left:1330px;top:880px">Copiar resultado</button>' : ""}${run.debug ? '<button class="btn sec" data-a="denovo" style="left:1330px;top:880px">Testar de novo</button>' : ""}`;
+  var lutas = () => `<div class="lutas ${run.stats.length > 5 ? "muitas filas" : run.stats.length > 3 ? "muitas" : ""}">${run.stats.map((s) => `<div class="${s.won ? "" : "mal"}"><i>${s.enemyId === "ratos" ? `<div class="quadro sol"><img src="${che_ratos_default}" alt="" style="object-fit:cover;object-position:50% 22%"></div>` : quadro2("heroi_" + s.enemyId)}</i><b>${ENEMIES[s.enemyId].name}</b><span>${s.won ? t("Vitória") : s.reason === "deck" ? t("Baralho vazio") : t("Derrota")}${run.stats.length > 5 ? ", " : "<br>"}${t("{0} {0|turno|turnos}", s.turns)}</span></div>`).join("")}</div>`;
+  var desfecho = (tit, p2, bt, a, alto = 0) => `${fundo("guilda")}<div class="chao" style="left:270px;top:920px;width:520px;height:80px"></div>${quem()}<h1 style="left:960px;top:${250 - alto}px;width:880px;font-size:92px">${tit}</h1><p style="left:964px;top:${370 - alto}px;width:780px">${p2}</p>${lutas()}<button class="btn" data-a="${a}" style="left:960px;top:880px">${bt}</button>${run.dia && a === "menu" ? `<button class="btn sec" data-a="copiadia" style="left:1330px;top:880px">${t("Copiar resultado")}</button>` : ""}${run.debug ? '<button class="btn sec" data-a="denovo" style="left:1330px;top:880px">Testar de novo</button>' : ""}`;
   var cls = "cacador";
   var baralho = "base";
   var poder = null;
@@ -11515,8 +14973,8 @@ ${runs ? "" : "<p>Sua ficha está em branco. Termine uma run e ela começa a con
   var trancado = (k) => k === "novo" && !liberado(cls);
   var noJogar = false;
   var botoesMenu = (s) => {
-    const bt = (a, t, cl = "sec") => `<button class="btn ${cl}" data-a="${a}">${t}</button>`, dia = bt("dia", `Serviço do Dia${ficha.dias[hoje()] ? " ✓" : ""}`);
-    return `<div class="pend" style="top:560px">${noJogar ? bt("nova", "Nova run", "gr") + dia + bt("voltamenu", "Voltar") : `${s ? bt("continua", "Continuar", "gr") + bt("jogar", "Jogar") : bt("jogar", "Jogar", "gr")}${bt("guilda", "Guilda")}${bt("livro", "Compêndio")}`}</div>`;
+    const bt = (a, x, cl = "sec") => `<button class="btn ${cl}" data-a="${a}">${x}</button>`, dia = bt("dia", t("Serviço do Dia") + (ficha.dias[hoje()] ? " ✓" : ""));
+    return `<div class="pend" style="top:560px">${noJogar ? bt("nova", t("Nova run"), "gr") + dia + bt("voltamenu", t("Voltar")) : `${s ? bt("continua", t("Continuar"), "gr") + bt("jogar", t("Jogar")) : bt("jogar", t("Jogar"), "gr")}${bt("guilda", t("Guilda"))}${bt("livro", t("Compêndio"))}`}</div>`;
   };
   var TELA = {
     menu: () => {
@@ -11526,9 +14984,9 @@ ${runs ? "" : "<p>Sua ficha está em branco. Termine uma run e ela começa a con
     },
     heroi: () => {
       const h = CLASSES[cls], P = PASSIVES[h.passive];
-      return `${fundo("guilda")}<h1 style="left:0;right:0;top:32px;text-align:center">Quem aceita o serviço?</h1>${Object.keys(CLASSES).map((k, i) => `<button class="nicho ${k === cls ? "sim" : ""}" aria-pressed="${k === cls}" data-a="ver" data-v="${k}" style="left:${120 + i * 580}px;--c:${{ cacador: "#2f6b57", shinobi: "#b8433a", hacker: "#2a8796" }[k]}"><div class="quem"><img src="${HER[k]}" alt=""></div><div class="plaq">${CLASSES[k].name}</div></button>`).join("")}
+      return `${fundo("guilda")}<h1 style="left:0;right:0;top:32px;text-align:center">${t("Quem aceita o serviço?")}</h1>${Object.keys(CLASSES).map((k, i) => `<button class="nicho ${k === cls ? "sim" : ""}" aria-pressed="${k === cls}" data-a="ver" data-v="${k}" style="left:${120 + i * 580}px;--c:${{ cacador: "#2f6b57", shinobi: "#b8433a", hacker: "#2a8796" }[k]}"><div class="quem"><img src="${HER[k]}" alt=""></div><div class="plaq">${CLASSES[k].name}</div></button>`).join("")}
 <div class="info" style="left:120px;top:832px;width:400px"><b>${h.name}</b>${h.pitch}</div><div class="info" style="left:560px;top:832px;width:430px"><b>${P.name}</b>${marca2(P.text)}</div><div class="info" style="left:1030px;top:832px;width:430px"><b>${h.power.name}</b>${marca2(h.power.text)}</div>
-<button class="btn" data-a="escolhido" style="left:1520px;top:844px;width:280px">Contratar</button><button class="btn sec men" data-a="menu" style="left:1520px;top:946px;width:280px">Voltar</button>`;
+<button class="btn" data-a="escolhido" style="left:1520px;top:844px;width:280px">${t("Contratar")}</button><button class="btn sec men" data-a="menu" style="left:1520px;top:946px;width:280px">${t("Voltar")}</button>`;
     },
     // Depois da classe: os dois baralhos dela. Clicar em um lista as cartas; o trancado mostra, mas não deixa começar.
     baralhos: () => {
@@ -11537,48 +14995,48 @@ ${runs ? "" : "<p>Sua ficha está em branco. Termine uma run e ela começa a con
         q[x] = (q[x] || 0) + 1;
       });
       const ids2 = Object.keys(q).sort((x, y) => CARDS[x].cost - CARDS[y].cost || CARDS[x].name.localeCompare(CARDS[y].name)), nao = trancado(baralho);
-      return `${fundo("guilda")}<h1 style="left:0;right:0;top:32px;text-align:center">Qual baralho?</h1><div class="chao" style="left:40px;top:990px;width:380px;height:56px"></div><img class="heroi" src="${HER[cls]}" alt="${CLASSES[cls].name}" style="left:230px;top:520px;height:510px;translate:-50% 0">${escolhaPoder(cls, poder)}
+      return `${fundo("guilda")}<h1 style="left:0;right:0;top:32px;text-align:center">${t("Qual baralho?")}</h1><div class="chao" style="left:40px;top:990px;width:380px;height:56px"></div><img class="heroi" src="${HER[cls]}" alt="${CLASSES[cls].name}" style="left:230px;top:520px;height:510px;translate:-50% 0">${escolhaPoder(cls, poder)}
 ${["base", "novo"].map((k, i) => {
-        const D = doBaralho(k), t = trancado(k);
-        return `<button class="deck ${k === baralho ? "sim" : ""} ${t ? "preso" : ""}" data-a="deck" data-v="${k}" aria-pressed="${k === baralho}" style="left:${470 + i * 700}px"><i class="capa">${quadro2(deckOf(cls, k)[0])}${t ? us("cadeado") : ""}</i><b>${D.name}</b><small>${plano(cls, k)[0]}</small><span>${t ? `Vença o ${ENEMIES[UNLOCK_ENEMY].name} para liberar.` : plano(cls, k)[1]}</span></button>`;
+        const D = doBaralho(k), preso = trancado(k);
+        return `<button class="deck ${k === baralho ? "sim" : ""} ${preso ? "preso" : ""}" data-a="deck" data-v="${k}" aria-pressed="${k === baralho}" style="left:${470 + i * 700}px"><i class="capa">${quadro2(deckOf(cls, k)[0])}${preso ? us("cadeado") : ""}</i><b>${D.name}</b><small>${plano(cls, k)[0]}</small><span>${preso ? t("Vença o {0} para liberar.", ENEMIES[UNLOCK_ENEMY].name) : plano(cls, k)[1]}</span></button>`;
       }).join("")}
 <div class="lista ${nao ? "presa" : ""}">${ids2.map((id) => mini(id, 0.68, "", q[id])).join("")}</div>
-<button class="btn sec men" data-a="nova" data-v="${cls}" style="left:1090px;top:984px;translate:-100% 0">Voltar</button><button class="btn" data-a="contrata" ${nao || !poderSolto(cls, poder) ? "disabled" : ""} style="left:1130px;top:968px">${nao ? "Trancado" : poderSolto(cls, poder) ? "Começar" : "Poder trancado"}</button>${seletor(cls, nivel2)}${TESTE && nao ? '<button class="btn sec men" data-a="destranca" style="left:480px;top:984px;white-space:nowrap">Liberar (teste)</button>' : ""}`;
+<button class="btn sec men" data-a="nova" data-v="${cls}" style="left:1090px;top:984px;translate:-100% 0">${t("Voltar")}</button><button class="btn" data-a="contrata" ${nao || !poderSolto(cls, poder) ? "disabled" : ""} style="left:1130px;top:968px">${nao ? t("Trancado") : poderSolto(cls, poder) ? t("Começar") : t("Poder trancado")}</button>${seletor(cls, nivel2)}${TESTE && nao ? '<button class="btn sec men" data-a="destranca" style="left:480px;top:984px;white-space:nowrap">Liberar (teste)</button>' : ""}`;
     },
     missao: () => {
       const id = enemyOf(run), E = ENEMIES[id], c = CH[id], novo = id === "ratos", dois = !!c[4], K2 = contrato(run);
-      return `${fundo(c[3])}<div class="veu"></div>${passos()}<div class="pedido">${carimbo(K2.nota)}<h1>${TITULOS[id]}</h1><div class="car">${E.mission}</div>${[0, 4, 8].filter((k) => c[k]).map((k) => `<div class="hab ${c[8] ? "par tres" : dois ? "par" : ""}"><div class="obj">${quadro2(c[k])}</div><div><b>${c[k + 1]}</b>${c[k + 2]}</div></div>`).join("")}<div class="acoes"><button class="btn" data-a="luta">Aceitar missão</button><button class="btn sec men" data-a="baralho">Ver baralho</button>${run.caracteristicas.length ? '<button class="btn sec men" data-a="regrasdarun">Características</button>' : ""}${K2.moedas ? `<span class="paga">${moeda2(K2.moedas)}</span>` : ""}</div></div>
+      return `${fundo(c[3])}<div class="veu"></div>${passos()}<div class="pedido">${carimbo(K2.nota)}<h1>${TITULOS[id]}</h1><div class="car">${E.mission}</div>${[0, 4, 8].filter((k) => c[k]).map((k) => `<div class="hab ${c[8] ? "par tres" : dois ? "par" : ""}"><div class="obj">${quadro2(c[k])}</div><div><b>${c[k + 1]}</b>${c[k + 2]}</div></div>`).join("")}<div class="acoes"><button class="btn" data-a="luta">${t("Aceitar missão")}</button><button class="btn sec men" data-a="baralho">${t("Ver baralho")}</button>${run.caracteristicas.length ? `<button class="btn sec men" data-a="regrasdarun">${t("Características")}</button>` : ""}${K2.moedas ? `<span class="paga">${moeda2(K2.moedas)}</span>` : ""}</div></div>
 ${novo ? `<div class="chao" style="left:120px;top:950px;width:700px;height:90px"></div><img class="chefao" src="${che_ratos_default}" alt="${E.name}" style="left:125px;top:85px;height:925px">` : `<div class="caixa" style="left:130px;top:215px;width:610px;height:610px;transform:rotate(-4deg)">${quadro2("heroi_" + id)}</div>`}<div class="nomec" style="top:${novo ? 905 : 800}px"><i>${us("cera")}<span class="num">${vidaDoChefe(id, run.caracteristicas)}</span></i>${E.name}</div>`;
     },
     // Quadro de Missões: dois chefes, um serviço.
-    quadro: () => `${fundo("guilda")}${passos()}<h1 style="left:100px;top:52px">Quadro de Missões</h1>${telaQuadro(quadroDe(run), { titulo: (id) => TITULOS[id], vida: (id) => vidaDoChefe(id, run.caracteristicas), partes: (id) => [0, 4].filter((k) => CH[id][k]).map((k) => [CH[id][k], CH[id][k + 1], CH[id][k + 2]]) })}<button class="btn sec men" data-a="baralho" style="left:960px;top:996px;translate:-50% 0">Ver baralho</button>`,
+    quadro: () => `${fundo("guilda")}${passos()}<h1 style="left:100px;top:52px">${t("Quadro de Missões")}</h1>${telaQuadro(quadroDe(run), { titulo: (id) => TITULOS[id], vida: (id) => vidaDoChefe(id, run.caracteristicas), partes: (id) => [0, 4].filter((k) => CH[id][k]).map((k) => [CH[id][k], CH[id][k + 1], CH[id][k + 2]]) })}<button class="btn sec men" data-a="baralho" style="left:960px;top:996px;translate:-50% 0">${t("Ver baralho")}</button>`,
     dia: () => `${fundo("guilda")}${telaDia(hoje(), loadRun(true))}`,
     vitoria: () => {
       const s = run.stats.at(-1);
-      return desfecho("Missão cumprida!", `${ENEMIES[s.enemyId].name} aceitou os termos. A guilda já descontou a parte dela.${s.moedas ? ` ${s.moedas} ${s.moedas > 1 ? "moedas" : "moeda"} na bolsa.` : ""}`, "Receber pagamento", "segue") + (liberou ? `<div class="liberou"><b>Baralho liberado: ${CLASSES[run.cls].novo.name}</b><span>Cartas de ${CLASSES[run.cls].archetypes[CLASSES[run.cls].novo.arch]} já podem aparecer nos pagamentos.</span></div>` : "");
+      return desfecho(t("Missão cumprida!"), t("{0} aceitou os termos. A guilda já descontou a parte dela.", ENEMIES[s.enemyId].name) + (s.moedas ? " " + t("{0} {0|moeda|moedas} na bolsa.", s.moedas) : ""), t("Receber pagamento"), "segue") + (liberou ? `<div class="liberou"><b>${t("Baralho liberado: {0}", CLASSES[run.cls].novo.name)}</b><span>${t("Cartas de {0} já podem aparecer nos pagamentos.", CLASSES[run.cls].archetypes[CLASSES[run.cls].novo.arch])}</span></div>` : "");
     },
-    derrota: () => desfecho("Missão fracassada", run.stats.at(-1).reason === "deck" ? "Você comprou o quinto Quebra-Galho. Contrato rescindido por falta de pessoal." : "Contrato rescindido. O próximo da fila já foi chamado.", "Voltar ao balcão", "menu", 180) + novidades(run) + doMes(run),
+    derrota: () => desfecho(t("Missão fracassada"), run.stats.at(-1).reason === "deck" ? t("Você comprou o quinto Quebra-Galho. Contrato rescindido por falta de pessoal.") : t("Contrato rescindido. O próximo da fila já foi chamado."), t("Voltar ao balcão"), "menu", 180) + novidades(run) + doMes(run),
     // Conclusão da run: resumo do baralho, dos turnos e das passivas, com as dez lutas embaixo.
-    final: () => `${fundo("guilda")}<div class="chao" style="left:270px;top:920px;width:520px;height:80px"></div>${quem()}<div class="nomefim">${CLASSES[run.cls].name}${tituloEmUso()}</div>${QUITADO}${doMes(run)}${novidades(run).replace('class="novas"', 'class="novas alto"')}<h1 style="left:960px;top:70px;width:900px;font-size:92px">Dívida quitada!</h1><p style="left:964px;top:186px;width:820px">Dez serviços cumpridos. A guilda carimbou o contrato e está procurando outra dívida para você.</p>
-<div class="resumo">${run.passives.map((k) => `<i data-ps="${k}" tabindex="0" role="img" aria-label="${PASSIVES[k].name}">${quadro2("p_" + k)}</i>`).join("")}</div>${lutas()}<button class="btn" data-a="menu" style="left:960px;top:900px">Voltar ao balcão</button><button class="btn sec" data-a="baralho" style="left:1310px;top:900px">Ver baralho</button>${run.dia ? '<button class="btn sec" data-a="copiadia" style="left:1570px;top:900px;white-space:nowrap">Copiar resultado</button>' : ""}${run.debug ? '<button class="btn sec" data-a="denovo" style="left:1590px;top:900px">De novo</button>' : ""}`,
-    pacotes: () => `${fundo("guilda")}<h1 style="left:0;right:0;top:60px;text-align:center">Escolha seu pagamento</h1>${run.offer.map((p2, i) => `<div class="pac" style="left:${70 + i * 610}px"><div class="env"></div><div class="leq">${p2.cards.map((id, j) => {
+    final: () => `${fundo("guilda")}<div class="chao" style="left:270px;top:920px;width:520px;height:80px"></div>${quem()}<div class="nomefim">${CLASSES[run.cls].name}${tituloEmUso()}</div>${QUITADO}${doMes(run)}${novidades(run).replace('class="novas"', 'class="novas alto"')}<h1 style="left:960px;top:70px;width:900px;font-size:92px">${t("Dívida quitada!")}</h1><p style="left:964px;top:186px;width:820px">${t("Dez serviços cumpridos. A guilda carimbou o contrato e está procurando outra dívida para você.")}</p>
+<div class="resumo">${run.passives.map((k) => `<i data-ps="${k}" tabindex="0" role="img" aria-label="${PASSIVES[k].name}">${quadro2("p_" + k)}</i>`).join("")}</div>${lutas()}<button class="btn" data-a="menu" style="left:960px;top:900px">${t("Voltar ao balcão")}</button><button class="btn sec" data-a="baralho" style="left:1310px;top:900px">${t("Ver baralho")}</button>${run.dia ? `<button class="btn sec" data-a="copiadia" style="left:1570px;top:900px;white-space:nowrap">${t("Copiar resultado")}</button>` : ""}${run.debug ? '<button class="btn sec" data-a="denovo" style="left:1590px;top:900px">De novo</button>' : ""}`,
+    pacotes: () => `${fundo("guilda")}<h1 style="left:0;right:0;top:60px;text-align:center">${t("Escolha seu pagamento")}</h1>${run.offer.map((p2, i) => `<div class="pac" style="left:${70 + i * 610}px"><div class="env"></div><div class="leq">${p2.cards.map((id, j) => {
       const onde = `left:${j * 178 + 12}px;top:${j === 1 ? 112 : 134}px;transform:rotate(${(j - 1) * 4}deg)`;
       return p2.fechado ? `<div class="mc lacrada" style="${onde}"><div class="carta guilda">${costas() || `<div class="costas">${us("cadeado")}</div>`}</div></div>` : mini(id, 0.6, `data-j="${j}"`).replace('style="', `style="${onde};`);
-    }).join("")}</div>${p2.freela ? `<div class="freela">Freela: ${CLASSES[p2.freela].name}</div>` : ""}<div class="plaq">${CLASSES[p2.freela || run.cls].archetypes[p2.arch]}</div><button class="btn" data-a="leva" data-v="${i}">Levar este</button></div>`).join("")}<button class="btn sec men" data-a="recusa" style="left:960px;top:930px;translate:-50% 0;white-space:nowrap">${run.deck.length > MIN_DECK ? "Recusar e remover 1 carta do baralho" : "Recusar os três"}</button>`,
-    passiva: () => `${fundo("guilda")}<h1 style="left:0;right:0;top:60px;text-align:center">${run.offer.some((k) => PASSIVES[k].boss) ? "O prêmio do boss" : "Escolha uma passiva"}</h1><p style="left:0;right:0;top:142px;text-align:center">${run.offer.some((k) => PASSIVES[k].boss) ? "Escolha uma. " : ""}Vale até o fim da run.</p>${run.offer.map((k, i) => `<button class="rel ${PASSIVES[k].boss ? "boss" : ""}" data-a="pass" data-v="${i}" style="left:${745 + (i - (run.offer.length - 1) / 2) * 540}px"><div class="obj">${quadro2("p_" + k)}</div><b>${PASSIVES[k].name}</b><span>${marca2(PASSIVES[k].text)}</span></button>`).join("")}<div class="minhas"><b>Você já tem</b>${[CLASSES[run.cls].passive, ...run.passives].map((k) => `<span class="tem" tabindex="0" data-ps="${k}"><i class="obj">${quadro2("p_" + k)}</i>${PASSIVES[k].name}</span>`).join("")}</div>`,
+    }).join("")}</div>${p2.freela ? `<div class="freela">${t("Freela: {0}", CLASSES[p2.freela].name)}</div>` : ""}<div class="plaq">${CLASSES[p2.freela || run.cls].archetypes[p2.arch]}</div><button class="btn" data-a="leva" data-v="${i}">${t("Levar este")}</button></div>`).join("")}<button class="btn sec men" data-a="recusa" style="left:960px;top:930px;translate:-50% 0;white-space:nowrap">${run.deck.length > MIN_DECK ? t("Recusar e remover 1 carta do baralho") : t("Recusar os três")}</button>`,
+    passiva: () => `${fundo("guilda")}<h1 style="left:0;right:0;top:60px;text-align:center">${run.offer.some((k) => PASSIVES[k].boss) ? t("O prêmio do boss") : t("Escolha uma passiva")}</h1><p style="left:0;right:0;top:142px;text-align:center">${run.offer.some((k) => PASSIVES[k].boss) ? t("Escolha uma. Vale até o fim da run.") : t("Vale até o fim da run.")}</p>${run.offer.map((k, i) => `<button class="rel ${PASSIVES[k].boss ? "boss" : ""}" data-a="pass" data-v="${i}" style="left:${745 + (i - (run.offer.length - 1) / 2) * 540}px"><div class="obj">${quadro2("p_" + k)}</div><b>${PASSIVES[k].name}</b><span>${marca2(PASSIVES[k].text)}</span></button>`).join("")}<div class="minhas"><b>${t("Você já tem")}</b>${[CLASSES[run.cls].passive, ...run.passives].map((k) => `<span class="tem" tabindex="0" data-ps="${k}"><i class="obj">${quadro2("p_" + k)}</i>${PASSIVES[k].name}</span>`).join("")}</div>`,
     loja: () => {
       const { bought: l2, options } = run.offer, n = run.moedas;
-      return `${fundo("guilda")}<h1 style="left:70px;top:50px">Loja da guilda</h1><div class="bolsa" aria-label="${n} ${n === 1 ? "moeda" : "moedas"} na bolsa">${moeda2(n)}<span>${n ? run.round < 9 ? "O que sobrar fica na bolsa." : "É a última loja da run." : "A bolsa está vazia."}</span></div>
+      return `${fundo("guilda")}<h1 style="left:70px;top:50px">${t("Loja da guilda")}</h1><div class="bolsa" aria-label="${t("{0} {0|moeda|moedas} na bolsa.", n)}">${moeda2(n)}<span>${n ? run.round < 9 ? t("O que sobrar fica na bolsa.") : t("É a última loja da run.") : t("A bolsa está vazia.")}</span></div>
 <div class="prateleira">${options.map((id) => {
         const o4 = SHOP[id], nao = whyNotShop(run, id);
-        return `<button class="prod ${nao === "Esgotado" ? "foi" : ""}" data-a="prod" data-v="${id}" ${nao ? "disabled" : ""}><div class="viu">${quadro2("loja_" + id)}</div><b>${o4.name}</b><span>${o4.text}</span><em aria-label="${o4.cost} ${o4.cost > 1 ? "moedas" : "moeda"}">${nao && nao !== "Esgotado" ? nao : moeda2(o4.cost)}</em>${nao === "Esgotado" ? "<u>Esgotado</u>" : ""}</button>`;
+        return `<button class="prod ${nao === t("Esgotado") ? "foi" : ""}" data-a="prod" data-v="${id}" ${nao ? "disabled" : ""}><div class="viu">${quadro2("loja_" + id)}</div><b>${o4.name}</b><span>${o4.text}</span><em aria-label="${t("{0} {0|moeda|moedas}", o4.cost)}">${nao && nao !== t("Esgotado") ? nao : moeda2(o4.cost)}</em>${nao === t("Esgotado") ? `<u>${t("Esgotado")}</u>` : ""}</button>`;
       }).join("")}</div>
-<div class="balcao"></div><div class="vende"><img src="${npc_atendente_default}" alt="Atendente da guilda" draggable="false"></div><div class="fala">${falaLoja || FALAS.oi}</div><div class="sacola">${l2.map((id) => mini(id, 0.42)).join("")}</div>
-<button class="btn" data-a="sai" style="left:645px;top:950px;translate:-50% 0;white-space:nowrap">Seguir viagem</button>${run.debug ? '<div class="barra-teste"><button class="btn sec men" data-a="outraLoja">Repor a loja</button><button class="btn sec men" data-a="testaLoja">Mudar o teste</button><button class="btn sec men" data-a="vePassivas">Ver o que mudou</button></div>' : ""}`;
+<div class="balcao"></div><div class="vende"><img src="${npc_atendente_default}" alt="${t("Atendente da guilda")}" draggable="false"></div><div class="fala">${falaLoja || FALAS.oi}</div><div class="sacola">${l2.map((id) => mini(id, 0.42)).join("")}</div>
+<button class="btn" data-a="sai" style="left:645px;top:950px;translate:-50% 0;white-space:nowrap">${t("Seguir viagem")}</button>${run.debug ? '<div class="barra-teste"><button class="btn sec men" data-a="outraLoja">Repor a loja</button><button class="btn sec men" data-a="testaLoja">Mudar o teste</button><button class="btn sec men" data-a="vePassivas">Ver o que mudou</button></div>' : ""}`;
     },
-    especial: () => `${fundo("guilda")}<h1 style="left:0;right:0;top:60px;text-align:center">Escolha uma carta especial</h1><div class="especiais">${run.offer.map((id, i) => `<div>${mini(id, 1.2, `data-a="especial" data-v="${i}"`)}</div>`).join("")}</div><button class="btn sec men" data-a="baralho" style="left:960px;top:950px;translate:-50% 0">Ver baralho</button>`
+    especial: () => `${fundo("guilda")}<h1 style="left:0;right:0;top:60px;text-align:center">${t("Escolha uma carta especial")}</h1><div class="especiais">${run.offer.map((id, i) => `<div>${mini(id, 1.2, `data-a="especial" data-v="${i}"`)}</div>`).join("")}</div><button class="btn sec men" data-a="baralho" style="left:960px;top:950px;translate:-50% 0">${t("Ver baralho")}</button>`
   };
-  var FALAS = { oi: "Bem-vindo à loja da Guilda. Tudo tem preço, menos a minha paciência.", escuro: "Não tem devolução. Está na placa. Atrás da placa.", remover: "Deixa comigo. Essa carta nunca existiu.", marmita: "Come tudo. O último herói deixou a salada, e deu no que deu.", vitrine: "Boa escolha! Digo isso para todo mundo, mas hoje é verdade.", xerox: "Saiu quentinha. Qual era a original mesmo?", passiva: "Troca feita. Assina aqui, aqui e no rodapé.", especial: "Você não comprou isso aqui. E eu estava no almoço." };
+  var FALAS = { oi: t("Bem-vindo à loja da Guilda. Tudo tem preço, menos a minha paciência."), escuro: t("Não tem devolução. Está na placa. Atrás da placa."), remover: t("Deixa comigo. Essa carta nunca existiu."), marmita: t("Come tudo. O último herói deixou a salada, e deu no que deu."), vitrine: t("Boa escolha! Digo isso para todo mundo, mas hoje é verdade."), xerox: t("Saiu quentinha. Qual era a original mesmo?"), passiva: t("Troca feita. Assina aqui, aqui e no rodapé."), especial: t("Você não comprou isso aqui. E eu estava no almoço.") };
   var falaLoja = "";
   function usaLoja(id, escolha) {
     const nova = useShop(run, id, escolha);
@@ -11667,7 +15125,7 @@ ${novo ? `<div class="chao" style="left:120px;top:950px;width:700px;height:90px"
   var fechaCartas = () => {
     $2("#cartas").className = "";
   };
-  function abre2(tit, sub, corpo3, bt = "Fechar") {
+  function abre2(tit, sub, corpo3, bt = t("Fechar")) {
     const c = $2("#cartas");
     c.innerHTML = `<div class="cx"><h2>${tit}</h2><p>${sub}</p>${corpo3}<button class="btn sec" data-a="fecha">${bt}</button></div>`;
     c.className = "on";
@@ -11684,15 +15142,15 @@ ${novo ? `<div class="chao" style="left:120px;top:950px;width:700px;height:90px"
   }
   var invocadas = (id) => ({ ratos: ["rato_ficha", "ratazana_real"], slime: ["gosma_ficha", "gosmicula"], goblins: ["caixa", "goblin_ficha"], bruxa: ["lama", "sapo_ficha"], troll: ["pedrinha"], mimico: ["bau_ficha", "espada_ficha"], disco: ["homenzinho_ficha"], silverpawn: ["fa_ficha"], medusa: ["atena"], flautista: ["rato_fa", "ratinho", "tartaruguinha"], semcabeca: ["cavalinho", "aldeao_furioso"], paladino: ["estatua_feia"], lince: ["espada_madeira", "espada_montanha"], cobra: ["barril", "guarda_plantao", "reforco", "soldado48"], contrario: ["valdir"], blabla: ["missao_prin"], rodolf: ["irmao2", "irmao3", "recruta_orc", "presas"] }[id] || []).filter((c) => CARDS[c] && !ENEMIES[id].deck[c]);
   var livro = { parte: "cartas", pas: "cacador", aba: "cacador", sub: 0, ini: 0 };
-  var COMO = `<div class="regras"><div><b>Vencer</b>Zere a vida do chefe antes que ele zere a sua.</div><div><b>Mesa vazia</b>O herói só pode ser atacado se não houver criaturas do lado dele. Esquivo e magias ignoram isso.</div><div><b>Mana</b>Sobe 1 por turno, até 7. O que sobra não passa para o próximo turno.</div><div><b>Criaturas</b>Cada lado tem três colunas. Uma criatura espera um turno para atacar.</div><div><b>Jogar e atacar</b>Arraste, ou clique na carta ou criatura e depois no alvo. Com a arma, clique no seu retrato. Esc cancela.</div><div><b>Teclado</b>1 a 7 escolhem a carta da mão. E encerra o turno, M liga ou desliga o som, H abre o histórico e Esc abre a saída.</div><div><b>Ver de perto</b>Clique com o botão direito em qualquer carta. Pare o mouse ou toque em um termo em negrito para ler o que ele faz.</div><div><b>Fim do baralho</b>Cada compra vira um Quebra-Galho 1/1. Quem comprar o quinto perde.</div><div><b>Encerrar turno</b>Toque a sineta ou aperte E.</div><div><b>Contratos</b>A letra, de F a SSS, é a classe do contrato da sua run. Missões mais difíceis pagam moedas a mais, e elas ficam na bolsa até você gastar.</div></div>`;
-  var PARTES = { cartas: "Cartas", classes: "Classes", passivas: "Passivas", palavras: "Palavras-chave", chefes: "Chefes", jogar: "Como jogar" };
+  var COMO = `<div class="regras"><div><b>${t("Vencer")}</b>${t("Zere a vida do chefe antes que ele zere a sua.")}</div><div><b>${t("Mesa vazia")}</b>${t("O herói só pode ser atacado se não houver criaturas do lado dele. Esquivo e magias ignoram isso.")}</div><div><b>${t("Mana")}</b>${t("Sobe 1 por turno, até 7. O que sobra não passa para o próximo turno.")}</div><div><b>${t("Criaturas")}</b>${t("Cada lado tem três colunas. Uma criatura espera um turno para atacar.")}</div><div><b>${t("Jogar e atacar")}</b>${t("Arraste, ou clique na carta ou criatura e depois no alvo. Com a arma, clique no seu retrato. Esc cancela.")}</div><div><b>${t("Teclado")}</b>${t("1 a 7 escolhem a carta da mão. E encerra o turno, M liga ou desliga o som, H abre o histórico e Esc abre a saída.")}</div><div><b>${t("Ver de perto")}</b>${t("Clique com o botão direito em qualquer carta. Pare o mouse ou toque em um termo em negrito para ler o que ele faz.")}</div><div><b>${t("Fim do baralho")}</b>${t("Cada compra vira um Quebra-Galho 1/1. Quem comprar o quinto perde.")}</div><div><b>${t("Encerrar turno")}</b>${t("Toque a sineta ou aperte E.")}</div><div><b>${t("Contratos")}</b>${t("A letra, de F a SSS, é a classe do contrato da sua run. Missões mais difíceis pagam moedas a mais, e elas ficam na bolsa até você gastar.")}</div></div>`;
+  var PARTES = { cartas: t("Cartas"), classes: t("Classes"), passivas: t("Passivas"), palavras: t("Palavras-chave"), chefes: t("Chefes"), jogar: t("Como jogar") };
   var semFicha = (l2) => l2.sort((x, y) => !!CARDS[x].descoberta - !!CARDS[y].descoberta || !!CARDS[x].token - !!CARDS[y].token || CARDS[x].cost - CARDS[y].cost || CARDS[x].name.localeCompare(CARDS[y].name));
   function gruposDe(aba3) {
-    if (aba3 === "inimigas") return Array.from({ length: LAST_ROUND }, (_, i) => ["Rodada " + (i + 1), Object.keys(ENEMIES).filter((id) => ENEMIES[id].round === i + 1)]);
+    if (aba3 === "inimigas") return Array.from({ length: LAST_ROUND }, (_, i) => [t("Rodada {0}", i + 1), Object.keys(ENEMIES).filter((id) => ENEMIES[id].round === i + 1)]);
     const todas4 = Object.keys(CARDS);
-    if (aba3 === "neutras") return [["Neutras", semFicha([...todas4.filter((id) => CARDS[id].arch === "neutra"), "quebragalho"])]];
+    if (aba3 === "neutras") return [[t("Neutras"), semFicha([...todas4.filter((id) => CARDS[id].arch === "neutra"), "quebragalho"])]];
     const C = CLASSES[aba3], fichas2 = FICHAS[aba3], tudo2 = TESTE || liberado(aba3);
-    return [["Iniciais", semFicha([...new Set(C.deck)])], ...tudo2 ? [[C.novo.name, semFicha([...new Set(C.novo.deck)])]] : [], ...Object.entries(C.archetypes).filter(([k]) => tudo2 || k !== C.novo.arch).map(([k, n]) => [n, semFicha(todas4.filter((id) => CARDS[id].arch === k && !C.deck.includes(id) && !CARDS[id].token))]), ["Especiais ★", semFicha(todas4.filter((id) => CARDS[id].special === aba3))], ["Fichas", fichas2.filter((id) => tudo2 || !CARDS[id].novo)]];
+    return [[t("Iniciais"), semFicha([...new Set(C.deck)])], ...tudo2 ? [[C.novo.name, semFicha([...new Set(C.novo.deck)])]] : [], ...Object.entries(C.archetypes).filter(([k]) => tudo2 || k !== C.novo.arch).map(([k, n]) => [n, semFicha(todas4.filter((id) => CARDS[id].arch === k && !C.deck.includes(id) && !CARDS[id].token))]), [t("Especiais ★"), semFicha(todas4.filter((id) => CARDS[id].special === aba3))], [t("Fichas"), fichas2.filter((id) => tudo2 || !CARDS[id].novo)]];
   }
   var sai = 0;
   var testadas = (k) => {
@@ -11704,7 +15162,7 @@ ${novo ? `<div class="chao" style="left:120px;top:950px;width:700px;height:90px"
     debugShop(run, teste.ops, teste.cheio ? 7 : void 0);
     falaLoja = "";
   };
-  var botao2 = (a, v2, t, on) => `<button class="btn men ${on ? "" : "sec"}" data-a="${a}" data-v="${v2}" aria-pressed="${on}">${t}</button>`;
+  var botao2 = (a, v2, x, on) => `<button class="btn men ${on ? "" : "sec"}" data-a="${a}" data-v="${v2}" aria-pressed="${on}">${x}</button>`;
   var ACT = {
     jogar() {
       noJogar = true;
@@ -11776,7 +15234,7 @@ ${novo ? `<div class="chao" style="left:120px;top:950px;width:700px;height:90px"
       segue();
     },
     recusa() {
-      if (run.deck.length > MIN_DECK) abre2("Remover 1 carta", "Clique na carta que sai do baralho até o fim da run.", grade(run.deck, true), "Voltar aos pagamentos");
+      if (run.deck.length > MIN_DECK) abre2(t("Remover 1 carta"), t("Clique na carta que sai do baralho até o fim da run."), grade(run.deck, true), t("Voltar aos pagamentos"));
       else {
         refusePack(run, null);
         salva();
@@ -11790,8 +15248,8 @@ ${novo ? `<div class="chao" style="left:120px;top:950px;width:700px;height:90px"
       vai("luta");
     },
     regrasdarun() {
-      const [t] = telaClasses(run.cls);
-      abre2(t, run.dia ? "As regras do serviço de hoje." : `Contrato de classe ${CLASSES_CONTRATO[run.nivel]}.`, listaCaracteristicas(run.caracteristicas));
+      const [tit] = telaClasses(run.cls);
+      abre2(tit, run.dia ? t("As regras do serviço de hoje.") : t("Contrato de classe {0}.", CLASSES_CONTRATO[run.nivel]), listaCaracteristicas(run.caracteristicas));
     },
     poder(v2) {
       poder = v2 || null;
@@ -11812,7 +15270,7 @@ ${novo ? `<div class="chao" style="left:120px;top:950px;width:700px;height:90px"
     },
     vebaralhodia() {
       const s = servicoDoDia(hoje());
-      abre2("Cartas iniciais de hoje", `${CLASSES[s.cls].name}. Hoje, todo mundo começa com estas ${s.deck.length}.`, `<div class="grade dodia">${s.deck.map((id) => mini(id, 0.62)).join("")}</div>`);
+      abre2(t("Cartas iniciais de hoje"), t("{0}. Hoje, todo mundo começa com estas {1}.", CLASSES[s.cls].name, s.deck.length), `<div class="grade dodia">${s.deck.map((id) => mini(id, 0.62)).join("")}</div>`);
     },
     comecadia() {
       run = runDoDia(hoje());
@@ -11824,14 +15282,14 @@ ${novo ? `<div class="chao" style="left:120px;top:950px;width:700px;height:90px"
       carregaLuta(run) ? vai("luta") : segue();
     },
     async copiadia() {
-      const t = textoDoDia(hoje(), run?.dia && ["vitoria", "derrota"].includes(run.stage) && !T_.querySelector(".folhadia") ? run : null), B = T_.querySelector("[data-a=copiadia]");
+      const txt = textoDoDia(hoje(), run?.dia && ["vitoria", "derrota"].includes(run.stage) && !T_.querySelector(".folhadia") ? run : null), B = T_.querySelector("[data-a=copiadia]");
       let foi = false;
       try {
-        await navigator.clipboard.writeText(t);
+        await navigator.clipboard.writeText(txt);
         foi = true;
       } catch {
         const A = document.createElement("textarea");
-        A.value = t;
+        A.value = txt;
         document.body.append(A);
         A.select();
         try {
@@ -11840,7 +15298,7 @@ ${novo ? `<div class="chao" style="left:120px;top:950px;width:700px;height:90px"
         }
         A.remove();
       }
-      B.textContent = foi ? "Copiado!" : "Não deu. Copie o texto acima.";
+      B.textContent = foi ? t("Copiado!") : t("Não deu. Copie o texto acima.");
     },
     guilda: () => ACT.gaba("ficha"),
     gaba(v2) {
@@ -11865,14 +15323,20 @@ ${novo ? `<div class="chao" style="left:120px;top:950px;width:700px;height:90px"
       ACT.ficha();
       foca("poepremio", v2);
     },
-    tirapremio(t) {
-      if (ficha.uso[t]) usaPremio(ficha.uso[t]);
+    tirapremio(t2) {
+      if (ficha.uso[t2]) usaPremio(ficha.uso[t2]);
       ACT.ficha();
-      foca("tirapremio", t);
+      foca("tirapremio", t2);
     },
     padroes() {
       padroes();
       ajustes();
+    },
+    idioma(k) {
+      if (k !== idioma) {
+        guardaIdioma(k);
+        location.reload();
+      }
     },
     mudo: () => trocaSom(),
     contratado(u) {
@@ -11885,11 +15349,11 @@ ${novo ? `<div class="chao" style="left:120px;top:950px;width:700px;height:90px"
     },
     prod(id) {
       const m = run.offer.show[id], tres = (a) => `<div class="grade">${m.map((c, i) => mini(c, 0.8, `data-a="${a}" data-v="${i}"`)).join("")}</div>`;
-      if (id === "remover") return abre2("Remover 1 carta", "Clique na carta que sai do baralho até o fim da run.", grade(run.deck, true), "Voltar à loja");
-      if (id === "xerox") return abre2("Copiar 1 carta", "Clique na carta que você quer em dobro.", grade(run.deck.filter((c) => !CARDS[c].special), true, "copia"), "Voltar à loja");
-      if (id === "vitrine") return abre2("Vitrine", "Clique na carta que você quer levar.", tres("vitrine"), "Voltar à loja");
-      if (id === "especial") return abre2("Debaixo do balcão", "Clique na carta especial que você quer levar.", tres("balcao"), "Voltar à loja");
-      if (id === "passiva") return run.passives.length > 1 ? abre2("Qual passiva você devolve?", "A troca só vale depois de escolher a nova.", fichas3(run.passives, "devolve"), "Voltar à loja") : ACT.devolve(0);
+      if (id === "remover") return abre2(t("Remover 1 carta"), t("Clique na carta que sai do baralho até o fim da run."), grade(run.deck, true), t("Voltar à loja"));
+      if (id === "xerox") return abre2(t("Copiar 1 carta"), t("Clique na carta que você quer em dobro."), grade(run.deck.filter((c) => !CARDS[c].special), true, "copia"), t("Voltar à loja"));
+      if (id === "vitrine") return abre2(t("Vitrine"), t("Clique na carta que você quer levar."), tres("vitrine"), t("Voltar à loja"));
+      if (id === "especial") return abre2(t("Debaixo do balcão"), t("Clique na carta especial que você quer levar."), tres("balcao"), t("Voltar à loja"));
+      if (id === "passiva") return run.passives.length > 1 ? abre2(t("Qual passiva você devolve?"), t("A troca só vale depois de escolher a nova."), fichas3(run.passives, "devolve"), t("Voltar à loja")) : ACT.devolve(0);
       usaLoja(id);
     },
     copia(id) {
@@ -11903,13 +15367,13 @@ ${novo ? `<div class="chao" style="left:120px;top:950px;width:700px;height:90px"
     },
     devolve(i) {
       sai = +i;
-      abre2("Qual você quer no lugar?", `Você devolve ${PASSIVES[run.passives[sai]].name}.`, fichas3(run.offer.show.passiva, "recebe"), "Voltar à loja");
+      abre2(t("Qual você quer no lugar?"), t("Você devolve {0}.", PASSIVES[run.passives[sai]].name), fichas3(run.offer.show.passiva, "recebe"), t("Voltar à loja"));
     },
     recebe(i) {
       usaLoja("passiva", { sai, entra: +i });
     },
     testaLoja() {
-      abre2("Testar loja", "O baralho e as passivas são sorteados como numa run até essa rodada. Não mexe na run salva.", `<div class="debug"><div>${Object.keys(CLASSES).map((k) => botao2("lcls", k, CLASSES[k].name, k === teste.cls)).join("")}</div><div>${Object.keys(SHOP_COINS).filter((r2) => r2 <= LAST_ROUND).map((r2) => botao2("lrod", r2, `Depois da rodada ${r2}`, +r2 === teste.loja)).join("")}${botao2("lnov", "", `Baralho: ${teste.novo ? CLASSES[teste.cls].novo.name : CLASSES[teste.cls].deckName}`, teste.novo)}${botao2("lmoe", "", teste.cheio ? "Moedas: 7" : `Moedas: ${SHOP_COINS[teste.loja]} (normal)`, teste.cheio)}</div><p>${teste.ops.length ? `Vão aparecer ${teste.ops.length} de 3. As outras vagas ficam vazias.` : "Escolha até 3 opções, ou nenhuma para sortear como no jogo."}</p><div>${Object.keys(SHOP).map((k) => botao2("lop", k, `${SHOP[k].name} (${SHOP[k].cost})`, teste.ops.includes(k))).join("")}</div><div><button class="btn gr" data-a="dloja">Abrir loja</button></div></div>`);
+      abre2("Testar loja", "O baralho e as passivas são sorteados como numa run até essa rodada. Não mexe na run salva.", `<div class="debug"><div>${Object.keys(CLASSES).map((k) => botao2("lcls", k, CLASSES[k].name, k === teste.cls)).join("")}</div><div>${Object.keys(SHOP_COINS).filter((r2) => r2 <= LAST_ROUND).map((r2) => botao2("lrod", r2, `Depois da rodada ${r2}`, +r2 === teste.loja)).join("")}${botao2("lnov", "", t("Baralho: {0}", teste.novo ? CLASSES[teste.cls].novo.name : CLASSES[teste.cls].deckName), teste.novo)}${botao2("lmoe", "", teste.cheio ? "Moedas: 7" : `Moedas: ${SHOP_COINS[teste.loja]} (normal)`, teste.cheio)}</div><p>${teste.ops.length ? `Vão aparecer ${teste.ops.length} de 3. As outras vagas ficam vazias.` : "Escolha até 3 opções, ou nenhuma para sortear como no jogo."}</p><div>${Object.keys(SHOP).map((k) => botao2("lop", k, `${SHOP[k].name} (${SHOP[k].cost})`, teste.ops.includes(k))).join("")}</div><div><button class="btn gr" data-a="dloja">Abrir loja</button></div></div>`);
     },
     lcls(v2) {
       teste.cls = v2;
@@ -11968,15 +15432,15 @@ ${novo ? `<div class="chao" style="left:120px;top:950px;width:700px;height:90px"
     },
     baralho() {
       const d = run.deck;
-      abre2("Seu baralho", `${d.length} cartas. Clique em uma para ver de perto.`, grade(d));
+      abre2(t("Seu baralho"), t("{0} cartas. Clique em uma para ver de perto.", d.length), grade(d));
     },
     fecha() {
       fechaCartas();
       if (T_.hidden && b?.escolha && !busy) entrevista();
     },
     debug() {
-      const o4 = (a, v2, t, on) => `<button class="btn men ${on ? "" : "sec"}" data-a="${a}" data-v="${v2}" aria-pressed="${on}">${t}</button>`;
-      abre2("Testar luta", "O baralho é sorteado como numa run até essa rodada. Não mexe na run salva.", `<div class="debug"><div>${Object.keys(CLASSES).map((k) => o4("dcls", k, CLASSES[k].name, k === teste.cls)).join("")}</div><div>${Object.keys(ENEMIES).reverse().map((k) => o4("dini", k, `${ENEMIES[k].round}. ${ENEMIES[k].name}`, k === teste.ini)).join("")}</div><div>${o4("dnov", "", `Baralho: ${teste.novo ? CLASSES[teste.cls].novo.name : CLASSES[teste.cls].deckName}`, teste.novo)}${o4("dmeia", "", `Chefe com metade da vida: ${teste.half ? "sim" : "não"}`, teste.half)}${o4("dlib", "", `Baralhos novos: ${Object.keys(CLASSES).every(liberado) ? "liberados" : "trancados"}`, Object.keys(CLASSES).every(liberado))}</div><div><button class="btn gr" data-a="dvai">Lutar</button> <button class="btn sec" data-a="testaLoja">Testar loja</button></div></div>`);
+      const o4 = botao2;
+      abre2("Testar luta", "O baralho é sorteado como numa run até essa rodada. Não mexe na run salva.", `<div class="debug"><div>${Object.keys(CLASSES).map((k) => o4("dcls", k, CLASSES[k].name, k === teste.cls)).join("")}</div><div>${Object.keys(ENEMIES).reverse().map((k) => o4("dini", k, `${ENEMIES[k].round}. ${ENEMIES[k].name}`, k === teste.ini)).join("")}</div><div>${o4("dnov", "", t("Baralho: {0}", teste.novo ? CLASSES[teste.cls].novo.name : CLASSES[teste.cls].deckName), teste.novo)}${o4("dmeia", "", `Chefe com metade da vida: ${teste.half ? "sim" : "não"}`, teste.half)}${o4("dlib", "", `Baralhos novos: ${Object.keys(CLASSES).every(liberado) ? "liberados" : "trancados"}`, Object.keys(CLASSES).every(liberado))}</div><div><button class="btn gr" data-a="dvai">Lutar</button> <button class="btn sec" data-a="testaLoja">Testar loja</button></div></div>`);
     },
     dnov() {
       teste.novo = !teste.novo;
@@ -12044,11 +15508,11 @@ ${novo ? `<div class="chao" style="left:120px;top:950px;width:700px;height:90px"
     },
     livro() {
       const partes = `<div class="abas">${Object.entries(PARTES).map(([k, n]) => botao2("lparte", k, n, k === livro.parte)).join("")}</div>`, P = livro.parte;
-      if (P !== "cartas") return abre2("Compêndio", "", `<div class="livro">${partes}${P === "passivas" ? `<div>${GRUPOS_PASSIVA.map(([k, n]) => botao2("lpas", k, n, k === livro.pas)).join("")}</div>` : ""}</div><div class="ficha">${{ classes: () => listaClasses((k) => HER[k]), passivas: () => listaPassivas(livro.pas, quadro2), palavras: glossario, chefes: listaChefes, jogar: () => COMO }[P]()}</div>`);
-      const bt = botao2, abas = [...Object.keys(CLASSES).map((k) => [k, CLASSES[k].name]), ["neutras", "Neutras"], ...TESTE ? [["inimigas", "Inimigas (teste)"]] : []];
+      if (P !== "cartas") return abre2(t("Compêndio"), "", `<div class="livro">${partes}${P === "passivas" ? `<div>${GRUPOS_PASSIVA.map(([k, n]) => botao2("lpas", k, n, k === livro.pas)).join("")}</div>` : ""}</div><div class="ficha">${{ classes: () => listaClasses((k) => HER[k]), passivas: () => listaPassivas(livro.pas, quadro2), palavras: glossario, chefes: listaChefes, jogar: () => COMO }[P]()}</div>`);
+      const bt = botao2, abas = [...Object.keys(CLASSES).map((k) => [k, CLASSES[k].name]), ["neutras", t("Neutras")], ...TESTE ? [["inimigas", "Inimigas (teste)"]] : []];
       const G = gruposDe(livro.aba), [, lista] = G[livro.sub], mau = livro.aba === "inimigas", id = mau && lista[livro.ini], E = mau && ENEMIES[id], cartas = mau ? semFicha([...Object.keys(E.deck), ...invocadas(id)]) : lista, s = cartas.length > 12 ? 0.46 : cartas.length > 8 ? 0.56 : 0.6;
-      const sub = mau ? `${E.hp} de vida, ${Object.values(E.deck).reduce((a, n) => a + n, 0)} cartas. ${(E.passives || (E.passive ? [E.passive] : [])).filter((p2) => !PASSIVES[p2].secret).map((p2) => `<b>${PASSIVES[p2].name}:</b> ${PASSIVES[p2].text}`).join(" ")}` : cartas.some(descobertaPresa) ? "Cumpra a condição da carta trancada, e ela passa a poder sair nas suas próximas recompensas." : "Toque em uma carta para ver de perto.";
-      abre2("Compêndio", "", `<div class="livro">${partes}<div>${abas.map(([k, n]) => bt("laba", k, n, k === livro.aba)).join("")}</div>${G.length > 1 ? `<div>${G.map(([n], i) => bt("lsub", i, n, i === livro.sub)).join("")}</div>` : ""}${mau ? `<div>${lista.map((k, i) => bt("lini", i, ENEMIES[k].name, i === livro.ini)).join("")}</div>` : ""}</div><p class="${mau ? "miudo" : ""}">${sub}</p><div class="grade livreto">${cartas.map((c) => CARDS[c].descoberta ? celaDescoberta(c, mini(c, s)) : mini(c, s, "", mau ? E.deck[c] : 0)).join("")}</div>`);
+      const sub = mau ? t("{0} de vida, {1} cartas. {2}", E.hp, Object.values(E.deck).reduce((a, n) => a + n, 0), (E.passives || (E.passive ? [E.passive] : [])).filter((p2) => !PASSIVES[p2].secret).map((p2) => `<b>${PASSIVES[p2].name}:</b> ${PASSIVES[p2].text}`).join(" ")) : cartas.some(descobertaPresa) ? t("Cumpra a condição da carta trancada, e ela passa a poder sair nas suas próximas recompensas.") : t("Toque em uma carta para ver de perto.");
+      abre2(t("Compêndio"), "", `<div class="livro">${partes}<div>${abas.map(([k, n]) => bt("laba", k, n, k === livro.aba)).join("")}</div>${G.length > 1 ? `<div>${G.map(([n], i) => bt("lsub", i, n, i === livro.sub)).join("")}</div>` : ""}${mau ? `<div>${lista.map((k, i) => bt("lini", i, ENEMIES[k].name, i === livro.ini)).join("")}</div>` : ""}</div><p class="${mau ? "miudo" : ""}">${sub}</p><div class="grade livreto">${cartas.map((c) => CARDS[c].descoberta ? celaDescoberta(c, mini(c, s)) : mini(c, s, "", mau ? E.deck[c] : 0)).join("")}</div>`);
     },
     lparte(v2) {
       livro.parte = v2;
@@ -12116,16 +15580,16 @@ ${novo ? `<div class="chao" style="left:120px;top:950px;width:700px;height:90px"
   });
   dicaObj($2("#poder"), () => {
     const p2 = poderDe(b.cls, b.poder), s = V.sides.player.power;
-    return [p2.name, `${p2.text}${explica(p2.text)} ${s.progress < p2.req ? `Faltam: ${s.progress} de ${p2.req} ${p2.reqText}.` : s.cooldown ? `Volta em ${s.cooldown} ${s.cooldown > 1 ? "turnos" : "turno"}.` : "Pronto para usar."}`, 490, 560];
+    return [p2.name, p2.text + explica(p2.text) + " " + (s.progress < p2.req ? t("Faltam: {0} de {1} {2}.", s.progress, p2.req, p2.reqText) : s.cooldown ? t("Volta em {0} {0|turno|turnos}.", s.cooldown) : t("Pronto para usar.")), 490, 560];
   });
   dicaObj($2("#deck"), () => {
     const p2 = V.sides.player;
-    return ["Seu baralho", `${p2.deck.length} cartas restantes.${p2.fatigue ? ` Quebra-Galho ${p2.fatigue} de ${FATIGUE_LIMIT}.` : ""}`, 1440, 800];
+    return [t("Seu baralho"), t("{0} {0|carta restante|cartas restantes}.", p2.deck.length) + (p2.fatigue ? " " + t("Quebra-Galho {0} de {1}", p2.fatigue, FATIGUE_LIMIT) + "." : ""), 1440, 800];
   });
-  dicaObj($2("#descarte"), () => ["Descarte", `${V.sides.player.discard.length} cartas.`, 1560, 800]);
+  dicaObj($2("#descarte"), () => [t("Descarte"), t("{0} {0|carta|cartas}.", V.sides.player.discard.length), 1560, 800]);
   dicaObj($2("#rivaldeck"), () => {
     const e2 = V.sides.enemy;
-    return ["Baralho do chefe", `${e2.deck.length} cartas no baralho e ${e2.hand.length} na mão.${e2.fatigue ? ` Quebra-Galho ${e2.fatigue} de ${FATIGUE_LIMIT}.` : ""}`, 470, 110];
+    return [t("Baralho do chefe"), t("{0} {0|carta|cartas} no baralho e {1} na mão.", e2.deck.length, e2.hand.length) + (e2.fatigue ? " " + t("Quebra-Galho {0} de {1}", e2.fatigue, FATIGUE_LIMIT) + "." : ""), 470, 110];
   });
   ligaPalavras($2("#tip"), perto, () => !sel);
   for (const ev of ["pointerover", "focusin"]) $2("#tela").addEventListener(ev, (e2) => {
@@ -12142,7 +15606,7 @@ ${novo ? `<div class="chao" style="left:120px;top:950px;width:700px;height:90px"
   for (const ev of ["pointerout", "focusout"]) $2("#tela").addEventListener(ev, (e2) => {
     if (e2.target.closest("[data-ps]")) $2("#tip").style.opacity = 0;
   });
-  dicaObj($2("#fumaca"), () => ["Fumaça", PALAVRAS.Fumaça.texto, 40, 560]);
+  dicaObj($2("#fumaca"), () => [nomePalavra("Fumaça"), PALAVRAS.Fumaça.texto, 40, 560]);
   for (const [q, f] of [["#arma", () => V.sides.player.weapon], ["#rarma", () => V.sides.enemy.weapon], ["#campo-eu", () => V.sides.player.field], ["#campo-ri", () => V.sides.enemy.field]]) {
     const E = $2(q);
     E.addEventListener("pointerenter", () => {
@@ -12207,8 +15671,11 @@ ${novo ? `<div class="chao" style="left:120px;top:950px;width:700px;height:90px"
     }
   }
   mostraSom();
+  document.documentElement.lang = local;
+  for (const e2 of document.querySelectorAll("#stage [aria-label],#stage [title]")) for (const k of ["aria-label", "title"]) if (e2.hasAttribute(k)) e2.setAttribute(k, t(e2.getAttribute(k)));
+  $2("#historico header b").textContent = t("Histórico");
   function ajustes() {
-    abre2("Ajustes", "Valem para todas as runs.", telaAjustes());
+    abre2(t("Ajustes"), t("Valem para todas as runs."), telaAjustes());
   }
   $2("#ajustes").onclick = () => {
     if (!indo) {
@@ -12226,7 +15693,7 @@ ${novo ? `<div class="chao" style="left:120px;top:950px;width:700px;height:90px"
     if (indo) return;
     if (!T_.hidden) return ACT.sair();
     if (sel) cancela();
-    abre2("Sair da luta?", run.debug ? "É uma luta de teste. Nada se perde." : "Sua luta fica salva. Ao continuar, ela volta deste ponto.", '<button class="btn" data-a="larga" style="position:static;margin:34px 24px 0 0">Sair para o menu</button>', "Continuar lutando");
+    abre2(t("Sair da luta?"), run.debug ? "É uma luta de teste. Nada se perde." : t("Sua luta fica salva. Ao continuar, ela volta deste ponto."), `<button class="btn" data-a="larga" style="position:static;margin:34px 24px 0 0">${t("Sair para o menu")}</button>`, t("Continuar lutando"));
   };
   addEventListener("click", (e2) => {
     if (e2.target.closest(".btn,.nicho,.rel,#troca .mc")) som("caneta");

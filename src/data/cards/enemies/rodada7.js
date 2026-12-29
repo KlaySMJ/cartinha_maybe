@@ -1,3 +1,4 @@
+import { t } from '../../../idiomas/index.js';
 import { campo, criatura, magia } from '../helpers.js';
 
 export const rodada7 = {
@@ -24,7 +25,7 @@ export const rodada7 = {
   coruja: criatura('Coruja Vira-Casaca', '🦉', 3, 2, 3, { kw: ['Esquivo'], text: 'Ao entrar: compre 1 carta.', fine: 'Vira a cabeça e, junto, a opinião.', onEnter: g => g.draw(1) }),
   caldeirao: criatura('Caldeirão Andante', '🫕', 4, 3, 4, { text: 'Ao entrar: gere na sua mão uma criatura aleatória do jogo inteiro.', onEnter: g => g.giveCreature(), fine: 'Sopa ou veneno? Decide no caminho.' }),
   golem_rascunho: criatura('Golem de Rascunho', '📝', 5, 4, 5, { text: 'Ao entrar: gere 2 magias aleatórias na sua mão.', onEnter: g => { g.giveFeitico(); g.giveFeitico(); }, fine: 'Versão final_2_agora_vai.' }),
-  mago_relogio: criatura('Mago do Relógio', '⏱️', 2, 1, 1, { text: 'Ao entrar: jogue uma moeda. Cara: destrua uma criatura inimiga aleatória. Coroa: destrua esta.', fine: 'Tem hora marcada. Só não sabe com quem.', onEnter: g => { if (g.chance()) { g.announce('Cara!'); g.destroy(g.randomFoeCreature()); } else { g.announce('Coroa!'); g.destroy(g.self); } } }),
+  mago_relogio: criatura('Mago do Relógio', '⏱️', 2, 1, 1, { text: 'Ao entrar: jogue uma moeda. Cara: destrua uma criatura inimiga aleatória. Coroa: destrua esta.', fine: 'Tem hora marcada. Só não sabe com quem.', onEnter: g => { if (g.chance()) { g.announce(t('Cara!')); g.destroy(g.randomFoeCreature()); } else { g.announce(t('Coroa!')); g.destroy(g.self); } } }),
   melhor_maga: magia('A Melhor Maga de Todas', '🏆', 2, 'Lance uma magia aleatória.', { fine: 'Segundo pesquisa feita por ela, com ela.', ai: 'sempre', play: g => g.castRandom() }),
   isekai_magia: magia('ISEKAI', '🚚', 2, 'Invoque um Herói Atropelado 3/3.', { fine: 'Um caminhão, um clarão e nenhum seguro.', ai: 'invocar', needsSpace: true, play: g => g.summon('isekai') }),
   escola_magia: magia('Escola de Magia', '🏰', 4, 'Lance 3 magias aleatórias.', { fine: 'Três aulas. Nenhuma presença.', ai: 'sempre', play: g => { for (let i = 0; i < 3; i++) g.castRandom(); } }),

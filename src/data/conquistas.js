@@ -3,7 +3,9 @@
 //   quando: 'luta' vale a qualquer momento da luta; 'venceu', só ao vencer uma luta; 'run', só ao vencer a run; 'ficha', depende do que está salvo.
 // valor(f) e meta: as que contam de pouco em pouco; a tela mostra a barra e ok é dispensado.
 // grupo e grau: conquista progressiva, com vários patamares. A tela junta o grupo num cartão só; premio é opcional e vem no último grau.
+// Os textos são traduzidos em src/idiomas/aplica.js, menos nome e req das progressivas, que são montados aqui.
 // secreta: aparece como "???" até ser feita.
+import { local, t } from '../idiomas/index.js';
 import { CARDS } from './cards/index.js';
 import { CLASSES } from './classes/index.js';
 import { ENEMIES } from './enemies/index.js';
@@ -24,7 +26,8 @@ export const TIPOS = { titulo: 'Título', verso: 'Verso', moldura: 'Moldura', si
 
 // Conquista progressiva: um objeto por patamar. req usa # no lugar da meta.
 const ROMANO = ['I', 'II', 'III', 'IV'];
-const graus = (cat, grupo, nome, req, valor, metas, textos, premio) => Object.fromEntries(metas.map((meta, i) => [`${grupo}${i + 1}`, { cat, grupo, grau: i + 1, de: metas.length, nome: `${nome} ${ROMANO[i]}`, texto: textos[i], req: (Array.isArray(req) ? req[i] : req).replace('#', meta.toLocaleString('pt-BR')), quando: 'ficha', meta, valor, premio: i === metas.length - 1 ? premio : undefined }]));
+export const PROGRESSIVAS = []; // nomes e pedidos como foram escritos, para conferir as traduções
+const graus = (cat, grupo, nome, req, valor, metas, textos, premio) => PROGRESSIVAS.push(nome, ...[req].flat()) && Object.fromEntries(metas.map((meta, i) => [`${grupo}${i + 1}`, { cat, grupo, grau: i + 1, de: metas.length, nome: `${t(nome)} ${ROMANO[i]}`, texto: textos[i], req: t(Array.isArray(req) ? req[i] : req).replace('#', meta.toLocaleString(local)), quando: 'ficha', meta, valor, premio: i === metas.length - 1 ? premio : undefined }]));
 const rec = k => f => f.rec[k] || 0, soma = k => f => f.soma[k] || 0;
 
 export const CONQUISTAS = {

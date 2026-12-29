@@ -1,4 +1,5 @@
 // Criação do estado da luta. É só dados: dá para clonar, salvar e simular.
+import { t } from '../../idiomas/index.js';
 import { CARDS } from '../../data/cards/index.js';
 import { CLASSES } from '../../data/classes/index.js';
 import { ENEMIES } from '../../data/enemies/index.js';
@@ -36,7 +37,7 @@ export function createBattle({ deck, enemyId, passives = [], cls = 'cacador', se
   const b = { rng: seed | 0, nextUid: 1, entered: 0, phase: 'mulligan', active: 'player', winner: null, endReason: '', enemyId, cls, novas, descobertas, poder, escolha: null, regras: caracteristicas, record, events: [], sides: {} };
   const e = ENEMIES[enemyId], regra = k => caracteristicas.includes(k); // Características da Guilda, em data/contratos.js
   const enemyDeck = Object.entries(e.deck).flatMap(([id, n]) => Array(n).fill(id));
-  b.sides.player = makeSide(b, 'player', 'Você', playerHp(e.round) + bonusHp - (regra('fragil') ? 2 : 0), deck, [CLASSES[cls].passive, ...passives]);
+  b.sides.player = makeSide(b, 'player', t('Você'), playerHp(e.round) + bonusHp - (regra('fragil') ? 2 : 0), deck, [CLASSES[cls].passive, ...passives]);
   if (regra('mao') && [4, 8].includes(e.round)) { const p = b.sides.player; p.deck.push(p.hand.pop()); }
   b.sides.enemy = makeSide(b, 'enemy', e.name, vidaDoChefe(enemyId, caracteristicas), enemyDeck, e.passives || (e.passive ? [e.passive] : []));
   b.sides.enemy.maxMana = ENEMY_EXTRA_MANA;
@@ -52,7 +53,7 @@ export function newCreature(card, owner) {
 }
 
 export function mulligan(b, uids) {
-  if (b.phase !== 'mulligan') throw new Error('A troca inicial já aconteceu.');
+  if (b.phase !== 'mulligan') throw new Error(t('A troca inicial já aconteceu.'));
   const p = b.sides.player;
   const out = p.hand.filter(c => uids.includes(c.uid));
   p.hand = p.hand.filter(c => !uids.includes(c.uid));

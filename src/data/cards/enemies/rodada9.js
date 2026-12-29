@@ -1,3 +1,4 @@
+import { t } from '../../../idiomas/index.js';
 import { campo, criatura, equipamento, magia } from '../helpers.js';
 
 const uids = l => l.filter(c => c.hp > 0).map(c => c.uid);
@@ -29,7 +30,7 @@ export const rodada9 = {
   papagaio: criatura('Papagaio Resumidor', '🦜', 2, 2, 2, { kw: ['Esquivo'], fine: 'Repete só o final. Ela acha suficiente.' }),
   corta_essa: magia('Corta Essa', '✂️', 2, 'Cale uma criatura inimiga e cause 2 de dano a ela.', { target: ['inimiga'], ai: 'calar', dmg: 2, fine: 'Ia dizer algo importante. Nunca saberemos.', play: g => { g.mute(g.targets[0]); g.damage(g.targets[0], 2); } }),
   contexto: equipamento('Contexto Demais', '📚', 2, 'Maldição: -2 de ataque.', { target: ['inimiga'], atk: -2, ai: 'maldicao', fine: 'Tudo começou há mil anos, quando...' }),
-  missao_sec: criatura('Missão Secundária', '❗', 3, 2, 3, { text: 'Depois de 2 turnos em campo, vira a Missão Principal 6/6.', onTurnStart: g => { const c = g.me(); c.wait = (c.wait || 0) + 1; if (c.wait < 2) g.show('buff', { target: g.self, text2: 'Falta 1 turno' }); else g.transform(g.self, 'missao_prin'); }, fine: 'Era só achar uma galinha. Agora envolve um deus antigo.' }),
+  missao_sec: criatura('Missão Secundária', '❗', 3, 2, 3, { text: 'Depois de 2 turnos em campo, vira a Missão Principal 6/6.', onTurnStart: g => { const c = g.me(); c.wait = (c.wait || 0) + 1; if (c.wait < 2) g.show('buff', { target: g.self, text2: t('Falta 1 turno') }); else g.transform(g.self, 'missao_prin'); }, fine: 'Era só achar uma galinha. Agora envolve um deus antigo.' }),
   missao_prin: criatura('Missão Principal', '👑', 0, 6, 6, { token: true, fine: 'A galinha era o deus antigo.' }),
   pula_parte: magia('Pula Essa Parte', '⏭️', 3, 'Cause 4 de dano à criatura inimiga que entrou por último.', { ai: 'ultima', dmg: 4, needsFoeCreature: true, fine: 'Era a melhor parte.', play: g => { const c = g.theirs().sort((x, y) => (y.order || 0) - (x.order || 0))[0]; if (c) g.damage(c.uid, 4); } }),
   final_visto: magia('Já Vi Esse Final', '🍿', 3, 'Compre 2 cartas.', { ai: 'comprar', fine: 'Errou o final. Não ficou para saber.', play: g => g.draw(2) }),

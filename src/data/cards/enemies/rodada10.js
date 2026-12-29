@@ -1,3 +1,4 @@
+import { t } from '../../../idiomas/index.js';
 import { arma, criatura, magia } from '../helpers.js';
 
 // Rodolf. A pedido de K, nada aqui é piada: nem os nomes, nem as frases.
@@ -24,8 +25,8 @@ return {
   arsenal: magia('Arsenal Real', '🏰', 2, 'Coloque na sua mão uma arma do seu baralho.', { ai: 'buscar_arma', play: g => g.fetchType('arma'), fine: 'As portas só abrem para o rei.' }),
   conselho: magia('Conselho de Guerra', '🗺️', 3, 'Compre 2 cartas.', { ai: 'comprar', play: g => g.draw(2), fine: 'Decidiram o seu destino antes de você chegar.' }),
   reliquia: magia('Relíquia Dourada', '🏅', 3, 'Sorteie: Força, seus orcs em campo recebem +1 de ataque; Sabedoria, compre 2 cartas; Coragem, restaure 4 de vida.', { ai: 'sempre', fine: 'Eram três partes. Ele ficou com todas.', play: g => {
-    const l = orcs(g), op = [['Sabedoria', () => g.draw(2)], ['Coragem', () => g.heal(4)]];
-    if (l.length) op.push(['Força', () => { for (const c of l) g.buff(c.uid, 1, 0); }]);
+    const l = orcs(g), op = [[t('Sabedoria'), () => g.draw(2)], [t('Coragem'), () => g.heal(4)]];
+    if (l.length) op.push([t('Força'), () => { for (const c of l) g.buff(c.uid, 1, 0); }]);
     const [nome, faz] = g.oneOf(op); g.announce(nome); faz();
   } }),
   convocar: magia('Convocar a Horda', '📯', 3, 'Invoque dois Recrutas Orcs 1/1.', { ai: 'invocar', needsSpace: true, play: g => { g.summon('recruta_orc'); g.summon('recruta_orc'); }, fine: 'Uma nota só. O vale inteiro respondeu.' }),

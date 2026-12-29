@@ -1,5 +1,6 @@
 // Palavras-chave na tela: marca nos textos, dica ao passar o mouse ou tocar, desenho e lista do Compêndio.
-import { PALAVRAS, palavrasDe, trocaPalavras } from '../data/keywords.js';
+import { t } from '../idiomas/index.js';
+import { nomePalavra, PALAVRAS, palavrasDe, trocaPalavras } from '../data/keywords.js';
 
 const DES = {
   Investida: '<path d="M6 12h20M4 20h16M6 28h20"/><path class="c" d="M24 6l12 14-12 14z"/>',
@@ -20,16 +21,16 @@ const DES = {
 };
 export const icone = k => `<svg class="pcic" viewBox="0 0 40 40" aria-hidden="true">${DES[k]}</svg>`;
 // Texto de carta ou passiva com cada termo marcado.
-export const marca = t => trocaPalavras(t, (m, k) => `<dfn class="${PALAVRAS[k].cond ? "pcond" : "pc"}" data-pc="${k}">${m}</dfn>`);
+export const marca = x => trocaPalavras(x, (m, k) => `<dfn class="${PALAVRAS[k].cond ? "pcond" : "pc"}" data-pc="${k}">${m}</dfn>`);
 // Explicação curta de todos os termos de um texto, para as dicas que já são uma caixa.
-export const explica = t => palavrasDe(t).filter(k => !PALAVRAS[k].cond).map(k => `<small class="expl"><b>${k}:</b> ${PALAVRAS[k].texto}</small>`).join('');
-export const glossario = () => { const l = c => Object.keys(PALAVRAS).filter(k => !!PALAVRAS[k].cond === c).map(k => `<div>${icone(k)}<p><b>${k}</b>${PALAVRAS[k].texto}</p></div>`).join(''); return `<div class="gloss">${l(false)}</div><h3>Quando o efeito acontece</h3><div class="gloss">${l(true)}</div>`; };
+export const explica = x => palavrasDe(x).filter(k => !PALAVRAS[k].cond).map(k => `<small class="expl"><b>${nomePalavra(k)}:</b> ${PALAVRAS[k].texto}</small>`).join('');
+export const glossario = () => { const l = c => Object.keys(PALAVRAS).filter(k => !!PALAVRAS[k].cond === c).map(k => `<div>${icone(k)}<p><b>${nomePalavra(k)}</b>${PALAVRAS[k].texto}</p></div>`).join(''); return `<div class="gloss">${l(false)}</div><h3>${t('Quando o efeito acontece')}</h3><div class="gloss">${l(true)}</div>`; };
 
 // Dica do termo. posicao(el) devolve { x, y, baixo } na medida do palco. livre() diz se a dica pode aparecer agora.
 export function ligaPalavras(tip, posicao, livre) {
   let atual = null;
   const some = () => { if (atual) { atual = null; tip.style.opacity = 0; tip.classList.remove('dapc'); } };
-  const mostra = el => { if (!livre()) return; atual = el; const k = el.dataset.pc; tip.innerHTML = `<b>${icone(k)}${k}</b>${PALAVRAS[k].texto}`; tip.classList.add('dapc'); const { x, y } = posicao(el, tip); tip.style.left = x + 'px'; tip.style.top = y + 'px'; tip.style.opacity = 1; };
+  const mostra = el => { if (!livre()) return; atual = el; const k = el.dataset.pc; tip.innerHTML = `<b>${icone(k)}${nomePalavra(k)}</b>${PALAVRAS[k].texto}`; tip.classList.add('dapc'); const { x, y } = posicao(el, tip); tip.style.left = x + 'px'; tip.style.top = y + 'px'; tip.style.opacity = 1; };
   const termo = e => e.target.closest?.('#insp') ? null : e.target.closest?.('[data-pc]');
   addEventListener('pointerover', e => { if (e.pointerType === 'touch') return; const el = termo(e); if (el !== atual) { some(); if (el) mostra(el); } });
   // No toque, o termo mostra a dica e não aciona o botão em que está. Nas cartas que só abrem a inspeção, o toque segue: ela já explica tudo. Na mão, o toque é da carta.

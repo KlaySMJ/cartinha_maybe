@@ -1,4 +1,5 @@
 // Mortes, efeitos de "Ao morrer" e fim da luta.
+import { t } from '../../idiomas/index.js';
 import { PASSIVES } from '../../data/passives/index.js';
 import { ativa, ctx, draw, heal, removeEquip, sweepBoards, syncHorda } from './effects.js';
 import { emit } from './events.js';
@@ -15,7 +16,7 @@ export function resolveDeaths(b) {
     if (b.winner) break;
     const dead = [b.active, other(b.active)].flatMap(s => b.sides[s].board.filter(c => c.hp <= 0 || c.doomed));
     if (!dead.length) break;
-    emit(b, 'death', { uids: dead.map(c => c.uid) }, dead.map(c => def(c).name).join(', ') + (dead.length > 1 ? ' morreram.' : ' morreu.'));
+    emit(b, 'death', { uids: dead.map(c => c.uid) }, t(dead.length > 1 ? '{0} morreram.' : '{0} morreu.', dead.map(c => def(c).name).join(', ')));
     for (const s of ['player', 'enemy']) b.sides[s].board = b.sides[s].board.filter(c => !dead.includes(c));
     syncHorda(b);
     const equips = new Map(dead.map(c => [c, c.equips]));
@@ -49,7 +50,7 @@ export function checkEnd(b) {
   const p = b.sides.player, life = p.passives.map(id => PASSIVES[id].secondLife).find(Boolean);
   if (p.hp <= 0 && life && !p.once.secondLife) {
     p.once.secondLife = true; p.hp = life;
-    emit(b, 'banner', { text2: 'Segunda chance!', side: 'player' }, `Você: voltou com ${life} de vida.`); ativa(b, 'player', p.passives.find(id => PASSIVES[id].secondLife));
+    emit(b, 'banner', { text2: t('Segunda chance!'), side: 'player' }, t('Você: voltou com {0} de vida.', life)); ativa(b, 'player', p.passives.find(id => PASSIVES[id].secondLife));
   }
   const kit = p.passives.map(id => PASSIVES[id].rescue).find(Boolean);
   if (kit && p.hp > 0 && p.hp <= kit.ate && !p.once.kit) { p.once.kit = true; heal(b, 'player', kit.cura); ativa(b, 'player', p.passives.find(id => PASSIVES[id].rescue)); }
@@ -70,11 +71,11 @@ function partem(b) {
 function rise(b) {
   const e = b.sides.enemy, vida = e.passives.map(id => PASSIVES[id].rise).find(Boolean);
   if (!vida || e.once.rise) return false;
-  emit(b, 'fall', {}, `${e.name} caiu.`);
+  emit(b, 'fall', {}, t('{0} caiu.', e.name));
   sweepBoards(b); growTusks(b, 'enemy'); e.once.rise = true; e.fase = 2;
   e.hp = e.maxHp = vida; e.heroStone = 0;
   if (b.active === 'player') b.cut = true;
-  emit(b, 'rise', {}, `${e.name} se levantou como um javali, com ${vida} de vida.`);
+  emit(b, 'rise', {}, t('{0} se levantou como um javali, com {1} de vida.', e.name, vida));
   const p = b.sides.player; for (let i = Math.min(2, p.deck.length); i > 0; i--) draw(b, 'player'); // último fôlego: não causa fim de baralho
   return true;
 }

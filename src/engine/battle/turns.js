@@ -1,3 +1,4 @@
+import { t } from '../../idiomas/index.js';
 import { PASSIVES } from '../../data/passives/index.js';
 import { MAX_MANA } from '../../data/config.js';
 import { resolveDeaths } from './deaths.js';
@@ -22,7 +23,7 @@ export function startTurn(b, s) {
   for (const x of ['player', 'enemy']) for (const c of b.sides[x].board) c.used = false;
   weaponTurnStart(side);
   if (side.power?.cooldown > 0) side.power.cooldown--;
-  emit(b, 'turn', { side: s }, s === 'player' ? `Seu turno ${side.turns}` : `Turno de ${side.name}`);
+  emit(b, 'turn', { side: s }, s === 'player' ? t('Seu turno {0}', side.turns) : t('Turno de {0}', side.name));
   if (side.charge) { const n = side.charge; side.charge = 0; side.noFace = true; improveWeapon(b, s, { temp: n }); } // Treino na Cachoeira
   const campo = side.field; // o que a passiva puser em campo agora só começa a contar no próximo turno
   for (const id of side.passives) PASSIVES[id].onTurnStart?.(ctx(b, s));

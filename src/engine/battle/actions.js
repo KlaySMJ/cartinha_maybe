@@ -1,4 +1,5 @@
 // O que um lado pode fazer no seu turno.
+import { t } from '../../idiomas/index.js';
 import { poderDe } from '../../data/classes/index.js';
 import { PASSIVES } from '../../data/passives/index.js';
 import { resolveDeaths } from './deaths.js';
@@ -19,16 +20,16 @@ export function playCard(b, s, uid, { tributes = [], targets = [], slot } = {}) 
   const side = b.sides[s], card = side.hand.find(c => c.uid === uid), d = def(card);
   const isCreature = d.type === 'criatura';
   let menos = 0; // dano a menos da magia, pelo Gato Preto
-  if (new Set(tributes).size !== (d.tribute || 0) || tributes.some(t => !side.board.some(c => c.uid === t))) throw new Error('Tributo inválido.');
+  if (new Set(tributes).size !== (d.tribute || 0) || tributes.some(t => !side.board.some(c => c.uid === t))) throw new Error(t('Tributo inválido.'));
   (d.target || []).forEach((spec, i) => {
     const valid = validTargets(b, s, spec, d);
     if (isCreature && !valid.length) return;
-    if (!valid.includes(targets[i])) throw new Error('Alvo inválido.');
+    if (!valid.includes(targets[i])) throw new Error(t('Alvo inválido.'));
   });
   if (isCreature) {
     const open = openSlots(b, s, tributes);
     slot ??= s === 'player' && tributes.length ? find(b, tributes[0]).slot : autoSlot(b, s, open);
-    if (!open.includes(slot)) throw new Error('Essa coluna está ocupada.');
+    if (!open.includes(slot)) throw new Error(t('Essa coluna está ocupada.'));
   }
 
   side.mana -= getCost(b, s, card);
@@ -44,7 +45,7 @@ export function playCard(b, s, uid, { tributes = [], targets = [], slot } = {}) 
   // Gato que Discorda: a magia é gasta sem fazer efeito.
   if (side.spellNull && (d.type === 'magia' || d.type === 'campo')) {
     side.spellNull--; side.discard.push(card);
-    emit(b, 'banner', { text2: 'Magia anulada!', side: other(s) }, `${d.name} foi anulada.`);
+    emit(b, 'banner', { text2: t('Magia anulada!'), side: other(s) }, t('{0} foi anulada.', d.name));
     return afterCard(b, s);
   }
 
@@ -68,7 +69,7 @@ export function playCard(b, s, uid, { tributes = [], targets = [], slot } = {}) 
     emit(b, 'summon', { uid });
     joined(b, s, c);
     if (card.gift) attach(b, s, c, card.gift);
-    if (c.mute) emit(b, 'mute', { target: uid }, `${d.name} entrou calada.`);
+    if (c.mute) emit(b, 'mute', { target: uid }, t('{0} entrou calada.', d.name));
     def(c).onEnter?.(ctx(b, s, { self: uid, targets }));
     for (const id of b.sides[other(s)].passives) PASSIVES[id].onFoeCreature?.(ctx(b, other(s)), c, side.creaturesPlayed === 1);
     if (find(b, uid)) for (const id of side.passives) PASSIVES[id].onCreatureIn?.(ctx(b, s), c);
@@ -89,7 +90,7 @@ export function playCard(b, s, uid, { tributes = [], targets = [], slot } = {}) 
     if (twice) {
       if (echo) { side.once.echo = true; ativa(b, s, side.passives.find(id => PASSIVES[id].echo)); } else side.copyNext = false;
       resolveDeaths(b);
-      if (!b.winner) { emit(b, 'copy', { side: s, id: card.id, targets }, `${d.name} fez efeito de novo.`); d.play(ctx(b, s, { targets, spell: true, menos, card: uid })); }
+      if (!b.winner) { emit(b, 'copy', { side: s, id: card.id, targets }, t('{0} fez efeito de novo.', d.name)); d.play(ctx(b, s, { targets, spell: true, menos, card: uid })); }
     }
     side.discard.push(card);
   }
@@ -104,7 +105,7 @@ function afterCard(b, s) {
   resolveDeaths(b);
   if (b.cut) return cutTurn(b);
   if (b.winner || !limite || n < limite || b.active !== s) return;
-  emit(b, 'skip', {}, `${foe.name} pulou o resto do turno.`);
+  emit(b, 'skip', {}, t('{0} pulou o resto do turno.', foe.name));
   endTurn(b);
 }
 
@@ -124,8 +125,8 @@ function afterSpell(b, s, uid, spell) {
 
 export function attack(b, uid, target) {
   const c = find(b, uid);
-  if (!c || !canAttack(b, c)) throw new Error('Esta criatura não pode atacar agora.');
-  if (!attackTargets(b, c).includes(target)) throw new Error('Alvo inválido.');
+  if (!c || !canAttack(b, c)) throw new Error(t('Esta criatura não pode atacar agora.'));
+  if (!attackTargets(b, c).includes(target)) throw new Error(t('Alvo inválido.'));
   c.attacks--;
   const side = b.sides[c.owner], resort = side.field && def(side.field).resort && !c.home;
   if (resort) side.reserved = c.slot; // ninguém ocupa a coluna de quem vai voltar
@@ -148,7 +149,7 @@ export function attack(b, uid, target) {
 // Um golpe de criatura, do anúncio às mortes.
 function strike(b, c, target) {
   const uid = c.uid, a = getAtk(b, c), foe = other(c.owner);
-  emit(b, 'attack', { uid, target }, `${def(c).name} atacou ${typeof target === 'string' ? (foe === 'player' ? 'você' : b.sides[foe].name) : def(find(b, target)).name}.`);
+  emit(b, 'attack', { uid, target }, target === 'hero:player' ? t('{0} atacou você.', def(c).name) : t('{0} atacou {1}.', def(c).name, typeof target === 'string' ? b.sides[foe].name : def(find(b, target)).name));
   const feriu = n => { heroHit(b, c.owner, n); if (n > 0) def(c).onHeroHit?.(ctx(b, c.owner, { self: uid })); };
   if (typeof target === 'string') feriu(damageHero(b, foe, a - guard(b, foe)));
   else {
@@ -175,7 +176,7 @@ export function usePower(b) {
   if (why) throw new Error(why);
   const pw = poderDe(b.cls, b.poder);
   b.sides.player.power.cooldown = pw.cooldown;
-  emit(b, 'power', { side: 'player' }, `Você: ${pw.name}.`);
+  emit(b, 'power', { side: 'player' }, t('Você: {0}.', pw.name));
   pw.use(ctx(b, 'player'));
   resolveDeaths(b);
   cutTurn(b);
@@ -184,12 +185,12 @@ export function usePower(b) {
 // Entrevista em Grupo: leva uma das criaturas vistas (uid) ou nenhuma (null). O resto vai para o fundo do baralho.
 export function choose(b, uid = null) {
   const e = b.escolha, side = b.sides[b.active];
-  if (!e) throw new Error('Não há nada para escolher.');
+  if (!e) throw new Error(t('Não há nada para escolher.'));
   const card = uid === null ? null : e.cartas.find(c => c.uid === uid);
-  if (uid !== null && (!card || def(card).type !== 'criatura')) throw new Error('Escolha uma criatura.');
+  if (uid !== null && (!card || def(card).type !== 'criatura')) throw new Error(t('Escolha uma criatura.'));
   b.escolha = null;
   side.deck.push(...e.cartas.filter(c => c !== card));
-  if (card) { side.hand.push(card); emit(b, 'draw', { side: b.active, uid: card.uid, de: 'escolha' }, `${def(card).name} foi contratado.`); }
+  if (card) { side.hand.push(card); emit(b, 'draw', { side: b.active, uid: card.uid, de: 'escolha' }, t('{0} foi contratado.', def(card).name)); }
 }
 
 // Executa uma ação descrita como dados (usado pelo inimigo, pelo simulador e pelos testes).

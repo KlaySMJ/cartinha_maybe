@@ -17,6 +17,7 @@ import { createBattle } from '../src/engine/battle/index.js';
 import { ctx } from '../src/engine/battle/effects.js';
 import { drawn } from '../src/ui/art/index.js';
 import { VOZES } from '../src/ui/invocacoes.js';
+import { chaves, validaTraducoes } from './traducoes.mjs';
 
 const RAIZ = fileURLToPath(new URL('..', import.meta.url)), SRC = join(RAIZ, 'src'), SONS = join(SRC, 'ui/sons');
 const TIPOS_DE_CARTA = ['criatura', 'magia', 'equipamento', 'campo', 'arma'];
@@ -133,6 +134,7 @@ export async function valida() {
   // cartas que ninguém alcança: fora de baralho, pacote, especial e efeito
   const texto = [...fontes].filter(([f]) => f.includes(join('src', 'engine')) || f.includes(join('data', 'cards')) || f.includes(join('data', 'passives'))).map(([, t]) => t).join('\n');
   for (const [id, d] of Object.entries(CARDS)) if (!citadas.has(id) && !d.arch && !d.special && !texto.includes(`'${id}'`)) err(`Carta "${id}"`, 'inacessível: não está em baralho, pacote, oferta especial nem em outro efeito');
+  erros.push(...validaTraducoes(chaves(join(SRC, '..'))));
   return erros;
 }
 

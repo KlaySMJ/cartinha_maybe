@@ -1,3 +1,4 @@
+import { t } from '../../idiomas/index.js';
 import { CARDS } from '../cards/index.js';
 // Silverpawn: depois de chegar à metade da vida, a pata bate em todo turno, mesmo que ele se cure.
 const furioso = side => side.encore || side.hp <= side.maxHp / 2;
@@ -7,12 +8,12 @@ const ITENS = ['bomba', 'gancho', 'espada'];
 
 export const inimigos = {
   ninhada_furia: { name: 'Ninhada em Fúria', icon: '👑', text: 'Uma vez por luta, quando o sexto rato dele morre, ele recebe na mão a Ratazana Real, uma criatura 10/10.', conta: side => `${Math.min(6, side.fallen.rato || 0)}/6`,
-    onDeath: (g, c) => { if (g.def(c).tribe === 'rato' && g.side.fallen.rato === 6) { g.announce('A Ratazana Real vem aí!'); g.give('ratazana_real'); } } },
+    onDeath: (g, c) => { if (g.def(c).tribe === 'rato' && g.side.fallen.rato === 6) { g.announce(t('A Ratazana Real vem aí!')); g.give('ratazana_real'); } } },
   sozinho: { name: 'Sozinho Me Deito, Sem Chifres Me Levanto', icon: '🐺', text: 'No início do turno dele, se ele tiver só uma criatura em campo, ela recebe +1 de vida.', onTurnStart: g => { const l = g.mine(); if (l.length === 1) g.buff(l[0].uid, 0, 1); } },
   divisao: { name: 'Divisão Celular', icon: '🫧', text: 'A cada 3 criaturas dele que morrem, ele invoca uma Gosmícula 0/1.', conta: side => `${side.tally % 3}/3`, onDeath: (g, c) => { if (!CARDS[c.id].semDivisao && ++g.side.tally % 3 === 0) g.summon('gosmicula'); } },
   quintaserie: { name: 'Quinta Série', icon: '👺', text: 'A cada 5 goblins que entram do lado dele, todos os goblins dele em campo recebem +1/+1.', conta: side => `${side.tally % 5}/5`, onJoin: (g, c) => {
     if (g.def(c).tribe !== 'goblin' || ++g.side.tally % 5) return;
-    g.announce('Quinta Série!'); for (const x of g.mine()) if (g.def(x).tribe === 'goblin') g.buff(x.uid, 1, 1);
+    g.announce(t('Quinta Série!')); for (const x of g.mine()) if (g.def(x).tribe === 'goblin') g.buff(x.uid, 1, 1);
   } },
   ossoduro: { name: 'Osso Duro de Roer', icon: '☠️', text: 'A cada 3 turnos dele, recebe um Cavaleiro Ossudo na mão.', conta: side => `${side.turns % 3}/3`, onTurnStart: g => { if (g.side.turns % 3 === 0) g.give('ossudo'); } },
   oportunista: { name: 'Fungo Oportunista', icon: '🦠', text: 'Quando uma criatura sua perde ataque por uma maldição dele, ele compra 1 carta.', onWeaken: g => { if (g.side.deck.length) g.draw(1); } },
@@ -22,7 +23,7 @@ export const inimigos = {
   mimico: { name: 'Imitação', icon: '🧰', text: 'A primeira criatura que você joga em cada turno ganha uma cópia 1/1 do lado dele.', onFoeCreature: (g, c, first) => { if (first) g.copy(c); } },
   disco: { name: 'Abdução', icon: '🛸', text: 'A cada 3 turnos dele, sua criatura com mais ataque volta para a sua mão.', onTurnStart: g => {
     const alvo = g.theirs().sort((x, y) => g.atk(y) - g.atk(x) || y.hp - x.hp)[0];
-    if (g.side.turns % 3 === 0 && alvo) { g.announce('Abdução!'); g.bounce(alvo.uid); }
+    if (g.side.turns % 3 === 0 && alvo) { g.announce(t('Abdução!')); g.bounce(alvo.uid); }
   } },
   vampiro: { name: 'Bronzeado de Sangue', icon: '🧛', text: 'Quando uma criatura dele causa dano a você, ele restaura a mesma quantidade de vida.', onHeroHit: (g, n) => g.heal(n) },
   silverpawn: { name: 'Pata de Metal', icon: '🦾', text: 'A cada 2 turnos dele, no fim do turno, causa 1 de dano à sua criatura com mais vida, ou a você se a sua mesa estiver vazia. Depois de chegar à metade da vida, bate em todo turno. Bis: uma vez por luta, com metade da vida ou menos, ele chama dois Fãs Invasores 2/2.',
@@ -55,7 +56,7 @@ export const inimigos = {
   atira: { name: 'Atira Primeiro', icon: '🏹', text: 'A partir do segundo turno dela, dispara 2 flechas de 1 de dano por turno em alvos aleatórios entre você e suas criaturas.', onTurnStart: g => { if (g.side.turns > 1) g.volley(); },
     // a rajada: também é ativada pelo Urso Cheio de Flechas; com os Óculos de Grau, vira uma flecha só, de 3 de dano mais 1 por flecha extra
     volley: g => { const mira = g.side.field && g.def(g.side.field).aim, n = (mira ? 3 : 2) + g.mine().reduce((t, c) => t + (g.def(c).arrows || 0), 0); if (mira) g.shoot(1, n, { passiva: true }); else g.shoot(n, 1, { passiva: true }); } },
-  acertei: { name: 'Acertei?', icon: '🎯', text: 'Na primeira vez em cada turno que uma flecha mata uma criatura, dispara outra de 3 de dano em um alvo aleatório.', onArrowKill: g => { if (g.side.turn.acertei) return; g.side.turn.acertei = true; g.announce('Acertei?'); g.shoot(1, 3, { passiva: true }); } },
+  acertei: { name: 'Acertei?', icon: '🎯', text: 'Na primeira vez em cada turno que uma flecha mata uma criatura, dispara outra de 3 de dano em um alvo aleatório.', onArrowKill: g => { if (g.side.turn.acertei) return; g.side.turn.acertei = true; g.announce(t('Acertei?')); g.shoot(1, 3, { passiva: true }); } },
   // Rodada 8
   // Lince: o baú abre nos turnos pares dele, primeiro a espada, depois um item sorteado. side.item guarda o próximo, para o ícone mostrar.
   bau: { name: 'Achou um Item!', icon: '🎁', text: 'A cada 2 turnos dele, abre um baú e usa o item na hora. O primeiro é sempre a espada; depois, sorteia. Espada de Madeira: arma 3/2 ou, se ele já tiver uma arma, +2 de durabilidade nela. Bomba: 3 de dano à sua criatura mais forte. Gancho: sua criatura mais fraca volta para a mão. O ícone mostra o próximo.',

@@ -1,3 +1,4 @@
+import { t } from '../../idiomas/index.js';
 export const cacador = {
   name: 'Caçador', icon: '🎯', pitch: 'Contrata barato, demite rápido e sempre tem outro na fila.',
   deck: ['estagiario', 'estagiario', 'cavaleiro', 'cavaleiro', 'entregadora', 'entregadora', 'capanga', 'orc', 'rescisao', 'adicional'],
@@ -9,7 +10,7 @@ export const cacador = {
   power: {
     name: 'Hora Extra', icon: '📣', text: 'Suas criaturas em campo recebem +1/+1.',
     req: 5, reqEvent: 'criatura', reqText: 'criaturas suas que entraram em campo', cooldown: 3,
-    whyNot: g => (g.mine().length ? '' : 'Precisa de uma criatura sua em campo.'),
+    whyNot: g => (g.mine().length ? '' : t('Precisa de uma criatura sua em campo.')),
     use: g => g.mine().forEach(c => g.buff(c.uid, 1, 1)),
   },
   // Poderes alternativos: o jogador escolhe um antes da run. cond: como liberar (o mesmo formato de cards/descobertas.js)
@@ -17,14 +18,14 @@ export const cacador = {
     entrevista: {
       name: 'Entrevista em Grupo', icon: '🪑', text: 'Veja as 3 cartas do topo do seu baralho e leve uma criatura para a mão. As outras vão para o fundo.',
       req: 4, reqEvent: 'criatura', reqText: 'criaturas suas que entraram em campo', cooldown: 2,
-      whyNot: g => (g.side.hand.length >= 7 ? 'Sua mão está cheia.' : g.side.deck.length ? '' : 'Seu baralho acabou.'),
+      whyNot: g => (g.side.hand.length >= 7 ? t('Sua mão está cheia.') : g.side.deck.length ? '' : t('Seu baralho acabou.')),
       use: g => g.interview(3),
       cond: { de: 'soma', chave: 'criaturas.cacador', meta: 60, texto: 'Ponha 60 criaturas em campo com o Caçador.' },
     },
     promocao: {
       name: 'Promoção Relâmpago', icon: '⚡', text: 'Sua criatura com mais ataque recebe +4 de ataque e Atropelar neste turno.',
       req: 3, reqEvent: 'criatura', reqText: 'criaturas suas que entraram em campo', cooldown: 2,
-      whyNot: g => (g.mine().length ? '' : 'Precisa de uma criatura sua em campo.'),
+      whyNot: g => (g.mine().length ? '' : t('Precisa de uma criatura sua em campo.')),
       use: g => { const c = g.mine().sort((x, y) => g.canHit(y) - g.canHit(x) || g.atk(y) - g.atk(x))[0]; g.temp(c.uid, 4, 'Atropelar'); },
       cond: { de: 'rec', chave: 'golpe.cacador', meta: 10, texto: 'Cause 10 de dano em um golpe de uma única criatura com o Caçador.' },
     },

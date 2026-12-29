@@ -1,4 +1,5 @@
 // A run: rodadas, etapas e o que é salvo entre sessões.
+import { t } from '../../idiomas/index.js';
 import { CLASSES } from '../../data/classes/index.js';
 import { CARDS } from '../../data/cards/index.js';
 import { ENEMIES } from '../../data/enemies/index.js';
@@ -13,7 +14,7 @@ import { makeShop, SHOP } from './shop.js';
 // poder: poder heroico alternativo. nivel: classe do contrato, de 0 (F) a 10 (SSS). descobertas: cartas de Descoberta que o jogador já liberou e que podem sair nos pacotes, na loja e nos sorteios.
 // dia: data do Serviço do Dia (AAAA-MM-DD), que define as próprias características.
 // Nome do baralho inicial de uma run. 'sorteado' só existe no Serviço do Dia.
-export const nomeDoBaralho = (cls, baralho) => (baralho === 'sorteado' ? 'Baralho Sorteado' : baralho === 'novo' ? CLASSES[cls].novo.name : CLASSES[cls].deckName);
+export const nomeDoBaralho = (cls, baralho) => (baralho === 'sorteado' ? t('Baralho Sorteado') : baralho === 'novo' ? CLASSES[cls].novo.name : CLASSES[cls].deckName);
 export const deckOf = (cls, baralho) => (baralho === 'novo' ? CLASSES[cls].novo.deck : CLASSES[cls].deck);
 export function newRun(seed, cls = 'cacador', { baralho = 'base', novas = baralho === 'novo', poder = null, nivel = 0, caracteristicas = caracteristicasDe(nivel), descobertas = [], dia = null, deck = deckOf(cls, baralho) } = {}) {
   const run = { v: 1, seed, rng: seed | 0, cls, round: 1, stage: 'missao', baralho, novas, poder, nivel, caracteristicas, descobertas: [...descobertas], dia, moedas: 0, extra: 0, deck: [...deck], passives: [], enemies: [], quadro: {}, offer: null, stats: [], folha: {} };
@@ -65,7 +66,7 @@ export function quadroDe(run) {
   const ids = run.quadro[run.round], p = ids.map(id => chance(id, run.cls, run.caracteristicas));
   return ids.map((id, i) => ({ id, ...contrato(run, id, p[i] < p[1 - i] ? QUADRO_BONUS : 0), extra: p[i] < p[1 - i] ? QUADRO_BONUS : 0 }));
 }
-export function chooseMission(run, i) { const q = quadroDe(run)[i]; if (!q) throw new Error('Escolha inválida.'); run.enemies[run.round - 1] = q.id; run.extra = q.extra; run.stage = 'missao'; }
+export function chooseMission(run, i) { const q = quadroDe(run)[i]; if (!q) throw new Error(t('Escolha inválida.')); run.enemies[run.round - 1] = q.id; run.extra = q.extra; run.stage = 'missao'; }
 
 export function winBattle(run, stat) {
   const { nota: n, moedas } = contrato(run);

@@ -1,6 +1,9 @@
 // Catálogo único das palavras-chave: cartas, passivas, inspeção, dicas e Compêndio leem daqui.
 // texto: a explicação. forma: como a palavra aparece nos textos (sem isso, é a própria palavra). cond: é uma condição de ativação, e não uma palavra-chave; no texto, vem com dois-pontos.
+// A chave é o nome interno, sempre em português. Nos outros idiomas, nome, forma e texto vêm do arquivo do idioma.
 // O nome das que são verbo fica no infinitivo; a carta usa a forma dela ("Cale uma criatura"). O desenho de cada uma fica em src/ui/palavras.js.
+import { idioma, TRADUCOES } from '../idiomas/index.js';
+
 export const PALAVRAS = {
   Investida: { texto: 'Pode atacar no turno em que entra.' },
   Esquivo: { texto: 'Pode atacar o herói mesmo com criaturas inimigas em campo.' },
@@ -18,10 +21,14 @@ export const PALAVRAS = {
   'Ao morrer': { cond: true, texto: 'Ativa quando a criatura morre, inclusive por tributo.' },
   'Em campo': { cond: true, texto: 'Vale enquanto a criatura estiver viva na mesa.' },
 };
-const formaDe = k => PALAVRAS[k].forma ?? (PALAVRAS[k].cond ? k + '(?=:)' : k);
 const NOMES = Object.keys(PALAVRAS), LIMITE = ['(?<![\\p{L}])(?:', ')(?![\\p{L}])'];
-const TODAS = new RegExp(LIMITE[0] + NOMES.map(k => `(${formaDe(k)})`).join('|') + LIMITE[1], 'gu');
+// Procura de todos os termos em um idioma. Também serve à conferência das traduções.
+export const buscaPalavras = l => new RegExp(LIMITE[0] + NOMES.map(k => { const P = TRADUCOES[l]?.palavras[k] ?? PALAVRAS[k], n = P.nome ?? k; return `(${P.forma ?? (PALAVRAS[k].cond ? n + '(?=:)' : n)})`; }).join('|') + LIMITE[1], 'gu');
+const TODAS = buscaPalavras(idioma);
+if (TRADUCOES[idioma]) for (const k of NOMES) Object.assign(PALAVRAS[k], TRADUCOES[idioma].palavras[k]);
+// O nome que aparece na tela.
+export const nomePalavra = k => PALAVRAS[k]?.nome ?? k;
 // Troca cada termo do texto pelo que f(trecho, nome) devolver.
-export const trocaPalavras = (t, f) => t.replace(TODAS, (m, ...g) => f(m, NOMES[g.findIndex((x, i) => i < NOMES.length && x !== undefined)]));
+export const trocaPalavras = (t, f, busca = TODAS) => t.replace(busca, (m, ...g) => f(m, NOMES[g.findIndex((x, i) => i < NOMES.length && x !== undefined)]));
 // Termos que aparecem no texto, na ordem do catálogo.
-export const palavrasDe = t => { const s = new Set(); trocaPalavras(t, (m, k) => { s.add(k); return m; }); return NOMES.filter(k => s.has(k)); };
+export const palavrasDe = (t, busca) => { const s = new Set(); trocaPalavras(t, (m, k) => { s.add(k); return m; }, busca); return NOMES.filter(k => s.has(k)); };

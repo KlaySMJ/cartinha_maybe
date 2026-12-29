@@ -3534,6 +3534,19 @@ svg .f {
   text-align: left;
   font: 700 calc(28px*var(--t))/1.1 Gra;
 }
+.linguas {
+  display: grid;
+  grid-template-columns: 430px 1fr 1fr 1fr;
+  align-items: center;
+  gap: 20px;
+  width: 1248px;
+  text-align: left;
+  font: 700 calc(28px*var(--t))/1.1 Gra;
+}
+.linguas .btn {
+  position: static;
+  width: auto;
+}
 .ajuste output {
   font: 800 calc(32px*var(--t))/1 Gra;
   color: var(--manila);

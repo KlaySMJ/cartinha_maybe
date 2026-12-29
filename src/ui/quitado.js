@@ -1,7 +1,8 @@
 // Selo "Quitado" da conclusão da run (e da falsa vitória do Rodolf): a folha do contrato com os dez serviços marcados e a palavra carimbada em tinta por cima.
+import { t } from '../idiomas/index.js';
 const caixas = Array.from({ length: 10 }, (_, i) => `<g transform="translate(${92 + i % 5 * 46} ${112 + (i / 5 | 0) * 46})"><rect width="30" height="30" rx="5" fill="#fffaf0" stroke="#1a1020" stroke-width="5"/><path d="M6 15l8 9 17-24" fill="none" stroke="#2f9e76" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></g>`).join('');
-export const QUITADO = `<div class="quitado" role="img" aria-label="Quitado"><svg viewBox="0 0 400 340">
+export const QUITADO = `<div class="quitado" role="img" aria-label="${t('Quitado')}"><svg viewBox="0 0 400 340">
 <path d="M62 22l262-8 14 292-34 14-30-12-34 15-32-13-34 14-32-13-32 14-34-13z" fill="#f3e3bd" stroke="#1a1020" stroke-width="9" stroke-linejoin="round"/><path d="M324 14l14 292-34 14-6-305z" fill="#dcc48f"/>
-<text x="192" y="78" font-family="Gra" font-weight="800" font-size="38" text-anchor="middle" fill="#1a1020">CONTRATO</text><path d="M88 92h212" stroke="#1a1020" stroke-width="5" stroke-linecap="round"/>
+<text x="192" y="78" font-family="Gra" font-weight="800" font-size="38" text-anchor="middle" fill="#1a1020">${t('CONTRATO')}</text><path d="M88 92h212" stroke="#1a1020" stroke-width="5" stroke-linecap="round"/>
 ${caixas}<path d="M88 288q14-26 24-6t24-4 26 0 30-4" fill="none" stroke="#3d4aa8" stroke-width="5" stroke-linecap="round"/>
-<g transform="rotate(-9 200 218)" fill="none" stroke="#c81e46"><rect x="14" y="170" width="372" height="98" rx="14" fill="#fbeed0" stroke-width="11"/><rect x="29" y="185" width="342" height="68" rx="7" stroke-width="4"/><text x="200" y="244" font-family="Gra" font-weight="800" font-size="70" text-anchor="middle" textLength="312" lengthAdjust="spacingAndGlyphs" fill="#c81e46" stroke="none">QUITADO</text></g></svg></div>`;
+<g transform="rotate(-9 200 218)" fill="none" stroke="#c81e46"><rect x="14" y="170" width="372" height="98" rx="14" fill="#fbeed0" stroke-width="11"/><rect x="29" y="185" width="342" height="68" rx="7" stroke-width="4"/><text x="200" y="244" font-family="Gra" font-weight="800" font-size="70" text-anchor="middle" textLength="312" lengthAdjust="spacingAndGlyphs" fill="#c81e46" stroke="none">${t('QUITADO')}</text></g></svg></div>`;
