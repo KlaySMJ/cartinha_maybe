@@ -93,7 +93,7 @@ test('Feiticeira: cartas novas', () => {
   let cara = 0, coroa = 0; for (let seed = 1; seed < 40; seed++) { x = vez('feiticeira', ['mago_relogio'], { mine: ['orc'], seed }); x.joga(0); if (x.p.board.length) { coroa++; assert.equal(x.e.board.length, 0); } else { cara++; assert.equal(x.e.board.length, 1); } } assert.ok(cara > 5 && coroa > 5);
   x = vez('feiticeira', ['melhor_maga', 'escola_magia']); x.p.hp = 99; x.b.events = []; x.joga(0); const k = tipos(x, 'cast').length; assert.ok(k >= 1); x.joga(1); assert.ok(tipos(x, 'cast').length >= k + 3);
   x = vez('feiticeira', ['isekai_magia']); x.joga(0); assert.deepEqual(nomes(x.e), ['isekai']);
-  x = vez('feiticeira', ['quem_quer']); x.joga(0); let p = 0; for (let i = 0; i < 4; i++) { x.e.hand = []; B.endTurn(x.b); x.p.hand = []; x.e.hand = []; B.endTurn(x.b); if (x.p.hand.length) { p++; assert.ok(FEITICOS.includes(x.p.hand[0].id)); } } assert.equal(p, 3); assert.equal(x.e.field, null);
+  x = vez('feiticeira', ['quem_quer']); x.joga(0); let p = 0; for (let i = 0; i < 4; i++) { x.e.hand = []; B.endTurn(x.b); x.p.hand = []; x.e.hand = []; B.endTurn(x.b); if (x.p.hand.length) { p++; assert.ok(FEITICOS.includes(x.p.hand[0].id)); } } assert.equal(p, 3); assert.equal(x.e.fields.length, 0);
 });
 test('Arqueira: cartas novas', () => {
   const p = ['atira', 'acertei'];
@@ -102,7 +102,7 @@ test('Arqueira: cartas novas', () => {
   x = vez('arqueira', ['elfo_charmoso']); x.p.hp = 50; x.joga(0); assert.equal(x.p.hp, 48);
   // Óculos: uma flecha só, de 3 de dano, por dois turnos; o alvo é sorteado
   const alvos = new Set();
-  for (let seed = 1; seed < 20; seed++) { x = vez('arqueira', ['oculos_grau'], { passives: ['atira'], mine: ['orc'], seed }); x.p.hp = 50; x.m[0].hp = 30; x.e.turns = 1; x.joga(0); for (let i = 1; i <= 2; i++) { x.e.hand = []; B.endTurn(x.b); x.b.events = []; B.endTurn(x.b); assert.equal(tipos(x, 'arrow').length, 1); alvos.add(typeof tipos(x, 'arrow')[0].target); assert.equal(x.p.hp + x.m[0].hp, 80 - 3 * i); } assert.equal(x.e.field, null); }
+  for (let seed = 1; seed < 20; seed++) { x = vez('arqueira', ['oculos_grau'], { passives: ['atira'], mine: ['orc'], seed }); x.p.hp = 50; x.m[0].hp = 30; x.e.turns = 1; x.joga(0); for (let i = 1; i <= 2; i++) { x.e.hand = []; B.endTurn(x.b); x.b.events = []; B.endTurn(x.b); assert.equal(tipos(x, 'arrow').length, 1); alvos.add(typeof tipos(x, 'arrow')[0].target); assert.equal(x.p.hp + x.m[0].hp, 80 - 3 * i); } assert.equal(x.e.fields.length, 0); }
   assert.equal(alvos.size, 2);
   let comprou = 0;
   for (let seed = 1; seed < 30; seed++) { x = vez('arqueira', ['competicao'], { passives: p, seed, mine: ['substituto', 'substituto', 'substituto'] }); x.p.hp = 50; x.e.turns = 1; x.joga(0); B.endTurn(x.b); x.b.events = []; B.endTurn(x.b); const mortes = tipos(x, 'death').length; assert.equal(x.e.hand.length, mortes ? 2 : 1); comprou += !!mortes; } assert.ok(comprou > 5);
@@ -123,7 +123,7 @@ test('toda criatura que o Caldeirão acha e toda magia sorteada funcionam nas m�
     const x = setup({ enemy: 'feiticeira', seed, mine: [['orc'], ['cavaleiro', 'orc', 'orc'], []][seed % 3], foes: seed % 2 ? ['vassoura', 'gato_discorda'] : ['caldeirao'] }); x.p.hp = 60; x.e.passives = []; x.p.hand = [{ uid: 991, id: 'orc' }]; B.endTurn(x.b);
     x.e.hp = 9; x.e.mana = [7, 20][seed % 2]; x.e.smoke = 1; x.e.lastDead = -1; x.e.scripts = 3; x.e.caught = 'vassoura'; x.e.fallenIds = ['coruja', 'vassoura']; if (seed > 4) for (const c of x.p.board) { c.hp = 2; c.poison = 2; } x.e.deck.push({ uid: 993, id: 'script' }); x.e.hand = [{ uid: 900, id }]; enemyTurn(x.b); if (!x.e.hand.some(c => c.uid === 900)) usadas.add(id);
   }
-  // estas só saem na hora certa: matar algo de 1 de vida, ter Esquivo em campo e ter carta cara na mão
+  // estas só saem na hora certa: matar algo de 1 de vida, ter Ímpeto em campo e ter carta cara na mão
   const sai = (id, o, mao = []) => { const x = setup({ enemy: 'feiticeira', ...o }); x.e.passives = []; B.endTurn(x.b); x.e.mana = 2; x.e.hand = [{ uid: 900, id }, ...mao]; enemyTurn(x.b); if (!x.e.hand.some(c => c.uid === 900)) usadas.add(id); };
   sai('script', { mine: ['substituto'] }); sai('bumerangue', { mine: ['substituto'] }); sai('acertou', { mine: ['substituto'] }); sai('disco_praia', { mine: ['substituto'] }); sai('bandeirada', { foes: ['coruja'], mine: ['orc'] }); sai('cheat', {}, [{ uid: 901, id: 'golem_rascunho' }]);
   assert.deepEqual(FEITICOS.filter(id => !usadas.has(id)), []);

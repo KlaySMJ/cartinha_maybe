@@ -93,7 +93,7 @@ test('Mímico copia só a primeira criatura do turno; a cópia some ao morrer', 
   assert.deepEqual(ids(x.e), ['entregadora']);
   const c = x.e.board[0];
   assert.deepEqual([c.atk, c.hp], [1, 1]);
-  assert.ok(B.hasKw(x.b, c, 'Esquivo'));
+  assert.ok(B.hasKw(x.b, c, 'Ímpeto'));
   const antes = x.e.discard.length; c.hp = 0; B.endTurn(x.b);
   assert.equal(x.e.discard.length, antes);
 });
@@ -153,7 +153,7 @@ test('especiais do Shinobi', () => {
   assert.equal(B.getWeaponAtk(x.b, 'player'), 4); assert.equal(x.p.weapon.dur, 2); assert.ok(!B.canHeroAttack(x.b, 'player'));
   play(x, 1); play(x, 2); B.heroAttack(x.b, 'hero:enemy');
   assert.equal(x.e.hp, 22 - 7); assert.equal(x.p.weapon.dur, 2, 'Lua de Sangue preserva a arma');
-  B.endTurn(x.b); B.endTurn(x.b); assert.ok(x.p.field, 'vale no turno seguinte'); B.endTurn(x.b); B.endTurn(x.b); assert.equal(x.p.field, null, 'acaba depois de 2 turnos');
+  B.endTurn(x.b); B.endTurn(x.b); assert.ok(x.p.fields.length, 'vale no turno seguinte'); B.endTurn(x.b); B.endTurn(x.b); assert.equal(x.p.fields.length, 0, 'acaba depois de 2 turnos');
   x = setup({ cls: 'shinobi', hand: ['chuva'], foes: ['trollpai', 'rato'] }); let hp = x.e.hp; const v = x.f[0].hp; play(x);
   assert.equal(x.e.hp, hp - 1); assert.equal(x.f[0].hp, v - 1); assert.equal(B.getWeaponAtk(x.b, 'player'), 2);
   x = setup({ cls: 'shinobi', hand: ['origami'] }); play(x); assert.equal(B.getWeaponAtk(x.b, 'player'), 5); assert.ok(!B.canOffer(x.b, x.p.board[0]));
@@ -245,7 +245,7 @@ test('Cavaleiro sem Cabeça: cartas novas', () => {
 const com = (id, o) => { const x = setup(o); x.p.passives.push(id); return x; };
 test('passivas de boss do Caçador e gerais', () => {
   let x = com('leve_dois', { hand: ['cavaleiro', 'cavaleiro'] }); play(x); play(x, 1); assert.deepEqual(x.p.board.map(c => c.atk), [2, 1, 2]);
-  x = com('sem_descanso', { hand: ['capanga', 'cavaleiro', 'entregadora'] }); x.p.mana = 9; play(x, 1); play(x, 2); assert.deepEqual(x.p.board.map(c => B.canAttack(x.b, c)), [true, false]);
+  x = com('sem_descanso', { hand: ['capanga', 'cavaleiro', 'cavaleiro'] }); x.p.mana = 9; play(x, 1); play(x, 2); assert.deepEqual(x.p.board.map(c => B.canAttack(x.b, c)), [true, false]);
   x = com('volta_amanha', { hand: ['rescisao', 'rescisao'], mine: ['cavaleiro', 'orc'], foes: ['ciclope'] }); play(x, 0, { targets: [x.m[0].uid, x.f[0].uid] }); play(x, 1, { targets: [x.m[1].uid, x.f[0].uid] }); assert.deepEqual(x.p.hand.map(c => c.id), ['cavaleiro']);
   x = com('segunda_chance', { foes: ['ciclope'] }); x.p.hp = 3; B.endTurn(x.b); B.attack(x.b, x.f[0].uid, 'hero:player'); assert.equal(x.p.hp, 1); assert.equal(x.b.winner, null);
   x.f[0].attacks = 1; B.attack(x.b, x.f[0].uid, 'hero:player'); assert.equal(x.b.winner, 'enemy');
@@ -302,7 +302,7 @@ test('Troll: só se cura quando o Pedregulho mata', () => {
 });
 test('Alfa: Loba Alfa deixa um Filhote e o Pré-Treino dá +2', () => {
   const x = setup({ enemy: 'alfa', mine: ['orc'], foes: ['loba_alfa'] }); x.e.passives = []; B.attack(x.b, x.m[0].uid, x.f[0].uid); assert.deepEqual(ids(x.e), ['filhote_alfa']);
-  x.e.field = { uid: 950, id: 'pretreino', turns: 3 }; assert.equal(B.getAtk(x.b, x.e.board[0]), 4);
+  x.e.fields = [{ uid: 950, id: 'pretreino', turns: 3 }]; assert.equal(B.getAtk(x.b, x.e.board[0]), 4);
 });
 test('Mímico: Loot vira Espada, Ácido destrói e Porta bloqueia', () => {
   let x = vez('mimico', ['baujr', 'loot', 'portafalsa'], { mine: ['orc', 'trex'] }); x.joga(0); x.joga(1, { targets: [900] }); x.joga(2); assert.equal(B.getAtk(x.b, x.e.board.find(c => c.uid === 900)), 3); assert.ok(x.e.board.find(c => c.uid === 902).block);
@@ -317,10 +317,10 @@ test('Disco: Homenzinho em dupla, Androide devolve o mais fraco, Mascarado cresc
 test('Vampiro: Conde, Maré, Hotel, Coconut e Resort', () => {
   let x = vez('vampiro', ['banhista', 'conde', 'mare'], { mine: ['orc', 'cavaleiro'] }); x.joga(0); assert.equal(x.e.hand.length, 3, 'cópia do baralho'); x.joga(1); assert.deepEqual(ids(x.e), ['conde', 'conde']);
   x.e.hp = 10; const v = x.p.hp; x.joga(2); assert.equal(x.p.hp, v - 2); assert.equal(x.e.hp, 16); assert.equal(x.m[0].hp, 3);
-  x.e.field = { uid: 950, id: 'hotel', turns: 3 }; assert.equal(B.getAtk(x.b, x.m[0]), 5);
+  x.e.fields = [{ uid: 950, id: 'hotel', turns: 3 }]; assert.equal(B.getAtk(x.b, x.m[0]), 5);
   x = setup({ enemy: 'vampiro', mine: ['orc'], foes: ['banhista'] }); x.e.passives = []; x.f[0].equips = [{ uid: 960, id: 'coconut', by: 'enemy' }]; x.e.hand = [{ uid: 970, id: 'morcego' }]; B.attack(x.b, x.m[0].uid, x.f[0].uid);
   assert.equal(x.e.hand[0].gift.id, 'coconut'); B.endTurn(x.b); x.e.mana = 9; B.playCard(x.b, 'enemy', 970); const mo = x.e.board[0]; assert.deepEqual([B.getAtk(x.b, mo), mo.hp, mo.equips[0].uid], [2, 2, 960]);
-  x = setup({ enemy: 'vampiro', foes: ['banhista'] }); x.e.passives = []; x.e.field = { uid: 950, id: 'resort', turns: 2 }; B.endTurn(x.b); const hp = x.p.hp; B.attack(x.b, x.f[0].uid, 'hero:player');
+  x = setup({ enemy: 'vampiro', foes: ['banhista'] }); x.e.passives = []; x.e.fields = [{ uid: 950, id: 'resort', turns: 2 }]; B.endTurn(x.b); const hp = x.p.hp; B.attack(x.b, x.f[0].uid, 'hero:player');
   assert.equal(x.p.hp, hp - 6, 'ataca, volta e ataca de novo'); assert.equal(x.e.board.length, 0); assert.equal(x.e.discard.filter(c => c.id === 'banhista').length, 1);
 });
 

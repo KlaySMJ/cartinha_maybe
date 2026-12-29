@@ -13,6 +13,14 @@ Registro da conversa de 24/12/2026. As rodadas 6 e 7, as passivas de boss, a loj
 - O mundo e os inimigos são de fantasia medieval. Quem vem de fora são os heróis e os aliados. Paródias como o Silverpawn são bem-vindas nos bosses.
 - O Hacker terá um boss próprio na rodada 5, porque vence o Silverpawn quase sempre (94% no simulador). A ideia ainda não apareceu; por enquanto ele enfrenta o Silverpawn.
 
+## Próximas etapas, em ordem (29/12)
+
+1. Ajustes pontuais: `docs/ajustes-proposta.md`.
+2. Planilha de 28/12, com as mudanças de cartas pedidas por K (feita em 29/12): `docs/ajustes-planilha-2812.md`.
+3. Fase 6, terceiro baralho de cada classe: `docs/fase-6-proposta.md`.
+4. Treino e simulador, uma vez só, com tudo pronto.
+5. Fase 7, quarta classe: três propostas em `docs/fase-7-proposta.md`, à espera da escolha de K.
+
 ## Em aberto
 
 - A vida volta cheia a cada luta (como hoje) ou o dano passa para a próxima? Sem resposta, segue como hoje.
@@ -26,8 +34,8 @@ Substitui a proposta antiga de decks por conquista (Peso-Pesado, Fantasma e Vír
 
 | Classe | Baralho | Tipo novo |
 |---|---|---|
-| Caçador | Temporada de Caça | Captura |
-| Shinobi | Rodízio Suspeito | Veneno |
+| Caçador | Pesk Pague | Captura |
+| Shinobi | Clã do Veneno | Veneno |
 | Hacker | No Ar | Ao Vivo |
 
 ## Decidido: passivas de boss

@@ -82,7 +82,7 @@ test('Guerreira: o turno acaba na terceira carta, nos turnos certos', () => {
 
 test('calar: some o Ao morrer, a palavra-chave e a Oferenda; voltar para a mão devolve o texto', () => {
   const x = setup({ enemy: 'blabla', mine: ['entregadora', 'estagiario', 'aprendiz'], cls: 'shinobi' }), [a, c, d] = x.m; a.hp = c.hp = d.hp = 3; B.endTurn(x.b); x.e.hand = [];
-  joga(x, 'dragao_frase'); assert.ok([a, c, d].every(z => z.mute && z.hp === 1)); assert.ok(!B.hasKw(x.b, a, 'Esquivo')); joga(x, 'seta');
+  joga(x, 'dragao_frase'); assert.ok([a, c, d].every(z => z.mute && z.hp === 1)); assert.ok(!B.hasKw(x.b, a, 'Ímpeto')); joga(x, 'seta');
   x.b.active = 'player'; assert.ok(!B.canOffer(x.b, d)); c.hp = 0; x.b.active = 'enemy'; const antes = x.p.board.length; joga(x, 'final_visto'); assert.equal(x.p.board.length, antes - 1, 'o Estagiário calado não deixa Substituto');
 });
 
@@ -93,7 +93,7 @@ test('Guerreira: cartas', () => {
   x = setup({ enemy: 'blabla', mine: ['orc'] }); const novo = minha(x, 'cavaleiro'); B.endTurn(x.b); joga(x, 'pula_parte'); assert.ok(novo.hp <= 0); assert.equal(x.m[0].hp, CARDS.orc.hp);
   x = setup({ enemy: 'blabla' }); assert.match(B.whyNotPlay({ ...x.b, active: 'enemy', sides: { ...x.b.sides, enemy: { ...x.e, mana: 9, hand: [{ uid: 5000, id: 'pula_parte' }] } } }, 'enemy', 5000), /inimiga/);
   x = setup({ enemy: 'blabla', foes: ['sabio'] }); const hp = x.p.hp = x.p.maxHp; minha(x, 'cavaleiro'); assert.equal(x.p.hp, hp); minha(x, 'cavaleiro'); assert.equal(x.p.hp, hp - 1); minha(x, 'cavaleiro'); assert.equal(x.p.hp, hp - 1);
-  x = setup({ enemy: 'blabla' }); B.endTurn(x.b); x.e.hand = []; joga(x, 'legenda'); x.e.board = []; x.e.hand = []; B.endTurn(x.b); x.p.hand = [1, 2, 3, 4].map(i => ({ uid: 7000 + i, id: 'cavaleiro' })); const v = x.p.hp; B.endTurn(x.b); assert.equal(x.p.hp, v - 3); x.p.hand = []; x.e.hand = []; B.endTurn(x.b); x.p.hand = [{ uid: 7100, id: 'cavaleiro' }]; B.endTurn(x.b); assert.equal(x.p.hp, v - 4); assert.equal(x.e.field, null, 'dura 2 turnos');
+  x = setup({ enemy: 'blabla' }); B.endTurn(x.b); x.e.hand = []; joga(x, 'legenda'); x.e.board = []; x.e.hand = []; B.endTurn(x.b); x.p.hand = [1, 2, 3, 4].map(i => ({ uid: 7000 + i, id: 'cavaleiro' })); const v = x.p.hp; B.endTurn(x.b); assert.equal(x.p.hp, v - 3); x.p.hand = []; x.e.hand = []; B.endTurn(x.b); x.p.hand = [{ uid: 7100, id: 'cavaleiro' }]; B.endTurn(x.b); assert.equal(x.p.hp, v - 4); assert.equal(x.e.fields.length, 0, 'dura 2 turnos');
   x = setup({ enemy: 'blabla' }); B.endTurn(x.b); x.e.hand = []; joga(x, 'resumo'); assert.equal(x.e.discount, 1); B.endTurn(x.b); assert.equal(x.e.discount, 0);
   x = setup({ enemy: 'blabla' }); B.endTurn(x.b); joga(x, 'lootinho'); joga(x, 'papagaio'); assert.deepEqual([x.e.board.at(-1).atk, x.e.board.at(-1).hp].sort(), x.e.board.at(-1).id === 'papagaio' ? [3, 3] : [1, 4]);
   x = setup({ enemy: 'blabla' }); B.endTurn(x.b); const y = x.p.hp; joga(x, 'seta'); assert.equal(x.p.hp, y - 2);

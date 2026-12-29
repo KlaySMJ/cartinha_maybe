@@ -8,7 +8,7 @@ import { FATIGUE_LIMIT, HAND_LIMIT, SLOTS } from '../../data/config.js';
 import { pick, rand, shuffle } from '../rng.js';
 import { finish, resolveDeaths } from './deaths.js';
 import { emit } from './events.js';
-import { def, find, getAtk, hidden, isToken, openSlots, other, spellProof, validTargets } from './queries.js';
+import { def, find, getAtk, hasKw, hidden, isToken, openSlots, other, spellProof, validTargets } from './queries.js';
 import { newCreature } from './state.js';
 import { equipWeapon, smokeBlocks, stealWeapon, throwPower, weaponCtx } from './weapons.js';
 
@@ -68,13 +68,20 @@ export function capture(b, s, uid) {
 }
 // Caixote com Graveto: pega a primeira criatura fraca que o oponente põe em campo, já depois do Ao entrar dela.
 export function trap(b, s, c) {
-  const dono = other(s), side = b.sides[dono], max = side.field && def(side.field).trap;
+  const dono = other(s), side = b.sides[dono], campo = side.fields.find(f => def(f).trap), max = campo && def(campo).trap;
   if (!max || c.hp <= 0 || c.hp > max || c.doomed || !b.sides[s].board.includes(c)) return;
-  clearField(b, dono);
+  if (campo.vezes > 1) campo.vezes--; else dropField(b, dono, campo);
   capture(b, dono, c.uid);
 }
 // Veneno: no fim do turno do oponente do dono (o herói que envenenou), a criatura sofre esse dano e o Veneno diminui 1. Acumula.
+// No herói, cada turno causa sempre 1 de dano: mais Veneno só faz durar mais (regra de K, 29/12).
 export function poison(b, uid, n) {
+  if (typeof uid === 'string') {
+    const side = b.sides[uid.slice(5)];
+    if (n <= 0 || b.winner) return;
+    side.poison = (side.poison || 0) + n;
+    return emit(b, 'poison', { target: uid, n }, t('{0}: +{1} de Veneno ({2}).', side.name, n, side.poison));
+  }
   const c = find(b, uid);
   if (!c || c.hp <= 0 || n <= 0) return;
   c.poison = (c.poison || 0) + n;
@@ -82,6 +89,11 @@ export function poison(b, uid, n) {
 }
 export function tickPoison(b, s) {
   for (const c of [...b.sides[s].board]) if (c.poison && c.hp > 0 && !c.doomed && !b.winner) { emit(b, 'venom', { target: c.uid }); damageMany(b, [c.uid], c.poison); c.poisoned = c.hp <= 0; c.poison--; }
+}
+export function tickHeroPoison(b, s) {
+  const side = b.sides[s];
+  if (!side.poison || b.winner) return;
+  side.poison--; emit(b, 'venom', { target: 'hero:' + s }); damageHero(b, s, 1);
 }
 export const maldicao = card => def(card).target?.[0] === 'inimiga';
 // Prende um equipamento na criatura, junto com os que ela já tem. extra: criado por efeito, some do jogo ao sair.
@@ -151,14 +163,15 @@ export function healCreature(b, uid, n) {
   const c = find(b, uid), real = c && c.hp > 0 && !c.doomed ? Math.min(n, c.maxHp - c.hp) : 0;
   if (real > 0) { c.hp += real; emit(b, 'heal', { target: uid, n: real }, t('{0}: +{1} de vida.', def(c).name, real)); }
 }
-export function draw(b, s, n = 1) {
+// fonte: criatura ou magia de campo que causou a compra, só para a animação.
+export function draw(b, s, n = 1, fonte = null) {
   const side = b.sides[s];
   for (let i = 0; i < n && !b.winner; i++) {
     let card = side.deck.shift();
     if (!card) { side.fatigue++; card = { uid: b.nextUid++, id: 'quebragalho' }; }
     if (side.hand.length < HAND_LIMIT) {
       side.hand.push(card);
-      emit(b, 'draw', { side: s, uid: card.uid, de: card.id === 'quebragalho' ? 'gerada' : 'baralho' }, card.id === 'quebragalho' ? t('{0}: baralho vazio, Quebra-Galho {1}/{2}.', side.name, side.fatigue, FATIGUE_LIMIT) : '');
+      emit(b, 'draw', { side: s, uid: card.uid, de: card.id === 'quebragalho' ? 'gerada' : 'baralho', fonte }, card.id === 'quebragalho' ? t('{0}: baralho vazio, Quebra-Galho {1}/{2}.', side.name, side.fatigue, FATIGUE_LIMIT) : '');
     } else {
       if (!def(card).token) side.discard.push(card);
       emit(b, 'burn', { side: s, id: card.id }, s === 'player' ? t('Mão cheia: {0} foi para o descarte.', def(card).name) : t('{0}: mão cheia, uma carta foi para o descarte.', side.name));
@@ -193,7 +206,7 @@ export function copyCreature(b, s, src, n = 1) {
 }
 // Avisa o defensor de que foi atacado (criatura pelo uid, herói por 'hero:lado').
 export function foeAttacked(b, s, who, target) {
-  const side = b.sides[other(s)], fogo = side.field && def(side.field).burn, c = typeof who === 'number' && find(b, who);
+  const side = b.sides[other(s)], fogo = side.fields.reduce((n, f) => n + (def(f).burn || 0), 0), c = typeof who === 'number' && find(b, who);
   if (fogo && c && !side.turn.burned) { side.turn.burned = true; if (c.hp > 0) damageMany(b, [who], fogo); }
   const alvo = typeof target === 'number' && find(b, target);
   if (alvo && def(alvo).thorns) typeof who === 'string' ? damageHero(b, s, def(alvo).thorns) : damageMany(b, [who], def(alvo).thorns);
@@ -319,7 +332,7 @@ export function castRandom(b, s, lista = FEITICOS) {
   if (!pode.length) return;
   const id = pick(b, pode), targets = (CARDS[id].target || []).map(t => pick(b, alvos[t]));
   emit(b, 'cast', { side: s, id, targets }, t('{0} lançou {1}.', b.sides[s].name, CARDS[id].name));
-  if (CARDS[id].type === 'campo') { clearField(b, s); b.sides[s].field = { uid: b.nextUid++, id, turns: CARDS[id].turns ?? null }; emit(b, 'field', { side: s }); }
+  if (CARDS[id].type === 'campo') putField(b, s, id);
   else CARDS[id].play(ctx(b, s, { targets, spell: true }));
   resolveDeaths(b);
   for (const c of [...b.sides[s].board]) if (!b.winner && b.sides[s].board.includes(c)) def(c).onSpell?.(ctx(b, s, { self: c.uid }), CARDS[id]);
@@ -337,7 +350,7 @@ export function shoot(b, s, n, dano = 1, { passiva = false } = {}) {
     const c = typeof t === 'number' && find(b, t), matou = c && c.hp <= 0;
     resolveDeaths(b);
     if (matou && !b.winner) for (const id of b.sides[s].passives) PASSIVES[id].onArrowKill?.(ctx(b, s));
-    if (matou && passiva && !b.winner && b.sides[s].field) def(b.sides[s].field).onPassiveKill?.(ctx(b, s));
+    if (matou && passiva) for (const f of [...b.sides[s].fields]) if (!b.winner) def(f).onPassiveKill?.(ctx(b, s));
   }
 }
 // Criaturas que o Caldeirão Andante pode achar: de qualquer classe ou inimigo, sem fichas nem cartas que só vêm de passiva.
@@ -364,7 +377,7 @@ export function guard(b, s) {
   if (side.guardUsed) return 0;
   side.guardUsed = true;
   for (const id of side.passives) if (PASSIVES[id].guard) ativa(b, s, id);
-  return (side.field && def(side.field).guard || 0) + side.passives.reduce((n, id) => n + (PASSIVES[id].guard || 0), 0);
+  return side.fields.reduce((n, f) => n + (def(f).guard || 0), 0) + side.passives.reduce((n, id) => n + (PASSIVES[id].guard || 0), 0);
 }
 export function buff(b, uid, a, h) {
   const c = find(b, uid);
@@ -396,10 +409,17 @@ export function dropEquip(b, c, q) {
 }
 // Tira todos: a criatura está saindo de campo.
 export function removeEquip(b, c) { for (const q of [...c.equips]) dropEquip(b, c, q); }
-export function clearField(b, s) {
+// Magias de campo: diferentes ficam juntas. A repetida vai para o descarte e soma os turnos na que já está em campo; sem turnos (Caixote), soma um uso.
+export function putField(b, s, id, uid = b.nextUid++) {
+  const side = b.sides[s], turns = CARDS[id].turns ?? null, igual = side.fields.find(f => f.id === id);
+  if (!igual) side.fields.push({ uid, id, turns });
+  else { if (turns === null) igual.vezes = (igual.vezes || 1) + 1; else igual.turns += turns; side.discard.push({ uid, id }); }
+  emit(b, 'field', { side: s, id, somou: !!igual });
+}
+export function dropField(b, s, f) {
   const side = b.sides[s];
-  if (side.field) side.discard.push({ uid: side.field.uid, id: side.field.id });
-  side.field = null;
+  side.fields = side.fields.filter(x => x !== f);
+  side.discard.push({ uid: f.uid, id: f.id });
 }
 
 
@@ -509,7 +529,9 @@ export function ctx(b, s, extra = {}) {
     foeDraw: n => draw(b, foe, n), foeHand: () => b.sides[foe].hand.length,
     stealCopy: () => { const h = b.sides[foe].hand; if (h.length) give(b, s, pick(b, h).id, false, 0, 'copia', extra.self); }, // copia uma carta da mão do outro lado
     capture: t => capture(b, s, t),
-    poison: (t, n) => poison(b, t, n), poisonAll: n => { for (const c of [...b.sides[foe].board]) poison(b, c.uid, n); },
+    poison: (t, n) => { if (!barra(t)) poison(b, t, n); }, poisonAll: n => { for (const c of [...b.sides[foe].board]) poison(b, c.uid, n); g.poison(g.foeHero, n); },
+    // em uma criatura inimiga aleatória ou, sem nenhuma, no herói inimigo
+    poisonRandom: n => g.poison(g.randomFoeCreature() ?? g.foeHero, n),
     poisonOf: t => find(b, t)?.poison || 0,
     // o Veneno de cada criatura inimiga age agora, sem diminuir
     burstPoison: () => { for (const c of [...b.sides[foe].board]) if (c.poison && c.hp > 0) damageMany(b, [c.uid], c.poison); },
@@ -523,7 +545,7 @@ export function ctx(b, s, extra = {}) {
     chance: () => rand(b) < .5,
     ativa: id => ativa(b, s, id),
     activations: () => Object.values(b.sides[s].ativou).reduce((n, x) => n + x, 0),
-    canHit: c => +(c.attacks > 0 && !c.stone && (!c.sick || c.kw.includes('Investida') || !!def(c).kw?.includes('Investida'))),
+    canHit: c => +(c.attacks > 0 && !c.stone && (!c.sick || hasKw(b, c, 'Investida'))),
     // Entrevista em Grupo: mostra as cartas do topo e espera a escolha (choose, em actions.js). Sem criatura, elas vão direto para o fundo.
     interview: n => {
       const side = b.sides[s], cartas = side.deck.splice(0, n);
@@ -558,9 +580,11 @@ export function ctx(b, s, extra = {}) {
     },
     // o mesmo, mas só no fim do turno em que ela morreu
     recallLater: () => { b.sides[s].returning.push(g.self); },
-    heal: (n, t) => (typeof t === 'number' ? healCreature(b, t, n) : heal(b, s, n)), draw: n => draw(b, s, n), summon: id => summon(b, s, id, { near: extra.near }),
+    heal: (n, t) => (typeof t === 'number' ? healCreature(b, t, n) : heal(b, s, n)), draw: n => draw(b, s, n, extra.campo ?? extra.self ?? null), summon: id => summon(b, s, id, { near: extra.near }),
     give: id => give(b, s, id, false, 0, 'gerada', extra.self),
     buff: (t, a, h) => buff(b, t, a, h), invert: t => invert(b, t), mute: t => mute(b, t),
+    // a próxima capturada que você jogar: menos (custo) e bonus (ataque e vida). Somam.
+    nextCaptured: ({ menos = 0, bonus = 0 }) => { const x = b.sides[s].capNext || { menos: 0, bonus: 0 }; b.sides[s].capNext = { menos: x.menos + menos, bonus: x.bonus + bonus }; },
     buffNext: (a, h) => { const x = b.sides[s].nextBuff || { atk: 0, hp: 0 }; b.sides[s].nextBuff = { atk: x.atk + a, hp: x.hp + h }; },
     // ataque a mais para a próxima criatura desse grupo jogada da mão; acumula
     buffNextOf: (grupo, n) => { b.sides[s].nextOf[grupo] = (b.sides[s].nextOf[grupo] || 0) + n; },

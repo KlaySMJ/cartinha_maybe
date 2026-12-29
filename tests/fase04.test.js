@@ -14,7 +14,8 @@ test('os efeitos sonoros saem todos em dist/efeitos.js, e nenhum fica no jogo.js
   assert.ok(!readFileSync(raiz + 'dist/jogo.js', 'utf8').includes('data:audio'));
 });
 
-test('toda carta especial tem um efeito próprio, e nenhum efeito sobra', async () => {
-  const { CARDS } = await import('../src/data/cards/index.js'), { EFEITOS } = await import('../src/ui/especiais.js');
-  assert.deepEqual(Object.keys(EFEITOS).sort(), Object.keys(CARDS).filter(id => CARDS[id].special && !CARDS[id].token).sort());
+// Espada na Pedra: sem animação especial, por decisão de K (29/12).
+test('toda carta especial tem um efeito próprio, menos a Espada na Pedra, e nenhum efeito sobra', async () => {
+  const { CARDS } = await import('../src/data/cards/index.js'), { CHEGADA, EFEITOS } = await import('../src/ui/especiais.js');
+  assert.deepEqual([...new Set([...Object.keys(EFEITOS), ...Object.keys(CHEGADA)])].sort(), Object.keys(CARDS).filter(id => CARDS[id].special && !CARDS[id].token && id !== 'espada_pedra').sort());
 });

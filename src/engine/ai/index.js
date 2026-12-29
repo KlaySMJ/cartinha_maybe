@@ -13,7 +13,7 @@ function bestAttack(b, s) {
   const face = ready.filter(c => attackTargets(b, c).includes(hero));
   if (face.length && face.reduce((n, c) => n + getAtk(b, c), 0) >= foe.hp) return { t: 'attack', uid: face[0].uid, target: hero };
 
-  const resort = b.sides[s].field && def(b.sides[s].field).resort; // com o Resort, quem ataca morre de qualquer jeito
+  const resort = b.sides[s].fields.some(f => def(f).resort); // com o Resort, quem ataca morre de qualquer jeito
   let best = null, bestScore = 0;
   for (const c of ready) for (const target of attackTargets(b, c)) {
     const a = getAtk(b, c);
@@ -93,30 +93,31 @@ const USOS = {
   vale: x => (x.side.hand.length <= 4 && x.compra ? x.um(x.fraca()) : null),
   pico: x => x.um(x.pronto), cafe: x => x.um(x.pronto),
   gemeo: x => x.um([...x.side.board].filter(c => !c.home && value(x.b, c) >= FORTE).sort((p, q) => value(x.b, q) - value(x.b, p))[0]?.uid),
-  responder: x => x.se(x.foes.length >= 2 || x.mata(2) !== undefined), chuva: x => x.se(x.foes.length > 0), mineracao: x => x.se(!x.side.field),
+  responder: x => x.se(x.foes.length >= 2 || x.mata(2) !== undefined), chuva: x => x.se(x.foes.length > 0), mineracao: x => x.se(x.falta('mineracao')),
   mutirao: x => x.se(x.side.board.length <= 1), clones_oferta: x => x.se(x.side.board.length <= 1), revoada: x => x.se(x.side.board.length <= 1), popup: x => x.se(x.side.board.length <= 1),
-  pocao: x => (x.side.maxHp - x.side.hp >= 5 ? [x.eu] : x.um(x.ferida(3))), fogueira: x => x.se(!x.side.field && x.side.maxHp - x.side.hp >= 4), modo_deus: x => x.se(x.side.hp <= 10),
-  ram: x => x.se(x.compra), abas: x => x.se(x.compra), wifi: x => x.se(x.compra && x.side.hand.length <= 3), manual: x => x.se(x.compra), bola_cristal: x => x.se(x.compra && !x.side.field),
-  seguro: x => x.se(!x.side.field), bandeirada: x => x.se(!x.side.field && x.side.board.some(c => hasKw(x.b, c, 'Investida') || hasKw(x.b, c, 'Esquivo'))), firewall: x => x.se(!x.side.field), newsletter: x => x.se(!x.side.field), maquina_fumaca: x => x.se(!x.side.field),
+  pocao: x => (x.side.maxHp - x.side.hp >= 5 ? [x.eu] : x.um(x.ferida(3))), fogueira: x => x.se(x.falta('fogueira') && x.side.maxHp - x.side.hp >= 4), modo_deus: x => x.se(x.side.hp <= 10),
+  ram: x => x.se(x.compra), abas: x => x.se(x.compra), wifi: x => x.se(x.compra && x.side.hand.length <= 3), manual: x => x.se(x.compra), bola_cristal: x => x.se(x.compra && x.falta('bola_cristal')),
+  seguro: x => x.se(x.falta('seguro')), bandeirada: x => x.se(x.falta('bandeirada') && x.side.board.some(c => hasKw(x.b, c, 'Investida'))), firewall: x => x.se(x.falta('firewall')), newsletter: x => x.se(x.falta('newsletter')), maquina_fumaca: x => x.se(x.falta('maquina_fumaca')),
   pirata: x => x.se(x.side.hand.length <= 6), sumico: x => x.se(true), bomba_fumaca: x => x.se(true),
   dardo: x => x.um(x.foes.filter(c => !c.stone && getAtk(x.b, c) >= 2).sort((p, q) => getAtk(x.b, q) - getAtk(x.b, p))[0]?.uid),
-  bumerangue: x => x.um(x.mata(1)), acertou: x => x.um(x.mata(1)), jogar_fora: x => x.um(x.mata(3)), caixa_kunais: x => x.se(!x.side.field),
+  bumerangue: x => x.um(x.mata(1)), acertou: x => x.um(x.mata(1)), jogar_fora: x => x.um(x.mata(3)), caixa_kunais: x => x.se(x.falta('caixa_kunais')),
   achados: x => x.se(x.compra), torrent: x => x.se(x.compra), sincronizar: x => x.se(x.side.hand.length <= 5), zip: x => x.se(x.side.scripts >= 2),
   botao: x => x.se(x.soma(x.foes) - x.soma(x.side.board) >= 5), voltar_tempo: x => x.se(x.foes.length - x.side.board.length >= 2),
   // Baralhos novos. Carregar por Três Episódios e Garantia dependem de arma e ficam de fora.
-  rede_borboleta: x => x.um(x.fracos(2)), arrastao: x => x.um(x.fracos(4)), estilingue: x => x.um(x.mata(2) ?? (x.compra ? x.foes[0]?.uid : undefined)), caixote: x => x.se(!x.side.field), toto: x => x.se(true),
+  rede_borboleta: x => x.um(x.fracos(2)), arrastao: x => x.um(x.fracos(4)), estilingue: x => x.um(x.mata(2) ?? (x.compra ? x.foes[0]?.uid : undefined)), caixote: x => x.se(x.falta('caixote')), toto: x => x.se(true),
   reprise: x => x.se(x.side.board.length <= 1), atalho: x => x.um(x.pronto),
-  wasabi: x => x.um(x.foes.find(c => !c.poison)?.uid), molho_vencido: x => x.um(x.foes.find(c => !c.poison)?.uid), vapor: x => x.se(true), intoxicacao: x => x.um(x.foes.find(c => c.poison)?.uid), rodizio: x => x.se(x.foes.length > 0), esteira_sushi: x => x.se(!x.side.field), alibi: x => x.se(x.compra), disco_praia: x => x.um(x.mata(1)),
-  boa_noite: x => x.se(x.side.hand.length <= 6), doacao: x => x.se(x.side.hand.length <= 5), clipe: x => x.se(x.side.hand.length <= 6), reacao: x => x.se(true), enquete: x => x.se(true), doze_horas: x => x.se(!x.side.field), raid: x => x.se(x.side.board.length <= 1), cookies: x => [x.mata(x.side.spellsPlayed + 1) ?? x.hero], restaurar: x => x.se(x.compra), acesso_remoto: x => x.um([...x.foes].sort((p, q) => getAtk(x.b, q) - getAtk(x.b, p)).find(c => getAtk(x.b, c) > 0)?.uid),
+  wasabi: x => [x.foes.find(c => !c.poison)?.uid ?? x.hero], molho_vencido: x => [x.foes.find(c => !c.poison)?.uid ?? x.hero], vapor: x => x.se(true), intoxicacao: x => x.um(x.foes.find(c => c.poison)?.uid), rodizio: x => x.se(x.foes.length > 0), esteira_sushi: x => x.se(x.falta('esteira_sushi')), alibi: x => x.se(x.compra), disco_praia: x => x.um(x.mata(1)),
+  boa_noite: x => x.se(x.side.hand.length <= 6), doacao: x => x.se(x.side.hand.length <= 5), clipe: x => x.se(x.side.hand.length <= 6), reacao: x => x.se(true), enquete: x => x.se(true), doze_horas: x => x.se(x.falta('doze_horas')), raid: x => x.se(x.side.board.length <= 1), cookies: x => [x.mata(x.side.spellsPlayed + 1) ?? x.hero], restaurar: x => x.se(x.compra), acesso_remoto: x => x.um([...x.foes].sort((p, q) => getAtk(x.b, q) - getAtk(x.b, p)).find(c => getAtk(x.b, c) > 0)?.uid),
   // Descobertas
   churrasco: x => x.se(x.side.board.length >= 2), formatar: x => x.se(x.foes.filter(c => !c.mute && (def(c).text || def(c).kw?.length)).length >= 2 || x.mata(1) !== undefined), mapa: x => x.se(x.compra),
-  caminhao_zoo: x => x.se(!x.side.field), nuvem_particular: x => x.se(!x.side.field), plano_carreira: x => x.um(x.pronto ?? x.side.board[0]?.uid), ultimo_capitulo: x => x.se(true), encaminhado: x => x.se(true), relatorio_erros: x => x.se(true),
+  caminhao_zoo: x => x.se(x.falta('caminhao_zoo')), nuvem_particular: x => x.se(x.falta('nuvem_particular')), plano_carreira: x => x.um(x.pronto ?? x.side.board[0]?.uid), ultimo_capitulo: x => x.se(true), encaminhado: x => x.se(true), relatorio_erros: x => x.se(true),
   cheat: x => x.se(x.side.hand.some(c => { const n = getCost(x.b, x.s, c); return n > x.side.mana && n <= x.side.mana + 3; })),
 };
 function feiticoAction(b, s, playable) {
   const side = b.sides[s], foes = [...b.sides[other(s)].board].sort((p, q) => value(b, q) - value(b, p));
   const x = { b, s, side, foes, hero: 'hero:' + other(s), eu: 'hero:' + s, compra: side.deck.length > 6 && side.hand.length <= 5,
     um: t => (t === undefined ? null : [t]), se: ok => (ok ? [] : null), soma: l => l.reduce((n, c) => n + value(b, c), 0),
+    falta: id => !side.fields.some(f => f.id === id), // magia de campo que ainda não está em campo
     fracos: n => foes.find(c => c.hp <= n)?.uid,
     mata: n => foes.find(c => c.hp <= n && !c.block)?.uid,
     ferida: n => side.board.filter(c => !c.home && c.maxHp - c.hp >= n).sort((p, q) => value(b, q) - value(b, p))[0]?.uid, // aliada que perdeu pelo menos n de vida
@@ -152,6 +153,8 @@ export function enemyAction(b) {
   const by = kind => playable.find(c => def(c).ai === kind);
   const ready = side.board.filter(c => canAttack(b, c));
 
+  const campoNovo = c => !side.fields.some(f => f.id === c.id); // magia de campo que ainda não está em campo
+
   const lethal = bestAttack(b, s);
   const foe = b.sides[other(s)];
   if (lethal && typeof lethal.target === 'string' && ready.reduce((n, c) => n + getAtk(b, c), 0) >= foe.hp) return lethal;
@@ -169,7 +172,7 @@ export function enemyAction(b) {
   const vira = flipAction(b, s, playable);
   if (vira) return vira;
 
-  const rush = side.passives.some(id => PASSIVES[id].rushFirst?.(side)) && side.creaturesPlayed === 0 ? creatures : creatures.filter(c => def(c).kw.includes('Investida') || hordeKw(side, def(c), 'Investida'));
+  const rush = side.passives.some(id => PASSIVES[id].rushFirst?.(side)) && side.creaturesPlayed === 0 ? creatures : creatures.filter(c => def(c).kw.some(k => ['Investida', 'Ímpeto'].includes(k)) || hordeKw(side, def(c), 'Investida'));
   const rushed = creatureAction(b, s, rush);
   if (rushed) return rushed;
 
@@ -184,7 +187,7 @@ export function enemyAction(b) {
   if (hit) return hit;
 
   const creature = creatureAction(b, s, creatures);
-  const extra = by('invocar') || (!side.field && by('campo'));
+  const extra = by('invocar') || playable.find(c => def(c).ai === 'campo' && campoNovo(c)) || by('campo'); // campo repetido soma os turnos, mas o novo vem primeiro
   if (extra && (!creature || (def(extra).ai === 'invocar' && side.board.length <= SLOTS - 2 && def(extra).cost >= def(side.hand.find(c => c.uid === creature.uid)).cost))) return { t: 'play', uid: extra.uid };
   // Compra quando a mão está curta e não atrapalha a jogada do turno. Perto do fim do baralho, para de comprar.
   const custo = c => (c ? getCost(b, s, side.hand.find(x => x.uid === c.uid)) : 0);
@@ -194,7 +197,7 @@ export function enemyAction(b) {
   if (solta && (!creature || side.board.length >= 2 || side.mana >= custo(creature) + custo(solta))) return { t: 'play', uid: solta.uid };
   if (creature) return creature;
   // Magias sem uso para ela (as de arma) saem com a mana que sobrou.
-  const sobra = playable.find(c => ['magia', 'campo'].includes(def(c).type) && (!def(c).ai || c === busca) && !USOS[c.id] && !def(c).target && !(def(c).type === 'campo' && side.field));
+  const sobra = playable.find(c => ['magia', 'campo'].includes(def(c).type) && (!def(c).ai || c === busca) && !USOS[c.id] && !def(c).target && !(def(c).type === 'campo' && !campoNovo(c)));
   return sobra ? { t: 'play', uid: sobra.uid } : { t: 'end' };
 }
 

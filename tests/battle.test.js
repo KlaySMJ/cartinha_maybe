@@ -48,7 +48,7 @@ test('deck de 10 cartas perde no turno 12, no quinto Quebra-Galho', () => {
   assert.equal(b.sides.player.turns, 12);
 });
 
-test('herói só é atacado com a mesa vazia, exceto por Esquivo', () => {
+test('herói só é atacado com a mesa vazia, exceto por Ímpeto', () => {
   const { b, m, f, e } = setup({ mine: ['cavaleiro', 'entregadora'], foes: ['rato'] });
   assert.deepEqual(B.attackTargets(b, m[0]), [f[0].uid]);
   assert.ok(B.attackTargets(b, m[1]).includes('hero:enemy'));
@@ -144,14 +144,14 @@ test('magia de campo dura o número de turnos escrito', () => {
   const { b, h, p } = setup({ hand: ['seguro'] });
   B.playCard(b, 'player', h[0]);
   for (let i = 0; i < 2; i++) { B.endTurn(b); B.endTurn(b); }
-  assert.ok(p.field);
+  assert.ok(p.fields.length);
   B.endTurn(b); B.endTurn(b);
-  assert.equal(p.field, null);
+  assert.equal(p.fields.length, 0);
 });
 
 test('Pedágio encarece só a primeira carta do turno', () => {
   const { b, h, p, e } = setup({ hand: ['cavaleiro', 'cavaleiro'] });
-  e.field = { uid: 900, id: 'pedagio', turns: 2 };
+  e.fields = [{ uid: 900, id: 'pedagio', turns: 2 }];
   B.playCard(b, 'player', h[0]);
   assert.equal(p.mana, 4);
   assert.equal(B.getCost(b, 'player', p.hand[0]), 2);
@@ -164,7 +164,7 @@ test('cartas nunca se perdem nem se duplicam durante lutas completas', () => {
     B.mulligan(b, []);
     const novas = b.nextUid; // cartas criadas durante a luta não contam
     const count = s => { const x = b.sides[s]; const eq = [...b.sides.player.board, ...b.sides.enemy.board].flatMap(c => c.equips).filter(q => q.by === s && q.uid < novas).length;
-      return x.hand.filter(c => c.gift?.uid < novas).length + x.deck.filter(c => c.uid < novas).length + [...x.hand, ...x.discard, ...x.board.filter(c => !c.home), ...b.sides[s === 'player' ? 'enemy' : 'player'].board.filter(c => c.home)].filter(c => !c.token && !CARDS[c.id].token && c.uid < novas).length + (x.field?.uid < novas ? 1 : 0) + (x.weapon?.uid < novas ? 1 : 0) + eq; };
+      return x.hand.filter(c => c.gift?.uid < novas).length + x.deck.filter(c => c.uid < novas).length + [...x.hand, ...x.discard, ...x.board.filter(c => !c.home), ...b.sides[s === 'player' ? 'enemy' : 'player'].board.filter(c => c.home)].filter(c => !c.token && !CARDS[c.id].token && c.uid < novas).length + x.fields.filter(f => f.uid < novas).length + (x.weapon?.uid < novas ? 1 : 0) + eq; };
     const total = { player: count('player'), enemy: count('enemy') }, rouba = ENEMIES[enemyId].passives?.includes('meu'); // o Rodolf fica com cartas suas: só o total se mantém
     for (let i = 0; i < 80 && !b.winner; i++) {
       if (b.active === 'enemy') enemyTurn(b);

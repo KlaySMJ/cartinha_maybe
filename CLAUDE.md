@@ -62,7 +62,7 @@ O chão de tábuas com faixas parecia uma esteira parada. K escolheu trocar por 
 - **Pedido de K:** um baralho inicial novo por classe, liberado ao vencer o Silverpawn com ela, com cartas próprias que não aparecem nos pacotes. Junto, 2 recompensas novas por tipo e um quinto tipo. Ele pediu para fazer tudo seguindo a nossa lógica e vai **ajustar depois**: nomes, números, frases e desenhos são escolhas nossas, a confirmar.
 - **Baralhos:** Temporada de Caça (Caçador, tipo Captura), Rodízio Suspeito (Shinobi, tipo Veneno) e No Ar (Hacker, tipo Ao Vivo). São 64 cartas. Tabelas e regras na seção 2.4 de `docs/regras.md`.
 - **Tela, a pedido de K:** a escolha do baralho vem depois da classe (`TELA.baralhos`). As duas opções aparecem e clicar em uma lista as cartas. O trancado pode ser visto, mas não escolhido.
-- **Código:** cartas em `src/data/cards/novos.js`, desenhos em `characters/novos.js`, testes em `tests/novos.test.js`. `CLASSES[cls].novo` guarda o baralho e o tipo. Nas cartas, `inicial` nunca sai em pacote ou loja e `novo` só sai com `run.novas`. O desbloqueio fica no navegador (`liberado` e `libera`, em `storage.js`; inimigo em `UNLOCK_ENEMY`).
+- **Código:** cartas em `src/data/cards/novos.js`, desenhos em `characters/novos.js`, testes em `tests/novos.test.js`. `CLASSES[cls].novo` guarda o baralho e o tipo. Nas cartas, `inicial` sai em pacote e loja só com `run.novas`, no tipo de `TIPO` (K mudou em 29/12; os tipos são escolha nossa), e `novo` só sai com `run.novas`. O desbloqueio fica no navegador (`liberado` e `libera`, em `storage.js`; inimigo em `UNLOCK_ENEMY`).
 - **Efeitos novos:** `g.capture`, `trap` (Caixote), `card.cap` e `c.cap` (carta capturada, custa 1 a mais), `g.poison` e `c.poison`, `g.mute` agora também em carta do jogador, `g.charge`, `g.warranty`, `side.fallenIds`. Alvos novos: `captura2`, `captura4` e `envenenada`.
 - **Para testar** (`index.html#teste`): menu, **Testar cartas novas (C)**: escolhe até 6 cartas, que já começam na mão com 7 de mana (`run.debug.mao`). Na tela de baralho, o trancado tem o botão Liberar (teste). Em Testar luta (D) também dá para trocar o baralho e liberar ou trancar todos.
 - **Artefato:** o jogo também está publicado para K em claude.ai, artefato "Guild for Hire" (só ele vê). Para atualizar, publicar `index.html` e o `dist` por cima.
@@ -162,7 +162,7 @@ K manda uma carta por vez, com o que muda. O que ele não citar fica como está.
 
 ## Herói na luta (26/12)
 
-Pedido de K: Shinobi e Hacker aparecem só da cintura para cima, cortados na tábua; o Caçador aparece inteiro, porque é baixinho. É só CSS (`#eu[data-cls]`, em `jogo.css`); as imagens não mudaram. No ataque com arma (`.avanca`) o corte some e o corpo todo aparece.
+Pedido de K: Shinobi e Hacker aparecem só da cintura para cima, cortados na tábua; o Caçador aparece inteiro, porque é baixinho. É só CSS (`#eu[data-cls]`, em `jogo.css`); as imagens não mudaram. Desde 29/12 o corte vale também no ataque com arma, a pedido de K.
 
 ## Rodada 10 e conclusão (26/12)
 
@@ -346,8 +346,9 @@ Pedido de K, aplicado **sem medir no simulador, por escolha dele**. O Lobo Solit
 
 Relatório: `docs/relatorio-fase-4.md`. Nenhuma regra mudou. Falas dos chefes e sons do Caçador estão em `docs/fase-4-proposta.md`, **não aprovados**.
 
-- **Efeito para cada carta especial, a pedido de K:** 30, em `src/ui/especiais.js`. Desenhos nossos, que ele vai ajustar. Especial nova precisa de uma entrada em `EFEITOS`; o teste cobra. Para ver: `index.html#teste`, Testar cartas novas, ou `efeito('fenix')` no console durante a luta.
-- **Entrada das especiais:** `destaca` e `coluna`, em `main.js`, só nas cartas do jogador. Toca o som `especial` se ele existir; hoje toca o da magia da classe.
+- **Efeito para cada carta especial, a pedido de K:** 30, em `src/ui/especiais.js`. Desenhos nossos, que ele vai ajustar. Especial nova precisa de uma entrada em `EFEITOS` ou `CHEGADA`; o teste cobra. Para ver: `index.html#teste`, Testar cartas novas, ou `efeito('fenix')` no console durante a luta.
+- **Desfoque atrás das janelas, a pedido de K (29/12):** `#cartas`, `#insp` e `#troca`, em `jogo.css`. Só na qualidade Completa; nas outras fica o fundo escuro.
+- **Entrada das especiais:** `destaca`, em `main.js`, só nas cartas do jogador. Toca o som `especial` se ele existir; hoje toca o da magia da classe.
 - **Qualidade visual** (Ajustes): Completa, Reduzida e Mínima, em `ajustes.js`; classes `leve` e `minima` na raiz. Efeito novo deve respeitar `seco()` ou `qualidade()`. Contorno azul, dano e alvos aparecem sempre.
 - **Carregamento:** os efeitos sonoros ficam em `dist/efeitos.js`, carregado no primeiro toque. A tela da missão já traz a próxima luta (`adianta`).
 - **Falta:** K ver os efeitos, e testar em celular de verdade, Firefox, Safari e Linux.
@@ -361,12 +362,40 @@ Item 3 da Fase 5, pedido e aprovado por K. Tabela em `docs/regras.md`; medição
 - **Medição:** lutas vencidas de 87% (F) a 65% (SSS), sem o salto que havia em SS. B e A quase não pesam (menos de 1 ponto, dentro da margem). O Caçador original é o que mais sofre no topo (48%).
 - **Falta:** `npm run treinar` e `npm run classificar`. O pagamento em moedas usa pesos nossos para as regras novas.
 
+## Ajustes pontuais (29/12)
+
+Seis etapas de `docs/ajustes-proposta.md`, aprovadas por K. **Sem medir no simulador, por ordem dele.** Testes em `tests/ajustes.test.js`.
+
+- **Ímpeto no lugar do Esquivo, em tudo:** ataca no turno em que entra e pode bater no herói com a mesa cheia. `hasKw(b, c, 'Investida')` já é verdadeiro para quem tem Ímpeto. A palavra Esquivo saiu do jogo; onde este arquivo ainda diz Esquivo, leia Ímpeto. Capanga 3/3 e Avestruz 2/2.
+- **Magias de campo juntas:** `side.fields` é uma lista (era `side.field`). Diferentes ficam juntas; igual soma turnos, ou `vezes` no Caixote. Vale para os chefes. Efeito de campo novo deve percorrer a lista, e nunca olhar só o primeiro.
+- **Veneno no chefe:** `side.poison`, 1 de dano por turno. `g.poisonAll` pega também o herói; `g.poisonRandom`, só quando não há criatura.
+- **Ver as pilhas:** clicar no baralho (na ordem de compra), no descarte ou no baralho do chefe (abre o descarte dele). Só depois da troca inicial. `verPilha`, em `main.js`.
+- **Embaralhar:** carta que embaralha algo no baralho embaralha o baralho inteiro (`intoDeck`). Regra de K.
+- **Ataque do Shinobi e do Hacker:** o corte na cintura continua durante o golpe.
+- **Cartas especiais:** o feixe de luz saiu. Em `especiais.js`, `EFEITOS` toca antes de a criatura, arma ou campo aparecer; `CHEGADA`, depois; `MOMENTOS`, durante a luta (menos de meio segundo). Especial nova precisa estar em `EFEITOS` ou `CHEGADA`. A Espada na Pedra não tem efeito, por decisão de K.
+- **Falta:** K jogar e avaliar os desenhos.
+
+## Planilha de 28/12 (29/12)
+
+As 54 mudanças de cartas pedidas por K estão no jogo: `docs/ajustes-planilha-2812.md`. **Sem medir no simulador, por ordem dele.** Os ids não mudaram, por causa das runs salvas. Onde este arquivo ainda usa um nome antigo, a tabela da planilha diz o novo.
+
+- **Baralhos:** Temporada de Caça virou **Pesk Pague** (pesca) e Rodízio Suspeito virou **Clã do Veneno** (ninjas e samurais com veneno).
+- **Desenhos:** 41, em `src/ui/art/characters/planilha.js`, todos nossos, para K avaliar. Os antigos dessas cartas saíram (estão no git). As vozes das criaturas que trocaram de tema seguem emprestadas.
+- **Código:** `g.nextCaptured` e `side.capNext` (próxima capturada mais barata ou com bônus), `side.dourada` (próxima arma que quebra vira Kunai Dourada, em `breakWeapon`), `side.magias` (magias da luta), ficha `hidra_ficha`. Arma agora também tem `onEnter`, ao ser jogada da mão.
+- **Condições:** `aoMorrer` conta os Ao morrer ativados. Uma run só chega a 3 passivas, contando a da classe, então o Plano de Carreira pede **escolher 4 passivas com o Caçador, somando as runs** (`contaPassiva`, em `ui/conquistas.js`). Escolha nossa, a confirmar.
+- **Outras escolhas nossas, a confirmar:** as Hidras 2/2 não invocam outras; "Troll" com dois L e "Mapa-Múndi" com hífen e acento.
+- **Frases ocultas (`fine`):** não mudaram, e várias ainda falam do tema antigo.
+- **Testar cartas novas (C)** agora lista também as cartas de descoberta.
+- **Falta:** K jogar e avaliar os desenhos.
+
 ## Depois
 
-- **Ajustes pontuais pedidos por K (29/12):** subplano em `docs/ajustes-proposta.md`, nada feito ainda. Ataque do Shinobi, ver baralho e descarte, magias de campo que somam, Veneno no chefe, efeitos das especiais e Investida nova.
+- **Ajustes pontuais:** feitos.
 - **PRD:** Fase 2 concluída. Fase 3 (idiomas) feita, falta K conferir. Fase 4 feita, menos falas e sons, que K deixou para depois. Da Fase 5, K pediu só a dificuldade da Ascensão, já feita.
-- **Fase 6 (terceiro baralho por classe):** proposta em `docs/fase-6-proposta.md`, **não aprovada**. K pediu para não rodar o simulador antes de tudo pronto.
-- A cópia do PRD em Downloads tem uma seção a mais, "Ajustes Pontuais", ainda não feita: detalhe de maldição e equipamento do inimigo ao passar o mouse, ver o baralho e o descarte durante a luta, e não comprar no primeiro turno (muda regra).
+- **Planilha de cartas de 28/12:** feita (seção acima). Próximo na ordem de K: Fase 6 e só então o simulador.
+- **Fase 6 (terceiro baralho por classe):** cartas revistas por K em `docs/fase-6-proposta.md`, nada no jogo ainda. Cada baralho é liberado ao vencer o último chefe da run com a classe (hoje, o Rodolf). Hacker revisto por K; Shinobi revisto por K na planilha; Caçador refeito com Rastrear (escolhe 1 de 3 criaturas do jogo e leva uma cópia), revisto por K na planilha. K pediu para não rodar o simulador antes de tudo pronto.
+- **Fase 7 (quarta classe):** só análise, a pedido de K (29/12), em `docs/fase-7-proposta.md`: Mestre de RPG (dados, nossa recomendação), Viajante do Tempo (cartas adiadas) e Lutador (paga com a vida). Nada aprovado. K descartou a ideia da Vó.
+- A cópia do PRD em Downloads tem uma seção a mais, "Ajustes Pontuais", ainda não feita: detalhe de maldição e equipamento do inimigo ao passar o mouse (ver o baralho e o descarte já foi feito) e não comprar no primeiro turno (muda regra).
 - Achar um lugar para o gráfico de custos do baralho, que K mandou tirar da caixa porque quebrava o texto.
 
 - Ajustar os números do Rodolf com K e dar a ele vozes e imagens próprias (falta no brief).

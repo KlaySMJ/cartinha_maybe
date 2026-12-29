@@ -2,7 +2,7 @@ import { t } from '../../idiomas/index.js';
 import { PASSIVES } from '../../data/passives/index.js';
 import { MAX_MANA } from '../../data/config.js';
 import { resolveDeaths } from './deaths.js';
-import { clearField, ctx, draw, sendBack, summon, tickPoison } from './effects.js';
+import { ctx, draw, dropField, sendBack, summon, tickHeroPoison, tickPoison } from './effects.js';
 import { emit } from './events.js';
 import { def, other } from './queries.js';
 import { improveWeapon, weaponTurnEnd, weaponTurnStart } from './weapons.js';
@@ -25,13 +25,14 @@ export function startTurn(b, s) {
   if (side.power?.cooldown > 0) side.power.cooldown--;
   emit(b, 'turn', { side: s }, s === 'player' ? t('Seu turno {0}', side.turns) : t('Turno de {0}', side.name));
   if (side.charge) { const n = side.charge; side.charge = 0; side.noFace = true; improveWeapon(b, s, { temp: n }); } // Treino na Cachoeira
-  const campo = side.field; // o que a passiva puser em campo agora só começa a contar no próximo turno
+  const campos = [...side.fields]; // o que entrar em campo agora só começa a contar no próximo turno
   for (const id of side.passives) PASSIVES[id].onTurnStart?.(ctx(b, s));
   // Invocações marcadas (Turnê Mundial). Sem espaço, espera o próximo turno.
   side.agenda = side.agenda.filter(x => { x.turns = Math.max(0, x.turns - 1); return x.turns || !summon(b, s, x.id); });
-  if (side.field && side.field === campo) {
-    def(side.field).onStart?.(ctx(b, s, { field: true }));
-    if (side.field.turns !== null && --side.field.turns <= 0) clearField(b, s);
+  for (const f of campos) {
+    if (b.winner || !side.fields.includes(f)) continue;
+    def(f).onStart?.(ctx(b, s, { field: true, campo: f.uid }));
+    if (f.turns !== null && --f.turns <= 0) dropField(b, s, f);
     resolveDeaths(b);
   }
   for (const c of [...b.sides[other(s)].board, ...side.board]) for (const q of [...c.equips]) if (q.by === s) def(q).onTick?.(ctx(b, s, { self: c.uid }));
@@ -50,8 +51,11 @@ export function endTurn(b) {
   for (const id of side.passives) PASSIVES[id].onTurnEnd?.(ctx(b, s));
   for (const c of [...side.board]) if (c.home) sendBack(b, c.uid); // criatura roubada volta no fim do turno
   for (const c of [...side.board]) if (c.hp > 0) def(c).onTurnEnd?.(ctx(b, s, { self: c.uid }));
-  if (side.field) def(side.field).onEnd?.(ctx(b, s, { field: true }));
-  if (b.sides[other(s)].field) def(b.sides[other(s)].field).onFoeEnd?.(ctx(b, other(s), { field: true }));
+  for (const f of [...side.fields]) def(f).onEnd?.(ctx(b, s, { field: true }));
+  for (const f of [...b.sides[other(s)].fields]) def(f).onFoeEnd?.(ctx(b, other(s), { field: true }));
+  tickHeroPoison(b, other(s)); // antes das passivas: conta como dano que ele sofreu neste turno
+  resolveDeaths(b);
+  if (b.winner) return;
   for (const id of b.sides[other(s)].passives) PASSIVES[id].onFoeTurnEnd?.(ctx(b, other(s)));
   tickPoison(b, other(s)); // o Veneno nas criaturas do oponente age no fim do seu turno
   resolveDeaths(b);

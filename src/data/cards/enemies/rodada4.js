@@ -17,7 +17,7 @@ export const rodada4 = {
   homenzinho_ficha: criatura('Clone Verde', '👽', 0, 1, 1, { token: true, fine: 'Saiu do milharal já falando mal do planeta.' }),
   homenzinho: criatura('Homenzinho Verde', '👽', 2, 1, 1, { text: 'Ao entrar: invoque outro Homenzinho Verde.', onEnter: g => g.summon('homenzinho'), fine: 'Vem em paz. Trouxe um raio, por via das dúvidas.' }),
   vaca: criatura('Vaca Abduzida', '🐄', 2, 2, 3, { text: 'Ao morrer: invoque um Clone Verde 1/1.', onDeath: g => g.summon('homenzinho_ficha'), fine: 'Viu as estrelas de perto. Prefere capim.' }),
-  sonda: criatura('Sonda Curiosa', '🛰️', 2, 2, 1, { kw: ['Esquivo'], fine: 'Só quer ver de perto. Bem de perto.' }),
+  sonda: criatura('Sonda Curiosa', '🛰️', 2, 2, 1, { kw: ['Ímpeto'], fine: 'Só quer ver de perto. Bem de perto.' }),
   androide: criatura('Androide Educado', '🤖', 4, 5, 5, { text: 'Ao entrar: sua outra criatura mais fraca volta para a sua mão.',
     onEnter: g => { const c = g.mine().filter(x => x.uid !== g.self).sort((x, y) => !!x.token - !!y.token || g.atk(x) + x.hp - g.atk(y) - y.hp)[0]; if (c) g.bounce(c.uid); }, fine: 'Pede licença antes de desintegrar.' }),
   mascarado: criatura('Mascarado', '🏒', 6, 2, 2, { text: 'Ao entrar: recebe +2/+2 para cada criatura inimiga.', fine: 'Como ele veio parar aqui?', onEnter: g => { const n = 2 * g.theirs().length; if (n) g.buff(g.self, n, n); } }),
@@ -32,7 +32,7 @@ export const rodada4 = {
   circulo: campo('Círculo no Milharal', '🌾', 2, 'Por 3 turnos: no início do turno do dono, invoque um Clone Verde 1/1.', { fine: 'Visto de cima, é um convite.', ai: 'campo', turns: 3, onStart: g => g.summon('homenzinho_ficha') }),
 
   // Vampiro de Praia
-  morcego: criatura('Morcego de Sunga', '🦇', 2, 1, 1, { kw: ['Esquivo', 'Investida'], fine: 'Dorme pendurado no guarda-sol.' }),
+  morcego: criatura('Morcego de Sunga', '🦇', 2, 1, 1, { kw: ['Ímpeto'], fine: 'Dorme pendurado no guarda-sol.' }),
   banhista: criatura('Banhista Pálido', '🩳', 2, 3, 2, { text: 'Ao entrar: gere na sua mão uma cópia de uma carta aleatória do seu baralho.', onEnter: g => g.copyFromDeck(), fine: 'Entrou no mar em 1743. A água ainda está fria.' }),
   salvavidas: criatura('Salva-Mortes', '🛟', 4, 2, 5, { text: 'Ao entrar: compre 2 cartas.', onEnter: g => g.draw(2), fine: 'Só resgata quem já se afogou.' }),
   conde: criatura('Conde do Quiosque', '🍹', 5, 5, 5, { text: 'Ao entrar: destrua sua outra criatura mais fraca para invocar mais um Conde do Quiosque.',

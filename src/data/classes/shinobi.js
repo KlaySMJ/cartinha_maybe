@@ -4,7 +4,7 @@ export const shinobi = {
   deck: ['aprendiz', 'aprendiz', 'ferreira', 'ferreira', 'clone_malfeito', 'sapo_burocrata', 'espada_usada', 'katana', 'bomba_fumaca', 'shuriken'],
   deckName: 'Herança do Clã',
   // segundo baralho inicial, liberado ao vencer o UNLOCK_ENEMY com a classe. arch: tipo de recompensa que vem junto
-  novo: { name: 'Rodízio Suspeito', pitch: 'Sirva veneno e espere o prato agir.', arch: 'veneno', deck: ['baiacu', 'baiacu', 'garcom', 'garcom', 'sushiman', 'faca_sashimi', 'espeto', 'wasabi', 'molho_vencido', 'vapor'] },
+  novo: { name: 'Clã do Veneno', pitch: 'Envenene em silêncio e espere agir.', arch: 'veneno', deck: ['baiacu', 'baiacu', 'garcom', 'garcom', 'sushiman', 'faca_sashimi', 'espeto', 'wasabi', 'molho_vencido', 'vapor'] },
   passive: 'kunai_inata',
   archetypes: { golpe: 'Golpe Único', forja: 'Forja', sombras: 'Sombras', arremesso: 'Arremesso', veneno: 'Veneno' },
   power: {
@@ -22,9 +22,8 @@ export const shinobi = {
       cond: { de: 'rec', chave: 'arma', meta: 8, texto: 'Ataque com uma arma de 8 ou mais de ataque.' },
     },
     tempero: {
-      name: 'Tempero da Casa', icon: '🌶️', text: 'Veneno 2 em todas as criaturas inimigas.',
+      name: 'Tempero da Casa', icon: '🌶️', text: 'Veneno 2 em todos os inimigos.',
       req: 2, reqEvent: 'melhoria', reqText: 'melhorias na arma', cooldown: 2,
-      whyNot: g => (g.theirs().length ? '' : t('Precisa de uma criatura inimiga em campo.')),
       use: g => g.poisonAll(2),
       cond: { de: 'soma', chave: 'veneno', meta: 25, texto: 'Aplique 25 de Veneno.' },
     },

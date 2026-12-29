@@ -38,7 +38,7 @@ test('Acertou, Ganhou compra só se matar; Jogar a Arma Fora quebra a arma e pas
   let x = setup('shinobi', { hand: ['acertou'], foes: ['rato'], weapon: 'katana' }); x.joga(0, [x.f[0].uid]); assert.equal(x.p.hand.length, 2);
   x = setup('shinobi', { hand: ['acertou'], foes: ['orc'], weapon: 'katana' }); x.joga(0, [x.f[0].uid]); assert.equal(x.p.hand.length, 0);
   x = setup('shinobi', { hand: ['jogar_fora'], foes: ['capanga'], weapon: 'katana' }); const hp = x.e.hp; x.joga(0, [x.f[0].uid]);
-  assert.equal(x.p.weapon, null); assert.equal(x.e.hp, hp - 4); assert.equal(x.p.discard.filter(c => c.id === 'katana').length, 1);
+  assert.equal(x.p.weapon, null); assert.equal(x.e.hp, hp - 3); assert.equal(x.p.discard.filter(c => c.id === 'katana').length, 1);
   x = setup('shinobi', { hand: ['jogar_fora'], foes: ['capanga'], weapon: 'katana' }); x.f[0].block = true; x.joga(0, [x.f[0].uid]); assert.equal(x.e.hp, hp); assert.equal(x.e.board.length, 1);
 });
 test('Colecionadora, Malabarista, Caixa de Kunais e Cinto Cheio', () => {

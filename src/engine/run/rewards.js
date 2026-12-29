@@ -8,15 +8,15 @@ import { solta } from './descoberta.js';
 
 export { makeSpecials } from './descoberta.js';
 
-// Tipos e cartas que a run pode oferecer. Só o quinto tipo depende do desbloqueio (run.novas); as recompensas novas dos tipos antigos valem sempre.
+// Tipos e cartas que a run pode oferecer. O quinto tipo e as iniciais do segundo baralho dependem do desbloqueio (run.novas); as recompensas novas dos tipos antigos valem sempre.
 export const archetypesOf = run => Object.keys(CLASSES[run.cls].archetypes).filter(a => run.novas || a !== CLASSES[run.cls].novo.arch);
-export const cartasDe = (arch, run) => Object.keys(CARDS).filter(id => CARDS[id].arch === arch && solta(run, id));
+export const cartasDe = (arch, run) => Object.keys(CARDS).filter(id => CARDS[id].arch === arch && (run.novas || !CARDS[id].inicial) && solta(run, id));
 export const daClasse = run => archetypesOf(run).flatMap(a => cartasDe(a, run));
 
 // Freela: tipos de outra classe que servem para qualquer uma. Ficam fora as cartas que dependem de arma ou de um baralho próprio, e o quinto tipo.
 // A lista é de ids, e não uma busca no texto, para não depender da redação nem do idioma. O teste cobra carta nova que cite arma.
-export const USA_ARMA = new Set('aprendiz ferreira clone_malfeito sapo_burocrata bomba_fumaca discipulo raposa tutorial grito fita bigorna afiador cosplay manual bumerangue acertou jogar_fora colecionadora malabarista caixa_kunais ultimo_capitulo dardos_bar sensei tres_episodios rival bigorna_estima garantia disco_praia cao_busca'.split(' '));
-const servePraTodos = id => { const d = CARDS[id]; return d.type !== 'arma' && !d.needsDeck && !d.needsScripts && !USA_ARMA.has(id); };
+export const USA_ARMA = new Set('aprendiz ferreira clone_malfeito sapo_burocrata bomba_fumaca vapor discipulo raposa tutorial grito fita bigorna afiador cosplay manual bumerangue acertou jogar_fora colecionadora malabarista caixa_kunais ultimo_capitulo dardos_bar sensei tres_episodios rival bigorna_estima garantia disco_praia cao_busca'.split(' '));
+const servePraTodos = id => { const d = CARDS[id]; return d.type !== 'arma' && !d.inicial && !d.needsDeck && !d.needsScripts && !USA_ARMA.has(id); };
 export const freelas = run => Object.keys(CLASSES).filter(k => k !== run.cls).flatMap(k => Object.keys(CLASSES[k].archetypes).filter(a => a !== CLASSES[k].novo.arch).map(arch => ({ cls: k, arch, pool: cartasDe(arch, run).filter(servePraTodos) }))).filter(f => f.pool.length >= PACK_SIZE);
 
 export function makePacks(run, size = 3) {

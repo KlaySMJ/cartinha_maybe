@@ -3,7 +3,7 @@ import { t } from '../../idiomas/index.js';
 import { poderDe } from '../../data/classes/index.js';
 import { PASSIVES } from '../../data/passives/index.js';
 import { resolveDeaths } from './deaths.js';
-import { ativa, attach, autoSlot, clearField, countForPower, ctx, damageHero, enter, foeAttacked, guard, heroHit, joined, revenge, soak, trap } from './effects.js';
+import { ativa, attach, autoSlot, countForPower, ctx, damageHero, enter, foeAttacked, guard, heroHit, joined, putField, revenge, soak, trap } from './effects.js';
 import { emit } from './events.js';
 import { attackTargets, canAttack, cardLimit, combatDamage, couponFor, def, find, getAtk, getCost, hasKw, isToken, openSlots, other, validTargets, whyNotPlay, whyNotPower } from './queries.js';
 import { pick } from '../rng.js';
@@ -38,7 +38,7 @@ export function playCard(b, s, uid, { tributes = [], targets = [], slot } = {}) 
   side.cardsPlayed++;
   if (card.id === 'script') side.scripts++;
   if (isCreature) { if (side.discount) side.turn.descontou = true; side.discount = 0; }
-  else if (d.type !== 'arma') { side.spellDiscount = 0; menos = side.hex; side.hex = 0; side.spellsPlayed++; countForPower(b, s, 'magia'); }
+  else if (d.type !== 'arma') { side.spellDiscount = 0; menos = side.hex; side.hex = 0; side.spellsPlayed++; side.magias = (side.magias || 0) + 1; countForPower(b, s, 'magia'); }
   emit(b, 'play', { side: s, id: card.id, targets }, `${side.name}: ${d.name}.`);
   if (d.type === 'magia' || d.type === 'campo') side.lastSpell = card.id;
   for (const id of cupons) ativa(b, s, id);
@@ -59,7 +59,7 @@ export function playCard(b, s, uid, { tributes = [], targets = [], slot } = {}) 
       if (b.winner) return;
     }
     const c = newCreature(card, s);
-    if (card.cap) c.cap = true;
+    if (card.cap) { c.cap = true; const n = side.capNext?.bonus || 0; c.atk += n; c.hp += n; c.maxHp += n; side.capNext = null; }
     if (side.nextBuff) { c.atk += side.nextBuff.atk; c.hp += side.nextBuff.hp; c.maxHp += side.nextBuff.hp; side.nextBuff = null; }
     if (d.tribe && side.nextOf[d.tribe]) { c.atk += side.nextOf[d.tribe]; side.nextOf[d.tribe] = 0; }
     for (const id of side.passives) PASSIVES[id].onPlayCreature?.(ctx(b, s), c);
@@ -78,10 +78,9 @@ export function playCard(b, s, uid, { tributes = [], targets = [], slot } = {}) 
     attach(b, s, find(b, targets[0]), card);
   } else if (d.type === 'arma') {
     equipWeapon(b, s, card.id, uid);
+    d.onEnter?.(ctx(b, s));
   } else if (d.type === 'campo') {
-    clearField(b, s);
-    side.field = { uid, id: card.id, turns: d.turns ?? null };
-    emit(b, 'field', { side: s });
+    putField(b, s, card.id, uid);
   } else {
     const byPower = side.copyNext && d.cost <= COPY_MAX_COST;
     const echo = !byPower && !side.once.echo && side.passives.some(id => d.cost <= (PASSIVES[id].echo ?? -1));
@@ -116,7 +115,7 @@ export function cutTurn(b) { if (b.cut && !b.winner && b.active === 'player') en
 function afterSpell(b, s, uid, spell) {
   const side = b.sides[s];
   for (const c of [...side.board]) if (!b.winner && side.board.includes(c)) def(c).onSpell?.(ctx(b, s, { self: c.uid }), spell);
-  if (!b.winner && side.field && side.field.uid !== uid) def(side.field).onSpell?.(ctx(b, s, { field: true }), spell);
+  for (const f of [...side.fields]) if (!b.winner && f.uid !== uid) def(f).onSpell?.(ctx(b, s, { field: true }), spell);
   resolveDeaths(b);
   if (b.winner) return;
   for (const id of side.passives) PASSIVES[id].onSpell?.(ctx(b, s), spell);
@@ -128,7 +127,7 @@ export function attack(b, uid, target) {
   if (!c || !canAttack(b, c)) throw new Error(t('Esta criatura não pode atacar agora.'));
   if (!attackTargets(b, c).includes(target)) throw new Error(t('Alvo inválido.'));
   c.attacks--;
-  const side = b.sides[c.owner], resort = side.field && def(side.field).resort && !c.home;
+  const side = b.sides[c.owner], resort = side.fields.some(f => def(f).resort) && !c.home;
   if (resort) side.reserved = c.slot; // ninguém ocupa a coluna de quem vai voltar
   strike(b, c, target);
   if (!resort || b.cut) { side.reserved = null; return cutTurn(b); }

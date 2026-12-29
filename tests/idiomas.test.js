@@ -24,7 +24,7 @@ test('Freela: a lista das cartas que dependem de arma acompanha o texto delas', 
 const RAIZ = fileURLToPath(new URL('..', import.meta.url)), textos = chaves(RAIZ);
 test('inglês e espanhol estão completos, com os mesmos números, valores e palavras-chave', () => assert.deepEqual(validaTraducoes(textos), []));
 test('a conferência acusa tradução que falta, número trocado, palavra-chave esquecida, valor perdido e sobra', () => {
-  const T = structuredClone(TRADUCOES.en); delete T.cartas.ping; T.cartas.ram[1] = T.cartas.ram[1].replace('2', '3'); T.cartas.revoada[1] = T.cartas.revoada[1].replace('Elusive', 'speed');
+  const T = structuredClone(TRADUCOES.en); delete T.cartas.ping; T.cartas.ram[1] = T.cartas.ram[1].replace('2', '3'); T.cartas.revoada[1] = T.cartas.revoada[1].replace('Momentum', 'speed');
   delete T.textos.Baralho; T.textos['{0} caiu.'] = 'It fell.'; T.textos.sobra = 'extra'; T.palavras.Veneno.texto = 'Poison 2.';
   const e = validaTraducoes(textos, { en: T }); assert.equal(e.length, 7);
   for (const x of ['"ping": sem tradução', '"ram": números', '"revoada": palavras-chave', '"Baralho"', '"{0} caiu."', '"sobra"', '"Veneno": os números']) assert.ok(e.some(l => l.includes(x)), x);

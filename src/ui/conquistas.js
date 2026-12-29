@@ -23,6 +23,8 @@ export const novaConta = salva => { l = Object.assign(contaNova(), salva); }; //
 export const contaAtual = () => l;
 export const vigia = (ev, teste) => olha(l, ev, teste ? null : ficha); // luta de teste não entra na ficha
 export const toqueNaSineta = () => { l.toques++; };
+// Uma passiva escolhida, na run de verdade.
+export function contaPassiva(run) { if (run.debug) return; const k = 'passivas.' + run.cls; ficha.soma[k] = (ficha.soma[k] || 0) + 1; confereAgora(run); }
 // Confere depois de cada jogada, ao entrar numa rodada e no fim da luta. Lutas de teste não contam.
 export function confereAgora(run, extra = {}) {
   if (run.debug) return;

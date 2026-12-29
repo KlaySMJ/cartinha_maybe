@@ -39,7 +39,7 @@ export function resolveDeaths(b) {
       for (const ally of [...side.board]) if (!dead.includes(ally)) def(ally).onAllyDeath?.(ctx(b, s, { self: ally.uid, near: c.slot }), c);
       const rival = b.sides[other(s)];
       for (const x of [...rival.board]) if (!dead.includes(x)) def(x).onFoeDeath?.(ctx(b, other(s), { self: x.uid }), c);
-      if (side.field) def(side.field).onAllyDeath?.(ctx(b, s, { field: true }));
+      for (const f of [...side.fields]) def(f).onAllyDeath?.(ctx(b, s, { field: true }));
       for (const x of ['player', 'enemy']) for (const id of b.sides[x].passives) PASSIVES[id].onAnyDeath?.(ctx(b, x), c);
     }
   }
@@ -73,7 +73,7 @@ function rise(b) {
   if (!vida || e.once.rise) return false;
   emit(b, 'fall', {}, t('{0} caiu.', e.name));
   sweepBoards(b); growTusks(b, 'enemy'); e.once.rise = true; e.fase = 2;
-  e.hp = e.maxHp = vida; e.heroStone = 0;
+  e.hp = e.maxHp = vida; e.heroStone = 0; e.poison = 0;
   if (b.active === 'player') b.cut = true;
   emit(b, 'rise', {}, t('{0} se levantou como um javali, com {1} de vida.', e.name, vida));
   const p = b.sides.player; for (let i = Math.min(2, p.deck.length); i > 0; i--) draw(b, 'player'); // último fôlego: não causa fim de baralho

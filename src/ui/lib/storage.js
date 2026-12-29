@@ -36,7 +36,9 @@ export function carregaLuta(run) {
   try {
     const s = JSON.parse(localStorage.getItem(lugar(run))); if (run.stage !== 'missao' || s?.v !== 1 || s.chave !== chaveDe(run) || s.luta.phase === 'mulligan') return null;
     for (const x of Object.values(s.luta.sides)) for (const c of x.board) { c.equips ??= c.equip ? [c.equip] : []; delete c.equip; } // luta salva quando cada criatura levava só um
-    for (const x of Object.values(s.luta.sides)) if ([...x.hand, ...x.deck, ...x.discard, ...x.board, ...(s.luta.escolha?.cartas || []), ...x.board.flatMap(c => c.equips), x.weapon, x.field].some(c => c && !CARDS[c.id]) || x.passives.some(id => !PASSIVES[id])) return null;
+    for (const x of Object.values(s.luta.sides)) { x.fields ??= x.field ? [x.field] : []; delete x.field; } // luta salva quando cada lado só tinha uma magia de campo
+    for (const x of Object.values(s.luta.sides)) for (const c of [...x.board, x.weapon]) for (const k of ['kw', 'tempKw']) if (c?.[k]) c[k] = c[k].map(p => (p === 'Esquivo' ? 'Ímpeto' : p)); // e quando o Ímpeto era Esquivo
+    for (const x of Object.values(s.luta.sides)) if ([...x.hand, ...x.deck, ...x.discard, ...x.board, ...(s.luta.escolha?.cartas || []), ...x.board.flatMap(c => c.equips), x.weapon, ...x.fields].some(c => c && !CARDS[c.id]) || x.passives.some(id => !PASSIVES[id])) return null;
     for (const x of Object.values(s.luta.sides)) x.ativou ??= {}; // luta salva antes da contagem de passivas
     return { luta: { poder: null, escolha: null, regras: [], ...s.luta, events: [] }, conta: s.conta };
   } catch { return null; }

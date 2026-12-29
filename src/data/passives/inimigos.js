@@ -55,7 +55,7 @@ export const inimigos = {
   asduas: { name: 'Na Dúvida, as Duas', icon: '🪄', text: 'Com metade da vida ou menos, lança duas magias por turno.', onTurnStart: g => { if (g.side.hp <= g.side.maxHp / 2) g.castRandom(); } },
   atira: { name: 'Atira Primeiro', icon: '🏹', text: 'A partir do segundo turno dela, dispara 2 flechas de 1 de dano por turno em alvos aleatórios entre você e suas criaturas.', onTurnStart: g => { if (g.side.turns > 1) g.volley(); },
     // a rajada: também é ativada pelo Urso Cheio de Flechas; com os Óculos de Grau, vira uma flecha só, de 3 de dano mais 1 por flecha extra
-    volley: g => { const mira = g.side.field && g.def(g.side.field).aim, n = (mira ? 3 : 2) + g.mine().reduce((t, c) => t + (g.def(c).arrows || 0), 0); if (mira) g.shoot(1, n, { passiva: true }); else g.shoot(n, 1, { passiva: true }); } },
+    volley: g => { const mira = g.side.fields.some(f => g.def(f).aim), n = (mira ? 3 : 2) + g.mine().reduce((t, c) => t + (g.def(c).arrows || 0), 0); if (mira) g.shoot(1, n, { passiva: true }); else g.shoot(n, 1, { passiva: true }); } },
   acertei: { name: 'Acertei?', icon: '🎯', text: 'Na primeira vez em cada turno que uma flecha mata uma criatura, dispara outra de 3 de dano em um alvo aleatório.', onArrowKill: g => { if (g.side.turn.acertei) return; g.side.turn.acertei = true; g.announce(t('Acertei?')); g.shoot(1, 3, { passiva: true }); } },
   // Rodada 8
   // Lince: o baú abre nos turnos pares dele, primeiro a espada, depois um item sorteado. side.item guarda o próximo, para o ícone mostrar.

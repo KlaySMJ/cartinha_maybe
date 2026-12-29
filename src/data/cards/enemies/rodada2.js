@@ -3,7 +3,7 @@ import { criatura, magia, equipamento, campo } from '../helpers.js';
 export const rodada2 = {
   batedor: criatura('Goblin Batedor', '👺', 1, 2, 1, { tribe: 'goblin', text: 'Ao entrar: invoque uma Caixa 0/1.', onEnter: g => g.summon('caixa') }),
   goblin_ko: criatura('Goblin K.O.', '🥊', 2, 2, 1, { tribe: 'goblin', text: 'Quando outro goblin seu morre, invoque um Goblin 1/1 com Investida.', fine: 'Pq K.O. nunca tá em campo?', onAllyDeath: (g, c) => { if (g.def(c).tribe === 'goblin') g.summon('goblin_ficha'); } }),
-  ladrao: criatura('Goblin Ladrão', '💰', 2, 2, 1, { tribe: 'goblin', kw: ['Esquivo'] }),
+  ladrao: criatura('Goblin Ladrão', '💰', 2, 2, 1, { tribe: 'goblin', kw: ['Ímpeto'] }),
   dinamite: criatura('Goblin da Dinamite', '🧨', 2, 1, 2, { tribe: 'goblin', text: 'Ao morrer: cause 2 de dano a um inimigo aleatório.', onDeath: g => g.damage(g.randomFoe(), 2) }),
   chefegoblin: criatura('Chefe Goblin', '👑', 4, 3, 4, { tribe: 'goblin', text: 'Ao entrar: seus outros goblins recebem +1/+1.',
     onEnter: g => g.mine().forEach(c => { if (c.uid !== g.self && g.def(c).tribe === 'goblin') g.buff(c.uid, 1, 1); }) }),

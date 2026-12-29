@@ -4,7 +4,7 @@ import { nomePalavra, PALAVRAS, palavrasDe, trocaPalavras } from '../data/keywor
 
 const DES = {
   Investida: '<path d="M6 12h20M4 20h16M6 28h20"/><path class="c" d="M24 6l12 14-12 14z"/>',
-  Esquivo: '<path d="M6 32c2-16 12-22 22-20"/><path class="c" d="M25 4l11 9-12 7z"/><circle class="c" cx="13" cy="12" r="4"/>',
+  Ímpeto: '<path d="M6 32c2-16 12-22 22-20"/><path class="c" d="M25 4l11 9-12 7z"/><circle class="c" cx="13" cy="12" r="4"/>',
   Atropelar: '<path class="c" d="M5 14h14V6l16 14-16 14v-8H5z"/><path d="M36 8v24"/>',
   Tributo: '<path class="c" d="M20 5l5 9 10 2-7 8 1 10-9-4-9 4 1-10-7-8 10-2z"/><path d="M14 37h12"/>',
   Oferenda: '<path class="c" d="M20 4c8 8 9 13 5 19H15c-4-6-3-11 5-19z"/><path d="M6 26h28l-4 9H10z"/>',

@@ -6,11 +6,11 @@ import { idioma, TRADUCOES } from '../idiomas/index.js';
 
 export const PALAVRAS = {
   Investida: { texto: 'Pode atacar no turno em que entra.' },
-  Esquivo: { texto: 'Pode atacar o herói mesmo com criaturas inimigas em campo.' },
+  Ímpeto: { texto: 'Pode atacar no turno em que entra e pode atacar o herói mesmo com criaturas inimigas em campo.' },
   Atropelar: { texto: 'Ao atacar uma criatura, o dano que sobra atinge o herói inimigo.' },
   Tributo: { texto: 'Para jogar, sacrifique essa quantidade de criaturas suas. Isso conta como morte.' },
   Oferenda: { texto: 'Ativa quando a criatura é sacrificada, e você também compra 1 carta. Uma vez por turno, você pode sacrificar de graça uma criatura com Oferenda. Tributar também ativa.' },
-  Veneno: { texto: 'No fim do turno do oponente dela, a criatura sofre esse dano. Depois, o Veneno diminui 1. Vários venenos se somam.' },
+  Veneno: { texto: 'No fim do turno do oponente dela, a criatura sofre esse dano. Depois, o Veneno diminui 1. Vários venenos se somam. Em um herói, causa sempre 1 de dano por turno.' },
   Fumaça: { texto: 'Cada carga anula o próximo dano que seu herói receberia. Máximo de 3.' },
   Arremesso: { forma: '[Aa]rremess(?:os?|e)', texto: 'Gasta 1 de durabilidade da sua arma e causa o ataque dela, sem levar dano de volta. Sem arma, causa 1.' },
   Capturar: { forma: '[Cc]aptur(?:ar|adas?|ou|e|a)', texto: 'A criatura inimiga sai de campo sem morrer, e uma cópia dela, com a vida cheia, vai para a sua mão até o fim da luta, custando 1 a mais. Com a mão cheia, a cópia se perde.' },

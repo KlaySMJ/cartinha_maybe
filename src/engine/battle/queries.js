@@ -30,6 +30,7 @@ const auraKw = (b, c, kw) => hordeKw(b.sides[c.owner], def(c), kw);
 // Vilão Principal: a partir da fase marcada, magias, comuns ou de campo, não afetam o herói desse lado.
 export const spellProof = (b, s) => b.sides[s].passives.some(id => PASSIVES[id].spellProof <= (b.sides[s].fase || 0));
 export function hasKw(b, c, kw) {
+  if (kw === 'Investida' && hasKw(b, c, 'Ímpeto')) return true; // Ímpeto inclui a Investida
   return !!(auraKw(b, c, kw) || def(c).kw?.includes(kw) || c.kw.includes(kw) || c.tempKw.includes(kw) || c.equips.some(q => def(q).kw?.includes(kw)));
 }
 // Dano que a criatura sofre em combate com outra criatura.
@@ -42,9 +43,8 @@ export function getAtk(b, c) {
   if (fixo !== undefined) return Math.max(0, fixo + c.tempAtk);
   const has = kw => hasKw(b, c, kw);
   let a = c.atk + c.tempAtk + eq + (def(c).extraAtk?.(side, c) || 0);
-  if (side.field) a += def(side.field).atkBonus?.(has) || 0;
-  const contra = b.sides[other(c.owner)].field;
-  if (contra) a += def(contra).foeAtk || 0;
+  for (const f of side.fields) a += def(f).atkBonus?.(has) || 0;
+  for (const f of b.sides[other(c.owner)].fields) a += def(f).foeAtk || 0;
   for (const id of side.passives) a += PASSIVES[id].atkBonus?.(has) || 0;
   return Math.max(0, a);
 }
@@ -53,14 +53,13 @@ export const couponFor = (side, id, d) => { const q = PASSIVES[id].coupon; retur
 export function getCost(b, s, card) {
   const side = b.sides[s], d = def(card);
   let cost = d.cost - (card.menos || 0);
-  if (d.type === 'criatura') cost -= side.discount + (d.saving?.(side) || 0) + (card.cap ? side.board.reduce((n, c) => n + (def(c).capSaving || 0), 0) - 1 : 0); // capturada custa 1 a mais
+  if (d.type === 'criatura') cost -= side.discount + (d.saving?.(side) || 0) + (card.cap ? (side.capNext?.menos || 0) - 1 : 0); // capturada custa 1 a mais
   else {
     cost -= side.spellDiscount + (d.type === 'arma' ? 0 : side.hex);
     for (const src of [...side.board.map(def), ...side.passives.map(id => PASSIVES[id])]) cost -= src.spellSaving?.(side) || 0;
   }
   for (const id of side.passives) if (couponFor(side, id, d)) cost -= PASSIVES[id].coupon.menos;
-  const foeField = b.sides[other(s)].field;
-  if (foeField && def(foeField).toll && side.cardsPlayed === 0) cost += def(foeField).toll;
+  if (side.cardsPlayed === 0) for (const f of b.sides[other(s)].fields) cost += def(f).toll || 0;
   return Math.max(0, cost);
 }
 // d: a carta que vai mirar. Magia não pode escolher um herói imune a magias.
@@ -104,15 +103,15 @@ export function whyNotPlay(b, s, uid) {
 export const hidden = (b, s) => b.sides[s].barrel > 0;
 // Magia de campo que impede a criatura de atacar, ou ''.
 export function heldBy(b, c) {
-  const contra = b.sides[other(c.owner)].field;
-  return contra && c.hp <= (def(contra).drown || 0) ? def(contra).name : '';
+  const f = b.sides[other(c.owner)].fields.find(x => c.hp <= (def(x).drown || 0));
+  return f ? def(f).name : '';
 }
 export function canAttack(b, c) {
   return !b.winner && b.phase === 'main' && b.active === c.owner && c.attacks > 0 && !c.stone && (!c.sick || hasKw(b, c, 'Investida')) && getAtk(b, c) > 0 && !heldBy(b, c);
 }
 export function attackTargets(b, c) {
   const foe = other(c.owner), list = b.sides[foe].board.map(x => x.uid);
-  if (!c.noHero && (!list.length || hidden(b, foe) || hasKw(b, c, 'Esquivo'))) list.push('hero:' + foe);
+  if (!c.noHero && (!list.length || hidden(b, foe) || hasKw(b, c, 'Ímpeto'))) list.push('hero:' + foe);
   return list;
 }
 export function whyNotPower(b) {

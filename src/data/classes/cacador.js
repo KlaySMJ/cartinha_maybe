@@ -4,7 +4,7 @@ export const cacador = {
   deck: ['estagiario', 'estagiario', 'cavaleiro', 'cavaleiro', 'entregadora', 'entregadora', 'capanga', 'orc', 'rescisao', 'adicional'],
   deckName: 'Mão de Obra Barata',
   // segundo baralho inicial, liberado ao vencer o UNLOCK_ENEMY com a classe. arch: tipo de recompensa que vem junto
-  novo: { name: 'Temporada de Caça', pitch: 'Enfraqueça, capture e use contra o dono.', arch: 'captura', deck: ['minhoca', 'minhoca', 'perdigueiro', 'perdigueiro', 'rede_borboleta', 'rede_borboleta', 'pescador', 'estilingue', 'avestruz', 'mamute'] },
+  novo: { name: 'Pesk Pague', pitch: 'Enfraqueça, fisgue e use contra o dono.', arch: 'captura', deck: ['minhoca', 'minhoca', 'perdigueiro', 'perdigueiro', 'rede_borboleta', 'rede_borboleta', 'pescador', 'estilingue', 'avestruz', 'mamute'] },
   passive: 'reposicao',
   archetypes: { descartaveis: 'Descartáveis', brutamontes: 'Brutamontes', ligeiros: 'Ligeiros', equipados: 'Equipados', captura: 'Captura' },
   power: {

@@ -29,7 +29,7 @@ export function heroAttackTargets(b, s) {
   const side = b.sides[s], foe = other(s), list = b.sides[foe].board.map(c => c.uid);
   if (!side.weapon) return [];
   if (side.noFace) return list; // Treino na Cachoeira: neste turno, só criaturas
-  if (!list.length || hidden(b, foe) || side.stepped || weaponKw(side.weapon, 'Esquivo')) list.push('hero:' + foe);
+  if (!list.length || hidden(b, foe) || side.stepped || weaponKw(side.weapon, 'Ímpeto')) list.push('hero:' + foe);
   return list;
 }
 export const canOffer = (b, c) => myTurn(b, c.owner) && !!def(c).offer && !b.sides[c.owner].offered;
@@ -46,11 +46,11 @@ function breakWeapon(b, s) {
   if (w.garantia && side.hand.length < HAND_LIMIT) { side.weapon = null; side.hand.push({ uid: w.uid, id: w.id }); emit(b, 'draw', { side: s, uid: w.uid, de: 'arma' }, t('{0} voltou para a mão: estava na garantia.', name)); }
   dropWeapon(b, s);
   emit(b, 'weapon', { side: s }, t('{0} quebrou.', name));
-  def(w).onBroken?.(ctx(b, s));
+  if (side.dourada && !side.weapon) { side.dourada = false; equipWeapon(b, s, 'kunai_dourada'); } // Kunai Dourada: a próxima que quebra vira outra
   for (const p of b.sides[s].passives) PASSIVES[p].onBreak?.(ctx(b, s));
   for (const c of [...b.sides[s].board]) if (c.hp > 0 && !c.doomed) def(c).onBreak?.(ctx(b, s, { self: c.uid }));
 }
-const wear = (b, s) => { const side = b.sides[s]; if (!def(side.weapon).forever && !(side.field && def(side.field).keepsWeapon) && --side.weapon.dur <= 0) breakWeapon(b, s); };
+const wear = (b, s) => { const side = b.sides[s]; if (!def(side.weapon).forever && !side.fields.some(f => def(f).keepsWeapon) && --side.weapon.dur <= 0) breakWeapon(b, s); };
 // Arremesso: gasta 1 de durabilidade (ou quebra a arma) e devolve o dano. Sem arma, é uma Kunai de 1, que não conta como arma.
 // kunai: arremessa uma Kunai avulsa, sem gastar a arma.
 export function throwPower(b, s, { quebra = false, kunai = false } = {}) {

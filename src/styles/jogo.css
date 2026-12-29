@@ -134,6 +134,8 @@ svg .f{stroke:var(--ink);stroke-width:3;stroke-linejoin:round;stroke-linecap:rou
 .salto{z-index:72;pointer-events:none;font-size:76px;width:200px;text-align:center;margin-left:-100px}
 .pap{z-index:35;width:26px;height:18px;border:3px solid var(--ink);pointer-events:none}
 #insp,#cartas,#troca{inset:-540px -960px;z-index:80;background:#160c1ee0;display:none;place-items:center}
+/* Desfoque atrás das janelas: só na qualidade Completa, porque pesa em aparelho fraco. */
+:root:not(.leve) :is(#insp,#cartas,#troca){background:#160c1eb3;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
 #insp{z-index:98}#cartas{z-index:94}#troca{z-index:78}#insp.on,#cartas.on,#troca.on{display:grid}
 #insp .cx{display:flex;gap:90px;align-items:center;transform:scale(calc(.55 + .45*var(--t)))}
 #insp .mold{position:relative;width:420px;height:630px}#insp .carta{transform:scale(1.4);transform-origin:0 0}
@@ -210,12 +212,18 @@ svg .f{stroke:var(--ink);stroke-width:3;stroke-linejoin:round;stroke-linecap:rou
 .carta.arma .aba{display:none}.carta.arma .corpo{border-radius:8px;box-shadow:inset 0 -10px 0 #1a102038,inset 0 0 0 7px #aeb7cc}.arma .texto{padding-bottom:30px}
 .uni .selo{border:4px solid var(--ink);border-radius:50%;overflow:hidden;background:var(--verde);width:64px;height:64px;box-shadow:0 0 0 4px var(--verde)}.uni .selo.mald{box-shadow:0 0 0 4px #8a5fc4}.uni.rival .selos{top:-202px;left:50px}.uni .selo:not(:only-child){width:50px;height:50px}.uni .selo+.selo{margin-top:-4px}.uni .selo.resto{display:grid;place-items:center;font-size:24px;background:var(--ink);color:#fff}
 .ofer{position:absolute;left:-130px;top:-92px;z-index:23;background:#8a5fc4;border:4px solid var(--ink);border-radius:10px;padding:5px 12px;font:700 calc(18px*var(--t))/1.15 Gra}.ofer:hover{transform:translateY(-3px)}.ofer[hidden]{display:none}
-#arma{left:386px;top:762px;width:100px;height:100px;z-index:53}#arma[hidden],#rarma[hidden],.cpo[hidden]{display:none}.disco{position:absolute;inset:0;border-radius:50%;border:6px solid var(--ink);overflow:hidden;background:var(--lilas)}
+#arma{left:386px;top:762px;width:100px;height:100px;z-index:53}#arma[hidden],#rarma[hidden]{display:none}.disco{position:absolute;inset:0;border-radius:50%;border:6px solid var(--ink);overflow:hidden;background:var(--lilas)}
 #arma .et,#rarma .et{position:absolute;width:54px;height:54px;bottom:-16px;z-index:2}#arma .et .num,#rarma .et .num{position:absolute;inset:0;display:grid;place-items:center;font-size:29px}#arma .at,#rarma .at{left:-14px}#arma .vi,#rarma .vi{right:-14px}
 #arma.pronta .disco{box-shadow:0 0 0 6px var(--ceu),0 0 20px 8px #8fe3ff99}#eu.pronta .figh>*{filter:drop-shadow(4px 0 0 var(--ceu)) drop-shadow(-4px 0 0 var(--ceu)) drop-shadow(0 -4px 0 var(--ceu)) drop-shadow(0 0 12px #8fe3ff99)}#eu{cursor:default}#eu.pronta{cursor:pointer}
 .corte-golpe{width:240px;height:240px;margin:-120px;z-index:72;pointer-events:none}.corte-golpe svg{width:100%;height:100%}
 #fumaca{left:14px;top:640px;width:56px;z-index:53}#fumaca i{display:block;width:56px;height:50px;margin-bottom:4px}
-.cpo{width:92px;height:92px;z-index:20}.cpo .disco{border-radius:18px 14px 20px 13px;box-shadow:0 0 0 5px var(--rosa)}.cpo .num{position:absolute;right:-14px;bottom:-14px;font-size:38px}#campo-eu{left:408px;top:534px}#campo-ri{left:1200px;top:196px}
+.cpo{position:absolute;width:92px;height:92px;z-index:20}.cpo .disco{border-radius:18px 14px 20px 13px;box-shadow:0 0 0 5px var(--rosa)}.cpo .num{position:absolute;right:-14px;bottom:-14px;font-size:38px}.cpo{transition:left .25s var(--sai),top .25s var(--sai)}
+/* Veneno e proteção no herói */
+.vh{position:absolute;width:62px;height:72px;z-index:3}.vh[hidden]{display:none}.vh svg{position:absolute;inset:0;width:100%;height:100%}.vh .num{position:absolute;inset:16px 0 0;display:grid;place-items:center;font-size:33px}#eu .vh{right:-6px;bottom:92px}#rival .vh{right:0;top:172px}
+.divino{position:absolute;left:50%;top:-158px;width:180px;height:180px;margin-left:-100px;pointer-events:none;z-index:1;display:none}.divino svg{width:100%;height:100%}#eu.deus .divino{display:block;animation:resp 3s infinite ease-in-out}#eu.deus .figh{filter:drop-shadow(0 0 16px #ffe46b)}.leve #eu.deus .figh,.leve #eu.deus .divino{filter:none;animation:none}
+/* Pilhas que abrem as cartas */
+:is(#deck,#descarte,#rivaldeck){cursor:pointer}:is(#deck,#descarte,#rivaldeck):hover .num{color:#8fe3ff}:is(#deck,#descarte,#rivaldeck):focus-visible{outline:5px solid var(--ceu);outline-offset:4px;border-radius:12px}
+.mc .ordem{position:absolute;left:50%;bottom:-18px;transform:translateX(-50%);font-size:34px}.mc.proxima .carta{outline:14px solid var(--ceu);outline-offset:4px;border-radius:26px}.mc.proxima .ordem{color:#8fe3ff}.grade.pilhas{gap:34px 20px}#mana small{position:absolute;left:4px;top:48px;font:700 calc(19px*var(--t))/1 Atk;color:#ffb3a0;-webkit-text-stroke:5px var(--ink);paint-order:stroke fill;white-space:nowrap}
 #estado{left:92px;top:948px;display:flex;gap:8px;z-index:53;pointer-events:none}#estado span{background:var(--manila);color:var(--ink);border:3px solid var(--ink);border-radius:8px;padding:1px 9px 3px;font:700 calc(15px*var(--t))/1.2 Atk;white-space:nowrap}
 #passivas{left:0;top:0;width:0;height:0;z-index:53}#passivas .extra{position:absolute}#passivas .dorme .quadro{opacity:.4;filter:grayscale(1)}.extra .quadro{border-radius:50%}
 #rivaldeck .pilha{position:absolute;left:0;top:-32px;width:72px;height:104px;background:var(--carim);border:4px solid var(--ink);border-radius:8px;box-shadow:5px 5px 0 #8f2247,5px 5px 0 3px var(--ink)}#rivaldeck .num{position:absolute;left:0;width:72px;top:26px;text-align:center;font-size:32px}
@@ -236,10 +244,9 @@ svg .f{stroke:var(--ink);stroke-width:3;stroke-linejoin:round;stroke-linecap:rou
 /* Herói de corpo grande sobre o próprio pedestal, como o chefe. */
 #eu{left:40px;top:546px;width:320px;height:326px;z-index:52}#eu.avanca{z-index:66}
 #eu .figh{position:absolute;inset:0 0 14px;transform-origin:50% 100%}#eu .figh>img{position:absolute;left:50%;bottom:0;width:auto;height:440px;translate:-50% 0;transform-origin:50% 100%;animation:resp 3s infinite ease-in-out}
-/* Shinobi e Hacker aparecem da cintura para cima, cortados na tábua. O Caçador é baixinho e aparece inteiro. No salto do ataque as pernas aparecem. */
-#eu:is([data-cls=shinobi],[data-cls=hacker]) .figh>img{height:var(--h);bottom:calc(var(--h)*-.42);clip-path:inset(-30px -30px 42%);transition:clip-path .2s;transform-origin:50% 58%}
+/* Shinobi e Hacker aparecem da cintura para cima, cortados na tábua. O Caçador é baixinho e aparece inteiro. O corte vale também no ataque. */
+#eu:is([data-cls=shinobi],[data-cls=hacker]) .figh>img{height:var(--h);bottom:calc(var(--h)*-.42);clip-path:inset(-30px -30px 42%);transform-origin:50% 58%}
 #eu[data-cls=shinobi] .figh>img{--h:650px;translate:calc(-50% + 18px) 0}#eu[data-cls=hacker] .figh>img{--h:660px;translate:calc(-50% - 34px) 0}
-#eu.avanca:is([data-cls=shinobi],[data-cls=hacker]) .figh>img{clip-path:inset(-30px)}
 #eu .pau{left:-6px;right:-6px;bottom:-4px}#eu .plaq{position:absolute;left:12px;bottom:-14px;transform:rotate(-2deg);white-space:nowrap;padding:4px 18px 6px;border:4px solid var(--ink);border-radius:9px;color:var(--ink);background:var(--manila);font:700 calc(23px*var(--t))/1.2 Gra}
 #eu .vida{position:absolute;right:-30px;bottom:-26px;width:118px;height:118px;z-index:2}#eu .vida svg{position:absolute;inset:0;width:100%;height:100%}#eu .vida .num{position:absolute;inset:0;display:grid;place-items:center;font-size:58px}
 @media(prefers-reduced-motion:reduce){#eu .figh>img{animation:none}}
@@ -457,9 +464,8 @@ dfn{font-style:normal}.pc{font-weight:700;cursor:help}.pcond{cursor:help}.carta 
 .minima :is(.vaga.on,#poder .aura,#poder .onda,#rival .figc,#eu .figh,#eu .figh>img,.quem img,.chefao,.heroi,.suor i,.panico .vida,.aponta path,.aponta circle,.holofotes i,.uni.encantada::after){animation:none!important}
 .minima .uni.encantada::after,.minima .uni.sono::after{animation:none!important}.minima :is(.suor,.pap,#luz,#luz2){display:none}
 .minima :is(#mao .carta,#foco .carta,.mostra){box-shadow:none}.minima .uni.cansada .fig{filter:none;opacity:.72}
-/* Carta especial em jogo: raios atrás da carta e coluna de luz na chegada. Só transform e opacity se mexem. */
+/* Carta especial em jogo: raios atrás da carta. Só transform e opacity se mexem. */
 .raios{left:560px;top:70px;width:800px;height:800px;z-index:59;pointer-events:none}.raios i{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,var(--luz) 0 18%,transparent 62%),repeating-conic-gradient(var(--luz) 0 9deg,transparent 9deg 24deg);-webkit-mask:radial-gradient(circle,#000 25%,transparent 70%);mask:radial-gradient(circle,#000 25%,transparent 70%);animation:gira 9s infinite linear}@keyframes gira{to{transform:rotate(1turn)}}.leve .raios i{animation:none;background:radial-gradient(circle,var(--luz) 0 18%,transparent 62%)}
-.coluna{width:240px;height:640px;z-index:19;pointer-events:none;background:linear-gradient(90deg,transparent,var(--luz) 30%,#fff 50%,var(--luz) 70%,transparent);-webkit-mask:linear-gradient(transparent,#000 45%,#000 88%,transparent);mask:linear-gradient(transparent,#000 45%,#000 88%,transparent)}
 /* Peças dos efeitos das cartas especiais (especiais.js) */
 .fxe{pointer-events:none;will-change:transform,opacity}.fxe>svg{display:block;width:100%;height:100%;overflow:visible}.fxe.veu{inset:-540px -960px}
 .tecla,.balao{display:grid;place-items:center;width:100%;height:100%;box-sizing:border-box;font-size:42px;border:5px solid var(--ink);border-radius:14px;background:#f3f0e6;color:var(--ink);-webkit-text-stroke:0;box-shadow:0 7px 0 #77708f}.balao{border-radius:32px;box-shadow:none}

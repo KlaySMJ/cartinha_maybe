@@ -129,7 +129,7 @@ test('ataque do herói segue a mesa vazia e recebe dano de volta', () => {
   assert.equal(p.hp, p.maxHp - 2); // 3 do Slime Gordo, menos 1 da passiva da classe
 });
 
-test('Atropelar na arma passa o excesso; Esquivo ignora a mesa', () => {
+test('Atropelar na arma passa o excesso; Ímpeto ignora a mesa', () => {
   const { b, e, f } = setup({ foes: ['gosminha'], weapon: 'martelo' });
   B.heroAttack(b, f[0].uid);
   assert.equal(e.hp, e.maxHp - 3);

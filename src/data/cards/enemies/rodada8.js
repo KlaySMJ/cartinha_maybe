@@ -6,7 +6,7 @@ export const rodada8 = {
   // Lince
   vaso: criatura('Vaso Falante', '🏺', 1, 0, 3, { text: 'Ao morrer: compre 1 carta.', onDeath: g => g.draw(1), fine: 'Só queria uma tarde inteira. Inteira mesmo.' }),
   grama: magia('Cortar Grama', '🌿', 1, 'Sorteie: restaure 3 de vida, compre 1 carta ou cause 2 de dano a um inimigo aleatório.', { ai: 'sempre', fine: 'Tem dinheiro ali. Ninguém sabe quem perde.', play: g => g.oneOf([() => g.heal(3), () => g.draw(1), () => g.damage(g.randomFoe(), 2)])() }),
-  fadinha: criatura('Fadinha Grudenta', '🧚', 2, 1, 1, { kw: ['Esquivo'], text: 'Ao entrar: a arma do seu herói recebe +1 de ataque.', onEnter: g => { if (g.side.weapon) g.improve({ atk: 1 }); }, fine: 'Ei! Ei! Ei! Ei! Escuta!' }),
+  fadinha: criatura('Fadinha Grudenta', '🧚', 2, 1, 1, { kw: ['Ímpeto'], text: 'Ao entrar: a arma do seu herói recebe +1 de ataque.', onEnter: g => { if (g.side.weapon) g.improve({ atk: 1 }); }, fine: 'Ei! Ei! Ei! Ei! Escuta!' }),
   osso: magia('Bumerangue de Osso', '🦴', 2, 'Cause 1 de dano a 2 inimigos aleatórios. Compre 1 carta.', { ai: 'sempre', fine: 'Sempre volta. O cachorro também.', play: g => { for (const t of g.sampleFoes(2)) g.damage(t, 1); g.draw(1); } }),
   lince_jovem: criatura('Lince Jovem', '🐱', 2, 3, 2, { kw: ['Investida'], fine: 'Já quebra vaso. Ainda não alcança o baú.' }),
   escudo_madeira: equipamento('Escudo de Madeira', '🛡️', 2, 'Recebe +0/+3 e bloqueia o primeiro dano que sofrer.', { hp: 3, ai: 'equipar', fine: 'Não deixar perto da tocha.', onAttach: g => { g.me().block = true; } }),
@@ -26,7 +26,7 @@ export const rodada8 = {
   barril: criatura('Barril Suspeito', '🛢️', 0, 0, 3, { token: true, text: 'Ao morrer: soa o alarme e entra um Guarda de Plantão 3/2.', onDeath: g => { g.barrelBroken(); g.show('alarm', {}); g.summon('guarda_plantao'); }, fine: 'Estava ali ontem? Deve ser impressão.' }),
   guarda_plantao: criatura('Guarda de Plantão', '❗', 0, 3, 2, { token: true, kw: ['Investida'], fine: 'Acordou com um ponto de exclamação na cabeça.' }),
   reforco: criatura('Reforço', '💂', 0, 2, 1, { token: true, fine: 'Chegou correndo. Volta ao posto em 99 segundos.' }),
-  arbusto: criatura('Arbusto que Anda', '🌳', 1, 1, 2, { kw: ['Esquivo'], text: 'No início de cada turno seu: recebe +1 de ataque.', onTurnStart: g => g.buff(g.self, 1, 0), fine: 'Ontem estava do outro lado do muro.' }),
+  arbusto: criatura('Arbusto que Anda', '🌳', 1, 1, 2, { kw: ['Ímpeto'], text: 'No início de cada turno seu: recebe +1 de ataque.', onTurnStart: g => g.buff(g.self, 1, 0), fine: 'Ontem estava do outro lado do muro.' }),
   guarda_distraido: criatura('Guarda Distraído', '💂', 1, 4, 4, { text: 'Quando um barril do seu lado é quebrado, não ataca no próximo turno.', onBarrel: g => g.distract(g.self), fine: 'Quem está aí? Deve ter sido o vento.' }),
   dardo: magia('Dardo Sonífero', '💉', 2, 'Uma criatura inimiga dorme e não ataca no próximo turno.', { target: ['inimiga'], fine: 'Boa noite. São três da tarde.', play: g => g.sleep(g.targets[0]) }),
   barril_reserva: magia('Barril de Reserva', '🛢️', 1, 'Invoque um Barril Suspeito 0/3.', { ai: 'invocar', needsSpace: true, fine: 'Veio com furinhos para os olhos.', play: g => g.summon('barril') }),
