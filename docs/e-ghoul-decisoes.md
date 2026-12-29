@@ -7,7 +7,7 @@ Complementa `docs/fase-7-proposta.md`, do branch `prd-fases-0-1`, e vale no luga
 | 3. Baralho 3, Cemitério de Pets | Mudanças pedidas por K aplicadas |
 | Poderes alternativos | Números de K |
 | Passivas liberáveis dos baralhos 2 e 3 | Aprovadas por K |
-| 4. Recompensas de cada tipo | Em andamento, começando por Ghosting |
+| 4. Recompensas de cada tipo | Ghosting revisto por K. Recaída proposta. Faltam Pets e os dois tipos complementares |
 | 5. Outras passivas da classe | Falta |
 | 6. Cartas especiais | Falta |
 
@@ -48,13 +48,26 @@ A passiva da classe, Contatos Antigos, vale para os três baralhos.
 | Cemitério de Pets | Osso Enterrado | Comece cada luta com um Cachorrinho no descarte. |
 | Cemitério de Pets | Barriga Cheia | A cada 2 turnos, ao remover uma carta do seu descarte, restaure 2 de vida. |
 
-## Recompensas de Ghosting (proposta, falta K revisar)
+## Recompensas de Ghosting (revistas por K)
 
 | Carta | Tipo | Custo | Texto |
 |---|---|---|---|
 | Indireta | Magia | 1 | Cause 2 de dano a uma criatura. Se você descartou uma carta neste turno, cause 4. |
-| Vai e Volta | Criatura | 1 | 1/2. Ao descartar: no fim do turno, volta para a sua mão. |
-| Mensagem Repetida | Magia | 1 | Descarte 1 carta. O Ao descartar dela ativa duas vezes. |
+| Ex Insistente | Criatura | 1 | 1/2. Ao descartar: no fim do turno, volta para a sua mão. |
+| Mensagem Repetida | Magia | 3 | Descarte 1 carta. O Ao descartar dela ativa duas vezes. |
 | Deixou no Vácuo | Magia | 2 | Ao jogar ou descartar: uma criatura inimiga perde o próximo ataque. |
-| Stalker de Lençol | Criatura | 3 | 2/4. Uma vez por turno, quando você descarta uma carta, cause 1 de dano a um inimigo aleatório. |
-| Médium Sem Sinal | Criatura | 4 | 3/4. Ao entrar: descarte 1 carta. Invoque dois Fantasminhas 1/1. |
+| Stalker de Lençol | Criatura | 3 | 2/4. Uma vez por turno, quando você descarta uma carta, cause 1 de dano a todos os inimigos. |
+| Amiga Gótica | Criatura | 4 | 3/4. Ao entrar: descarte 1 carta. Invoque uma Aparição 2/2. |
+
+K não citou Indireta e Deixou no Vácuo, que ficaram como estavam. O "uma vez por turno" do Stalker e os atributos da Amiga Gótica também.
+
+## Recompensas de Recaída (proposta, falta K revisar)
+
+| Carta | Tipo | Custo | Texto |
+|---|---|---|---|
+| Cupido Demitido | Criatura | 2 | 2/3. Quando você invoca uma criatura do seu descarte, ela recebe +1/+1. |
+| Dar um Tempo | Magia | 2 | Uma criatura sua em campo vai para o descarte e é invocada de lá na hora, com a vida cheia. |
+| Grupo dos Ex | Magia | 3 | Invoque do seu descarte duas criaturas de custo 2 ou menos. |
+| Ex Músico | Criatura | 4 | 4/4. Se for invocado do descarte, compre 2 cartas. |
+| Ex Ciumento | Criatura | 4 | 3/5. Se for invocado do descarte, destrua a criatura inimiga com menos vida. |
+| Ex de Outra Cidade | Criatura | 5 | 5/6. Ao descartar: sua próxima magia neste turno custa 1 a menos. |
