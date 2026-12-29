@@ -17984,7 +17984,7 @@ ${liberou3 ? `<div class="liberou fim"><b>${t("Baralho liberado: {0}", CLASSES[r
       if (!el) return;
       const P = PASSIVES[el.dataset.ps], tip = $2("#tip");
       tip.classList.toggle("dapc", q === "#cartas");
-      tip.innerHTML = `<b>${P.name}</b>${P.text}${explica(P.text)}`;
+      tip.innerHTML = `<div class="med"><i>${quadro2("p_" + el.dataset.ps)}</i><b>${P.name}</b></div>${P.text}${explica(P.text)}`;
       let { x, y } = perto(el, tip);
       const o4 = q === "#cartas" && $2("#cartas .escolhas .esc:last-child");
       if (o4) {
