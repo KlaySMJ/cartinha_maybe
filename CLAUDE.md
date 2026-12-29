@@ -84,7 +84,7 @@ O chão de tábuas com faixas parecia uma esteira parada. K escolheu trocar por 
 - **Loja da rodada 9, a pedido de K (26/12):** já aparece na run. Vencer a 9 dá pacote, carta especial (`SPECIAL_ROUNDS` agora inclui a 9) e loja e segue para a rodada 10. A última rodada só paga recompensas se tiver loja em `SHOP_COINS`; por isso a 10 encerra direto.
 - **Medição da loja da rodada 3 (400 runs por classe, antes e depois):** Caçador 33% e 29%, Shinobi 38% e 37%, Hacker 32% e 32%. Dentro da margem de erro. O jogador simulado nunca usa Trocar passiva.
 - **Escolhas nossas, para K avaliar:** opção mais cara que a bolsa da visita não aparece, e antes do primeiro boss a troca de passiva só oferece as normais.
-- **Trocar passiva, a pedido de K (29/12):** o nome da passiva devolvida mostra o texto dela ao passar o mouse, tocar ou clicar (`.dev` e `data-ps`). As dicas do jogo inteiro (`#tip`, `.dicaobj`) seguem o padrão das janelas: fundo roxo e título amarelo, a pedido dele.
+- **Trocar passiva, a pedido de K (29/12):** o nome da passiva devolvida mostra o texto dela ao passar o mouse, tocar ou clicar (`.dev` e `data-ps`). As opções da troca (`.esc`) seguem o padrão das janelas, com fundo roxo e título amarelo. A dica (`#tip`) continua clara no jogo todo, decisão dele.
 - **Para testar:** menu, Testar loja (L), "Depois da rodada 3", "5" ou "9".
 - **Dados da run:** `run.bonusHp` guarda a vida da Marmita e vai para `createBattle`.
 
