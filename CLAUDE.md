@@ -321,9 +321,20 @@ Proposta aprovada por K (`docs/fase-2-proposta.md`), com as mudanças que ele pe
 - **Fontes:** ficam as atuais (Grandstander e Atkinson), decisão de K em 29/12. Não propor Grenze Gotisch nem Bree Serif de novo.
 - **Recusado por K:** "Combina com" nas passivas e nas cartas especiais, as três linhas de perfil da classe e o gráfico de custos na caixa do baralho.
 
+## Fase 3 do PRD: idiomas (29/12)
+
+Proposta aprovada por K (`docs/fase-3-proposta.md`). Relatório: `docs/relatorio-fase-3.md`. Nenhuma regra mudou.
+
+- **Decisões de K:** nomes engraçados são adaptados em cada idioma, e não ao pé da letra; Rodolf é sério nos três; palavras desenhadas nas artes ficam em português, menos o selo "Quitado".
+- **Carta, passiva ou texto novo precisa entrar em `src/idiomas/en.js` e `es.js`.** Sem isso a montagem para. Texto de tela vai em `t('...')`.
+- **Português padronizado:** gerar (carta nova na mão), restaurar (vida), receber (bônus), voltar para a mão. Lista em `docs/fase-3-textos.md`.
+- **Escolha:** em Ajustes. A página recarrega e a luta volta do mesmo ponto.
+- **Quadro da missão:** subiu um pouco, porque o botão passava da borda em dois chefes.
+- **Falta:** revisão por quem fala inglês e espanhol, e comparar o texto de cada carta com o código dela.
+
 ## Depois
 
-- **PRD:** Fase 2 concluída. Fase 3 (idiomas): proposta em `docs/fase-3-proposta.md`, esperando K decidir nomes, padronização e palavras nas artes. Nada implementado.
+- **PRD:** Fase 2 concluída. Fase 3 (idiomas) feita, falta K conferir. A próxima é a Fase 4, e as partes que pedem proposta esperam a aprovação dele.
 - Achar um lugar para o gráfico de custos do baralho, que K mandou tirar da caixa porque quebrava o texto.
 
 - Ajustar os números do Rodolf com K e dar a ele vozes e imagens próprias (falta no brief).

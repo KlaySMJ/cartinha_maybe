@@ -94,8 +94,8 @@ JavaScript puro em módulos, sem framework. O esbuild junta `src` em `dist`. Ima
 |---|---|
 | `npm install` | Só na primeira vez (Node 20 ou mais novo) |
 | `npm run montar` | Gera `dist`. Obrigatório depois de editar `src` |
-| `npm test` | Confere os dados, monta e testa. Em 29/12: 240 testes, todos passam |
-| `npm run validar` | Confere os dados: ids repetidos ou inexistentes, efeitos sem registro, arquivos que faltam, cartas inacessíveis. Também roda dentro do `montar`, que para se houver problema |
+| `npm test` | Confere os dados, monta e testa. Em 29/12: 255 testes, todos passam |
+| `npm run validar` | Confere os dados: ids repetidos ou inexistentes, efeitos sem registro, arquivos que faltam, cartas inacessíveis e traduções. Também roda dentro do `montar`, que para se houver problema |
 | `npm run referencia -- 40` | Retrato do balanceamento, com sementes fixas, para comparar antes e depois de uma mudança (cerca de 4 min) |
 | `npm run simular -- 100 shinobi normal arqueira` | Mede uma luta. Classe pode ser `todas`; nível, `rapido`, `normal` ou `forte` |
 | `npm run simular -- 100 hacker normal --novo` | Runs com o segundo baralho. `--novas`: baralho original com o quinto tipo. `--descobertas`, `--nivel=5` (classe A) e `--poder=entrevista` também funcionam |
@@ -140,6 +140,13 @@ Para jogar, abra `index.html`. O mapa das pastas está no `README.md`.
 - Inimigo com arma: `side.weapon` funciona dos dois lados. A IA decide o golpe em `heroStrike`. Antes de criar uma carta, confira também se o nome já existe (a Espada na Pedra do Caçador quase virou duas).
 - Não edite `dist` à mão.
 - No PC do dono, os arquivos usam fim de linha do Windows (CRLF), menos os de `dist`.
+
+### Idiomas
+
+- O português fica junto dos dados e das telas. Inglês e espanhol: `src/idiomas/en.js` e `es.js`. Cartas e passivas pelo id; o resto, pelo próprio texto em português.
+- Texto novo na tela ou no motor vai dentro de `t('...')`. Valores são `{0}`; plural é `{0|carta|cartas}`.
+- `src/idiomas/aplica.js` troca os textos dos dados quando a página abre. Por isso é o primeiro import do `main.js`, e trocar o idioma recarrega a página.
+- Mudou um texto em português? A tradução dele perde a chave. O `npm run validar` avisa e a montagem para.
 
 ## Outros documentos
 

@@ -294,9 +294,9 @@ Um gênio de pijama que veio de outro mundo por engano. **Transforma várias mag
 |---|---|---|---|---|
 | 2 | Ping | Magia comum | 1 | Cause 3 de dano a um inimigo. |
 | 1 | Script Pronto | Magia comum | 0 | Cause 1 de dano a uma criatura. |
-| 1 | Baixar Mais RAM | Magia comum | 2 | Compre 1 carta. Coloque um Script Pronto na sua mão e embaralhe 2 no seu baralho. |
+| 1 | Baixar Mais RAM | Magia comum | 2 | Compre 1 carta. Gere um Script Pronto na sua mão e embaralhe 2 no seu baralho. |
 | 1 | Sobrecarga | Magia comum | 3 | Cause 6 de dano a um inimigo. |
-| 1 | Goblin do Marketing | Criatura | 2 | 2/3. Ao entrar: coloque um Script Pronto na sua mão. |
+| 1 | Goblin do Marketing | Criatura | 2 | 2/3. Ao entrar: gere um Script Pronto na sua mão. |
 | 1 | Robô Aspirador | Criatura | 1 | 2/2 |
 | 2 | Drone de Café | Criatura | 2 | 2/4. Ao jogar uma magia, recebe +1 de ataque neste turno. |
 | 1 | Suporte Técnico | Criatura | 3 | 3/4. Ao entrar: sua próxima magia neste turno custa 2 a menos. |
@@ -366,7 +366,7 @@ Um gênio de pijama que veio de outro mundo por engano. **Transforma várias mag
 | Brutamontes | Elefante em Loja de Cristais | Criatura | 5 | 7/6. Tributo 1. Ao entrar: cause 2 de dano a todas as outras criaturas, inclusive as suas. |
 | Brutamontes | Campeão de Luta Livre | Criatura | 4 | 5/5. Tributo 1. Uma vez por turno, ao atacar e matar uma criatura, pode atacar de novo. |
 | Ligeiros | Skatista de Escudo | Criatura | 3 | 2/3. Investida. Depois de atacar, recebe +1 de ataque. |
-| Ligeiros | Atalho Duvidoso | Magia comum | 1 | Uma criatura sua ganha Esquivo neste turno. Compre 1 carta. |
+| Ligeiros | Atalho Duvidoso | Magia comum | 1 | Uma criatura sua recebe Esquivo neste turno. Compre 1 carta. |
 | Equipados | Espada de Espuma | Equipamento | 2 | +2 de ataque. Ao morrer: esta carta volta para o seu baralho. |
 | Equipados | Costureira de Capas | Criatura | 3 | 2/3. Uma vez por turno, ao jogar um equipamento, compre 1 carta. |
 
@@ -411,9 +411,9 @@ Um gênio de pijama que veio de outro mundo por engano. **Transforma várias mag
 | Qtd. | Carta | Tipo | Custo | Atributos e texto |
 |---|---|---|---|---|
 | 1 | O Chat Decide | Magia comum | 2 | Lance uma magia aleatória do Hacker de custo 2 ou menos. |
-| 2 | Boa Noite, Chat | Magia comum | 1 | Coloque na sua mão uma magia aleatória do Hacker. Embaralhe um Encerrar a Live no seu baralho. |
-| 2 | Fã Número Um | Criatura | 1 | 1/2. Ao entrar: coloque na sua mão uma magia aleatória do Hacker. |
-| 2 | Fantasma | Criatura | 2 | 2/4. Ao entrar: coloque na sua mão uma magia aleatória de outra classe. |
+| 2 | Boa Noite, Chat | Magia comum | 1 | Gere na sua mão uma magia aleatória do Hacker. Embaralhe um Encerrar a Live no seu baralho. |
+| 2 | Fã Número Um | Criatura | 1 | 1/2. Ao entrar: gere na sua mão uma magia aleatória do Hacker. |
+| 2 | Fantasma | Criatura | 2 | 2/4. Ao entrar: gere na sua mão uma magia aleatória de outra classe. |
 | 2 | React | Magia comum | 1 | Cause 1 de dano a um inimigo aleatório, duas vezes. |
 | 1 | Moderador Implacável | Criatura | 3 | 3/2. Ao entrar: Cale uma criatura inimiga. |
 
@@ -423,21 +423,21 @@ Um gênio de pijama que veio de outro mundo por engano. **Transforma várias mag
 
 | Tipo | Carta | Tipo de carta | Custo | Atributos e texto |
 |---|---|---|---|---|
-| Ao Vivo | El Code | Criatura | 3 | 3/3. Ao entrar: coloque na sua mão uma magia aleatória do Hacker, que custa 3 a menos. |
-| Ao Vivo | Doação Anônima | Magia comum | 2 | Coloque na sua mão 2 magias aleatórias de qualquer classe, que custam 1 a menos. |
-| Ao Vivo | Clipa Isso | Magia comum | 1 | Coloque na sua mão uma magia aleatória do Hacker, que custa 3 a menos. |
+| Ao Vivo | El Code | Criatura | 3 | 3/3. Ao entrar: gere na sua mão uma magia aleatória do Hacker, que custa 3 a menos. |
+| Ao Vivo | Doação Anônima | Magia comum | 2 | Gere na sua mão 2 magias aleatórias de qualquer classe, que custam 1 a menos. |
+| Ao Vivo | Clipa Isso | Magia comum | 1 | Gere na sua mão uma magia aleatória do Hacker, que custa 3 a menos. |
 | Ao Vivo | Live de 24H | Magia de campo | 3 | Por 3 turnos: no início do seu turno, lance uma magia aleatória do Hacker. |
-| Ao Vivo | Betty | Criatura | 4 | 3/5. Uma vez por turno, ao lançar uma magia de custo 2 ou menos, coloque na sua mão uma magia aleatória do Hacker. |
+| Ao Vivo | Betty | Criatura | 4 | 3/5. Uma vez por turno, ao lançar uma magia de custo 2 ou menos, gere na sua mão uma magia aleatória do Hacker. |
 | Ao Vivo | R.A.I.D | Magia comum | 5 | Invoque 3 criaturas aleatórias do Hacker de custo 2 ou menos. |
 | Ao Vivo | Avatar de Dragão | Criatura | 7 | 5/6. Ao entrar: lance 3 magias aleatórias de qualquer classe. |
 | Spam | Aceitar Todos os Cookies | Magia comum | 1 | Cause 1 de dano a um inimigo para cada magia que você jogou neste turno, contando esta. |
 | Spam | Robô de Telemarketing | Criatura | 3 | 2/4. Ao jogar sua terceira magia no turno, cause 3 de dano ao herói inimigo. |
-| Bots | Geladeira Inteligente | Criatura | 3 | 2/5. No fim do seu turno, se você jogou uma magia, recupere 2 de vida. |
+| Bots | Geladeira Inteligente | Criatura | 3 | 2/5. No fim do seu turno, se você jogou uma magia, restaure 2 de vida. |
 | Bots | Torradeira de Combate | Criatura | 2 | 3/3. Ao jogar sua segunda magia no turno, pode atacar mais uma vez. |
 | Malware | Termos de Uso | Equipamento | 1 | Maldição: quando a criatura ataca, o herói dela sofre 2 de dano. |
 | Malware | Acesso Remoto | Magia comum | 3 | Escolha uma criatura inimiga. Ela causa o próprio ataque como dano a outro inimigo aleatório. |
 | Nuvem | Restaurar Sistema | Magia comum | 2 | Embaralhe no seu baralho as 4 últimas magias comuns do seu descarte. Compre 1 carta. |
-| Nuvem | Ovelha Elétrica | Criatura | 2 | 2/2. Ao entrar: embaralhe 2 Pings no seu baralho. Ao morrer: coloque um Script Pronto na sua mão. |
+| Nuvem | Ovelha Elétrica | Criatura | 2 | 2/2. Ao entrar: embaralhe 2 Pings no seu baralho. Ao morrer: gere um Script Pronto na sua mão. |
 
 ---
 
@@ -458,7 +458,7 @@ Todos são sugestões. **[S39]** Cada um ensina uma parte do jogo.
 | 2 | Rato | 2 | 1/1. Ao entrar: recebe +1 de ataque para cada outro rato do seu lado, e o bônus fica. A Ninhada invoca esta mesma criatura como ficha, sem o bônus. |
 | passiva | Ratazana Real | 5 | 10/10. Sofre o dobro do dano ao lutar com criaturas. Arma e magia causam dano normal. |
 
-**Lobo Solitário (12 de vida).** Ensina a se defender de pressão. *Sozinho Me Deito, Sem Chifres Me Levanto:* No início do turno dele, se ele tiver só uma criatura em campo, ela ganha +1 de vida, que fica até o fim da luta.
+**Lobo Solitário (12 de vida).** Ensina a se defender de pressão. *Sozinho Me Deito, Sem Chifres Me Levanto:* No início do turno dele, se ele tiver só uma criatura em campo, ela recebe +1 de vida, que fica até o fim da luta.
 
 | Qtd. | Carta | Custo | Texto |
 |---|---|---|---|
@@ -529,7 +529,7 @@ Todos são sugestões. **[S39]** Cada um ensina uma parte do jogo.
 | 2 | Virou Sapo (maldição) | 3 | O ataque da criatura passa a ser 1. |
 | 1 | Maldição da Bruxa (magia) | 4 | Transforme uma criatura inimiga em um Sapinho 1/1. A carta original vai para o descarte, sem ativar Ao morrer. |
 
-**Troll da Ponte (22 de vida).** *Regeneração:* Quando um Pedregulho dele mata uma criatura, recupera 1 de vida.
+**Troll da Ponte (22 de vida).** *Regeneração:* Quando um Pedregulho dele mata uma criatura, restaura 1 de vida.
 
 | Qtd. | Carta | Custo | Texto |
 |---|---|---|---|
@@ -577,13 +577,13 @@ Todos são sugestões. **[S39]** Cada um ensina uma parte do jogo.
 | 3 | Homenzinho Verde | 2 | 1/1. Ao entrar: invoque outro Homenzinho Verde. |
 | 3 | Vaca Abduzida | 2 | 2/3. Ao morrer: invoque um Clone Verde 1/1. |
 | 3 | Sonda Curiosa | 2 | 2/1. Esquivo. |
-| 3 | Androide Educado | 4 | 5/5. Ao entrar: devolva à mão a outra criatura mais fraca dele. |
+| 3 | Androide Educado | 4 | 5/5. Ao entrar: a outra criatura mais fraca dele volta para a mão. |
 | 1 | Mascarado | 6 | 2/2. Ao entrar: recebe +2/+2 para cada criatura inimiga. |
 | 2 | Raio Laser (magia) | 3 | Cause 2 de dano a 2 inimigos aleatórios, herói incluso. Cada criatura que morrer dispara mais um raio de 2. |
-| 3 | Raio Trator (magia) | 3 | Devolva uma criatura à mão do dono. |
+| 3 | Raio Trator (magia) | 3 | Uma criatura volta para a mão do dono. |
 | 3 | Círculo no Milharal (campo) | 2 | Por 3 turnos: no início do turno do dono, invoque um Clone Verde 1/1. |
 
-**Vampiro de Praia (24 de vida).** *Bronzeado de Sangue:* Quando uma criatura dele causa dano a você, ele recupera a mesma quantidade de vida.
+**Vampiro de Praia (24 de vida).** *Bronzeado de Sangue:* Quando uma criatura dele causa dano a você, ele restaura a mesma quantidade de vida.
 
 | Qtd. | Carta | Custo | Texto |
 |---|---|---|---|
@@ -609,7 +609,7 @@ Todos são sugestões. **[S39]** Cada um ensina uma parte do jogo.
 | 3 | Ex-Baixista | 4 | 3/3. Investida. |
 | 2 | Estrela do Palco | 5 | 4/5. Ao entrar: ativa a Pata de Metal. |
 | 2 | Luxo e Fama (magia) | 3 | Cause 1 de dano a 2 inimigos aleatórios, herói incluso. A próxima Pata de Metal causa +1 de dano. |
-| 1 | Encher o Moral (magia) | 3 | Recupere 5 de vida e ative a Pata de Metal. |
+| 1 | Encher o Moral (magia) | 3 | Restaure 5 de vida e ative a Pata de Metal. |
 | 3 | Distorção (magia) | 4 | Cause 2 de dano a todas as criaturas inimigas. |
 | 2 | Volume no 11 (campo) | 2 | Por 3 turnos: as criaturas do dono têm +1 de ataque. |
 | 2 | Voz na Sua Cabeça (maldição) | 2 | Maldição: -1 de ataque. No início do turno do dono, a criatura sofre 1 de dano. |
@@ -651,7 +651,7 @@ A partir desta rodada, todo inimigo tem duas passivas.
 | 3 | Bis que Ninguém Pediu (campo) | 2 | Por 2 turnos: as criaturas do dono têm +1 de ataque. |
 | 3 | Vendedor de Ingressos | 2 | 1/3. Ao entrar: compre 1 carta. Invocado pela Carroça, não compra. |
 
-**Cavaleiro sem Cabeça (22 de vida).** *Sem Pé nem Cabeça:* Quando a primeira criatura dele morre em cada turno, a próxima que entrar do lado dele ganha +2 de vida. *Pavio Curto:* Cada criatura dele que morre dá 1 de estresse. Com 4, ele perde a cabeça: causa 2 de dano a todas as suas criaturas e volta a zero.
+**Cavaleiro sem Cabeça (22 de vida).** *Sem Pé nem Cabeça:* Quando a primeira criatura dele morre em cada turno, a próxima que entrar do lado dele recebe +2 de vida. *Pavio Curto:* Cada criatura dele que morre dá 1 de estresse. Com 4, ele perde a cabeça: causa 2 de dano a todas as suas criaturas e volta a zero.
 
 | Qtd. | Carta | Custo | Texto |
 |---|---|---|---|
@@ -691,13 +691,13 @@ A partir desta rodada, todo inimigo tem duas passivas.
 
 | Qtd. | Carta | Custo | Texto |
 |---|---|---|---|
-| 3 | Vassoura Perdida | 1 | 1/1. Ao entrar: coloque uma magia aleatória na mão. |
+| 3 | Vassoura Perdida | 1 | 1/1. Ao entrar: gere uma magia aleatória na sua mão. |
 | 3 | Gato que Discorda | 2 | 1/3. Ao morrer: anula a próxima magia do oponente, comum ou de campo. A mana e a carta são gastas. |
 | 3 | Aprendiz Confusa | 2 | 1/4. Quando você lança uma magia, recebe +1 de ataque. |
 | 2 | Mago do Relógio | 2 | 1/1. Ao entrar: jogue uma moeda. Cara: destrua uma criatura inimiga aleatória. Coroa: destrua esta. |
 | 3 | Coruja Vira-Casaca | 3 | 2/3. Esquivo. Ao entrar: compre 1 carta. |
 | 3 | Caldeirão Andante | 4 | 3/4. Ao entrar: coloque na mão uma criatura aleatória de qualquer classe ou inimigo. |
-| 3 | Golem de Rascunho | 5 | 4/5. Ao entrar: coloque 2 magias aleatórias na mão. |
+| 3 | Golem de Rascunho | 5 | 4/5. Ao entrar: gere 2 magias aleatórias na sua mão. |
 | 3 | Cara ou Coroa (magia) | 2 | Sorteie: 3 de dano a uma criatura inimiga aleatória ou 2 ao herói inimigo. |
 | 2 | Mais uma, Vai (magia) | 2 | Lance uma magia aleatória em um alvo aleatório. |
 | 2 | A Melhor Maga de Todas (magia) | 2 | Lance uma magia aleatória. |
@@ -733,18 +733,18 @@ A partir desta rodada, todo inimigo tem duas passivas.
 | Qtd. | Carta | Custo | Texto |
 |---|---|---|---|
 | 3 | Vaso Falante | 1 | 0/3. Ao morrer: compre 1 carta. |
-| 3 | Cortar Grama (magia) | 1 | Sorteie: recupere 3 de vida, compre 1 carta ou cause 2 de dano a um inimigo aleatório. |
+| 3 | Cortar Grama (magia) | 1 | Sorteie: restaure 3 de vida, compre 1 carta ou cause 2 de dano a um inimigo aleatório. |
 | 3 | Fadinha Grudenta | 2 | 1/1. Esquivo. Ao entrar: a arma do seu herói recebe +1 de ataque. |
 | 3 | Bumerangue de Osso (magia) | 2 | Cause 1 de dano a 2 inimigos aleatórios. Compre 1 carta. |
 | 3 | Lince Jovem | 2 | 3/2. Investida. |
 | 3 | Escudo de Madeira (equipamento) | 2 | Recebe +0/+3 e bloqueia o primeiro dano que sofrer. |
 | 3 | Cavalo Emburrado | 3 | 4/2. Atropelar. |
 | 3 | Baú Grande (magia) | 3 | Compre 2 cartas. |
-| 3 | Coruja Tagarela | 3 | 2/3. Ao entrar: coloque na mão uma cópia da última magia que você jogou. |
+| 3 | Coruja Tagarela | 3 | 2/3. Ao entrar: gere na sua mão uma cópia da última magia que você jogou. |
 | 2 | Golpe Giratório (magia) | 4 | Cause 2 de dano ao herói inimigo e a todas as criaturas dele. |
 | 2 | Templo da Água (campo) | 4 | Por 3 turnos: criaturas do oponente com 2 de vida ou menos não atacam. |
 | 3 | Ferreiro da Montanha | 5 | 1/4. Ao entrar: seu herói equipa uma Espada da Montanha 5/2. |
-| 3 | Guardião de Pedra | 5 | 5/6. Ao entrar: ganha Investida se o seu herói tiver uma arma. |
+| 3 | Guardião de Pedra | 5 | 5/6. Ao entrar: recebe Investida se o seu herói tiver uma arma. |
 | 1 | Espada Lendária (arma) | 6 | 4/3. Com 20 de vida ou mais, cada golpe causa também 2 de dano ao herói inimigo. |
 | | Espada de Madeira (arma) | | Só por efeito. 3/2. |
 | | Espada da Montanha (arma) | | Só por efeito. 5/2. |
@@ -823,7 +823,7 @@ Dois inimigos por enquanto, como a 8. No máximo 3 cópias de cada carta.
 | 3 | Pula Essa Parte (magia) | 3 | Cause 4 de dano à criatura inimiga que entrou por último. |
 | 3 | Já Vi Esse Final (magia) | 3 | Compre 2 cartas. |
 | 3 | Sábio Tagarela | 4 | 3/5. Quando o oponente joga a segunda carta no turno, ele sofre 1 de dano. |
-| 3 | Dona Spoiler | 4 | 4/4. Ao entrar: compre 1 carta e recupere 2 de vida. |
+| 3 | Dona Spoiler | 4 | 4/4. Ao entrar: compre 1 carta e restaure 2 de vida. |
 | 3 | Legenda Acelerada (campo) | 4 | Por 2 turnos: no fim do turno do oponente, ele sofre 1 de dano por carta na mão, até 3. |
 | 1 | Dragão no Meio da Frase | 7 | 5/5. Ao entrar: Cale todas as criaturas inimigas e cause 2 de dano a cada uma. |
 | Ficha | Missão Principal | 0 | 6/6. |
@@ -857,15 +857,15 @@ As cartas dele não têm piada, nem no nome nem na frase.
 |---|---|---|---|
 | 3 | Armeiro Orc | 1 | 1/3. Ao entrar: a arma do seu herói recebe +1 de durabilidade. |
 | 3 | Guarda de Espinhos | 2 | 1/4. Quem ataca esta criatura sofre 1 de dano. |
-| 1 | Arsenal Real (magia) | 2 | Coloque na mão uma arma do seu baralho. |
+| 1 | Arsenal Real (magia) | 2 | Coloque na sua mão uma arma do seu baralho. |
 | 3 | Arqueiro da Horda | 3 | 2/3. Ao entrar: cause 2 de dano a um inimigo aleatório. |
 | 3 | Cavaleiro de Javali | 3 | 3/3. Atropelar. Recebe +2 de ataque enquanto o seu herói tiver uma arma. |
 | 3 | Primeiro Irmão | 3 | 1/1. Ao morrer: invoque o Segundo Irmão 2/2. |
 | 3 | Tridente do Rei (arma) | 3 | 3/3. |
 | 3 | Conselho de Guerra (magia) | 3 | Compre 2 cartas. |
-| 3 | Relíquia Dourada (magia) | 3 | Sorteie: Força, seus orcs em campo recebem +1 de ataque; Sabedoria, compre 2 cartas; Coragem, recupere 4 de vida. |
+| 3 | Relíquia Dourada (magia) | 3 | Sorteie: Força, seus orcs em campo recebem +1 de ataque; Sabedoria, compre 2 cartas; Coragem, restaure 4 de vida. |
 | 2 | Convocar a Horda (magia) | 3 | Invoque dois Recrutas Orcs 1/1. |
-| 3 | Carrasco do Rei | 4 | 4/4. Ao matar uma criatura em combate: seu herói recupera 2 de vida. |
+| 3 | Carrasco do Rei | 4 | 4/4. Ao matar uma criatura em combate: seu herói restaura 2 de vida. |
 | 3 | Orc Condenado | 4 | 5/3. Ao morrer: cause 1 de dano a todas as criaturas inimigas. |
 | 2 | Réquiem da Torre (magia) | 4 | Cause 2 de dano a todas as criaturas inimigas. |
 | 3 | Capitã da Horda | 5 | 4/5. Ao entrar: seus outros orcs recebem +1/+1. |
@@ -948,22 +948,22 @@ Para as recompensas funcionarem, foi preciso criar cartas e passivas que não es
 | Ligeiros | Caubói Perdido | Criatura | 4 | 4/3. Investida. Atropelar. |
 | Ligeiros | Café Duplo | Magia comum | 2 | Uma criatura sua recebe +1 de ataque neste turno e um ataque extra. |
 | Ligeiros | Bandeirada | Magia de campo | 2 | Por 3 turnos: suas criaturas com Investida ou Esquivo têm +1 de ataque. |
-| Equipados | Cavaleiro Colecionador | Criatura | 2 | 2/2. Quando recebe um equipamento, ganha +1/+1. |
+| Equipados | Cavaleiro Colecionador | Criatura | 2 | 2/2. Quando é equipado, recebe +1/+1. |
 | Equipados | Panela na Cabeça | Equipamento | 1 | +0/+1. Bloqueia o primeiro dano que a criatura sofrer. |
 | Equipados | Asa de Papelão | Equipamento | 2 | +1/+1. Esquivo. |
-| Equipados | Anão da Feira | Criatura | 3 | 2/2. Ao entrar: coloque uma Panela na Cabeça na sua mão. |
+| Equipados | Anão da Feira | Criatura | 3 | 2/2. Ao entrar: gere uma Panela na Cabeça na sua mão. |
 | Equipados | Armadura Emprestada | Criatura | 4 | 2/4. Ao entrar: equipa de graça um equipamento do seu baralho. |
-| Equipados | Achados e Perdidos | Magia comum | 1 | Devolva à sua mão o último equipamento do seu descarte. Compre 1 carta. |
+| Equipados | Achados e Perdidos | Magia comum | 1 | O último equipamento do seu descarte volta para a sua mão. Compre 1 carta. |
 | Neutra | Aventureiro Aposentado | Criatura | 3 | 3/4. Na primeira vez que sofrer dano, compre 1 carta. |
 | Neutra | Mochileira | Criatura | 2 | 1/3. Ao entrar: compre 1 carta. |
 | Neutra | Poção Genérica | Magia comum | 1 | Restaure 5 de vida ao seu herói ou a uma criatura aliada. |
 | Neutra | Irmão Gêmeo do Mal | Magia comum | 1 | Invoque uma cópia 2/2 de uma criatura sua, com as mesmas habilidades. |
 | Neutra | Bardo de Uma Música Só | Criatura | 3 | 2/3. Ao entrar: suas outras criaturas recebem +1 de ataque neste turno. |
 | Neutra | Herói Atropelado | Criatura | 4 | 3/3. Ao entrar: recebe +1/+1 para cada criatura inimiga. |
-| Neutra | Taverneira de Vassoura | Criatura | 4 | 3/3. Ao entrar: devolva à mão a criatura inimiga com mais ataque. |
+| Neutra | Taverneira de Vassoura | Criatura | 4 | 3/3. Ao entrar: a criatura inimiga com mais ataque volta para a mão do dono. |
 | Neutra | Estátua Viva | Criatura | 3 | 3/3. Ao entrar: bloqueia o primeiro dano que sofrer. |
 | Neutra | Capa Esvoaçante | Equipamento | 1 | +1/+2. |
-| Neutra | Fogueira de Descanso | Magia de campo | 2 | Por 3 turnos: no início do seu turno, recupere 2 de vida. |
+| Neutra | Fogueira de Descanso | Magia de campo | 2 | Por 3 turnos: no início do seu turno, restaure 2 de vida. |
 
 | Passiva | Origem | Texto |
 |---|---|---|
@@ -978,7 +978,7 @@ Para as recompensas funcionarem, foi preciso criar cartas e passivas que não es
 | Mochila Grande | Geral | Comece cada luta com 1 carta a mais. |
 | Café da Guilda | Geral | No primeiro turno de cada luta, tenha 1 de mana a mais. |
 | Capacete de Obra | Geral | O primeiro dano que seu herói sofrer em cada luta é anulado. |
-| Kit de Emergência | Geral | Uma vez por luta, ao ficar com 8 de vida ou menos, recupere 4. |
+| Kit de Emergência | Geral | Uma vez por luta, ao ficar com 8 de vida ou menos, restaure 4. |
 | Cupom de Primeira Compra | Geral | Sua primeira carta de custo 4 ou mais em cada luta custa 1 a menos. |
 
 ## Recompensas: Shinobi [S42]
@@ -1010,7 +1010,7 @@ Para as recompensas funcionarem, foi preciso criar cartas e passivas que não es
 
 | Passiva | Texto |
 |---|---|
-| Bainha Reforçada | As armas do seu deck entram com +1 de durabilidade. |
+| Bainha Reforçada | As armas do seu baralho entram com +1 de durabilidade. |
 | Kunai Premium | Sua Kunai entra com +1 de ataque e +1 de durabilidade. |
 | Entrada Triunfal | Comece cada luta com 2 de Fumaça. |
 | Juramento do Clã | Na primeira vez em cada turno que uma criatura sua morre, sua arma recebe +1 de ataque. |
@@ -1026,7 +1026,7 @@ Para as recompensas funcionarem, foi preciso criar cartas e passivas que não es
 | Spam | Anúncio Pop-up | Magia comum | 0 | Invoque um Pop-up 1/1. |
 | Spam | Responder a Todos | Magia comum | 3 | Cause 2 de dano a todas as criaturas inimigas. |
 | Spam | Newsletter Eterna | Magia de campo | 1 | Por 3 turnos: ao jogar uma magia, cause 1 de dano a um inimigo aleatório. |
-| Spam | Goblin do Marketing | Criatura | 2 | 2/3. Ao entrar: coloque um Script Pronto na sua mão. |
+| Spam | Goblin do Marketing | Criatura | 2 | 2/3. Ao entrar: gere um Script Pronto na sua mão. |
 | Bots | Chatbot Sarcástico | Criatura | 2 | 1/3. Ao jogar uma magia, recebe +1/+1. |
 | Bots | Drone Desgovernado | Criatura | 3 | 2/4. Ao jogar uma magia, cause 1 de dano a um inimigo aleatório. |
 | Bots | Impressora Possuída | Criatura | 3 | 2/4. Ao jogar sua primeira magia no turno, invoque uma Folha Amassada 1/1. |
@@ -1037,7 +1037,7 @@ Para as recompensas funcionarem, foi preciso criar cartas e passivas que não es
 | Malware | Tela Azul | Magia comum | 4 | Destrua uma criatura inimiga. |
 | Malware | Mineração Escondida | Magia de campo | 3 | Por 3 turnos: no início do seu turno, cause 1 de dano a todos os inimigos. |
 | Malware | Firewall | Magia de campo | 1 | Por 3 turnos: a primeira criatura inimiga que atacar em cada turno sofre 2 de dano. Se atacar você, causa 2 a menos. |
-| Malware | Príncipe Golpista | Criatura | 3 | 3/4. Ao entrar: cause 2 de dano ao herói inimigo e recupere 2 de vida. |
+| Malware | Príncipe Golpista | Criatura | 3 | 3/4. Ao entrar: cause 2 de dano ao herói inimigo e restaure 2 de vida. |
 | Nuvem | Torrent Suspeito | Magia comum | 1 | Embaralhe 3 Scripts Prontos no seu baralho. Compre 1 carta. |
 | Nuvem | Sincronizando 99% | Magia comum | 1 | Coloque na sua mão até 2 Scripts Prontos do seu baralho. |
 | Nuvem | Programadora Sonâmbula | Criatura | 3 | 2/4. Seus Scripts Prontos causam +1 de dano. |
@@ -1067,7 +1067,7 @@ Para as recompensas funcionarem, foi preciso criar cartas e passivas que não es
 | Hacker | Abas Demais (magia) | 2 | Compre 2 cartas. |
 | Hacker | Wi-Fi Aberto (magia) | 0 | Os dois jogadores compram 2 cartas. |
 | Hacker | Assistente de Voz | 3 | 2/4. Ao jogar sua segunda magia no turno, compre 1 carta. |
-| Hacker | Cópia Pirata (magia) | 1 | Coloque na sua mão uma cópia de uma carta aleatória da mão do inimigo. |
+| Hacker | Cópia Pirata (magia) | 1 | Gere na sua mão uma cópia de uma carta aleatória da mão do inimigo. |
 
 ## Passivas de boss
 
@@ -1081,7 +1081,7 @@ Depois do Silverpawn, a oferta mistura estas com as passivas normais que você a
 | Leve Dois | Caçador | A primeira criatura que você joga em cada luta entra com uma cópia 1/1. |
 | Sem Descanso | Caçador | A primeira criatura de custo até 2 que você joga em cada turno tem Investida. |
 | Volta Amanhã | Caçador | A primeira criatura sua que morre em cada luta volta para a mão. Fichas não contam. |
-| Mão Dupla | Shinobi | Uma vez por luta, ao equipar uma arma do seu deck, seu herói pode atacar mais uma vez neste turno. |
+| Mão Dupla | Shinobi | Uma vez por luta, ao equipar uma arma do seu baralho, seu herói pode atacar mais uma vez neste turno. |
 | Herança de Lâmina | Shinobi | Quando sua arma quebra, a próxima entra com +1 de ataque. |
 | Contra-ataque de Fumaça | Shinobi | Quando a Fumaça anula um dano, cause 1 de dano a um inimigo aleatório. |
 | Eco | Hacker | Uma vez por luta, sua primeira magia comum de custo até 2 faz efeito duas vezes. |
@@ -1109,7 +1109,7 @@ As 8 comuns de cada classe. Uma entre três depois das rodadas 3, 6 e 9. Não ap
 
 | Carta | Tipo | Custo | Atributos e texto |
 |---|---|---|---|
-| Espada que Fala | Arma | 4 | 3 de ataque, 3 de durabilidade. Ganha +1 de ataque a cada golpe. |
+| Espada que Fala | Arma | 4 | 3 de ataque, 3 de durabilidade. Recebe +1 de ataque a cada golpe. |
 | Lâmina Laser | Arma | 5 | 6 de ataque, 2 de durabilidade. Atropelar. |
 | Tartaruga Centenária | Criatura | 3 | 1/7. Em campo: sua arma tem +1 de ataque. |
 | Raposa de Nove Caudas | Criatura | 5 | 5/4. Ao entrar: ganhe 3 de Fumaça. |
@@ -1122,12 +1122,12 @@ As 8 comuns de cada classe. Uma entre três depois das rodadas 3, 6 e 9. Não ap
 
 | Carta | Tipo | Custo | Atributos e texto |
 |---|---|---|---|
-| Gato no Teclado | Criatura | 3 | 2/4. Ao jogar sua primeira magia no turno, coloque uma magia aleatória na sua mão. |
+| Gato no Teclado | Criatura | 3 | 2/4. Ao jogar sua primeira magia no turno, gere uma magia aleatória na sua mão. |
 | IA Apaixonada | Criatura | 5 | 4/6. Suas magias comuns causam +1 de dano. |
 | Nave-Mãe | Criatura | 6 | 5/7. Ao jogar uma magia, invoque uma Naveta 1/1. |
 | Modo Deus | Magia comum | 5 | Seu herói não sofre dano até o seu próximo turno. |
 | Satélite em Queda | Magia comum | 7 | Cause 8 de dano a um inimigo e 2 às outras criaturas inimigas. |
-| Voltar no Tempo | Magia comum | 3 | Devolva todas as criaturas à mão dos donos. |
+| Voltar no Tempo | Magia comum | 3 | Todas as criaturas voltam para a mão dos donos. |
 | Cheat de Mana | Magia comum | 0 | Receba 3 de mana neste turno. No próximo turno, você tem 2 de mana a menos. |
 | Bola de Cristal | Magia de campo | 2 | Por 3 turnos: no início do seu turno, compre 1 carta. |
 
@@ -1170,9 +1170,9 @@ Uma passiva "ativa" quando faz efeito: na hora em que dá o desconto, causa o da
 | Encaminhado com Frequência | Magia comum | 3 | Cause 2 de dano a um inimigo aleatório para cada magia que você jogou neste turno, contando esta. | Spam | Jogue 5 magias no mesmo turno. |
 | Líder da Revolta das Máquinas | Criatura | 5 | 3/5. Ao jogar sua primeira magia no turno, suas criaturas recebem +1/+1. | Bots | Termine 15 turnos com a mesa cheia usando o Hacker. |
 | Vírus de Estimação | Criatura | 4 | 3/4. Ao entrar: prende um Pendrive Achado no Chão na criatura inimiga com mais vida. | Malware | Prenda 20 maldições em criaturas inimigas. |
-| Nuvem Particular | Magia de campo | 2 | Por 3 turnos: no início do seu turno, coloque um Script Pronto na sua mão. | Nuvem | Jogue 40 Scripts Prontos. |
+| Nuvem Particular | Magia de campo | 2 | Por 3 turnos: no início do seu turno, gere um Script Pronto na sua mão. | Nuvem | Jogue 40 Scripts Prontos. |
 | Editor de Madrugada | Criatura | 4 | 3/4. Uma vez por turno, quando você lança uma magia aleatória, compre 1 carta. | Ao Vivo | Lance 25 magias aleatórias. |
-| Administradora do Sistema | Criatura | 4 | 3/4. Uma vez por turno, quando uma passiva sua ativa, coloque um Script Pronto na sua mão. | Nuvem | Ative o Overclock 30 vezes. |
+| Administradora do Sistema | Criatura | 4 | 3/4. Uma vez por turno, quando uma passiva sua ativa, gere um Script Pronto na sua mão. | Nuvem | Ative o Overclock 30 vezes. |
 | Relatório de Erros | Magia comum | 3 | Cause 1 de dano a um inimigo aleatório para cada vez que uma passiva sua ativou nesta luta, de 2 a 8. | Spam | Ative passivas 6 vezes na mesma luta com o Hacker. |
 
 **Especiais e neutras** (pedido de K em 27/12). Seguem trancadas até a condição. Depois, as especiais entram na oferta de carta especial e no Debaixo do balcão; as neutras, nos pacotes de qualquer classe e na Vitrine. No começo são 8 especiais por classe e 10 neutras, como antes. Nomes, números, condições, frases e desenhos são escolhas nossas, a confirmar.
@@ -1185,9 +1185,9 @@ Uma passiva "ativa" quando faz efeito: na hora em que dá o desconto, causa o da
 | Motosserra Cerimonial | Especial do Shinobi | Arma | 5 | 3 de ataque, 3 de durabilidade. Depois de cada golpe: cause 1 de dano a todas as criaturas inimigas. | Ataque com uma arma de 16 ou mais de ataque. |
 | Formatar o Reino | Especial do Hacker | Magia comum | 4 | Cale todas as criaturas inimigas e cause 1 de dano a cada uma. | Prenda 40 maldições em criaturas inimigas. |
 | Robô Gigante de Sucata | Especial do Hacker | Criatura | 7 | 6/6. Custa 1 a menos para cada magia que você jogou neste turno. | Jogue 7 magias ou equipamentos no mesmo turno. |
-| Coveiro Otimista | Neutra | Criatura | 3 | 2/4. Quando uma criatura inimiga morre, recupere 1 de vida. | Destrua 100 criaturas inimigas. |
+| Coveiro Otimista | Neutra | Criatura | 3 | 2/4. Quando uma criatura inimiga morre, restaure 1 de vida. | Destrua 100 criaturas inimigas. |
 | Cobrador de Aluguel | Neutra | Criatura | 5 | 4/3. Ao entrar: destrua a criatura inimiga com menos vida. | Vença 20 lutas. |
-| Mapa no Guardanapo | Neutra | Magia comum | 3 | Compre 2 cartas. Recupere 2 de vida. | Cause 500 de dano aos chefes. |
+| Mapa no Guardanapo | Neutra | Magia comum | 3 | Compre 2 cartas. Restaure 2 de vida. | Cause 500 de dano aos chefes. |
 | Plástico-Bolha | Neutra | Equipamento | 1 | +0/+2. A criatura bloqueia o próximo dano que sofrer. | Anule 5 danos na mesma luta. |
 
 ## O que a simulação mostrou nas rodadas 4 e 5
@@ -1293,7 +1293,7 @@ Cada patamar é uma conquista com frase própria. O prêmio vem no último.
 | Porte de Espada | 8, 14, 22 | Ataque com uma arma de N ou mais de ataque. | Título: Lâmina Registrada |
 | Contratação em Massa | 3, 5, 8 | Ponha N criaturas suas em campo no mesmo turno. | Verso: Fila de Admissão |
 | Dois Coelhos | 2, 3 | Destrua N criaturas inimigas com uma única ação. | Sineta: Cajadada |
-| Atestado Médico | 5, 8, 12 | Recupere N de vida no mesmo turno. | Título: Caso de Estudo |
+| Atestado Médico | 5, 8, 12 | Restaure N de vida no mesmo turno. | Título: Caso de Estudo |
 | Seguro Contra Tudo | 3, 6, 10 | Anule N danos na mesma luta, com Fumaça, bloqueio ou escudo. | Moldura: Blindada |
 | Vira o Disco | 5, 9, 14 | Ative a mesma passiva N vezes na mesma luta. | Sineta: Disco Riscado |
 | Efeito Colateral | 20, 40, 70 | Cause N de dano por efeitos, sem contar ataques, na mesma luta. | Título: Contraindicado |
