@@ -73,8 +73,10 @@ Sem compras extras, um deck de 10 cartas acaba no turno 7 e causa derrota no tur
 **Magia comum:** faz efeito e vai para o descarte.
 
 **Equipamento:** ligado a uma criatura de qualquer lado. Em criatura inimiga, funciona como maldição.
-- Cada criatura leva 1. Um novo substitui o anterior, seja ele bom ou ruim.
-- Ao sair de campo, vai para o descarte de quem o jogou.
+- Cada criatura leva quantos você quiser, e todos somam: ataque, vida, palavras-chave e efeitos. Repetidos também somam.
+- Maldições diferentes somam. A **mesma** maldição não acumula: a nova toma o lugar da igual. A que fixa o ataque (Virou Sapo, Sequestro de Dados) vale mais que os outros bônus de equipamento; com duas, vale a menor.
+- Tirar um equipamento tira só o que ele dava. Ao morrer, cada equipamento faz o efeito dele.
+- Ao sair de campo, cada um vai para o descarte de quem o jogou.
 - Ao perder um bônus de vida, a vida atual só diminui se estiver acima do novo máximo. **[S9]**
 
 **Magia de campo:** fica ativa indefinidamente ou pelo tempo escrito. Cada lado mantém 1, e uma nova substitui a anterior. A duração conta os turnos de quem a jogou. **[S10]**
@@ -244,7 +246,7 @@ Um chefe de equipe muquirana que contrata mercenários baratos e troca de pessoa
 - **Descartáveis:** baratos, com efeitos de Ao morrer. Servem de tributo.
 - **Brutamontes:** exigem tributo e usam Atropelar para furar a mesa.
 - **Ligeiros:** Investida e Esquivo, para vencer cedo.
-- **Equipados:** poucas criaturas, bem armadas. Um equipamento novo ainda substitui o anterior.
+- **Equipados:** poucas criaturas, bem armadas. Os equipamentos somam na mesma criatura.
 
 ## 2.2 Shinobi
 
@@ -466,7 +468,7 @@ Todos são sugestões. **[S39]** Cada um ensina uma parte do jogo.
 | 2 | Lobo Veloz | 3 | 3/2. Investida. |
 | 2 | Uivo (magia) | 1 | Criaturas aliadas recebem +1 de ataque neste turno. |
 
-**Slime de Esgoto (12 de vida).** Ensina a passar por muros e o valor de Atropelar. *Divisão Celular:* A cada 3 criaturas dele que morrem, ele invoca uma Gosmícula 0/1. As Gosmículas também contam.
+**Slime de Esgoto (12 de vida).** Ensina a passar por muros e o valor de Atropelar. *Divisão Celular:* A cada 3 criaturas dele que morrem, ele invoca uma Gosmícula 0/1. As Gosmículas também contam; as fichas que o Slime Médio deixa (Gotinhas), não.
 
 | Qtd. | Carta | Custo | Texto |
 |---|---|---|---|
@@ -943,7 +945,7 @@ Para as recompensas funcionarem, foi preciso criar cartas e passivas que não es
 | Equipados | Achados e Perdidos | Magia comum | 1 | Devolva à sua mão o último equipamento do seu descarte. Compre 1 carta. |
 | Neutra | Aventureiro Aposentado | Criatura | 3 | 3/4. Na primeira vez que sofrer dano, compre 1 carta. |
 | Neutra | Mochileira | Criatura | 2 | 1/3. Ao entrar: compre 1 carta. |
-| Neutra | Poção Genérica | Magia comum | 1 | Recupere 5 de vida. |
+| Neutra | Poção Genérica | Magia comum | 1 | Restaure 5 de vida ao seu herói ou a uma criatura aliada. |
 | Neutra | Irmão Gêmeo do Mal | Magia comum | 1 | Invoque uma cópia 2/2 de uma criatura sua, com as mesmas habilidades. |
 | Neutra | Bardo de Uma Música Só | Criatura | 3 | 2/3. Ao entrar: suas outras criaturas recebem +1 de ataque neste turno. |
 | Neutra | Herói Atropelado | Criatura | 4 | 3/3. Ao entrar: recebe +1/+1 para cada criatura inimiga. |

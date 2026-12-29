@@ -2,7 +2,7 @@
 
 @AGENTS.md
 
-Siga as instruções de `AGENTS.md` antes de qualquer tarefa. Este arquivo guarda o estado do projeto. Atualizado em 27/12/2026.
+Siga as instruções de `AGENTS.md` antes de qualquer tarefa. Este arquivo guarda o estado do projeto. Atualizado em 29/12/2026.
 
 ## O projeto
 
@@ -281,7 +281,24 @@ Pedido de K: implantar dez propostas da análise de design (documento "Guild for
 - **Retrato da Ficha (27/12):** cada classe tem o próprio enquadramento (`.fc .rosto[data-cls]`, no CSS). Arte nova de herói pede acertar o dela.
 - **Testes:** `tests/guilda.test.js` e `tests/descobertas.test.js`. Uma run completa e um Serviço do Dia foram jogados no navegador, com a página recarregada a cada luta.
 
+## PRD evolutivo, Fases 0 e 1 (29/12)
+
+K mandou um PRD com 8 fases. A 0 e a 1 estão prontas no ramo `prd-fases-0-1`. Relatório: `docs/relatorio-fases-0-1.md`. Várias partes das fases 2 a 7 pedem proposta e aprovação antes.
+
+- **Equipamentos somam:** cada criatura leva quantos quiser (`c.equips`, uma lista). Escolha nossa, a confirmar: a mesma maldição não acumula, a nova toma o lugar da igual.
+- **Poção Genérica:** cura 5 do herói ou de uma criatura aliada (alvo `aliado`).
+- **Slime de Esgoto:** as Gotinhas não contam para a Divisão Celular (`semDivisao`).
+- **Origem das cartas:** todo evento que põe carta na mão leva `de` (baralho, descarte, campo, cópia, captura, arma, escolha, gerada). Efeito novo precisa dizer a origem.
+- **Verso equipado:** aparece na compra e no embaralhamento.
+- **Correção:** `onKill` disparava duas vezes, e o Carrasco do Rei curava 4 em vez de 2.
+- **`npm run validar`:** confere os dados e para a montagem se faltar algo. **`npm run referencia`:** retrato do balanceamento.
+- **Salvamento:** texto quebrado fica guardado em `<chave>.copia`; `consertaRun` tira da run o que saiu do jogo.
+- **Falta:** `npm run treinar` e `npm run classificar`, e testar em Linux, Firefox e celular de verdade.
+- **Rodolf:** proposta de identidade em `docs/rodolf-proposta.md`, medida e **não aprovada**. Recomendado: O Tesouro do Rei.
+
 ## Depois
+
+- K decidir a proposta do Rodolf e por qual fase do PRD seguir.
 
 - Ajustar os números do Rodolf com K e dar a ele vozes e imagens próprias (falta no brief).
 - Terceiro inimigo das rodadas 8 e 9.

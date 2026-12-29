@@ -1,7 +1,7 @@
 # Guild for Hire: memória do projeto
 
 Leia inteiro antes de mexer em algo. Serve para qualquer IA ou pessoa que continue o jogo.
-**Atualizado em 27/12/2026.** Ao fim de cada etapa, atualize este arquivo e o `CLAUDE.md`.
+**Atualizado em 29/12/2026.** Ao fim de cada etapa, atualize este arquivo e o `CLAUDE.md`.
 
 ## O que é
 
@@ -93,7 +93,9 @@ JavaScript puro em módulos, sem framework. O esbuild junta `src` em `dist`. Ima
 |---|---|
 | `npm install` | Só na primeira vez (Node 20 ou mais novo) |
 | `npm run montar` | Gera `dist`. Obrigatório depois de editar `src` |
-| `npm test` | Monta e testa. Em 27/12: 202 testes, todos passam |
+| `npm test` | Confere os dados, monta e testa. Em 29/12: 236 testes, todos passam |
+| `npm run validar` | Confere os dados: ids repetidos ou inexistentes, efeitos sem registro, arquivos que faltam, cartas inacessíveis. Também roda dentro do `montar`, que para se houver problema |
+| `npm run referencia -- 40` | Retrato do balanceamento, com sementes fixas, para comparar antes e depois de uma mudança (cerca de 4 min) |
 | `npm run simular -- 100 shinobi normal arqueira` | Mede uma luta. Classe pode ser `todas`; nível, `rapido`, `normal` ou `forte` |
 | `npm run simular -- 100 hacker normal --novo` | Runs com o segundo baralho. `--novas`: baralho original com o quinto tipo. `--descobertas`, `--nivel=5` (classe A) e `--poder=entrevista` também funcionam |
 | `npm run classificar` | Mede cada chefe por classe e grava as notas dos contratos (cerca de 7 min) |
