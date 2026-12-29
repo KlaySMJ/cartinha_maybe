@@ -31,8 +31,8 @@ test('cada classe tem um segundo baralho de 10, só com cartas próprias, e um q
   for (const cls in CLASSES) {
     const { novo, archetypes, deck } = CLASSES[cls];
     assert.equal(novo.deck.length, 10); assert.ok(novo.deck.every(id => CARDS[id].inicial === cls && CARDS[id].arch in archetypes && !deck.includes(id)));
-    assert.equal(Object.keys(archetypes).length, 5); assert.ok(archetypes[novo.arch]);
-    for (const a in archetypes) assert.equal(Object.values(CARDS).filter(c => c.novo && c.arch === a).length, { aovivo: 7 }[a] ?? (a === novo.arch ? 6 : 2), a);
+    const tipos = Object.keys(archetypes).filter(a => a !== CLASSES[cls].terceiro.tipoNovo); assert.equal(tipos.length, 5); assert.ok(archetypes[novo.arch]);
+    for (const a of tipos) assert.equal(Object.values(CARDS).filter(c => c.novo && c.arch === a).length, { aovivo: 7 }[a] ?? (a === novo.arch ? 6 : 2), a);
   }
   for (const [id, c] of Object.entries(CARDS)) if (c.novo || c.inicial) { assert.ok(drawn().includes(id), id); assert.ok(c.fine && (c.text || c.kw.length), id); if (c.type === 'criatura') assert.ok(VOZES[id], id); }
 });

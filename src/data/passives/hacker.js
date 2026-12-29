@@ -8,5 +8,7 @@ export const hacker = {
   residencial: { name: 'Antivírus Vencido', icon: '🛡️', cls: 'hacker', text: 'A primeira criatura que atacar você em cada turno causa 1 de dano a menos.', guard: 1 },
   captcha: { name: 'Captcha', icon: '☑️', cls: 'hacker', text: 'A primeira criatura que o inimigo jogar em cada luta perde o primeiro ataque.', onFoeCreature: (g, c) => { if (g.side.once.captcha) return; g.side.once.captcha = true; g.petrify(c.uid); g.ativa('captcha'); } },
   premium: { name: 'Assinatura Premium', icon: '💳', cls: 'hacker', text: 'Sua primeira magia de custo 4 ou mais em cada luta custa 2 a menos.', coupon: { min: 4, menos: 2, magia: true } },
+  peca_sobrando: { name: 'Peça Sobrando', icon: '🔩', cls: 'hacker', terceiro: true, text: 'Comece cada luta com uma Peça na mão.', onBattleStart: g => { g.give('peca'); g.ativa('peca_sobrando'); } },
+  garantia_fabrica: { name: 'Garantia de Fábrica', icon: '🧾', cls: 'hacker', terceiro: true, text: 'A cada 3 magias que você joga na luta, gere uma Peça na sua mão.', onSpell: (g, d) => { if (d.type !== 'arma' && g.side.magias % 3 === 0) { g.give('peca'); g.ativa('garantia_fabrica'); } } },
   ilimitada: { name: 'Nuvem Ilimitada', icon: '🌥️', cls: 'hacker', text: 'Comece cada luta com 3 Scripts Prontos a mais no baralho.', onBattleStart: g => { g.shuffleIn('script', 3); g.ativa('ilimitada'); } },
 };

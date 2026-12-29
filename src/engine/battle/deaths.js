@@ -21,6 +21,7 @@ export function resolveDeaths(b) {
     syncHorda(b);
     const equips = new Map(dead.map(c => [c, c.equips]));
     for (const c of dead) {
+      c.equipada = c.equips.some(q => q.by === c.owner); // para quem reage à morte de uma criatura equipada
       removeEquip(b, c);
       if (!isToken(c)) { const dono = b.sides[c.home || c.owner]; dono.discard.push({ uid: c.uid, id: c.id }); dono.lastDead = c.uid; }
     }

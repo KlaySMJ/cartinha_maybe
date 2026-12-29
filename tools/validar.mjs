@@ -78,10 +78,11 @@ export function validaDados({ cartas = CARDS, classes = CLASSES, inimigos = ENEM
   }
   for (const [id, c] of Object.entries(classes)) {
     const q = `Classe "${id}"`; texto(c, q, ['name', 'icon', 'pitch', 'deckName']);
-    for (const x of c.deck || []) carta(x, `${q}, baralho inicial`); for (const x of c.novo?.deck || []) carta(x, `${q}, segundo baralho`);
-    if (!c.deck?.length || !c.novo?.deck?.length) err(q, 'falta um dos dois baralhos');
+    for (const x of c.deck || []) carta(x, `${q}, baralho inicial`); for (const x of c.novo?.deck || []) carta(x, `${q}, segundo baralho`); for (const x of c.terceiro?.deck || []) carta(x, `${q}, terceiro baralho`);
+    if (!c.deck?.length || !c.novo?.deck?.length || !c.terceiro?.deck?.length) err(q, 'falta um dos três baralhos');
     passiva(c.passive, q);
     if (!c.archetypes?.[c.novo?.arch]) err(q, `o tipo "${c.novo?.arch}", do segundo baralho, não está na lista de tipos`);
+    if (!c.archetypes?.[c.terceiro?.arch]) err(q, `o tipo "${c.terceiro?.arch}", do terceiro baralho, não está na lista de tipos`);
     for (const a of Object.keys(c.archetypes || {})) if (!Object.values(cartas).some(d => d.arch === a)) err(q, `nenhuma carta é do tipo "${a}"`);
     for (const [k, p] of [['power', c.power], ...Object.entries(c.poderes || {})]) { const o = `${q}, poder "${k}"`; if (!p) { err(o, 'não existe'); continue; } texto(p, o, ['name', 'icon', 'text']); if (typeof p.use !== 'function') err(o, 'sem efeito'); efeitos(p, o); }
   }

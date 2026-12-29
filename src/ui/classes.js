@@ -5,9 +5,9 @@ import { PASSIVES } from '../data/passives/index.js';
 import { marca } from './palavras.js';
 
 const PLANO = {
-  cacador: { base: [t('Descartáveis e Ligeiros'), t('Encha a mesa cedo e ataque primeiro.')], novo: [t('Captura'), t('Enfraqueça, capture e jogue como sua.')] },
-  shinobi: { base: [t('Forja'), t('Melhore a mesma arma a cada turno.')], novo: [t('Veneno'), t('Envenene as grandes e espere agir.')] },
-  hacker: { base: [t('Magias e bots'), t('Defenda com bots e junte magias no turno.')], novo: [t('Ao Vivo'), t('Gere magias aleatórias e guarde mana.')] },
+  cacador: { base: [t('Descartáveis e Ligeiros'), t('Encha a mesa cedo e ataque primeiro.')], novo: [t('Captura'), t('Enfraqueça, capture e jogue como sua.')], terceiro: [t('Safári'), t('Rastreie criaturas e ganhe bônus com elas.')] },
+  shinobi: { base: [t('Forja'), t('Melhore a mesma arma a cada turno.')], novo: [t('Veneno'), t('Envenene as grandes e espere agir.')], terceiro: [t('Bate e Volta'), t('Recue as criaturas para repetir os efeitos.')] },
+  hacker: { base: [t('Magias e bots'), t('Defenda com bots e junte magias no turno.')], novo: [t('Ao Vivo'), t('Gere magias aleatórias e guarde mana.')], terceiro: [t('Bots'), t('Junte Peças e monte um robô enorme.')] },
 };
 export const plano = (cls, k) => PLANO[cls][k];
 

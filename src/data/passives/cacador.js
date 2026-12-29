@@ -8,5 +8,7 @@ export const cacador = {
   folga: { name: 'Cobrindo Folga', icon: '🛋️', cls: 'cacador', text: 'Uma vez por luta, quando sua última criatura em campo morrer, invoque dois Substitutos 1/1.',
     onDeath: g => { if (g.mine().length || g.side.reserved !== null || g.side.once.folga) return; g.side.once.folga = true; g.summon('substituto'); g.summon('substituto'); g.ativa('folga'); } },
   fila: { name: 'Fila de Espera', icon: '🎫', cls: 'cacador', text: 'Quando sua terceira criatura morrer em cada luta, compre 2 cartas.', onDeath: g => { g.side.once.mortes = (g.side.once.mortes || 0) + 1; if (g.side.once.mortes === 3) { g.draw(2); g.ativa('fila'); } } },
+  faro_fino: { name: 'Faro Fino', icon: '👃', cls: 'cacador', terceiro: true, text: 'Rastrear mostra 4 criaturas em vez de 3.', trackMore: 1 },
+  carteirinha: { name: 'Carteirinha do Parque', icon: '🎟️', cls: 'cacador', terceiro: true, text: 'Em cada luta, a primeira criatura rastreada que você joga custa 2 a menos.', trackCoupon: 2 },
   boasvindas: { name: 'Kit de Boas-Vindas', icon: '🎁', cls: 'cacador', text: 'A primeira criatura que você equipar em cada luta recebe +1/+1 a mais.', onEquipped: (g, c) => { if (g.side.once.boasvindas) return; g.side.once.boasvindas = true; g.buff(c.uid, 1, 1); g.ativa('boasvindas'); } },
 };

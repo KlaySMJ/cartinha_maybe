@@ -63,6 +63,7 @@ São 10 rodadas planejadas e todas jogáveis (a 8 e a 9 com dois inimigos cada; 
 ## Pendências
 
 **Esperando resposta do dono**
+0. Jogar os terceiros baralhos (Fase 6, 29/12). Só depois treinar, simular e classificar, uma vez só. As leituras a confirmar estão em `CLAUDE.md`, seção "Fase 6". Primeiros números a olhar: Ninja a 0 depois de Recuar, Batedora com +2 na arma todo turno e a compra do Especialista em Cofres.
 1. O Hacker inicial continua fraco (6% das runs no simulador rápido, contra 38% do Caçador e 59% do Shinobi). Tirar a vantagem do desbloqueio não resolveu: quem o fortalece é o quinto tipo, Ao Vivo (48%), e não as recompensas novas dos tipos antigos. Fortalecer o começo dele ou liberar o Ao Vivo desde a primeira run?
 2. O Caçador sofre com Flautista (50%), Paladino (61%) e Lince (63%).
 3. Nomes, frases, números, condições e desenhos das 31 descobertas, dos 6 poderes e das 58 conquistas progressivas são escolhas nossas.

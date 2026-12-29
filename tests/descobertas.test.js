@@ -25,7 +25,7 @@ test('31 descobertas: 7 de tipo e 2 especiais por classe, e 4 neutras, todas com
   for (const { cond } of DESCOBERTAS.map(id => CARDS[id])) assert.ok(['soma', 'rec'].includes(cond.de) && cond.meta > 0 && cond.chave && cond.texto);
   for (const cls in CLASSES) {
     const l = TIPO.filter(id => CARDS[id].descoberta === cls); assert.equal(l.length, 7); assert.equal(DESCOBERTAS.filter(id => CARDS[id].special === cls && CARDS[id].descoberta === cls).length, 2);
-    assert.deepEqual([...new Set(l.map(id => CARDS[id].arch))].sort(), Object.keys(CLASSES[cls].archetypes).sort());
+    assert.deepEqual([...new Set(l.map(id => CARDS[id].arch))].sort(), Object.keys(CLASSES[cls].archetypes).filter(k => k !== CLASSES[cls].terceiro.tipoNovo).sort());
     for (const id of Object.keys(CARDS).filter(k => CARDS[k].special === cls)) assert.ok(AFINIDADE[id].every(k => k in CLASSES[cls].archetypes), id);
   }
 });

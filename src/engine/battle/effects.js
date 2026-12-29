@@ -4,6 +4,9 @@ import { nomePalavra } from '../../data/keywords.js';
 import { CARDS } from '../../data/cards/index.js';
 import { CLASSES, poderDe } from '../../data/classes/index.js';
 import { PASSIVES } from '../../data/passives/index.js';
+import { ENEMIES } from '../../data/enemies/index.js';
+import { ARMA_DEMAIS, FORA_DO_RASTRO } from '../../data/rastro.js';
+import { liberada } from '../../data/liberada.js';
 import { FATIGUE_LIMIT, HAND_LIMIT, SLOTS } from '../../data/config.js';
 import { pick, rand, shuffle } from '../rng.js';
 import { finish, resolveDeaths } from './deaths.js';
@@ -28,6 +31,7 @@ export function enter(b, s, creature, slot) {
   creature.slot = slot; creature.order = ++b.entered;
   const extra = b.sides[s].nextHp;
   if (extra) { creature.hp += extra; creature.maxHp += extra; b.sides[s].nextHp = 0; }
+  b.sides[s].turn.entrou = (b.sides[s].turn.entrou || 0) + 1;
   b.sides[s].board.push(creature);
   b.sides[s].board.sort((x, y) => x.slot - y.slot);
   syncHorda(b);
@@ -49,6 +53,7 @@ export function joined(b, s, c) {
   const foe = b.sides[other(s)];
   if (foe.mines) { foe.mines--; emit(b, 'mine', { target: c.uid }, t('{0} pisou na mina.', def(c).name)); damageMany(b, [c.uid], 3); }
   for (const x of [...b.sides[s].board]) if (x !== c) def(x).onAllyIn?.(ctx(b, s, { self: x.uid }), c);
+  const w = b.active === s && b.sides[s].weapon; if (w) def(w).onAllyIn?.(ctx(b, s), c); // Adaga Cerimonial: só no turno do dono
   for (const id of b.sides[s].passives) PASSIVES[id].onJoin?.(ctx(b, s), c);
 }
 // ---------- Captura e Veneno (baralhos novos) ----------
@@ -98,7 +103,9 @@ export function tickHeroPoison(b, s) {
 export const maldicao = card => def(card).target?.[0] === 'inimiga';
 // Prende um equipamento na criatura, junto com os que ela já tem. extra: criado por efeito, some do jogo ao sair.
 // A mesma maldição não acumula: a nova toma o lugar da igual. Maldições diferentes somam.
-export function attach(b, s, c, card, extra = false) {
+// conta: a Peça entra na conta do Robô de Corda.
+export function attach(b, s, c, card, extra = false, conta = true) {
+  if (card.id === 'peca' && conta && c.owner === s) b.sides[s].pecas++;
   const antes = getAtk(b, c), d = def(card);
   const igual = maldicao(card) && c.equips.find(q => q.id === card.id);
   if (igual) dropEquip(b, c, igual);
@@ -283,7 +290,8 @@ export function sendBack(b, uid) {
   emit(b, 'cross', { uid }, t('{0} voltou.', def(c).name));
 }
 // Devolve uma criatura à mão do dono. Fichas somem; com a mão cheia, a carta vai para o descarte.
-export function bounce(b, uid) {
+// mais: o que fica na carta que voltou (desconto).
+export function bounce(b, uid, mais = {}) {
   const c = find(b, uid);
   if (!c) return;
   const side = b.sides[c.home || c.owner], onBoard = b.sides[c.owner];
@@ -291,8 +299,14 @@ export function bounce(b, uid) {
   onBoard.board = onBoard.board.filter(x => x !== c);
   syncHorda(b);
   const para = isToken(c) ? 'some' : side.hand.length < HAND_LIMIT ? 'mao' : 'descarte';
-  if (para !== 'some') (para === 'mao' ? side.hand : side.discard).push({ uid: c.uid, id: c.id, ...(c.cap && { cap: true }) });
+  if (para !== 'some') (para === 'mao' ? side.hand : side.discard).push({ uid: c.uid, id: c.id, ...(c.cap && { cap: true }), ...(c.rast && { rast: true }), ...mais });
   emit(b, 'bounce', { uid, para, side: side.id }, t('{0} saiu de campo.', def(c).name));
+  if (para === 'mao') returned(b, side.id);
+}
+// Uma criatura do lado s voltou para a mão: as outras e a arma reagem.
+function returned(b, s) {
+  for (const x of [...b.sides[s].board]) if (x.hp > 0 && !x.doomed) def(x).onReturn?.(ctx(b, s, { self: x.uid }));
+  const w = b.sides[s].weapon; if (w) def(w).onReturn?.(ctx(b, s));
 }
 // Estresse do Pavio Curto. Com 4, ele perde a cabeça e o contador zera.
 export function stress(b, s, n) {
@@ -328,9 +342,9 @@ export function castRandom(b, s, lista = FEITICOS) {
   if (b.winner) return;
   const foes = b.sides[other(s)].board.filter(c => c.hp > 0).map(c => c.uid), mine = b.sides[s].board.filter(c => c.hp > 0).map(c => c.uid);
   const alvos = { inimigo: ['hero:' + other(s), ...foes], criatura: foes, inimiga: foes, aliada: mine, aliado: ['hero:' + s, ...mine], ...Object.fromEntries(['captura2', 'captura4', 'envenenada'].map(t => [t, validTargets(b, s, t)])) };
-  const pode = lista.filter(id => { const d = CARDS[id]; return (d.target || []).every(t => alvos[t].length) && !(d.needsSpace && !openSlots(b, s).length) && !(d.needsSmoke && !b.sides[s].smoke) && !(d.needsDead && !b.sides[s].lastDead) && !(d.needsFoeCreature && !foes.length) && !(d.needsFoeHand && !b.sides[other(s)].hand.length) && !(d.needsDeck && !b.sides[s].deck.some(c => c.id === d.needsDeck)) && !(d.needsScripts && !b.sides[s].scripts) && !(d.needsFallen && !b.sides[s].fallenIds.length) && !(d.needsCaught && !b.sides[s].caught); });
+  const pode = lista.filter(id => { const d = CARDS[id]; return (d.target || []).every(t => alvos[t].length) && !(d.needsSpace && !openSlots(b, s).length) && !(d.needsSmoke && !b.sides[s].smoke) && !(d.needsDead && !b.sides[s].lastDead) && !(d.needsFoeCreature && !foes.length) && !(d.needsFoeHand && !b.sides[other(s)].hand.length) && !(d.needsDeck && !b.sides[s].deck.some(c => c.id === d.needsDeck)) && !(d.needsScripts && !b.sides[s].scripts) && !(d.needsFallen && !b.sides[s].fallenIds.length) && !(d.needsCaught && !b.sides[s].caught) && !(d.needsTracked && !b.sides[s].ultimaRast) && !(d.needsAlly && mine.length < d.needsAlly); });
   if (!pode.length) return;
-  const id = pick(b, pode), targets = (CARDS[id].target || []).map(t => pick(b, alvos[t]));
+  const id = pick(b, pode), targets = CARDS[id].distintos ? shuffle(b, mine).slice(0, CARDS[id].target.length) : (CARDS[id].target || []).map(t => pick(b, alvos[t]));
   emit(b, 'cast', { side: s, id, targets }, t('{0} lançou {1}.', b.sides[s].name, CARDS[id].name));
   if (CARDS[id].type === 'campo') putField(b, s, id);
   else CARDS[id].play(ctx(b, s, { targets, spell: true }));
@@ -357,18 +371,37 @@ export function shoot(b, s, n, dano = 1, { passiva = false } = {}) {
 export const CRIATURAS = Object.keys(CARDS).filter(id => CARDS[id].type === 'criatura' && !CARDS[id].token && CARDS[id].cost <= 7 && id !== 'ratazana_real');
 // Magias comuns de uma classe, sem as especiais. As dos baralhos novos dependem do desbloqueio (b.novas).
 // Fora do Shinobi, ficam de fora as que não fazem nada sem uma arma, sem Veneno ou sem captura.
-// Trancada: carta inicial do segundo baralho ou do quinto tipo, antes do desbloqueio, e Descoberta que o jogador ainda não liberou.
-const trancada = (b, cls, d, id) => (d.descoberta && !b.descobertas?.includes(id)) || !b.novas && (!!d.inicial || (!!d.novo && d.arch === CLASSES[cls].novo.arch));
-const SO_NA_CLASSE = { shinobi: ['grito', 'tutorial', 'fita', 'garantia', 'tres_episodios', 'intoxicacao', 'ultimo_capitulo'], cacador: ['toto'] };
+// Trancada: carta do segundo ou do terceiro baralho, ou do tipo de um deles, antes do desbloqueio, e Descoberta que o jogador ainda não liberou.
+const trancada = (b, cls, d, id) => (d.descoberta && !b.descobertas?.includes(id)) || !liberada(b, d) || (!b.novas && d.arch === CLASSES[cls].novo.arch);
+const SO_NA_CLASSE = { shinobi: ['grito', 'tutorial', 'fita', 'garantia', 'tres_episodios', 'intoxicacao', 'ultimo_capitulo'], cacador: ['toto', 'ja_vi', 'lanche_trilha'] };
+// ---------- Rastrear ----------
+// Criaturas do jogo inteiro que podem aparecer. Fora: as de FORA_DO_RASTRO, as que ainda não foram descobertas e, para quem não tem como ter arma, as que só servem com uma.
+const rastro = (b, s, { max = 7, min = 0, filtro }) => { const semArma = !b.sides[s].passives.some(id => PASSIVES[id].spareWeapon); return CRIATURAS.filter(id => { const d = CARDS[id]; return d.cost <= max && d.cost >= min && !FORA_DO_RASTRO.has(id) && !(semArma && ARMA_DEMAIS.has(id)) && !(d.descoberta && !b.descobertas?.includes(id)) && (!filtro || filtro(d)); }); };
+// Mostra 3 criaturas, uma delas do chefe da luta, se ele tiver alguma. O jogador escolhe (choose, em actions.js); o inimigo leva uma ao acaso.
+// para: 'mao' ou 'campo'. menos: desconto que fica na carta. filtro(d): condição a mais.
+function rastrear(b, s, op) {
+  const pool = rastro(b, s, op), side = b.sides[s], { menos = 0, para = 'mao' } = op;
+  if (!pool.length || b.winner) return;
+  if (s !== 'player') { const id = pick(b, pool); return para === 'campo' ? void summon(b, s, id) : give(b, s, id, false, menos, 'gerada', null, { rast: true }); }
+  const faro = side.passives.filter(id => PASSIVES[id].trackMore), n = 3 + faro.reduce((x, id) => x + PASSIVES[id].trackMore, 0);
+  for (const id of faro) ativa(b, s, id);
+  const dele = pool.filter(id => ENEMIES[b.enemyId].deck[id]), primeira = dele.length ? [pick(b, dele)] : [];
+  const ids = shuffle(b, [...primeira, ...shuffle(b, pool.filter(id => !primeira.includes(id))).slice(0, n - primeira.length)]);
+  b.fila.push({ tipo: 'rastrear', para, menos, cartas: ids.map(id => ({ uid: b.nextUid++, id })) });
+  if (!b.escolha) proximaEscolha(b);
+}
+// Uma escolha por vez: a próxima da fila espera a atual.
+export function proximaEscolha(b) { if (!b.escolha && b.fila?.length && !b.winner) b.escolha = b.fila.shift(); }
 export const magiasDe = (b, cls) => { const { deck, archetypes } = CLASSES[cls]; return Object.keys(CARDS).filter(id => { const d = CARDS[id]; return d.type === 'magia' && (deck.includes(id) || archetypes[d.arch] || d.inicial === cls) && !trancada(b, cls, d, id) && !(b.cls !== cls && SO_NA_CLASSE[cls]?.includes(id)); }); };
 const criaturasDe = (b, cls) => { const { deck, archetypes } = CLASSES[cls]; return Object.keys(CARDS).filter(id => { const d = CARDS[id]; return d.type === 'criatura' && !d.token && !d.tribute && (deck.includes(id) || archetypes[d.arch] || d.inicial === cls) && !trancada(b, cls, d, id); }); };
 // Põe na mão uma carta criada por efeito. Ela só existe nesta luta.
 // cap: veio de uma captura. menos: desconto que fica na carta até ela ser jogada.
 // de, fonte: ver events.js.
-export function give(b, s, id, cap = false, menos = 0, de = cap ? 'captura' : 'gerada', fonte = null) {
+// mais: outras marcas da carta (rast: criatura rastreada).
+export function give(b, s, id, cap = false, menos = 0, de = cap ? 'captura' : 'gerada', fonte = null, mais = {}) {
   const side = b.sides[s], uid = b.nextUid++;
   if (side.hand.length >= HAND_LIMIT) return;
-  side.hand.push({ uid, id, ...(cap && { cap }), ...(menos && { menos }) });
+  side.hand.push({ uid, id, ...(cap && { cap }), ...(menos && { menos }), ...mais });
   emit(b, 'draw', { side: s, uid, de, fonte }, s === 'player' ? t('{0} entrou na sua mão.', def({ id }).name) : '');
 }
 // Quanto o herói deixa de sofrer no primeiro ataque direto de cada turno (guard em campo ou passiva).
@@ -403,7 +436,7 @@ export function mute(b, uid) {
 // Tira um equipamento e só o que ele dava. Ataque e palavras-chave são somados na hora, em queries.js; a vida sai aqui.
 export function dropEquip(b, c, q) {
   const d = def(q);
-  if (!q.extra) b.sides[q.by].discard.push({ uid: q.uid, id: q.id });
+  if (!q.extra && !d.token) b.sides[q.by].discard.push({ uid: q.uid, id: q.id });
   if (d.hp) { c.maxHp = Math.max(1, c.maxHp - d.hp); c.hp = Math.min(c.hp, c.maxHp); }
   c.equips = c.equips.filter(x => x !== q);
 }
@@ -560,7 +593,7 @@ export function ctx(b, s, extra = {}) {
     lure: t => lure(b, t), steal: () => steal(b, s), stealCreature: t => stealCreature(b, s, t),
     sendBack: t => sendBack(b, t),
     inDiscard: () => b.sides[s].discard.some(c => c.uid === g.self),
-    bounce: t => bounce(b, t), transform: (t, id) => transform(b, t, id),
+    bounce: (t, mais) => bounce(b, t, mais), transform: (t, id) => transform(b, t, id),
     announce: text => emit(b, 'banner', { text2: text }),
     show: (type, data) => emit(b, type, data), // só animação, sem efeito nas regras
     // magia aleatória das classes: na mão (com desconto) ou lançada na hora, até um custo
@@ -573,10 +606,12 @@ export function ctx(b, s, extra = {}) {
     // tira do descarte a criatura que acabou de morrer e devolve à mão
     recall: () => {
       const side = b.sides[s], i = side.discard.findIndex(c => c.uid === g.self);
-      if (i < 0 || side.hand.length >= HAND_LIMIT) return;
+      if (i < 0 || side.hand.length >= HAND_LIMIT) return false;
       side.hand.push(...side.discard.splice(i, 1));
       if (side.lastDead === g.self) side.lastDead = null;
       emit(b, 'draw', { side: s, uid: g.self, de: 'descarte' }, t('{0} voltou para a mão.', def(side.hand.at(-1)).name));
+      returned(b, s);
+      return true;
     },
     // o mesmo, mas só no fim do turno em que ela morreu
     recallLater: () => { b.sides[s].returning.push(g.self); },
@@ -597,6 +632,38 @@ export function ctx(b, s, extra = {}) {
       const side = b.sides[s], i = side.discard.findIndex(c => c.uid === side.lastDead);
       if (i >= 0 && side.board.length < SLOTS) { const [card] = side.discard.splice(i, 1); side.lastDead = null; summon(b, s, card.id, { card }); }
     },
+    // ---------- Terceiros baralhos ----------
+    // Prende n Peças na criatura, de graça. conta: entram na conta do Robô de Corda.
+    equipPeca: (t, n, conta = true) => { for (let i = 0; i < n; i++) { const c = find(b, t); if (c && c.hp > 0) attach(b, s, c, { uid: b.nextUid++, id: 'peca' }, true, conta); } },
+    // equipamentos que este lado prendeu nas próprias criaturas, em todas ou em uma
+    equips: t => b.sides[s].board.filter(c => t === undefined || c.uid === t).reduce((n, c) => n + c.equips.filter(q => q.by === s).length, 0),
+    // Juntar as Sucatas: destrói uma, e a outra recebe o ataque, a vida e os equipamentos dela. Eles não contam como Peças novas.
+    merge: (de, para) => {
+      const a = find(b, de), c = find(b, para); if (!a || !c || a === c) return;
+      const meus = a.equips.filter(q => q.by === s), vida = Math.max(0, a.hp - meus.reduce((n, q) => n + (def(q).hp || 0), 0));
+      a.equips = a.equips.filter(q => !meus.includes(q));
+      if (a.atk > 0 || vida) buff(b, para, Math.max(0, a.atk), vida);
+      for (const q of meus) attach(b, s, c, { uid: q.uid, id: q.id }, q.extra, false);
+      a.doomed = true; resolveDeaths(b);
+    },
+    // Mestre Ji: o ataque da criatura fica em 0 até o próximo turno deste lado
+    zero: t => { const c = find(b, t); if (c) { c.zerado = s; emit(b, 'buff', { target: t, text2: '0' }); } },
+    // Mestre Woo: tira até n de ataque da criatura e devolve quanto tirou
+    drainAtk: (t, n) => { const c = find(b, t), x = c ? Math.min(n, getAtk(b, c)) : 0; if (x > 0) { c.atk -= x; emit(b, 'buff', { target: t, text2: '−' + x }); } return x; },
+    // Chefe do Clã: ativa de novo o Ao entrar das outras criaturas, com alvo aleatório. Outro Chefe do Clã não conta.
+    repeatEnter: () => {
+      for (const x of b.sides[s].board.filter(x => x.uid !== g.self && x.id !== g.me()?.id && def(x).onEnter)) {
+        if (b.winner || !find(b, x.uid) || x.hp <= 0) continue;
+        def(x).onEnter(ctx(b, s, { self: x.uid, targets: (def(x).target || []).map(spec => pick(b, validTargets(b, s, spec, def(x)))).filter(u => u !== undefined) })); resolveDeaths(b);
+      }
+    },
+    entered: () => b.sides[s].turn.entrou || 0, // criaturas deste lado que entraram neste turno
+    rastrear: op => rastrear(b, s, op),
+    giveTracked: () => give(b, s, pick(b, rastro(b, s, {})), false, 0, 'gerada', extra.self, { rast: true }),
+    // desconto permanente nas criaturas rastreadas que já estão na mão
+    discountTracked: n => { for (const c of b.sides[s].hand) if (c.rast) c.menos = (c.menos || 0) + n; },
+    nextTracked: (a, h) => { const x = b.sides[s].rastNext || { atk: 0, hp: 0 }; b.sides[s].rastNext = { atk: x.atk + a, hp: x.hp + h }; },
+    livres: () => openSlots(b, s).length,
     ...weaponCtx(b, s),
     ...extra,
   };

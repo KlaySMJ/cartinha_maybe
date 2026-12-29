@@ -14,6 +14,8 @@ export const PALAVRAS = {
   Fumaça: { texto: 'Cada carga anula o próximo dano que seu herói receberia. Máximo de 3.' },
   Arremesso: { forma: '[Aa]rremess(?:os?|e)', texto: 'Gasta 1 de durabilidade da sua arma e causa o ataque dela, sem levar dano de volta. Sem arma, causa 1.' },
   Capturar: { forma: '[Cc]aptur(?:ar|adas?|ou|e|a)', texto: 'A criatura inimiga sai de campo sem morrer, e uma cópia dela, com a vida cheia, vai para a sua mão até o fim da luta, custando 1 a mais. Com a mão cheia, a cópia se perde.' },
+  Recuar: { texto: 'Uma vez por turno, você pode devolver de graça para a mão uma criatura com Recuar. Ela custa 1 a menos na próxima vez que for jogada, mas perde bônus, dano e equipamentos.' },
+  Rastrear: { forma: 'Rastrear|rastread[ao]s?', texto: 'Aparecem 3 criaturas do jogo, uma delas do chefe da luta, se houver. Escolha uma: uma cópia vai para a sua mão. Ela é uma criatura rastreada.' },
   Calar: { forma: 'Calar|Cale|calada', texto: 'A criatura perde os efeitos escritos na carta até sair de campo. Ficam só o ataque e a vida.' },
   Inverter: { forma: 'Inverter|[Ii]nvert[ae]', texto: 'Troca o ataque pela vida. A vida nunca fica abaixo de 1. Bônus de equipamento e de campo ficam por cima.' },
   Maldição: { forma: 'Maldição(?=:)', texto: 'Equipamento que você prende a uma criatura inimiga. A mesma maldição não acumula: a nova toma o lugar da igual. Maldições diferentes somam.' },

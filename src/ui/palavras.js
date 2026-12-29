@@ -12,6 +12,8 @@ const DES = {
   Fumaça: '<path class="c" d="M10 32a7 7 0 0 1-1-14 10 10 0 0 1 19-4 8 8 0 0 1 3 18z"/>',
   Arremesso: '<path class="c" d="M36 4L20 14l6 6z"/><path d="M22 18L6 34M6 24v10h10"/>',
   Capturar: '<ellipse class="c" cx="24" cy="15" rx="12" ry="11"/><path d="M15 23L4 36M17 9l14 13M31 9L17 22"/>',
+  Recuar: '<path class="c" d="M18 6L4 18l14 12v-7h16V13H18z"/><path d="M12 36h22"/>',
+  Rastrear: '<ellipse class="c" cx="20" cy="26" rx="9" ry="8"/><path class="c" d="M8 12v6M16 7v6M24 7v6M32 12v6"/>',
   Calar: '<path class="c" d="M5 7h30v20H20l-8 8v-8H5z"/><path d="M14 12l12 10M26 12L14 22"/>',
   Inverter: '<path d="M12 34V10M28 6v24"/><path class="c" d="M4 14l8-10 8 10zM20 26l8 10 8-10z"/>',
   Maldição: '<path class="c" d="M7 18a13 13 0 0 1 26 0c0 5-2 7-5 9v7H12v-7c-3-2-5-4-5-9z"/><path d="M14 19h1M25 19h1M18 34v-4M22 34v-4"/>',

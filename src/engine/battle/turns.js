@@ -20,7 +20,7 @@ export function startTurn(b, s) {
   b.sides.player.diedThisTurn = b.sides.enemy.diedThisTurn = false;
   b.sides.player.guardUsed = b.sides.enemy.guardUsed = false;
   for (const c of side.board) { c.attacked = false; c.sick = false; c.attacks = c.stone ? 0 : 1; }
-  for (const x of ['player', 'enemy']) for (const c of b.sides[x].board) c.used = false;
+  for (const x of ['player', 'enemy']) for (const c of b.sides[x].board) { c.used = false; if (c.zerado === s) delete c.zerado; } // Mestre Ji: até o próximo turno de quem zerou
   weaponTurnStart(side);
   if (side.power?.cooldown > 0) side.power.cooldown--;
   emit(b, 'turn', { side: s }, s === 'player' ? t('Seu turno {0}', side.turns) : t('Turno de {0}', side.name));
@@ -43,7 +43,9 @@ export function startTurn(b, s) {
 export function endTurn(b) {
   if (b.phase !== 'main' || b.winner) return;
   const s = b.active, side = b.sides[s];
-  if (b.escolha) { side.deck.push(...b.escolha.cartas); b.escolha = null; } // encerrou sem escolher
+  if (b.escolha && !b.escolha.tipo) side.deck.push(...b.escolha.cartas); // encerrou sem escolher: só as da Entrevista são do baralho
+  b.escolha = null; b.fila = [];
+  for (const c of side.hand) delete c.menosTurno;
   side.spellDiscount = 0; side.copyNext = false; if (side.turn.desconto) side.discount = 0; // Resumo do Resumo: só vale no turno
   for (const x of ['player', 'enemy']) for (const c of b.sides[x].board) { c.tempAtk = 0; c.tempKw = []; c.noHero = false; if (x === s && c.stone && !--c.stone) c.sono = ''; }
   if (side.heroStone) side.heroStone--;

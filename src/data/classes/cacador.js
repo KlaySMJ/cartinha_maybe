@@ -5,8 +5,10 @@ export const cacador = {
   deckName: 'Mão de Obra Barata',
   // segundo baralho inicial, liberado ao vencer o UNLOCK_ENEMY com a classe. arch: tipo de recompensa que vem junto
   novo: { name: 'Pesk Pague', pitch: 'Enfraqueça, fisgue e use contra o dono.', arch: 'captura', deck: ['minhoca', 'minhoca', 'perdigueiro', 'perdigueiro', 'rede_borboleta', 'rede_borboleta', 'pescador', 'estilingue', 'avestruz', 'mamute'] },
+  // terceiro baralho inicial, liberado ao vencer o chefe da última rodada com a classe. arch: tipo das cartas dele. tipoNovo: o mesmo tipo, se só existe com ele
+  terceiro: { name: 'Safári sem Volta', pitch: 'Siga o rastro e leve o bicho que encontrar.', arch: 'safari', tipoNovo: 'safari', deck: ['binoculo', 'binoculo', 'mochileiro', 'mochileiro', 'turista', 'turista', 'lanche_trilha', 'dardo_tranquilizante', 'jipe', 'gorila'] },
   passive: 'reposicao',
-  archetypes: { descartaveis: 'Descartáveis', brutamontes: 'Brutamontes', ligeiros: 'Ligeiros', equipados: 'Equipados', captura: 'Captura' },
+  archetypes: { descartaveis: 'Descartáveis', brutamontes: 'Brutamontes', ligeiros: 'Ligeiros', equipados: 'Equipados', captura: 'Captura', safari: 'Safári' },
   power: {
     name: 'Hora Extra', icon: '📣', text: 'Suas criaturas em campo recebem +1/+1.',
     req: 5, reqEvent: 'criatura', reqText: 'criaturas suas que entraram em campo', cooldown: 3,

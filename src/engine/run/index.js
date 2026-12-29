@@ -10,14 +10,14 @@ import { pick, shuffle } from '../rng.js';
 import { makeBossPassives, makePacks, makePassives, makeSpecials } from './rewards.js';
 import { makeShop, SHOP } from './shop.js';
 
-// baralho: 'novo' usa o segundo baralho inicial da classe. novas: o quinto tipo de carta já foi liberado.
+// baralho: 'novo' usa o segundo baralho inicial da classe, e 'terceiro', o terceiro. novas: o quinto tipo de carta já foi liberado. terceiras: as cartas do terceiro baralho, também.
 // poder: poder heroico alternativo. nivel: classe do contrato, de 0 (F) a 10 (SSS). descobertas: cartas de Descoberta que o jogador já liberou e que podem sair nos pacotes, na loja e nos sorteios.
 // dia: data do Serviço do Dia (AAAA-MM-DD), que define as próprias características.
 // Nome do baralho inicial de uma run. 'sorteado' só existe no Serviço do Dia.
-export const nomeDoBaralho = (cls, baralho) => (baralho === 'sorteado' ? t('Baralho Sorteado') : baralho === 'novo' ? CLASSES[cls].novo.name : CLASSES[cls].deckName);
-export const deckOf = (cls, baralho) => (baralho === 'novo' ? CLASSES[cls].novo.deck : CLASSES[cls].deck);
-export function newRun(seed, cls = 'cacador', { baralho = 'base', novas = baralho === 'novo', poder = null, nivel = 0, caracteristicas = caracteristicasDe(nivel), descobertas = [], dia = null, deck = deckOf(cls, baralho) } = {}) {
-  const run = { v: 1, seed, rng: seed | 0, cls, round: 1, stage: 'missao', baralho, novas, poder, nivel, caracteristicas, descobertas: [...descobertas], dia, moedas: 0, extra: 0, deck: [...deck], passives: [], enemies: [], quadro: {}, offer: null, stats: [], folha: {} };
+export const nomeDoBaralho = (cls, baralho) => (baralho === 'sorteado' ? t('Baralho Sorteado') : CLASSES[cls][baralho]?.name ?? CLASSES[cls].deckName);
+export const deckOf = (cls, baralho) => CLASSES[cls][baralho]?.deck ?? CLASSES[cls].deck;
+export function newRun(seed, cls = 'cacador', { baralho = 'base', novas = baralho === 'novo', terceiras = baralho === 'terceiro', poder = null, nivel = 0, caracteristicas = caracteristicasDe(nivel), descobertas = [], dia = null, deck = deckOf(cls, baralho) } = {}) {
+  const run = { v: 1, seed, rng: seed | 0, cls, round: 1, stage: 'missao', baralho, novas, terceiras, poder, nivel, caracteristicas, descobertas: [...descobertas], dia, moedas: 0, extra: 0, deck: [...deck], passives: [], enemies: [], quadro: {}, offer: null, stats: [], folha: {} };
   drawEnemies(run);
   for (const r of QUADRO_ROUNDS) run.quadro[r] = shuffle(run, [run.enemies[r - 1], pick(run, daRodada(r).filter(id => id !== run.enemies[r - 1]))]);
   return run;
@@ -53,7 +53,7 @@ export const enemyOf = run => run.enemies[run.round - 1];
 // A mesma luta sempre usa a mesma semente: recarregar a página não muda a sorte.
 export const battleSeed = run => Math.imul(run.seed + run.round * 7919, 2654435761) | 0;
 // O que createBattle precisa saber desta run.
-export const lutaDe = run => ({ cls: run.cls, deck: run.deck, enemyId: enemyOf(run), passives: run.passives, bonusHp: run.bonusHp, novas: run.novas, descobertas: run.descobertas, poder: run.poder, caracteristicas: run.caracteristicas, seed: battleSeed(run) });
+export const lutaDe = run => ({ cls: run.cls, deck: run.deck, enemyId: enemyOf(run), passives: run.passives, bonusHp: run.bonusHp, novas: run.novas, terceiras: run.terceiras, descobertas: run.descobertas, poder: run.poder, caracteristicas: run.caracteristicas, seed: battleSeed(run) });
 
 // ---------- Contrato da missão ----------
 // A nota da missão é a classe do contrato da run (a ascensão). O pagamento sai da dificuldade do chefe, que não aparece como letra.

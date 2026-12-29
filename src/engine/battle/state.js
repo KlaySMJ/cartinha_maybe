@@ -25,7 +25,7 @@ function makeSide(b, id, name, baseHp, ids, passives) {
     id, name, hp, maxHp: hp, mana: 0, maxMana: 0, turns: 0, fatigue: 0,
     hand: deck.splice(0, START_HAND + sum('extraCards')), deck, board: [], discard: [], fields: [], passives: [...passives],
     discount: 0, spellDiscount: 0, copyNext: false, immune: false, encore: false, fase: 0, once: {}, turn: {}, glare: false, stress: 0, heroStone: 0, guardUsed: false, nextBuff: null, reserved: null, diedThisTurn: false,
-    cardsPlayed: 0, creaturesPlayed: 0, spellsPlayed: 0, lastDead: null, returning: [], manaDebt: 0, fallen: {}, graves: [], tally: 0, hex: 0, fallenIds: [], caught: null, charge: 0, pawBonus: 0, pawKill: false, nextHp: 0, nextOf: {}, agenda: [], shield: 0, spellNull: 0, arrows: 0, scripts: 0, magias: 0, capNext: null, dourada: false, mines: 0, lastSpell: null, barrel: 0, poison: 0, item: null, lastHurt: false, power: null, ativou: {}, tresFas: false,
+    cardsPlayed: 0, creaturesPlayed: 0, spellsPlayed: 0, lastDead: null, returning: [], manaDebt: 0, fallen: {}, graves: [], tally: 0, hex: 0, fallenIds: [], caught: null, charge: 0, pawBonus: 0, pawKill: false, nextHp: 0, nextOf: {}, agenda: [], shield: 0, spellNull: 0, arrows: 0, scripts: 0, magias: 0, capNext: null, pecas: 0, rastreadas: 0, ultimaRast: null, rastNext: null, dourada: false, mines: 0, lastSpell: null, barrel: 0, poison: 0, item: null, lastHurt: false, power: null, ativou: {}, tresFas: false,
     ...weaponState(),
   };
 }
@@ -33,9 +33,9 @@ function makeSide(b, id, name, baseHp, ids, passives) {
 // Vida do chefe com as características do contrato. A tela de missão mostra este número.
 export const vidaDoChefe = (id, caracteristicas = []) => ENEMIES[id].hp + (caracteristicas.includes('vida') ? 3 : 0);
 
-export function createBattle({ deck, enemyId, passives = [], cls = 'cacador', seed = 1, bonusHp = 0, novas = false, descobertas = [], poder = null, caracteristicas = [], record = false }) {
+export function createBattle({ deck, enemyId, passives = [], cls = 'cacador', seed = 1, bonusHp = 0, novas = false, terceiras = false, descobertas = [], poder = null, caracteristicas = [], record = false }) {
   exige(ENEMIES, 'Inimigo', enemyId, 'criação da luta'); exige(CLASSES, 'Classe', cls, 'criação da luta');
-  const b = { rng: seed | 0, nextUid: 1, entered: 0, phase: 'mulligan', active: 'player', winner: null, endReason: '', enemyId, cls, novas, descobertas, poder, escolha: null, regras: caracteristicas, record, events: [], sides: {} };
+  const b = { rng: seed | 0, nextUid: 1, entered: 0, phase: 'mulligan', active: 'player', winner: null, endReason: '', enemyId, cls, novas, terceiras, descobertas, poder, escolha: null, fila: [], regras: caracteristicas, record, events: [], sides: {} };
   const e = ENEMIES[enemyId], regra = k => caracteristicas.includes(k); // Características da Guilda, em data/contratos.js
   const enemyDeck = Object.entries(e.deck).flatMap(([id, n]) => Array(n).fill(id));
   b.sides.player = makeSide(b, 'player', t('Você'), playerHp(e.round) + bonusHp - (regra('fragil') ? 3 : 0), deck, [CLASSES[cls].passive, ...passives]);
@@ -49,7 +49,7 @@ export function createBattle({ deck, enemyId, passives = [], cls = 'cacador', se
 
 export function newCreature(card, owner) {
   const d = CARDS[card.id];
-  return { uid: card.uid, id: card.id, owner, slot: null, atk: d.atk, hp: d.hp, maxHp: d.hp, tempAtk: 0, kw: [], tempKw: [], equips: [], sick: true, attacks: 1 };
+  return { uid: card.uid, id: card.id, owner, slot: null, atk: d.atk, hp: d.hp, maxHp: d.hp, tempAtk: 0, kw: [], tempKw: [], equips: [], sick: true, attacks: 1, ...(card.rast && { rast: true }) };
 }
 
 export function mulligan(b, uids) {

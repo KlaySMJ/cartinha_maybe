@@ -388,13 +388,25 @@ As 54 mudanças de cartas pedidas por K estão no jogo: `docs/ajustes-planilha-2
 - **Testar cartas novas (C)** agora lista também as cartas de descoberta.
 - **Falta:** K jogar e avaliar os desenhos.
 
+## Fase 6: terceiro baralho por classe (29/12)
+
+Cartas revistas por K nas planilhas. **Sem medir no simulador, por ordem dele: primeiro ele joga.** Regras e tabelas na seção 2.5 de `docs/regras.md`.
+
+- **Baralhos:** Safári sem Volta (Caçador, Rastrear), Fuga Planejada (Shinobi, Recuar) e Oficina de Garagem (Hacker, Peças). Cada um traz 10 cartas iniciais, 6 recompensas, 2 especiais e 2 passivas.
+- **Regra de K:** as cartas dos baralhos 2 e 3 saem nos pacotes depois de liberadas. O terceiro é liberado ao vencer a última rodada (`LAST_ROUND`) com a classe.
+- **Código:** cartas em `src/data/cards/terceiros.js`, desenhos em `characters/terceiros.js`, o que está liberado em `src/data/liberada.js` (`run.novas`, `run.terceiras`), quem não pode ser rastreado em `src/data/rastro.js`, `canRetreat` e `retreat` no motor, testes em `tests/terceiros.test.js`. Criatura nova de chefe que só funcione com ele precisa entrar em `rastro.js`.
+- **Ids:** `impressora3d` e `papagaio_tradutor`, porque `impressora` e `papagaio` já existiam. Id repetido apaga a carta antiga sem aviso.
+- **Testes do Caldeirão:** separados em `caldeirao1` e `caldeirao2`, para rodarem ao mesmo tempo.
+- **Leituras nossas, a confirmar:** a compra do Especialista em Cofres é automática; Curto-Circuito até 6 no total; o J.I.A.D. conta para o Robô de Corda; Rastrear não pode ser recusado e, com a mão cheia, perde a criatura; Chefe do Clã com alvos aleatórios; o Caminhão atira mesmo se morrer; a lista de quem não é rastreado; frases, traduções, desenhos, efeitos das especiais e vozes emprestadas.
+- **Falta:** as cartas novas no brief de imagens e as vozes próprias.
+
 ## Depois
 
 - **Ajustes pontuais:** feitos.
 - **PRD:** Fase 2 concluída. Fase 3 (idiomas) feita, falta K conferir. Fase 4 feita, menos falas e sons, que K deixou para depois. Da Fase 5, K pediu só a dificuldade da Ascensão, já feita.
 - **Planilha de cartas de 28/12:** feita (seção acima). Próximo na ordem de K: Fase 6 e só então o simulador.
-- **Fase 6 (terceiro baralho por classe):** cartas revistas por K em `docs/fase-6-proposta.md`, nada no jogo ainda. Cada baralho é liberado ao vencer o último chefe da run com a classe (hoje, o Rodolf). Hacker revisto por K; Shinobi revisto por K na planilha; Caçador refeito com Rastrear (escolhe 1 de 3 criaturas do jogo e leva uma cópia), revisto por K na planilha. K pediu para não rodar o simulador antes de tudo pronto.
-- **Fase 7 (quarta classe):** só análise, a pedido de K (29/12), em `docs/fase-7-proposta.md`: Mestre de RPG (dados, nossa recomendação), Viajante do Tempo (cartas adiadas) e Lutador (paga com a vida). Nada aprovado. K descartou a ideia da Vó.
+- **Fase 6 (terceiro baralho por classe):** **feita em 29/12, sem medir** (seção "Fase 6"). Falta K jogar e só então treinar, simular e classificar. Cada baralho é liberado ao vencer o último chefe da run com a classe (hoje, o Rodolf). Hacker revisto por K; Shinobi revisto por K na planilha; Caçador refeito com Rastrear (escolhe 1 de 3 criaturas do jogo e leva uma cópia), revisto por K na planilha. K pediu para não rodar o simulador antes de tudo pronto.
+- **Fase 7 (quarta classe):** só análise, a pedido de K (29/12), em `docs/fase-7-proposta.md`: Mestre de RPG (dados, nossa recomendação), Viajante do Tempo (cartas adiadas) e Lutador (paga com a vida). Depois K pediu uma classe de descarte: proposta D. **Aprovados: Descartar e Revirar.** Invocar do descarte e remover cartas dele ficam só no texto, sem palavra-chave. Personagem, direção de K: necromante com base em uma e-girl, sem nome de classe comum de RPG. **Nome aprovado: E-Ghoul.** Ordem de K, uma etapa por vez: baralho 1 com passiva e poder (passiva escolhida por K: na primeira vez em cada turno que você descartar uma carta, Revirar; poder com 3 descartes e recarga 5; cartas revistas por K em 29/12, com leituras nossas a confirmar; o Namorado Vampiro fica sem limite e a IA do inimigo deve focar nele, com o plano no documento), baralho 2 (Recaída, revisto por K), baralho 3 (Mapa Astral, tema de signos e tarô, proposto, falta K revisar; ele recusou o tema de quarto e rituais), recompensas de cada tipo, passivas da classe e cartas especiais. K descartou a ideia da Vó.
 - A cópia do PRD em Downloads tem uma seção a mais, "Ajustes Pontuais", ainda não feita: detalhe de maldição e equipamento do inimigo ao passar o mouse (ver o baralho e o descarte já foi feito) e não comprar no primeiro turno (muda regra).
 - Achar um lugar para o gráfico de custos do baralho, que K mandou tirar da caixa porque quebrava o texto.
 

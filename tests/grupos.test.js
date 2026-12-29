@@ -22,10 +22,10 @@ function setup(cls, { hand = [], mine = [], foes = [], passives = [], weapon, de
 
 test('quarto grupo: 6 cartas por classe, com desenho e texto, e os pacotes sorteiam 3 dos 4 grupos', () => {
   for (const [cls, a] of [['shinobi', 'arremesso'], ['cacador', 'equipados'], ['hacker', 'nuvem']]) {
-    const ids = Object.keys(CARDS).filter(id => CARDS[id].arch === a && !CARDS[id].novo && !CARDS[id].descoberta); assert.equal(ids.length, 6);
+    const ids = Object.keys(CARDS).filter(id => CARDS[id].arch === a && !CARDS[id].novo && !CARDS[id].terceiro && !CARDS[id].descoberta); assert.equal(ids.length, 6);
     for (const id of ids) { assert.ok(drawn().includes(id), id); assert.ok(CARDS[id].text && CARDS[id].fine, id); }
     const vistos = new Set(); for (let s = 1; s < 60; s++) { const o = makePacks(newRun(s, cls)); assert.equal(new Set(o.map(x => x.arch)).size, 3); o.forEach(x => vistos.add(x.arch)); }
-    assert.deepEqual([...vistos].sort(), Object.keys(CLASSES[cls].archetypes).filter(x => x !== CLASSES[cls].novo.arch).sort());
+    assert.deepEqual([...vistos].sort(), Object.keys(CLASSES[cls].archetypes).filter(x => ![CLASSES[cls].novo.arch, CLASSES[cls].terceiro.tipoNovo].includes(x)).sort());
   }
 });
 test('Arremesso: gasta durabilidade, não devolve dano e não gasta o ataque do herói', () => {
@@ -85,7 +85,7 @@ test('Cupom e Assinatura valem uma vez; Capacete anula o primeiro dano; Kit cura
   const pode = u => B.canAttack(x.b, B.find(x.b, u)); assert.deepEqual([pode(900), pode(901)], [false, true]); x.e.hand = []; B.endTurn(x.b); B.endTurn(x.b); assert.ok(pode(900));
 });
 test('passivas: 7 por classe e 6 gerais, com desenho, e a oferta evita as da última run', () => {
-  const quais = c => Object.keys(PASSIVES).filter(id => PASSIVES[id].cls === c && !PASSIVES[id].boss); assert.equal(quais('geral').length, 6);
+  const quais = c => Object.keys(PASSIVES).filter(id => PASSIVES[id].cls === c && !PASSIVES[id].boss && !PASSIVES[id].terceiro); assert.equal(quais('geral').length, 6);
   for (const cls of Object.keys(CLASSES)) {
     assert.equal(quais(cls).length, 7); let antes = []; const vistas = new Set();
     for (let s = 1; s < 80; s++) { const run = newRun(s * 7, cls); run.evita = antes; const o = makePassives(run); assert.equal(new Set(o).size, 3); assert.ok(o.every(id => !antes.includes(id))); assert.deepEqual(o.map(id => PASSIVES[id].cls), [cls, cls, 'geral']); antes = o; o.forEach(id => vistas.add(id)); }

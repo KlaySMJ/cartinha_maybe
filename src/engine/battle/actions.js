@@ -3,9 +3,10 @@ import { t } from '../../idiomas/index.js';
 import { poderDe } from '../../data/classes/index.js';
 import { PASSIVES } from '../../data/passives/index.js';
 import { resolveDeaths } from './deaths.js';
-import { ativa, attach, autoSlot, countForPower, ctx, damageHero, enter, foeAttacked, guard, heroHit, joined, putField, revenge, soak, trap } from './effects.js';
+import { ativa, attach, autoSlot, bounce, countForPower, ctx, damageHero, enter, foeAttacked, guard, heroHit, joined, proximaEscolha, putField, revenge, soak, summon, trap } from './effects.js';
 import { emit } from './events.js';
-import { attackTargets, canAttack, cardLimit, combatDamage, couponFor, def, find, getAtk, getCost, hasKw, isToken, openSlots, other, validTargets, whyNotPlay, whyNotPower } from './queries.js';
+import { attackTargets, canAttack, cardLimit, combatDamage, couponFor, def, find, getAtk, getCost, hasKw, isToken, openSlots, other, trackCoupon, validTargets, whyNotPlay, whyNotPower } from './queries.js';
+import { HAND_LIMIT } from '../../data/config.js';
 import { pick } from '../rng.js';
 import { newCreature } from './state.js';
 import { endTurn } from './turns.js';
@@ -26,6 +27,7 @@ export function playCard(b, s, uid, { tributes = [], targets = [], slot } = {}) 
     if (isCreature && !valid.length) return;
     if (!valid.includes(targets[i])) throw new Error(t('Alvo inválido.'));
   });
+  if (d.distintos && new Set(targets).size !== targets.length) throw new Error(t('Alvo inválido.'));
   if (isCreature) {
     const open = openSlots(b, s, tributes);
     slot ??= s === 'player' && tributes.length ? find(b, tributes[0]).slot : autoSlot(b, s, open);
@@ -34,6 +36,7 @@ export function playCard(b, s, uid, { tributes = [], targets = [], slot } = {}) 
 
   side.mana -= getCost(b, s, card);
   const cupons = side.passives.filter(id => couponFor(side, id, d)); for (const id of cupons) side.once[id] = true;
+  if (card.rast && trackCoupon(side)) { cupons.push(...side.passives.filter(id => PASSIVES[id].trackCoupon)); side.once.rastreada = true; }
   side.hand = side.hand.filter(c => c !== card);
   side.cardsPlayed++;
   if (card.id === 'script') side.scripts++;
@@ -60,6 +63,7 @@ export function playCard(b, s, uid, { tributes = [], targets = [], slot } = {}) 
     }
     const c = newCreature(card, s);
     if (card.cap) { c.cap = true; const n = side.capNext?.bonus || 0; c.atk += n; c.hp += n; c.maxHp += n; side.capNext = null; }
+    if (card.rast && side.rastNext) { const n = side.rastNext; c.atk += n.atk; c.hp += n.hp; c.maxHp += n.hp; side.rastNext = null; }
     if (side.nextBuff) { c.atk += side.nextBuff.atk; c.hp += side.nextBuff.hp; c.maxHp += side.nextBuff.hp; side.nextBuff = null; }
     if (d.tribe && side.nextOf[d.tribe]) { c.atk += side.nextOf[d.tribe]; side.nextOf[d.tribe] = 0; }
     for (const id of side.passives) PASSIVES[id].onPlayCreature?.(ctx(b, s), c);
@@ -72,6 +76,7 @@ export function playCard(b, s, uid, { tributes = [], targets = [], slot } = {}) 
     if (c.mute) emit(b, 'mute', { target: uid }, t('{0} entrou calada.', d.name));
     def(c).onEnter?.(ctx(b, s, { self: uid, targets }));
     for (const id of b.sides[other(s)].passives) PASSIVES[id].onFoeCreature?.(ctx(b, other(s)), c, side.creaturesPlayed === 1);
+    if (card.rast) { side.rastreadas++; side.ultimaRast = card.id; for (const x of [...side.board]) if (x.uid !== uid && x.hp > 0 && !x.doomed) def(x).onTracked?.(ctx(b, s, { self: x.uid }), c); }
     if (find(b, uid)) for (const id of side.passives) PASSIVES[id].onCreatureIn?.(ctx(b, s), c);
     trap(b, s, c);
   } else if (d.type === 'equipamento') {
@@ -163,6 +168,7 @@ function strike(b, c, target) {
     if (excess > 0 && hasKw(b, c, 'Atropelar')) feriu(damageHero(b, foe, excess));
   }
   if (c.hp > 0) def(c).onAttack?.(ctx(b, c.owner, { self: uid }));
+  def(c).onSwing?.(ctx(b, c.owner, { self: uid })); // depois do golpe, mesmo que ela tenha morrido nele
   c.attacked = true;
   for (const q of [...c.equips]) def(q).onWearerAttack?.(ctx(b, q.by, { self: uid }));
   if (typeof target === 'number') { const t = find(b, target); if (t) def(t).onAttacked?.(ctx(b, t.owner, { self: target }), uid); }
@@ -181,15 +187,37 @@ export function usePower(b) {
   cutTurn(b);
 }
 
+// Recuar: uma vez por turno, uma criatura sua com a palavra-chave volta para a mão e custa 1 a menos na próxima vez.
+export const canRetreat = (b, c) => !b.winner && b.phase === 'main' && !b.escolha && b.active === c.owner && c.hp > 0 && !!def(c).kw?.includes('Recuar') && !isToken(c) && !c.home && !b.sides[c.owner].turn.recuou && b.sides[c.owner].hand.length < HAND_LIMIT;
+export function retreat(b, uid) {
+  const c = find(b, uid);
+  if (!c || !canRetreat(b, c)) throw new Error(!c || !def(c).kw?.includes('Recuar') ? t('Esta criatura não pode Recuar.') : b.sides[c.owner].turn.recuou ? t('Você só pode Recuar uma vez por turno.') : t('Sua mão está cheia.'));
+  const s = c.owner, side = b.sides[s];
+  side.turn.recuou = true;
+  bounce(b, uid, { menos: 1 });
+  for (const id of side.passives) PASSIVES[id].onRetreat?.(ctx(b, s));
+  resolveDeaths(b);
+  cutTurn(b);
+}
+
 // Entrevista em Grupo: leva uma das criaturas vistas (uid) ou nenhuma (null). O resto vai para o fundo do baralho.
+// Rastrear: a escolha é obrigatória, e as outras somem.
 export function choose(b, uid = null) {
-  const e = b.escolha, side = b.sides[b.active];
+  const e = b.escolha, s = b.active, side = b.sides[s];
   if (!e) throw new Error(t('Não há nada para escolher.'));
   const card = uid === null ? null : e.cartas.find(c => c.uid === uid);
-  if (uid !== null && (!card || def(card).type !== 'criatura')) throw new Error(t('Escolha uma criatura.'));
+  if ((uid !== null || e.tipo === 'rastrear') && (!card || def(card).type !== 'criatura')) throw new Error(t('Escolha uma criatura.'));
   b.escolha = null;
+  if (e.tipo === 'rastrear') {
+    const nova = { uid: card.uid, id: card.id, rast: true, ...(e.menos && { menos: e.menos }) };
+    if (e.para === 'campo' ? !summon(b, s, card.id, { card: nova }) : side.hand.length >= HAND_LIMIT) emit(b, 'banner', { text2: t('{0} fugiu!', def(card).name) });
+    else if (e.para !== 'campo') { side.hand.push(nova); emit(b, 'draw', { side: s, uid: card.uid, de: 'escolha' }, t('{0} foi rastreada.', def(card).name)); }
+    resolveDeaths(b); proximaEscolha(b);
+    return cutTurn(b);
+  }
   side.deck.push(...e.cartas.filter(c => c !== card));
   if (card) { side.hand.push(card); emit(b, 'draw', { side: b.active, uid: card.uid, de: 'escolha' }, t('{0} foi contratado.', def(card).name)); }
+  proximaEscolha(b);
 }
 
 // Executa uma ação descrita como dados (usado pelo inimigo, pelo simulador e pelos testes).
@@ -199,6 +227,7 @@ export function act(b, a) {
   else if (a.t === 'power') usePower(b);
   else if (a.t === 'heroAttack') heroAttack(b, a.target);
   else if (a.t === 'offer') offer(b, a.uid);
+  else if (a.t === 'recuar') retreat(b, a.uid);
   else if (a.t === 'choose') choose(b, a.uid);
   else endTurn(b);
 }

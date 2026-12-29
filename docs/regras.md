@@ -67,6 +67,8 @@ Sem compras extras, um deck de 10 cartas acaba no turno 7 e causa derrota no tur
 | **Ao morrer** | Ativa quando a criatura morre, inclusive por tributo ou sacrifício. |
 | **Capturar N** | Tira de campo uma criatura inimiga com até N de vida. Ver a seção 2.4. |
 | **Veneno N** | Dano no fim do turno do herói que envenenou. Ver a seção 2.4. |
+| **Rastrear** | Escolhe 1 entre 3 criaturas do jogo; uma cópia vai para a mão. Ver a seção 2.5. |
+| **Recuar** | Uma vez por turno, uma criatura sua com Recuar pode voltar para a mão de graça. Ver a seção 2.5. |
 
 ## 1.6 Tipos de carta
 
@@ -166,7 +168,7 @@ São 10 rodadas. Nas rodadas 2, 3, 4, 6 e 7, o jogador escolhe entre dois chefes
 
 **Pacotes**
 - O jogador escolhe 1 entre 3 pacotes e leva todas as cartas dele.
-- Cada pacote segue um arquétipo e pode ter 2 cópias da mesma carta. Os 3 oferecidos são de arquétipos diferentes, sorteados entre os 4 da classe, ou entre os 5 depois de liberar o baralho novo (seção 2.4). **[S28]**
+- Cada pacote segue um arquétipo e pode ter 2 cópias da mesma carta. Os 3 oferecidos são de arquétipos diferentes, sorteados entre os 4 da classe, mais o quinto e o sexto tipos, depois de liberados os baralhos deles (seções 2.4 e 2.5). **[S28]**
 - **Freela:** do pagamento da rodada 6 em diante, há 50% de chance de um dos três pacotes ser de outra classe. Ficam fora o quinto tipo e as cartas que dependem de arma ou de Scripts no baralho.
 - No máximo 1 carta neutra por pacote, com 45% de chance em cada pacote. **[S29]**
 - O jogador pode recusar os 3 e, em troca, remover 1 carta do deck.
@@ -444,6 +446,117 @@ Um gênio de pijama que veio de outro mundo por engano. **Transforma várias mag
 | Nuvem | Ovelha Elétrica | Criatura | 2 | 2/2. Ao entrar: embaralhe 2 Pings no seu baralho. Ao morrer: gere um Script Pronto na sua mão. |
 
 ---
+
+## 2.5 Terceiro baralho de cada classe
+
+- **Desbloqueio:** vencer a última rodada da run (hoje, a 10) com a classe libera o terceiro baralho **dela**. Quem já venceu uma run com a classe tem o baralho liberado.
+- **Escolha:** a mesma tela da seção 2.4, agora com três baralhos. Passiva da classe e poderes heroicos são os mesmos.
+- **Depois do desbloqueio**, as cartas iniciais, as 6 recompensas, as 2 especiais (★) e as 2 passivas valem para os três baralhos da classe, em pacotes, loja e sorteios. Nada disso vem pelo Freela.
+- **Tipos:** Safári (Caçador) e Bate e Volta (Shinobi) são o sexto tipo da classe. As do Hacker entram em Bots.
+- **Serviço do Dia:** sorteia entre as cartas iniciais dos três baralhos.
+
+**Rastrear (Caçador)**
+- Mostra 3 criaturas do jogo, uma delas do baralho do chefe da luta, se houver, dentro do custo dito na carta. O jogador escolhe uma e uma **cópia** dela vai para a mão. Nada é tirado do chefe. A cópia some no fim da luta.
+- A escolha é obrigatória. Com a mão cheia, a criatura se perde.
+- Não aparecem especiais, fichas, cartas de baralho ainda trancado, criaturas que só funcionam com o chefe dono delas e as que dependem de arma. A lista está em `src/data/rastro.js`.
+
+**Recuar (Shinobi)**
+- Uma vez por turno, uma criatura sua com Recuar pode voltar para a mão de graça, mesmo depois de atacar. Ela perde dano, bônus e equipamentos e custa 1 a menos na próxima vez que for jogada. O desconto não acumula. Com a mão cheia, não dá para Recuar.
+- O Chefe do Clã repete os Ao entrar com alvos aleatórios e não repete outro Chefe do Clã.
+
+**Peça (Hacker)**
+- Equipamento de custo 1, +1/+1, que só existe por outras cartas. Conta como magia: ativa o Overclock e os Bots.
+- As Peças do J.I.A.D. contam para o Robô de Corda. As que ele mesmo equipa, não.
+- O Curto-Circuito causa no máximo 6 de dano no total e conta só os equipamentos nas suas criaturas.
+- O Caminhão de Brinquedo atira mesmo se morrer no golpe.
+
+### Caçador: Safári sem Volta
+
+Siga o rastro e leve o bicho que encontrar.
+
+| Qtd. | Carta | Tipo | Custo | Atributos e texto |
+|---|---|---|---|---|
+| 2 | Binóculo de Brinquedo | Magia comum | 1 | Rastrear uma criatura de custo 2 ou menos. |
+| 2 | Mochileiro | Criatura | 1 | 1/2. Quando você joga uma criatura rastreada, recebe +1 de ataque. |
+| 2 | Turista Perdido | Criatura | 2 | 1/3. Ao entrar: Rastrear uma criatura de custo 3 ou menos. |
+| 1 | Lanche na Trilha | Magia comum | 1 | Compre 1 carta. Sua próxima criatura rastreada recebe +1/+2. |
+| 1 | Dardo Tranquilizante | Magia comum | 2 | Cause 3 de dano a uma criatura inimiga. Se ela morrer, Rastrear uma criatura de custo 3 ou menos. |
+| 1 | Jipe Alugado | Criatura | 3 | 3/3. Ao entrar: as criaturas rastreadas na sua mão custam 1 a menos. |
+| 1 | Gorila Fotogênico | Criatura | 5 | 5/5. Custa 1 a menos para cada criatura rastreada que você jogou nesta luta. |
+
+**Recompensas**
+
+| Carta | Tipo | Custo | Atributos e texto |
+|---|---|---|---|
+| Já Vi Esse Cachorro | Magia comum | 2 | Invoque uma cópia da última criatura rastreada que você jogou nesta luta. |
+| Safári de Férias | Magia de campo | 2 | Por 3 turnos: no início do seu turno, Rastrear uma criatura de custo 3 ou menos. Ela custa 1 a menos. |
+| Papagaio Tradutor | Criatura | 1 | 1/1. Ao entrar: Rastrear uma criatura de custo 4 ou menos que tenha Ao entrar. |
+| Fotógrafa da Natureza | Criatura | 3 | 2/4. Uma vez por turno, quando você joga uma criatura rastreada, compre 1 carta. |
+| Zoológico Clandestino | Magia comum | 4 | Rastrear duas criaturas de custo 5 ou menos. |
+| Empregado Assustado | Criatura | 4 | 3/4. Ao entrar: gere na sua mão uma criatura rastreada aleatória. |
+| Caçadora de Lendas ★ | Criatura | 5 | 4/4. Ao entrar: Rastrear uma criatura de custo 5 ou mais. Ela custa 3 a menos. |
+| Parque Quase Seguro ★ | Magia comum | 6 | Rastrear duas criaturas de custo 5 ou menos. As escolhidas entram direto em campo, sem ativar o Ao entrar. |
+
+**Passivas:** Faro Fino: Rastrear mostra 4 criaturas em vez de 3. Carteirinha do Parque: Em cada luta, a primeira criatura rastreada que você joga custa 2 a menos.
+
+### Shinobi: Fuga Planejada
+
+Entre, faça o serviço e suma. Depois, entre de novo.
+
+| Qtd. | Carta | Tipo | Custo | Atributos e texto |
+|---|---|---|---|---|
+| 2 | Ninja de Meio Período | Criatura | 1 | 2/2. Recuar. Ao entrar: cause 2 de dano a uma criatura inimiga aleatória. |
+| 2 | Batedora de Carteiras | Criatura | 2 | 2/3. Recuar. Ao entrar: sua arma recebe +2 de ataque. |
+| 1 | Mestre Ji | Criatura | 2 | 2/4. Recuar. Ao entrar: o ataque de uma criatura inimiga passa a ser 0 até o seu próximo turno. |
+| 1 | Shadow | Criatura | 3 | 4/3. Recuar. Investida. |
+| 1 | Mestra dos Disfarces | Criatura | 3 | 3/4. Uma vez por turno, quando uma criatura sua volta para a mão, compre 1 carta. |
+| 1 | Nunchaku | Arma | 1 | 1/3. Quando uma criatura sua volta para a mão, recebe +1 de ataque. |
+| 1 | Saída de Emergência | Magia comum | 2 | Uma criatura sua volta para a mão e custa 2 a menos neste turno. Compre 1 carta. |
+| 1 | Golpe pelas Costas | Magia comum | 2 | Cause 3 de dano a uma criatura inimiga, mais 2 para cada criatura sua que entrou em campo neste turno. |
+
+**Recompensas**
+
+| Carta | Tipo | Custo | Atributos e texto |
+|---|---|---|---|
+| Dupla de Assalto | Criatura | 2 | 3/3. Recuar. Ao entrar: se outra criatura sua entrou neste turno, cause 3 de dano a um inimigo aleatório. |
+| Especialista em Cofres | Criatura | 4 | 2/5. Recuar. Ao entrar: compre 2 cartas e restaure 3 de vida. |
+| Chefe do Clã | Criatura | 5 | 4/5. Ao entrar: repete o Ao entrar das suas outras criaturas. |
+| Porta dos Fundos | Magia de campo | 2 | Por 3 turnos: a primeira criatura que você joga em cada turno custa 2 a menos. |
+| Adaga Cerimonial | Arma | 2 | 2/3. Quando uma criatura sua entra, esta arma recebe +2 de ataque neste turno. |
+| Lista de Suspeitos | Magia comum | 2 | Compre 1 carta. Depois, cause 1 de dano a um inimigo para cada carta na sua mão. |
+| Mestre Woo ★ | Criatura | 4 | 3/4. Recuar. Ao entrar: roube 3 de ataque de uma criatura inimiga. Sua arma recebe esse ataque. |
+| Crime Perfeito ★ | Magia comum | 3 | Todas as suas criaturas voltam para a mão e custam 0 neste turno. |
+
+**Passivas:** Cortina de Saída: A cada 2 turnos, ao Recuar uma criatura, ganhe 1 de Fumaça. Plano B: Uma vez por luta, quando uma criatura sua com Recuar morre, ela volta para a mão.
+
+### Hacker: Oficina de Garagem
+
+Monte seus robôs peça por peça.
+
+| Qtd. | Carta | Tipo | Custo | Atributos e texto |
+|---|---|---|---|---|
+| 2 | Robozinho | Criatura | 1 | 1/1. Ao morrer: gere uma Peça na sua mão. |
+| 2 | Caixa de Ferramentas | Magia comum | 1 | Gere uma Peça na sua mão. Compre 1 carta. |
+| 2 | R.C. 001 | Criatura | 2 | 2/2. Quando é equipado, cause 1 de dano a uma criatura inimiga aleatória. |
+| 1 | Monitoria | Criatura | 2 | 1/4. Ao entrar: gere uma Peça na sua mão. |
+| 1 | Chave Estrela | Equipamento | 2 | Atropelar. +2 de ataque. |
+| 1 | Curto-Circuito | Magia comum | 2 | Cause 2 de dano a uma criatura inimiga, mais 1 para cada equipamento nas suas criaturas, até 6. |
+| 1 | Robô de Corda | Criatura | 5 | 2/6. Ao entrar: equipa em si uma Peça para cada Peça que você equipou nesta luta. |
+
+**Recompensas**
+
+| Carta | Tipo | Custo | Atributos e texto |
+|---|---|---|---|
+| Bateria Viciada | Equipamento | 1 | +0/+2. No início do seu turno, gere uma Peça na sua mão. |
+| Ímã de Geladeira | Criatura | 3 | 2/5. Uma vez por turno, quando uma criatura sua equipada morre, gere uma Peça na sua mão. |
+| Drone de Espião | Criatura | 3 | 2/3. Ao entrar: equipe uma Antena Espiã, uma arma 1/3 que gera uma Peça na sua mão a cada ataque. |
+| Impressora 3D | Magia de campo | 3 | Por 3 turnos: no início do seu turno, gere uma Peça na sua mão. |
+| Juntar as Sucatas | Magia comum | 4 | Destrua uma criatura sua. Outra criatura sua recebe o ataque, a vida e os equipamentos dela. |
+| MecaTraje | Criatura | 5 | 3/5. Quando você joga um equipamento, recebe +1/+1. |
+| Caminhão de Brinquedo ★ | Criatura | 5 | 4/4. Ao atacar: cause 1 de dano a um inimigo aleatório para cada equipamento nesta criatura. |
+| J.I.A.D. ★ | Magia comum | 4 | Equipe 2 Peças em cada criatura sua. |
+
+**Passivas:** Peça Sobrando: Comece cada luta com uma Peça na mão. Garantia de Fábrica: A cada 3 magias que você joga na luta, gere uma Peça na sua mão.
 
 # 3. Inimigos das rodadas 1 a 7
 

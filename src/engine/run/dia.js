@@ -7,11 +7,11 @@ import { newRun } from './index.js';
 
 export const hoje = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; // dia do relógio do jogador
 const semente = dia => { let h = 2166136261; for (const c of 'guilda' + dia) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return h | 0; };
-// Dez cartas iniciais da classe, sorteadas entre os dois baralhos dela. As cópias de cada carta são as que existem neles.
+// Dez cartas iniciais da classe, sorteadas entre os três baralhos dela. As cópias de cada carta são as que existem neles.
 // Refaz o sorteio até a mão ser jogável: criaturas baratas para ocupar a mesa e, no Shinobi, uma arma para receber as Oferendas.
 const baratas = l => l.filter(id => CARDS[id].type === 'criatura' && CARDS[id].cost <= 3).length;
 export function baralhoSorteado(seed, cls) {
-  const s = { rng: seed | 0 }, todas = [...CLASSES[cls].deck, ...CLASSES[cls].novo.deck], l = () => shuffle(s, todas).slice(0, CLASSES[cls].deck.length);
+  const s = { rng: seed | 0 }, todas = [...CLASSES[cls].deck, ...CLASSES[cls].novo.deck, ...CLASSES[cls].terceiro.deck], l = () => shuffle(s, todas).slice(0, CLASSES[cls].deck.length);
   let d = l(); while (baratas(d) < 4 || (cls === 'shinobi' && !d.some(id => CARDS[id].type === 'arma'))) d = l();
   return d.sort((x, y) => CARDS[x].cost - CARDS[y].cost || (x < y ? -1 : x > y ? 1 : 0));
 }
@@ -21,5 +21,5 @@ export function servicoDoDia(dia) {
   const poder = pick(s, [null, ...Object.keys(CLASSES[cls].poderes)]), regras = shuffle(s, ORDEM).slice(0, 2);
   return { dia, seed: semente(dia + '#'), cls, baralho: 'sorteado', deck: baralhoSorteado(semente(dia + 'baralho'), cls), poder, caracteristicas: ORDEM.filter(k => regras.includes(k)) };
 }
-// As mesmas regras para todos: o quinto tipo entra, e as descobertas de cada jogador ficam de fora.
-export const runDoDia = dia => { const { seed, cls, ...op } = servicoDoDia(dia); return Object.assign(newRun(seed, cls, { ...op, novas: true }), { marcas: {} }); };
+// As mesmas regras para todos: o quinto e o sexto tipos entram, e as descobertas de cada jogador ficam de fora.
+export const runDoDia = dia => { const { seed, cls, ...op } = servicoDoDia(dia); return Object.assign(newRun(seed, cls, { ...op, novas: true, terceiras: true }), { marcas: {} }); };

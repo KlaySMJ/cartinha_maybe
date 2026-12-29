@@ -37,6 +37,7 @@ export function hasKw(b, c, kw) {
 export const combatDamage = (c, n) => (def(c).frail ? n * 2 : n);
 export function getAtk(b, c) {
   const side = b.sides[c.owner];
+  if (c.zerado) return 0; // Mestre Ji
   // Todos os equipamentos somam. Uma maldição que fixa o ataque vale mais que qualquer bônus que não seja do turno; com duas, vale a menor.
   let fixo, eq = 0;
   for (const q of c.equips) { const d = def(q); eq += d.atk || 0; if (d.setAtk !== undefined) fixo = Math.min(fixo ?? d.setAtk, d.setAtk); }
@@ -50,10 +51,12 @@ export function getAtk(b, c) {
 }
 // Desconto que vale uma vez por luta, na primeira carta com o custo impresso mínimo.
 export const couponFor = (side, id, d) => { const q = PASSIVES[id].coupon; return !!q && !side.once[id] && d.cost >= q.min && (!q.magia || !['criatura', 'arma'].includes(d.type)); };
+// Carteirinha do Parque: desconto na primeira criatura rastreada jogada na luta.
+export const trackCoupon = side => (side.once.rastreada ? 0 : side.passives.reduce((n, id) => n + (PASSIVES[id].trackCoupon || 0), 0));
 export function getCost(b, s, card) {
   const side = b.sides[s], d = def(card);
-  let cost = d.cost - (card.menos || 0);
-  if (d.type === 'criatura') cost -= side.discount + (d.saving?.(side) || 0) + (card.cap ? (side.capNext?.menos || 0) - 1 : 0); // capturada custa 1 a mais
+  let cost = d.cost - (card.menos || 0) - (card.menosTurno || 0);
+  if (d.type === 'criatura') cost -= side.discount + (d.saving?.(side) || 0) + (card.cap ? (side.capNext?.menos || 0) - 1 : 0) + (card.rast ? trackCoupon(side) : 0) + (side.creaturesPlayed ? 0 : side.fields.reduce((n, f) => n + (def(f).firstCreature || 0), 0)); // capturada custa 1 a mais
   else {
     cost -= side.spellDiscount + (d.type === 'arma' ? 0 : side.hex);
     for (const src of [...side.board.map(def), ...side.passives.map(id => PASSIVES[id])]) cost -= src.spellSaving?.(side) || 0;
@@ -95,6 +98,8 @@ export function whyNotPlay(b, s, uid) {
     if (d.needsScripts && !side.scripts) return t('Você ainda não jogou um Script Pronto nesta luta.');
     if (d.needsFallen && !side.fallenIds.length) return t('Nenhuma criatura sua morreu ainda.');
     if (d.needsCaught && !side.caught) return t('Você ainda não capturou ninguém nesta luta.');
+    if (d.needsTracked && !side.ultimaRast) return t('Você ainda não jogou uma criatura rastreada nesta luta.');
+    if (d.needsAlly && side.board.length < d.needsAlly) return d.needsAlly > 1 ? t('Precisa de {0} criaturas suas em campo.', d.needsAlly) : t('Precisa de uma criatura sua em campo.');
     if (d.needsDead && !side.lastDead) return t('Nenhuma criatura morreu ainda.');
   }
   return '';

@@ -17,9 +17,9 @@ Registro da conversa de 24/12/2026. As rodadas 6 e 7, as passivas de boss, a loj
 
 1. Ajustes pontuais: `docs/ajustes-proposta.md`.
 2. Planilha de 28/12, com as mudanças de cartas pedidas por K (feita em 29/12): `docs/ajustes-planilha-2812.md`.
-3. Fase 6, terceiro baralho de cada classe: `docs/fase-6-proposta.md`.
+3. Fase 6, terceiro baralho de cada classe: **feita em 29/12, sem medir**. Falta K jogar; depois, treinar, simular e classificar, uma vez só. Regras na seção 2.5 de `docs/regras.md`.
 4. Treino e simulador, uma vez só, com tudo pronto.
-5. Fase 7, quarta classe: três propostas em `docs/fase-7-proposta.md`, à espera da escolha de K.
+5. Fase 7, quarta classe: quatro propostas em `docs/fase-7-proposta.md`, à espera da escolha de K.
 
 ## Em aberto
 

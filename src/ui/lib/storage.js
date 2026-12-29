@@ -38,9 +38,9 @@ export function carregaLuta(run) {
     for (const x of Object.values(s.luta.sides)) for (const c of x.board) { c.equips ??= c.equip ? [c.equip] : []; delete c.equip; } // luta salva quando cada criatura levava só um
     for (const x of Object.values(s.luta.sides)) { x.fields ??= x.field ? [x.field] : []; delete x.field; } // luta salva quando cada lado só tinha uma magia de campo
     for (const x of Object.values(s.luta.sides)) for (const c of [...x.board, x.weapon]) for (const k of ['kw', 'tempKw']) if (c?.[k]) c[k] = c[k].map(p => (p === 'Esquivo' ? 'Ímpeto' : p)); // e quando o Ímpeto era Esquivo
-    for (const x of Object.values(s.luta.sides)) if ([...x.hand, ...x.deck, ...x.discard, ...x.board, ...(s.luta.escolha?.cartas || []), ...x.board.flatMap(c => c.equips), x.weapon, ...x.fields].some(c => c && !CARDS[c.id]) || x.passives.some(id => !PASSIVES[id])) return null;
-    for (const x of Object.values(s.luta.sides)) x.ativou ??= {}; // luta salva antes da contagem de passivas
-    return { luta: { poder: null, escolha: null, regras: [], ...s.luta, events: [] }, conta: s.conta };
+    for (const x of Object.values(s.luta.sides)) if ([...x.hand, ...x.deck, ...x.discard, ...x.board, ...(s.luta.escolha?.cartas || []), ...(s.luta.fila || []).flatMap(e => e.cartas), ...x.board.flatMap(c => c.equips), x.weapon, ...x.fields].some(c => c && !CARDS[c.id]) || x.passives.some(id => !PASSIVES[id])) return null;
+    for (const x of Object.values(s.luta.sides)) { x.ativou ??= {}; x.pecas ??= 0; x.rastreadas ??= 0; x.ultimaRast ??= null; x.rastNext ??= null; } // luta salva antes da contagem de passivas e do terceiro baralho
+    return { luta: { poder: null, escolha: null, fila: [], regras: [], ...s.luta, events: [] }, conta: s.conta };
   } catch { return null; }
 }
 // Segundos baralhos já liberados, por classe. Uma vitória que ainda esteja na última run salva também conta.
@@ -50,6 +50,9 @@ export function liberado(cls) {
   if (liberados()[cls]) return true;
   try { const run = JSON.parse(localStorage.getItem(KEY)); return run?.cls === cls && !!run.stats?.some(s => s.enemyId === UNLOCK_ENEMY && s.won); } catch { return false; }
 }
+// Terceiro baralho: libera ao vencer a última rodada com a classe. venceu: a ficha já registra uma run vencida, de antes de ele existir.
+export const liberado3 = (cls, venceu = false) => liberados()[cls + '3'] ?? !!venceu;
+export const libera3 = (cls, sim = true) => libera(cls + '3', sim);
 export function libera(cls, sim = true) { try { localStorage.setItem(BARALHOS, JSON.stringify({ ...liberados(), [cls]: sim })); } catch { /* sem salvamento */ } }
 // Última oferta de passivas de cada classe, para a próxima run mostrar outras.
 const VISTAS = 'guild-for-hire.passivas';
