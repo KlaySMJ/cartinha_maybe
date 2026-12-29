@@ -23,5 +23,5 @@ export const VITORIA = {
   cobra: { cacador: 97, shinobi: 88, hacker: 88 },
   contrario: { cacador: 95, shinobi: 98, hacker: 98 },
   blabla: { cacador: 99, shinobi: 97, hacker: 99 },
-  rodolf: { cacador: 58, shinobi: 55, hacker: 70 },
+  rodolf: { cacador: 48, shinobi: 48, hacker: 50 },
 };

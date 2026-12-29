@@ -16,7 +16,7 @@ Registro da conversa de 24/12/2026. As rodadas 6 e 7, as passivas de boss, a loj
 ## Em aberto
 
 - A vida volta cheia a cada luta (como hoje) ou o dano passa para a próxima? Sem resposta, segue como hoje.
-- Números do Rodolf, o boss da rodada 10: 58/55/70% no simulador rápido, com as fases de "A coroa se parte" (era 29/22/37%). Com roubo e imunidade a luta toda, 38/30/50%.
+- Números do Rodolf, o boss da rodada 10: 48/48/50% no simulador rápido, com as fases de "A coroa se parte" (era 29/22/37%). Com roubo e imunidade a luta toda, 19/25/36%.
 - Dificuldade das rodadas 1 a 5: você vence sempre com o Caçador, e apertado. Shinobi e Hacker foram reduzidos em 24/12 e esperam o seu teste. Simulador: 64% de runs completas com o Caçador, 75% com o Shinobi e 77% com o Hacker. A meta das regras é cerca de 72%.
 - Fênix Teimosa parecia forte demais e foi reduzida em 25/12: agora só volta para a mão no fim do turno. Falta medir. Botão Vermelho, Espada na Pedra, Cheat de Mana e Lua de Sangue parecem fracas.
 

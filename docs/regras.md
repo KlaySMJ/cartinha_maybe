@@ -837,7 +837,7 @@ Boss final, com quatro passivas, que mudam em fases conforme ele perde vida. Cad
 | Rei | de 40 a 27 | Rouba a cada 3 turnos |
 | General | de 26 a 14 | Para de roubar. Os orcs têm Investida enquanto ele tiver uma arma |
 | Acuado | de 13 a 1 | Como o General, e magias não o afetam |
-| Javali | 15 | Magias não o afetam. As Presas não contam como arma, então os orcs ficam sem Investida |
+| Javali | 15 | Magias não o afetam. Com as Presas, os orcs continuam com Investida |
 
 Os limites são dois terços e um terço da vida máxima, e sobem quando o contrato dá mais vida a ele.
 
@@ -851,7 +851,7 @@ As cartas dele não têm piada, nem no nome nem na frase.
 
 **O roubo:** vale só naquela luta; o baralho da run não perde a carta. A arma vem com a durabilidade e os bônus que tinha, e ele fica com a melhor das duas. A criatura roubada só ataca no turno seguinte dele. Com a mesa dele cheia, ela vai para a mão dele.
 
-**O javali:** quando ele levanta, a mesa dos dois lados some, sem ativar Ao morrer, o seu turno acaba e você compra 2 cartas (só as que houver no baralho). Ele ataca com as Presas 3/∞, que têm Atropelar e não contam como arma para os orcs: eles perdem a Investida do Rei dos Porcos. As Presas não podem ser trocadas.
+**O javali:** quando ele levanta, a mesa dos dois lados some, sem ativar Ao morrer, o seu turno acaba e você compra 2 cartas (só as que houver no baralho). Ele ataca com as Presas 3/∞, que têm Atropelar. Com elas, os orcs continuam com a Investida do Rei dos Porcos, mas o Cavaleiro de Javali não ganha o +2 de ataque e o Armeiro não as melhora. As Presas não podem ser trocadas.
 
 | Qtd. | Carta | Custo | Texto |
 |---|---|---|---|
@@ -874,7 +874,7 @@ As cartas dele não têm piada, nem no nome nem na frase.
 | Ficha | Segundo Irmão | 0 | 2/2. Ao morrer: invoque o Último Irmão 3/3. |
 | Ficha | Último Irmão | 0 | 3/3. |
 | Ficha | Recruta Orc | 0 | 1/1. |
-| Arma | Presas do Javali (arma) | 0 | 3/∞. Atropelar. Não gasta durabilidade e não conta como arma para os orcs. |
+| Arma | Presas do Javali (arma) | 0 | 3/∞. Atropelar. Não gasta durabilidade. Os orcs continuam com Investida. |
 
 Vencer a rodada 10 leva à tela de conclusão, com os turnos, as cartas, as passivas e as dez lutas da run.
 

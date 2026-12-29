@@ -129,11 +129,11 @@ test('Secreta: comprar 2 não causa fim de baralho', () => {
   const x = setup({ mine: ['cavaleiro'] }); x.e.hp = 1; x.p.deck = x.p.deck.slice(0, 1); B.attack(x.b, x.m[0].uid, 'hero:enemy');
   assert.equal(x.b.winner, null); assert.equal(x.p.hand.length, 1);
 });
-test('Javali: as presas não contam como arma, então os orcs ficam sem Investida; magias não o afetam e o Cavaleiro perde o bônus da arma', () => {
+test('Javali: com as presas os orcs continuam com Investida; magias não o afetam e o Cavaleiro perde o bônus da arma', () => {
   const x = setup({ mine: ['cavaleiro'] }); x.e.hp = 1; B.attack(x.b, x.m[0].uid, 'hero:enemy');
   assert.equal(x.e.hp, 15); assert.equal(x.e.fase, 2); assert.ok(B.spellProof(x.b, 'enemy'));
   const y = setup({ foes: ['carrasco', 'cavaleiro_javali'], fase: 2 }); y.e.weapon = { uid: 997, id: 'presas', atk: 3, dur: 1, kw: [], attacks: 1 };
-  assert.ok(!B.hasKw(y.b, y.f[0], 'Investida')); assert.equal(B.getAtk(y.b, y.f[1]), 3); y.e.weapon.id = 'tridente'; assert.equal(B.getAtk(y.b, y.f[1]), 5);
+  assert.ok(B.hasKw(y.b, y.f[0], 'Investida')); assert.equal(B.getAtk(y.b, y.f[1]), 3); y.e.weapon.id = 'tridente'; assert.equal(B.getAtk(y.b, y.f[1]), 5);
 });
 test('Secreta: orcs que deixariam outro ao morrer somem da mesa', () => {
   const x = setup({ foes: ['irmao1', 'condenado'], mine: ['cavaleiro'] }); x.e.hp = 0; B.endTurn(x.b);

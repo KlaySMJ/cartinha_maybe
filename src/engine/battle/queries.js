@@ -21,10 +21,10 @@ export function openSlots(b, s, tributes = []) {
   return Array.from({ length: SLOTS }, (_, i) => i).filter(i => i !== side.reserved && !taken.includes(i));
 }
 
-// As presas do javali não contam como arma.
+// Arma de verdade: as presas do javali não contam.
 export const armed = side => !!side.weapon && !def(side.weapon).forever;
-// Rei dos Porcos: a partir da fase marcada, e até o fim, o grupo do Rodolf tem a palavra-chave enquanto ele estiver armado.
-export const hordeKw = (side, d, kw) => !!d.tribe && armed(side) && side.passives.some(id => { const h = PASSIVES[id].hordeKw; return h?.kw === kw && h.tribe === d.tribe && (side.fase || 0) >= h.fase; });
+// Rei dos Porcos: a partir da fase marcada, e até o fim, o grupo do Rodolf tem a palavra-chave enquanto ele tiver uma arma. Aqui as presas do javali contam.
+export const hordeKw = (side, d, kw) => !!d.tribe && !!side.weapon && side.passives.some(id => { const h = PASSIVES[id].hordeKw; return h?.kw === kw && h.tribe === d.tribe && (side.fase || 0) >= h.fase; });
 const auraKw = (b, c, kw) => hordeKw(b.sides[c.owner], def(c), kw);
 // Vilão Principal: a partir da fase marcada, magias, comuns ou de campo, não afetam o herói desse lado.
 export const spellProof = (b, s) => b.sides[s].passives.some(id => PASSIVES[id].spellProof <= (b.sides[s].fase || 0));

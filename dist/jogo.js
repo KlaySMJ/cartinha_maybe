@@ -1383,7 +1383,7 @@
       recruta_orc: orc("Recruta Orc", "🗡️", 0, 1, 1, { token: true, fine: "Ontem ainda cuidava dos campos." }),
       tridente: arma("Tridente do Rei", "🔱", 3, 3, 3, { fine: "Três pontas. Uma para cada reino que caiu." }),
       lamina_ruina: arma("Lâmina da Ruína", "🗡️", 5, 5, 2, { fine: "Só saiu da bainha duas vezes." }),
-      presas: arma("Presas do Javali", "🐗", 0, 3, 1, { token: true, forever: true, kw: ["Atropelar"], text: "Não gasta durabilidade e não conta como arma para os orcs.", fine: "O que sobrou dele não sabe mais falar." }),
+      presas: arma("Presas do Javali", "🐗", 0, 3, 1, { token: true, forever: true, kw: ["Atropelar"], text: "Não gasta durabilidade. Os orcs continuam com Investida.", fine: "O que sobrou dele não sabe mais falar." }),
       arsenal: magia("Arsenal Real", "🏰", 2, "Coloque na mão uma arma do seu baralho.", { ai: "buscar_arma", play: (g2) => g2.fetchType("arma"), fine: "As portas só abrem para o rei." }),
       conselho: magia("Conselho de Guerra", "🗺️", 3, "Compre 2 cartas.", { ai: "comprar", play: (g2) => g2.draw(2), fine: "Decidiram o seu destino antes de você chegar." }),
       reliquia: magia("Relíquia Dourada", "🏅", 3, "Sorteie: Força, seus orcs em campo recebem +1 de ataque; Sabedoria, compre 2 cartas; Coragem, recupere 4 de vida.", { ai: "sempre", fine: "Eram três partes. Ele ficou com todas.", play: (g2) => {
@@ -2302,8 +2302,8 @@
       }
     },
     vilao: { name: "Vilão Principal", icon: "🛡️", text: "Depois de chegar a um terço da vida, magias não podem mais afetar o Rodolf.", spellProof: 2, conta: (side) => side.fase >= 2 ? "!" : limite(side, 2), dorme: (side) => side.fase < 2 },
-    reiporcos: { name: "Rei dos Porcos", icon: "👑", text: "Depois que o Rodolf chega a dois terços da vida, os orcs dele têm Investida enquanto ele tiver uma arma equipada. Vale até o fim da luta.", crown: ["A coroa se parte!", "O rei está acuado!"], hordeKw: { tribe: "orc", kw: "Investida", fase: 1 }, conta: (side) => side.fase ? "!" : limite(side, 1), dorme: (side) => !side.fase || !side.weapon || !!CARDS[side.weapon.id].forever },
-    javali: { name: "O Rei Não Cai", icon: "🐗", text: "Quando a vida dele chega a 0, ele se levanta como um javali, com 15 de vida, e você compra 2 cartas. As presas dele não quebram, mas não contam como arma para os orcs.", secret: true, rise: 15 }
+    reiporcos: { name: "Rei dos Porcos", icon: "👑", text: "Depois que o Rodolf chega a dois terços da vida, os orcs dele têm Investida enquanto ele tiver uma arma equipada. Vale até o fim da luta.", crown: ["A coroa se parte!", "O rei está acuado!"], hordeKw: { tribe: "orc", kw: "Investida", fase: 1 }, conta: (side) => side.fase ? "!" : limite(side, 1), dorme: (side) => !side.fase || !side.weapon },
+    javali: { name: "O Rei Não Cai", icon: "🐗", text: "Quando a vida dele chega a 0, ele se levanta como um javali, com 15 de vida, e você compra 2 cartas. As presas dele não quebram, e com elas os orcs continuam com Investida.", secret: true, rise: 15 }
   };
 
   // src/data/passives/index.js
@@ -2371,8 +2371,7 @@
     const side = b2.sides[s], taken = side.board.filter((c) => !tributes.includes(c.uid)).map((c) => c.slot);
     return Array.from({ length: SLOTS }, (_, i) => i).filter((i) => i !== side.reserved && !taken.includes(i));
   }
-  var armed = (side) => !!side.weapon && !def(side.weapon).forever;
-  var hordeKw = (side, d, kw) => !!d.tribe && armed(side) && side.passives.some((id) => {
+  var hordeKw = (side, d, kw) => !!d.tribe && !!side.weapon && side.passives.some((id) => {
     const h = PASSIVES[id].hordeKw;
     return h?.kw === kw && h.tribe === d.tribe && (side.fase || 0) >= h.fase;
   });
@@ -4261,7 +4260,7 @@
     cobra: { cacador: 97, shinobi: 88, hacker: 88 },
     contrario: { cacador: 95, shinobi: 98, hacker: 98 },
     blabla: { cacador: 99, shinobi: 97, hacker: 99 },
-    rodolf: { cacador: 58, shinobi: 55, hacker: 70 }
+    rodolf: { cacador: 48, shinobi: 48, hacker: 50 }
   };
 
   // src/data/contratos.js

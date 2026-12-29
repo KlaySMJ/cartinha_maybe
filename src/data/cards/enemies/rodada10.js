@@ -3,7 +3,7 @@ import { arma, criatura, magia } from '../helpers.js';
 // Rodolf. A pedido de K, nada aqui é piada: nem os nomes, nem as frases.
 export const rodada10 = (() => {
 const orc = (name, icon, cost, atk, hp, extra) => criatura(name, icon, cost, atk, hp, { tribe: 'orc', ...extra });
-const armado = side => !!side.weapon && side.weapon.id !== 'presas'; // presas não contam como arma
+const armado = side => !!side.weapon && side.weapon.id !== 'presas'; // para o Armeiro e o Cavaleiro, presas não contam como arma
 const orcs = g => g.mine().filter(c => g.def(c).tribe === 'orc' && c.hp > 0);
 return {
   armeiro: orc('Armeiro Orc', '🔨', 1, 1, 3, { text: 'Ao entrar: a arma do seu herói recebe +1 de durabilidade.', onEnter: g => { if (armado(g.side)) g.improve({ dur: 1 }); }, fine: 'Forjou a arma que matou o irmão.' }),
@@ -20,7 +20,7 @@ return {
   recruta_orc: orc('Recruta Orc', '🗡️', 0, 1, 1, { token: true, fine: 'Ontem ainda cuidava dos campos.' }),
   tridente: arma('Tridente do Rei', '🔱', 3, 3, 3, { fine: 'Três pontas. Uma para cada reino que caiu.' }),
   lamina_ruina: arma('Lâmina da Ruína', '🗡️', 5, 5, 2, { fine: 'Só saiu da bainha duas vezes.' }),
-  presas: arma('Presas do Javali', '🐗', 0, 3, 1, { token: true, forever: true, kw: ['Atropelar'], text: 'Não gasta durabilidade e não conta como arma para os orcs.', fine: 'O que sobrou dele não sabe mais falar.' }),
+  presas: arma('Presas do Javali', '🐗', 0, 3, 1, { token: true, forever: true, kw: ['Atropelar'], text: 'Não gasta durabilidade. Os orcs continuam com Investida.', fine: 'O que sobrou dele não sabe mais falar.' }),
   arsenal: magia('Arsenal Real', '🏰', 2, 'Coloque na mão uma arma do seu baralho.', { ai: 'buscar_arma', play: g => g.fetchType('arma'), fine: 'As portas só abrem para o rei.' }),
   conselho: magia('Conselho de Guerra', '🗺️', 3, 'Compre 2 cartas.', { ai: 'comprar', play: g => g.draw(2), fine: 'Decidiram o seu destino antes de você chegar.' }),
   reliquia: magia('Relíquia Dourada', '🏅', 3, 'Sorteie: Força, seus orcs em campo recebem +1 de ataque; Sabedoria, compre 2 cartas; Coragem, recupere 4 de vida.', { ai: 'sempre', fine: 'Eram três partes. Ele ficou com todas.', play: g => {
