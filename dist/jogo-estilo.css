@@ -896,7 +896,7 @@ svg .f {
 }
 .dicaobj {
   z-index: 75;
-  max-width: 360px;
+  max-width: 332px;
   background: #3b2f4a;
   color: var(--papel);
   border: 5px solid var(--ink);
