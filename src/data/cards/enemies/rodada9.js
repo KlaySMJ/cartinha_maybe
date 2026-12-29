@@ -34,7 +34,7 @@ export const rodada9 = {
   pula_parte: magia('Pula Essa Parte', '⏭️', 3, 'Cause 4 de dano à criatura inimiga que entrou por último.', { ai: 'ultima', dmg: 4, needsFoeCreature: true, fine: 'Era a melhor parte.', play: g => { const c = g.theirs().sort((x, y) => (y.order || 0) - (x.order || 0))[0]; if (c) g.damage(c.uid, 4); } }),
   final_visto: magia('Já Vi Esse Final', '🍿', 3, 'Compre 2 cartas.', { ai: 'comprar', fine: 'Errou o final. Não ficou para saber.', play: g => g.draw(2) }),
   sabio: criatura('Sábio Tagarela', '🧙', 4, 3, 5, { text: 'Quando o oponente joga a segunda carta no turno, ele sofre 1 de dano.', onFoeCard: (g, n) => { if (n === 2) g.damage(g.foeHero, 1); }, fine: 'A resposta é curta. Ele, não.' }),
-  spoiler: criatura('Dona Spoiler', '🙊', 4, 4, 4, { text: 'Ao entrar: compre 1 carta e recupere 2 de vida.', onEnter: g => { g.draw(1); g.heal(2); }, fine: 'Sabe de que lado elas deviam estar. Já ia contar.' }),
+  spoiler: criatura('Dona Spoiler', '🙊', 4, 4, 4, { text: 'Ao entrar: compre 1 carta e restaure 2 de vida.', onEnter: g => { g.draw(1); g.heal(2); }, fine: 'Sabe de que lado elas deviam estar. Já ia contar.' }),
   legenda: campo('Legenda Acelerada', '💬', 4, 'Por 2 turnos: no fim do turno do oponente, ele sofre 1 de dano por carta na mão, até 3.', { ai: 'campo', turns: 2, onFoeEnd: g => g.damage(g.foeHero, Math.min(3, g.foeHand())), fine: 'Se deu tempo de ler, está lento.' }),
   dragao_frase: criatura('Dragão no Meio da Frase', '🐉', 7, 5, 5, { text: 'Ao entrar: Cale todas as criaturas inimigas e cause 2 de dano a cada uma.', onEnter: g => { const l = uids(g.theirs()); for (const u of l) g.mute(u); g.damageMany(l, 2); }, fine: 'Era uma vez um dra' }),
 };

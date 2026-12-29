@@ -40,7 +40,7 @@ export const novosCacador = {
     campeao: criatura('Campeão de Luta Livre', '🤼', 4, 5, 5, { arch: 'brutamontes', tribute: 1, text: 'Uma vez por turno, ao atacar e matar uma criatura, pode atacar de novo.', fine: 'É tudo combinado. Menos a cadeirada.', onKill: g => { if (g.once()) g.extraAttack(g.self); } }),
     // Ligeiros
     skatista: criatura('Skatista de Escudo', '🛹', 3, 2, 3, { arch: 'ligeiros', kw: ['Investida'], text: 'Depois de atacar, recebe +1 de ataque.', fine: 'Desceu a escadaria do castelo. O escudo reclamou.', onAttack: g => g.buff(g.self, 1, 0) }),
-    atalho: magia('Atalho Duvidoso', '🗺️', 1, 'Uma criatura sua ganha Esquivo neste turno. Compre 1 carta.', { arch: 'ligeiros', target: ['aliada'], fine: 'Recalculando a rota. Recalculando. Boa sorte.', play: g => { g.temp(g.targets[0], 0, 'Esquivo'); g.draw(1); } }),
+    atalho: magia('Atalho Duvidoso', '🗺️', 1, 'Uma criatura sua recebe Esquivo neste turno. Compre 1 carta.', { arch: 'ligeiros', target: ['aliada'], fine: 'Recalculando a rota. Recalculando. Boa sorte.', play: g => { g.temp(g.targets[0], 0, 'Esquivo'); g.draw(1); } }),
     // Equipados
     espada_espuma: equipamento('Espada de Espuma', '🍢', 2, '+2 de ataque. Ao morrer: esta carta volta para o seu baralho.', { arch: 'equipados', atk: 2, fine: 'Não corta, não fura, não acaba.', onDeath: g => g.equipToDeck() }),
     costureira: criatura('Costureira de Capas', '🧵', 3, 2, 3, { arch: 'equipados', text: 'Uma vez por turno, ao jogar um equipamento, compre 1 carta.', fine: 'Capa sem bolso é coisa de vilão.', onSpell: (g, d) => { if (d.type === 'equipamento' && g.once()) g.draw(1); } }),
@@ -89,35 +89,35 @@ export const novosShinobi = {
 // Os ids antigos ficaram, para não quebrar runs salvas: camera_capacete é o Fantasma, reacao é o React, patrocinador é a Betty, antivirus é o El Code.
 export const novosHacker = {
   // só entra pelo Boa Noite, Chat: sem arch nem inicial, não sai em pacote, loja ou sorteio de magia
-  encerrar: magia('Encerrar a Live', '⏹️', 2, 'Coloque na sua mão 2 magias aleatórias do Hacker.', { novo: true, fine: 'Disse tchau às nove. Desligou às onze e quarenta.', play: g => { g.giveSpell(['hacker']); g.giveSpell(['hacker']); } }),
+  encerrar: magia('Encerrar a Live', '⏹️', 2, 'Gere na sua mão 2 magias aleatórias do Hacker.', { novo: true, fine: 'Disse tchau às nove. Desligou às onze e quarenta.', play: g => { g.giveSpell(['hacker']); g.giveSpell(['hacker']); } }),
   ...iniciais('hacker', {
     enquete: magia('O Chat Decide', '📊', 2, 'Lance uma magia aleatória do Hacker de custo 2 ou menos.', { sorteia: true, fine: 'Venceu a opção C. Não existia opção C.', play: g => g.castClass(['hacker'], 2) }),
-    boa_noite: magia('Boa Noite, Chat', '👋', 1, 'Coloque na sua mão uma magia aleatória do Hacker. Embaralhe um Encerrar a Live no seu baralho.', { fine: 'São dez da manhã. Ninguém corrigiu.', play: g => { g.giveSpell(['hacker']); g.shuffleIn('encerrar', 1); } }),
-    fa_um: criatura('Fã Número Um', '🤩', 1, 1, 2, { text: 'Ao entrar: coloque na sua mão uma magia aleatória do Hacker.', fine: 'Existe um Fã Número Dois. Eles não se falam.', onEnter: g => g.giveSpell(['hacker']) }),
-    camera_capacete: criatura('Fantasma', '👻', 2, 2, 4, { text: 'Ao entrar: coloque na sua mão uma magia aleatória de outra classe.', fine: 'Assiste todo dia, do começo ao fim. Nunca mandou um oi.', onEnter: g => g.giveSpell(['cacador', 'shinobi']) }),
+    boa_noite: magia('Boa Noite, Chat', '👋', 1, 'Gere na sua mão uma magia aleatória do Hacker. Embaralhe um Encerrar a Live no seu baralho.', { fine: 'São dez da manhã. Ninguém corrigiu.', play: g => { g.giveSpell(['hacker']); g.shuffleIn('encerrar', 1); } }),
+    fa_um: criatura('Fã Número Um', '🤩', 1, 1, 2, { text: 'Ao entrar: gere na sua mão uma magia aleatória do Hacker.', fine: 'Existe um Fã Número Dois. Eles não se falam.', onEnter: g => g.giveSpell(['hacker']) }),
+    camera_capacete: criatura('Fantasma', '👻', 2, 2, 4, { text: 'Ao entrar: gere na sua mão uma magia aleatória de outra classe.', fine: 'Assiste todo dia, do começo ao fim. Nunca mandou um oi.', onEnter: g => g.giveSpell(['cacador', 'shinobi']) }),
     reacao: magia('React', '😱', 1, 'Cause 1 de dano a um inimigo aleatório, duas vezes.', { fine: 'Pausou o vídeo para concordar com o vídeo.', play: g => { for (let i = 0; i < 2; i++) { g.damage(g.randomFoe(), 1); g.settle(); } } }),
     moderador: criatura('Moderador Implacável', '🔨', 3, 3, 2, { target: ['inimiga'], text: 'Ao entrar: Cale uma criatura inimiga.', fine: 'Baniu o vilão, o chat e, sem querer, a própria mãe.', onEnter: g => { if (g.targets[0] !== undefined) g.mute(g.targets[0]); } }),
   }),
   ...recompensas({
     // Ao Vivo
-    antivirus: criatura('El Code', '🐱', 3, 3, 3, { arch: 'aovivo', text: 'Ao entrar: coloque na sua mão uma magia aleatória do Hacker, que custa 3 a menos.', fine: 'Dono de tudo que é grande. Inclusive da caixa de areia.', onEnter: g => g.giveSpell(['hacker'], 3) }),
-    doacao: magia('Doação Anônima', '💸', 2, 'Coloque na sua mão 2 magias aleatórias de qualquer classe, que custam 1 a menos.', { arch: 'aovivo', fine: 'Mandou cinco moedas e a mensagem: "joga direito".', play: g => { g.giveSpell(TODAS, 1); g.giveSpell(TODAS, 1); } }),
-    clipe: magia('Clipa Isso', '📈', 1, 'Coloque na sua mão uma magia aleatória do Hacker, que custa 3 a menos.', { arch: 'aovivo', fine: 'Dois segundos dele tropeçando. Nove milhões de vezes.', play: g => g.giveSpell(['hacker'], 3) }),
+    antivirus: criatura('El Code', '🐱', 3, 3, 3, { arch: 'aovivo', text: 'Ao entrar: gere na sua mão uma magia aleatória do Hacker, que custa 3 a menos.', fine: 'Dono de tudo que é grande. Inclusive da caixa de areia.', onEnter: g => g.giveSpell(['hacker'], 3) }),
+    doacao: magia('Doação Anônima', '💸', 2, 'Gere na sua mão 2 magias aleatórias de qualquer classe, que custam 1 a menos.', { arch: 'aovivo', fine: 'Mandou cinco moedas e a mensagem: "joga direito".', play: g => { g.giveSpell(TODAS, 1); g.giveSpell(TODAS, 1); } }),
+    clipe: magia('Clipa Isso', '📈', 1, 'Gere na sua mão uma magia aleatória do Hacker, que custa 3 a menos.', { arch: 'aovivo', fine: 'Dois segundos dele tropeçando. Nove milhões de vezes.', play: g => g.giveSpell(['hacker'], 3) }),
     doze_horas: campo('Live de 24H', '🔴', 3, 'Por 3 turnos: no início do seu turno, lance uma magia aleatória do Hacker.', { arch: 'aovivo', turns: 3, fine: 'Na hora dezoito, ele pediu desculpas ao abajur.', onStart: g => g.castClass(['hacker']) }),
-    patrocinador: criatura('Betty', '👵', 4, 3, 5, { arch: 'aovivo', text: 'Uma vez por turno, ao lançar uma magia de custo 2 ou menos, coloque na sua mão uma magia aleatória do Hacker.', fine: 'Entrou procurando uma receita de bolo. Virou inscrita.', onSpell: (g, d) => { if (d.cost <= 2 && g.once()) g.giveSpell(['hacker']); } }),
+    patrocinador: criatura('Betty', '👵', 4, 3, 5, { arch: 'aovivo', text: 'Uma vez por turno, ao lançar uma magia de custo 2 ou menos, gere na sua mão uma magia aleatória do Hacker.', fine: 'Entrou procurando uma receita de bolo. Virou inscrita.', onSpell: (g, d) => { if (d.cost <= 2 && g.once()) g.giveSpell(['hacker']); } }),
     raid: magia('R.A.I.D', '📣', 5, 'Invoque 3 criaturas aleatórias do Hacker de custo 2 ou menos.', { arch: 'aovivo', needsSpace: true, fine: 'Vieram de outra live. Um deles é uma torradeira.', play: g => { for (let i = 0; i < 3; i++) g.summonClass('hacker', 2); } }),
     avatar_dragao: criatura('Avatar de Dragão', '🐲', 7, 5, 6, { arch: 'aovivo', text: 'Ao entrar: lance 3 magias aleatórias de qualquer classe.', fine: 'O chifre é virtual. A torneira pingando é real.', onEnter: g => { for (let i = 0; i < 3; i++) g.castClass(TODAS); } }),
     // Spam
     cookies: magia('Aceitar Todos os Cookies', '🍪', 1, 'Cause 1 de dano a um inimigo para cada magia que você jogou neste turno, contando esta.', { arch: 'spam', target: ['inimigo'], fine: 'Não são de comer. Ele descobriu tarde.', play: g => g.damage(g.targets[0], g.side.spellsPlayed) }),
     telemarketing: criatura('Robô de Telemarketing', '☎️', 3, 2, 4, { arch: 'spam', text: 'Ao jogar sua terceira magia no turno, cause 3 de dano ao herói inimigo.', fine: 'Liga na hora do almoço. De qualquer almoço.', onSpell: g => { if (g.side.spellsPlayed === 3) g.damage(g.foeHero, 3); } }),
     // Bots
-    geladeira: criatura('Geladeira Inteligente', '🧊', 3, 2, 5, { arch: 'bots', text: 'No fim do seu turno, se você jogou uma magia, recupere 2 de vida.', fine: 'Sabe que foi você. Sabe a hora. Tem foto.', onTurnEnd: g => { if (g.side.spellsPlayed) g.heal(2); } }),
+    geladeira: criatura('Geladeira Inteligente', '🧊', 3, 2, 5, { arch: 'bots', text: 'No fim do seu turno, se você jogou uma magia, restaure 2 de vida.', fine: 'Sabe que foi você. Sabe a hora. Tem foto.', onTurnEnd: g => { if (g.side.spellsPlayed) g.heal(2); } }),
     torradeira: criatura('Torradeira de Combate', '🍞', 2, 3, 3, { arch: 'bots', text: 'Ao jogar sua segunda magia no turno, pode atacar mais uma vez.', fine: 'Dois disparos por vez. Dourados por fora.', onSpell: g => { if (g.side.spellsPlayed === 2) g.extraAttack(g.self); } }),
     // Malware
     termos: equipamento('Termos de Uso', '📃', 1, 'Maldição: quando a criatura ataca, o herói dela sofre 2 de dano.', { arch: 'malware', target: ['inimiga'], fine: 'Página 94: "e o seu primogênito". Aceitou.', onWearerAttack: g => g.damage(g.foeHero, 2) }),
     acesso_remoto: magia('Acesso Remoto', '🖱️', 3, 'Escolha uma criatura inimiga. Ela causa o próprio ataque como dano a outro inimigo aleatório.', { arch: 'malware', target: ['inimiga'], fine: 'Só um minutinho, senhor. Pode soltar o mouse.', play: g => { const c = g.theirs().find(x => x.uid === g.targets[0]); if (c && c.hp > 0) g.damage(g.oneOf([g.foeHero, ...g.theirs().filter(x => x !== c && x.hp > 0).map(x => x.uid)]), g.atk(c)); } }),
     // Nuvem
     restaurar: magia('Restaurar Sistema', '♻️', 2, 'Embaralhe no seu baralho as 4 últimas magias comuns do seu descarte. Compre 1 carta.', { arch: 'nuvem', fine: 'Voltou para terça passada. A terça também foi ruim.', play: g => { g.recycleSpells(4); g.draw(1); } }),
-    ovelha: criatura('Ovelha Elétrica', '🐑', 2, 2, 2, { arch: 'nuvem', text: 'Ao entrar: embaralhe 2 Pings no seu baralho. Ao morrer: coloque um Script Pronto na sua mão.', fine: 'Os robôs contam essa para dormir.', onEnter: g => g.shuffleIn('ping', 2), onDeath: g => g.give('script') }),
+    ovelha: criatura('Ovelha Elétrica', '🐑', 2, 2, 2, { arch: 'nuvem', text: 'Ao entrar: embaralhe 2 Pings no seu baralho. Ao morrer: gere um Script Pronto na sua mão.', fine: 'Os robôs contam essa para dormir.', onEnter: g => g.shuffleIn('ping', 2), onDeath: g => g.give('script') }),
   }),
 };

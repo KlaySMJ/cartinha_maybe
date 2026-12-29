@@ -53,11 +53,11 @@ export const descobertas = {
       onSpell: g => { if (g.side.spellsPlayed === 1) for (const c of g.mine()) g.buff(c.uid, 1, 1); }, cond: soma('cheia.hacker', 15, 'Termine 15 turnos com a mesa cheia usando o Hacker.') }),
     virus_estimacao: criatura('Vírus de Estimação', '👾', 4, 3, 4, { arch: 'malware', text: 'Ao entrar: prende um Pendrive Achado no Chão na criatura inimiga com mais vida.', fine: 'Senta, rola e apaga o disco.',
       onEnter: g => { const c = g.theirs().filter(x => x.hp > 0).sort((x, y) => y.hp - x.hp)[0]; if (c) g.attachTo(c.uid, 'pendrive'); }, cond: soma('maldicoes', 20, 'Prenda 20 maldições em criaturas inimigas.') }),
-    nuvem_particular: campo('Nuvem Particular', '🌩️', 2, 'Por 3 turnos: no início do seu turno, coloque um Script Pronto na sua mão.', { arch: 'nuvem', turns: 3, fine: 'É só o computador de outra pessoa. Chovendo.',
+    nuvem_particular: campo('Nuvem Particular', '🌩️', 2, 'Por 3 turnos: no início do seu turno, gere um Script Pronto na sua mão.', { arch: 'nuvem', turns: 3, fine: 'É só o computador de outra pessoa. Chovendo.',
       onStart: g => g.give('script'), cond: soma('scripts', 40, 'Jogue 40 Scripts Prontos.') }),
     editor: criatura('Editor de Madrugada', '🎬', 4, 3, 4, { arch: 'aovivo', text: 'Uma vez por turno, quando você lança uma magia aleatória, compre 1 carta.', fine: 'Cortou quatro horas de “opa, já volto”.',
       onCast: g => { if (g.once()) g.draw(1); }, cond: soma('casts', 25, 'Lance 25 magias aleatórias.') }),
-    sysadmin: criatura('Administradora do Sistema', '🖥️', 4, 3, 4, { arch: 'nuvem', text: 'Uma vez por turno, quando uma passiva sua ativa, coloque um Script Pronto na sua mão.', fine: 'Sabe a senha de todo mundo. É “senha”.',
+    sysadmin: criatura('Administradora do Sistema', '🖥️', 4, 3, 4, { arch: 'nuvem', text: 'Uma vez por turno, quando uma passiva sua ativa, gere um Script Pronto na sua mão.', fine: 'Sabe a senha de todo mundo. É “senha”.',
       onPassive: g => { if (g.once()) g.give('script'); }, cond: soma('passiva.overclock', 30, 'Ative o Overclock 30 vezes.') }),
     relatorio_erros: magia('Relatório de Erros', '🪲', 3, 'Cause 1 de dano a um inimigo aleatório para cada vez que uma passiva sua ativou nesta luta, de 2 a 8.', { arch: 'spam', fine: 'Enviar? O outro lado da linha também travou.',
       play: g => { for (let i = Math.min(8, Math.max(2, g.activations())); i > 0; i--) { g.damage(g.randomFoe(), 1); g.settle(); } }, cond: rec('ativacoes.hacker', 6, 'Ative passivas 6 vezes na mesma luta com o Hacker.') }),
@@ -85,11 +85,11 @@ export const descobertas = {
 
   // ---------- Neutras ----------
   ...da('neutra', {
-    coveiro: criatura('Coveiro Otimista', '⚰️', 3, 2, 4, { arch: 'neutra', text: 'Quando uma criatura inimiga morre, recupere 1 de vida.', fine: 'Para ele, todo dia é um recomeço. Dos outros.',
+    coveiro: criatura('Coveiro Otimista', '⚰️', 3, 2, 4, { arch: 'neutra', text: 'Quando uma criatura inimiga morre, restaure 1 de vida.', fine: 'Para ele, todo dia é um recomeço. Dos outros.',
       onFoeDeath: g => g.heal(1), cond: soma('derrotou', 100, 'Destrua 100 criaturas inimigas.') }),
     cobrador: criatura('Cobrador de Aluguel', '🧾', 5, 4, 3, { arch: 'neutra', text: 'Ao entrar: destrua a criatura inimiga com menos vida.', fine: 'Venceu dia cinco. O monstro também.',
       onEnter: g => { const c = g.theirs().filter(x => x.hp > 0).sort((x, y) => x.hp - y.hp)[0]; if (c) g.destroy(c.uid); }, cond: soma('lutas', 20, 'Vença 20 lutas.') }),
-    mapa: magia('Mapa no Guardanapo', '🗺️', 3, 'Compre 2 cartas. Recupere 2 de vida.', { arch: 'neutra', fine: 'O X marca o tesouro. Ou é molho.',
+    mapa: magia('Mapa no Guardanapo', '🗺️', 3, 'Compre 2 cartas. Restaure 2 de vida.', { arch: 'neutra', fine: 'O X marca o tesouro. Ou é molho.',
       play: g => { g.draw(2); g.heal(2); }, cond: soma('dano', 500, 'Cause 500 de dano aos chefes.') }),
     plastico_bolha: equipamento('Plástico-Bolha', '🫧', 1, '+0/+2. A criatura bloqueia o próximo dano que sofrer.', { arch: 'neutra', hp: 2, fine: 'Proteção total, até alguém achar a primeira bolha.',
       onAttach: g => { const c = g.me(); if (c) c.block = true; }, cond: rec('protecao', 5, 'Anule 5 danos na mesma luta, com Fumaça, bloqueio ou escudo.') }),

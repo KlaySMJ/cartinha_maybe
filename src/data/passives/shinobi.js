@@ -1,7 +1,7 @@
 export const shinobi = {
   kunai_inata: { name: 'Sempre Tem uma Kunai', icon: '🗡️', innate: true, text: 'Se um efeito melhorar sua arma e você não tiver uma, equipe uma Kunai 1/1, que já recebe a melhoria. Seu herói sofre 1 de dano a menos ao atacar criaturas com uma arma.', spareWeapon: 'kunai', softAttack: 1 },
 
-  bainha: { name: 'Bainha Reforçada', icon: '🧷', cls: 'shinobi', text: 'As armas do seu deck entram com +1 de durabilidade.', onEquip: (w, d, g) => { if (!d.token) { w.dur++; g.ativa('bainha'); } } },
+  bainha: { name: 'Bainha Reforçada', icon: '🧷', cls: 'shinobi', text: 'As armas do seu baralho entram com +1 de durabilidade.', onEquip: (w, d, g) => { if (!d.token) { w.dur++; g.ativa('bainha'); } } },
   kunai_premium: { name: 'Kunai Premium', icon: '✨', cls: 'shinobi', text: 'Sua Kunai entra com +1 de ataque e +1 de durabilidade.', onEquip: (w, d, g) => { if (d.token) { w.atk++; w.dur++; g.ativa('kunai_premium'); } } },
   cortina: { name: 'Entrada Triunfal', icon: '🌫️', cls: 'shinobi', text: 'Comece cada luta com 2 de Fumaça.', onBattleStart: g => { g.smoke(2); g.ativa('cortina'); } },
   juramento: { name: 'Juramento do Clã', icon: '📜', cls: 'shinobi', text: 'Na primeira vez em cada turno que uma criatura sua morre, sua arma recebe +1 de ataque.', onFirstDeath: g => { g.improve({ atk: 1 }); g.ativa('juramento'); } },

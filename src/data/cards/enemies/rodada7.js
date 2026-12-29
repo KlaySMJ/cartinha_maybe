@@ -18,12 +18,12 @@ export const rodada7 = {
   autobiografia: magia('Autobiografia em Três Volumes', '📚', 3, 'Compre 2 cartas.', { fine: 'O primeiro volume é só o prefácio.', ai: 'comprar', play: g => g.draw(2) }),
 
   // Feiticeira Indecisa
-  vassoura: criatura('Vassoura Perdida', '🧹', 1, 1, 1, { text: 'Ao entrar: coloque uma magia aleatória na mão.', onEnter: g => g.giveFeitico(), fine: 'Ela pediu norte. Depois sul. Depois um lanche.' }),
+  vassoura: criatura('Vassoura Perdida', '🧹', 1, 1, 1, { text: 'Ao entrar: gere uma magia aleatória na sua mão.', onEnter: g => g.giveFeitico(), fine: 'Ela pediu norte. Depois sul. Depois um lanche.' }),
   gato_discorda: criatura('Gato que Discorda', '🐈', 2, 1, 3, { text: 'Ao morrer: anula a próxima magia do oponente.', onDeath: g => g.nullNext(), fine: 'Escolha o que escolher, ele preferia o outro.' }),
   aprendiz_confusa: criatura('Aprendiz Confusa', '📓', 2, 1, 4, { text: 'Quando você lança uma magia, recebe +1 de ataque.', fine: 'Anotou tudo. Inclusive as sete correções.', onSpell: g => g.buff(g.self, 1, 0) }),
   coruja: criatura('Coruja Vira-Casaca', '🦉', 3, 2, 3, { kw: ['Esquivo'], text: 'Ao entrar: compre 1 carta.', fine: 'Vira a cabeça e, junto, a opinião.', onEnter: g => g.draw(1) }),
-  caldeirao: criatura('Caldeirão Andante', '🫕', 4, 3, 4, { text: 'Ao entrar: coloque na mão uma criatura aleatória de qualquer lugar.', onEnter: g => g.giveCreature(), fine: 'Sopa ou veneno? Decide no caminho.' }),
-  golem_rascunho: criatura('Golem de Rascunho', '📝', 5, 4, 5, { text: 'Ao entrar: coloque 2 magias aleatórias na mão.', onEnter: g => { g.giveFeitico(); g.giveFeitico(); }, fine: 'Versão final_2_agora_vai.' }),
+  caldeirao: criatura('Caldeirão Andante', '🫕', 4, 3, 4, { text: 'Ao entrar: gere na sua mão uma criatura aleatória do jogo inteiro.', onEnter: g => g.giveCreature(), fine: 'Sopa ou veneno? Decide no caminho.' }),
+  golem_rascunho: criatura('Golem de Rascunho', '📝', 5, 4, 5, { text: 'Ao entrar: gere 2 magias aleatórias na sua mão.', onEnter: g => { g.giveFeitico(); g.giveFeitico(); }, fine: 'Versão final_2_agora_vai.' }),
   mago_relogio: criatura('Mago do Relógio', '⏱️', 2, 1, 1, { text: 'Ao entrar: jogue uma moeda. Cara: destrua uma criatura inimiga aleatória. Coroa: destrua esta.', fine: 'Tem hora marcada. Só não sabe com quem.', onEnter: g => { if (g.chance()) { g.announce('Cara!'); g.destroy(g.randomFoeCreature()); } else { g.announce('Coroa!'); g.destroy(g.self); } } }),
   melhor_maga: magia('A Melhor Maga de Todas', '🏆', 2, 'Lance uma magia aleatória.', { fine: 'Segundo pesquisa feita por ela, com ela.', ai: 'sempre', play: g => g.castRandom() }),
   isekai_magia: magia('ISEKAI', '🚚', 2, 'Invoque um Herói Atropelado 3/3.', { fine: 'Um caminhão, um clarão e nenhum seguro.', ai: 'invocar', needsSpace: true, play: g => g.summon('isekai') }),

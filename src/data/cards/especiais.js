@@ -21,7 +21,7 @@ export const especiais = {
   }),
 
   ...da('shinobi', {
-    espada_fala: arma('Espada que Fala', '🗡️', 4, 3, 3, { growth: 1, text: 'Ganha +1 de ataque a cada golpe.', fine: 'Narra a luta inteira. Exagera um pouco.' }),
+    espada_fala: arma('Espada que Fala', '🗡️', 4, 3, 3, { growth: 1, text: 'Recebe +1 de ataque a cada golpe.', fine: 'Narra a luta inteira. Exagera um pouco.' }),
     lamina_laser: arma('Lâmina Laser', '🔦', 5, 6, 2, { kw: ['Atropelar'], fine: 'O barulhinho é ele fazendo com a boca.' }),
     tartaruga: criatura('Tartaruga Centenária', '🐢', 3, 1, 7, { weaponBonus: 1, text: 'Em campo: sua arma tem +1 de ataque.', fine: 'Venceu a lebre. Está esperando a revanche há 90 anos.' }),
     kitsune: criatura('Raposa de Nove Caudas', '🦊', 5, 5, 4, { text: 'Ao entrar: ganhe 3 de Fumaça.', fine: 'Uma cauda para cada mentira. Falta espaço.', onEnter: g => g.smoke(3) }),
@@ -32,12 +32,12 @@ export const especiais = {
   }),
 
   ...da('hacker', {
-    gato_teclado: criatura('Gato no Teclado', '🐈', 3, 2, 4, { text: 'Ao jogar sua primeira magia no turno, coloque uma magia aleatória na sua mão.', fine: 'gggggggggfr4 disse ele.', onSpell: g => { if (g.side.spellsPlayed === 1) g.giveRandomSpell(); } }),
+    gato_teclado: criatura('Gato no Teclado', '🐈', 3, 2, 4, { text: 'Ao jogar sua primeira magia no turno, gere uma magia aleatória na sua mão.', fine: 'gggggggggfr4 disse ele.', onSpell: g => { if (g.side.spellsPlayed === 1) g.giveRandomSpell(); } }),
     ia: criatura('IA Apaixonada', '💘', 5, 4, 6, { spellPower: 1, text: 'Suas magias comuns causam +1 de dano.', fine: 'Leu todos os livros do mundo e escreveu um poema ruim.' }),
     nave_mae: criatura('Nave-Mãe', '🛸', 6, 5, 7, { text: 'Ao jogar uma magia, invoque uma Naveta 1/1.', fine: 'Liga todo dia para saber se já jantaram.', onSpell: g => g.summon('drone_ficha') }),
     modo_deus: magia('Modo Deus', '😇', 5, 'Seu herói não sofre dano até o seu próximo turno.', { fine: 'Cima, cima, baixo e uma prece.', play: g => { g.side.immune = true; } }),
     satelite: magia('Satélite em Queda', '🛰️', 7, 'Cause 8 de dano a um inimigo e 2 às outras criaturas inimigas.', { target: ['inimigo'], fine: 'Previsão do tempo: satélite.', play: g => { const outras = todas(g).filter(u => u !== g.targets[0]); g.damage(g.targets[0], 8); g.damageMany(outras, 2); } }),
-    voltar_tempo: magia('Voltar no Tempo', '⏳', 3, 'Devolva todas as criaturas à mão dos donos.', { fine: 'Funcionou. Você já leu esta frase.', play: g => { for (const c of [...g.mine(), ...g.theirs()]) g.bounce(c.uid); } }),
+    voltar_tempo: magia('Voltar no Tempo', '⏳', 3, 'Todas as criaturas voltam para a mão dos donos.', { fine: 'Funcionou. Você já leu esta frase.', play: g => { for (const c of [...g.mine(), ...g.theirs()]) g.bounce(c.uid); } }),
     cheat: magia('Cheat de Mana', '🎮', 0, 'Receba 3 de mana neste turno. No próximo turno, você tem 2 de mana a menos.', { fine: 'O reino inteiro usa. Só você admite.', play: g => { g.side.mana += 3; g.side.manaDebt += 2; } }),
     bola_cristal: campo('Bola de Cristal', '🔮', 2, 'Por 3 turnos: no início do seu turno, compre 1 carta.', { turns: 3, fine: 'Mostra o futuro, com três segundos de anúncio.', onStart: g => g.draw(1) }),
   }),

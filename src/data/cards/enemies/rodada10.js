@@ -13,7 +13,7 @@ return {
   irmao1: orc('Primeiro Irmão', '⚔️', 3, 1, 1, { text: 'Ao morrer: invoque o Segundo Irmão 2/2.', onDeath: g => g.summon('irmao2'), fine: 'Foi na frente para que os outros vivessem.' }),
   irmao2: orc('Segundo Irmão', '⚔️', 0, 2, 2, { token: true, text: 'Ao morrer: invoque o Último Irmão 3/3.', onDeath: g => g.summon('irmao3'), fine: 'Viu o primeiro cair.' }),
   irmao3: orc('Último Irmão', '⚔️', 0, 3, 3, { token: true, fine: 'Não tem mais por quem voltar.' }),
-  carrasco: orc('Carrasco do Rei', '🪓', 4, 4, 4, { text: 'Ao matar uma criatura em combate: seu herói recupera 2 de vida.', onKill: g => g.heal(2), fine: 'O rei nunca precisou repetir uma ordem.' }),
+  carrasco: orc('Carrasco do Rei', '🪓', 4, 4, 4, { text: 'Ao matar uma criatura em combate: seu herói restaura 2 de vida.', onKill: g => g.heal(2), fine: 'O rei nunca precisou repetir uma ordem.' }),
   condenado: orc('Orc Condenado', '⛓️', 4, 5, 3, { text: 'Ao morrer: cause 1 de dano a todas as criaturas inimigas.', onDeath: g => g.damageMany(g.theirs().map(c => c.uid), 1), fine: 'Já estava morto quando a guerra começou.' }),
   capita: orc('Capitã da Horda', '🚩', 5, 4, 5, { text: 'Ao entrar: seus outros orcs recebem +1/+1.', onEnter: g => { for (const c of orcs(g)) if (c.uid !== g.self) g.buff(c.uid, 1, 1); }, fine: 'Onde a bandeira dela está, ninguém recua.' }),
   campeao_rei: orc('Campeão do Rei', '🏆', 7, 7, 8, { text: 'Ao entrar: roube a criatura inimiga mais fraca.', onEnter: g => { const c = g.theirs().filter(x => x.hp > 0).sort((x, y) => g.atk(x) - g.atk(y) || x.hp - y.hp)[0]; if (c) g.stealCreature(c.uid); }, fine: 'Cem duelos. Nenhum foi longo.' }),
@@ -21,9 +21,9 @@ return {
   tridente: arma('Tridente do Rei', '🔱', 3, 3, 3, { fine: 'Três pontas. Uma para cada reino que caiu.' }),
   lamina_ruina: arma('Lâmina da Ruína', '🗡️', 5, 5, 2, { fine: 'Só saiu da bainha duas vezes.' }),
   presas: arma('Presas do Javali', '🐗', 0, 3, 1, { token: true, forever: true, kw: ['Atropelar'], text: 'Não gasta durabilidade. Os orcs continuam com Investida.', fine: 'O que sobrou dele não sabe mais falar.' }),
-  arsenal: magia('Arsenal Real', '🏰', 2, 'Coloque na mão uma arma do seu baralho.', { ai: 'buscar_arma', play: g => g.fetchType('arma'), fine: 'As portas só abrem para o rei.' }),
+  arsenal: magia('Arsenal Real', '🏰', 2, 'Coloque na sua mão uma arma do seu baralho.', { ai: 'buscar_arma', play: g => g.fetchType('arma'), fine: 'As portas só abrem para o rei.' }),
   conselho: magia('Conselho de Guerra', '🗺️', 3, 'Compre 2 cartas.', { ai: 'comprar', play: g => g.draw(2), fine: 'Decidiram o seu destino antes de você chegar.' }),
-  reliquia: magia('Relíquia Dourada', '🏅', 3, 'Sorteie: Força, seus orcs em campo recebem +1 de ataque; Sabedoria, compre 2 cartas; Coragem, recupere 4 de vida.', { ai: 'sempre', fine: 'Eram três partes. Ele ficou com todas.', play: g => {
+  reliquia: magia('Relíquia Dourada', '🏅', 3, 'Sorteie: Força, seus orcs em campo recebem +1 de ataque; Sabedoria, compre 2 cartas; Coragem, restaure 4 de vida.', { ai: 'sempre', fine: 'Eram três partes. Ele ficou com todas.', play: g => {
     const l = orcs(g), op = [['Sabedoria', () => g.draw(2)], ['Coragem', () => g.heal(4)]];
     if (l.length) op.push(['Força', () => { for (const c of l) g.buff(c.uid, 1, 0); }]);
     const [nome, faz] = g.oneOf(op); g.announce(nome); faz();

@@ -43,12 +43,12 @@
       const n = g2.theirs().length;
       if (n) g2.buff(g2.self, n, n);
     } }),
-    taverneira: criatura("Taverneira de Vassoura", "🧹", 4, 3, 3, { arch: "neutra", fine: "A cozinha fechou. O dragão também tem que ir.", text: "Ao entrar: devolva à mão a criatura inimiga com mais ataque.", onEnter: (g2) => {
+    taverneira: criatura("Taverneira de Vassoura", "🧹", 4, 3, 3, { arch: "neutra", fine: "A cozinha fechou. O dragão também tem que ir.", text: "Ao entrar: a criatura inimiga com mais ataque volta para a mão do dono.", onEnter: (g2) => {
       const c = g2.theirs().sort((x, y) => g2.atk(y) - g2.atk(x))[0];
       if (c) g2.bounce(c.uid);
     } }),
     capa: equipamento("Capa Esvoaçante", "🧣", 1, "+1/+2.", { arch: "neutra", atk: 1, hp: 2, fine: "Sem vento, ela balança do mesmo jeito." }),
-    fogueira: campo("Fogueira de Descanso", "🔥", 2, "Por 3 turnos: no início do seu turno, recupere 2 de vida.", { arch: "neutra", turns: 3, fine: "Sente um pouco. Os monstros também voltam descansados.", onStart: (g2) => g2.heal(2) })
+    fogueira: campo("Fogueira de Descanso", "🔥", 2, "Por 3 turnos: no início do seu turno, restaure 2 de vida.", { arch: "neutra", turns: 3, fine: "Sente um pouco. Os monstros também voltam descansados.", onStart: (g2) => g2.heal(2) })
   };
 
   // src/data/cards/cacador.js
@@ -107,15 +107,15 @@
     } }),
     carteiro: criatura("Carteiro Veloz", "📬", 2, 2, 2, { arch: "ligeiros", kw: ["Esquivo"], text: "Ao causar dano ao herói inimigo, compre 1 carta.", fine: "Só para se o cachorro for maior que ele.", onHeroHit: (g2) => g2.draw(1) }),
     // Equipados: poucas criaturas, bem armadas
-    colecionador: criatura("Cavaleiro Colecionador", "🏅", 2, 2, 2, { arch: "equipados", text: "Quando recebe um equipamento, ganha +1/+1.", fine: "Guarda tudo na embalagem original. Inclusive a espada.", onEquipped: (g2) => g2.buff(g2.self, 1, 1) }),
+    colecionador: criatura("Cavaleiro Colecionador", "🏅", 2, 2, 2, { arch: "equipados", text: "Quando é equipado, recebe +1/+1.", fine: "Guarda tudo na embalagem original. Inclusive a espada.", onEquipped: (g2) => g2.buff(g2.self, 1, 1) }),
     panela: equipamento("Panela na Cabeça", "🍲", 1, "+0/+1. Bloqueia o primeiro dano que a criatura sofrer.", { arch: "equipados", atk: 0, hp: 1, fine: "Protege contra goblins e contra a fome.", onAttach: (g2) => {
       const c = g2.mine().find((x) => x.uid === g2.self);
       if (c) c.block = true;
     } }),
     asa: equipamento("Asa de Papelão", "🪽", 2, "+1/+1.", { arch: "equipados", atk: 1, hp: 1, kw: ["Esquivo"], fine: "Não testar em torres com mais de dois andares." }),
-    anao: criatura("Anão da Feira", "🧔", 3, 2, 2, { arch: "equipados", text: "Ao entrar: coloque uma Panela na Cabeça na sua mão.", fine: "Três por dez. Duas por dez. Tá, leva por cinco.", onEnter: (g2) => g2.give("panela") }),
+    anao: criatura("Anão da Feira", "🧔", 3, 2, 2, { arch: "equipados", text: "Ao entrar: gere uma Panela na Cabeça na sua mão.", fine: "Três por dez. Duas por dez. Tá, leva por cinco.", onEnter: (g2) => g2.give("panela") }),
     emprestada: criatura("Armadura Emprestada", "🥼", 4, 2, 4, { arch: "equipados", text: "Ao entrar: equipa de graça um equipamento do seu baralho.", fine: "Devolver lavada até segunda-feira.", onEnter: (g2) => g2.equipFromDeck(g2.self) }),
-    achados: magia("Achados e Perdidos", "📦", 1, "Devolva à sua mão o último equipamento do seu descarte. Compre 1 carta.", { arch: "equipados", fine: "Tem três guarda-chuvas e uma espada lendária.", play: (g2) => {
+    achados: magia("Achados e Perdidos", "📦", 1, "O último equipamento do seu descarte volta para a sua mão. Compre 1 carta.", { arch: "equipados", fine: "Tem três guarda-chuvas e uma espada lendária.", play: (g2) => {
       g2.recoverEquip();
       g2.draw(1);
     } })
@@ -129,7 +129,7 @@
     // Deck inicial
     ping: magia("Ping", "📡", 1, "Cause 3 de dano a um inimigo.", { fine: "Tem alguém aí? Agora tem menos.", target: ["inimigo"], play: (g2) => g2.damage(g2.targets[0], 3) }),
     script: magia("Script Pronto", "📜", 0, "Cause 1 de dano a uma criatura.", { fine: "Copiado de um fórum. Ninguém sabe por que funciona.", target: ["criatura"], play: (g2) => g2.damage(g2.targets[0], 1 + g2.mine().reduce((n, c) => n + (g2.def(c).scriptPower || 0), 0)) }),
-    ram: magia("Baixar Mais RAM", "💾", 2, "Compre 1 carta. Coloque um Script Pronto na sua mão e embaralhe 2 no seu baralho.", { fine: "Grátis, seguro e sem pegadinha. Confia.", play: (g2) => {
+    ram: magia("Baixar Mais RAM", "💾", 2, "Compre 1 carta. Gere um Script Pronto na sua mão e embaralhe 2 no seu baralho.", { fine: "Grátis, seguro e sem pegadinha. Confia.", play: (g2) => {
       g2.draw(1);
       g2.give("script");
       g2.shuffleIn("script", 2);
@@ -149,7 +149,7 @@
     popup: magia("Anúncio Pop-up", "🪟", 0, "Invoque um Pop-up 1/1.", { arch: "spam", fine: "Você é o milionésimo visitante do castelo!", needsSpace: true, play: (g2) => g2.summon("popup_ficha") }),
     responder: magia("Responder a Todos", "📧", 3, "Cause 2 de dano a todas as criaturas inimigas.", { arch: "spam", fine: "Era só para o chefe. Foi para o reino.", play: (g2) => g2.damageMany(g2.theirs().map((c) => c.uid), 2) }),
     newsletter: campo("Newsletter Eterna", "📰", 1, "Por 3 turnos: ao jogar uma magia, cause 1 de dano a um inimigo aleatório.", { arch: "spam", fine: "O botão de cancelar leva a outra newsletter.", turns: 3, onSpell: (g2) => g2.damage(g2.randomFoe(), 1) }),
-    marketing: criatura("Goblin do Marketing", "📣", 2, 2, 3, { arch: "spam", fine: "Conhece você melhor que sua mãe.", text: "Ao entrar: coloque um Script Pronto na sua mão.", onEnter: (g2) => g2.give("script") }),
+    marketing: criatura("Goblin do Marketing", "📣", 2, 2, 3, { arch: "spam", fine: "Conhece você melhor que sua mãe.", text: "Ao entrar: gere um Script Pronto na sua mão.", onEnter: (g2) => g2.give("script") }),
     // Bots: lacaios que reagem a cada magia
     chatbot: criatura("Chatbot Sarcástico", "💬", 2, 1, 3, { arch: "bots", fine: 'Não entendi. Você quis dizer "derrota"?', text: "Ao jogar uma magia, recebe +1/+1.", onSpell: (g2) => g2.buff(g2.self, 1, 1) }),
     entregador: criatura("Drone Desgovernado", "🛸", 3, 2, 4, { arch: "bots", fine: "Sua encomenda chegou. Pela janela.", text: "Ao jogar uma magia, cause 1 de dano a um inimigo aleatório.", onSpell: (g2) => g2.damage(g2.randomFoe(), 1) }),
@@ -166,7 +166,7 @@
       g2.damageMany(g2.theirs().map((c) => c.uid), 1);
       g2.damage(g2.foeHero, 1);
     } }),
-    golpista: criatura("Príncipe Golpista", "🤴", 3, 3, 4, { arch: "malware", fine: "Herdou uma fortuna. Só falta a sua taxa.", text: "Ao entrar: cause 2 de dano ao herói inimigo e recupere 2 de vida.", onEnter: (g2) => {
+    golpista: criatura("Príncipe Golpista", "🤴", 3, 3, 4, { arch: "malware", fine: "Herdou uma fortuna. Só falta a sua taxa.", text: "Ao entrar: cause 2 de dano ao herói inimigo e restaure 2 de vida.", onEnter: (g2) => {
       g2.damage(g2.foeHero, 2);
       g2.heal(2);
     } }),
@@ -179,7 +179,7 @@
       g2.draw(2);
       g2.foeDraw(2);
     } }),
-    pirata: magia("Cópia Pirata", "🏴‍☠️", 1, "Coloque na sua mão uma cópia de uma carta aleatória da mão do inimigo.", { arch: "malware", fine: "Você não roubaria um feitiço. Baixar, talvez.", needsFoeHand: true, play: (g2) => g2.stealCopy() }),
+    pirata: magia("Cópia Pirata", "🏴‍☠️", 1, "Gere na sua mão uma cópia de uma carta aleatória da mão do inimigo.", { arch: "malware", fine: "Você não roubaria um feitiço. Baixar, talvez.", needsFoeHand: true, play: (g2) => g2.stealCopy() }),
     // Nuvem: enche o próprio baralho de Scripts e ganha com isso
     torrent: magia("Torrent Suspeito", "🧲", 1, "Embaralhe 3 Scripts Prontos no seu baralho. Compre 1 carta.", { arch: "nuvem", fine: "Baixou o filme. Veio uma aula de tricô.", play: (g2) => {
       g2.shuffleIn("script", 3);
@@ -317,7 +317,7 @@
       } }),
       // Ligeiros
       skatista: criatura("Skatista de Escudo", "🛹", 3, 2, 3, { arch: "ligeiros", kw: ["Investida"], text: "Depois de atacar, recebe +1 de ataque.", fine: "Desceu a escadaria do castelo. O escudo reclamou.", onAttack: (g2) => g2.buff(g2.self, 1, 0) }),
-      atalho: magia("Atalho Duvidoso", "🗺️", 1, "Uma criatura sua ganha Esquivo neste turno. Compre 1 carta.", { arch: "ligeiros", target: ["aliada"], fine: "Recalculando a rota. Recalculando. Boa sorte.", play: (g2) => {
+      atalho: magia("Atalho Duvidoso", "🗺️", 1, "Uma criatura sua recebe Esquivo neste turno. Compre 1 carta.", { arch: "ligeiros", target: ["aliada"], fine: "Recalculando a rota. Recalculando. Boa sorte.", play: (g2) => {
         g2.temp(g2.targets[0], 0, "Esquivo");
         g2.draw(1);
       } }),
@@ -400,18 +400,18 @@
   };
   var novosHacker = {
     // só entra pelo Boa Noite, Chat: sem arch nem inicial, não sai em pacote, loja ou sorteio de magia
-    encerrar: magia("Encerrar a Live", "⏹️", 2, "Coloque na sua mão 2 magias aleatórias do Hacker.", { novo: true, fine: "Disse tchau às nove. Desligou às onze e quarenta.", play: (g2) => {
+    encerrar: magia("Encerrar a Live", "⏹️", 2, "Gere na sua mão 2 magias aleatórias do Hacker.", { novo: true, fine: "Disse tchau às nove. Desligou às onze e quarenta.", play: (g2) => {
       g2.giveSpell(["hacker"]);
       g2.giveSpell(["hacker"]);
     } }),
     ...iniciais("hacker", {
       enquete: magia("O Chat Decide", "📊", 2, "Lance uma magia aleatória do Hacker de custo 2 ou menos.", { sorteia: true, fine: "Venceu a opção C. Não existia opção C.", play: (g2) => g2.castClass(["hacker"], 2) }),
-      boa_noite: magia("Boa Noite, Chat", "👋", 1, "Coloque na sua mão uma magia aleatória do Hacker. Embaralhe um Encerrar a Live no seu baralho.", { fine: "São dez da manhã. Ninguém corrigiu.", play: (g2) => {
+      boa_noite: magia("Boa Noite, Chat", "👋", 1, "Gere na sua mão uma magia aleatória do Hacker. Embaralhe um Encerrar a Live no seu baralho.", { fine: "São dez da manhã. Ninguém corrigiu.", play: (g2) => {
         g2.giveSpell(["hacker"]);
         g2.shuffleIn("encerrar", 1);
       } }),
-      fa_um: criatura("Fã Número Um", "🤩", 1, 1, 2, { text: "Ao entrar: coloque na sua mão uma magia aleatória do Hacker.", fine: "Existe um Fã Número Dois. Eles não se falam.", onEnter: (g2) => g2.giveSpell(["hacker"]) }),
-      camera_capacete: criatura("Fantasma", "👻", 2, 2, 4, { text: "Ao entrar: coloque na sua mão uma magia aleatória de outra classe.", fine: "Assiste todo dia, do começo ao fim. Nunca mandou um oi.", onEnter: (g2) => g2.giveSpell(["cacador", "shinobi"]) }),
+      fa_um: criatura("Fã Número Um", "🤩", 1, 1, 2, { text: "Ao entrar: gere na sua mão uma magia aleatória do Hacker.", fine: "Existe um Fã Número Dois. Eles não se falam.", onEnter: (g2) => g2.giveSpell(["hacker"]) }),
+      camera_capacete: criatura("Fantasma", "👻", 2, 2, 4, { text: "Ao entrar: gere na sua mão uma magia aleatória de outra classe.", fine: "Assiste todo dia, do começo ao fim. Nunca mandou um oi.", onEnter: (g2) => g2.giveSpell(["cacador", "shinobi"]) }),
       reacao: magia("React", "😱", 1, "Cause 1 de dano a um inimigo aleatório, duas vezes.", { fine: "Pausou o vídeo para concordar com o vídeo.", play: (g2) => {
         for (let i = 0; i < 2; i++) {
           g2.damage(g2.randomFoe(), 1);
@@ -424,14 +424,14 @@
     }),
     ...recompensas({
       // Ao Vivo
-      antivirus: criatura("El Code", "🐱", 3, 3, 3, { arch: "aovivo", text: "Ao entrar: coloque na sua mão uma magia aleatória do Hacker, que custa 3 a menos.", fine: "Dono de tudo que é grande. Inclusive da caixa de areia.", onEnter: (g2) => g2.giveSpell(["hacker"], 3) }),
-      doacao: magia("Doação Anônima", "💸", 2, "Coloque na sua mão 2 magias aleatórias de qualquer classe, que custam 1 a menos.", { arch: "aovivo", fine: 'Mandou cinco moedas e a mensagem: "joga direito".', play: (g2) => {
+      antivirus: criatura("El Code", "🐱", 3, 3, 3, { arch: "aovivo", text: "Ao entrar: gere na sua mão uma magia aleatória do Hacker, que custa 3 a menos.", fine: "Dono de tudo que é grande. Inclusive da caixa de areia.", onEnter: (g2) => g2.giveSpell(["hacker"], 3) }),
+      doacao: magia("Doação Anônima", "💸", 2, "Gere na sua mão 2 magias aleatórias de qualquer classe, que custam 1 a menos.", { arch: "aovivo", fine: 'Mandou cinco moedas e a mensagem: "joga direito".', play: (g2) => {
         g2.giveSpell(TODAS, 1);
         g2.giveSpell(TODAS, 1);
       } }),
-      clipe: magia("Clipa Isso", "📈", 1, "Coloque na sua mão uma magia aleatória do Hacker, que custa 3 a menos.", { arch: "aovivo", fine: "Dois segundos dele tropeçando. Nove milhões de vezes.", play: (g2) => g2.giveSpell(["hacker"], 3) }),
+      clipe: magia("Clipa Isso", "📈", 1, "Gere na sua mão uma magia aleatória do Hacker, que custa 3 a menos.", { arch: "aovivo", fine: "Dois segundos dele tropeçando. Nove milhões de vezes.", play: (g2) => g2.giveSpell(["hacker"], 3) }),
       doze_horas: campo("Live de 24H", "🔴", 3, "Por 3 turnos: no início do seu turno, lance uma magia aleatória do Hacker.", { arch: "aovivo", turns: 3, fine: "Na hora dezoito, ele pediu desculpas ao abajur.", onStart: (g2) => g2.castClass(["hacker"]) }),
-      patrocinador: criatura("Betty", "👵", 4, 3, 5, { arch: "aovivo", text: "Uma vez por turno, ao lançar uma magia de custo 2 ou menos, coloque na sua mão uma magia aleatória do Hacker.", fine: "Entrou procurando uma receita de bolo. Virou inscrita.", onSpell: (g2, d) => {
+      patrocinador: criatura("Betty", "👵", 4, 3, 5, { arch: "aovivo", text: "Uma vez por turno, ao lançar uma magia de custo 2 ou menos, gere na sua mão uma magia aleatória do Hacker.", fine: "Entrou procurando uma receita de bolo. Virou inscrita.", onSpell: (g2, d) => {
         if (d.cost <= 2 && g2.once()) g2.giveSpell(["hacker"]);
       } }),
       raid: magia("R.A.I.D", "📣", 5, "Invoque 3 criaturas aleatórias do Hacker de custo 2 ou menos.", { arch: "aovivo", needsSpace: true, fine: "Vieram de outra live. Um deles é uma torradeira.", play: (g2) => {
@@ -446,7 +446,7 @@
         if (g2.side.spellsPlayed === 3) g2.damage(g2.foeHero, 3);
       } }),
       // Bots
-      geladeira: criatura("Geladeira Inteligente", "🧊", 3, 2, 5, { arch: "bots", text: "No fim do seu turno, se você jogou uma magia, recupere 2 de vida.", fine: "Sabe que foi você. Sabe a hora. Tem foto.", onTurnEnd: (g2) => {
+      geladeira: criatura("Geladeira Inteligente", "🧊", 3, 2, 5, { arch: "bots", text: "No fim do seu turno, se você jogou uma magia, restaure 2 de vida.", fine: "Sabe que foi você. Sabe a hora. Tem foto.", onTurnEnd: (g2) => {
         if (g2.side.spellsPlayed) g2.heal(2);
       } }),
       torradeira: criatura("Torradeira de Combate", "🍞", 2, 3, 3, { arch: "bots", text: "Ao jogar sua segunda magia no turno, pode atacar mais uma vez.", fine: "Dois disparos por vez. Dourados por fora.", onSpell: (g2) => {
@@ -463,7 +463,7 @@
         g2.recycleSpells(4);
         g2.draw(1);
       } }),
-      ovelha: criatura("Ovelha Elétrica", "🐑", 2, 2, 2, { arch: "nuvem", text: "Ao entrar: embaralhe 2 Pings no seu baralho. Ao morrer: coloque um Script Pronto na sua mão.", fine: "Os robôs contam essa para dormir.", onEnter: (g2) => g2.shuffleIn("ping", 2), onDeath: (g2) => g2.give("script") })
+      ovelha: criatura("Ovelha Elétrica", "🐑", 2, 2, 2, { arch: "nuvem", text: "Ao entrar: embaralhe 2 Pings no seu baralho. Ao morrer: gere um Script Pronto na sua mão.", fine: "Os robôs contam essa para dormir.", onEnter: (g2) => g2.shuffleIn("ping", 2), onDeath: (g2) => g2.give("script") })
     })
   };
 
@@ -559,7 +559,7 @@
       botao: magia("Botão Vermelho", "🔴", 4, "Destrua todas as criaturas, inclusive as suas.", { fine: 'Estava escrito "não aperte". Em letra pequena.', play: (g2) => g2.destroyMany([...g2.mine(), ...g2.theirs()].map((c) => c.uid)) })
     }),
     ...da("shinobi", {
-      espada_fala: arma("Espada que Fala", "🗡️", 4, 3, 3, { growth: 1, text: "Ganha +1 de ataque a cada golpe.", fine: "Narra a luta inteira. Exagera um pouco." }),
+      espada_fala: arma("Espada que Fala", "🗡️", 4, 3, 3, { growth: 1, text: "Recebe +1 de ataque a cada golpe.", fine: "Narra a luta inteira. Exagera um pouco." }),
       lamina_laser: arma("Lâmina Laser", "🔦", 5, 6, 2, { kw: ["Atropelar"], fine: "O barulhinho é ele fazendo com a boca." }),
       tartaruga: criatura("Tartaruga Centenária", "🐢", 3, 1, 7, { weaponBonus: 1, text: "Em campo: sua arma tem +1 de ataque.", fine: "Venceu a lebre. Está esperando a revanche há 90 anos." }),
       kitsune: criatura("Raposa de Nove Caudas", "🦊", 5, 5, 4, { text: "Ao entrar: ganhe 3 de Fumaça.", fine: "Uma cauda para cada mentira. Falta espaço.", onEnter: (g2) => g2.smoke(3) }),
@@ -573,7 +573,7 @@
       replay: magia("Replay", "⏪", 2, "Seu herói pode atacar mais uma vez neste turno.", { fine: "De novo, agora por outro ângulo.", play: (g2) => g2.extraHeroAttack() })
     }),
     ...da("hacker", {
-      gato_teclado: criatura("Gato no Teclado", "🐈", 3, 2, 4, { text: "Ao jogar sua primeira magia no turno, coloque uma magia aleatória na sua mão.", fine: "gggggggggfr4 disse ele.", onSpell: (g2) => {
+      gato_teclado: criatura("Gato no Teclado", "🐈", 3, 2, 4, { text: "Ao jogar sua primeira magia no turno, gere uma magia aleatória na sua mão.", fine: "gggggggggfr4 disse ele.", onSpell: (g2) => {
         if (g2.side.spellsPlayed === 1) g2.giveRandomSpell();
       } }),
       ia: criatura("IA Apaixonada", "💘", 5, 4, 6, { spellPower: 1, text: "Suas magias comuns causam +1 de dano.", fine: "Leu todos os livros do mundo e escreveu um poema ruim." }),
@@ -586,7 +586,7 @@
         g2.damage(g2.targets[0], 8);
         g2.damageMany(outras, 2);
       } }),
-      voltar_tempo: magia("Voltar no Tempo", "⏳", 3, "Devolva todas as criaturas à mão dos donos.", { fine: "Funcionou. Você já leu esta frase.", play: (g2) => {
+      voltar_tempo: magia("Voltar no Tempo", "⏳", 3, "Todas as criaturas voltam para a mão dos donos.", { fine: "Funcionou. Você já leu esta frase.", play: (g2) => {
         for (const c of [...g2.mine(), ...g2.theirs()]) g2.bounce(c.uid);
       } }),
       cheat: magia("Cheat de Mana", "🎮", 0, "Receba 3 de mana neste turno. No próximo turno, você tem 2 de mana a menos.", { fine: "O reino inteiro usa. Só você admite.", play: (g2) => {
@@ -760,7 +760,7 @@
         },
         cond: soma("maldicoes", 20, "Prenda 20 maldições em criaturas inimigas.")
       }),
-      nuvem_particular: campo("Nuvem Particular", "🌩️", 2, "Por 3 turnos: no início do seu turno, coloque um Script Pronto na sua mão.", {
+      nuvem_particular: campo("Nuvem Particular", "🌩️", 2, "Por 3 turnos: no início do seu turno, gere um Script Pronto na sua mão.", {
         arch: "nuvem",
         turns: 3,
         fine: "É só o computador de outra pessoa. Chovendo.",
@@ -778,7 +778,7 @@
       }),
       sysadmin: criatura("Administradora do Sistema", "🖥️", 4, 3, 4, {
         arch: "nuvem",
-        text: "Uma vez por turno, quando uma passiva sua ativa, coloque um Script Pronto na sua mão.",
+        text: "Uma vez por turno, quando uma passiva sua ativa, gere um Script Pronto na sua mão.",
         fine: "Sabe a senha de todo mundo. É “senha”.",
         onPassive: (g2) => {
           if (g2.once()) g2.give("script");
@@ -851,7 +851,7 @@
     ...da2("neutra", {
       coveiro: criatura("Coveiro Otimista", "⚰️", 3, 2, 4, {
         arch: "neutra",
-        text: "Quando uma criatura inimiga morre, recupere 1 de vida.",
+        text: "Quando uma criatura inimiga morre, restaure 1 de vida.",
         fine: "Para ele, todo dia é um recomeço. Dos outros.",
         onFoeDeath: (g2) => g2.heal(1),
         cond: soma("derrotou", 100, "Destrua 100 criaturas inimigas.")
@@ -866,7 +866,7 @@
         },
         cond: soma("lutas", 20, "Vença 20 lutas.")
       }),
-      mapa: magia("Mapa no Guardanapo", "🗺️", 3, "Compre 2 cartas. Recupere 2 de vida.", {
+      mapa: magia("Mapa no Guardanapo", "🗺️", 3, "Compre 2 cartas. Restaure 2 de vida.", {
         arch: "neutra",
         fine: "O X marca o tesouro. Ou é molho.",
         play: (g2) => {
@@ -891,12 +891,12 @@
 
   // src/data/cards/enemies/rodada3.js
   var rodada3 = {
-    sapo: criatura("Sapo", "🐸", 1, 1, 2, { text: "Ao morrer: coloque um Raio Verde na sua mão.", onDeath: (g2) => g2.give("raio") }),
+    sapo: criatura("Sapo", "🐸", 1, 1, 2, { text: "Ao morrer: gere um Raio Verde na sua mão.", onDeath: (g2) => g2.give("raio") }),
     gato_preto: criatura("Gato Preto", "🐈‍⬛", 2, 2, 2, { text: "Ao entrar: sua próxima magia custa 1 a menos e causa 1 de dano a menos.", fine: "Cruzou a rua. A rua teve azar.", onEnter: (g2) => {
       g2.side.hex++;
     } }),
     corvo: criatura("Corvo", "🐦‍⬛", 2, 2, 1, { kw: ["Esquivo"] }),
-    golemlama: criatura("Golem de Lama", "🗿", 4, 4, 5, { text: "Ao entrar: coloque um Punhado de Lama na sua mão.", onEnter: (g2) => g2.give("lama") }),
+    golemlama: criatura("Golem de Lama", "🗿", 4, 4, 5, { text: "Ao entrar: gere um Punhado de Lama na sua mão.", onEnter: (g2) => g2.give("lama") }),
     lama: magia("Punhado de Lama", "🟤", 3, "Invoque um Golem de Lama 4/5.", { ai: "invocar", needsSpace: true, fine: "Só acrescente água e uma palavra escrita errado.", play: (g2) => g2.summon("golemlama") }),
     // vem do Golem de Lama
     maldicao_bruxa: magia("Maldição da Bruxa", "🧙‍♀️", 4, "Transforme uma criatura inimiga em um Sapinho 1/1.", { target: ["inimiga"], dmg: 99, ai: "remover", fine: "Efeitos colaterais: coaxar e gostar de mosca.", play: (g2) => g2.transform(g2.targets[0], "sapo_ficha") }),
@@ -905,7 +905,7 @@
     virousapo: equipamento("Virou Sapo", "🐸", 3, "Maldição: o ataque da criatura passa a ser 1.", { target: ["inimiga"], setAtk: 1, ai: "maldicao" }),
     cabra: criatura("Cabra", "🐐", 1, 2, 1, { kw: ["Atropelar"] }),
     trollzinho: criatura("Trollzinho", "🧌", 2, 2, 3, { text: "Ao entrar: compre 1 carta.", onEnter: (g2) => g2.draw(1) }),
-    troll_demolidor: criatura("Troll Demolidor", "🧌", 2, 1, 4, { text: "Ao entrar: coloque uma Pedrinha na sua mão.", fine: "Derruba primeiro. Pede a planta depois.", onEnter: (g2) => g2.give("pedrinha") }),
+    troll_demolidor: criatura("Troll Demolidor", "🧌", 2, 1, 4, { text: "Ao entrar: gere uma Pedrinha na sua mão.", fine: "Derruba primeiro. Pede a planta depois.", onEnter: (g2) => g2.give("pedrinha") }),
     ciclope_confuso: criatura("Ciclope Confuso", "👁️", 4, 3, 3, { text: "Ao entrar: cause 3 de dano a uma criatura.", target: ["inimiga"], fine: "Mirou na placa. Diz que foi de propósito.", onEnter: (g2) => {
       if (g2.targets[0]) g2.damage(g2.targets[0], 3);
     } }),
@@ -958,7 +958,7 @@
     vaca: criatura("Vaca Abduzida", "🐄", 2, 2, 3, { text: "Ao morrer: invoque um Clone Verde 1/1.", onDeath: (g2) => g2.summon("homenzinho_ficha"), fine: "Viu as estrelas de perto. Prefere capim." }),
     sonda: criatura("Sonda Curiosa", "🛰️", 2, 2, 1, { kw: ["Esquivo"], fine: "Só quer ver de perto. Bem de perto." }),
     androide: criatura("Androide Educado", "🤖", 4, 5, 5, {
-      text: "Ao entrar: devolva à mão sua outra criatura mais fraca.",
+      text: "Ao entrar: sua outra criatura mais fraca volta para a sua mão.",
       onEnter: (g2) => {
         const c = g2.mine().filter((x) => x.uid !== g2.self).sort((x, y) => !!x.token - !!y.token || g2.atk(x) + x.hp - g2.atk(y) - y.hp)[0];
         if (c) g2.bounce(c.uid);
@@ -977,11 +977,11 @@
         alvos = Array.from({ length: mortos }, () => g2.sampleFoes(1)[0]).filter(Boolean);
       }
     } }),
-    trator: magia("Raio Trator", "🔦", 3, "Devolva uma criatura à mão do dono.", { fine: "Não ara a terra. Já perguntaram na fazenda.", target: ["inimiga"], dmg: 99, ai: "remover", play: (g2) => g2.bounce(g2.targets[0]) }),
+    trator: magia("Raio Trator", "🔦", 3, "Uma criatura volta para a mão do dono.", { fine: "Não ara a terra. Já perguntaram na fazenda.", target: ["inimiga"], dmg: 99, ai: "remover", play: (g2) => g2.bounce(g2.targets[0]) }),
     circulo: campo("Círculo no Milharal", "🌾", 2, "Por 3 turnos: no início do turno do dono, invoque um Clone Verde 1/1.", { fine: "Visto de cima, é um convite.", ai: "campo", turns: 3, onStart: (g2) => g2.summon("homenzinho_ficha") }),
     // Vampiro de Praia
     morcego: criatura("Morcego de Sunga", "🦇", 2, 1, 1, { kw: ["Esquivo", "Investida"], fine: "Dorme pendurado no guarda-sol." }),
-    banhista: criatura("Banhista Pálido", "🩳", 2, 3, 2, { text: "Ao entrar: coloque na mão uma cópia de uma carta aleatória do seu baralho.", onEnter: (g2) => g2.copyFromDeck(), fine: "Entrou no mar em 1743. A água ainda está fria." }),
+    banhista: criatura("Banhista Pálido", "🩳", 2, 3, 2, { text: "Ao entrar: gere na sua mão uma cópia de uma carta aleatória do seu baralho.", onEnter: (g2) => g2.copyFromDeck(), fine: "Entrou no mar em 1743. A água ainda está fria." }),
     salvavidas: criatura("Salva-Mortes", "🛟", 4, 2, 5, { text: "Ao entrar: compre 2 cartas.", onEnter: (g2) => g2.draw(2), fine: "Só resgata quem já se afogou." }),
     conde: criatura("Conde do Quiosque", "🍹", 5, 5, 5, {
       text: "Ao entrar: destrua sua outra criatura mais fraca para invocar mais um Conde do Quiosque.",
@@ -995,7 +995,7 @@
       fine: "O suco é de tomate. Não pergunte mais nada."
     }),
     protetor: equipamento("Protetor Fator 5000", "🧴", 1, "+1/+2.", { fine: "Reaplicar a cada século.", atk: 1, hp: 2, ai: "equipar" }),
-    mare: magia("Maré Vermelha", "🌊", 4, "Cause 2 de dano a todos os inimigos. Recupere vida igual ao dano causado.", { fine: "Bandeira vermelha. Mar também.", dmg: 2, ai: "varrer", play: (g2) => g2.heal(g2.damageMany(g2.theirs().map((c) => c.uid), 2) + g2.damage(g2.foeHero, 2)) }),
+    mare: magia("Maré Vermelha", "🌊", 4, "Cause 2 de dano a todos os inimigos. Restaure vida igual ao dano causado.", { fine: "Bandeira vermelha. Mar também.", dmg: 2, ai: "varrer", play: (g2) => g2.heal(g2.damageMany(g2.theirs().map((c) => c.uid), 2) + g2.damage(g2.foeHero, 2)) }),
     hotel: campo("Hotel Barato", "🏨", 2, "Por 3 turnos: as criaturas inimigas têm -1 de ataque.", { ai: "campo", turns: 3, foeAtk: -1, fine: "Café da manhã incluso. O de ontem." }),
     resort: campo("Resort de Luxo", "🏝️", 4, "Por 2 turnos: ao atacar, sua criatura morre, volta, ataca um inimigo aleatório e morre de novo.", { ai: "campo", turns: 2, resort: true, fine: "Pacote completo: morrer, voltar e morrer bronzeado." }),
     coconut: equipamento("Coconut", "🥥", 1, "+1/+1. Ao morrer: passa para uma criatura aleatória da sua mão, que já entra com ele.", { atk: 1, hp: 1, ai: "equipar", fine: "Sempre cai na cabeça de alguém.", onDeath: (g2) => g2.passEquip() })
@@ -1017,7 +1017,7 @@
       for (const t of g2.sampleFoes(2)) g2.damage(t, 1);
       g2.side.pawBonus++;
     } }),
-    moral: magia("Encher o Moral", "❤️", 3, "Recupere 5 de vida e ative a Pata de Metal.", { ai: "sempre", fine: "Elogio de mãe também conta.", play: (g2) => {
+    moral: magia("Encher o Moral", "❤️", 3, "Restaure 5 de vida e ative a Pata de Metal.", { ai: "sempre", fine: "Elogio de mãe também conta.", play: (g2) => {
       g2.heal(5);
       g2.paw();
     } }),
@@ -1153,12 +1153,12 @@
     jogada_cabelo: magia("Jogada de Cabelo", "💇", 3, "Cause 2 de dano a todas as criaturas inimigas.", { fine: "Em câmera lenta, segundo as vítimas.", ai: "varrer", dmg: 2, play: (g2) => g2.damageMany(g2.theirs().map((c) => c.uid), 2) }),
     autobiografia: magia("Autobiografia em Três Volumes", "📚", 3, "Compre 2 cartas.", { fine: "O primeiro volume é só o prefácio.", ai: "comprar", play: (g2) => g2.draw(2) }),
     // Feiticeira Indecisa
-    vassoura: criatura("Vassoura Perdida", "🧹", 1, 1, 1, { text: "Ao entrar: coloque uma magia aleatória na mão.", onEnter: (g2) => g2.giveFeitico(), fine: "Ela pediu norte. Depois sul. Depois um lanche." }),
+    vassoura: criatura("Vassoura Perdida", "🧹", 1, 1, 1, { text: "Ao entrar: gere uma magia aleatória na sua mão.", onEnter: (g2) => g2.giveFeitico(), fine: "Ela pediu norte. Depois sul. Depois um lanche." }),
     gato_discorda: criatura("Gato que Discorda", "🐈", 2, 1, 3, { text: "Ao morrer: anula a próxima magia do oponente.", onDeath: (g2) => g2.nullNext(), fine: "Escolha o que escolher, ele preferia o outro." }),
     aprendiz_confusa: criatura("Aprendiz Confusa", "📓", 2, 1, 4, { text: "Quando você lança uma magia, recebe +1 de ataque.", fine: "Anotou tudo. Inclusive as sete correções.", onSpell: (g2) => g2.buff(g2.self, 1, 0) }),
     coruja: criatura("Coruja Vira-Casaca", "🦉", 3, 2, 3, { kw: ["Esquivo"], text: "Ao entrar: compre 1 carta.", fine: "Vira a cabeça e, junto, a opinião.", onEnter: (g2) => g2.draw(1) }),
-    caldeirao: criatura("Caldeirão Andante", "🫕", 4, 3, 4, { text: "Ao entrar: coloque na mão uma criatura aleatória de qualquer lugar.", onEnter: (g2) => g2.giveCreature(), fine: "Sopa ou veneno? Decide no caminho." }),
-    golem_rascunho: criatura("Golem de Rascunho", "📝", 5, 4, 5, { text: "Ao entrar: coloque 2 magias aleatórias na mão.", onEnter: (g2) => {
+    caldeirao: criatura("Caldeirão Andante", "🫕", 4, 3, 4, { text: "Ao entrar: gere na sua mão uma criatura aleatória do jogo inteiro.", onEnter: (g2) => g2.giveCreature(), fine: "Sopa ou veneno? Decide no caminho." }),
+    golem_rascunho: criatura("Golem de Rascunho", "📝", 5, 4, 5, { text: "Ao entrar: gere 2 magias aleatórias na sua mão.", onEnter: (g2) => {
       g2.giveFeitico();
       g2.giveFeitico();
     }, fine: "Versão final_2_agora_vai." }),
@@ -1213,7 +1213,7 @@
   var rodada8 = {
     // Lince
     vaso: criatura("Vaso Falante", "🏺", 1, 0, 3, { text: "Ao morrer: compre 1 carta.", onDeath: (g2) => g2.draw(1), fine: "Só queria uma tarde inteira. Inteira mesmo." }),
-    grama: magia("Cortar Grama", "🌿", 1, "Sorteie: recupere 3 de vida, compre 1 carta ou cause 2 de dano a um inimigo aleatório.", { ai: "sempre", fine: "Tem dinheiro ali. Ninguém sabe quem perde.", play: (g2) => g2.oneOf([() => g2.heal(3), () => g2.draw(1), () => g2.damage(g2.randomFoe(), 2)])() }),
+    grama: magia("Cortar Grama", "🌿", 1, "Sorteie: restaure 3 de vida, compre 1 carta ou cause 2 de dano a um inimigo aleatório.", { ai: "sempre", fine: "Tem dinheiro ali. Ninguém sabe quem perde.", play: (g2) => g2.oneOf([() => g2.heal(3), () => g2.draw(1), () => g2.damage(g2.randomFoe(), 2)])() }),
     fadinha: criatura("Fadinha Grudenta", "🧚", 2, 1, 1, { kw: ["Esquivo"], text: "Ao entrar: a arma do seu herói recebe +1 de ataque.", onEnter: (g2) => {
       if (g2.side.weapon) g2.improve({ atk: 1 });
     }, fine: "Ei! Ei! Ei! Ei! Escuta!" }),
@@ -1227,7 +1227,7 @@
     } }),
     cavalo_emburrado: criatura("Cavalo Emburrado", "🐴", 3, 4, 2, { kw: ["Atropelar"], fine: "Só anda com cenoura. E com vontade." }),
     bau_grande: magia("Baú Grande", "🎁", 3, "Compre 2 cartas.", { ai: "comprar", fine: "Ergueu a carta acima da cabeça. Tocou música.", play: (g2) => g2.draw(2) }),
-    coruja_tagarela: criatura("Coruja Tagarela", "🦉", 3, 2, 3, { text: "Ao entrar: coloque na mão uma cópia da última magia que você jogou.", onEnter: (g2) => {
+    coruja_tagarela: criatura("Coruja Tagarela", "🦉", 3, 2, 3, { text: "Ao entrar: gere na sua mão uma cópia da última magia que você jogou.", onEnter: (g2) => {
       if (g2.side.lastSpell) g2.give(g2.side.lastSpell);
     }, fine: "Quer ouvir tudo de novo? Sim. Ela marcou sim." }),
     golpe_giratorio: magia("Golpe Giratório", "🌀", 4, "Cause 2 de dano ao herói inimigo e a todas as criaturas dele.", { ai: "varrer", dmg: 2, fine: "Ele carrega girando. Depois fica tonto.", play: (g2) => {
@@ -1236,7 +1236,7 @@
     } }),
     templo_agua: campo("Templo da Água", "🌊", 4, "Por 3 turnos: criaturas do oponente com 2 de vida ou menos não atacam.", { ai: "campo", turns: 3, drown: 2, fine: "Sobe a água, desce a água, esquece a chave." }),
     ferreiro: criatura("Ferreiro da Montanha", "⚒️", 5, 1, 4, { text: "Ao entrar: seu herói equipa uma Espada da Montanha 5/2.", onEnter: (g2) => g2.equipWeapon("espada_montanha"), fine: "Come pedra no almoço. Reclama do tempero." }),
-    guardiao_pedra: criatura("Guardião de Pedra", "🗿", 5, 5, 6, { text: "Ao entrar: ganha Investida se o seu herói tiver uma arma.", onEnter: (g2) => {
+    guardiao_pedra: criatura("Guardião de Pedra", "🗿", 5, 5, 6, { text: "Ao entrar: recebe Investida se o seu herói tiver uma arma.", onEnter: (g2) => {
       if (g2.side.weapon) g2.me().kw.push("Investida");
     }, fine: "Dormiu mil anos. Acordou com alguém subindo nele." }),
     espada_lendaria: arma("Espada Lendária", "🗡️", 6, 4, 3, { text: "Com 20 de vida ou mais, cada golpe causa também 2 de dano ao herói inimigo.", onStrike: (g2) => {
@@ -1344,7 +1344,7 @@
     sabio: criatura("Sábio Tagarela", "🧙", 4, 3, 5, { text: "Quando o oponente joga a segunda carta no turno, ele sofre 1 de dano.", onFoeCard: (g2, n) => {
       if (n === 2) g2.damage(g2.foeHero, 1);
     }, fine: "A resposta é curta. Ele, não." }),
-    spoiler: criatura("Dona Spoiler", "🙊", 4, 4, 4, { text: "Ao entrar: compre 1 carta e recupere 2 de vida.", onEnter: (g2) => {
+    spoiler: criatura("Dona Spoiler", "🙊", 4, 4, 4, { text: "Ao entrar: compre 1 carta e restaure 2 de vida.", onEnter: (g2) => {
       g2.draw(1);
       g2.heal(2);
     }, fine: "Sabe de que lado elas deviam estar. Já ia contar." }),
@@ -1371,7 +1371,7 @@
       irmao1: orc("Primeiro Irmão", "⚔️", 3, 1, 1, { text: "Ao morrer: invoque o Segundo Irmão 2/2.", onDeath: (g2) => g2.summon("irmao2"), fine: "Foi na frente para que os outros vivessem." }),
       irmao2: orc("Segundo Irmão", "⚔️", 0, 2, 2, { token: true, text: "Ao morrer: invoque o Último Irmão 3/3.", onDeath: (g2) => g2.summon("irmao3"), fine: "Viu o primeiro cair." }),
       irmao3: orc("Último Irmão", "⚔️", 0, 3, 3, { token: true, fine: "Não tem mais por quem voltar." }),
-      carrasco: orc("Carrasco do Rei", "🪓", 4, 4, 4, { text: "Ao matar uma criatura em combate: seu herói recupera 2 de vida.", onKill: (g2) => g2.heal(2), fine: "O rei nunca precisou repetir uma ordem." }),
+      carrasco: orc("Carrasco do Rei", "🪓", 4, 4, 4, { text: "Ao matar uma criatura em combate: seu herói restaura 2 de vida.", onKill: (g2) => g2.heal(2), fine: "O rei nunca precisou repetir uma ordem." }),
       condenado: orc("Orc Condenado", "⛓️", 4, 5, 3, { text: "Ao morrer: cause 1 de dano a todas as criaturas inimigas.", onDeath: (g2) => g2.damageMany(g2.theirs().map((c) => c.uid), 1), fine: "Já estava morto quando a guerra começou." }),
       capita: orc("Capitã da Horda", "🚩", 5, 4, 5, { text: "Ao entrar: seus outros orcs recebem +1/+1.", onEnter: (g2) => {
         for (const c of orcs(g2)) if (c.uid !== g2.self) g2.buff(c.uid, 1, 1);
@@ -1384,9 +1384,9 @@
       tridente: arma("Tridente do Rei", "🔱", 3, 3, 3, { fine: "Três pontas. Uma para cada reino que caiu." }),
       lamina_ruina: arma("Lâmina da Ruína", "🗡️", 5, 5, 2, { fine: "Só saiu da bainha duas vezes." }),
       presas: arma("Presas do Javali", "🐗", 0, 3, 1, { token: true, forever: true, kw: ["Atropelar"], text: "Não gasta durabilidade. Os orcs continuam com Investida.", fine: "O que sobrou dele não sabe mais falar." }),
-      arsenal: magia("Arsenal Real", "🏰", 2, "Coloque na mão uma arma do seu baralho.", { ai: "buscar_arma", play: (g2) => g2.fetchType("arma"), fine: "As portas só abrem para o rei." }),
+      arsenal: magia("Arsenal Real", "🏰", 2, "Coloque na sua mão uma arma do seu baralho.", { ai: "buscar_arma", play: (g2) => g2.fetchType("arma"), fine: "As portas só abrem para o rei." }),
       conselho: magia("Conselho de Guerra", "🗺️", 3, "Compre 2 cartas.", { ai: "comprar", play: (g2) => g2.draw(2), fine: "Decidiram o seu destino antes de você chegar." }),
-      reliquia: magia("Relíquia Dourada", "🏅", 3, "Sorteie: Força, seus orcs em campo recebem +1 de ataque; Sabedoria, compre 2 cartas; Coragem, recupere 4 de vida.", { ai: "sempre", fine: "Eram três partes. Ele ficou com todas.", play: (g2) => {
+      reliquia: magia("Relíquia Dourada", "🏅", 3, "Sorteie: Força, seus orcs em campo recebem +1 de ataque; Sabedoria, compre 2 cartas; Coragem, restaure 4 de vida.", { ai: "sempre", fine: "Eram três partes. Ele ficou com todas.", play: (g2) => {
         const l2 = orcs(g2), op = [["Sabedoria", () => g2.draw(2)], ["Coragem", () => g2.heal(4)]];
         if (l2.length) op.push(["Força", () => {
           for (const c of l2) g2.buff(c.uid, 1, 0);
@@ -1947,7 +1947,7 @@
   // src/data/passives/shinobi.js
   var shinobi3 = {
     kunai_inata: { name: "Sempre Tem uma Kunai", icon: "🗡️", innate: true, text: "Se um efeito melhorar sua arma e você não tiver uma, equipe uma Kunai 1/1, que já recebe a melhoria. Seu herói sofre 1 de dano a menos ao atacar criaturas com uma arma.", spareWeapon: "kunai", softAttack: 1 },
-    bainha: { name: "Bainha Reforçada", icon: "🧷", cls: "shinobi", text: "As armas do seu deck entram com +1 de durabilidade.", onEquip: (w, d, g2) => {
+    bainha: { name: "Bainha Reforçada", icon: "🧷", cls: "shinobi", text: "As armas do seu baralho entram com +1 de durabilidade.", onEquip: (w, d, g2) => {
       if (!d.token) {
         w.dur++;
         g2.ativa("bainha");
@@ -1987,7 +1987,7 @@
       g2.side.shield++;
       g2.ativa("capacete");
     } },
-    kit: { name: "Kit de Emergência", icon: "🩹", cls: "geral", text: "Uma vez por luta, ao ficar com 8 de vida ou menos, recupere 4.", rescue: { ate: 8, cura: 4 } },
+    kit: { name: "Kit de Emergência", icon: "🩹", cls: "geral", text: "Uma vez por luta, ao ficar com 8 de vida ou menos, restaure 4.", rescue: { ate: 8, cura: 4 } },
     cupom: { name: "Cupom de Primeira Compra", icon: "🏷️", cls: "geral", text: "Sua primeira carta de custo 4 ou mais em cada luta custa 1 a menos.", coupon: { min: 4, menos: 1 } }
   };
 
@@ -2021,7 +2021,7 @@
         g2.ativa("volta_amanha");
       }
     } },
-    mao_dupla: { name: "Mão Dupla", icon: "⚔️", boss: true, cls: "shinobi", text: "Uma vez por luta, ao equipar uma arma do seu deck, seu herói pode atacar mais uma vez neste turno.", onEquip: (w, d, g2) => {
+    mao_dupla: { name: "Mão Dupla", icon: "⚔️", boss: true, cls: "shinobi", text: "Uma vez por luta, ao equipar uma arma do seu baralho, seu herói pode atacar mais uma vez neste turno.", onEquip: (w, d, g2) => {
       if (!d.token && once(g2.side.once, "mao_dupla")) {
         g2.extraHeroAttack();
         g2.ativa("mao_dupla");
@@ -2067,7 +2067,7 @@
         }
       }
     },
-    sozinho: { name: "Sozinho Me Deito, Sem Chifres Me Levanto", icon: "🐺", text: "No início do turno dele, se ele tiver só uma criatura em campo, ela ganha +1 de vida.", onTurnStart: (g2) => {
+    sozinho: { name: "Sozinho Me Deito, Sem Chifres Me Levanto", icon: "🐺", text: "No início do turno dele, se ele tiver só uma criatura em campo, ela recebe +1 de vida.", onTurnStart: (g2) => {
       const l2 = g2.mine();
       if (l2.length === 1) g2.buff(l2[0].uid, 0, 1);
     } },
@@ -2088,7 +2088,7 @@
     bruxa: { name: "Praga", icon: "🤢", text: "No fim do turno, se jogou uma magia, causa 1 de dano a você.", onTurnEnd: (g2) => {
       if (g2.side.spellsPlayed > 0) g2.damage(g2.foeHero, 1);
     } },
-    troll: { name: "Regeneração", icon: "💚", text: "Quando um Pedregulho dele mata uma criatura, recupera 1 de vida.", onCardKill: (g2, id) => {
+    troll: { name: "Regeneração", icon: "💚", text: "Quando um Pedregulho dele mata uma criatura, restaura 1 de vida.", onCardKill: (g2, id) => {
       if (id === "pedregulho") g2.heal(1);
     } },
     alfa: { name: "Instinto", icon: "🐾", text: "A cada 2 turnos dele, a primeira criatura que joga recebe Investida.", conta: (side) => String(2 - side.turns % 2), rushFirst: (side) => side.turns % 2 === 0, onPlayCreature: (g2, c) => {
@@ -2104,7 +2104,7 @@
         g2.bounce(alvo2.uid);
       }
     } },
-    vampiro: { name: "Bronzeado de Sangue", icon: "🧛", text: "Quando uma criatura dele causa dano a você, ele recupera a mesma quantidade de vida.", onHeroHit: (g2, n) => g2.heal(n) },
+    vampiro: { name: "Bronzeado de Sangue", icon: "🧛", text: "Quando uma criatura dele causa dano a você, ele restaura a mesma quantidade de vida.", onHeroHit: (g2, n) => g2.heal(n) },
     silverpawn: {
       name: "Pata de Metal",
       icon: "🦾",
@@ -2160,7 +2160,7 @@
     praga: { name: "Praga de Ratos", icon: "🐀", text: "No fim do turno dele, se tiver menos de 2 criaturas, invoca um Rato Fã 1/1.", onTurnEnd: (g2) => {
       if (g2.mine().length < 2) g2.summon("rato_fa");
     } },
-    semcabeca: { name: "Sem Pé nem Cabeça", icon: "🎃", text: "Quando a primeira criatura dele morre em cada turno, a próxima que entrar do lado dele ganha +2 de vida.", conta: (side) => side.nextHp ? `+${side.nextHp}` : "", onDeath: (g2) => {
+    semcabeca: { name: "Sem Pé nem Cabeça", icon: "🎃", text: "Quando a primeira criatura dele morre em cada turno, a próxima que entrar do lado dele recebe +2 de vida.", conta: (side) => side.nextHp ? `+${side.nextHp}` : "", onDeath: (g2) => {
       if (!g2.side.turn.semcabeca) {
         g2.side.turn.semcabeca = true;
         g2.side.nextHp += 2;
@@ -3262,7 +3262,7 @@
       }
       if (side.hand.length < HAND_LIMIT) {
         side.hand.push(card);
-        emit(b2, "draw", { side: s, uid: card.uid, de: card.id === "quebragalho" ? "gerada" : "baralho" }, card.id === "quebragalho" ? `${side.name}: deck vazio, Quebra-Galho ${side.fatigue}/${FATIGUE_LIMIT}.` : "");
+        emit(b2, "draw", { side: s, uid: card.uid, de: card.id === "quebragalho" ? "gerada" : "baralho" }, card.id === "quebragalho" ? `${side.name}: baralho vazio, Quebra-Galho ${side.fatigue}/${FATIGUE_LIMIT}.` : "");
       } else {
         if (!def(card).token) side.discard.push(card);
         emit(b2, "burn", { side: s, id: card.id }, s === "player" ? `Mão cheia: ${def(card).name} foi para o descarte.` : `${side.name}: mão cheia, uma carta foi para o descarte.`);
@@ -4369,10 +4369,10 @@
   var archetypesOf = (run2) => Object.keys(CLASSES[run2.cls].archetypes).filter((a) => run2.novas || a !== CLASSES[run2.cls].novo.arch);
   var cartasDe = (arch, run2) => Object.keys(CARDS).filter((id) => CARDS[id].arch === arch && solta(run2, id));
   var daClasse = (run2) => archetypesOf(run2).flatMap((a) => cartasDe(a, run2));
-  var ARMA = /arma|Arremesso|Kunai/i;
+  var USA_ARMA = new Set("aprendiz ferreira clone_malfeito sapo_burocrata bomba_fumaca discipulo raposa tutorial grito fita bigorna afiador cosplay manual bumerangue acertou jogar_fora colecionadora malabarista caixa_kunais ultimo_capitulo dardos_bar sensei tres_episodios rival bigorna_estima garantia disco_praia cao_busca".split(" "));
   var servePraTodos = (id) => {
     const d = CARDS[id];
-    return d.type !== "arma" && !d.needsDeck && !d.needsScripts && !ARMA.test(d.text || "");
+    return d.type !== "arma" && !d.needsDeck && !d.needsScripts && !USA_ARMA.has(id);
   };
   var freelas = (run2) => Object.keys(CLASSES).filter((k) => k !== run2.cls).flatMap((k) => Object.keys(CLASSES[k].archetypes).filter((a) => a !== CLASSES[k].novo.arch).map((arch) => ({ cls: k, arch, pool: cartasDe(arch, run2).filter(servePraTodos) }))).filter((f) => f.pool.length >= PACK_SIZE);
   function makePacks(run2, size = 3) {
@@ -4716,7 +4716,7 @@
     ...graus("numeros", "arma", "Porte de Espada", "Ataque com uma arma de # ou mais de ataque.", rec2("arma"), [8, 14, 22], ["Registro em dia. Bom senso, nem tanto.", "Não passa mais no detector. O detector foge.", "A espada agora tem espada."], titulo("Lâmina Registrada")),
     ...graus("numeros", "turma", "Contratação em Massa", "Ponha # criaturas suas em campo no mesmo turno.", rec2("invocou"), [3, 5, 8], ["Leu os currículos na vertical.", "O refeitório pediu socorro.", "Ninguém sabe o nome de ninguém."], verso("Fila de Admissão", "#c98a2c", "#ffd34d", "M5 8a2 2 0 1 0 .1 0M12 8a2 2 0 1 0 .1 0M19 8a2 2 0 1 0 .1 0M2 20q3-8 6 0M9 20q3-8 6 0M16 20q3-8 6 0")),
     ...graus("numeros", "combo", "Dois Coelhos", "Destrua # criaturas inimigas com uma única ação.", rec2("acao"), [2, 3], ["Uma cajadada. O cajado pediu férias.", "O terceiro coelho só estava passando."], sineta("Cajadada", "#c98a4b", "#8f5a2c", "#ffffff")),
-    ...graus("numeros", "cura", "Atestado Médico", "Recupere # de vida no mesmo turno.", rec2("cura"), [5, 8, 12], ["Sopa resolve quase tudo.", "O médico assinou sem olhar.", "Voltou melhor do que nasceu."], titulo("Caso de Estudo")),
+    ...graus("numeros", "cura", "Atestado Médico", "Restaure # de vida no mesmo turno.", rec2("cura"), [5, 8, 12], ["Sopa resolve quase tudo.", "O médico assinou sem olhar.", "Voltou melhor do que nasceu."], titulo("Caso de Estudo")),
     ...graus("numeros", "escudo", "Seguro Contra Tudo", "Anule # danos na mesma luta, com Fumaça, bloqueio ou escudo.", rec2("protecao"), [3, 6, 10], ["Leu a apólice. Funcionou.", "O chefe errou? Não. Você é que é caro.", "A seguradora faliu. Você, não."], moldura("Blindada", "repeating-linear-gradient(90deg,#77809d 0 18px,#aeb7cc 18px 22px)", "#ffffff")),
     ...graus("numeros", "disco", "Vira o Disco", "Ative a mesma passiva # vezes na mesma luta.", rec2("ativacao"), [5, 9, 14], ["É boa. Mas é a mesma.", "O vizinho já sabe a letra.", "A passiva pediu para ser ativa."], sineta("Disco Riscado", "#3b3560", "#1a1020", "#e8503a")),
     ...graus("numeros", "efeito", "Efeito Colateral", "Cause # de dano por efeitos, sem contar ataques, na mesma luta.", rec2("efeitos"), [20, 40, 70], ["Estava na bula. Em letra pequena.", "A bula virou livro.", "O livro virou série."], titulo("Contraindicado")),

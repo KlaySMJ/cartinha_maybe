@@ -156,7 +156,7 @@ export function draw(b, s, n = 1) {
     if (!card) { side.fatigue++; card = { uid: b.nextUid++, id: 'quebragalho' }; }
     if (side.hand.length < HAND_LIMIT) {
       side.hand.push(card);
-      emit(b, 'draw', { side: s, uid: card.uid, de: card.id === 'quebragalho' ? 'gerada' : 'baralho' }, card.id === 'quebragalho' ? `${side.name}: deck vazio, Quebra-Galho ${side.fatigue}/${FATIGUE_LIMIT}.` : '');
+      emit(b, 'draw', { side: s, uid: card.uid, de: card.id === 'quebragalho' ? 'gerada' : 'baralho' }, card.id === 'quebragalho' ? `${side.name}: baralho vazio, Quebra-Galho ${side.fatigue}/${FATIGUE_LIMIT}.` : '');
     } else {
       if (!def(card).token) side.discard.push(card);
       emit(b, 'burn', { side: s, id: card.id }, s === 'player' ? `Mão cheia: ${def(card).name} foi para o descarte.` : `${side.name}: mão cheia, uma carta foi para o descarte.`);

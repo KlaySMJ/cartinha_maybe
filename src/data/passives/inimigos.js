@@ -8,7 +8,7 @@ const ITENS = ['bomba', 'gancho', 'espada'];
 export const inimigos = {
   ninhada_furia: { name: 'Ninhada em Fúria', icon: '👑', text: 'Uma vez por luta, quando o sexto rato dele morre, ele recebe na mão a Ratazana Real, uma criatura 10/10.', conta: side => `${Math.min(6, side.fallen.rato || 0)}/6`,
     onDeath: (g, c) => { if (g.def(c).tribe === 'rato' && g.side.fallen.rato === 6) { g.announce('A Ratazana Real vem aí!'); g.give('ratazana_real'); } } },
-  sozinho: { name: 'Sozinho Me Deito, Sem Chifres Me Levanto', icon: '🐺', text: 'No início do turno dele, se ele tiver só uma criatura em campo, ela ganha +1 de vida.', onTurnStart: g => { const l = g.mine(); if (l.length === 1) g.buff(l[0].uid, 0, 1); } },
+  sozinho: { name: 'Sozinho Me Deito, Sem Chifres Me Levanto', icon: '🐺', text: 'No início do turno dele, se ele tiver só uma criatura em campo, ela recebe +1 de vida.', onTurnStart: g => { const l = g.mine(); if (l.length === 1) g.buff(l[0].uid, 0, 1); } },
   divisao: { name: 'Divisão Celular', icon: '🫧', text: 'A cada 3 criaturas dele que morrem, ele invoca uma Gosmícula 0/1.', conta: side => `${side.tally % 3}/3`, onDeath: (g, c) => { if (!CARDS[c.id].semDivisao && ++g.side.tally % 3 === 0) g.summon('gosmicula'); } },
   quintaserie: { name: 'Quinta Série', icon: '👺', text: 'A cada 5 goblins que entram do lado dele, todos os goblins dele em campo recebem +1/+1.', conta: side => `${side.tally % 5}/5`, onJoin: (g, c) => {
     if (g.def(c).tribe !== 'goblin' || ++g.side.tally % 5) return;
@@ -17,14 +17,14 @@ export const inimigos = {
   ossoduro: { name: 'Osso Duro de Roer', icon: '☠️', text: 'A cada 3 turnos dele, recebe um Cavaleiro Ossudo na mão.', conta: side => `${side.turns % 3}/3`, onTurnStart: g => { if (g.side.turns % 3 === 0) g.give('ossudo'); } },
   oportunista: { name: 'Fungo Oportunista', icon: '🦠', text: 'Quando uma criatura sua perde ataque por uma maldição dele, ele compra 1 carta.', onWeaken: g => { if (g.side.deck.length) g.draw(1); } },
   bruxa: { name: 'Praga', icon: '🤢', text: 'No fim do turno, se jogou uma magia, causa 1 de dano a você.', onTurnEnd: g => { if (g.side.spellsPlayed > 0) g.damage(g.foeHero, 1); } },
-  troll: { name: 'Regeneração', icon: '💚', text: 'Quando um Pedregulho dele mata uma criatura, recupera 1 de vida.', onCardKill: (g, id) => { if (id === 'pedregulho') g.heal(1); } },
+  troll: { name: 'Regeneração', icon: '💚', text: 'Quando um Pedregulho dele mata uma criatura, restaura 1 de vida.', onCardKill: (g, id) => { if (id === 'pedregulho') g.heal(1); } },
   alfa: { name: 'Instinto', icon: '🐾', text: 'A cada 2 turnos dele, a primeira criatura que joga recebe Investida.', conta: side => String(2 - side.turns % 2), rushFirst: side => side.turns % 2 === 0, onPlayCreature: (g, c) => { if (g.side.turns % 2 === 0 && g.side.creaturesPlayed === 0) c.kw.push('Investida'); } },
   mimico: { name: 'Imitação', icon: '🧰', text: 'A primeira criatura que você joga em cada turno ganha uma cópia 1/1 do lado dele.', onFoeCreature: (g, c, first) => { if (first) g.copy(c); } },
   disco: { name: 'Abdução', icon: '🛸', text: 'A cada 3 turnos dele, sua criatura com mais ataque volta para a sua mão.', onTurnStart: g => {
     const alvo = g.theirs().sort((x, y) => g.atk(y) - g.atk(x) || y.hp - x.hp)[0];
     if (g.side.turns % 3 === 0 && alvo) { g.announce('Abdução!'); g.bounce(alvo.uid); }
   } },
-  vampiro: { name: 'Bronzeado de Sangue', icon: '🧛', text: 'Quando uma criatura dele causa dano a você, ele recupera a mesma quantidade de vida.', onHeroHit: (g, n) => g.heal(n) },
+  vampiro: { name: 'Bronzeado de Sangue', icon: '🧛', text: 'Quando uma criatura dele causa dano a você, ele restaura a mesma quantidade de vida.', onHeroHit: (g, n) => g.heal(n) },
   silverpawn: { name: 'Pata de Metal', icon: '🦾', text: 'A cada 2 turnos dele, no fim do turno, causa 1 de dano à sua criatura com mais vida, ou a você se a sua mesa estiver vazia. Depois de chegar à metade da vida, bate em todo turno. Bis: uma vez por luta, com metade da vida ou menos, ele chama dois Fãs Invasores 2/2.',
     onTurnStart: g => {
       if (g.side.encore || g.side.hp > g.side.maxHp / 2) return;
@@ -46,7 +46,7 @@ export const inimigos = {
     },
     onTurnEnd: g => { for (const c of g.mine().filter(c => c.home)) g.sendBack(c.uid); } },
   praga: { name: 'Praga de Ratos', icon: '🐀', text: 'No fim do turno dele, se tiver menos de 2 criaturas, invoca um Rato Fã 1/1.', onTurnEnd: g => { if (g.mine().length < 2) g.summon('rato_fa'); } },
-  semcabeca: { name: 'Sem Pé nem Cabeça', icon: '🎃', text: 'Quando a primeira criatura dele morre em cada turno, a próxima que entrar do lado dele ganha +2 de vida.', conta: side => (side.nextHp ? `+${side.nextHp}` : ''), onDeath: g => { if (!g.side.turn.semcabeca) { g.side.turn.semcabeca = true; g.side.nextHp += 2; } } },
+  semcabeca: { name: 'Sem Pé nem Cabeça', icon: '🎃', text: 'Quando a primeira criatura dele morre em cada turno, a próxima que entrar do lado dele recebe +2 de vida.', conta: side => (side.nextHp ? `+${side.nextHp}` : ''), onDeath: g => { if (!g.side.turn.semcabeca) { g.side.turn.semcabeca = true; g.side.nextHp += 2; } } },
   // Rodada 7
   brilho: { name: 'Brilho Próprio', icon: '✨', text: 'A cada 2 turnos dele, a primeira criatura que joga bloqueia o primeiro dano que sofrer.', conta: side => String(2 - side.turns % 2), onPlayCreature: (g, c) => { if (g.side.turns % 2 === 0 && g.side.creaturesPlayed === 0) c.block = true; } },
   olhempramim: { name: 'Olhem pra Mim!', icon: '🪞', text: 'Se ele não sofrer dano no seu turno, causa 3 de dano a você. Não vale no seu primeiro turno.', wantsAttention: 3, onFoeTurnEnd: g => { if (g.side.turns > 0 && !g.side.turn.hurt) { g.show('vain'); g.damage(g.foeHero, 3); } } },
