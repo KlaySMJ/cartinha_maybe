@@ -7749,6 +7749,28 @@
     }
   }
 
+  // src/ui/lib/versao.js
+  var minha = new URL(document.currentScript?.src || location.href).searchParams.get("v");
+  var KEY2 = "guild-for-hire.versao";
+  var vendo = false;
+  async function atualiza(pode) {
+    if (vendo || !minha || !location.protocol.startsWith("http")) return;
+    vendo = true;
+    try {
+      const r2 = await fetch("dist/versao.json", { cache: "no-store" });
+      if (!r2.ok) return;
+      const { v: v2 } = await r2.json();
+      if (!v2 || v2 === minha || sessionStorage.getItem(KEY2) === v2) return;
+      await fetch(location.href, { cache: "reload" });
+      if (!pode()) return;
+      sessionStorage.setItem(KEY2, v2);
+      location.reload();
+    } catch {
+    } finally {
+      vendo = false;
+    }
+  }
+
   // src/ui/textos.js
   var FRASES = {
     aposentado: "Já foi aventureiro. Aí levou uma flechada no joelho.",
@@ -8225,7 +8247,7 @@ ${moeda(796, 922)}${moeda(768, 934)}${moeda(806, 942)}</g>`);
   var FUNDO = trilhas.includes("musica") ? "musica" : "escritorio";
   var LACO = { musica_rodolf: 100, musica_javali: 91.428571, musica: 104.3478, musica_luta: 106.6667, musica_silverpawn: 101.6471, musica_loja: 102.8571, musica_final: 101.8182 };
   var COMECO = 0.2;
-  var KEY2 = "guild-for-hire.som";
+  var KEY3 = "guild-for-hire.som";
   var buf = {};
   var ult = {};
   var ajuste = {};
@@ -8239,7 +8261,7 @@ ${moeda(796, 922)}${moeda(768, 934)}${moeda(806, 942)}</g>`);
     for (const k in canal) if (canal[k]) canal[k].gain.setTargetAtTime(nivel[k] ** 2, cx.currentTime, 0.03);
   }
   try {
-    mudo = localStorage.getItem(KEY2) === "mudo";
+    mudo = localStorage.getItem(KEY3) === "mudo";
   } catch {
   }
   var temSom = trilhas.length > 0 || Object.keys(arquivos_default).length > 0;
@@ -8446,7 +8468,7 @@ ${moeda(796, 922)}${moeda(768, 934)}${moeda(806, 942)}</g>`);
     ligaFundo();
     buscaVozes();
     try {
-      localStorage.setItem(KEY2, mudo ? "mudo" : "ligado");
+      localStorage.setItem(KEY3, mudo ? "mudo" : "ligado");
     } catch {
     }
     return mudo;
@@ -9191,7 +9213,7 @@ ${moeda(796, 922)}${moeda(768, 934)}${moeda(806, 942)}</g>`);
   }
 
   // src/ui/ajustes.js
-  var KEY3 = "guild-for-hire.ajustes";
+  var KEY4 = "guild-for-hire.ajustes";
   var AJUSTES = {
     musica: { nome: "Música", min: 0, max: 100, passo: 5, padrao: 100 },
     efeitos: { nome: "Efeitos sonoros", min: 0, max: 100, passo: 5, padrao: 100 },
@@ -9199,7 +9221,7 @@ ${moeda(796, 922)}${moeda(768, 934)}${moeda(806, 942)}</g>`);
   };
   var v = Object.fromEntries(Object.entries(AJUSTES).map(([k, a]) => [k, a.padrao]));
   try {
-    const s = JSON.parse(localStorage.getItem(KEY3)) || {};
+    const s = JSON.parse(localStorage.getItem(KEY4)) || {};
     for (const k in v) if (Number.isFinite(s[k])) v[k] = Math.min(AJUSTES[k].max, Math.max(AJUSTES[k].min, s[k]));
   } catch {
   }
@@ -9209,7 +9231,7 @@ ${moeda(796, 922)}${moeda(768, 934)}${moeda(806, 942)}</g>`);
     v[k] = +n;
     aplica();
     try {
-      localStorage.setItem(KEY3, JSON.stringify(v));
+      localStorage.setItem(KEY4, JSON.stringify(v));
     } catch {
     }
   }
@@ -11051,6 +11073,10 @@ ${novo ? `<div class="chao" style="left:120px;top:950px;width:700px;height:90px"
   var fichas3 = (ids2, a) => `<div class="escolhas">${ids2.map((k, i) => `<button class="esc" data-a="${a}" data-v="${i}"><div class="obj">${quadro2("p_" + k)}</div><b>${PASSIVES[k].name}</b><span>${PASSIVES[k].text}</span></button>`).join("")}</div>`;
   var T_ = $2("#tela");
   var foca = (a, v2) => $2(`#cartas [data-a=${a}][data-v="${v2}"]`)?.focus({ preventScroll: true });
+  var noMenu = () => !T_.hidden && !!T_.querySelector(".logo") && !$2("#cartas").classList.contains("on");
+  var confereVersao = () => {
+    if (noMenu()) atualiza(noMenu);
+  };
   function pinta(n) {
     const luta = n === "luta";
     T_.hidden = luta;
@@ -11070,6 +11096,7 @@ ${novo ? `<div class="chao" style="left:120px;top:950px;width:700px;height:90px"
     T_.innerHTML = `<div class="pal">${TELA[n]()}</div>`;
     const P = (q, k, o4) => T_.querySelectorAll(q).forEach((e2, i) => e2.animate(k, { fill: "backwards", duration: calma ? 1 : 520, delay: calma ? 0 : i * 130 + (o4 || 150), easing: "cubic-bezier(.34,1.4,.64,1)" }));
     if (n === "missao" || n === "quadro") confereAgora(run);
+    if (n === "menu") confereVersao();
     const S = { vitoria: "vitoria", final: "vitoria", derrota: "lampada", pacotes: "maquina", passiva: "maquina", especial: "maquina", loja: "sineta", quadro: "papel" }[n];
     if (S) setTimeout(som, 350, S);
     if (n === "pacotes") P(".pac", [{ transform: "translateY(-900px) rotate(5deg)" }, { transform: "none" }], 250);
@@ -11627,6 +11654,9 @@ ${novo ? `<div class="chao" style="left:120px;top:950px;width:700px;height:90px"
     const r2 = $2("#sineta").getBoundingClientRect();
     if (e2.clientX > r2.left && e2.clientX < r2.right && e2.clientY > r2.top && e2.clientY < r2.bottom) toqueNaSineta();
   }, true);
+  addEventListener("visibilitychange", () => {
+    if (!document.hidden) confereVersao();
+  });
   addEventListener("resize", ajusta2);
   ajusta2();
   vesteCartas();

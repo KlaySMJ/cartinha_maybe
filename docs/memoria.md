@@ -87,7 +87,7 @@ O `aprendido.json` guarda o treino de 26/12, mais o valor das cartas novas. Um t
 
 ## Código
 
-JavaScript puro em módulos, sem framework. O esbuild junta `src` em `dist`. Imagens (`dist/arte`) e trilha (`dist/musica.js`) ficam separadas e só carregam quando preciso: o jogo depende da pasta `dist` inteira.
+JavaScript puro em módulos, sem framework. O esbuild junta `src` em `dist`. Imagens (`dist/arte`) e trilha (`dist/musica.js`) ficam separadas e só carregam quando preciso: o jogo depende da pasta `dist` inteira. `dist/versao.json` diz ao menu se há versão nova (`src/ui/lib/versao.js`).
 
 | Comando | O que faz |
 |---|---|

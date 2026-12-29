@@ -18,6 +18,7 @@ import { KEYWORDS } from '../data/keywords.js';
 import { MIN_DECK, LAST_ROUND, FATIGUE_LIMIT, DEBUG, SHOP_COINS, UNLOCK_ENEMY } from '../data/config.js';
 import { drawn, portrait } from './art/index.js';
 import { apagaLuta, carregaLuta, lembraPassivas, libera, liberado, loadRun, passivasVistas, salvaLuta, saveRun } from './lib/storage.js';
+import { atualiza } from './lib/versao.js';
 import { FRASES, TITULOS } from './textos.js';
 import GOB from './arte/spr_estagiario.webp';
 import FANTASMA from './arte/spr_entregadora.webp';
@@ -591,10 +592,12 @@ function usaLoja(id, escolha) {
 const fichas3 = (ids, a) => `<div class="escolhas">${ids.map((k, i) => `<button class="esc" data-a="${a}" data-v="${i}"><div class="obj">${quadro('p_' + k)}</div><b>${PASSIVES[k].name}</b><span>${PASSIVES[k].text}</span></button>`).join('')}</div>`;
 const T_ = $('#tela');
 const foca = (a, v) => $(`#cartas [data-a=${a}][data-v="${v}"]`)?.focus({ preventScroll: true }); // devolve o foco ao botão depois de redesenhar a janela
+// Só recarrega com o menu na tela e nenhuma janela aberta por cima. A run e a luta já estão salvas.
+const noMenu = () => !T_.hidden && !!T_.querySelector('.logo') && !$('#cartas').classList.contains('on'), confereVersao = () => { if (noMenu()) atualiza(noMenu); };
 function pinta(n) {
   const luta = n === 'luta'; T_.hidden = luta; st.classList.toggle('fora', !luta); $('#sair').hidden = !['luta', 'missao', 'quadro', 'pacotes', 'passiva'].includes(n); [...st.children].forEach(e => { if (!['tela', 'insp', 'cartas', 'pasta', 'som', 'sair', 'ajustes'].includes(e.id)) e.inert = !luta; }); const ganhou = n === 'vitoria' || n === 'final'; if (luta) { const M = 'musica_' + enemyOf(run); musica(temMusica(M) ? M : run.round === LAST_ROUND && temMusica('musica_final') ? 'musica_final' : 'musica_luta'); return comeca(); } musica(n === 'loja' ? 'musica_loja' : 'musica', ganhou || n === 'derrota' ? 3 : 0); ger++; T_.innerHTML = `<div class="pal">${TELA[n]()}</div>`;
   const P = (q, k, o) => T_.querySelectorAll(q).forEach((e, i) => e.animate(k, { fill: 'backwards', duration: calma ? 1 : 520, delay: calma ? 0 : i * 130 + (o || 150), easing: 'cubic-bezier(.34,1.4,.64,1)' }));
-  if (n === 'missao' || n === 'quadro') confereAgora(run);
+  if (n === 'missao' || n === 'quadro') confereAgora(run); if (n === 'menu') confereVersao();
   const S = { vitoria: 'vitoria', final: 'vitoria', derrota: 'lampada', pacotes: 'maquina', passiva: 'maquina', especial: 'maquina', loja: 'sineta', quadro: 'papel' }[n]; if (S) setTimeout(som, 350, S);
   if (n === 'pacotes') P('.pac', [{ transform: 'translateY(-900px) rotate(5deg)' }, { transform: 'none' }], 250); if (n === 'passiva') P('.rel', [{ transform: 'translateY(-900px)' }, { transform: 'none' }], 250);
   if (n === 'loja') { P('.prod', [{ transform: 'translateY(-900px) rotate(4deg)' }, { transform: 'none' }], 250); P('.vende', [{ transform: 'translateY(600px)' }, { transform: 'none' }], 500); P('.fala', [{ transform: 'scale(0)' }, { transform: 'none' }], 950); }
@@ -700,4 +703,5 @@ $('#sair').onclick = () => { if (indo) return; if (!T_.hidden) return ACT.sair()
 addEventListener('click', e => { if (e.target.closest('.btn,.nicho,.rel,#troca .mc')) som('caneta'); }, true);
 // Toques na sineta fora da vez, para a conquista secreta. Desligada, ela não recebe o clique: confere pela posição.
 addEventListener('pointerdown', e => { if (!T_.hidden || !b || b.active === 'player' || b.winner) return; const r = $('#sineta').getBoundingClientRect(); if (e.clientX > r.left && e.clientX < r.right && e.clientY > r.top && e.clientY < r.bottom) toqueNaSineta(); }, true);
+addEventListener('visibilitychange', () => { if (!document.hidden) confereVersao(); }); // o celular volta para o jogo sem recarregar a página
 addEventListener('resize', ajusta); ajusta(); vesteCartas(); pinta('menu');

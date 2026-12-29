@@ -281,6 +281,14 @@ Pedido de K: implantar dez propostas da análise de design (documento "Guild for
 - **Retrato da Ficha (27/12):** cada classe tem o próprio enquadramento (`.fc .rosto[data-cls]`, no CSS). Arte nova de herói pede acertar o dela.
 - **Testes:** `tests/guilda.test.js` e `tests/descobertas.test.js`. Uma run completa e um Serviço do Dia foram jogados no navegador, com a página recarregada a cada luta.
 
+## Versão sempre atual (29/12)
+
+Pedido de K: quem abre o menu principal precisa estar na última versão publicada.
+
+- **Como funciona:** ao entrar no menu, ou voltar para a aba com ele aberto, o jogo lê `dist/versao.json`. Se a versão for outra, recarrega sozinho. Nunca recarrega fora do menu nem com uma janela aberta, e tenta uma vez por versão. Código: `src/ui/lib/versao.js` e `confereVersao`, em `main.js`.
+- **Versão:** `npm run montar` calcula a partir do jogo montado e grava em `dist/versao.json` e no `?v=` do `index.html`. Publique os três juntos: `index.html`, `dist/versao.json` e o resto do `dist`.
+- **Limites:** aberto com dois cliques ou sem internet, não confere nada. Não foi testado no site publicado nem no artefato.
+
 ## Depois
 
 - Ajustar os números do Rodolf com K e dar a ele vozes e imagens próprias (falta no brief).

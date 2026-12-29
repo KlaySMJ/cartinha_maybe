@@ -2,6 +2,7 @@
 // As imagens ficam soltas em dist/arte, as músicas em dist/musica*.js e as vozes em dist/vozes: só carregam quando o jogo precisa.
 // Uso: npm run montar  |  npm run dev (remonta sozinho a cada arquivo salvo)
 import { context } from 'esbuild';
+import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 
@@ -26,11 +27,20 @@ const sons = { name: 'sons', setup(b) {
   } catch { /* ainda sem vozes */ } });
   b.onEnd(() => { try { for (const f of readdirSync(pastaSons).filter(f => /^musica.*\.mp3$/.test(f))) { mkdirSync(dist, { recursive: true }); writeFileSync(`${dist}/${f.slice(0, -4)}.js`, `// Gerado por "npm run montar".\nwindow.TRILHA="${readFileSync(`${pastaSons}/${f}`).toString('base64')}";`); } } catch { /* ainda sem trilha */ } });
 } };
+// A versão é um resumo do jogo montado: só muda quando ele muda. Vai no index.html, para o navegador não usar arquivo antigo,
+// e em dist/versao.json, que o menu consulta para saber se há versão nova (src/ui/lib/versao.js).
+const versao = { name: 'versao', setup(b) { b.onEnd(r => {
+  if (r.errors.length) return;
+  const h = createHash('sha256'); for (const f of ['jogo.js', 'jogo-estilo.css']) h.update(readFileSync(`${dist}/${f}`)); const v = h.digest('hex').slice(0, 10);
+  writeFileSync(`${dist}/versao.json`, `{"v":"${v}"}\n`);
+  const pagina = fileURLToPath(new URL('../index.html', import.meta.url)), antes = readFileSync(pagina, 'utf8'), depois = antes.replace(/(dist\/jogo(?:\.js|-estilo\.css))(\?v=\w+)?"/g, `$1?v=${v}"`);
+  if (depois !== antes) writeFileSync(pagina, depois);
+}); } };
 const ctx = await context({
   absWorkingDir: fileURLToPath(new URL('..', import.meta.url)),
   entryPoints: { jogo: 'src/ui/main.js', 'jogo-estilo': 'src/styles/index.css' },
   outdir: 'dist', bundle: true, format: 'iife', charset: 'utf8', target: 'es2022',
-  loader: { '.woff2': 'dataurl', '.webp': 'file', '.mp3': 'dataurl' }, assetNames: 'arte/[name]', publicPath: 'dist', plugins: [sons], logLevel: 'info',
+  loader: { '.woff2': 'dataurl', '.webp': 'file', '.mp3': 'dataurl' }, assetNames: 'arte/[name]', publicPath: 'dist', plugins: [sons, versao], logLevel: 'info',
   banner: { js: '// Gerado por "npm run montar". Edite os arquivos em src/, não este.', css: '/* Gerado por "npm run montar". Edite os arquivos em src/, não este. */' },
 });
 await ctx.rebuild();
