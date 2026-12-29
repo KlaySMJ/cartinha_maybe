@@ -1,5 +1,5 @@
 // Construtores de carta. Os efeitos recebem "g", o contexto criado em engine/battle/effects.js.
-//   target: alvos exigidos, em ordem: 'aliada' | 'inimiga' | 'criatura' | 'inimigo' (criatura ou herói)
+//   target: alvos exigidos, em ordem: 'aliada' | 'inimiga' | 'criatura' | 'inimigo' (criatura ou herói inimigo) | 'aliado' (criatura sua ou seu herói)
 //   arch:   arquétipo usado para montar os pacotes de recompensa ('neutra' para cartas neutras)
 //   onHurt: na primeira vez que a criatura sofre dano, mesmo que morra
 //   special: classe dona da carta especial (só em especiais.js)
@@ -27,6 +27,7 @@
 //   onFoeEnd(g) (campo): no fim do turno do oponente de quem jogou
 //   needsFoeCreature: só pode ser jogada com uma criatura inimiga em campo
 //   thorns: dano que quem ataca esta criatura sofre, inclusive um herói; onKill(g): ela matou uma criatura em combate
+//   semDivisao: a morte desta criatura não conta para a Divisão Celular do Slime
 //   forever (arma): não gasta durabilidade e não pode ser trocada
 //   dmgOn(atk, hp): dano da magia "remover" que depende do alvo (a IA usa no lugar de dmg)
 //   Inverter (g.invert) e calar (g.mute) estão em effects.js; uma criatura calada usa a ficha vazia de queries.js

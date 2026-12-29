@@ -11,7 +11,7 @@ import { newRun } from '../src/engine/run/index.js';
 function setup({ hand = [], mine = [], foes = [], passives = [], weapon } = {}) {
   const b = B.createBattle({ cls: 'shinobi', deck: Array(20).fill('shuriken'), enemyId: 'slime', passives, seed: 7 });
   B.mulligan(b, []);
-  const put = (s, id, slot) => { const d = CARDS[id]; const c = { uid: b.nextUid++, id, owner: s, slot, atk: d.atk, hp: d.hp, maxHp: d.hp, tempAtk: 0, kw: [], tempKw: [], equip: null, sick: false, attacks: 1 }; b.sides[s].board.push(c); return c; };
+  const put = (s, id, slot) => { const d = CARDS[id]; const c = { uid: b.nextUid++, id, owner: s, slot, atk: d.atk, hp: d.hp, maxHp: d.hp, tempAtk: 0, kw: [], tempKw: [], equips: [], sick: false, attacks: 1 }; b.sides[s].board.push(c); return c; };
   const p = b.sides.player;
   p.mana = p.maxMana = 7;
   p.hand = hand.map(id => ({ uid: b.nextUid++, id }));

@@ -17,7 +17,7 @@ import { drawn } from '../src/ui/art/index.js';
 function setup({ hand = [], mine = [], foes = [], enemy = 'slime', cls = 'cacador' } = {}) {
   const b = B.createBattle({ deck: Array(20).fill('cavaleiro'), enemyId: enemy, cls, seed: 7 });
   B.mulligan(b, []);
-  const put = (s, id) => { const d = CARDS[id], c = { uid: b.nextUid++, id, owner: s, slot: b.sides[s].board.length, atk: d.atk, hp: d.hp, maxHp: d.hp, tempAtk: 0, kw: [], tempKw: [], equip: null, sick: false, attacks: 1 }; b.sides[s].board.push(c); return c; };
+  const put = (s, id) => { const d = CARDS[id], c = { uid: b.nextUid++, id, owner: s, slot: b.sides[s].board.length, atk: d.atk, hp: d.hp, maxHp: d.hp, tempAtk: 0, kw: [], tempKw: [], equips: [], sick: false, attacks: 1 }; b.sides[s].board.push(c); return c; };
   const p = b.sides.player, e = b.sides.enemy;
   if (enemy === 'slime') e.passives = []; // inimigo neutro para estes testes
   p.mana = p.maxMana = 7; p.hand = hand.map(id => ({ uid: b.nextUid++, id })); e.hand = [];
@@ -141,7 +141,7 @@ test('especiais do Caçador', () => {
   x = setup({ hand: ['botao'], mine: ['cavalo_troia'], foes: ['trollpai', 'rato'] }); play(x);
   assert.deepEqual(ids(x.p), ['substituto', 'substituto', 'substituto']); assert.equal(x.e.board.length, 0);
   x = setup({ hand: ['mutirao', 'botao'], mine: ['lich'] }); play(x); const n = x.p.hand.length;
-  x.p.board[1].hp = x.p.board[2].hp = 0; B.playCard(x.b, 'player', (x.p.hand.push({ uid: 999, id: 'pocao' }), 999));
+  x.p.board[1].hp = x.p.board[2].hp = 0; B.playCard(x.b, 'player', (x.p.hand.push({ uid: 999, id: 'pocao' }), 999), { targets: ['hero:player'] });
   assert.equal(x.p.hand.length, n + 1, 'Lich compra só uma vez por turno');
   x = setup({ hand: ['revoada'] }); play(x); assert.equal(x.p.board.length, 3);
   x = setup({ hand: ['espada_pedra', 'cavaleiro'] }); play(x, 1); play(x, 0, { targets: [x.h[1]] });
@@ -318,8 +318,8 @@ test('Vampiro: Conde, Maré, Hotel, Coconut e Resort', () => {
   let x = vez('vampiro', ['banhista', 'conde', 'mare'], { mine: ['orc', 'cavaleiro'] }); x.joga(0); assert.equal(x.e.hand.length, 3, 'cópia do baralho'); x.joga(1); assert.deepEqual(ids(x.e), ['conde', 'conde']);
   x.e.hp = 10; const v = x.p.hp; x.joga(2); assert.equal(x.p.hp, v - 2); assert.equal(x.e.hp, 16); assert.equal(x.m[0].hp, 3);
   x.e.field = { uid: 950, id: 'hotel', turns: 3 }; assert.equal(B.getAtk(x.b, x.m[0]), 5);
-  x = setup({ enemy: 'vampiro', mine: ['orc'], foes: ['banhista'] }); x.e.passives = []; x.f[0].equip = { uid: 960, id: 'coconut', by: 'enemy' }; x.e.hand = [{ uid: 970, id: 'morcego' }]; B.attack(x.b, x.m[0].uid, x.f[0].uid);
-  assert.equal(x.e.hand[0].gift.id, 'coconut'); B.endTurn(x.b); x.e.mana = 9; B.playCard(x.b, 'enemy', 970); const mo = x.e.board[0]; assert.deepEqual([B.getAtk(x.b, mo), mo.hp, mo.equip.uid], [2, 2, 960]);
+  x = setup({ enemy: 'vampiro', mine: ['orc'], foes: ['banhista'] }); x.e.passives = []; x.f[0].equips = [{ uid: 960, id: 'coconut', by: 'enemy' }]; x.e.hand = [{ uid: 970, id: 'morcego' }]; B.attack(x.b, x.m[0].uid, x.f[0].uid);
+  assert.equal(x.e.hand[0].gift.id, 'coconut'); B.endTurn(x.b); x.e.mana = 9; B.playCard(x.b, 'enemy', 970); const mo = x.e.board[0]; assert.deepEqual([B.getAtk(x.b, mo), mo.hp, mo.equips[0].uid], [2, 2, 960]);
   x = setup({ enemy: 'vampiro', foes: ['banhista'] }); x.e.passives = []; x.e.field = { uid: 950, id: 'resort', turns: 2 }; B.endTurn(x.b); const hp = x.p.hp; B.attack(x.b, x.f[0].uid, 'hero:player');
   assert.equal(x.p.hp, hp - 6, 'ataca, volta e ataca de novo'); assert.equal(x.e.board.length, 0); assert.equal(x.e.discard.filter(c => c.id === 'banhista').length, 1);
 });

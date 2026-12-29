@@ -76,7 +76,7 @@ function removalAction(b, s, playable) {
     else if (d.ai === 'calar') t = foes.find(c => mata(c) && value(b, c) >= 3) || foes.find(c => !c.mute && (def(c).text || def(c).kw?.length) && value(b, c) >= 5);
     else if (d.ai === 'ultima') { const u = [...foes].sort((x, y) => (y.order || 0) - (x.order || 0))[0]; if ((mata(u) && value(b, u) >= 4) || value(b, u) >= 8) return { t: 'play', uid: card.uid }; }
     else if (d.ai === 'remover') t = foes.find(c => c.hp <= d.dmg && value(b, c) >= 4) || (!d.cost && foes.find(c => c.hp <= d.dmg)) || foes.find(c => value(b, c) >= 7);
-    if (d.ai === 'maldicao') t = foes.filter(c => !c.equip || (def(c.equip).atk || 0) > 0).sort((x, y) => getAtk(b, y) - getAtk(b, x)).find(c => getAtk(b, c) >= (d.setAtk !== undefined ? 3 : 2));
+    if (d.ai === 'maldicao') t = foes.filter(c => !c.equips.some(q => q.id === card.id || def(q).setAtk !== undefined)).sort((x, y) => getAtk(b, y) - getAtk(b, x)).find(c => getAtk(b, c) >= (d.setAtk !== undefined ? 3 : 2));
     if (t) return { t: 'play', uid: card.uid, targets: [t.uid] };
   }
   return null;
@@ -95,7 +95,7 @@ const USOS = {
   gemeo: x => x.um([...x.side.board].filter(c => !c.home && value(x.b, c) >= FORTE).sort((p, q) => value(x.b, q) - value(x.b, p))[0]?.uid),
   responder: x => x.se(x.foes.length >= 2 || x.mata(2) !== undefined), chuva: x => x.se(x.foes.length > 0), mineracao: x => x.se(!x.side.field),
   mutirao: x => x.se(x.side.board.length <= 1), clones_oferta: x => x.se(x.side.board.length <= 1), revoada: x => x.se(x.side.board.length <= 1), popup: x => x.se(x.side.board.length <= 1),
-  pocao: x => x.se(x.side.maxHp - x.side.hp >= 5), fogueira: x => x.se(!x.side.field && x.side.maxHp - x.side.hp >= 4), modo_deus: x => x.se(x.side.hp <= 10),
+  pocao: x => (x.side.maxHp - x.side.hp >= 5 ? [x.eu] : x.um(x.ferida(3))), fogueira: x => x.se(!x.side.field && x.side.maxHp - x.side.hp >= 4), modo_deus: x => x.se(x.side.hp <= 10),
   ram: x => x.se(x.compra), abas: x => x.se(x.compra), wifi: x => x.se(x.compra && x.side.hand.length <= 3), manual: x => x.se(x.compra), bola_cristal: x => x.se(x.compra && !x.side.field),
   seguro: x => x.se(!x.side.field), bandeirada: x => x.se(!x.side.field && x.side.board.some(c => hasKw(x.b, c, 'Investida') || hasKw(x.b, c, 'Esquivo'))), firewall: x => x.se(!x.side.field), newsletter: x => x.se(!x.side.field), maquina_fumaca: x => x.se(!x.side.field),
   pirata: x => x.se(x.side.hand.length <= 6), sumico: x => x.se(true), bomba_fumaca: x => x.se(true),
@@ -115,10 +115,11 @@ const USOS = {
 };
 function feiticoAction(b, s, playable) {
   const side = b.sides[s], foes = [...b.sides[other(s)].board].sort((p, q) => value(b, q) - value(b, p));
-  const x = { b, s, side, foes, hero: 'hero:' + other(s), compra: side.deck.length > 6 && side.hand.length <= 5,
+  const x = { b, s, side, foes, hero: 'hero:' + other(s), eu: 'hero:' + s, compra: side.deck.length > 6 && side.hand.length <= 5,
     um: t => (t === undefined ? null : [t]), se: ok => (ok ? [] : null), soma: l => l.reduce((n, c) => n + value(b, c), 0),
     fracos: n => foes.find(c => c.hp <= n)?.uid,
     mata: n => foes.find(c => c.hp <= n && !c.block)?.uid,
+    ferida: n => side.board.filter(c => !c.home && c.maxHp - c.hp >= n).sort((p, q) => value(b, q) - value(b, p))[0]?.uid, // aliada que perdeu pelo menos n de vida
     fraca: () => side.board.filter(c => c.home || value(b, c) <= FRACA).sort((p, q) => keep(b, p) - keep(b, q))[0]?.uid,
     pronto: side.board.filter(c => canAttack(b, c)).sort((p, q) => q.hp - p.hp)[0]?.uid };
   for (const card of playable) {
@@ -173,8 +174,10 @@ export function enemyAction(b) {
   if (rushed) return rushed;
 
   if (by('grito') && ready.length) return { t: 'play', uid: by('grito').uid };
-  const holder = side.board.filter(c => !c.home).filter(c => !c.equip || (def(c.equip).atk || 0) < 0).sort((x, y) => (getAtk(b, y) > 0) - (getAtk(b, x) > 0) || y.hp - x.hp)[0];
   const veste = by('equipar') || playable.find(c => def(c).type === 'equipamento' && !def(c).ai && def(c).target[0] === 'aliada'); // sem "ai": equipamento roubado do jogador
+  // Quem veste: de preferência quem ganha algo ao ser equipado, consegue atacar, dura mais e ainda não está carregado. Um segundo bloqueio não soma.
+  const cabe = c => (def(c).onEquipped ? 4 : 0) + (getAtk(b, c) > 0 ? 6 : 0) + c.hp - 2 * c.equips.length - (veste && def(veste).onAttach && c.block ? 5 : 0) - (veste && def(veste).atk && c.equips.some(q => def(q).setAtk !== undefined) ? 8 : 0);
+  const holder = side.board.filter(c => !c.home && c.hp > 0).sort((x, y) => cabe(y) - cabe(x))[0];
   if (veste && holder) return { t: 'play', uid: veste.uid, targets: [holder.uid] };
 
   const hit = heroStrike(b, s) || bestAttack(b, s);

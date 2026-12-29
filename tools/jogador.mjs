@@ -29,7 +29,8 @@ export function acoes(b) {
     let targets = [[]];
     for (const spec of d.target || []) targets = targets.flatMap(t => validTargets(b, 'player', spec === 'criatura' && b.sides.enemy.board.length ? 'inimiga' : spec, d).map(x => [...t, x]));
     if (d.type === 'criatura') targets = targets.length ? targets : [[]];
-    if (d.type === 'equipamento' && (d.atk || 0) >= 0 && d.target[0] === 'aliada') targets = targets.filter(([u]) => !find(b, u).equip);
+    if (d.type === 'equipamento' && d.target[0] === 'inimiga') targets = targets.filter(([u]) => !find(b, u).equips.some(q => q.id === c.id)); // a mesma maldição não acumula
+    if (d.target?.[0] === 'aliado') targets = targets.filter(([u]) => typeof u === 'string' || find(b, u).hp < find(b, u).maxHp); // não gasta cura em quem está inteiro
     for (const tributes of combos(p.board.map(x => x.uid), d.tribute || 0)) {
       if (d.type === 'criatura' && !openSlots(b, 'player', tributes).length) continue;
       for (const t of targets) out.push({ t: 'play', uid: c.uid, tributes, targets: t });
@@ -80,7 +81,7 @@ export function nota(b) {
   return n;
 }
 
-const chave = b => { const lado = s => [s.hp, s.barrel, s.mana, s.smoke, s.discount, s.spellsPlayed, s.fatigue, s.hand.map(c => c.id + (c.cap ? '*' : '') + (c.menos || '')).sort().join(), s.board.map(c => [c.id, c.atk, c.hp, c.tempAtk, c.attacks, c.sick, c.stone, c.block, c.mute, c.poison, c.wait, c.equip?.id].join()).sort().join('|'), s.weapon && [s.weapon.id, s.weapon.atk, s.weapon.dur, s.weapon.attacks, s.weapon.garantia].join(), s.field?.id, s.power?.cooldown, s.copyNext, s.offered, s.stepped, s.noFace, JSON.stringify([s.once, s.turn, s.glare, s.stress, s.heroStone, s.shield, s.spellNull, s.nextHp, s.nextOf, s.hex, s.manaDebt, s.pawBonus, s.pawKill, s.arrows, s.agenda, s.charge, s.caught, s.fallenIds.length, s.ativou, s.turn.mortes])].join(';'); return lado(b.sides.player) + '#' + lado(b.sides.enemy) + b.winner; };
+const chave = b => { const lado = s => [s.hp, s.barrel, s.mana, s.smoke, s.discount, s.spellsPlayed, s.fatigue, s.hand.map(c => c.id + (c.cap ? '*' : '') + (c.menos || '')).sort().join(), s.board.map(c => [c.id, c.atk, c.hp, c.tempAtk, c.attacks, c.sick, c.stone, c.block, c.mute, c.poison, c.wait, c.equips.map(q => q.id).sort().join('+')].join()).sort().join('|'), s.weapon && [s.weapon.id, s.weapon.atk, s.weapon.dur, s.weapon.attacks, s.weapon.garantia].join(), s.field?.id, s.power?.cooldown, s.copyNext, s.offered, s.stepped, s.noFace, JSON.stringify([s.once, s.turn, s.glare, s.stress, s.heroStone, s.shield, s.spellNull, s.nextHp, s.nextOf, s.hex, s.manaDebt, s.pawBonus, s.pawKill, s.arrows, s.agenda, s.charge, s.caught, s.fallenIds.length, s.ativou, s.turn.mortes])].join(';'); return lado(b.sides.player) + '#' + lado(b.sides.enemy) + b.winner; };
 
 const mesas = b => ['player', 'enemy'].map(s => b.sides[s].board.map(c => c.uid + ':' + c.id + c.hp).join()).join('/') + '~' + b.sides.player.hand.map(c => c.uid + c.id).join() + (b.escolha ? '?' + b.escolha.cartas.map(c => c.uid) : ''); // para conferir se saiu como previsto
 

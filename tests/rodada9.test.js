@@ -10,7 +10,7 @@ import { drawn } from '../src/ui/art/index.js';
 function setup({ hand = [], mine = [], foes = [], enemy = 'contrario', cls = 'cacador', seed = 7 } = {}) {
   const b = B.createBattle({ deck: Array(20).fill('cavaleiro'), enemyId: enemy, cls, seed, record: true });
   B.mulligan(b, []);
-  const put = (s, id) => { const d = CARDS[id], c = { uid: b.nextUid++, id, owner: s, slot: b.sides[s].board.length, atk: d.atk, hp: d.hp, maxHp: d.hp, tempAtk: 0, kw: [], tempKw: [], equip: null, sick: false, attacks: 1 }; b.sides[s].board.push(c); return c; };
+  const put = (s, id) => { const d = CARDS[id], c = { uid: b.nextUid++, id, owner: s, slot: b.sides[s].board.length, atk: d.atk, hp: d.hp, maxHp: d.hp, tempAtk: 0, kw: [], tempKw: [], equips: [], sick: false, attacks: 1 }; b.sides[s].board.push(c); return c; };
   const p = b.sides.player, e = b.sides.enemy;
   p.mana = p.maxMana = 7; p.hand = hand.map(id => ({ uid: b.nextUid++, id })); e.hand = [];
   b.events = [];
@@ -75,8 +75,8 @@ test('Guerreira: a primeira criatura entra calada depois de cada segundo turno d
 });
 
 test('Guerreira: o turno acaba na terceira carta, nos turnos certos', () => {
-  let x = setup({ enemy: 'blabla' }); turnoMeu(x, 1); assert.equal(B.cardLimit(x.b, 'player'), 0); for (let i = 0; i < 4; i++) minha(x, 'pocao'); assert.equal(x.b.active, 'player');
-  x = setup({ enemy: 'blabla' }); turnoMeu(x, 2); assert.equal(B.cardLimit(x.b, 'player'), 3); minha(x, 'pocao'); minha(x, 'pocao'); assert.equal(x.b.active, 'player'); minha(x, 'pocao'); assert.equal(x.b.active, 'enemy'); assert.equal(tem(x, 'skip').length, 1);
+  let x = setup({ enemy: 'blabla' }); turnoMeu(x, 1); assert.equal(B.cardLimit(x.b, 'player'), 0); for (let i = 0; i < 4; i++) minha(x, 'pocao', { targets: ['hero:player'] }); assert.equal(x.b.active, 'player');
+  x = setup({ enemy: 'blabla' }); turnoMeu(x, 2); assert.equal(B.cardLimit(x.b, 'player'), 3); minha(x, 'pocao', { targets: ['hero:player'] }); minha(x, 'pocao', { targets: ['hero:player'] }); assert.equal(x.b.active, 'player'); minha(x, 'pocao', { targets: ['hero:player'] }); assert.equal(x.b.active, 'enemy'); assert.equal(tem(x, 'skip').length, 1);
   assert.equal(B.cardLimit(x.b, 'enemy'), 0, 'só vale para você');
 });
 

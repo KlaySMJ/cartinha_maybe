@@ -41,7 +41,7 @@ function dropWeapon(b, s) {
 // A arma quebrou: avisa passivas e criaturas. A do deck vai para o descarte.
 function breakWeapon(b, s) {
   const side = b.sides[s], w = side.weapon, name = def(w).name;
-  if (w.garantia && side.hand.length < HAND_LIMIT) { side.weapon = null; side.hand.push({ uid: w.uid, id: w.id }); emit(b, 'draw', { side: s, uid: w.uid }, `${name} voltou para a mão: estava na garantia.`); }
+  if (w.garantia && side.hand.length < HAND_LIMIT) { side.weapon = null; side.hand.push({ uid: w.uid, id: w.id }); emit(b, 'draw', { side: s, uid: w.uid, de: 'arma' }, `${name} voltou para a mão: estava na garantia.`); }
   dropWeapon(b, s);
   emit(b, 'weapon', { side: s }, `${name} quebrou.`);
   def(w).onBroken?.(ctx(b, s));

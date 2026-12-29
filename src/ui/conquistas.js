@@ -1,13 +1,13 @@
 // Tela, avisos e prêmios das conquistas. O que cada uma pede está em src/data/conquistas.js e a contagem, em src/engine/conquistas.js.
 import { CATEGORIAS, CONQUISTAS, TIPOS } from '../data/conquistas.js';
-import { achou, confere, contaNova, fichaNova, olha, registra } from '../engine/conquistas.js';
+import { achou, confere, contaNova, juntaFicha, olha, registra } from '../engine/conquistas.js';
 import { fechaRun, perfilDe, somaFolha } from '../engine/ficha.js';
 import { CARDS } from '../data/cards/index.js';
 import { CLASSES } from '../data/classes/index.js';
 import { carregaFicha, salvaFicha } from './lib/storage.js';
 import { som } from './som.js';
 
-export const ficha = Object.assign(fichaNova(), carregaFicha()), ids = Object.keys(CONQUISTAS), $ = s => document.querySelector(s);
+export const ficha = juntaFicha(carregaFicha()), ids = Object.keys(CONQUISTAS), $ = s => document.querySelector(s);
 // Quem já jogava antes da Ficha da Guilda: aproveita, uma vez só, as vitórias que as conquistas já guardavam.
 if (!ficha.migrada) {
   for (const c in CLASSES) if (ficha.runs[c]) { Object.assign(perfilDe(ficha, c), { runs: ficha.runs[c], vitorias: ficha.runs[c], rodada: 10 }); ficha.nivel[c] ??= 1; }

@@ -28,16 +28,18 @@ const auraKw = (b, c, kw) => armed(b.sides[c.owner]) && !!def(c).tribe && b.side
 // Vilão Principal: magias, comuns ou de campo, não afetam o herói desse lado.
 export const spellProof = (b, s) => b.sides[s].passives.some(id => PASSIVES[id].spellProof);
 export function hasKw(b, c, kw) {
-  return !!(auraKw(b, c, kw) || def(c).kw?.includes(kw) || c.kw.includes(kw) || c.tempKw.includes(kw) || (c.equip && def(c.equip).kw?.includes(kw)));
+  return !!(auraKw(b, c, kw) || def(c).kw?.includes(kw) || c.kw.includes(kw) || c.tempKw.includes(kw) || c.equips.some(q => def(q).kw?.includes(kw)));
 }
 // Dano que a criatura sofre em combate com outra criatura.
 export const combatDamage = (c, n) => (def(c).frail ? n * 2 : n);
 export function getAtk(b, c) {
   const side = b.sides[c.owner];
-  const eq = c.equip && def(c.equip);
-  if (eq && eq.setAtk !== undefined) return Math.max(0, eq.setAtk + c.tempAtk);
+  // Todos os equipamentos somam. Uma maldição que fixa o ataque vale mais que qualquer bônus que não seja do turno; com duas, vale a menor.
+  let fixo, eq = 0;
+  for (const q of c.equips) { const d = def(q); eq += d.atk || 0; if (d.setAtk !== undefined) fixo = Math.min(fixo ?? d.setAtk, d.setAtk); }
+  if (fixo !== undefined) return Math.max(0, fixo + c.tempAtk);
   const has = kw => hasKw(b, c, kw);
-  let a = c.atk + c.tempAtk + (eq?.atk || 0) + (def(c).extraAtk?.(side, c) || 0);
+  let a = c.atk + c.tempAtk + eq + (def(c).extraAtk?.(side, c) || 0);
   if (side.field) a += def(side.field).atkBonus?.(has) || 0;
   const contra = b.sides[other(c.owner)].field;
   if (contra) a += def(contra).foeAtk || 0;
@@ -66,6 +68,7 @@ export function validTargets(b, s, spec, d) {
   const mine = b.sides[s].board.map(c => c.uid), foes = b.sides[other(s)].board.map(c => c.uid);
   if (LIMITE[spec]) return b.sides[other(s)].board.filter(c => c.hp > 0 && c.hp <= LIMITE[spec]).map(c => c.uid);
   if (spec === 'envenenada') return b.sides[other(s)].board.filter(c => c.poison > 0).map(c => c.uid);
+  if (spec === 'aliado') return [...mine, 'hero:' + s]; // criatura sua ou o seu herói
   if (spec === 'inimigo') return ['magia', 'campo'].includes(d?.type) && spellProof(b, other(s)) ? foes : [...foes, 'hero:' + other(s)]; // criatura ou herói
   return spec === 'aliada' ? mine : spec === 'inimiga' ? foes : [...mine, ...foes];
 }

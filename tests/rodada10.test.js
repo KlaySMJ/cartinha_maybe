@@ -13,7 +13,7 @@ import { drawn } from '../src/ui/art/index.js';
 function setup({ hand = [], mine = [], foes = [], foeHand = [], cls = 'cacador', seed = 7, arma, armaDele } = {}) {
   const b = B.createBattle({ deck: Array(20).fill('cavaleiro'), enemyId: 'rodolf', cls, seed, record: true });
   B.mulligan(b, []);
-  const put = (s, id) => { const d = CARDS[id], c = { uid: b.nextUid++, id, owner: s, slot: b.sides[s].board.length, atk: d.atk, hp: d.hp, maxHp: d.hp, tempAtk: 0, kw: [], tempKw: [], equip: null, sick: false, attacks: 1 }; b.sides[s].board.push(c); return c; };
+  const put = (s, id) => { const d = CARDS[id], c = { uid: b.nextUid++, id, owner: s, slot: b.sides[s].board.length, atk: d.atk, hp: d.hp, maxHp: d.hp, tempAtk: 0, kw: [], tempKw: [], equips: [], sick: false, attacks: 1 }; b.sides[s].board.push(c); return c; };
   const p = b.sides.player, e = b.sides.enemy, por = l => l.map(id => ({ uid: b.nextUid++, id })), pega = (s, id) => { b.sides[s].weapon = { uid: b.nextUid++, id, atk: CARDS[id].atk, dur: CARDS[id].dur, kw: [], attacks: 1 }; };
   p.mana = p.maxMana = 7; p.hand = por(hand); e.hand = por(foeHand);
   if (arma) pega('player', arma); if (armaDele) pega('enemy', armaDele);

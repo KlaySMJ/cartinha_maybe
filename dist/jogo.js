@@ -17,7 +17,7 @@
       const n = g2.mine().filter((c) => c.uid !== g2.self && g2.def(c).tribe === "rato").length;
       if (n) g2.buff(g2.self, n, 0);
     }, fine: "Primeira ocorrência. Era só o caminho da escola." }),
-    gosma_ficha: criatura("Gotinha", "💧", 0, 1, 1, { token: true }),
+    gosma_ficha: criatura("Gotinha", "💧", 0, 1, 1, { token: true, semDivisao: true }),
     sapo_ficha: criatura("Sapinho", "🐸", 0, 1, 1, { token: true, fine: "Ontem era guerreiro. Hoje tem um metro de língua." }),
     gosmicula: criatura("Gosmícula", "🫧", 0, 0, 1, { token: true, fine: "Se espirrar, vira duas." }),
     caixa: criatura("Caixa", "📦", 0, 0, 1, { token: true, fine: "Frágil. Este lado para cima. Ou não." }),
@@ -28,7 +28,7 @@
   var neutras = {
     aposentado: criatura("Aventureiro Aposentado", "🧓", 3, 3, 4, { arch: "neutra", text: "Na primeira vez que sofrer dano, compre 1 carta.", onHurt: (g2) => g2.draw(1) }),
     mochileira: criatura("Mochileira", "🧭", 2, 1, 3, { arch: "neutra", text: "Ao entrar: compre 1 carta.", onEnter: (g2) => g2.draw(1) }),
-    pocao: magia("Poção Genérica", "🧪", 1, "Recupere 5 de vida.", { arch: "neutra", play: (g2) => g2.heal(5) }),
+    pocao: magia("Poção Genérica", "🧪", 1, "Restaure 5 de vida ao seu herói ou a uma criatura aliada.", { arch: "neutra", target: ["aliado"], play: (g2) => g2.heal(5, g2.targets[0]) }),
     gemeo: magia("Irmão Gêmeo do Mal", "🧔", 1, "Invoque uma cópia 2/2 de uma criatura sua, com as mesmas habilidades.", { arch: "neutra", target: ["aliada"], needsSpace: true, fine: "Idêntico em tudo. Menos no cavanhaque.", play: (g2) => {
       const c = g2.mine().find((x) => x.uid === g2.targets[0]);
       if (c) g2.copy(c, 2);
@@ -2070,8 +2070,8 @@
       const l2 = g2.mine();
       if (l2.length === 1) g2.buff(l2[0].uid, 0, 1);
     } },
-    divisao: { name: "Divisão Celular", icon: "🫧", text: "A cada 3 criaturas dele que morrem, ele invoca uma Gosmícula 0/1.", conta: (side) => `${side.tally % 3}/3`, onDeath: (g2) => {
-      if (++g2.side.tally % 3 === 0) g2.summon("gosmicula");
+    divisao: { name: "Divisão Celular", icon: "🫧", text: "A cada 3 criaturas dele que morrem, ele invoca uma Gosmícula 0/1.", conta: (side) => `${side.tally % 3}/3`, onDeath: (g2, c) => {
+      if (!CARDS[c.id].semDivisao && ++g2.side.tally % 3 === 0) g2.summon("gosmicula");
     } },
     quintaserie: { name: "Quinta Série", icon: "👺", text: "A cada 5 goblins que entram do lado dele, todos os goblins dele em campo recebem +1/+1.", conta: (side) => `${side.tally % 5}/5`, onJoin: (g2, c) => {
       if (g2.def(c).tribe !== "goblin" || ++g2.side.tally % 5) return;
@@ -2373,15 +2373,20 @@
   var auraKw = (b2, c, kw) => armed(b2.sides[c.owner]) && !!def(c).tribe && b2.sides[c.owner].passives.some((id) => PASSIVES[id].armedKw?.kw === kw && PASSIVES[id].armedKw.tribe === def(c).tribe);
   var spellProof = (b2, s) => b2.sides[s].passives.some((id) => PASSIVES[id].spellProof);
   function hasKw(b2, c, kw) {
-    return !!(auraKw(b2, c, kw) || def(c).kw?.includes(kw) || c.kw.includes(kw) || c.tempKw.includes(kw) || c.equip && def(c.equip).kw?.includes(kw));
+    return !!(auraKw(b2, c, kw) || def(c).kw?.includes(kw) || c.kw.includes(kw) || c.tempKw.includes(kw) || c.equips.some((q) => def(q).kw?.includes(kw)));
   }
   var combatDamage = (c, n) => def(c).frail ? n * 2 : n;
   function getAtk(b2, c) {
     const side = b2.sides[c.owner];
-    const eq = c.equip && def(c.equip);
-    if (eq && eq.setAtk !== void 0) return Math.max(0, eq.setAtk + c.tempAtk);
+    let fixo, eq = 0;
+    for (const q of c.equips) {
+      const d = def(q);
+      eq += d.atk || 0;
+      if (d.setAtk !== void 0) fixo = Math.min(fixo ?? d.setAtk, d.setAtk);
+    }
+    if (fixo !== void 0) return Math.max(0, fixo + c.tempAtk);
     const has = (kw) => hasKw(b2, c, kw);
-    let a = c.atk + c.tempAtk + (eq?.atk || 0) + (def(c).extraAtk?.(side, c) || 0);
+    let a = c.atk + c.tempAtk + eq + (def(c).extraAtk?.(side, c) || 0);
     if (side.field) a += def(side.field).atkBonus?.(has) || 0;
     const contra = b2.sides[other(c.owner)].field;
     if (contra) a += def(contra).foeAtk || 0;
@@ -2410,6 +2415,7 @@
     const mine = b2.sides[s].board.map((c) => c.uid), foes = b2.sides[other(s)].board.map((c) => c.uid);
     if (LIMITE[spec]) return b2.sides[other(s)].board.filter((c) => c.hp > 0 && c.hp <= LIMITE[spec]).map((c) => c.uid);
     if (spec === "envenenada") return b2.sides[other(s)].board.filter((c) => c.poison > 0).map((c) => c.uid);
+    if (spec === "aliado") return [...mine, "hero:" + s];
     if (spec === "inimigo") return ["magia", "campo"].includes(d?.type) && spellProof(b2, other(s)) ? foes : [...foes, "hero:" + other(s)];
     return spec === "aliada" ? mine : spec === "inimiga" ? foes : [...mine, ...foes];
   }
@@ -2504,7 +2510,7 @@
       if (side.field.turns !== null && --side.field.turns <= 0) clearField(b2, s);
       resolveDeaths(b2);
     }
-    for (const c of [...b2.sides[other(s)].board, ...side.board]) if (c.equip?.by === s) def(c.equip).onTick?.(ctx(b2, s, { self: c.uid }));
+    for (const c of [...b2.sides[other(s)].board, ...side.board]) for (const q of [...c.equips]) if (q.by === s) def(q).onTick?.(ctx(b2, s, { self: c.uid }));
     for (const c of [...side.board]) if (c.hp > 0 && !b2.winner) def(c).onTurnStart?.(ctx(b2, s, { self: c.uid }));
     resolveDeaths(b2);
     if (!b2.winner) draw(b2, s);
@@ -2722,10 +2728,9 @@
       if (c.hp <= 0) def(t).onKill?.(ctx(b2, t.owner, { self: target }));
       if (excess > 0 && hasKw(b2, c, "Atropelar")) feriu(damageHero(b2, foe, excess));
     }
-    if (typeof target === "number" && c.hp > 0 && find(b2, target)?.hp <= 0) def(c).onKill?.(ctx(b2, c.owner, { self: uid }));
     if (c.hp > 0) def(c).onAttack?.(ctx(b2, c.owner, { self: uid }));
     c.attacked = true;
-    if (c.equip) def(c.equip).onWearerAttack?.(ctx(b2, c.equip.by, { self: uid }));
+    for (const q of [...c.equips]) def(q).onWearerAttack?.(ctx(b2, q.by, { self: uid }));
     if (typeof target === "number") {
       const t = find(b2, target);
       if (t) def(t).onAttacked?.(ctx(b2, t.owner, { self: target }), uid);
@@ -2752,7 +2757,7 @@
     side.deck.push(...e2.cartas.filter((c) => c !== card));
     if (card) {
       side.hand.push(card);
-      emit(b2, "draw", { side: b2.active, uid: card.uid }, `${def(card).name} foi contratado.`);
+      emit(b2, "draw", { side: b2.active, uid: card.uid, de: "escolha" }, `${def(card).name} foi contratado.`);
     }
   }
   function act(b2, a) {
@@ -2798,7 +2803,7 @@
     if (w.garantia && side.hand.length < HAND_LIMIT) {
       side.weapon = null;
       side.hand.push({ uid: w.uid, id: w.id });
-      emit(b2, "draw", { side: s, uid: w.uid }, `${name} voltou para a mão: estava na garantia.`);
+      emit(b2, "draw", { side: s, uid: w.uid, de: "arma" }, `${name} voltou para a mão: estava na garantia.`);
     }
     dropWeapon(b2, s);
     emit(b2, "weapon", { side: s }, `${name} quebrou.`);
@@ -2977,7 +2982,7 @@
       emit(b2, "death", { uids: dead.map((c) => c.uid) }, dead.map((c) => def(c).name).join(", ") + (dead.length > 1 ? " morreram." : " morreu."));
       for (const s of ["player", "enemy"]) b2.sides[s].board = b2.sides[s].board.filter((c) => !dead.includes(c));
       syncHorda(b2);
-      const equips = new Map(dead.map((c) => [c, c.equip]));
+      const equips = new Map(dead.map((c) => [c, c.equips]));
       for (const c of dead) {
         removeEquip(b2, c);
         if (!isToken(c)) {
@@ -2987,7 +2992,7 @@
         }
       }
       for (const c of dead) {
-        const s = c.home || c.owner, side = b2.sides[s], eq = equips.get(c), grupo = def(c).tribe;
+        const s = c.home || c.owner, side = b2.sides[s], grupo = def(c).tribe;
         side.fallenIds.push(c.id);
         side.turn.mortes = (side.turn.mortes || 0) + 1;
         if (grupo) {
@@ -3005,7 +3010,7 @@
           g2.draw(1);
         }
         def(c).onDeath?.(ctx(b2, s, { self: c.uid, near: c.slot }));
-        if (eq) def(eq).onDeath?.(ctx(b2, s, { self: c.uid, near: c.slot, equip: eq }));
+        for (const eq of equips.get(c)) def(eq).onDeath?.(ctx(b2, s, { self: c.uid, near: c.slot, equip: eq }));
         for (const ally of [...side.board]) if (!dead.includes(ally)) def(ally).onAllyDeath?.(ctx(b2, s, { self: ally.uid, near: c.slot }), c);
         const rival = b2.sides[other(s)];
         for (const x of [...rival.board]) if (!dead.includes(x)) def(x).onFoeDeath?.(ctx(b2, other(s), { self: x.uid }), c);
@@ -3136,10 +3141,12 @@
       c.poison--;
     }
   }
+  var maldicao = (card) => def(card).target?.[0] === "inimiga";
   function attach(b2, s, c, card, extra = false) {
     const antes = getAtk(b2, c), d = def(card);
-    removeEquip(b2, c);
-    c.equip = { uid: card.uid, id: card.id, by: s, extra };
+    const igual = maldicao(card) && c.equips.find((q) => q.id === card.id);
+    if (igual) dropEquip(b2, c, igual);
+    c.equips.push({ uid: card.uid, id: card.id, by: s, extra });
     if (d.hp) {
       c.hp += d.hp;
       c.maxHp += d.hp;
@@ -3223,6 +3230,13 @@
       emit(b2, "heal", { target: "hero:" + s, n: real }, `${side.name}: +${real} de vida.`);
     }
   }
+  function healCreature(b2, uid, n) {
+    const c = find(b2, uid), real = c && c.hp > 0 && !c.doomed ? Math.min(n, c.maxHp - c.hp) : 0;
+    if (real > 0) {
+      c.hp += real;
+      emit(b2, "heal", { target: uid, n: real }, `${def(c).name}: +${real} de vida.`);
+    }
+  }
   function draw(b2, s, n = 1) {
     const side = b2.sides[s];
     for (let i = 0; i < n && !b2.winner; i++) {
@@ -3233,7 +3247,7 @@
       }
       if (side.hand.length < HAND_LIMIT) {
         side.hand.push(card);
-        emit(b2, "draw", { side: s, uid: card.uid }, card.id === "quebragalho" ? `${side.name}: deck vazio, Quebra-Galho ${side.fatigue}/${FATIGUE_LIMIT}.` : "");
+        emit(b2, "draw", { side: s, uid: card.uid, de: card.id === "quebragalho" ? "gerada" : "baralho" }, card.id === "quebragalho" ? `${side.name}: deck vazio, Quebra-Galho ${side.fatigue}/${FATIGUE_LIMIT}.` : "");
       } else {
         if (!def(card).token) side.discard.push(card);
         emit(b2, "burn", { side: s, id: card.id }, s === "player" ? `Mão cheia: ${def(card).name} foi para o descarte.` : `${side.name}: mão cheia, uma carta foi para o descarte.`);
@@ -3369,8 +3383,9 @@
     removeEquip(b2, c);
     onBoard.board = onBoard.board.filter((x) => x !== c);
     syncHorda(b2);
-    if (!isToken(c)) (side.hand.length < HAND_LIMIT ? side.hand : side.discard).push({ uid: c.uid, id: c.id, ...c.cap && { cap: true } });
-    emit(b2, "bounce", { uid }, `${def(c).name} saiu de campo.`);
+    const para = isToken(c) ? "some" : side.hand.length < HAND_LIMIT ? "mao" : "descarte";
+    if (para !== "some") (para === "mao" ? side.hand : side.discard).push({ uid: c.uid, id: c.id, ...c.cap && { cap: true } });
+    emit(b2, "bounce", { uid, para, side: side.id }, `${def(c).name} saiu de campo.`);
   }
   function stress(b2, s, n) {
     const side = b2.sides[s], max = side.passives.map((id) => PASSIVES[id].stressMax).find(Boolean);
@@ -3387,8 +3402,9 @@
     emit(b2, "boom", {});
     damageMany(b2, b2.sides[other(s)].board.map((c) => c.uid), 2);
   }
-  function intoDeck(b2, s, cards) {
+  function intoDeck(b2, s, cards, de, fonte) {
     b2.sides[s].deck = shuffle(b2, [...b2.sides[s].deck, ...cards]);
+    if (de && cards.length) emit(b2, "shuffle", { side: s, n: cards.length, de, fonte, ...s === "player" && { ids: cards.map((c) => c.id) } });
   }
   function transform(b2, uid, id) {
     const c = find(b2, uid);
@@ -3404,7 +3420,7 @@
   function castRandom(b2, s, lista = FEITICOS) {
     if (b2.winner) return;
     const foes = b2.sides[other(s)].board.filter((c) => c.hp > 0).map((c) => c.uid), mine = b2.sides[s].board.filter((c) => c.hp > 0).map((c) => c.uid);
-    const alvos = { inimigo: ["hero:" + other(s), ...foes], criatura: foes, inimiga: foes, aliada: mine, ...Object.fromEntries(["captura2", "captura4", "envenenada"].map((t) => [t, validTargets(b2, s, t)])) };
+    const alvos = { inimigo: ["hero:" + other(s), ...foes], criatura: foes, inimiga: foes, aliada: mine, aliado: ["hero:" + s, ...mine], ...Object.fromEntries(["captura2", "captura4", "envenenada"].map((t) => [t, validTargets(b2, s, t)])) };
     const pode = lista.filter((id2) => {
       const d = CARDS[id2];
       return (d.target || []).every((t) => alvos[t].length) && !(d.needsSpace && !openSlots(b2, s).length) && !(d.needsSmoke && !b2.sides[s].smoke) && !(d.needsDead && !b2.sides[s].lastDead) && !(d.needsFoeCreature && !foes.length) && !(d.needsFoeHand && !b2.sides[other(s)].hand.length) && !(d.needsDeck && !b2.sides[s].deck.some((c) => c.id === d.needsDeck)) && !(d.needsScripts && !b2.sides[s].scripts) && !(d.needsFallen && !b2.sides[s].fallenIds.length) && !(d.needsCaught && !b2.sides[s].caught);
@@ -3452,11 +3468,11 @@
       return d.type === "criatura" && !d.token && !d.tribute && (deck.includes(id) || archetypes[d.arch] || d.inicial === cls2) && !trancada(b2, cls2, d, id);
     });
   };
-  function give(b2, s, id, cap = false, menos = 0) {
+  function give(b2, s, id, cap = false, menos = 0, de = cap ? "captura" : "gerada", fonte = null) {
     const side = b2.sides[s], uid = b2.nextUid++;
     if (side.hand.length >= HAND_LIMIT) return;
     side.hand.push({ uid, id, ...cap && { cap }, ...menos && { menos } });
-    emit(b2, "draw", { side: s, uid }, s === "player" ? `${def({ id }).name} entrou na sua mão.` : "");
+    emit(b2, "draw", { side: s, uid, de, fonte }, s === "player" ? `${def({ id }).name} entrou na sua mão.` : "");
   }
   function guard(b2, s) {
     const side = b2.sides[s];
@@ -3487,15 +3503,17 @@
     c.mute = true;
     emit(b2, "mute", { target: uid }, `${def(c).name} foi calada.`);
   }
-  function removeEquip(b2, c) {
-    if (!c.equip) return;
-    const d = def(c.equip);
-    if (!c.equip.extra) b2.sides[c.equip.by].discard.push({ uid: c.equip.uid, id: c.equip.id });
+  function dropEquip(b2, c, q) {
+    const d = def(q);
+    if (!q.extra) b2.sides[q.by].discard.push({ uid: q.uid, id: q.id });
     if (d.hp) {
       c.maxHp = Math.max(1, c.maxHp - d.hp);
       c.hp = Math.min(c.hp, c.maxHp);
     }
-    c.equip = null;
+    c.equips = c.equips.filter((x) => x !== q);
+  }
+  function removeEquip(b2, c) {
+    for (const q of [...c.equips]) dropEquip(b2, c, q);
   }
   function clearField(b2, s) {
     const side = b2.sides[s];
@@ -3552,12 +3570,12 @@
       schedule: (id, turns) => {
         b2.sides[s].agenda.push({ id, turns });
       },
-      shuffleIn: (id, n) => intoDeck(b2, s, Array.from({ length: n }, () => ({ uid: b2.nextUid++, id }))),
+      shuffleIn: (id, n) => intoDeck(b2, s, Array.from({ length: n }, () => ({ uid: b2.nextUid++, id })), "gerada", extra.self),
       foeHandToDeck: () => {
         const side = b2.sides[foe], c = side.hand.length && pick(b2, side.hand);
         if (!c) return;
         side.hand = side.hand.filter((x) => x !== c);
-        intoDeck(b2, foe, [c]);
+        intoDeck(b2, foe, [c], "mao");
         emit(b2, "banner", { text2: `${def(c).name} voltou para o baralho!`, side: s });
       },
       // criatura volta para o baralho do dono; ficha some
@@ -3568,7 +3586,7 @@
         b2.sides[c.owner].board = b2.sides[c.owner].board.filter((x) => x !== c);
         syncHorda(b2);
         if (!isToken(c)) intoDeck(b2, dono2, [{ uid: c.uid, id: c.id }]);
-        emit(b2, "bounce", { uid: t }, `${def(c).name} voltou para o baralho.`);
+        emit(b2, "bounce", { uid: t, para: isToken(c) ? "some" : "baralho", side: dono2 }, `${def(c).name} voltou para o baralho.`);
       },
       // Pata de Metal: 1 de dano na criatura com mais vida, ou no herói. Os reforços valem só para o próximo golpe.
       paw: () => {
@@ -3588,7 +3606,7 @@
       },
       copyFromDeck: () => {
         const d = b2.sides[s].deck;
-        if (d.length) give(b2, s, pick(b2, d).id);
+        if (d.length) give(b2, s, pick(b2, d).id, false, 0, "copia", extra.self);
       },
       // o equipamento de quem morreu espera em uma criatura da mão, que entra com ele (ver playCard)
       passEquip: () => {
@@ -3627,7 +3645,7 @@
           if (i < 0) return;
           const [card] = side.deck.splice(i, 1);
           side.hand.push(card);
-          emit(b2, "draw", { side: s, uid: card.uid }, `${def(card).name} veio do baralho.`);
+          emit(b2, "draw", { side: s, uid: card.uid, de: "baralho" }, `${def(card).name} veio do baralho.`);
         }
       },
       // o mesmo, com a primeira carta do baralho desse tipo
@@ -3646,7 +3664,7 @@
         if (i < 0 || side.hand.length >= HAND_LIMIT) return;
         const [card] = side.discard.splice(i, 1);
         side.hand.push(card);
-        emit(b2, "draw", { side: s, uid: card.uid }, `${def(card).name} voltou para a mão.`);
+        emit(b2, "draw", { side: s, uid: card.uid, de: "descarte" }, `${def(card).name} voltou para a mão.`);
       },
       equipWeapon: (id, up = {}) => {
         equipWeapon(b2, s, id);
@@ -3668,7 +3686,7 @@
       foeHand: () => b2.sides[foe].hand.length,
       stealCopy: () => {
         const h = b2.sides[foe].hand;
-        if (h.length) give(b2, s, pick(b2, h).id);
+        if (h.length) give(b2, s, pick(b2, h).id, false, 0, "copia", extra.self);
       },
       // copia uma carta da mão do outro lado
       capture: (t) => capture(b2, s, t),
@@ -3692,13 +3710,13 @@
       // o equipamento de quem morreu volta para o baralho, em posição aleatória
       equipToDeck: () => {
         const side = b2.sides[s], i = side.discard.findIndex((c) => c.uid === extra.equip?.uid);
-        if (i >= 0) intoDeck(b2, s, side.discard.splice(i, 1));
+        if (i >= 0) intoDeck(b2, s, side.discard.splice(i, 1), "descarte");
       },
       // embaralha no baralho até n magias do descarte, as últimas primeiro. skip: a magia que está sendo jogada
       recycleSpells: (n) => {
         const side = b2.sides[s], l2 = side.discard.filter((c) => def(c).type === "magia").slice(-n);
         side.discard = side.discard.filter((c) => !l2.includes(c));
-        intoDeck(b2, s, l2);
+        intoDeck(b2, s, l2, "descarte");
       },
       chance: () => rand(b2) < 0.5,
       ativa: (id) => ativa(b2, s, id),
@@ -3721,7 +3739,7 @@
         if (!c || side.hand.length >= HAND_LIMIT) return;
         side.discard = side.discard.filter((x) => x !== c);
         side.hand.push(c);
-        emit(b2, "draw", { side: s, uid: c.uid }, `${def(c).name} voltou para a mão.`);
+        emit(b2, "draw", { side: s, uid: c.uid, de: "descarte" }, `${def(c).name} voltou para a mão.`);
       },
       petrify: (t) => petrify(b2, t),
       sleep: (t) => petrify(b2, t, "sono"),
@@ -3744,10 +3762,10 @@
       show: (type, data) => emit(b2, type, data),
       // só animação, sem efeito nas regras
       // magia aleatória das classes: na mão (com desconto) ou lançada na hora, até um custo
-      giveSpell: (classes2, menos = 0) => give(b2, s, pick(b2, magiasDe(b2, pick(b2, classes2))), false, menos),
+      giveSpell: (classes2, menos = 0) => give(b2, s, pick(b2, magiasDe(b2, pick(b2, classes2))), false, menos, "gerada", extra.self),
       castClass: (classes2, max = 99) => castRandom(b2, s, classes2.flatMap((c) => magiasDe(b2, c)).filter((id) => !CARDS[id].sorteia && CARDS[id].cost <= max)),
       summonClass: (cls2, max = 99) => summon(b2, s, pick(b2, criaturasDe(b2, cls2).filter((id) => CARDS[id].cost <= max)), { near: extra.near }),
-      giveRandomSpell: () => give(b2, s, pick(b2, magiasDe(b2, b2.cls))),
+      giveRandomSpell: () => give(b2, s, pick(b2, magiasDe(b2, b2.cls)), false, 0, "gerada", extra.self),
       // true só na primeira vez em cada turno para esta criatura
       once: () => {
         const c = find(b2, g2.self);
@@ -3760,16 +3778,16 @@
         if (i < 0 || side.hand.length >= HAND_LIMIT) return;
         side.hand.push(...side.discard.splice(i, 1));
         if (side.lastDead === g2.self) side.lastDead = null;
-        emit(b2, "draw", { side: s, uid: g2.self }, `${def(side.hand.at(-1)).name} voltou para a mão.`);
+        emit(b2, "draw", { side: s, uid: g2.self, de: "descarte" }, `${def(side.hand.at(-1)).name} voltou para a mão.`);
       },
       // o mesmo, mas só no fim do turno em que ela morreu
       recallLater: () => {
         b2.sides[s].returning.push(g2.self);
       },
-      heal: (n) => heal(b2, s, n),
+      heal: (n, t) => typeof t === "number" ? healCreature(b2, t, n) : heal(b2, s, n),
       draw: (n) => draw(b2, s, n),
       summon: (id) => summon(b2, s, id, { near: extra.near }),
-      give: (id) => give(b2, s, id),
+      give: (id) => give(b2, s, id, false, 0, "gerada", extra.self),
       buff: (t, a, h) => buff(b2, t, a, h),
       invert: (t) => invert(b2, t),
       mute: (t) => mute(b2, t),
@@ -3811,7 +3829,13 @@
   }
 
   // src/engine/battle/state.js
+  var exige = (tabela, tipo, id, onde) => {
+    if (!Object.hasOwn(tabela, id)) throw new Error(`${tipo} "${id}" não existe (${onde}).`);
+    return tabela[id];
+  };
   function makeSide(b2, id, name, baseHp, ids2, passives) {
+    for (const p2 of passives) exige(PASSIVES, "Passiva", p2, `passivas de ${name}`);
+    for (const i of ids2) exige(CARDS, "Carta", i, `baralho de ${name}`);
     const sum = (key) => passives.reduce((n, p2) => n + (PASSIVES[p2][key] || 0), 0);
     const hp = baseHp + sum("extraHp");
     const deck = shuffle(b2, ids2.map((i) => ({ uid: b2.nextUid++, id: i })));
@@ -3879,6 +3903,8 @@
   }
   var vidaDoChefe = (id, caracteristicas = []) => ENEMIES[id].hp + (caracteristicas.includes("vida") ? 3 : 0) + (caracteristicas.includes("final") && ENEMIES[id].round === LAST_ROUND ? 10 : 0);
   function createBattle({ deck, enemyId, passives = [], cls: cls2 = "cacador", seed = 1, bonusHp = 0, novas = false, descobertas: descobertas2 = [], poder: poder2 = null, caracteristicas = [], record = false }) {
+    exige(ENEMIES, "Inimigo", enemyId, "criação da luta");
+    exige(CLASSES, "Classe", cls2, "criação da luta");
     const b2 = { rng: seed | 0, nextUid: 1, entered: 0, phase: "mulligan", active: "player", winner: null, endReason: "", enemyId, cls: cls2, novas, descobertas: descobertas2, poder: poder2, escolha: null, regras: caracteristicas, record, events: [], sides: {} };
     const e2 = ENEMIES[enemyId], regra = (k) => caracteristicas.includes(k);
     const enemyDeck = Object.entries(e2.deck).flatMap(([id, n]) => Array(n).fill(id));
@@ -3896,7 +3922,7 @@
   }
   function newCreature(card, owner) {
     const d = CARDS[card.id];
-    return { uid: card.uid, id: card.id, owner, slot: null, atk: d.atk, hp: d.hp, maxHp: d.hp, tempAtk: 0, kw: [], tempKw: [], equip: null, sick: true, attacks: 1 };
+    return { uid: card.uid, id: card.id, owner, slot: null, atk: d.atk, hp: d.hp, maxHp: d.hp, tempAtk: 0, kw: [], tempKw: [], equips: [], sick: true, attacks: 1 };
   }
   function mulligan(b2, uids2) {
     if (b2.phase !== "mulligan") throw new Error("A troca inicial já aconteceu.");
@@ -3906,6 +3932,7 @@
     p2.hand.push(...p2.deck.splice(0, out.length));
     p2.deck = shuffle(b2, [...p2.deck, ...out]);
     b2.phase = "main";
+    emit(b2, "deal");
     for (const s of ["player", "enemy"]) for (const id of b2.sides[s].passives) PASSIVES[id].onBattleStart?.(ctx(b2, s));
     if (b2.regras?.includes("plantao") && ENEMIES[b2.enemyId].round >= 6) dePlantao(b2);
     startTurn(b2, "player");
@@ -3996,7 +4023,7 @@
         const u = [...foes].sort((x, y) => (y.order || 0) - (x.order || 0))[0];
         if (mata(u) && value(b2, u) >= 4 || value(b2, u) >= 8) return { t: "play", uid: card.uid };
       } else if (d.ai === "remover") t = foes.find((c) => c.hp <= d.dmg && value(b2, c) >= 4) || !d.cost && foes.find((c) => c.hp <= d.dmg) || foes.find((c) => value(b2, c) >= 7);
-      if (d.ai === "maldicao") t = foes.filter((c) => !c.equip || (def(c.equip).atk || 0) > 0).sort((x, y) => getAtk(b2, y) - getAtk(b2, x)).find((c) => getAtk(b2, c) >= (d.setAtk !== void 0 ? 3 : 2));
+      if (d.ai === "maldicao") t = foes.filter((c) => !c.equips.some((q) => q.id === card.id || def(q).setAtk !== void 0)).sort((x, y) => getAtk(b2, y) - getAtk(b2, x)).find((c) => getAtk(b2, c) >= (d.setAtk !== void 0 ? 3 : 2));
       if (t) return { t: "play", uid: card.uid, targets: [t.uid] };
     }
     return null;
@@ -4026,7 +4053,7 @@
     clones_oferta: (x) => x.se(x.side.board.length <= 1),
     revoada: (x) => x.se(x.side.board.length <= 1),
     popup: (x) => x.se(x.side.board.length <= 1),
-    pocao: (x) => x.se(x.side.maxHp - x.side.hp >= 5),
+    pocao: (x) => x.side.maxHp - x.side.hp >= 5 ? [x.eu] : x.um(x.ferida(3)),
     fogueira: (x) => x.se(!x.side.field && x.side.maxHp - x.side.hp >= 4),
     modo_deus: (x) => x.se(x.side.hp <= 10),
     ram: (x) => x.se(x.compra),
@@ -4102,12 +4129,15 @@
       side,
       foes,
       hero: "hero:" + other(s),
+      eu: "hero:" + s,
       compra: side.deck.length > 6 && side.hand.length <= 5,
       um: (t) => t === void 0 ? null : [t],
       se: (ok) => ok ? [] : null,
       soma: (l2) => l2.reduce((n, c) => n + value(b2, c), 0),
       fracos: (n) => foes.find((c) => c.hp <= n)?.uid,
       mata: (n) => foes.find((c) => c.hp <= n && !c.block)?.uid,
+      ferida: (n) => side.board.filter((c) => !c.home && c.maxHp - c.hp >= n).sort((p2, q) => value(b2, q) - value(b2, p2))[0]?.uid,
+      // aliada que perdeu pelo menos n de vida
       fraca: () => side.board.filter((c) => c.home || value(b2, c) <= FRACA).sort((p2, q) => keep(b2, p2) - keep(b2, q))[0]?.uid,
       pronto: side.board.filter((c) => canAttack(b2, c)).sort((p2, q) => q.hp - p2.hp)[0]?.uid
     };
@@ -4155,8 +4185,9 @@
     const rushed = creatureAction(b2, s, rush);
     if (rushed) return rushed;
     if (by("grito") && ready.length) return { t: "play", uid: by("grito").uid };
-    const holder = side.board.filter((c) => !c.home).filter((c) => !c.equip || (def(c.equip).atk || 0) < 0).sort((x, y) => (getAtk(b2, y) > 0) - (getAtk(b2, x) > 0) || y.hp - x.hp)[0];
     const veste = by("equipar") || playable.find((c) => def(c).type === "equipamento" && !def(c).ai && def(c).target[0] === "aliada");
+    const cabe = (c) => (def(c).onEquipped ? 4 : 0) + (getAtk(b2, c) > 0 ? 6 : 0) + c.hp - 2 * c.equips.length - (veste && def(veste).onAttach && c.block ? 5 : 0) - (veste && def(veste).atk && c.equips.some((q) => def(q).setAtk !== void 0) ? 8 : 0);
+    const holder = side.board.filter((c) => !c.home && c.hp > 0).sort((x, y) => cabe(y) - cabe(x))[0];
     if (veste && holder) return { t: "play", uid: veste.uid, targets: [holder.uid] };
     const hit = heroStrike(b2, s) || bestAttack(b2, s);
     if (hit) return hit;
@@ -4164,8 +4195,8 @@
     const extra = by("invocar") || !side.field && by("campo");
     if (extra && (!creature || def(extra).ai === "invocar" && side.board.length <= SLOTS - 2 && def(extra).cost >= def(side.hand.find((c) => c.uid === creature.uid)).cost)) return { t: "play", uid: extra.uid };
     const custo = (c) => c ? getCost(b2, s, side.hand.find((x) => x.uid === c.uid)) : 0;
-    const compra3 = by("comprar");
-    if (compra3 && side.hand.length <= 5 && side.deck.length > 6 && (!creature || side.board.length >= 2 || side.mana >= custo(creature) + custo(compra3))) return { t: "play", uid: compra3.uid };
+    const compra2 = by("comprar");
+    if (compra2 && side.hand.length <= 5 && side.deck.length > 6 && (!creature || side.board.length >= 2 || side.mana >= custo(creature) + custo(compra2))) return { t: "play", uid: compra2.uid };
     const solta4 = by("sempre");
     if (solta4 && (!creature || side.board.length >= 2 || side.mana >= custo(creature) + custo(solta4))) return { t: "play", uid: solta4.uid };
     if (creature) return creature;
@@ -4183,7 +4214,7 @@
     if (left > 0) return { kind: "tribute", valid: p2.board.map((c) => c.uid).filter((u) => !sel2.tributes.includes(u)), hint: `Escolha ${left} criatura${left > 1 ? "s" : ""} sua${left > 1 ? "s" : ""} para sacrificar.` };
     const spec = (d.target || [])[sel2.targets.length];
     const valid = spec ? validTargets(b2, "player", spec, d) : [];
-    if (spec && (valid.length || d.type !== "criatura")) return { kind: "target", valid, hint: LIMITE[spec] ? `Escolha quem capturar: até ${LIMITE[spec]} de vida.` : spec === "envenenada" ? "Escolha uma criatura com Veneno." : spec === "aliada" ? "Escolha uma criatura sua." : spec === "inimigo" ? "Escolha um inimigo." : spec === "inimiga" ? "Escolha uma criatura inimiga." : "Escolha uma criatura." };
+    if (spec && (valid.length || d.type !== "criatura")) return { kind: "target", valid, hint: LIMITE[spec] ? `Escolha quem capturar: até ${LIMITE[spec]} de vida.` : spec === "envenenada" ? "Escolha uma criatura com Veneno." : spec === "aliada" ? "Escolha uma criatura sua." : spec === "aliado" ? "Escolha uma criatura sua ou o seu herói." : spec === "inimigo" ? "Escolha um inimigo." : spec === "inimiga" ? "Escolha uma criatura inimiga." : "Escolha uma criatura." };
     if (d.type === "criatura" && sel2.slot === void 0) return { kind: "slot", valid: openSlots(b2, "player", sel2.tributes), hint: "Escolha a coluna." };
     return { kind: "confirm", valid: [], hint: "Solte a carta para usar." };
   }
@@ -4443,6 +4474,25 @@
     run2.folha ??= {};
     run2.nivel ??= 0;
     if (run2.stage === "loja" && !run2.offer?.options) run2.offer = makeShop(run2);
+    return run2;
+  }
+  function consertaRun(run2) {
+    if (!CLASSES[run2.cls] || !Array.isArray(run2.deck) || !Array.isArray(run2.enemies) || !Array.isArray(run2.passives) || !(run2.round >= 1 && run2.round <= LAST_ROUND) || !Number.isFinite(run2.rng) || !Number.isFinite(run2.seed)) return null;
+    run2.stats ??= [];
+    run2.deck = run2.deck.filter((id) => CARDS[id]);
+    run2.passives = run2.passives.filter((id) => PASSIVES[id]);
+    if (run2.descobertas) run2.descobertas = run2.descobertas.filter((id) => CARDS[id]);
+    for (let i = 0; run2.deck.length < MIN_DECK; i++) run2.deck.push(CLASSES[run2.cls].deck[i % CLASSES[run2.cls].deck.length]);
+    for (const r2 in run2.quadro || {}) if (run2.quadro[r2].some((id) => !ENEMIES[id])) {
+      delete run2.quadro[r2];
+      if (run2.stage === "quadro" && +r2 === run2.round) run2.stage = "missao";
+    }
+    drawEnemies(run2);
+    const o4 = run2.offer, some = (l2) => !Array.isArray(l2) || l2.some((id) => !CARDS[id]);
+    if (run2.stage === "pacote" && (!Array.isArray(o4) || o4.some((p2) => some(p2?.cards)))) run2.offer = makePacks(run2, PACK_SIZE);
+    if (run2.stage === "passiva" && (!Array.isArray(o4) || o4.some((id) => !PASSIVES[id]))) run2.offer = (BOSS_ROUNDS.includes(run2.round) ? makeBossPassives : makePassives)(run2);
+    if (run2.stage === "especial" && some(o4)) run2.offer = makeSpecials(run2);
+    if (run2.stage === "loja" && (o4.options.some((id) => !SHOP[id]) || Object.values(o4.show || {}).flat().some((id) => typeof id === "string" && !CARDS[id] && !PASSIVES[id]))) run2.offer = makeShop(run2);
     return run2;
   }
   var enemyOf = (run2) => run2.enemies[run2.round - 1];
@@ -7653,6 +7703,26 @@
   var drawn = () => Object.keys(ART);
 
   // src/ui/lib/storage.js
+  var COPIA = ".copia";
+  function le(chave, serve = () => true) {
+    let t = null;
+    try {
+      t = localStorage.getItem(chave);
+    } catch {
+      return null;
+    }
+    if (t === null) return null;
+    try {
+      const x = JSON.parse(t);
+      if (x && typeof x === "object" && serve(x)) return x;
+    } catch {
+    }
+    try {
+      localStorage.setItem(chave + COPIA, t);
+    } catch {
+    }
+    return null;
+  }
   var KEY = "guild-for-hire.run";
   var DIA = "guild-for-hire.dia";
   function saveRun(run2) {
@@ -7662,12 +7732,18 @@
     }
   }
   function loadRun(dia = false) {
-    try {
-      const run2 = JSON.parse(localStorage.getItem(dia ? DIA : KEY));
-      return run2?.v === 1 && !["derrota", "vitoria"].includes(run2.stage) ? drawEnemies(run2) : null;
-    } catch {
-      return null;
-    }
+    let pronta = null;
+    le(dia ? DIA : KEY, (run2) => {
+      if (run2.v !== 1) return false;
+      if (["derrota", "vitoria"].includes(run2.stage)) return true;
+      try {
+        pronta = consertaRun(run2);
+      } catch {
+        pronta = null;
+      }
+      return !!pronta;
+    });
+    return pronta;
   }
   var LUTA = "guild-for-hire.luta";
   var lugar = (run2) => run2.dia ? LUTA + ".dia" : LUTA;
@@ -7689,7 +7765,11 @@
     try {
       const s = JSON.parse(localStorage.getItem(lugar(run2)));
       if (run2.stage !== "missao" || s?.v !== 1 || s.chave !== chaveDe(run2) || s.luta.phase === "mulligan") return null;
-      for (const x of Object.values(s.luta.sides)) if ([...x.hand, ...x.deck, ...x.discard, ...x.board, ...s.luta.escolha?.cartas || [], ...x.board.map((c) => c.equip), x.weapon, x.field].some((c) => c && !CARDS[c.id]) || x.passives.some((id) => !PASSIVES[id])) return null;
+      for (const x of Object.values(s.luta.sides)) for (const c of x.board) {
+        c.equips ??= c.equip ? [c.equip] : [];
+        delete c.equip;
+      }
+      for (const x of Object.values(s.luta.sides)) if ([...x.hand, ...x.deck, ...x.discard, ...x.board, ...s.luta.escolha?.cartas || [], ...x.board.flatMap((c) => c.equips), x.weapon, x.field].some((c) => c && !CARDS[c.id]) || x.passives.some((id) => !PASSIVES[id])) return null;
       for (const x of Object.values(s.luta.sides)) x.ativou ??= {};
       return { luta: { poder: null, escolha: null, regras: [], ...s.luta, events: [] }, conta: s.conta };
     } catch {
@@ -7734,14 +7814,7 @@
     }
   }
   var FICHA = "guild-for-hire.conquistas";
-  function carregaFicha() {
-    try {
-      const f = JSON.parse(localStorage.getItem(FICHA));
-      return f?.v === 1 ? f : null;
-    } catch {
-      return null;
-    }
-  }
+  var carregaFicha = () => le(FICHA, (f) => f.v === 1);
   function salvaFicha(f) {
     try {
       localStorage.setItem(FICHA, JSON.stringify(f));
@@ -8747,6 +8820,12 @@ ${moeda(796, 922)}${moeda(768, 934)}${moeda(806, 942)}</g>`);
 
   // src/engine/conquistas.js
   var fichaNova = () => ({ v: 1, feitas: {}, cartas: [], venceu: {}, runs: {}, rodada: 0, uso: {}, soma: {}, rec: {}, achados: {}, estilos: {}, nivel: {}, perfil: {}, chefes: {}, historico: [], dias: {} });
+  var forma = (x) => Array.isArray(x) ? "lista" : x === null ? "nada" : typeof x;
+  function juntaFicha(salva2) {
+    const f = fichaNova();
+    for (const k in salva2 || {}) if (!(k in f) || forma(salva2[k]) === forma(f[k])) f[k] = salva2[k];
+    return f;
+  }
   var contaNova = () => ({ meuTurno: false, agiu: false, dano: 0, maxDano: 0, dele: 0, maxDele: 0, minhas: 0, maxMinhas: 0, cartas: 0, maxCartas: 0, parado: 0, maxParado: 0, criaturas: 0, fenix: 0, capturadas: 0, toques: 0, maxGolpe: 0, perdeu: false, sufoco: false, mesaCheia: false, barril: false, ratazana: false, bis: false, telaAzul: false, poder: false, origem: null, alvo: null, golpe: null, fonte: null, acao: 0, magias: 0, cura: 0, invocou: 0, efeitos: 0, protecao: 0, ativou: {}, folha: {} });
   function olha(l2, ev, ficha2) {
     const { player: p2, enemy: e2 } = ev.snap.sides, meu = ev.side === "player";
@@ -9036,7 +9115,7 @@ ${moeda(796, 922)}${moeda(768, 934)}${moeda(806, 942)}</g>`);
   }
 
   // src/ui/conquistas.js
-  var ficha = Object.assign(fichaNova(), carregaFicha());
+  var ficha = juntaFicha(carregaFicha());
   var ids = Object.keys(CONQUISTAS);
   var $ = (s) => document.querySelector(s);
   if (!ficha.migrada) {
@@ -9441,19 +9520,20 @@ ${runs ? "" : "<p>Sua ficha está em branco. Termine uma run e ela começa a con
       if (c.mute) e2.classList.add("calada");
       n[0].className = "num" + cor(a, d.atk);
       n[1].className = "num" + (c.hp < c.maxHp ? " ferida" : cor(c.maxHp, d.hp));
-      const ex = [.../* @__PURE__ */ new Set([...c.kw, ...c.tempKw])].filter((x) => !d.kw?.includes(x)), q = c.equip && CARDS[c.equip.id];
-      e2.querySelector(".texto").insertAdjacentHTML("afterbegin", (c.mute ? '<span class="cal"><b>Calada:</b> perdeu os efeitos.</span>' : "") + (ex.length ? `<span><b>+ ${ex.join(". ")}.</b></span>` : "") + (q ? `<span class="eqt"><b>${q.name}.</b> ${texto(q)}</span>` : ""));
-      if (q) e2.querySelector(".texto em")?.remove();
+      const ex = [.../* @__PURE__ */ new Set([...c.kw, ...c.tempKw])].filter((x) => !d.kw?.includes(x)), qs = c.equips.map((q) => CARDS[q.id]);
+      e2.querySelector(".texto").insertAdjacentHTML("afterbegin", (c.mute ? '<span class="cal"><b>Calada:</b> perdeu os efeitos.</span>' : "") + (ex.length ? `<span><b>+ ${ex.join(". ")}.</b></span>` : "") + (qs.length > 2 ? `<span class="eqt"><b>${qs.length} equipamentos:</b> ${qs.map((q) => q.name).join(", ")}.</span>` : qs.map((q) => `<span class="eqt"><b>${q.name}.</b> ${texto(q)}</span>`).join("")));
+      if (qs.length > 1) e2.querySelector(".texto").classList.add("mini");
+      if (qs.length) e2.querySelector(".texto em")?.remove();
     }
     F2.append(e2);
     F2.style.opacity = 1;
     an(e2, [{ transform: "scale(1.04) translateX(-24px) rotate(-2deg)" }, { transform: "scale(1.14)" }], { duration: 150, easing: SAI });
   }
   var cor = (v2, base2) => v2 > base2 ? " mais" : v2 < base2 ? " menosn" : "";
-  function insp(id) {
+  function insp(id, c) {
     if (sel) cancela();
     const d = CARDS[id], B = $2("#insp"), t = texto(d), ks = Object.keys(KEYWORDS).filter((k) => t.includes(k) || k === "Capture" && /captur/i.test(t));
-    B.innerHTML = `<div class="cx"><div class="mold"></div><dl>${ks.map((k) => `<dt>${k}</dt><dd>${KEYWORDS[k]}</dd>`).join("") || `<dt>${nomeTipo(d)}</dt><dd>${{ criatura: "Ocupa uma das suas três colunas.", magia: "Faz efeito e vai para o descarte.", equipamento: "Fica preso a uma criatura. Cada uma leva só um.", campo: "Fica ativa pelo tempo escrito. Só uma de cada vez.", arma: "Seu herói ataca uma vez por turno e gasta 1 de durabilidade." }[d.type]}</dd>`}</dl></div>`;
+    B.innerHTML = `<div class="cx"><div class="mold"></div><dl>${(c?.equips || []).map((q) => `<dt class="${q.by !== (c.home || c.owner) ? "mald" : "eq"}">${CARDS[q.id].name}</dt><dd>${texto(CARDS[q.id])}</dd>`).join("")}${ks.map((k) => `<dt>${k}</dt><dd>${KEYWORDS[k]}</dd>`).join("") || `<dt>${nomeTipo(d)}</dt><dd>${{ criatura: "Ocupa uma das suas três colunas.", magia: "Faz efeito e vai para o descarte.", equipamento: "Fica preso a uma criatura. Cada uma pode levar vários, e todos somam.", campo: "Fica ativa pelo tempo escrito. Só uma de cada vez.", arma: "Seu herói ataca uma vez por turno e gasta 1 de durabilidade." }[d.type]}</dd>`}</dl></div>`;
     B.querySelector(".mold").append(mk(id));
     B.className = $2("#cartas").className && $2("#cartas .livro") ? "on livrao" : "on";
     an(B.querySelector(".mold"), [{ transform: "scale(.7) rotate(-6deg)" }, { transform: "none" }], { duration: 260, easing: QUICA });
@@ -9491,8 +9571,8 @@ ${runs ? "" : "<p>Sua ficha está em branco. Termine uma run e ela começa a con
     const e2 = document.createElement("div"), id = c.id, l2 = c.owner;
     e2.className = `uni ${l2 === "player" ? "aliada" : "rival"} ${NOVAS[id] ? "nova-" + id : "recorte"}`;
     e2.style.cssText = `left:${XS[l2][c.slot]}px;top:${YS[l2]}px;--d:-${c.uid * 0.7 % 2.6}s`;
-    e2.innerHTML = `<div class="sombra"></div><div class="fig">${NOVAS[id] ? `<img src="${NOVAS[id]}" alt="" draggable="false">` : `<div class="pau"></div>${img(id)}`}</div><button class="alvo" aria-label="${CARDS[id].name}"></button><div class="et at">${us("losango")}<div class="num"></div></div><div class="et vi">${us("cera")}<div class="num"></div></div><div class="espera">${us("ampulheta")}</div><div class="selo" hidden></div><div class="ven" hidden><svg viewBox="0 0 60 70"><path class="o" style="stroke-width:5" fill="#7bd15a" d="M30 5C42 24 54 32 54 46a24 21 0 0 1-48 0C6 32 18 24 30 5z"/><path fill="#c9f7a8" d="M16 42c1-6 5-9 8-13 2 3-2 8-3 14-1 3-5 2-5-1z"/></svg><div class="num"></div></div>${CARDS[id].offer ? '<button class="ofer">Oferenda</button>' : ""}`;
-    const o4 = { el: e2, uid: c.uid, id, l: l2, slot: c.slot, eq: null }, B = e2.querySelector(".alvo"), v2 = () => find(V, c.uid);
+    e2.innerHTML = `<div class="sombra"></div><div class="fig">${NOVAS[id] ? `<img src="${NOVAS[id]}" alt="" draggable="false">` : `<div class="pau"></div>${img(id)}`}</div><button class="alvo" aria-label="${CARDS[id].name}"></button><div class="et at">${us("losango")}<div class="num"></div></div><div class="et vi">${us("cera")}<div class="num"></div></div><div class="espera">${us("ampulheta")}</div><div class="selos"></div><div class="ven" hidden><svg viewBox="0 0 60 70"><path class="o" style="stroke-width:5" fill="#7bd15a" d="M30 5C42 24 54 32 54 46a24 21 0 0 1-48 0C6 32 18 24 30 5z"/><path fill="#c9f7a8" d="M16 42c1-6 5-9 8-13 2 3-2 8-3 14-1 3-5 2-5-1z"/></svg><div class="num"></div></div>${CARDS[id].offer ? '<button class="ofer">Oferenda</button>' : ""}`;
+    const o4 = { el: e2, uid: c.uid, id, l: l2, slot: c.slot, eq: "" }, B = e2.querySelector(".alvo"), v2 = () => find(V, c.uid);
     B.addEventListener("pointerdown", (ev) => {
       if (!ev.button && !sel && l2 === "player" && !busy) {
         ev.preventDefault();
@@ -9504,7 +9584,7 @@ ${runs ? "" : "<p>Sua ficha está em branco. Termine uma run e ela começa a con
     });
     B.addEventListener("contextmenu", (ev) => {
       ev.preventDefault();
-      insp(id);
+      insp(id, v2());
     });
     B.addEventListener("pointerenter", () => {
       if (!sel || sel.kind !== "card" || sel.fixo) foco(id, v2());
@@ -9555,14 +9635,13 @@ ${runs ? "" : "<p>Sua ficha está em branco. Termine uma run e ela começa a con
       const vn = o4.el.querySelector(".ven");
       vn.hidden = !c.poison;
       vn.querySelector(".num").textContent = c.poison || "";
-      const q = c.equip?.id || null;
+      const q = c.equips.map((x) => x.uid).join();
       if (q !== o4.eq) {
+        const S = o4.el.querySelector(".selos"), n2 = c.equips.length, ganhou = n2 > S.dataset.n, vis = n2 > 3 ? c.equips.slice(-2) : c.equips;
         o4.eq = q;
-        const S = o4.el.querySelector(".selo");
-        S.hidden = !q;
-        S.className = "selo" + (q && c.equip.by !== (c.home || c.owner) ? " mald" : "");
-        S.innerHTML = q ? quadro2(q) : "";
-        if (q) an(S, [{ transform: "scale(2.2) rotate(-40deg)" }, { transform: "none" }], { duration: 320, easing: QUICA });
+        S.dataset.n = n2;
+        S.innerHTML = vis.map((x) => `<div class="selo ${x.by !== (c.home || c.owner) ? "mald" : ""}">${quadro2(x.id)}</div>`).join("") + (n2 > 3 ? `<div class="selo num resto">+${n2 - 2}</div>` : "");
+        if (ganhou) an(S.children[vis.length - 1], [{ transform: "scale(2.2) rotate(-40deg)" }, { transform: "none" }], { duration: 320, easing: QUICA });
       }
     }
     for (const k of [...U.keys()]) if (!vistos.has(k)) tiraU(k);
@@ -9713,6 +9792,7 @@ ${runs ? "" : "<p>Sua ficha está em branco. Termine uma run e ela começa a con
     $2("#poder").classList.toggle("livre", pw);
     tchan(pw);
     $2("#rival").classList.toggle("valida", alvos.has("hero:enemy"));
+    $2("#eu").classList.toggle("valida", alvos.has("hero:player"));
     document.querySelectorAll(".vaga").forEach((v2, i) => v2.classList.toggle("on", !!step && (step.kind === "slot" ? step.valid.includes(i) : step.kind === "confirm" && sel.kind === "card" && !!CARDS[M.get(sel.uid)?.id]?.needsSpace && openSlots(b, "player").includes(i))));
     const S = $2("#sineta");
     S.disabled = !on;
@@ -9789,7 +9869,7 @@ ${runs ? "" : "<p>Sua ficha está em branco. Termine uma run e ela começa a con
       }
       c.el.classList.toggle("hov", c === hov);
       if (!(c === s && sel.arr)) {
-        c.el.style.zIndex = z;
+        c.el.style.zIndex = c.voando ? 72 : z;
         c.el.style.transform = `translate(${x}px,${y}px) rotate(${r2}deg) scale(${sc})`;
       }
     });
@@ -9992,6 +10072,9 @@ ${runs ? "" : "<p>Sua ficha está em branco. Termine uma run e ela começa a con
   $2("#rival").addEventListener("click", (e2) => {
     if (e2.detail === 0 && sel) solta3({ alvo: "hero:enemy" });
   });
+  $2("#eu").addEventListener("click", (e2) => {
+    if (e2.detail === 0 && sel?.kind === "card") solta3({ alvo: "hero:player" });
+  });
   for (const q of ["#eu", "#arma"]) {
     $2(q).addEventListener("pointerdown", (e2) => {
       if (!e2.button && !sel && b?.sides.player.weapon) {
@@ -10178,7 +10261,9 @@ ${runs ? "" : "<p>Sua ficha está em branco. Termine uma run e ela começa a con
     f.style.cssText += ";left:-150px;top:-225px;z-index:74";
     f.classList.add("mostra");
     st.append(f);
-    await an(f, [{ transform: de }, { transform: para + " scale(1.12)", offset: 0.8 }, { transform: para + " scale(1.04)" }], { duration: 430, easing: "cubic-bezier(.3,0,.2,1)" });
+    const op = { duration: 430, easing: "cubic-bezier(.3,0,.2,1)" };
+    if (/rotateY/.test(de)) deCostas(f, COSTAS_DELE, [0, 0.4], op);
+    await an(f, [{ transform: de }, { transform: para + " scale(1.12)", offset: 0.8 }, { transform: para + " scale(1.04)" }], op);
     f.style.transform = para + " scale(1.04)";
     let S = null;
     if (magia2 && alvos.length) {
@@ -10294,7 +10379,7 @@ ${runs ? "" : "<p>Sua ficha está em branco. Termine uma run e ela começa a con
         const o4 = U.get(u);
         if (!o4) return;
         o4.el.classList.remove("pronta", "cansada", "valida", "escol");
-        o4.el.querySelectorAll(".et,.espera,.selo,.ofer").forEach((x) => {
+        o4.el.querySelectorAll(".et,.espera,.selos,.ofer").forEach((x) => {
           x.style.display = "none";
         });
         await an(o4.el.querySelector(".fig"), [{ transform: "none", filter: "saturate(1)" }, { transform: "scale(1.06)", filter: "saturate(0) brightness(1.7)", offset: 0.3 }, { transform: "translateY(10px) rotate(14deg) scale(.1)", filter: "saturate(0) brightness(1.7)" }], { duration: 500, easing: "cubic-bezier(.36,0,.66,-.2)" });
@@ -10307,7 +10392,7 @@ ${runs ? "" : "<p>Sua ficha está em branco. Termine uma run e ela começa a con
       if (ev.side === "player") {
         som("papel");
         const c = M.get(ev.uid);
-        if (c) await compra2(c);
+        if (c) await chega(c, ev);
         await esp(60);
       } else {
         an($2("#rival-mao").lastChild, [{ opacity: 0 }, { opacity: 1 }], { duration: 200 });
@@ -10328,7 +10413,9 @@ ${runs ? "" : "<p>Sua ficha está em branco. Termine uma run e ela começa a con
       if (b.enemyId === "troll" && ev.target === "hero:enemy") usaHab();
       desenha(ev.snap);
       salto(lugar2(ev.target), "+" + ev.n, "#a9f0c8");
-      await pulo($2(ev.target === "hero:enemy" ? "#rival .vida" : "#eu .vida"));
+      const o4 = U.get(ev.target);
+      if (o4) papeis(XS[o4.l][o4.slot], YS[o4.l] - 110, ["#a9f0c8", "#eafff2", "#ff8ab8"], 10);
+      await pulo(o4 ? o4.el.querySelector(".et.vi") : $2(ev.target === "hero:enemy" ? "#rival .vida" : "#eu .vida"));
       await esp(150);
     },
     async weapon(ev) {
@@ -10703,11 +10790,49 @@ ${runs ? "" : "<p>Sua ficha está em branco. Termine uma run e ela começa a con
       salto(lugar2("hero:" + ev.side), "Imune!", "#ffe6a3");
       await esp(200);
     },
+    // Sai de campo. Se for para a mão, a carta nasce onde a criatura estava; se for para o baralho, vai até a pilha.
     async bounce(ev) {
       som("papel");
-      const o4 = U.get(ev.uid);
-      if (o4) await an(o4.el.querySelector(".fig"), [{ transform: "none", opacity: 1 }, { transform: "translateY(-60px) rotate(8deg) scale(.9)", opacity: 1, offset: 0.45 }, { transform: "translateY(-260px) rotate(-14deg) scale(.2)", opacity: 0 }], { duration: 420, easing: SAI });
+      const o4 = U.get(ev.uid), p2 = lugar2(ev.uid), meu = ev.side === "player", F2 = o4?.el.querySelector(".fig"), P = ev.para === "baralho" ? PILHA[ev.side] : null;
+      if (F2) await an(F2, ev.para === "mao" && meu ? [{ transform: "none", opacity: 1 }, { transform: "translateY(-30px) scale(1.08)", opacity: 1, offset: 0.4 }, { transform: "translateY(-60px) scale(.5)", opacity: 0 }] : P ? [{ transform: "none", opacity: 1 }, { transform: "translateY(-50px) scale(.9)", opacity: 1, offset: 0.35 }, { transform: `translate(${P.x - p2.x}px,${P.y - p2.y - 100}px) rotate(20deg) scale(.15)`, opacity: 0.4 }] : [{ transform: "none", opacity: 1 }, { transform: "translateY(-60px) rotate(8deg) scale(.9)", opacity: 1, offset: 0.45 }, { transform: "translateY(-260px) rotate(-14deg) scale(.2)", opacity: 0 }], { duration: ev.para === "mao" && meu ? 260 : 420, easing: SAI });
       desenha(ev.snap);
+      const c = ev.para === "mao" && meu && M.get(ev.uid);
+      if (c) await chega(c, { de: "campo", p: p2 });
+      else if (P) await pulo($2(meu ? "#deck" : "#rivaldeck"));
+    },
+    // Cartas que entram no baralho: as suas aparecem e viram antes de entrar; as do inimigo vão viradas.
+    async shuffle(ev) {
+      const meu = ev.side === "player", P = PILHA[ev.side], A = ev.de === "descarte" ? meu ? { x: 1850, y: 980 } : { x: 1100, y: 60 } : ev.de === "mao" ? meu ? { x: 965, y: 900 } : { x: 700, y: 60 } : U.has(ev.fonte) ? lugar2(ev.fonte) : meu ? { x: 960, y: 560 } : { x: 960, y: 190 }, n = Math.min(3, ev.n), g2 = ger;
+      desenha(ev.snap);
+      som("papel");
+      await Promise.all(Array.from({ length: n }, async (_, i) => {
+        await esp(i * 110);
+        if (g2 !== ger) return;
+        const f = mk(ev.ids?.[i] ?? "quebragalho", "voa"), k = (i - (n - 1) / 2) * 120, s = meu ? 0.5 : 0.32, op = { duration: meu ? 620 : 420, easing: "cubic-bezier(.4,0,.3,1)" };
+        f.style.zIndex = 74;
+        st.append(f);
+        deCostas(f, meu ? costasMinhas() : COSTAS_DELE, meu ? [0.62, 1] : [0, 1], op);
+        await an(f, [{ transform: `translate(${A.x}px,${A.y}px) rotate(0deg) scale(.1) rotateY(0deg)` }, { transform: `translate(${A.x + k}px,${A.y - 40}px) rotate(${k / 20}deg) scale(${s}) rotateY(0deg)`, offset: 0.35 }, { transform: `translate(${(A.x + k + P.x) / 2}px,${(A.y + P.y) / 2 - 60}px) rotate(8deg) scale(${s * 0.85}) rotateY(${meu ? 90 : 0}deg)`, offset: 0.62 }, { transform: `translate(${P.x}px,${P.y}px) rotate(14deg) scale(.24) rotateY(${meu ? 180 : 0}deg)` }], op);
+        f.remove();
+      }));
+      await pulo($2(meu ? "#deck" : "#rivaldeck"));
+    },
+    // Começo da luta: a mão é distribuída com a mesa ainda vazia. O que as passivas põem em campo entra depois, com a própria animação.
+    async deal(ev) {
+      const g2 = ger;
+      desenha(ev.snap);
+      const l2 = [...M.values()], fins = [];
+      l2.forEach((c) => {
+        c.el.style.opacity = 0;
+      });
+      for (const c of l2) {
+        if (g2 !== ger) return;
+        c.el.style.opacity = "";
+        som("papel");
+        fins.push(chega(c, { de: "baralho" }));
+        await esp(110);
+      }
+      await Promise.all(fins);
     },
     // Captura: a rede cai sobre a criatura e leva para a mão.
     async capture(ev) {
@@ -10760,16 +10885,54 @@ ${runs ? "" : "<p>Sua ficha está em branco. Termine uma run e ela começa a con
       } else await esp(320);
     }
   };
-  var compra2 = (c) => {
+  var PILHA = { player: { x: 1712, y: 960 }, enemy: { x: 400, y: 44 } };
+  var COSTAS_DELE = `<div class="costas">${us("cadeado")}</div>`;
+  var costasMinhas = () => costas() || `<div class="costas azul">${us("cadeado")}</div>`;
+  function deCostas(el, html, [i, f], op) {
+    el.insertAdjacentHTML("beforeend", html);
+    const D = el.lastChild, e2 = 1e-4, passo = (a, z) => [{ opacity: a }, ...i > 0 ? [{ opacity: a, offset: i }, { opacity: z, offset: i + e2 }] : [{ opacity: z, offset: 0 }].slice(1), ...f < 1 ? [{ opacity: z, offset: f }, { opacity: a, offset: f + e2 }] : []];
+    const quadros = i > 0 ? [...passo(0, 1), { opacity: f < 1 ? 0 : 1 }] : [{ opacity: 1 }, { opacity: 1, offset: f < 1 ? f : 0.9999 }, { opacity: f < 1 ? 0 : 1, offset: f < 1 ? f + e2 : 1 }, { opacity: f < 1 ? 0 : 1 }];
+    const avesso = quadros.map((q) => ({ ...q, opacity: 1 - q.opacity }));
+    D.style.opacity = 0;
+    D.style.zIndex = 6;
+    for (const x of el.querySelectorAll(".custo,.base,.brasao,.aba")) an(x, avesso, op);
+    an(D, quadros, op).then(() => D.remove());
+  }
+  function chega(c, ev) {
     c.novo = false;
-    const v2 = costas();
-    if (v2) {
-      c.el.insertAdjacentHTML("beforeend", v2);
-      const D = c.el.lastChild;
-      an(D, [{ transform: "none" }, { transform: "none", offset: 0.62 }, { transform: "scaleX(0)" }], { duration: 640, easing: "linear" }).then(() => D.remove());
+    const el = c.el, de = ev.de || "baralho", q = (x, y, r2, s, ry = 0, extra = {}) => ({ transform: `translate(${x}px,${y}px) rotate(${r2}deg) scale(${s}) rotateY(${ry}deg)`, ...extra }), vai2 = (ks, op) => {
+      c.voando = true;
+      el.style.zIndex = 72;
+      return an(el, ks, op).then(() => {
+        c.voando = false;
+        mao();
+      });
+    };
+    if (de === "baralho") {
+      const op = { duration: 640, easing: "cubic-bezier(.45,.1,.3,1)" };
+      deCostas(el, costasMinhas(), [0, 0.4], op);
+      return vai2([q(1712, 960, -25, 0.35, 180, { offset: 0 }), q(1570, 860, -16, 0.54, 90, { offset: 0.4 }), q(1450, 780, -8, 0.68, 0, { offset: 0.62 })], op);
     }
-    return an(c.el, [{ transform: "translate(1712px,960px) rotate(-25deg) scale(.35) rotateY(180deg)" }, { transform: "translate(1450px,780px) rotate(-8deg) scale(.68)", offset: 0.5 }, { transform: c.el.style.transform }], { duration: v2 ? 640 : 440, easing: SAI });
-  };
+    const F2 = U.has(ev.fonte) ? lugar2(ev.fonte) : null, P = ev.p || (de === "captura" ? { x: 960, y: 700 } : de === "descarte" ? { x: 1850, y: 980 } : de === "arma" ? { x: 436, y: 806 } : F2 || { x: 960, y: 560 });
+    if (de === "gerada") {
+      som("grampo");
+      papeis(P.x, P.y - 40, ["#8fe3ff", "#fffaf0", "#c79bff"], 12);
+      return vai2([q(P.x, P.y - 40, 14, 0.05, 0, { offset: 0, opacity: 0, filter: "brightness(2.2)" }), q(P.x, P.y - 70, -4, 0.62, 0, { offset: 0.38, opacity: 1, filter: "brightness(1.5)" }), q(P.x, P.y - 70, 0, 0.56, 0, { offset: 0.6, opacity: 1, filter: "none" })], { duration: 680, easing: "ease-out" });
+    }
+    if (de === "copia") {
+      const f = mk(c.id, "voa"), x = F2 ? F2.x : 960, y = F2 ? F2.y - 60 : 330;
+      f.style.zIndex = 71;
+      st.append(f);
+      som("teclas");
+      an(f, [q(x, y, 0, 0.2, 0, { opacity: 0 }), q(x, y, 0, 0.52, 0, { opacity: 0.55, offset: 0.3 }), q(x, y, 0, 0.52, 0, { opacity: 0.55, offset: 0.65 }), q(x, y, 0, 0.46, 0, { opacity: 0 })], { duration: 760 }).then(() => f.remove());
+      return vai2([q(x, y, 0, 0.2, 0, { offset: 0, opacity: 0 }), q(x, y, 0, 0.52, 0, { offset: 0.3, opacity: 1 }), q(x + 120, y + 30, 6, 0.56, 0, { offset: 0.6, opacity: 1 })], { duration: 760, easing: "ease-in-out" });
+    }
+    if (de === "escolha") {
+      papeis(960, 480, ["#ffd34d", "#fffaf0"], 14);
+      return vai2([q(960, 480, 0, 0.8, 0, { offset: 0 }), q(960, 460, -2, 0.96, 0, { offset: 0.3 }), q(960, 460, 0, 0.92, 0, { offset: 0.55 })], { duration: 760, easing: "ease-in-out" });
+    }
+    return vai2([q(P.x, P.y - 60, 0, 0.16, 0, { offset: 0, opacity: 0.3 }), q(P.x + (de === "descarte" ? -150 : 0), P.y - 130, -6, 0.5, 0, { offset: 0.45, opacity: 1 })], { duration: 480, easing: SAI });
+  }
   var CH = {
     ratos: ["ratazana_real", "Ninhada em Fúria", "Depois que 6 ratos morrem, ele recebe a Ratazana Real 10/10.", "porao"],
     lobo: ["lobocinza", "Sozinho Me Deito, Sem Chifres Me Levanto", "Se tiver só uma criatura, ela ganha +1 de vida por turno.", "patio"],
@@ -10827,7 +10990,7 @@ ${runs ? "" : "<p>Sua ficha está em branco. Termine uma run e ela começa a con
     for (const k of [...U.keys()]) tiraU(k);
     for (const c of M.values()) c.el.remove();
     M.clear();
-    document.querySelectorAll(".salto,.pap,.vaga,.faixa,.corte-golpe,.pata-golpe,.holofotes,.notinha,.clarao,.mostra,.aponta,.falsa").forEach((e2) => e2.remove());
+    document.querySelectorAll(".salto,.pap,.vaga,.faixa,.corte-golpe,.pata-golpe,.holofotes,.notinha,.clarao,.mostra,.voa,.aponta,.falsa").forEach((e2) => e2.remove());
     $2("#cena").innerHTML = paisagem(CH[id][3]);
     $2("#prog h1").textContent = TITULOS[id];
     $2("#pedido").textContent = E.mission;
@@ -10904,23 +11067,7 @@ ${runs ? "" : "<p>Sua ficha está em branco. Termine uma run e ela começa a con
       if (!e2.target.closest(".btn")) return;
       T2.className = "";
       T2.onclick = null;
-      mulligan(b, [...troca2]);
-      guarda2();
-      desenha(b.events[0].snap);
-      const l2 = [...M.values()];
-      l2.forEach((c2) => {
-        c2.el.style.opacity = 0;
-      });
-      for (const c2 of l2) {
-        if (g2 !== ger) return;
-        c2.el.style.opacity = "";
-        som("papel");
-        compra2(c2);
-        await esp(110);
-      }
-      await esp(300);
-      if (g2 === ger) faz(() => {
-      });
+      if (g2 === ger) faz(() => mulligan(b, [...troca2]));
     };
   }
   var liberou = false;

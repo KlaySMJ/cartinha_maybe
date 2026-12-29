@@ -100,16 +100,18 @@ function foco(id, c) {
   if (c && c.owner) {
     const n = e.querySelectorAll('.base .num'), a = getAtk(V, c); n[0].textContent = a; n[1].textContent = Math.max(0, c.hp); if (c.mute) e.classList.add('calada');
     n[0].className = 'num' + cor(a, d.atk); n[1].className = 'num' + (c.hp < c.maxHp ? ' ferida' : cor(c.maxHp, d.hp));
-    const ex = [...new Set([...c.kw, ...c.tempKw])].filter(x => !d.kw?.includes(x)), q = c.equip && CARDS[c.equip.id];
-    e.querySelector('.texto').insertAdjacentHTML('afterbegin', (c.mute ? '<span class="cal"><b>Calada:</b> perdeu os efeitos.</span>' : '') + (ex.length ? `<span><b>+ ${ex.join('. ')}.</b></span>` : '') + (q ? `<span class="eqt"><b>${q.name}.</b> ${texto(q)}</span>` : ''));
-    if (q) e.querySelector('.texto em')?.remove();
+    const ex = [...new Set([...c.kw, ...c.tempKw])].filter(x => !d.kw?.includes(x)), qs = c.equips.map(q => CARDS[q.id]);
+    e.querySelector('.texto').insertAdjacentHTML('afterbegin', (c.mute ? '<span class="cal"><b>Calada:</b> perdeu os efeitos.</span>' : '') + (ex.length ? `<span><b>+ ${ex.join('. ')}.</b></span>` : '') + (qs.length > 2 ? `<span class="eqt"><b>${qs.length} equipamentos:</b> ${qs.map(q => q.name).join(', ')}.</span>` : qs.map(q => `<span class="eqt"><b>${q.name}.</b> ${texto(q)}</span>`).join('')));
+    if (qs.length > 1) e.querySelector('.texto').classList.add('mini');
+    if (qs.length) e.querySelector('.texto em')?.remove();
   }
   F.append(e); F.style.opacity = 1; an(e, [{ transform: 'scale(1.04) translateX(-24px) rotate(-2deg)' }, { transform: 'scale(1.14)' }], { duration: 150, easing: SAI });
 }
 const cor = (v, base) => v > base ? ' mais' : v < base ? ' menosn' : '';
-function insp(id) {
+// c: a criatura em campo, para listar cada equipamento dela com o efeito.
+function insp(id, c) {
   if (sel) cancela(); const d = CARDS[id], B = $('#insp'), t = texto(d), ks = Object.keys(KEYWORDS).filter(k => t.includes(k) || (k === 'Capture' && /captur/i.test(t)));
-  B.innerHTML = `<div class="cx"><div class="mold"></div><dl>${ks.map(k => `<dt>${k}</dt><dd>${KEYWORDS[k]}</dd>`).join('') || `<dt>${nomeTipo(d)}</dt><dd>${{ criatura: 'Ocupa uma das suas três colunas.', magia: 'Faz efeito e vai para o descarte.', equipamento: 'Fica preso a uma criatura. Cada uma leva só um.', campo: 'Fica ativa pelo tempo escrito. Só uma de cada vez.', arma: 'Seu herói ataca uma vez por turno e gasta 1 de durabilidade.' }[d.type]}</dd>`}</dl></div>`;
+  B.innerHTML = `<div class="cx"><div class="mold"></div><dl>${(c?.equips || []).map(q => `<dt class="${q.by !== (c.home || c.owner) ? 'mald' : 'eq'}">${CARDS[q.id].name}</dt><dd>${texto(CARDS[q.id])}</dd>`).join('')}${ks.map(k => `<dt>${k}</dt><dd>${KEYWORDS[k]}</dd>`).join('') || `<dt>${nomeTipo(d)}</dt><dd>${{ criatura: 'Ocupa uma das suas três colunas.', magia: 'Faz efeito e vai para o descarte.', equipamento: 'Fica preso a uma criatura. Cada uma pode levar vários, e todos somam.', campo: 'Fica ativa pelo tempo escrito. Só uma de cada vez.', arma: 'Seu herói ataca uma vez por turno e gasta 1 de durabilidade.' }[d.type]}</dd>`}</dl></div>`;
   B.querySelector('.mold').append(mk(id)); B.className = $('#cartas').className && $('#cartas .livro') ? 'on livrao' : 'on'; an(B.querySelector('.mold'), [{ transform: 'scale(.7) rotate(-6deg)' }, { transform: 'none' }], { duration: 260, easing: QUICA });
 }
 $('#insp').onclick = () => { $('#insp').className = ''; };
@@ -124,11 +126,11 @@ const barra = (el, n, m) => { el.innerHTML = Array.from({ length: Math.max(n, m)
 function criaU(c) {
   const e = document.createElement('div'), id = c.id, l = c.owner; e.className = `uni ${l === 'player' ? 'aliada' : 'rival'} ${NOVAS[id] ? 'nova-' + id : 'recorte'}`;
   e.style.cssText = `left:${XS[l][c.slot]}px;top:${YS[l]}px;--d:-${(c.uid * .7) % 2.6}s`;
-  e.innerHTML = `<div class="sombra"></div><div class="fig">${NOVAS[id] ? `<img src="${NOVAS[id]}" alt="" draggable="false">` : `<div class="pau"></div>${img(id)}`}</div><button class="alvo" aria-label="${CARDS[id].name}"></button><div class="et at">${us('losango')}<div class="num"></div></div><div class="et vi">${us('cera')}<div class="num"></div></div><div class="espera">${us('ampulheta')}</div><div class="selo" hidden></div><div class="ven" hidden><svg viewBox="0 0 60 70"><path class="o" style="stroke-width:5" fill="#7bd15a" d="M30 5C42 24 54 32 54 46a24 21 0 0 1-48 0C6 32 18 24 30 5z"/><path fill="#c9f7a8" d="M16 42c1-6 5-9 8-13 2 3-2 8-3 14-1 3-5 2-5-1z"/></svg><div class="num"></div></div>${CARDS[id].offer ? '<button class="ofer">Oferenda</button>' : ''}`;
-  const o = { el: e, uid: c.uid, id, l, slot: c.slot, eq: null }, B = e.querySelector('.alvo'), v = () => find(V, c.uid);
+  e.innerHTML = `<div class="sombra"></div><div class="fig">${NOVAS[id] ? `<img src="${NOVAS[id]}" alt="" draggable="false">` : `<div class="pau"></div>${img(id)}`}</div><button class="alvo" aria-label="${CARDS[id].name}"></button><div class="et at">${us('losango')}<div class="num"></div></div><div class="et vi">${us('cera')}<div class="num"></div></div><div class="espera">${us('ampulheta')}</div><div class="selos"></div><div class="ven" hidden><svg viewBox="0 0 60 70"><path class="o" style="stroke-width:5" fill="#7bd15a" d="M30 5C42 24 54 32 54 46a24 21 0 0 1-48 0C6 32 18 24 30 5z"/><path fill="#c9f7a8" d="M16 42c1-6 5-9 8-13 2 3-2 8-3 14-1 3-5 2-5-1z"/></svg><div class="num"></div></div>${CARDS[id].offer ? '<button class="ofer">Oferenda</button>' : ''}`;
+  const o = { el: e, uid: c.uid, id, l, slot: c.slot, eq: '' }, B = e.querySelector('.alvo'), v = () => find(V, c.uid);
   B.addEventListener('pointerdown', ev => { if (!ev.button && !sel && l === 'player' && !busy) { ev.preventDefault(); mira({ kind: 'attack', uid: c.uid }, ev); } });
   B.addEventListener('click', ev => { if (ev.detail === 0) sel ? solta({ alvo: c.uid, vaga: l === 'player' ? c.slot : -1 }) : l === 'player' && mira({ kind: 'attack', uid: c.uid }); });
-  B.addEventListener('contextmenu', ev => { ev.preventDefault(); insp(id); });
+  B.addEventListener('contextmenu', ev => { ev.preventDefault(); insp(id, v()); });
   B.addEventListener('pointerenter', () => { if (!sel || sel.kind !== 'card' || sel.fixo) foco(id, v()); }); B.addEventListener('pointerleave', () => { if (!sel || sel.kind !== 'card' || sel.fixo) foco(null); });
   B.addEventListener('focus', () => { if (B.matches(':focus-visible')) foco(id, v()); }); B.addEventListener('blur', () => { if (!sel) foco(null); });
   const of = e.querySelector('.ofer'); if (of) { of.onpointerdown = ev => ev.stopPropagation(); of.onclick = () => { if (vivo()) { cancela(); faz(() => offer(b, c.uid)); } }; dicaObj(of, () => ['Oferenda', `Sacrifica esta criatura: ${CARDS[id].offer.text}${/arma/.test(CARDS[id].offer.text) ? '' : ' para a sua arma'}. Você compra 1 carta. Uma vez por turno.`, XS.player[o.slot] - 170, 330]); }
@@ -141,7 +143,11 @@ function desenha(s) {
     vistos.add(c.uid); if (U.get(c.uid) && (U.get(c.uid).l !== c.owner || U.get(c.uid).slot !== c.slot)) tiraU(c.uid); const o = U.get(c.uid) || criaU(c), d = CARDS[c.id], a = getAtk(s, c), [na, nv] = o.el.querySelectorAll('.et .num');
     na.textContent = a; nv.textContent = Math.max(0, c.hp); na.className = 'num' + cor(a, d.atk); nv.className = 'num' + (c.hp < c.maxHp ? ' ferida' : cor(c.maxHp, d.hp));
     const vn = o.el.querySelector('.ven'); vn.hidden = !c.poison; vn.querySelector('.num').textContent = c.poison || '';
-    const q = c.equip?.id || null; if (q !== o.eq) { o.eq = q; const S = o.el.querySelector('.selo'); S.hidden = !q; S.className = 'selo' + (q && (c.equip.by !== (c.home || c.owner)) ? ' mald' : ''); S.innerHTML = q ? quadro(q) : ''; if (q) an(S, [{ transform: 'scale(2.2) rotate(-40deg)' }, { transform: 'none' }], { duration: 320, easing: QUICA }); }
+    const q = c.equips.map(x => x.uid).join(); if (q !== o.eq) { // um selo por equipamento, até 3; acima disso, o último mostra quantos faltam
+      const S = o.el.querySelector('.selos'), n = c.equips.length, ganhou = n > S.dataset.n, vis = n > 3 ? c.equips.slice(-2) : c.equips; o.eq = q; S.dataset.n = n;
+      S.innerHTML = vis.map(x => `<div class="selo ${x.by !== (c.home || c.owner) ? 'mald' : ''}">${quadro(x.id)}</div>`).join('') + (n > 3 ? `<div class="selo num resto">+${n - 2}</div>` : '');
+      if (ganhou) an(S.children[vis.length - 1], [{ transform: 'scale(2.2) rotate(-40deg)' }, { transform: 'none' }], { duration: 320, easing: QUICA });
+    }
   }
   for (const k of [...U.keys()]) if (!vistos.has(k)) tiraU(k);
   const naMao = new Set(p.hand.map(c => c.uid)), mostra = s.phase !== 'mulligan';
@@ -181,7 +187,7 @@ function marcas() {
     k.toggle('pronta', pode && !sel); k.toggle('dorme', m && c.sick && !canAttack(V, c)); k.toggle('pedra', !!c.stone && !c.sono); k.toggle('sono', c.sono === 'sono'); k.toggle('distraido', c.sono === 'distraido'); k.toggle('calada', !!c.mute); k.toggle('presa', !c.stone && !!heldBy(V, c)); k.toggle('bloqueio', !!c.block); k.toggle('encantada', !!c.home); k.toggle('cansada', m && !c.sick && c.attacks < 1 && V.active === 'player'); k.toggle('valida', alvos.has(uid)); k.toggle('escol', !!step && esc.has(uid)); if (of) of.hidden = !(on && !sel && canOffer(b, c)); }
   for (const [uid, c] of M) { const h = V.sides.player.hand.find(x => x.uid === uid); if (!h) continue; const cu = getCost(V, 'player', h), d = CARDS[h.id], ok = on && !whyNotPlay(b, 'player', uid); if (ok) algo = true; const k = c.el.classList; k.toggle('ok', ok); k.toggle('nao', on && !ok); k.toggle('menos', cu < d.cost); k.toggle('falta', cu > d.cost || cu > V.sides.player.mana); c.el.querySelector('.custo .num').textContent = cu; c.el.setAttribute('aria-label', `${d.name}, custo ${cu}`); }
   const arma = on && canHeroAttack(b, 'player'), pw = on && !whyNotPower(b); if (arma || pw) algo = true;
-  $('#arma').classList.toggle('pronta', arma && !sel); $('#eu').classList.toggle('pronta', arma && !sel); $('#poder').classList.toggle('livre', pw); tchan(pw); $('#rival').classList.toggle('valida', alvos.has('hero:enemy'));
+  $('#arma').classList.toggle('pronta', arma && !sel); $('#eu').classList.toggle('pronta', arma && !sel); $('#poder').classList.toggle('livre', pw); tchan(pw); $('#rival').classList.toggle('valida', alvos.has('hero:enemy')); $('#eu').classList.toggle('valida', alvos.has('hero:player'));
   document.querySelectorAll('.vaga').forEach((v, i) => v.classList.toggle('on', !!step && (step.kind === 'slot' ? step.valid.includes(i) : step.kind === 'confirm' && sel.kind === 'card' && !!CARDS[M.get(sel.uid)?.id]?.needsSpace && openSlots(b, 'player').includes(i))));
   const S = $('#sineta'); S.disabled = !on; S.classList.toggle('fim', on && !algo); S.querySelector('.plaq2').textContent = V.active === 'player' ? 'Encerrar turno' : 'Turno rival';
   if (step) dica(step.kind === 'attack' || step.kind === 'heroAttack' ? (alvos.has('hero:enemy') ? hidden(b, 'enemy') ? 'Escolha o alvo ou bata no barril da Cobra.' : 'Escolha o alvo ou ataque direto o chefe.' : 'Escolha o alvo. O chefe só pode ser atacado com a mesa vazia.') : step.hint);
@@ -198,7 +204,7 @@ function mao() {
   const l = [...M.values()], n = l.length, s = sel?.kind === 'card' ? M.get(sel.uid) : null; if (!sel || s) foco((s || hov || {}).id);
   const base = Math.max(.587, Math.min(.66, .587 * (.8 + .21 * Math.max(1, Math.min(1.4, .68 / ESC))))), w = 300 * base, pa = Math.min(w * .76, (970 - w) / Math.max(1, n - 1)), hi = l.indexOf(hov);
   l.forEach((c, i) => { const k = i - (n - 1) / 2; let x = 965 + k * pa, y = 945 + Math.min(24, k * k * 3.4), r = Math.max(-12, Math.min(12, k * Math.min(4, 24 / n))), z = i + 1, sc = base; c.rep = { x, y, r: r * Math.PI / 180, s: base }; if (hi >= 0 && i !== hi) { const d = i - hi; x += Math.sign(d) * (Math.abs(d) === 1 ? 34 : Math.abs(d) === 2 ? 12 : 0); }
-    if (c === hov && c !== s) { sc = base * 1.06; y = 1080 - 225 * sc - 14; r = 0; z = 50; } if (c === s && !sel.arr) { y -= 46; r = 0; z = 50; } c.el.classList.toggle('hov', c === hov); if (!(c === s && sel.arr)) { c.el.style.zIndex = z; c.el.style.transform = `translate(${x}px,${y}px) rotate(${r}deg) scale(${sc})`; } });
+    if (c === hov && c !== s) { sc = base * 1.06; y = 1080 - 225 * sc - 14; r = 0; z = 50; } if (c === s && !sel.arr) { y -= 46; r = 0; z = 50; } c.el.classList.toggle('hov', c === hov); if (!(c === s && sel.arr)) { c.el.style.zIndex = c.voando ? 72 : z; c.el.style.transform = `translate(${x}px,${y}px) rotate(${r}deg) scale(${sc})`; } });
 }
 
 // Carta da mão sob o ponteiro. Usa o lugar de descanso de cada uma, e não o elemento na tela:
@@ -266,6 +272,7 @@ addEventListener('pointerup', e => {
   if (e.target.closest?.('#sineta,#poder,.ofer')) return; solta(sob(p));
 });
 $('#rival').addEventListener('click', e => { if (e.detail === 0 && sel) solta({ alvo: 'hero:enemy' }); });
+$('#eu').addEventListener('click', e => { if (e.detail === 0 && sel?.kind === 'card') solta({ alvo: 'hero:player' }); });
 for (const q of ['#eu', '#arma']) { $(q).addEventListener('pointerdown', e => { if (!e.button && !sel && b?.sides.player.weapon) { e.preventDefault(); mira({ kind: 'heroAttack', uid: 'hero:player' }, e); } }); $(q).addEventListener('click', e => { if (e.detail === 0 && !sel && b?.sides.player.weapon) mira({ kind: 'heroAttack', uid: 'hero:player' }); }); }
 $('#poder').onclick = () => { if (busy || !b) return; const w = whyNotPower(b); cancela(); if (w) return dica(w); faz(() => usePower(b)); };
 $('#sineta').onclick = () => { if (!vivo()) return; som(...somDaSineta()); cancela(); an($('#sineta .campa'), [0, 10, -10, 6, -4, 0].map(r => ({ transform: `rotate(${r}deg)` })), { duration: 520 }); faz(() => endTurn(b)); };
@@ -323,7 +330,8 @@ const leitura = ms => new Promise(ok => { let t; const fim = () => { clearTimeou
 async function apresenta(ev, de) {
   const d = CARDS[ev.id], f = mk(ev.id), g = ger, para = 'translate(262px,352px)', alvos = (ev.targets || []).filter(t => typeof t === 'string' || U.has(t)), magia = d.type !== 'criatura';
   foco(null); f.style.cssText += ';left:-150px;top:-225px;z-index:74'; f.classList.add('mostra'); st.append(f);
-  await an(f, [{ transform: de }, { transform: para + ' scale(1.12)', offset: .8 }, { transform: para + ' scale(1.04)' }], { duration: 430, easing: 'cubic-bezier(.3,0,.2,1)' }); f.style.transform = para + ' scale(1.04)';
+  const op = { duration: 430, easing: 'cubic-bezier(.3,0,.2,1)' }; if (/rotateY/.test(de)) deCostas(f, COSTAS_DELE, [0, .4], op); // sai da mão dele virada
+  await an(f, [{ transform: de }, { transform: para + ' scale(1.12)', offset: .8 }, { transform: para + ' scale(1.04)' }], op); f.style.transform = para + ' scale(1.04)';
   let S = null; if (magia && alvos.length) { S = document.createElement('div'); S.className = 'aponta'; S.innerHTML = `<svg viewBox="0 0 1920 1080">${alvos.map(t => { const p = lugar(t), mx = (430 + p.x) / 2, my = Math.min(352, p.y) - 60; return `<path d="M430 352Q${mx} ${my} ${p.x} ${p.y}"/><circle cx="${p.x}" cy="${p.y}" r="62"/>`; }).join('')}</svg>`; st.append(S); }
   if (g === ger) await leitura(magia ? Math.min(3000, 1100 + d.text.length * 20) : d.text ? Math.min(2200, 700 + d.text.length * 16) : 550);
   S?.remove(); const p = magia && alvos.length ? lugar(alvos.at(-1)) : null;
@@ -362,10 +370,10 @@ const MOSTRA = {
       return an(el, [{ transform: 'none', filter: 'brightness(2.6) saturate(.2)' }, { transform: `translateX(${18 * s}px) rotate(${6 * s}deg) scale(.95)`, offset: .3 }, { transform: 'none' }], { duration: 400, easing: SAI }); });
     if (g) { await esp(90); if (golpe) recolhe(); } await Promise.all(l); if (calma) await esp(200);
   },
-  async death(ev) { som('gaveta'); desenha(ev.snap); foco(null); await Promise.all(ev.uids.map(async u => { const o = U.get(u); if (!o) return; o.el.classList.remove('pronta', 'cansada', 'valida', 'escol'); o.el.querySelectorAll('.et,.espera,.selo,.ofer').forEach(x => { x.style.display = 'none'; }); await an(o.el.querySelector('.fig'), [{ transform: 'none', filter: 'saturate(1)' }, { transform: 'scale(1.06)', filter: 'saturate(0) brightness(1.7)', offset: .3 }, { transform: 'translateY(10px) rotate(14deg) scale(.1)', filter: 'saturate(0) brightness(1.7)' }], { duration: 500, easing: 'cubic-bezier(.36,0,.66,-.2)' }); papeis(XS[o.l][o.slot], YS[o.l] - 100, ['#f3f0e6', '#e8503a', '#b8362d'], 16); tiraU(u); })); },
-  async draw(ev) { desenha(ev.snap); if (ev.side === 'player') { som('papel'); const c = M.get(ev.uid); if (c) await compra(c); await esp(60); } else { an($('#rival-mao').lastChild, [{ opacity: 0 }, { opacity: 1 }], { duration: 200 }); await esp(160); } },
+  async death(ev) { som('gaveta'); desenha(ev.snap); foco(null); await Promise.all(ev.uids.map(async u => { const o = U.get(u); if (!o) return; o.el.classList.remove('pronta', 'cansada', 'valida', 'escol'); o.el.querySelectorAll('.et,.espera,.selos,.ofer').forEach(x => { x.style.display = 'none'; }); await an(o.el.querySelector('.fig'), [{ transform: 'none', filter: 'saturate(1)' }, { transform: 'scale(1.06)', filter: 'saturate(0) brightness(1.7)', offset: .3 }, { transform: 'translateY(10px) rotate(14deg) scale(.1)', filter: 'saturate(0) brightness(1.7)' }], { duration: 500, easing: 'cubic-bezier(.36,0,.66,-.2)' }); papeis(XS[o.l][o.slot], YS[o.l] - 100, ['#f3f0e6', '#e8503a', '#b8362d'], 16); tiraU(u); })); },
+  async draw(ev) { desenha(ev.snap); if (ev.side === 'player') { som('papel'); const c = M.get(ev.uid); if (c) await chega(c, ev); await esp(60); } else { an($('#rival-mao').lastChild, [{ opacity: 0 }, { opacity: 1 }], { duration: 200 }); await esp(160); } },
   async buff(ev) { som(/-\d/.test(ev.text2) ? 'reducao' : 'grampo'); desenha(ev.snap); const o = U.get(ev.target); if (!o) return; if (/\d/.test(ev.text2)) salto(lugar(ev.target), ev.text2, /-/.test(ev.text2) ? '#cdb0ff' : '#a9f0c8'); await Promise.all([...o.el.querySelectorAll('.et .num')].map(pulo)); if (calma) await esp(200); },
-  async heal(ev) { som('cafe'); if (b.enemyId === 'troll' && ev.target === 'hero:enemy') usaHab(); desenha(ev.snap); salto(lugar(ev.target), '+' + ev.n, '#a9f0c8'); await pulo($(ev.target === 'hero:enemy' ? '#rival .vida' : '#eu .vida')); await esp(150); },
+  async heal(ev) { som('cafe'); if (b.enemyId === 'troll' && ev.target === 'hero:enemy') usaHab(); desenha(ev.snap); salto(lugar(ev.target), '+' + ev.n, '#a9f0c8'); const o = U.get(ev.target); if (o) papeis(XS[o.l][o.slot], YS[o.l] - 110, ['#a9f0c8', '#eafff2', '#ff8ab8'], 10); await pulo(o ? o.el.querySelector('.et.vi') : $(ev.target === 'hero:enemy' ? '#rival .vida' : '#eu .vida')); await esp(150); },
   async weapon(ev) { som('faca'); desenha(ev.snap); await pulo($(ev.side === 'player' ? '#arma .disco' : '#rarma .disco')); }, async field(ev) { desenha(ev.snap); await pulo($(ev.side === 'player' ? '#campo-eu' : '#campo-ri')); },
   async smoke(ev) { som('spray'); desenha(ev.snap); if (ev.n < 0) salto(lugar('hero:' + ev.side), 'Puf!', '#d8d3e3'); await pulo($('#fumaca')); await esp(140); },
   async power(ev) { const P = 'poder_' + ev.snap.cls; som(existe(P) ? P : 'altofalante'); desenha(ev.snap); pulo($('#poder')); an($('#eu'), [{ transform: 'none' }, { transform: 'scale(1.25) rotate(-4deg)', offset: .35 }, { transform: 'scale(1.25) rotate(3deg)', offset: .6 }, { transform: 'none' }], { duration: 700 }); await faixa(poderDe(ev.snap.cls, ev.snap.poder).name + '!', 700); },
@@ -481,7 +489,25 @@ const MOSTRA = {
     await an(e, [{ transform: `translate(${A.x}px,${A.y}px) rotate(${r}deg) scale(${k})` }, { transform: `translate(${B.x}px,${B.y}px) rotate(${r}deg) scale(${k})` }], { duration: ev.big ? 340 : 210, easing: 'cubic-bezier(.5,0,.9,.6)' }); e.remove();
   },
   async immune(ev) { desenha(ev.snap); salto(lugar('hero:' + ev.side), 'Imune!', '#ffe6a3'); await esp(200); },
-  async bounce(ev) { som('papel'); const o = U.get(ev.uid); if (o) await an(o.el.querySelector('.fig'), [{ transform: 'none', opacity: 1 }, { transform: 'translateY(-60px) rotate(8deg) scale(.9)', opacity: 1, offset: .45 }, { transform: 'translateY(-260px) rotate(-14deg) scale(.2)', opacity: 0 }], { duration: 420, easing: SAI }); desenha(ev.snap); },
+  // Sai de campo. Se for para a mão, a carta nasce onde a criatura estava; se for para o baralho, vai até a pilha.
+  async bounce(ev) {
+    som('papel'); const o = U.get(ev.uid), p = lugar(ev.uid), meu = ev.side === 'player', F = o?.el.querySelector('.fig'), P = ev.para === 'baralho' ? PILHA[ev.side] : null;
+    if (F) await an(F, ev.para === 'mao' && meu ? [{ transform: 'none', opacity: 1 }, { transform: 'translateY(-30px) scale(1.08)', opacity: 1, offset: .4 }, { transform: 'translateY(-60px) scale(.5)', opacity: 0 }] : P ? [{ transform: 'none', opacity: 1 }, { transform: 'translateY(-50px) scale(.9)', opacity: 1, offset: .35 }, { transform: `translate(${P.x - p.x}px,${P.y - p.y - 100}px) rotate(20deg) scale(.15)`, opacity: .4 }] : [{ transform: 'none', opacity: 1 }, { transform: 'translateY(-60px) rotate(8deg) scale(.9)', opacity: 1, offset: .45 }, { transform: 'translateY(-260px) rotate(-14deg) scale(.2)', opacity: 0 }], { duration: ev.para === 'mao' && meu ? 260 : 420, easing: SAI });
+    desenha(ev.snap); const c = ev.para === 'mao' && meu && M.get(ev.uid); if (c) await chega(c, { de: 'campo', p }); else if (P) await pulo($(meu ? '#deck' : '#rivaldeck'));
+  },
+  // Cartas que entram no baralho: as suas aparecem e viram antes de entrar; as do inimigo vão viradas.
+  async shuffle(ev) {
+    const meu = ev.side === 'player', P = PILHA[ev.side], A = ev.de === 'descarte' ? (meu ? { x: 1850, y: 980 } : { x: 1100, y: 60 }) : ev.de === 'mao' ? (meu ? { x: 965, y: 900 } : { x: 700, y: 60 }) : U.has(ev.fonte) ? lugar(ev.fonte) : meu ? { x: 960, y: 560 } : { x: 960, y: 190 }, n = Math.min(3, ev.n), g = ger;
+    desenha(ev.snap); som('papel');
+    await Promise.all(Array.from({ length: n }, async (_, i) => {
+      await esp(i * 110); if (g !== ger) return; const f = mk(ev.ids?.[i] ?? 'quebragalho', 'voa'), k = (i - (n - 1) / 2) * 120, s = meu ? .5 : .32, op = { duration: meu ? 620 : 420, easing: 'cubic-bezier(.4,0,.3,1)' }; f.style.zIndex = 74; st.append(f);
+      deCostas(f, meu ? costasMinhas() : COSTAS_DELE, meu ? [.62, 1] : [0, 1], op);
+      await an(f, [{ transform: `translate(${A.x}px,${A.y}px) rotate(0deg) scale(.1) rotateY(0deg)` }, { transform: `translate(${A.x + k}px,${A.y - 40}px) rotate(${k / 20}deg) scale(${s}) rotateY(0deg)`, offset: .35 }, { transform: `translate(${(A.x + k + P.x) / 2}px,${(A.y + P.y) / 2 - 60}px) rotate(8deg) scale(${s * .85}) rotateY(${meu ? 90 : 0}deg)`, offset: .62 }, { transform: `translate(${P.x}px,${P.y}px) rotate(14deg) scale(.24) rotateY(${meu ? 180 : 0}deg)` }], op); f.remove();
+    }));
+    await pulo($(meu ? '#deck' : '#rivaldeck'));
+  },
+  // Começo da luta: a mão é distribuída com a mesa ainda vazia. O que as passivas põem em campo entra depois, com a própria animação.
+  async deal(ev) { const g = ger; desenha(ev.snap); const l = [...M.values()], fins = []; l.forEach(c => { c.el.style.opacity = 0; }); for (const c of l) { if (g !== ger) return; c.el.style.opacity = ''; som('papel'); fins.push(chega(c, { de: 'baralho' })); await esp(110); } await Promise.all(fins); },
   // Captura: a rede cai sobre a criatura e leva para a mão.
   async capture(ev) {
     som('magia_cacador'); const p = lugar(ev.uid), o = U.get(ev.uid), e = document.createElement('div'), meu = ev.side === 'player', nome = o ? CARDS[o.id].name : ''; e.className = 'pata-golpe item'; e.innerHTML = img('rede_borboleta'); e.style.left = p.x + 'px'; e.style.top = p.y + 'px'; st.append(e); faixa(`Capturou ${nome}!`, 760);
@@ -493,7 +519,31 @@ const MOSTRA = {
   async copy(ev) { som('teclas'); desenha(ev.snap); await faixa('Copiado!', 520); }, async burn(ev) { desenha(ev.snap); if (ev.side === 'player') await faixa(`Mão cheia: ${CARDS[ev.id].name} foi para o descarte`, 900); },
   async turn(ev) { jaJogouCriatura = false; desenha(ev.snap); if (ev.side === 'player' && ev.snap.sides.player.turns > 1) { som('senha'); await faixa('Sua vez', 480); } else await esp(320); },
 };
-const compra = c => { c.novo = false; const v = costas(); if (v) { c.el.insertAdjacentHTML('beforeend', v); const D = c.el.lastChild; an(D, [{ transform: 'none' }, { transform: 'none', offset: .62 }, { transform: 'scaleX(0)' }], { duration: 640, easing: 'linear' }).then(() => D.remove()); } return an(c.el, [{ transform: 'translate(1712px,960px) rotate(-25deg) scale(.35) rotateY(180deg)' }, { transform: 'translate(1450px,780px) rotate(-8deg) scale(.68)', offset: .5 }, { transform: c.el.style.transform }], { duration: v ? 640 : 440, easing: SAI }); };
+// ---------- de onde vem cada carta ----------
+const PILHA = { player: { x: 1712, y: 960 }, enemy: { x: 400, y: 44 } };
+const COSTAS_DELE = `<div class="costas">${us('cadeado')}</div>`, costasMinhas = () => costas() || `<div class="costas azul">${us('cadeado')}</div>`;
+// Mostra o verso só entre dois momentos da animação (0 a 1), que são os de quando a carta está de perfil. Usa a mesma duração e a mesma curva do movimento.
+function deCostas(el, html, [i, f], op) {
+  el.insertAdjacentHTML('beforeend', html); const D = el.lastChild, e = .0001, passo = (a, z) => [{ opacity: a }, ...(i > 0 ? [{ opacity: a, offset: i }, { opacity: z, offset: i + e }] : [{ opacity: z, offset: 0 }].slice(1)), ...(f < 1 ? [{ opacity: z, offset: f }, { opacity: a, offset: f + e }] : [])];
+  const quadros = i > 0 ? [...passo(0, 1), { opacity: f < 1 ? 0 : 1 }] : [{ opacity: 1 }, { opacity: 1, offset: f < 1 ? f : .9999 }, { opacity: f < 1 ? 0 : 1, offset: f < 1 ? f + e : 1 }, { opacity: f < 1 ? 0 : 1 }];
+  const avesso = quadros.map(q => ({ ...q, opacity: 1 - q.opacity })); D.style.opacity = 0; D.style.zIndex = 6;
+  for (const x of el.querySelectorAll('.custo,.base,.brasao,.aba')) an(x, avesso, op); // o que sai da borda da carta também some
+  an(D, quadros, op).then(() => D.remove());
+}
+// A carta c chega à mão. O último quadro fica de fora: ela termina onde a mão a colocar, mesmo que a mão se mexa no caminho.
+function chega(c, ev) {
+  c.novo = false; const el = c.el, de = ev.de || 'baralho', q = (x, y, r, s, ry = 0, extra = {}) => ({ transform: `translate(${x}px,${y}px) rotate(${r}deg) scale(${s}) rotateY(${ry}deg)`, ...extra }), vai = (ks, op) => { c.voando = true; el.style.zIndex = 72; return an(el, ks, op).then(() => { c.voando = false; mao(); }); };
+  if (de === 'baralho') { const op = { duration: 640, easing: 'cubic-bezier(.45,.1,.3,1)' }; deCostas(el, costasMinhas(), [0, .4], op); return vai([q(1712, 960, -25, .35, 180, { offset: 0 }), q(1570, 860, -16, .54, 90, { offset: .4 }), q(1450, 780, -8, .68, 0, { offset: .62 })], op); }
+  const F = U.has(ev.fonte) ? lugar(ev.fonte) : null, P = ev.p || (de === 'captura' ? { x: 960, y: 700 } : de === 'descarte' ? { x: 1850, y: 980 } : de === 'arma' ? { x: 436, y: 806 } : F || { x: 960, y: 560 });
+  if (de === 'gerada') { som('grampo'); papeis(P.x, P.y - 40, ['#8fe3ff', '#fffaf0', '#c79bff'], 12); return vai([q(P.x, P.y - 40, 14, .05, 0, { offset: 0, opacity: 0, filter: 'brightness(2.2)' }), q(P.x, P.y - 70, -4, .62, 0, { offset: .38, opacity: 1, filter: 'brightness(1.5)' }), q(P.x, P.y - 70, 0, .56, 0, { offset: .6, opacity: 1, filter: 'none' })], { duration: 680, easing: 'ease-out' }); }
+  if (de === 'copia') { // a original aparece apagada e a cópia se separa dela
+    const f = mk(c.id, 'voa'), x = F ? F.x : 960, y = F ? F.y - 60 : 330; f.style.zIndex = 71; st.append(f); som('teclas');
+    an(f, [q(x, y, 0, .2, 0, { opacity: 0 }), q(x, y, 0, .52, 0, { opacity: .55, offset: .3 }), q(x, y, 0, .52, 0, { opacity: .55, offset: .65 }), q(x, y, 0, .46, 0, { opacity: 0 })], { duration: 760 }).then(() => f.remove());
+    return vai([q(x, y, 0, .2, 0, { offset: 0, opacity: 0 }), q(x, y, 0, .52, 0, { offset: .3, opacity: 1 }), q(x + 120, y + 30, 6, .56, 0, { offset: .6, opacity: 1 })], { duration: 760, easing: 'ease-in-out' });
+  }
+  if (de === 'escolha') { papeis(960, 480, ['#ffd34d', '#fffaf0'], 14); return vai([q(960, 480, 0, .8, 0, { offset: 0 }), q(960, 460, -2, .96, 0, { offset: .3 }), q(960, 460, 0, .92, 0, { offset: .55 })], { duration: 760, easing: 'ease-in-out' }); }
+  return vai([q(P.x, P.y - 60, 0, .16, 0, { offset: 0, opacity: .3 }), q(P.x + (de === 'descarte' ? -150 : 0), P.y - 130, -6, .5, 0, { offset: .45, opacity: 1 })], { duration: 480, easing: SAI }); // do campo, do descarte, da arma ou da rede
+}
 
 /* ---------- luta ---------- */
 const CH = { ratos: ['ratazana_real', 'Ninhada em Fúria', 'Depois que 6 ratos morrem, ele recebe a Ratazana Real 10/10.', 'porao'], lobo: ['lobocinza', 'Sozinho Me Deito, Sem Chifres Me Levanto', 'Se tiver só uma criatura, ela ganha +1 de vida por turno.', 'patio'], slime: ['gosmicula', 'Divisão Celular', 'A cada 3 criaturas dele que morrem, invoca uma Gosmícula 0/1.', 'esgoto'], goblins: ['goblin_ko', 'Quinta Série', 'A cada 5 goblins que entram, todos os goblins dele recebem +1/+1.', 'penhor'], esqueletos: ['ossudo', 'Osso Duro de Roer', 'A cada 3 turnos, recebe um Cavaleiro Ossudo.', 'cemiterio'], cogumelo: ['mofo', 'Fungo Oportunista', 'Compra 1 carta quando uma maldição tira ataque da sua criatura.', 'horta'], bruxa: ['raio', 'Praga', 'Causa 1 de dano a você no fim do turno em que usar magia.', 'brejo'], troll: ['trollzinho', 'Regeneração', 'Recupera 1 de vida quando um Pedregulho mata uma criatura.', 'ponte'], alfa: ['loboalfa', 'Instinto', 'A cada 2 turnos dele, a primeira criatura que joga ataca na hora.', 'bosque'],
@@ -514,7 +564,7 @@ function comeca() {
   ger++; const g = ger, id = enemyOf(run), E = ENEMIES[id], volta = run.debug ? null : carregaLuta(run); b = volta?.luta ?? createBattle({ ...lutaDe(run), record: true }); novaConta(volta?.conta); if (run.debug?.half) b.sides.enemy.hp = Math.floor(b.sides.enemy.maxHp / 2);
   calaMusica(false); $('#rival').classList.remove('fera'); $('#cena').classList.remove('fera'); if (run.debug?.mao) { const { player: p, enemy: e } = b.sides; p.deck.push(...p.hand); p.hand = run.debug.mao.map(k => ({ uid: b.nextUid++, id: k })); p.maxMana = 6; e.maxMana = 3; } // Testar cartas: mão escolhida, 7 de mana e inimigo com 4
 
-  golpe?.fim?.(); $('#eu').classList.remove('avanca'); $('#rival').classList.remove('avanca'); sel = null; golpe = null; vagaJogada = null; busy = true; foco(null); dica(''); for (const k of [...U.keys()]) tiraU(k); for (const c of M.values()) c.el.remove(); M.clear(); document.querySelectorAll('.salto,.pap,.vaga,.faixa,.corte-golpe,.pata-golpe,.holofotes,.notinha,.clarao,.mostra,.aponta,.falsa').forEach(e => e.remove());
+  golpe?.fim?.(); $('#eu').classList.remove('avanca'); $('#rival').classList.remove('avanca'); sel = null; golpe = null; vagaJogada = null; busy = true; foco(null); dica(''); for (const k of [...U.keys()]) tiraU(k); for (const c of M.values()) c.el.remove(); M.clear(); document.querySelectorAll('.salto,.pap,.vaga,.faixa,.corte-golpe,.pata-golpe,.holofotes,.notinha,.clarao,.mostra,.voa,.aponta,.falsa').forEach(e => e.remove());
   $('#cena').innerHTML = paisagem(CH[id][3]); $('#prog h1').textContent = TITULOS[id]; $('#pedido').textContent = E.mission; $('#rplaca').textContent = E.name; $('#rival .figc').innerHTML = chefe(id); $('#rival').classList.toggle('inteiro', id === 'ratos'); $('#rival').setAttribute('aria-label', E.name);
   vestePremios(CLASSES[run.cls].name); $('#eu').dataset.cls = run.cls; $('#eu .figh').innerHTML = `<img src="${HER[run.cls]}" alt="" draggable="false">`; $('#poder .ic').innerHTML = ICONES[b.poder ?? run.cls]; carregado = false; $('#poder').classList.remove('tchan'); $('#arma').dataset.uid = $('#rarma').dataset.uid = $('#campo-eu').dataset.uid = $('#campo-ri').dataset.uid = ''; jaJogouCriatura = false;
   const P = $('#passivas'); P.innerHTML = ''; const add = (i, x, y, ri) => { const e = document.createElement('button'); e.className = ri ? 'extra ri' : 'extra'; e.style.cssText = `left:${x}px;top:${y}px`; e.innerHTML = ri ? quadro(ri) : quadro('p_' + i); e.setAttribute('aria-label', segredo(i) ? 'Passiva secreta' : PASSIVES[i].name); P.append(e); dicaObj(e, () => [segredo(i) ? '?' : PASSIVES[i].name, segredo(i) ? 'Ninguém voltou para contar.' : PASSIVES[i].text, ri ? 1560 : x, ri ? 206 : 740]); };
@@ -525,7 +575,7 @@ function comeca() {
   if (volta) { T.className = ''; T.onclick = null; for (const c of M.values()) c.novo = false; setTimeout(() => g === ger && faz(() => {}), 500); return; } // luta retomada: sem troca inicial
   T.innerHTML = `<div class="cx"><h2>Sua mão inicial</h2><p>Clique nas cartas que quer trocar. Só dá para trocar uma vez.</p><div class="grade">${H.map(c => mini(c.id, H.length > 4 ? .8 : .95, `data-u="${c.uid}" aria-pressed="false"`)).join('')}</div><button class="btn">Começar a luta</button></div>`; T.className = 'on'; T.querySelector('.btn').focus({ preventScroll: true });
   T.onclick = async e => { const c = e.target.closest('.mc'); if (c) { const u = +c.dataset.u; troca.has(u) ? troca.delete(u) : troca.add(u); c.classList.toggle('vai'); c.setAttribute('aria-pressed', troca.has(u)); T.querySelector('.btn').textContent = troca.size ? `Trocar ${troca.size} e começar` : 'Começar a luta'; return; }
-    if (!e.target.closest('.btn')) return; T.className = ''; T.onclick = null; mulligan(b, [...troca]); guarda(); desenha(b.events[0].snap); const l = [...M.values()]; l.forEach(c => { c.el.style.opacity = 0; }); for (const c of l) { if (g !== ger) return; c.el.style.opacity = ''; som('papel'); compra(c); await esp(110); } await esp(300); if (g === ger) faz(() => {}); };
+    if (!e.target.closest('.btn')) return; T.className = ''; T.onclick = null; if (g === ger) faz(() => mulligan(b, [...troca])); };
 }
 let liberou = false; // a vitória que acabou de acontecer liberou o baralho novo da classe
 function fim() { const g = ger, p = b.sides.player, won = b.winner === 'player'; busy = true; marcas(); liberou = won && b.enemyId === UNLOCK_ENEMY && !run.debug && !liberado(run.cls); if (liberou) { libera(run.cls); if (!run.dia) run.novas = true; } (won ? winBattle : loseBattle)(run, { enemyId: b.enemyId, won, turns: p.turns, hp: Math.max(0, p.hp), reason: b.endReason }); confereAgora(run, { b, venceu: won }); encerra(run); salva(); if (!run.debug) apagaLuta(run); setTimeout(() => g === ger && vai(won ? (run.stage === 'vitoria' ? 'final' : 'vitoria') : 'derrota'), calma ? 50 : 700); }

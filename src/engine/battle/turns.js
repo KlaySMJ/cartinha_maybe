@@ -33,7 +33,7 @@ export function startTurn(b, s) {
     if (side.field.turns !== null && --side.field.turns <= 0) clearField(b, s);
     resolveDeaths(b);
   }
-  for (const c of [...b.sides[other(s)].board, ...side.board]) if (c.equip?.by === s) def(c.equip).onTick?.(ctx(b, s, { self: c.uid }));
+  for (const c of [...b.sides[other(s)].board, ...side.board]) for (const q of [...c.equips]) if (q.by === s) def(q).onTick?.(ctx(b, s, { self: c.uid }));
   for (const c of [...side.board]) if (c.hp > 0 && !b.winner) def(c).onTurnStart?.(ctx(b, s, { self: c.uid }));
   resolveDeaths(b);
   if (!b.winner) draw(b, s);

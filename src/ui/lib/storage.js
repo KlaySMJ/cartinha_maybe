@@ -1,14 +1,27 @@
 // Salvamento no navegador. Se não houver espaço ou permissão, o jogo segue sem salvar.
-import { drawEnemies } from '../../engine/run/index.js';
+import { consertaRun } from '../../engine/run/index.js';
 import { UNLOCK_ENEMY } from '../../data/config.js';
 import { CARDS } from '../../data/cards/index.js';
 import { PASSIVES } from '../../data/passives/index.js';
+
+// Lê um item salvo. O que não dá para usar (texto quebrado ou versão mais nova que esta) vira null, mas antes vai para uma cópia ao lado,
+// porque o jogo vai gravar por cima. Nenhum progresso é apagado sem deixar essa cópia.
+const COPIA = '.copia';
+function le(chave, serve = () => true) {
+  let t = null; try { t = localStorage.getItem(chave); } catch { return null; }
+  if (t === null) return null;
+  try { const x = JSON.parse(t); if (x && typeof x === 'object' && serve(x)) return x; } catch { /* texto quebrado */ }
+  try { localStorage.setItem(chave + COPIA, t); } catch { /* sem espaço para a cópia */ }
+  return null;
+}
 
 // O Serviço do Dia tem lugar próprio: não apaga a run normal, nem a luta dela.
 const KEY = 'guild-for-hire.run', DIA = 'guild-for-hire.dia';
 export function saveRun(run) { try { localStorage.setItem(run.dia ? DIA : KEY, JSON.stringify(run)); } catch { /* sem salvamento */ } }
 export function loadRun(dia = false) {
-  try { const run = JSON.parse(localStorage.getItem(dia ? DIA : KEY)); return run?.v === 1 && !['derrota', 'vitoria'].includes(run.stage) ? drawEnemies(run) : null; } catch { return null; }
+  let pronta = null;
+  le(dia ? DIA : KEY, run => { if (run.v !== 1) return false; if (['derrota', 'vitoria'].includes(run.stage)) return true; try { pronta = consertaRun(run); } catch { pronta = null; } return !!pronta; });
+  return pronta;
 }
 // Luta em andamento, salva a cada jogada: sair e voltar continua do mesmo ponto. conta: o que as conquistas já contaram nela.
 const LUTA = 'guild-for-hire.luta', lugar = run => (run.dia ? LUTA + '.dia' : LUTA), chaveDe = run => [run.seed, run.cls, run.round, run.enemies[run.round - 1]].join('.');
@@ -18,7 +31,8 @@ export function apagaLuta(run) { try { localStorage.removeItem(lugar(run)); } ca
 export function carregaLuta(run) {
   try {
     const s = JSON.parse(localStorage.getItem(lugar(run))); if (run.stage !== 'missao' || s?.v !== 1 || s.chave !== chaveDe(run) || s.luta.phase === 'mulligan') return null;
-    for (const x of Object.values(s.luta.sides)) if ([...x.hand, ...x.deck, ...x.discard, ...x.board, ...(s.luta.escolha?.cartas || []), ...x.board.map(c => c.equip), x.weapon, x.field].some(c => c && !CARDS[c.id]) || x.passives.some(id => !PASSIVES[id])) return null;
+    for (const x of Object.values(s.luta.sides)) for (const c of x.board) { c.equips ??= c.equip ? [c.equip] : []; delete c.equip; } // luta salva quando cada criatura levava só um
+    for (const x of Object.values(s.luta.sides)) if ([...x.hand, ...x.deck, ...x.discard, ...x.board, ...(s.luta.escolha?.cartas || []), ...x.board.flatMap(c => c.equips), x.weapon, x.field].some(c => c && !CARDS[c.id]) || x.passives.some(id => !PASSIVES[id])) return null;
     for (const x of Object.values(s.luta.sides)) x.ativou ??= {}; // luta salva antes da contagem de passivas
     return { luta: { poder: null, escolha: null, regras: [], ...s.luta, events: [] }, conta: s.conta };
   } catch { return null; }
@@ -37,6 +51,6 @@ export function passivasVistas(cls) { try { return JSON.parse(localStorage.getIt
 export function lembraPassivas(cls, ids) { try { localStorage.setItem(VISTAS, JSON.stringify({ ...JSON.parse(localStorage.getItem(VISTAS)), [cls]: ids })); } catch { /* sem salvamento */ } }
 // Ficha das conquistas: vale para todas as runs. Quem conta e confere é src/engine/conquistas.js.
 const FICHA = 'guild-for-hire.conquistas';
-export function carregaFicha() { try { const f = JSON.parse(localStorage.getItem(FICHA)); return f?.v === 1 ? f : null; } catch { return null; } }
+export const carregaFicha = () => le(FICHA, f => f.v === 1);
 export function salvaFicha(f) { try { localStorage.setItem(FICHA, JSON.stringify(f)); } catch { /* sem salvamento */ } }
 export function clearRun() { try { localStorage.removeItem(KEY); } catch { /* nada a limpar */ } }

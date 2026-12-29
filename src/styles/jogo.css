@@ -88,7 +88,7 @@ svg .f{stroke:var(--ink);stroke-width:3;stroke-linejoin:round;stroke-linecap:rou
 .uni .num.mais{color:#a9f0c8}.uni .num.ferida{color:#ffc0b3}
 .uni .espera{position:absolute;left:-21px;top:-6px;width:42px;height:42px;display:none}
 .uni.dorme .espera{display:block}
-.uni .selo{position:absolute;left:56px;bottom:170px;width:66px;height:66px}
+.uni .selos{position:absolute;left:56px;top:-234px;display:flex;flex-direction:column;pointer-events:none}.uni .selo{position:relative;flex:none}
 /* hud */
 #rival .plaq{top:-34px;background:var(--rosa)}
 #rival.valida .figc{filter:drop-shadow(5px 0 0 var(--coral)) drop-shadow(-5px 0 0 var(--coral)) drop-shadow(0 -5px 0 var(--coral))}
@@ -195,7 +195,7 @@ svg .f{stroke:var(--ink);stroke-width:3;stroke-linejoin:round;stroke-linecap:rou
 #rival .vida{position:absolute;right:-26px;top:62px;width:112px;height:112px}#rival .vida svg{position:absolute;inset:0;width:100%;height:100%}#rival .vida .num{position:absolute;inset:0;display:grid;place-items:center;font-size:56px}
 .placa{left:1190px;top:62px;z-index:52;white-space:nowrap;transform:rotate(-1.5deg);background:var(--rosa);color:var(--ink);border:5px solid var(--ink);border-radius:10px 13px 9px 14px;padding:3px 20px 6px;font:700 calc(27px*var(--t))/1.2 Gra}
 #foco{left:46px;top:84px;width:342px;height:513px;z-index:56;pointer-events:none;opacity:0;transition:opacity .12s}#foco .carta{left:0;top:0;transform:scale(1.14);transform-origin:0 0;border-radius:20px 26px 18px 22px/22px 18px 24px 18px;box-shadow:0 12px 0 #1a102077}
-.uni .et,.uni .espera,.uni .selo{z-index:3}
+.uni .et,.uni .espera,.uni .selos{z-index:3}
 #rival{top:-6px}#rival .figc img{width:300px;left:20px}#rival .figc::after{content:"";position:absolute;left:-6px;right:-6px;top:290px;height:26px;background:var(--mad);border:5px solid var(--ink);border-radius:7px 9px 8px 6px;box-shadow:inset 0 -7px 0 #7a4636}
 #rival{height:350px}#rival .figc img{top:24px}#rival .figc::after{top:316px}
 #rival.inteiro{height:436px;left:780px;width:360px}#dica{top:784px!important;z-index:65!important}#rival.inteiro .figc::after{display:none}#rival.inteiro .figc img.novo{width:auto;height:480px;left:50%;top:-44px;transform:translateX(-50%)}
@@ -208,7 +208,7 @@ svg .f{stroke:var(--ink);stroke-width:3;stroke-linejoin:round;stroke-linecap:rou
 .menosn{color:#cdb0ff!important}.mais{color:#a9f0c8!important}.ferida{color:#ffc0b3!important}
 .carta.campo .aba{left:24px;right:24px;width:auto;top:-9px;height:20px;border-radius:5px}.carta.campo .aba::before,.carta.campo .aba::after{content:"";position:absolute;top:1px;width:12px;height:12px;border-radius:50%;background:var(--latao);border:3px solid var(--ink)}.carta.campo .aba::before{left:14px}.carta.campo .aba::after{right:14px}
 .carta.arma .aba{display:none}.carta.arma .corpo{border-radius:8px;box-shadow:inset 0 -10px 0 #1a102038,inset 0 0 0 7px #aeb7cc}.arma .texto{padding-bottom:30px}
-.uni .selo{border:4px solid var(--ink);border-radius:50%;overflow:hidden;background:var(--verde);width:64px;height:64px;box-shadow:0 0 0 4px var(--verde)}.uni .selo.mald{box-shadow:0 0 0 4px #8a5fc4}.uni .selo[hidden]{display:none}.uni.rival .selo{bottom:138px;left:50px}
+.uni .selo{border:4px solid var(--ink);border-radius:50%;overflow:hidden;background:var(--verde);width:64px;height:64px;box-shadow:0 0 0 4px var(--verde)}.uni .selo.mald{box-shadow:0 0 0 4px #8a5fc4}.uni.rival .selos{top:-202px;left:50px}.uni .selo:not(:only-child){width:50px;height:50px}.uni .selo+.selo{margin-top:-4px}.uni .selo.resto{display:grid;place-items:center;font-size:24px;background:var(--ink);color:#fff}
 .ofer{position:absolute;left:-130px;top:-92px;z-index:23;background:#8a5fc4;border:4px solid var(--ink);border-radius:10px;padding:5px 12px;font:700 calc(18px*var(--t))/1.15 Gra}.ofer:hover{transform:translateY(-3px)}.ofer[hidden]{display:none}
 #arma{left:386px;top:762px;width:100px;height:100px;z-index:53}#arma[hidden],#rarma[hidden],.cpo[hidden]{display:none}.disco{position:absolute;inset:0;border-radius:50%;border:6px solid var(--ink);overflow:hidden;background:var(--lilas)}
 #arma .et,#rarma .et{position:absolute;width:54px;height:54px;bottom:-16px;z-index:2}#arma .et .num,#rarma .et .num{position:absolute;inset:0;display:grid;place-items:center;font-size:29px}#arma .at,#rarma .at{left:-14px}#arma .vi,#rarma .vi{right:-14px}
@@ -416,3 +416,7 @@ svg .f{stroke:var(--ink);stroke-width:3;stroke-linejoin:round;stroke-linecap:rou
 .cel #tela .deck b{font-size:34px}.cel #tela .deck span{font-size:25px;line-height:1.15}
 .cel .info{font-size:28px;line-height:1.22}.cel .contrato{top:930px}.cel .contrato .diz{font-size:24px;line-height:1.12}.cel .contrato .diz b{font-size:29px}
 .cel .pedido{top:172px;padding-top:52px}.cel #tela .pedido h1{font-size:80px}.cel .pedido .car{margin-top:16px;font-size:35px}.cel .acoes{margin-top:28px}.cel .hab{margin-top:26px;padding-top:26px}
+/* Carta em viagem (embaralhar, cópia) e verso padrão do jogador. */
+.voa{left:-150px;top:-225px;pointer-events:none}.costas.azul{background:var(--carb);box-shadow:inset 0 -10px 0 #1a102040,inset 0 0 0 12px #3b3f9a,inset 0 0 0 15px #1a102055}
+#eu.valida .figh{filter:drop-shadow(4px 0 0 var(--ceu)) drop-shadow(-4px 0 0 var(--ceu)) drop-shadow(0 -4px 0 var(--ceu)) drop-shadow(0 0 9px #8fe3ff)}#eu.valida{cursor:pointer}
+#insp dt.eq{color:#8fd0b2}#insp dt.mald{color:#cdb0ff}

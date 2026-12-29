@@ -9,6 +9,9 @@ import { getWeaponAtk } from './battle/index.js';
 // soma: totais entre runs; rec: recordes. As chaves estão em estatistica(), mais abaixo, e são as mesmas das condições (cond) de descobertas e poderes.
 // achados: descobertas e poderes alternativos já liberados. O resto da Ficha da Guilda (perfil, histórico) está em engine/ficha.js.
 export const fichaNova = () => ({ v: 1, feitas: {}, cartas: [], venceu: {}, runs: {}, rodada: 0, uso: {}, soma: {}, rec: {}, achados: {}, estilos: {}, nivel: {}, perfil: {}, chefes: {}, historico: [], dias: {} });
+// Ficha salva por cima da nova: o que falta ou veio com o formato errado fica com o valor inicial, e o resto do progresso é mantido.
+const forma = x => (Array.isArray(x) ? 'lista' : x === null ? 'nada' : typeof x);
+export function juntaFicha(salva) { const f = fichaNova(); for (const k in salva || {}) if (!(k in f) || forma(salva[k]) === forma(f[k])) f[k] = salva[k]; return f; }
 export const contaNova = () => ({ meuTurno: false, agiu: false, dano: 0, maxDano: 0, dele: 0, maxDele: 0, minhas: 0, maxMinhas: 0, cartas: 0, maxCartas: 0, parado: 0, maxParado: 0, criaturas: 0, fenix: 0, capturadas: 0, toques: 0, maxGolpe: 0, perdeu: false, sufoco: false, mesaCheia: false, barril: false, ratazana: false, bis: false, telaAzul: false, poder: false, origem: null, alvo: null, golpe: null, fonte: null, acao: 0, magias: 0, cura: 0, invocou: 0, efeitos: 0, protecao: 0, ativou: {}, folha: {} });
 
 // Um evento do motor por vez, na ordem. ev.snap é a luta naquele instante.

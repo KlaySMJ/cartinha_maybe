@@ -12,7 +12,7 @@ import { drawn } from '../src/ui/art/index.js';
 function setup(cls, { hand = [], mine = [], foes = [], passives = [], weapon, deck } = {}) {
   const b = B.createBattle({ cls, deck: deck || Array(20).fill('cavaleiro'), enemyId: 'slime', passives, seed: 7 });
   b.sides.enemy.passives = []; B.mulligan(b, []);
-  const put = (s, id, slot) => { const d = CARDS[id], c = { uid: b.nextUid++, id, owner: s, slot, atk: d.atk, hp: d.hp, maxHp: d.hp, tempAtk: 0, kw: [], tempKw: [], equip: null, sick: false, attacks: 1 }; b.sides[s].board.push(c); return c; };
+  const put = (s, id, slot) => { const d = CARDS[id], c = { uid: b.nextUid++, id, owner: s, slot, atk: d.atk, hp: d.hp, maxHp: d.hp, tempAtk: 0, kw: [], tempKw: [], equips: [], sick: false, attacks: 1 }; b.sides[s].board.push(c); return c; };
   const p = b.sides.player; p.mana = p.maxMana = 20; p.hand = hand.map(id => ({ uid: b.nextUid++, id }));
   const m = mine.map((id, i) => put('player', id, i)), f = foes.map((id, i) => put('enemy', id, i));
   if (weapon) p.weapon = { uid: b.nextUid++, id: weapon, atk: CARDS[weapon].atk, dur: CARDS[weapon].dur, kw: [], attacks: 1 };
@@ -55,9 +55,9 @@ test('Meditação Guiada: só o primeiro ataque do herói sai sem troco', () => 
 test('Equipados: Colecionador, Panela, Asa, Anão, Armadura e Achados', () => {
   let x = setup('cacador', { hand: ['panela', 'asa'], mine: ['colecionador'], foes: ['orc'], passives: ['boasvindas'] }), c = x.m[0];
   x.joga(0, [c.uid]); assert.deepEqual([B.getAtk(x.b, c), c.hp, c.block], [4, 5, true]); // 2/2, +0/+1 da Panela, +1/+1 dele e +1/+1 da passiva
-  x.joga(1, [c.uid]); assert.deepEqual([B.getAtk(x.b, c), c.hp], [6, 6]); assert.ok(B.attackTargets(x.b, c).includes('hero:enemy'));
+  x.joga(1, [c.uid]); assert.deepEqual([B.getAtk(x.b, c), c.hp], [6, 7]); assert.ok(B.attackTargets(x.b, c).includes('hero:enemy'));
   x = setup('cacador', { hand: ['anao'] }); x.joga(0); assert.deepEqual(x.p.hand.map(q => q.id), ['panela']);
-  x = setup('cacador', { hand: ['emprestada'] }); x.p.deck.push({ uid: 700, id: 'asa' }); const n = x.p.deck.length; x.joga(0); c = x.p.board[0]; assert.equal(c.equip.id, 'asa'); assert.equal(x.p.deck.length, n - 1);
+  x = setup('cacador', { hand: ['emprestada'] }); x.p.deck.push({ uid: 700, id: 'asa' }); const n = x.p.deck.length; x.joga(0); c = x.p.board[0]; assert.equal(c.equips[0].id, 'asa'); assert.equal(x.p.deck.length, n - 1);
   x = setup('cacador', { hand: ['achados'] }); x.p.discard = [{ uid: 701, id: 'panela' }, { uid: 702, id: 'asa' }, { uid: 703, id: 'orc' }]; x.joga(0); assert.deepEqual(x.p.hand.map(q => q.id), ['asa', 'cavaleiro']);
   // equipamento do outro lado não conta
   x = setup('cacador', { foes: [], mine: ['colecionador'] }); B.endTurn(x.b); x.e.mana = 9; x.e.hand = [{ uid: 900, id: 'pendrive' }]; B.playCard(x.b, 'enemy', 900, { targets: [x.m[0].uid] }); assert.equal(x.m[0].atk, 2);

@@ -11,7 +11,7 @@ export function nextStep(b, sel) {
   const spec = (d.target || [])[sel.targets.length];
   const valid = spec ? validTargets(b, 'player', spec, d) : [];
   // criatura com alvo ao entrar: sem alvo na mesa, entra mesmo assim
-  if (spec && (valid.length || d.type !== 'criatura')) return { kind: 'target', valid, hint: LIMITE[spec] ? `Escolha quem capturar: até ${LIMITE[spec]} de vida.` : spec === 'envenenada' ? 'Escolha uma criatura com Veneno.' : spec === 'aliada' ? 'Escolha uma criatura sua.' : spec === 'inimigo' ? 'Escolha um inimigo.' : spec === 'inimiga' ? 'Escolha uma criatura inimiga.' : 'Escolha uma criatura.' };
+  if (spec && (valid.length || d.type !== 'criatura')) return { kind: 'target', valid, hint: LIMITE[spec] ? `Escolha quem capturar: até ${LIMITE[spec]} de vida.` : spec === 'envenenada' ? 'Escolha uma criatura com Veneno.' : spec === 'aliada' ? 'Escolha uma criatura sua.' : spec === 'aliado' ? 'Escolha uma criatura sua ou o seu herói.' : spec === 'inimigo' ? 'Escolha um inimigo.' : spec === 'inimiga' ? 'Escolha uma criatura inimiga.' : 'Escolha uma criatura.' };
   if (d.type === 'criatura' && sel.slot === undefined) return { kind: 'slot', valid: openSlots(b, 'player', sel.tributes), hint: 'Escolha a coluna.' };
   return { kind: 'confirm', valid: [], hint: 'Solte a carta para usar.' };
 }

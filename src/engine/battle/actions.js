@@ -162,10 +162,9 @@ function strike(b, c, target) {
     if (c.hp <= 0) def(t).onKill?.(ctx(b, t.owner, { self: target }));
     if (excess > 0 && hasKw(b, c, 'Atropelar')) feriu(damageHero(b, foe, excess));
   }
-  if (typeof target === 'number' && c.hp > 0 && find(b, target)?.hp <= 0) def(c).onKill?.(ctx(b, c.owner, { self: uid }));
   if (c.hp > 0) def(c).onAttack?.(ctx(b, c.owner, { self: uid }));
   c.attacked = true;
-  if (c.equip) def(c.equip).onWearerAttack?.(ctx(b, c.equip.by, { self: uid }));
+  for (const q of [...c.equips]) def(q).onWearerAttack?.(ctx(b, q.by, { self: uid }));
   if (typeof target === 'number') { const t = find(b, target); if (t) def(t).onAttacked?.(ctx(b, t.owner, { self: target }), uid); }
   foeAttacked(b, c.owner, uid, target);
   resolveDeaths(b);
@@ -190,7 +189,7 @@ export function choose(b, uid = null) {
   if (uid !== null && (!card || def(card).type !== 'criatura')) throw new Error('Escolha uma criatura.');
   b.escolha = null;
   side.deck.push(...e.cartas.filter(c => c !== card));
-  if (card) { side.hand.push(card); emit(b, 'draw', { side: b.active, uid: card.uid }, `${def(card).name} foi contratado.`); }
+  if (card) { side.hand.push(card); emit(b, 'draw', { side: b.active, uid: card.uid, de: 'escolha' }, `${def(card).name} foi contratado.`); }
 }
 
 // Executa uma ação descrita como dados (usado pelo inimigo, pelo simulador e pelos testes).

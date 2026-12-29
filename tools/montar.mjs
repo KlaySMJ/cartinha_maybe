@@ -4,6 +4,7 @@
 import { context } from 'esbuild';
 import { fileURLToPath } from 'node:url';
 import { mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { valida } from './validar.mjs';
 
 const watch = process.argv.includes('--observar');
 // Junta todo .mp3 de src/ui/sons, sem precisar listar um por um. As músicas (musica*.mp3) são grandes e saem
@@ -33,5 +34,7 @@ const ctx = await context({
   loader: { '.woff2': 'dataurl', '.webp': 'file', '.mp3': 'dataurl' }, assetNames: 'arte/[name]', publicPath: 'dist', plugins: [sons], logLevel: 'info',
   banner: { js: '// Gerado por "npm run montar". Edite os arquivos em src/, não este.', css: '/* Gerado por "npm run montar". Edite os arquivos em src/, não este. */' },
 });
+const erros = await valida();
+if (erros.length) { console.error(`Dados com problema:\n${erros.join('\n')}`); if (!watch) { await ctx.dispose(); process.exit(1); } }
 await ctx.rebuild();
 if (watch) { await ctx.watch(); console.log('Observando src/. Salve um arquivo e atualize a página. Ctrl+C para parar.'); } else await ctx.dispose();

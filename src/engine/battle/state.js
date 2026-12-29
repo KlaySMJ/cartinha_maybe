@@ -6,10 +6,16 @@ import { PASSIVES } from '../../data/passives/index.js';
 import { ENEMY_EXTRA_MANA, LAST_ROUND, playerHp, START_HAND } from '../../data/config.js';
 import { shuffle } from '../rng.js';
 import { ctx, summon } from './effects.js';
+import { emit } from './events.js';
 import { startTurn } from './turns.js';
 import { weaponState } from './weapons.js';
 
+// Um id errado para na criação da luta, dizendo de quem é: sem isso, o erro só aparece longe da causa (foi assim com as passivas do Rodolf).
+const exige = (tabela, tipo, id, onde) => { if (!Object.hasOwn(tabela, id)) throw new Error(`${tipo} "${id}" não existe (${onde}).`); return tabela[id]; };
+
 function makeSide(b, id, name, baseHp, ids, passives) {
+  for (const p of passives) exige(PASSIVES, 'Passiva', p, `passivas de ${name}`);
+  for (const i of ids) exige(CARDS, 'Carta', i, `baralho de ${name}`);
   const sum = key => passives.reduce((n, p) => n + (PASSIVES[p][key] || 0), 0);
   const hp = baseHp + sum('extraHp');
   const deck = shuffle(b, ids.map(i => ({ uid: b.nextUid++, id: i })));
@@ -26,6 +32,7 @@ function makeSide(b, id, name, baseHp, ids, passives) {
 export const vidaDoChefe = (id, caracteristicas = []) => ENEMIES[id].hp + (caracteristicas.includes('vida') ? 3 : 0) + (caracteristicas.includes('final') && ENEMIES[id].round === LAST_ROUND ? 10 : 0);
 
 export function createBattle({ deck, enemyId, passives = [], cls = 'cacador', seed = 1, bonusHp = 0, novas = false, descobertas = [], poder = null, caracteristicas = [], record = false }) {
+  exige(ENEMIES, 'Inimigo', enemyId, 'criação da luta'); exige(CLASSES, 'Classe', cls, 'criação da luta');
   const b = { rng: seed | 0, nextUid: 1, entered: 0, phase: 'mulligan', active: 'player', winner: null, endReason: '', enemyId, cls, novas, descobertas, poder, escolha: null, regras: caracteristicas, record, events: [], sides: {} };
   const e = ENEMIES[enemyId], regra = k => caracteristicas.includes(k); // Características da Guilda, em data/contratos.js
   const enemyDeck = Object.entries(e.deck).flatMap(([id, n]) => Array(n).fill(id));
@@ -41,7 +48,7 @@ export function createBattle({ deck, enemyId, passives = [], cls = 'cacador', se
 
 export function newCreature(card, owner) {
   const d = CARDS[card.id];
-  return { uid: card.uid, id: card.id, owner, slot: null, atk: d.atk, hp: d.hp, maxHp: d.hp, tempAtk: 0, kw: [], tempKw: [], equip: null, sick: true, attacks: 1 };
+  return { uid: card.uid, id: card.id, owner, slot: null, atk: d.atk, hp: d.hp, maxHp: d.hp, tempAtk: 0, kw: [], tempKw: [], equips: [], sick: true, attacks: 1 };
 }
 
 export function mulligan(b, uids) {
@@ -52,6 +59,7 @@ export function mulligan(b, uids) {
   p.hand.push(...p.deck.splice(0, out.length));
   p.deck = shuffle(b, [...p.deck, ...out]);
   b.phase = 'main';
+  emit(b, 'deal'); // a mão é distribuída antes de qualquer efeito de início de luta
   for (const s of ['player', 'enemy']) for (const id of b.sides[s].passives) PASSIVES[id].onBattleStart?.(ctx(b, s));
   if (b.regras?.includes('plantao') && ENEMIES[b.enemyId].round >= 6) dePlantao(b);
   startTurn(b, 'player');

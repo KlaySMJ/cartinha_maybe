@@ -16,7 +16,7 @@ import { VOZES } from '../src/ui/invocacoes.js';
 function setup(cls, { hand = [], mine = [], foes = [], passives = [], weapon, enemy = 'slime' } = {}) {
   const b = B.createBattle({ cls, deck: Array(20).fill('cavaleiro'), enemyId: enemy, passives, seed: 7 });
   b.sides.enemy.passives = []; B.mulligan(b, []);
-  const put = (s, id, slot) => { const d = CARDS[id], c = { uid: b.nextUid++, id, owner: s, slot, atk: d.atk, hp: d.hp, maxHp: d.hp, tempAtk: 0, kw: [], tempKw: [], equip: null, sick: false, attacks: 1 }; b.sides[s].board.push(c); return c; };
+  const put = (s, id, slot) => { const d = CARDS[id], c = { uid: b.nextUid++, id, owner: s, slot, atk: d.atk, hp: d.hp, maxHp: d.hp, tempAtk: 0, kw: [], tempKw: [], equips: [], sick: false, attacks: 1 }; b.sides[s].board.push(c); return c; };
   const p = b.sides.player, e = b.sides.enemy; p.mana = p.maxMana = 20; p.hand = hand.map(id => ({ uid: b.nextUid++, id }));
   const m = mine.map((id, i) => put('player', id, i)), f = foes.map((id, i) => put('enemy', id, i));
   if (weapon) p.weapon = { uid: b.nextUid++, id: weapon, atk: CARDS[weapon].atk, dur: CARDS[weapon].dur, kw: [], attacks: 1 };
