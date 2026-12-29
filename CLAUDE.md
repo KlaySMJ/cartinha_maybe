@@ -28,7 +28,7 @@ Jogo de cartas roguelite para navegador, em JavaScript puro com esbuild. K fala 
 - **Luta:** chefe grande no meio e carta em foco grande na esquerda. Sem "Últimas ações", sem botão de recomeçar e sem a dica "ou ataque com o goblin".
 - **Mesa inimiga vazia:** clicar na criatura já ataca o chefe.
 - **Tela de missão:** só o resumo da habilidade. Sem a vida do jogador e sem "O que esperar".
-- **Frases de piada:** só aparecem no Compêndio, na carta ampliada. No resto do jogo a carta mostra só o efeito, e a carta sem efeito fica com a caixa vazia.
+- **Frases de piada:** ocultas em todo o jogo desde 29/12, inclusive no Compêndio. A chave é `PIADAS`, em `textos.js`. A carta sem efeito fica com a caixa vazia.
 - **Não aprovado:** `docs/redesign/04_PROPOSTAS_NAO_APROVADAS.md` e os inimigos de `docs/redesign/06_DIRECAO_E_IDEIAS.md`.
 
 ## Rodadas 4 a 7 (feito em outra máquina, juntado em 25/12)
@@ -305,9 +305,25 @@ K escolheu "A coroa se parte", de `docs/rodolf-proposta.md`; cartas, vida e java
 - **Javali redesenhado, a pedido de K (29/12):** mais bestial (pelo eriçado, boca aberta com dentes, presas maiores, orelha rasgada) e sem a crina e a capa vermelhas. O fundo e o ícone da passiva também deixaram de ser vermelhos. Os olhos seguem vermelhos, confirmado por K; a pedra da coroa também ficou vermelha. Desenho `javali`, em `rodolf.js`.
 - **Escolhas nossas, a confirmar:** os avisos "A coroa se parte!" e "O rei está acuado!" e o desenho da coroa rachada.
 
+## Fase 2 do PRD (29/12)
+
+Proposta aprovada por K (`docs/fase-2-proposta.md`), com as mudanças que ele pediu ao ver cada tela. Relatório: `docs/relatorio-fase-2.md`. Nenhuma regra mudou.
+
+- **Topo da luta:** só "Turno N". Um só controle de volume, dentro de Ajustes; a tecla M continua.
+- **Título do jogador:** embaixo do nome da classe, menor.
+- **Menu:** Continuar, Jogar, Guilda e Compêndio. **Jogar** troca os botões, no mesmo lugar, por Nova run, Serviço do Dia e Voltar, sem abrir janela. Sem run salva, Continuar não aparece.
+- **Guilda e Compêndio:** janelas com abas. Chefes aparece nas duas, com o mesmo código (`listaChefes`).
+- **Palavras-chave:** `src/data/keywords.js` (`PALAVRAS`) e `src/ui/palavras.js`. Termo novo em carta precisa entrar no catálogo; o teste cobra.
+- **Histórico da luta:** `src/ui/diario.js`, botão no topo e tecla H. Uma jogada por linha, com o desenho de quem fez e de quem sofreu; parar o mouse mostra a frase. Salvo em `<luta>.historico`, fora do estado da luta. Evento novo do motor precisa de uma entrada em `FAZ`, ou aparece só com o texto dele.
+- **Conclusão:** o selo "Quitado" é o contrato com os dez serviços marcados e a palavra carimbada (`quitado.js`; K recusou o carimbo simples e o lacre de cera). As passivas são só as medalhas. K ainda não viu este selo.
+- **Baralhos:** tipo e uma frase de estratégia (`PLANO`, em `src/ui/classes.js`; textos nossos, a confirmar).
+- **Escolha de passiva:** mostra as que o jogador já tem.
+- **Recusado por K:** "Combina com" nas passivas e nas cartas especiais, as três linhas de perfil da classe e o gráfico de custos na caixa do baralho.
+
 ## Depois
 
-- **Fase 2 do PRD:** proposta em `docs/fase-2-proposta.md`, esperando K decidir fontes, histórico e nomes das palavras-chave. Nada implementado.
+- **Fase 2 do PRD:** falta só a comparação das fontes (Grenze Gotisch e Bree Serif, pacotes `@fontsource`, licença OFL). K aprova a comparação antes de trocar no jogo. Depois, Fase 3.
+- Achar um lugar para o gráfico de custos do baralho, que K mandou tirar da caixa porque quebrava o texto.
 
 - Ajustar os números do Rodolf com K e dar a ele vozes e imagens próprias (falta no brief).
 - Terceiro inimigo das rodadas 8 e 9.

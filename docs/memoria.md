@@ -28,7 +28,8 @@ São 10 rodadas planejadas e todas jogáveis (a 8 e a 9 com dois inimigos cada; 
 - Da rodada 6 em diante, todo inimigo tem **2 passivas**. Da 7 em diante, elas são **agressivas**.
 - Baralho inimigo grande nas rodadas altas, para o jogador não vencer porque as cartas do inimigo acabaram. Hoje: 12, 15, 18, 21, 24, 30, 34, 38, 40 e 42 cartas nas rodadas 1 a 10. No máximo 3 cópias de cada carta.
 - Toda rodada nova traz também algumas cartas que compram cartas, para os dois lados.
-- A frase de piada só aparece no Compêndio, na carta ampliada. Fora dele, carta sem efeito fica sem texto.
+- A frase de piada não aparece em lugar nenhum desde 29/12 (`PIADAS = false`, em `src/ui/textos.js`). Os textos continuam guardados. Carta sem efeito fica sem texto.
+- K prefere tela limpa: recusou "Combina com", as linhas Joga com, Ponto forte e Limitação, o gráfico de custos na caixa do baralho e caixas brancas em volta das medalhas.
 - Cada classe tem dois baralhos iniciais. O segundo é liberado ao vencer o Silverpawn com ela (seção 2.4 de `docs/regras.md`). Carta com `inicial` nunca entra em pacote ou loja; carta com `novo` é recompensa: só a do quinto tipo depende do desbloqueio.
 - Carta nova do jogador precisa ter efeito. O dono acha que já há cartas demais só com ataque e vida.
 - Passiva do jogador que funciona em todo turno costuma ficar forte demais. Prefira "uma vez por luta" ou "a cada 2 turnos".

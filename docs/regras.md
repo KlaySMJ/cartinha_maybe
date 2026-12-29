@@ -174,7 +174,7 @@ São 10 rodadas. Nas rodadas 2, 3, 4, 6 e 7, o jogador escolhe entre dois chefes
 **Passivas (depois das rodadas 1 e 5):** 1 entre 3, sendo 2 da classe (de 7) e 1 geral (de 6). A oferta não repete a da última run com a mesma classe. Valem até o fim da run.
 
 **Cartas especiais:** 1 entre 3, depois das rodadas 3, 6 e 9. São 8 por classe **[S32]**, mais 2 por classe que o jogador libera (seção "Cartas de Descoberta"). A oferta não é um sorteio cego:
-- A primeira carta combina com o plano da run, se houver alguma: um tipo que tenha pelo menos 3 cartas no baralho. As outras saem por peso, com o mesmo critério.
+- A primeira carta combina com o plano da run, se houver alguma: um tipo que tenha pelo menos 3 cartas no baralho. As outras saem por peso, com o mesmo critério. A tela não diz com o que a carta combina (pedido de K, 29/12).
 - A tela diz por que cada carta apareceu.
 
 **Bolsa de moedas:** as moedas ficam na run. A guilda paga 2 depois da rodada 3, 3 depois da 5 e 4 depois da 9, ao abrir a loja, e o que sobra vale na próxima. Contratos difíceis pagam a mais (ver "Contratos").
@@ -1311,7 +1311,7 @@ Cada patamar é uma conquista com frase própria. O prêmio vem no último.
 
 # 8. A guilda fora da run
 
-**Ficha da Guilda** (botão no menu)
+**Ficha da Guilda** (menu, **Guilda**, com Conquistas e Balcão nas outras abas)
 - Resumo por classe (runs, vitórias, melhor rodada, menos turnos e classe de contrato liberada), chefes enfrentados, recordes, totais e as 30 últimas runs.
 - A tela de derrota e a de conclusão mostram o que a run acrescentou.
 - **Balcão:** o Balcão Personalizado. Escolhe título, verso, moldura e sineta entre os prêmios já ganhos.
