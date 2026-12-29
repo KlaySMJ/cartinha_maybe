@@ -9,6 +9,7 @@ import { ALVOS, progresso } from '../engine/conquistas.js';
 import { funcionario, nivelLiberado, perfilDe, resumoDoDia } from '../engine/ficha.js';
 import { servicoDoDia } from '../engine/run/dia.js';
 import { nomeDoBaralho } from '../engine/run/index.js';
+import { marca } from './palavras.js';
 import { amostra, emUso, tituloEmUso, ficha, temPremio } from './conquistas.js';
 import { ICONES } from './poderes.js';
 
@@ -36,7 +37,7 @@ const barraDe = cond => { const n = progresso(ficha, cond); return `<u class="fi
 export function escolhaPoder(cls, atual) {
   const pw = poderDe(cls, atual), solto = poderSolto(cls, atual);
   return `<div class="poderes" role="group" aria-label="Poder heroico">${[null, ...Object.keys(CLASSES[cls].poderes)].map(id => { const P = poderDe(cls, id), s = poderSolto(cls, id); return `<button class="pw ${id === atual ? 'sim' : ''} ${s ? '' : 'preso'}" data-a="poder" data-v="${id ?? ''}" aria-pressed="${id === atual}" aria-label="${P.name}${s ? '' : ', trancado'}"><svg viewBox="0 0 104 104"><circle cx="52" cy="52" r="46" class="o" fill="#2f2a55"/>${ICONES[id ?? cls]}</svg>${s ? '' : '<svg class="cad" viewBox="0 0 100 100"><use href="#s-cadeado"/></svg>'}</button>`; }).join('')}</div>
-<div class="info poderinfo"><b>${pw.name}</b>${pw.text}${solto ? '' : `<span>Para liberar: ${pw.cond.texto}${barraDe(pw.cond)}</span>`}</div>`;
+<div class="info poderinfo"><b>${pw.name}</b>${marca(pw.text)}${solto ? '' : `<span>Para liberar: ${pw.cond.texto}${barraDe(pw.cond)}</span>`}</div>`;
 }
 
 /* ---------- descobertas no Compêndio ---------- */
@@ -58,7 +59,7 @@ export function telaDia(dia, andando) {
   return `<h1 style="left:0;right:0;top:40px;text-align:center">Serviço de ${br(dia)}</h1><div class="chao" style="left:180px;top:930px;width:480px;height:76px"></div><img class="heroi" src="${heroi(s.cls)}" alt="${C.name}" style="left:420px;top:190px;height:790px;translate:-50% 0">
 <div class="folhadia"><p>${pronto ? 'Você já cumpriu o serviço de hoje. Amanhã tem outro, e faltar não custa nada.' : 'Uma run por dia, igual para todo mundo: mesmas cartas iniciais, mesmos chefes, mesmas regras. Só vale uma tentativa.'}</p>
 <div class="linhadia"><div class="obj">${quadro(antigo ? andando.deck[0] : s.deck[0])}</div><div><b>${C.name}</b>${antigo ? nomeDoBaralho(s.cls, andando.baralho) : `${s.deck.length} cartas iniciais, sorteadas para hoje.`}</div>${antigo ? '' : '<button class="btn sec men" data-a="vebaralhodia">Ver cartas</button>'}</div>
-<div class="linhadia"><div class="obj"><svg viewBox="0 0 104 104"><circle cx="52" cy="52" r="52" fill="#2f2a55"/>${ICONES[s.poder ?? s.cls]}</svg></div><div><b>${pw.name}</b>${pw.text}</div></div>
+<div class="linhadia"><div class="obj"><svg viewBox="0 0 104 104"><circle cx="52" cy="52" r="52" fill="#2f2a55"/>${ICONES[s.poder ?? s.cls]}</svg></div><div><b>${pw.name}</b>${marca(pw.text)}</div></div>
 <h3>Características de hoje</h3>${listaCaracteristicas(s.caracteristicas)}
 ${pronto ? `<textarea readonly rows="3" aria-label="Resultado para copiar">${pronto}</textarea>` : ''}</div>
 <button class="btn sec men" data-a="menu" style="left:900px;top:960px">Voltar</button>${pronto ? '<button class="btn" data-a="copiadia" style="left:1090px;top:944px">Copiar resultado</button>' : `<button class="btn" data-a="${andando && !ontem ? 'continuadia' : 'comecadia'}" style="left:1090px;top:944px">${andando && !ontem ? 'Continuar o serviço' : 'Começar o serviço'}</button>`}${ontem ? `<button class="btn sec men" data-a="continuadia" style="left:1480px;top:960px;white-space:nowrap">Terminar o de ${br(andando.dia)}</button>` : ''}`;

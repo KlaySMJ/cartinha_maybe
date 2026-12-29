@@ -8,7 +8,7 @@ import { CARDS } from '../src/data/cards/index.js';
 import { CLASSES } from '../src/data/classes/index.js';
 import { ENEMIES } from '../src/data/enemies/index.js';
 import { PASSIVES } from '../src/data/passives/index.js';
-import { KEYWORDS } from '../src/data/keywords.js';
+import { PALAVRAS } from '../src/data/keywords.js';
 import { CARACTERISTICAS, VITORIA } from '../src/data/contratos.js';
 import { CATEGORIAS, CONQUISTAS, TIPOS } from '../src/data/conquistas.js';
 import { LAST_ROUND } from '../src/data/config.js';
@@ -59,7 +59,7 @@ export function validaDados({ cartas = CARDS, classes = CLASSES, inimigos = ENEM
     for (const k of d.type === 'criatura' ? ['atk', 'hp'] : d.type === 'arma' ? ['atk', 'dur'] : []) if (!num(d[k])) err(q, `"${k}" inválido (${d[k]})`);
     if (d.type === 'criatura' && d.hp < 1) err(q, 'criatura com menos de 1 de vida');
     if (!['criatura', 'arma'].includes(d.type) && !d.text) err(q, 'sem texto do efeito');
-    for (const k of d.kw || []) if (!KEYWORDS[k]) err(q, `a palavra-chave "${k}" não existe`);
+    for (const k of d.kw || []) if (!PALAVRAS[k]) err(q, `a palavra-chave "${k}" não existe`);
     for (const t of d.target || []) if (!ALVOS.includes(t)) err(q, `o alvo "${t}" não existe`);
     if (d.type === 'equipamento' && !d.target?.length) err(q, 'equipamento sem alvo');
     if (d.arch && !tipos.has(d.arch)) err(q, `o tipo de recompensa "${d.arch}" não é de nenhuma classe`);
@@ -72,7 +72,7 @@ export function validaDados({ cartas = CARDS, classes = CLASSES, inimigos = ENEM
   for (const [id, p] of Object.entries(passivas)) {
     const q = `Passiva "${id}"`; texto(p, q, ['name', 'icon', 'text']);
     if (p.cls && p.cls !== 'geral' && !classes[p.cls]) err(q, `a classe "${p.cls}" não existe`);
-    if (p.hordeKw && !KEYWORDS[p.hordeKw.kw]) err(q, `a palavra-chave "${p.hordeKw.kw}" não existe`);
+    if (p.hordeKw && !PALAVRAS[p.hordeKw.kw]) err(q, `a palavra-chave "${p.hordeKw.kw}" não existe`);
     efeitos(p, q);
   }
   for (const [id, c] of Object.entries(classes)) {

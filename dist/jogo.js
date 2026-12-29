@@ -1996,7 +1996,7 @@
   var boss = {
     pata_reserva: { name: "Pata Reserva", icon: "🦾", boss: true, cls: "geral", text: "A cada 2 turnos seus, no fim do turno, cause 1 de dano à criatura inimiga com mais vida, ou ao chefe se a mesa dele estiver vazia.", onTurnEnd: (g2) => {
       if (g2.side.turns % 2) return;
-      const alvo2 = g2.theirs().sort((x, y) => y.hp - x.hp)[0], id = alvo2 ? alvo2.uid : g2.foeHero;
+      const alvo3 = g2.theirs().sort((x, y) => y.hp - x.hp)[0], id = alvo3 ? alvo3.uid : g2.foeHero;
       g2.show("paw", { target: id, side: "player" });
       g2.damage(id, 1);
       g2.ativa("pata_reserva");
@@ -2098,10 +2098,10 @@
       if (first) g2.copy(c);
     } },
     disco: { name: "Abdução", icon: "🛸", text: "A cada 3 turnos dele, sua criatura com mais ataque volta para a sua mão.", onTurnStart: (g2) => {
-      const alvo2 = g2.theirs().sort((x, y) => g2.atk(y) - g2.atk(x) || y.hp - x.hp)[0];
-      if (g2.side.turns % 3 === 0 && alvo2) {
+      const alvo3 = g2.theirs().sort((x, y) => g2.atk(y) - g2.atk(x) || y.hp - x.hp)[0];
+      if (g2.side.turns % 3 === 0 && alvo3) {
         g2.announce("Abdução!");
-        g2.bounce(alvo2.uid);
+        g2.bounce(alvo3.uid);
       }
     } },
     vampiro: { name: "Bronzeado de Sangue", icon: "🧛", text: "Quando uma criatura dele causa dano a você, ele recupera a mesma quantidade de vida.", onHeroHit: (g2, n) => g2.heal(n) },
@@ -2150,8 +2150,8 @@
       icon: "🪈",
       text: "A cada 2 turnos, sua criatura mais fraca passa para o lado dele, pode atacar e volta no fim do turno. Se a mesa dele estiver cheia, ela foge para a sua mão.",
       onTurnStart: (g2) => {
-        const alvo2 = g2.theirs().sort((x, y) => g2.atk(x) - g2.atk(y) || x.hp - y.hp)[0];
-        if (g2.side.turns % 2 === 0 && alvo2) g2.lure(alvo2.uid);
+        const alvo3 = g2.theirs().sort((x, y) => g2.atk(x) - g2.atk(y) || x.hp - y.hp)[0];
+        if (g2.side.turns % 2 === 0 && alvo3) g2.lure(alvo3.uid);
       },
       onTurnEnd: (g2) => {
         for (const c of g2.mine().filter((c2) => c2.home)) g2.sendBack(c.uid);
@@ -2256,10 +2256,10 @@
       conta: (side) => 2 - side.turns % 2,
       onTurnStart: (g2) => {
         if (g2.side.turns % 2) return;
-        const alvo2 = g2.theirs().sort((x, y) => y.hp - x.hp || g2.atk(x) - g2.atk(y))[0];
-        if (alvo2) {
+        const alvo3 = g2.theirs().sort((x, y) => y.hp - x.hp || g2.atk(x) - g2.atk(y))[0];
+        if (alvo3) {
           g2.show("backwards", {});
-          g2.invert(alvo2.uid);
+          g2.invert(alvo3.uid);
         }
       }
     },
@@ -2268,10 +2268,10 @@
       icon: "🐴",
       text: "Se ele sofrer dano no seu turno, dá um coice no turno dele: 3 de dano à sua criatura com mais ataque.",
       onTurnStart: (g2) => {
-        const alvo2 = g2.side.lastHurt && g2.theirs().filter((c) => c.hp > 0).sort((x, y) => g2.atk(y) - g2.atk(x) || x.hp - y.hp)[0];
-        if (alvo2) {
-          g2.show("kick", { target: alvo2.uid });
-          g2.damage(alvo2.uid, 3);
+        const alvo3 = g2.side.lastHurt && g2.theirs().filter((c) => c.hp > 0).sort((x, y) => g2.atk(y) - g2.atk(x) || x.hp - y.hp)[0];
+        if (alvo3) {
+          g2.show("kick", { target: alvo3.uid });
+          g2.damage(alvo3.uid, 3);
         }
       }
     },
@@ -2393,8 +2393,8 @@
     const has = (kw) => hasKw(b2, c, kw);
     let a = c.atk + c.tempAtk + eq + (def(c).extraAtk?.(side, c) || 0);
     if (side.field) a += def(side.field).atkBonus?.(has) || 0;
-    const contra = b2.sides[other(c.owner)].field;
-    if (contra) a += def(contra).foeAtk || 0;
+    const contra2 = b2.sides[other(c.owner)].field;
+    if (contra2) a += def(contra2).foeAtk || 0;
     for (const id of side.passives) a += PASSIVES[id].atkBonus?.(has) || 0;
     return Math.max(0, a);
   }
@@ -2451,8 +2451,8 @@
   }
   var hidden = (b2, s) => b2.sides[s].barrel > 0;
   function heldBy(b2, c) {
-    const contra = b2.sides[other(c.owner)].field;
-    return contra && c.hp <= (def(contra).drown || 0) ? def(contra).name : "";
+    const contra2 = b2.sides[other(c.owner)].field;
+    return contra2 && c.hp <= (def(contra2).drown || 0) ? def(contra2).name : "";
   }
   function canAttack(b2, c) {
     return !b2.winner && b2.phase === "main" && b2.active === c.owner && c.attacks > 0 && !c.stone && (!c.sick || hasKw(b2, c, "Investida")) && getAtk(b2, c) > 0 && !heldBy(b2, c);
@@ -3301,8 +3301,8 @@
       side.turn.burned = true;
       if (c.hp > 0) damageMany(b2, [who], fogo);
     }
-    const alvo2 = typeof target === "number" && find(b2, target);
-    if (alvo2 && def(alvo2).thorns) typeof who === "string" ? damageHero(b2, s, def(alvo2).thorns) : damageMany(b2, [who], def(alvo2).thorns);
+    const alvo3 = typeof target === "number" && find(b2, target);
+    if (alvo3 && def(alvo3).thorns) typeof who === "string" ? damageHero(b2, s, def(alvo3).thorns) : damageMany(b2, [who], def(alvo3).thorns);
     for (const id of side.passives) PASSIVES[id].onFoeAttack?.(ctx(b2, other(s)), who, target);
   }
   function petrify(b2, who, sono = "") {
@@ -3607,12 +3607,12 @@
       paw: () => {
         const side = b2.sides[s];
         if (b2.winner || !side.passives.some((id) => PASSIVES[id].paw)) return;
-        const c = b2.sides[foe].board.filter((x) => x.hp > 0).sort((x, y) => y.hp - x.hp)[0], alvo2 = c ? c.uid : "hero:" + foe, n = 1 + side.pawBonus, mata = side.pawKill;
+        const c = b2.sides[foe].board.filter((x) => x.hp > 0).sort((x, y) => y.hp - x.hp)[0], alvo3 = c ? c.uid : "hero:" + foe, n = 1 + side.pawBonus, mata = side.pawKill;
         side.pawBonus = 0;
         side.pawKill = false;
-        emit(b2, "paw", { target: alvo2 });
+        emit(b2, "paw", { target: alvo3 });
         if (!c) damageHero(b2, foe, n);
-        else if (damageMany(b2, [alvo2], n) && mata) c.doomed = true;
+        else if (damageMany(b2, [alvo3], n) && mata) c.doomed = true;
       },
       summonRandom: (ids2) => summon(b2, s, pick(b2, ids2), { near: extra.near }),
       summonFallen: (grupo) => {
@@ -3739,12 +3739,12 @@
       canHit: (c) => +(c.attacks > 0 && !c.stone && (!c.sick || c.kw.includes("Investida") || !!def(c).kw?.includes("Investida"))),
       // Entrevista em Grupo: mostra as cartas do topo e espera a escolha (choose, em actions.js). Sem criatura, elas vão direto para o fundo.
       interview: (n) => {
-        const side = b2.sides[s], cartas = side.deck.splice(0, n);
-        if (cartas.some((c) => def(c).type === "criatura")) {
-          b2.escolha = { cartas };
+        const side = b2.sides[s], cartas2 = side.deck.splice(0, n);
+        if (cartas2.some((c) => def(c).type === "criatura")) {
+          b2.escolha = { cartas: cartas2 };
           return;
         }
-        side.deck.push(...cartas);
+        side.deck.push(...cartas2);
         emit(b2, "banner", { text2: "Nenhum candidato!", side: s });
       },
       // Desfazer: a última magia comum do descarte
@@ -4376,8 +4376,8 @@
   };
   var freelas = (run2) => Object.keys(CLASSES).filter((k) => k !== run2.cls).flatMap((k) => Object.keys(CLASSES[k].archetypes).filter((a) => a !== CLASSES[k].novo.arch).map((arch) => ({ cls: k, arch, pool: cartasDe(arch, run2).filter(servePraTodos) }))).filter((f) => f.pool.length >= PACK_SIZE);
   function makePacks(run2, size = 3) {
-    const monta = (arch, cartas) => {
-      const ids2 = shuffle(run2, cartas).slice(0, size);
+    const monta = (arch, cartas2) => {
+      const ids2 = shuffle(run2, cartas2).slice(0, size);
       if (rand(run2) < 0.4) ids2[1] = ids2[0];
       if (rand(run2) < 0.45) ids2[size - 1] = pick(run2, cartasDe("neutra", run2));
       return { arch, cards: ids2 };
@@ -4735,22 +4735,121 @@
   };
 
   // src/data/keywords.js
-  var KEYWORDS = {
-    Atropelar: "Ao atacar uma criatura, o dano que sobra atinge o herói inimigo.",
-    Esquivo: "Pode atacar o herói mesmo com criaturas inimigas em campo.",
-    Investida: "Pode atacar no turno em que entra.",
-    Tributo: "Para jogar, sacrifique essa quantidade de criaturas suas. Isso conta como morte.",
-    "Ao entrar": "Ativa quando a criatura é jogada da mão.",
-    "Ao morrer": "Ativa quando a criatura morre, inclusive por tributo.",
-    Oferenda: "Ativa quando a criatura é sacrificada, e você também compra 1 carta. Uma vez por turno, você pode sacrificar de graça uma criatura com Oferenda. Tributar também ativa.",
-    "Em campo": "Vale enquanto a criatura estiver viva na mesa.",
-    Arremesso: "Gasta 1 de durabilidade da sua arma e causa o ataque dela, sem levar dano de volta. Sem arma, causa 1.",
-    Inverta: "Troca o ataque pela vida. A vida nunca fica abaixo de 1. Bônus de equipamento e de campo ficam por cima.",
-    Cale: "A criatura perde os efeitos escritos na carta até sair de campo. Ficam só o ataque e a vida.",
-    Capture: "A criatura inimiga sai de campo sem morrer, e uma cópia dela, com a vida cheia, vai para a sua mão até o fim da luta, custando 1 a mais. Com a mão cheia, a cópia se perde.",
-    Veneno: "No fim do turno do oponente dela, a criatura sofre esse dano. Depois, o Veneno diminui 1. Vários venenos se somam.",
-    Fumaça: "Cada carga anula o próximo dano que seu herói receberia. Máximo de 3."
+  var PALAVRAS = {
+    Investida: { texto: "Pode atacar no turno em que entra." },
+    Esquivo: { texto: "Pode atacar o herói mesmo com criaturas inimigas em campo." },
+    Atropelar: { texto: "Ao atacar uma criatura, o dano que sobra atinge o herói inimigo." },
+    Tributo: { texto: "Para jogar, sacrifique essa quantidade de criaturas suas. Isso conta como morte." },
+    Oferenda: { texto: "Ativa quando a criatura é sacrificada, e você também compra 1 carta. Uma vez por turno, você pode sacrificar de graça uma criatura com Oferenda. Tributar também ativa." },
+    Veneno: { texto: "No fim do turno do oponente dela, a criatura sofre esse dano. Depois, o Veneno diminui 1. Vários venenos se somam." },
+    Fumaça: { texto: "Cada carga anula o próximo dano que seu herói receberia. Máximo de 3." },
+    Arremesso: { forma: "[Aa]rremess(?:os?|e)", texto: "Gasta 1 de durabilidade da sua arma e causa o ataque dela, sem levar dano de volta. Sem arma, causa 1." },
+    Capturar: { forma: "[Cc]aptur(?:ar|adas?|ou|e|a)", texto: "A criatura inimiga sai de campo sem morrer, e uma cópia dela, com a vida cheia, vai para a sua mão até o fim da luta, custando 1 a mais. Com a mão cheia, a cópia se perde." },
+    Calar: { forma: "Calar|Cale|calada", texto: "A criatura perde os efeitos escritos na carta até sair de campo. Ficam só o ataque e a vida." },
+    Inverter: { forma: "Inverter|[Ii]nvert[ae]", texto: "Troca o ataque pela vida. A vida nunca fica abaixo de 1. Bônus de equipamento e de campo ficam por cima." },
+    Maldição: { forma: "Maldição(?=:)", texto: "Equipamento que você prende a uma criatura inimiga. A mesma maldição não acumula: a nova toma o lugar da igual. Maldições diferentes somam." },
+    "Ao entrar": { cond: true, texto: "Ativa quando a criatura é jogada da mão. Não ativa se outra carta a invocar." },
+    "Ao morrer": { cond: true, texto: "Ativa quando a criatura morre, inclusive por tributo." },
+    "Em campo": { cond: true, texto: "Vale enquanto a criatura estiver viva na mesa." }
   };
+  var formaDe = (k) => PALAVRAS[k].forma ?? (PALAVRAS[k].cond ? k + "(?=:)" : k);
+  var NOMES = Object.keys(PALAVRAS);
+  var LIMITE2 = ["(?<![\\p{L}])(?:", ")(?![\\p{L}])"];
+  var TODAS2 = new RegExp(LIMITE2[0] + NOMES.map((k) => `(${formaDe(k)})`).join("|") + LIMITE2[1], "gu");
+  var trocaPalavras = (t, f) => t.replace(TODAS2, (m, ...g2) => f(m, NOMES[g2.findIndex((x, i) => i < NOMES.length && x !== void 0)]));
+  var palavrasDe = (t) => {
+    const s = /* @__PURE__ */ new Set();
+    trocaPalavras(t, (m, k) => {
+      s.add(k);
+      return m;
+    });
+    return NOMES.filter((k) => s.has(k));
+  };
+
+  // src/ui/quitado.js
+  var pontas = Array.from({ length: 24 }, (_, i) => {
+    const a = i * Math.PI / 12, b2 = a + Math.PI / 24, P = (r2, t) => `${(200 + r2 * Math.cos(t)).toFixed(1)} ${(170 + r2 * Math.sin(t)).toFixed(1)}`;
+    return `${i ? "L" : "M"}${P(158, a)}Q${P(166, (a + b2) / 2)} ${P(150, b2)}`;
+  }).join("") + "Z";
+  var estrela = (x, y, s) => `<path transform="translate(${x} ${y}) scale(${s})" d="M0-10l3 6.500 7 .8-5.200 4.700 1.500 7L0 5.500-6.300 9l1.500-7L-10-2.700l7-.8z" fill="#ffe6b0"/>`;
+  var QUITADO = `<div class="quitado" role="img" aria-label="Quitado"><svg viewBox="0 0 400 340">
+<defs><path id="qt-c" d="M84 170a116 116 0 0 1 232 0"/><path id="qt-b" d="M72 170a128 128 0 0 0 256 0"/></defs>
+<path d="${pontas}" fill="#c22a50" stroke="#1a1020" stroke-width="9" stroke-linejoin="round"/><path d="M62 128a144 144 0 0 1 116-100" fill="none" stroke="#ff8fa9" stroke-width="8" stroke-linecap="round"/>
+<circle cx="200" cy="170" r="134" fill="none" stroke="#8d1838" stroke-width="5"/><circle cx="200" cy="170" r="92" fill="#a81f43" stroke="#8d1838" stroke-width="5"/>
+<g fill="#ffe6b0" font-family="Gra" font-weight="800" font-size="27" text-anchor="middle"><text><textPath href="#qt-c" startOffset="50%" textLength="258">GUILD FOR HIRE</textPath></text><text font-size="22"><textPath href="#qt-b" startOffset="50%" textLength="222">DEZ SERVIÇOS</textPath></text></g>
+${estrela(200, 108, 1.7)}${estrela(166, 118, 1)}${estrela(234, 118, 1)}${estrela(200, 234, 1.7)}${estrela(166, 224, 1)}${estrela(234, 224, 1)}
+<g stroke="#1a1020" stroke-width="8" stroke-linejoin="round"><path d="M4 146h52v62H4l18-31zM396 146h-52v62h52l-18-31z" fill="#c98a1f"/><path d="M34 208v18l24-18zM366 208v18l-24-18z" fill="#7a4d10"/><path d="M34 132q166-14 332 0v76q-166-14-332 0z" fill="#f4be3f"/></g>
+<path d="M46 143q154-12 308 0" fill="none" stroke="#fff0bf" stroke-width="5" stroke-linecap="round"/>
+<text x="200" y="190" font-family="Gra" font-weight="800" font-size="64" text-anchor="middle" textLength="270" lengthAdjust="spacingAndGlyphs" fill="#fffaf0" stroke="#1a1020" stroke-width="13" stroke-linejoin="round" paint-order="stroke fill">QUITADO</text></svg></div>`;
+
+  // src/ui/palavras.js
+  var DES = {
+    Investida: '<path d="M6 12h20M4 20h16M6 28h20"/><path class="c" d="M24 6l12 14-12 14z"/>',
+    Esquivo: '<path d="M6 32c2-16 12-22 22-20"/><path class="c" d="M25 4l11 9-12 7z"/><circle class="c" cx="13" cy="12" r="4"/>',
+    Atropelar: '<path class="c" d="M5 14h14V6l16 14-16 14v-8H5z"/><path d="M36 8v24"/>',
+    Tributo: '<path class="c" d="M20 5l5 9 10 2-7 8 1 10-9-4-9 4 1-10-7-8 10-2z"/><path d="M14 37h12"/>',
+    Oferenda: '<path class="c" d="M20 4c8 8 9 13 5 19H15c-4-6-3-11 5-19z"/><path d="M6 26h28l-4 9H10z"/>',
+    Veneno: '<path class="c" d="M20 4c9 11 12 16 12 21a12 12 0 0 1-24 0c0-5 3-10 12-21z"/><path d="M15 25a5 5 0 0 0 5 6"/>',
+    Fumaça: '<path class="c" d="M10 32a7 7 0 0 1-1-14 10 10 0 0 1 19-4 8 8 0 0 1 3 18z"/>',
+    Arremesso: '<path class="c" d="M36 4L20 14l6 6z"/><path d="M22 18L6 34M6 24v10h10"/>',
+    Capturar: '<ellipse class="c" cx="24" cy="15" rx="12" ry="11"/><path d="M15 23L4 36M17 9l14 13M31 9L17 22"/>',
+    Calar: '<path class="c" d="M5 7h30v20H20l-8 8v-8H5z"/><path d="M14 12l12 10M26 12L14 22"/>',
+    Inverter: '<path d="M12 34V10M28 6v24"/><path class="c" d="M4 14l8-10 8 10zM20 26l8 10 8-10z"/>',
+    Maldição: '<path class="c" d="M7 18a13 13 0 0 1 26 0c0 5-2 7-5 9v7H12v-7c-3-2-5-4-5-9z"/><path d="M14 19h1M25 19h1M18 34v-4M22 34v-4"/>',
+    "Ao entrar": '<path class="c" d="M20 4h15v32H20z"/><path d="M4 20h18M16 13l7 7-7 7"/>',
+    "Ao morrer": '<path class="c" d="M9 36V17a11 11 0 0 1 22 0v19z"/><path d="M20 14v14M15 19h10M5 36h30"/>',
+    "Em campo": '<path class="c" d="M8 24h24v7H8z"/><path d="M20 24V6M20 7l12 4-12 5"/>'
+  };
+  var icone = (k) => `<svg class="pcic" viewBox="0 0 40 40" aria-hidden="true">${DES[k]}</svg>`;
+  var marca2 = (t) => trocaPalavras(t, (m, k) => `<dfn class="${PALAVRAS[k].cond ? "pcond" : "pc"}" data-pc="${k}">${m}</dfn>`);
+  var explica = (t) => palavrasDe(t).filter((k) => !PALAVRAS[k].cond).map((k) => `<small class="expl"><b>${k}:</b> ${PALAVRAS[k].texto}</small>`).join("");
+  function ligaPalavras(tip, posicao, livre) {
+    let atual = null;
+    const some = () => {
+      if (atual) {
+        atual = null;
+        tip.style.opacity = 0;
+        tip.classList.remove("dapc");
+      }
+    };
+    const mostra = (el) => {
+      if (!livre()) return;
+      atual = el;
+      const k = el.dataset.pc;
+      tip.innerHTML = `<b>${icone(k)}${k}</b>${PALAVRAS[k].texto}`;
+      tip.classList.add("dapc");
+      const { x, y } = posicao(el, tip);
+      tip.style.left = x + "px";
+      tip.style.top = y + "px";
+      tip.style.opacity = 1;
+    };
+    const termo = (e2) => e2.target.closest?.("#insp") ? null : e2.target.closest?.("[data-pc]");
+    addEventListener("pointerover", (e2) => {
+      if (e2.pointerType === "touch") return;
+      const el = termo(e2);
+      if (el !== atual) {
+        some();
+        if (el) mostra(el);
+      }
+    });
+    let segura = false;
+    addEventListener("pointerdown", (e2) => {
+      const el = e2.pointerType === "touch" ? termo(e2) : null;
+      some();
+      segura = !!el?.closest("[data-a]");
+      if (segura) mostra(el);
+    }, true);
+    addEventListener("click", (e2) => {
+      if (segura) {
+        segura = false;
+        if (termo(e2)) {
+          e2.stopPropagation();
+          e2.preventDefault();
+        }
+      }
+    }, true);
+    addEventListener("keydown", some);
+  }
 
   // src/ui/art/shared.js
   var INK = "#241a2e";
@@ -6188,7 +6287,7 @@
 
   // src/ui/art/characters/loja.js
   var cartao = (x, y, rot, c, dentro = "", s = 1) => g(`translate(${x} ${y}) rotate(${rot}) scale(${s})`, r(-20, -29, 40, 58, c, 5) + r(-14, -22, 28, 26, "#fffaf0", 3, 'stroke-width="2.6"') + p("M-12 13 H12 M-12 20 H7", "none", 'stroke-width="2.8"') + dentro);
-  var estrela = (x, y, s, c = "#ffd34d") => g(`translate(${x} ${y}) scale(${s})`, p("M0 -14 L4 -4.500 L14 -4 L6 3 L9 13 L0 7 L-9 13 L-6 3 L-14 -4 L-4 -4.500Z", c, 'stroke-width="3"'));
+  var estrela2 = (x, y, s, c = "#ffd34d") => g(`translate(${x} ${y}) scale(${s})`, p("M0 -14 L4 -4.500 L14 -4 L6 3 L9 13 L0 7 L-9 13 L-6 3 L-14 -4 L-4 -4.500Z", c, 'stroke-width="3"'));
   var loja = {
     loja_atendente: () => idPhoto("#3a2f5a", "#5a4a80", [
       // cabelo preso, atrás
@@ -6228,7 +6327,7 @@
       r(71, 108, 20, 11, "#fffaf0", 2, 'stroke-width="2.4"'),
       p("M75 112 H87 M75 115.500 H83", "none", 'stroke-width="1.8"')
     ].join("")),
-    loja_escuro: () => prop("#2c2450", "#3b3168", [cartao(42, 62, -14, "#8a5fc4", "", 1.15), g("translate(72 60) rotate(9) scale(1.25)", r(-20, -29, 40, 58, "#c2314f", 5) + r(-15, -24, 30, 48, "#e0476a", 3, 'stroke-width="2.4"') + text(0, 13, 36, "?", "#fffaf0")), estrela(102, 22, 0.7), estrela(18, 24, 0.5, "#fff")].join("")),
+    loja_escuro: () => prop("#2c2450", "#3b3168", [cartao(42, 62, -14, "#8a5fc4", "", 1.15), g("translate(72 60) rotate(9) scale(1.25)", r(-20, -29, 40, 58, "#c2314f", 5) + r(-15, -24, 30, 48, "#e0476a", 3, 'stroke-width="2.4"') + text(0, 13, 36, "?", "#fffaf0")), estrela2(102, 22, 0.7), estrela2(18, 24, 0.5, "#fff")].join("")),
     loja_remover: () => prop("#8c2f3a", "#a63c48", [cartao(60, 46, 8, "#f4be3f", "", 1.05), p("M20 66 H100 L92 116 H28Z", "#8d98b0"), flat("M84 68 H98 L91 114 H78Z", "#6b7590"), p("M14 58 H106 V70 H14Z", "#c4ccdc"), p("M42 78 L45 108 M60 78 V108 M78 78 L75 108", "none", 'stroke-width="3.4"'), p("M22 50 L12 40 M98 50 L108 40 M60 8 V2", "none", 'stroke="#fff" stroke-width="4.4"')].join("")),
     loja_marmita: () => prop("#2f7f72", "#419a8a", [
       p("M40 28 Q34 20 40 12 M60 26 Q54 16 60 6 M80 28 Q74 20 80 12", "none", 'stroke="#fff" stroke-width="4.6"'),
@@ -6253,8 +6352,8 @@
       dot(90, 69, 3.6, "#e23b4e"),
       r(22, 80, 76, 9, INK, 2),
       g("translate(60 100)", r(-26, -14, 52, 36, "#f4be3f", 3) + r(-19, -9, 38, 14, "#fffaf0", 2, 'stroke-width="2.6"') + p("M-14 13 H14", "none", 'stroke-width="2.8"')),
-      estrela(108, 26, 0.6, "#8dffea"),
-      estrela(14, 26, 0.5, "#fff")
+      estrela2(108, 26, 0.6, "#8dffea"),
+      estrela2(14, 26, 0.5, "#fff")
     ].join("")),
     loja_passiva: () => prop("#a8622f", "#c27a40", [
       p("M24 46 Q34 14 68 18 L66 6 L92 26 L70 46 L69 34 Q46 32 40 50Z", "#8dffc0"),
@@ -6266,13 +6365,13 @@
     ].join("")),
     loja_especial: () => prop("#1f1a38", "#2e2752", [
       p("M60 -10 L104 78 H16Z", "#ffe46b", 'stroke="none" opacity=".28"'),
-      g("translate(60 48) scale(1.2)", r(-20, -29, 40, 58, "#ffd34d", 5) + r(-14, -23, 28, 46, "#fff3c8", 3, 'stroke-width="2.6"') + estrela(0, 0, 1, "#ff8a4f")),
+      g("translate(60 48) scale(1.2)", r(-20, -29, 40, 58, "#ffd34d", 5) + r(-14, -23, 28, 46, "#fff3c8", 3, 'stroke-width="2.6"') + estrela2(0, 0, 1, "#ff8a4f")),
       r(0, 84, 120, 40, "#7d4527", 0),
       r(-4, 78, 128, 14, "#a8673c", 3),
       p("M10 104 H50 M70 112 H110", "none", 'stroke-width="3"'),
       p("M22 92 V74 Q22 66 30 67 Q36 68 35 76 V82 M98 92 V74 Q98 66 90 67 Q84 68 85 76 V82", "#8dffc0"),
-      estrela(102, 20, 0.6, "#fff"),
-      estrela(18, 26, 0.5, "#fff")
+      estrela2(102, 20, 0.6, "#fff"),
+      estrela2(18, 26, 0.5, "#fff")
     ].join(""))
   };
 
@@ -6964,7 +7063,7 @@
   var ouro3 = (b2) => prop("#8a2f5a", "#a8406f", b2);
   var rosto = (x, y, s, c = "#d9b07c") => g(`translate(${x} ${y}) scale(${s})`, p("M-26 60 Q-24 34 -8 30 H8 Q24 34 26 60Z", "#59c9b0") + p("M-18 -24 H18 L20 30 Q0 36 -20 30Z", c) + dot(-7, -2, 3.6) + dot(7, -2, 3.6) + p("M-8 12 Q0 20 8 12", "none", 'stroke="#d8344a" stroke-width="4"'));
   var lamina = (c = "#e6ecf7") => p("M54 78 V10 L60 -2 L66 10 V78Z", c) + r(42, 76, 36, 9, "#ffd34d", 4) + r(55, 85, 10, 24, "#7a3fb0", 2);
-  var estrela2 = "M60 4 L68 40 L104 30 L80 58 L112 80 L74 78 L70 116 L54 82 L18 104 L38 70 L4 54 L42 48 L30 12 L54 36Z";
+  var estrela3 = "M60 4 L68 40 L104 30 L80 58 L112 80 L74 78 L70 116 L54 82 L18 104 L38 70 L4 54 L42 48 L30 12 L54 36Z";
   var passivasBoss = {
     p_pata_reserva: () => ouro3([p("M34 118 V60 Q34 44 60 44 Q86 44 86 60 V118Z", "#c8d0dd"), flat("M84 60 V118 H70 Q76 76 68 46 Q84 48 84 60Z", "#8d98b0"), [38, 52, 67, 82].map((x, i) => p(`M${x - 7} ${52 - (i % 3 ? 7 : 0)} Q${x - 5} ${24 - (i % 3 ? 7 : 0)} ${x + 1} ${18 - (i % 3 ? 7 : 0)} Q${x + 7} ${30 - (i % 3 ? 7 : 0)} ${x + 7} ${54 - (i % 3 ? 7 : 0)}Z`, "#eef2fa")).join(""), p("M34 88 H86 M34 102 H86", "none", 'stroke-width="3"'), e(60, 68, 11, 11, "#8dffb8"), dot(60, 68, 4, "#fff"), g("rotate(-9 34 104)", r(4, 92, 58, 20, "#ffe46b", 2) + text(33, 107, 13, "RESERVA", INK, "", 48))].join("")),
     p_segunda_chance: () => ouro3([p("M60 108 L18 64 Q8 40 28 28 Q48 20 60 42 Q72 20 92 28 Q112 40 102 64Z", "#ff4f6b"), flat("M100 62 L62 104 Q88 70 80 27 Q110 34 100 62Z", "#c2314f"), p("M60 42 L50 58 L66 70 L54 84 L60 106", "none", 'stroke-width="4"'), g("rotate(20 60 72)", r(36, 63, 50, 17, "#ffe6c8", 8) + r(52, 63, 18, 17, "#f0c6a0", 1) + dot(43, 71, 1.8) + dot(79, 71, 1.8)), p("M30 44 Q34 36 42 36", "none", 'stroke="#ffb0c0" stroke-width="5"')].join("")),
@@ -6976,13 +7075,13 @@
     p_heranca: () => prop("#2f3a6a", "#40508c", [g("translate(-22 14) rotate(-14 60 60)", p("M54 78 V48 L58 40 L62 50 L66 42 V78Z", "#aeb7cc") + r(42, 76, 36, 9, "#b8894f", 4) + r(55, 85, 10, 24, "#5a3f7a", 2)), g("translate(24 4) rotate(10 60 60)", lamina()), p("M42 34 Q56 14 74 26", "none", 'stroke-width="12"'), p("M42 34 Q56 14 74 26", "none", 'stroke="#ffd34d" stroke-width="5.500"'), p("M70 14 L86 34 L64 36Z", "#ffd34d")].join("")),
     p_contra_fumaca: () => prop("#2f3a6a", "#40508c", [p("M20 88 Q2 88 6 68 Q8 54 24 56 Q22 32 46 32 Q62 30 68 46 Q92 40 94 62 Q108 68 100 82 Q94 92 80 88Z", "#d8d3e3"), flat("M99 80 Q93 90 80 86 H56 Q84 78 74 46 Q90 44 92 63 Q105 69 99 80Z", "#b3acc6"), eyes(e(42, 62, 6, 7, "#fff") + e(62, 62, 6, 7, "#fff") + dot(44, 63, 3) + dot(60, 63, 3)), p("M34 52 L48 57 M70 52 L56 57", "none", 'stroke-width="4"'), g("translate(84 88) rotate(24)", p("M-30 -5 H8 V-12 L32 0 L8 12 V5 H-30Z", "#ff7a3a"))].join("")),
     p_eco: () => prop("#1f5a4a", "#2c7662", [p("M14 48 H34 L58 26 V94 L34 72 H14Z", "#fffaf0"), flat("M56 30 V90 L46 80 V40Z", "#c9c0b0"), p("M72 44 Q82 60 72 76", "none", 'stroke-width="13"'), p("M72 44 Q82 60 72 76", "none", 'stroke="#59f0d0" stroke-width="6.500"'), p("M88 32 Q106 60 88 88", "none", 'stroke-width="13"'), p("M88 32 Q106 60 88 88", "none", 'stroke="#59f0d0" stroke-width="6.500" opacity=".75"'), g("rotate(-8 34 104)", r(10, 92, 50, 22, "#ffe46b", 3) + text(35, 108, 16, "x2", "#e23b4e", "", 22))].join("")),
-    p_superaquecimento: () => prop("#7a2a1f", "#96392c", [p(estrela2, "#ffb347"), r(34, 36, 52, 52, "#27304f", 5), [44, 60, 76].map((x) => p(`M${x} 36 V28 M${x} 88 V96`, "none", 'stroke-width="5"')).join(""), [46, 62, 78].map((y) => p(`M34 ${y} H26 M86 ${y} H94`, "none", 'stroke-width="5"')).join(""), p("M60 80 Q42 76 46 60 Q50 62 52 56 Q50 44 62 38 Q62 50 70 56 Q78 74 60 80Z", "#ff4f6b"), flat("M60 77 Q52 72 56 62 Q60 66 63 60 Q68 72 60 77Z", "#ffe46b")].join("")),
+    p_superaquecimento: () => prop("#7a2a1f", "#96392c", [p(estrela3, "#ffb347"), r(34, 36, 52, 52, "#27304f", 5), [44, 60, 76].map((x) => p(`M${x} 36 V28 M${x} 88 V96`, "none", 'stroke-width="5"')).join(""), [46, 62, 78].map((y) => p(`M34 ${y} H26 M86 ${y} H94`, "none", 'stroke-width="5"')).join(""), p("M60 80 Q42 76 46 60 Q50 62 52 56 Q50 44 62 38 Q62 50 70 56 Q78 74 60 80Z", "#ff4f6b"), flat("M60 77 Q52 72 56 62 Q60 66 63 60 Q68 72 60 77Z", "#ffe46b")].join("")),
     p_combo: () => prop("#3a2a7a", "#4e3a9a", [g("rotate(-14 34 60)", r(12, 34, 40, 56, "#5b7fe0", 4) + text(32, 72, 24, "1", "#fff")), g("translate(0 -6)", r(40, 32, 40, 56, "#b06fd8", 4) + text(60, 70, 24, "2", "#fff")), g("rotate(14 86 60)", r(68, 34, 40, 56, "#ff4f8b", 4) + text(88, 72, 24, "3", "#fff")), g("translate(60 104)", p("M-22 -8 H22 V8 H-22Z", "#ffe46b") + text(0, 6, 15, "+1", INK))].join(""))
   };
 
   // src/ui/art/characters/feiticeira.js
-  var estrela3 = (x, y, s, c = "#ffd34d") => g(`translate(${x} ${y}) scale(${s})`, p("M0 -10 L3 -3 L10 -3 L4.500 2 L7 10 L0 5 L-7 10 L-4.500 2 L-10 -3 L-3 -3Z", c, 'stroke-width="2.600"'));
-  var varinha = (x, y, rot, c) => g(`translate(${x} ${y}) rotate(${rot})`, r(-3, -30, 6, 46, "#7a4a34", 2) + estrela3(0, -36, 1, c));
+  var estrela4 = (x, y, s, c = "#ffd34d") => g(`translate(${x} ${y}) scale(${s})`, p("M0 -10 L3 -3 L10 -3 L4.500 2 L7 10 L0 5 L-7 10 L-4.500 2 L-10 -3 L-3 -3Z", c, 'stroke-width="2.600"'));
+  var varinha = (x, y, rot, c) => g(`translate(${x} ${y}) rotate(${rot})`, r(-3, -30, 6, 46, "#7a4a34", 2) + estrela4(0, -36, 1, c));
   var chapeu = (x, y, rot, s, c, fita) => g(`translate(${x} ${y}) rotate(${rot}) scale(${s})`, p("M-20 0 Q-14 -30 6 -50 Q18 -46 14 -38 Q10 -36 12 -24 Q16 -10 20 0Z", c) + p("M-36 4 Q0 -10 36 4 Q30 14 0 13 Q-30 14 -36 4Z", c) + p("M-19 -4 Q0 -12 20 -4", "none", `stroke="${fita}" stroke-width="6"`));
   var feiticeira = {
     heroi_feiticeira: () => mugshot("#3a3470", "#4b4488", [
@@ -7013,7 +7112,7 @@
     ].join("")),
     vassoura: () => mugshot("#5a4a7a", "#6d5b90", [g("rotate(24 60 60)", r(55, -12, 10, 72, "#c98a4a", 3) + p("M40 62 Q60 50 80 62 L96 116 Q60 128 24 116Z", "#ffcf5a") + p("M40 62 Q60 72 80 62 L82 72 Q60 82 38 72Z", "#c2314f") + p("M44 100 L40 118 M60 104 V122 M76 100 L82 118", "none", 'stroke="#c98a2f" stroke-width="3.4"') + eyes(e(50, 88, 7, 8, "#fff") + e(70, 88, 7, 8, "#fff") + dot(47, 88, 3) + dot(74, 88, 3)) + p("M54 102 Q60 98 66 102", "none", 'stroke-width="3"')), p("M92 14 H114 L108 22 L114 30 H92Z", "#59c9b0", 'stroke-width="3"'), p("M30 34 H8 L14 42 L8 50 H30Z", "#ff8a4a", 'stroke-width="3"'), text(98, 104, 28, "?", "#fff3c8")].join("")),
     gato_discorda: () => mugshot("#7a4a3a", "#92604e", [p("M24 124 Q26 96 60 92 Q94 96 96 124Z", "#3a3450"), p("M28 46 L22 10 L48 26Z M92 46 L98 10 L72 26Z", "#3a3450"), p("M30 38 L28 20 L42 28Z M90 38 L92 20 L78 28Z", "#ff8ab8", 'stroke-width="2.4"'), p("M24 56 Q24 24 60 24 Q96 24 96 56 Q96 90 60 94 Q24 90 24 56Z", "#4b4468"), flat("M94 56 Q94 88 62 92 Q86 64 78 28 Q94 36 94 56Z", "#363050"), eyes(e(43, 54, 11, 10, "#d8ff6b") + e(77, 54, 11, 10, "#d8ff6b") + p("M30 52 Q43 40 56 52 V42 H30Z M64 52 Q77 40 90 52 V42 H64Z", "#4b4468", 'stroke-width="2.6"') + e(43, 57, 2.6, 5, "#241a2e", 'stroke="none"') + e(77, 57, 2.6, 5, "#241a2e", 'stroke="none"')), p("M56 68 H64 L60 73Z", "#ff8ab8", 'stroke-width="2.4"'), p("M60 73 V77 M48 82 Q60 74 72 82", "none", 'stroke-width="3.2"'), p("M30 66 L8 62 M30 72 L10 76 M90 66 L112 62 M90 72 L110 76", "none", 'stroke-width="2.4"'), p("M36 100 Q60 114 84 100", "none", 'stroke="#ff5f7a" stroke-width="6"'), dot(60, 110, 5, "#ffd34d"), g("rotate(10 98 104)", r(82, 92, 32, 24, "#fffaf0", 4) + text(98, 110, 16, "NÃO", "#c2314f"))].join("")),
-    aprendiz_confusa: () => mugshot("#3f6a7a", "#51808f", [p("M16 124 Q20 98 46 92 L74 92 Q100 98 104 124Z", "#5b7fe0"), p("M28 60 Q12 66 10 88 Q22 84 34 74Z M92 60 Q108 66 110 88 Q98 84 86 74Z", "#c2573a"), p("M32 56 Q32 30 60 30 Q88 30 88 56 Q88 84 60 92 Q32 84 32 56Z", "#d99a6c"), flat("M86 56 Q86 82 62 90 Q82 66 74 33 Q86 42 86 56Z", "#b8774a"), p("M28 56 Q24 22 60 22 Q96 22 92 56 Q84 42 60 42 Q38 42 28 56Z", "#c2573a"), chapeu(62, 24, 8, 0.72, "#2f4a9a", "#ffd34d"), eyes(e(47, 60, 10, 10, "#bfe9ff") + e(74, 60, 10, 10, "#bfe9ff") + p("M42 60 Q47 55 51 60 Q47 65 44 61 M69 60 Q74 55 78 60 Q74 65 71 61", "none", 'stroke-width="2.6"')), p("M57 60 H64", "none", 'stroke-width="3"'), p("M52 78 Q58 74 62 79 Q66 82 70 77", "none", 'stroke-width="3"'), g("rotate(-6 60 110)", r(24, 98, 72, 28, "#fffaf0", 2) + p("M60 98 V126", "none", 'stroke-width="2.6"') + p("M30 105 H54 M30 112 H50 M66 105 H90 M66 112 H84", "none", 'stroke-width="2.2"') + p("M28 102 L56 116 M56 102 L28 116", "none", 'stroke="#ff4f6b" stroke-width="3"')), estrela3(16, 34, 0.8), estrela3(106, 28, 0.7, "#ff8ab8")].join("")),
+    aprendiz_confusa: () => mugshot("#3f6a7a", "#51808f", [p("M16 124 Q20 98 46 92 L74 92 Q100 98 104 124Z", "#5b7fe0"), p("M28 60 Q12 66 10 88 Q22 84 34 74Z M92 60 Q108 66 110 88 Q98 84 86 74Z", "#c2573a"), p("M32 56 Q32 30 60 30 Q88 30 88 56 Q88 84 60 92 Q32 84 32 56Z", "#d99a6c"), flat("M86 56 Q86 82 62 90 Q82 66 74 33 Q86 42 86 56Z", "#b8774a"), p("M28 56 Q24 22 60 22 Q96 22 92 56 Q84 42 60 42 Q38 42 28 56Z", "#c2573a"), chapeu(62, 24, 8, 0.72, "#2f4a9a", "#ffd34d"), eyes(e(47, 60, 10, 10, "#bfe9ff") + e(74, 60, 10, 10, "#bfe9ff") + p("M42 60 Q47 55 51 60 Q47 65 44 61 M69 60 Q74 55 78 60 Q74 65 71 61", "none", 'stroke-width="2.6"')), p("M57 60 H64", "none", 'stroke-width="3"'), p("M52 78 Q58 74 62 79 Q66 82 70 77", "none", 'stroke-width="3"'), g("rotate(-6 60 110)", r(24, 98, 72, 28, "#fffaf0", 2) + p("M60 98 V126", "none", 'stroke-width="2.6"') + p("M30 105 H54 M30 112 H50 M66 105 H90 M66 112 H84", "none", 'stroke-width="2.2"') + p("M28 102 L56 116 M56 102 L28 116", "none", 'stroke="#ff4f6b" stroke-width="3"')), estrela4(16, 34, 0.8), estrela4(106, 28, 0.7, "#ff8ab8")].join("")),
     coruja: () => mugshot("#2f3f6a", "#3f5282", [p("M18 124 Q8 84 34 74 L86 74 Q112 84 102 124Z", "#a8673c"), p("M34 124 Q34 92 60 90 Q86 92 86 124Z", "#f0d8a8"), p("M46 100 Q50 106 54 100 M62 100 Q66 106 70 100 M54 112 Q58 118 62 112", "none", 'stroke-width="2.6"'), p("M60 80 V120 L100 124 Q110 86 86 76Z", "#4a6fb8"), g("rotate(-9 60 50)", p("M24 34 L18 4 L46 18Z M96 34 L102 4 L74 18Z", "#8a4f2f") + p("M20 50 Q20 14 60 14 Q100 14 100 50 Q100 84 60 86 Q20 84 20 50Z", "#c98a4a") + flat("M98 50 Q98 82 62 84 Q88 58 80 18 Q98 28 98 50Z", "#a86f34") + eyes(e(42, 48, 17, 17, "#fffaf0") + e(78, 48, 17, 17, "#fffaf0") + dot(42, 48, 9, "#ffb347") + dot(78, 48, 9, "#ffb347") + dot(36, 48, 4.6) + dot(84, 48, 4.6)) + p("M54 58 H66 L60 72Z", "#ffd34d") + p("M24 28 L52 34 M96 28 L68 34", "none", 'stroke-width="5"')), p("M8 30 Q2 50 10 66 M4 62 L10 68 L16 60 M112 66 Q118 48 110 32 M104 38 L110 31 L116 39", "none", 'stroke="#fff3c8" stroke-width="4"')].join("")),
     caldeirao: () => mugshot("#4a6a3f", "#5c8050", [p("M34 104 L24 122 M60 110 V124 M86 104 L98 122", "none", 'stroke-width="12"'), e(22, 122, 10, 5, "#4b4468"), e(98, 122, 10, 5, "#4b4468"), p("M10 50 Q4 108 60 110 Q116 108 110 50Z", "#5a5470"), flat("M108 54 Q110 106 62 108 Q94 88 92 54Z", "#403a56"), e(60, 48, 54, 15, "#6d6786"), e(60, 47, 44, 10, "#8dff7a"), p("M12 66 Q-4 66 0 82 M108 66 Q124 66 120 82", "none", 'stroke-width="6"'), e(40, 34, 10, 10, "#b8ff9a"), e(66, 24, 13, 13, "#8dff7a"), e(84, 38, 7, 7, "#b8ff9a"), dot(62, 20, 3, "#fff"), dot(37, 31, 2.6, "#fff"), eyes(e(42, 74, 10, 10, "#fff") + e(78, 74, 10, 10, "#fff") + dot(39, 76, 4) + dot(82, 72, 4)), p("M30 62 L52 64 M90 58 L70 64", "none", 'stroke-width="4.6"'), p("M44 92 Q52 86 60 92 Q68 98 78 90", "none", 'stroke-width="4"'), p("M96 44 L112 12", "none", 'stroke-width="10"'), p("M96 44 L112 12", "none", 'stroke="#c98a4a" stroke-width="5"')].join("")),
     golem_rascunho: () => mugshot("#7a6a5a", "#8f7e6c", [p("M4 124 L10 84 L38 76 L82 78 L110 86 L116 124Z", "#fffaf0"), p("M24 96 H50 M22 106 H44 M72 98 H98 M76 108 H94", "none", 'stroke="#8fa8ee" stroke-width="3"'), p("M28 78 L22 30 L54 14 L94 22 L98 66 L78 84 L46 86Z", "#fff8e6"), flat("M96 65 L77 82 L62 83 L78 22 L92 24Z", "#ddd2bd"), p("M54 14 L62 26 L94 22", "none", 'stroke-width="3"'), p("M30 34 L48 30 M34 74 L52 78", "none", 'stroke="#8fa8ee" stroke-width="3"'), eyes(e(46, 50, 10, 10, "#fff", 'stroke-dasharray="5 3"') + e(76, 48, 10, 10, "#fff") + dot(47, 51, 4) + dot(76, 49, 4)), p("M34 38 L56 42 M88 34 L68 40", "none", 'stroke-width="4.6"'), p("M46 70 L54 66 L60 71 L68 65 L76 69", "none", 'stroke-width="3.8"'), p("M28 60 L40 66 M40 58 L28 68", "none", 'stroke="#ff4f6b" stroke-width="4"'), p("M10 86 Q-4 96 4 116 M110 88 Q124 98 116 116", "none", 'stroke-width="7"'), g("translate(102 26) rotate(34)", r(-6, -26, 12, 42, "#ffd34d", 1) + p("M-6 16 L0 28 L6 16Z", "#ffd7ae") + r(-6, -34, 12, 9, "#ff8ab8", 2)), g("rotate(-9 60 114)", text(60, 118, 14, "v.27", "#c2314f"))].join("")),
@@ -7034,14 +7133,14 @@
       p("M91 72 H101 V66 H91Z", "#ffd34d", 'stroke-width="2.800"'),
       p("M14 60 Q6 70 14 80 M22 64 Q16 70 22 77", "none", 'stroke="#8fe3ff" stroke-width="4"')
     ].join("")),
-    melhor_maga: () => prop("#c98a2f", "#dda24a", [p("M20 100 H100 V122 H20Z", "#7a4a34"), text(60, 117, 17, "Nº 1", "#ffd34d"), p("M44 86 H76 L82 100 H38Z", "#e0a63a"), p("M54 66 H66 V88 H54Z", "#e0a63a"), p("M30 26 Q8 26 14 44 Q20 58 38 56 M90 26 Q112 26 106 44 Q100 58 82 56", "none", 'stroke-width="12"'), p("M30 26 Q8 26 14 44 Q20 58 38 56 M90 26 Q112 26 106 44 Q100 58 82 56", "none", 'stroke="#ffd34d" stroke-width="5"'), p("M28 20 H92 Q92 66 60 72 Q28 66 28 20Z", "#ffd34d"), flat("M90 22 Q90 62 64 70 Q80 50 78 22Z", "#e0a63a"), chapeu(60, 22, -8, 0.72, "#7a4fc0", "#ff8ab8"), estrela3(58, 46, 1.3, "#fffaf0"), estrela3(14, 76, 0.9, "#ff8ab8"), estrela3(106, 74, 0.9, "#59f0d0")].join("")),
+    melhor_maga: () => prop("#c98a2f", "#dda24a", [p("M20 100 H100 V122 H20Z", "#7a4a34"), text(60, 117, 17, "Nº 1", "#ffd34d"), p("M44 86 H76 L82 100 H38Z", "#e0a63a"), p("M54 66 H66 V88 H54Z", "#e0a63a"), p("M30 26 Q8 26 14 44 Q20 58 38 56 M90 26 Q112 26 106 44 Q100 58 82 56", "none", 'stroke-width="12"'), p("M30 26 Q8 26 14 44 Q20 58 38 56 M90 26 Q112 26 106 44 Q100 58 82 56", "none", 'stroke="#ffd34d" stroke-width="5"'), p("M28 20 H92 Q92 66 60 72 Q28 66 28 20Z", "#ffd34d"), flat("M90 22 Q90 62 64 70 Q80 50 78 22Z", "#e0a63a"), chapeu(60, 22, -8, 0.72, "#7a4fc0", "#ff8ab8"), estrela4(58, 46, 1.3, "#fffaf0"), estrela4(14, 76, 0.9, "#ff8ab8"), estrela4(106, 74, 0.9, "#59f0d0")].join("")),
     isekai_magia: () => prop("#5a3fa0", "#7455c0", [e(60, 56, 52, 50, "#8fe3ff"), e(60, 56, 41, 39, "#c79bff"), e(60, 56, 30, 28, "#fffaf0", 'stroke-width="2.600"'), p("M28 44 H92 V98 H28Z", "#e23b4e"), p("M36 50 H84 L82 70 H38Z", "#bfe9ff"), p("M42 66 L52 52 M50 67 L60 53", "none", 'stroke="#fff" stroke-width="3.400"'), p("M48 80 H72 M48 87 H72", "none", 'stroke-width="3.400"'), e(37, 84, 7, 7, "#ffe46b"), e(83, 84, 7, 7, "#ffe46b"), r(24, 94, 72, 10, "#c8d0dd", 2), r(32, 104, 14, 12, "#3a3450", 2), r(74, 104, 14, 12, "#3a3450", 2), r(22, 30, 76, 15, "#fffaf0", 3), text(60, 42, 13, "ISEKAI", "#c2314f", "", 54), p("M8 92 L-2 98 M112 92 L122 98 M10 78 H0 M110 78 H120", "none", 'stroke="#ffe46b" stroke-width="5"')].join("")),
-    escola_magia: () => prop("#2f3f7a", "#3f5296", [p("M8 120 V62 H30 V120Z M90 120 V62 H112 V120Z", "#8f94b0"), p("M4 62 L19 30 L34 62Z M86 62 L101 30 L116 62Z", "#7a4fc0"), p("M28 120 V56 H92 V120Z", "#b0b5cc"), flat("M90 118 V58 H76 V118Z", "#8f94b0"), p("M44 56 V32 H76 V56Z", "#b0b5cc"), p("M38 32 L60 0 L82 32Z", "#2f9a8a"), p("M60 0 V-6 L74 -2 L60 4", "#ffd34d", 'stroke-width="2.600"'), p("M48 120 V94 Q48 80 60 80 Q72 80 72 94 V120Z", "#7a4a34"), dot(67, 102, 2.4, "#ffd34d"), r(13, 74, 11, 14, "#ffe46b", 5, 'stroke-width="2.600"'), r(96, 74, 11, 14, "#ffe46b", 5, 'stroke-width="2.600"'), e(60, 45, 8, 8, "#fffaf0", 'stroke-width="2.600"'), p("M60 45 V40 M60 45 H64", "none", 'stroke-width="2.200"'), text(60, 73, 13, "ESCOLA", "#4a3f9a", "", 46), estrela3(16, 14, 0.9), estrela3(102, 14, 0.8, "#ff8ab8"), estrela3(38, 14, 0.5, "#8fe3ff")].join("")),
-    quem_quer: () => prop("#c23f80", "#d65a96", [g("translate(26 74) rotate(-24)", r(-8, 4, 16, 46, "#3a3450", 5) + e(0, -8, 16, 17, "#c8d0dd") + p("M-13 -14 H13 M-15 -6 H15 M-13 2 H13 M-5 -23 V8 M5 -23 V8", "none", 'stroke-width="2"')), ...[[82, 28, -14, 1], [98, 66, 8, 0.8], [58, 48, -22, 0.7]].map(([x, y, a, s]) => g(`translate(${x} ${y}) rotate(${a}) scale(${s})`, p("M-34 4 L30 -18 L4 20 L-6 8Z", "#fff3c8") + p("M30 -18 L-6 8 L-8 22 L4 12", "#ecd6a6", 'stroke-width="2.800"'))), estrela3(70, 98, 1.2), estrela3(104, 100, 0.8, "#59f0d0"), estrela3(30, 24, 0.9, "#8fe3ff"), text(94, 118, 20, "?", "#fff3c8")].join("")),
+    escola_magia: () => prop("#2f3f7a", "#3f5296", [p("M8 120 V62 H30 V120Z M90 120 V62 H112 V120Z", "#8f94b0"), p("M4 62 L19 30 L34 62Z M86 62 L101 30 L116 62Z", "#7a4fc0"), p("M28 120 V56 H92 V120Z", "#b0b5cc"), flat("M90 118 V58 H76 V118Z", "#8f94b0"), p("M44 56 V32 H76 V56Z", "#b0b5cc"), p("M38 32 L60 0 L82 32Z", "#2f9a8a"), p("M60 0 V-6 L74 -2 L60 4", "#ffd34d", 'stroke-width="2.600"'), p("M48 120 V94 Q48 80 60 80 Q72 80 72 94 V120Z", "#7a4a34"), dot(67, 102, 2.4, "#ffd34d"), r(13, 74, 11, 14, "#ffe46b", 5, 'stroke-width="2.600"'), r(96, 74, 11, 14, "#ffe46b", 5, 'stroke-width="2.600"'), e(60, 45, 8, 8, "#fffaf0", 'stroke-width="2.600"'), p("M60 45 V40 M60 45 H64", "none", 'stroke-width="2.200"'), text(60, 73, 13, "ESCOLA", "#4a3f9a", "", 46), estrela4(16, 14, 0.9), estrela4(102, 14, 0.8, "#ff8ab8"), estrela4(38, 14, 0.5, "#8fe3ff")].join("")),
+    quem_quer: () => prop("#c23f80", "#d65a96", [g("translate(26 74) rotate(-24)", r(-8, 4, 16, 46, "#3a3450", 5) + e(0, -8, 16, 17, "#c8d0dd") + p("M-13 -14 H13 M-15 -6 H15 M-13 2 H13 M-5 -23 V8 M5 -23 V8", "none", 'stroke-width="2"')), ...[[82, 28, -14, 1], [98, 66, 8, 0.8], [58, 48, -22, 0.7]].map(([x, y, a, s]) => g(`translate(${x} ${y}) rotate(${a}) scale(${s})`, p("M-34 4 L30 -18 L4 20 L-6 8Z", "#fff3c8") + p("M30 -18 L-6 8 L-8 22 L4 12", "#ecd6a6", 'stroke-width="2.800"'))), estrela4(70, 98, 1.2), estrela4(104, 100, 0.8, "#59f0d0"), estrela4(30, 24, 0.9, "#8fe3ff"), text(94, 118, 20, "?", "#fff3c8")].join("")),
     cara_coroa: () => prop("#2f7f8a", "#43959f", [p("M18 100 Q8 60 30 26 M102 100 Q112 60 90 26", "none", 'stroke="#fff" stroke-width="4"'), g("rotate(-12 60 54)", e(66, 57, 38, 40, "#c98a2f") + e(60, 54, 38, 40, "#ffd34d") + e(60, 54, 29, 31, "#ffe99a", 'stroke-width="2.6"') + p("M60 24 V84", "none", 'stroke-width="3"') + eyes(dot(47, 48, 4)) + p("M42 62 Q50 70 58 66", "none", 'stroke-width="3.4"') + p("M64 64 V46 L70 54 L76 42 L80 54 L86 48 V64Z", "#c2314f", 'stroke-width="2.6"'))].join("")),
-    mais_uma: () => prop("#7a4fc0", "#8f66d2", [g("translate(40 88) rotate(38) scale(1.500)", r(-3, -30, 6, 50, "#7a4a34", 2) + r(-3, -30, 6, 7, "#fffaf0", 1)), estrela3(74, 40, 2.3), estrela3(30, 26, 1.1, "#ff8ab8"), estrela3(102, 80, 1.2, "#59f0d0"), estrela3(100, 16, 0.9, "#8fe3ff"), p("M56 20 L50 8 M90 54 L104 58 M54 54 L42 58", "none", 'stroke="#fff3c8" stroke-width="5"'), text(28, 68, 32, "+1", "#fff")].join("")),
+    mais_uma: () => prop("#7a4fc0", "#8f66d2", [g("translate(40 88) rotate(38) scale(1.500)", r(-3, -30, 6, 50, "#7a4a34", 2) + r(-3, -30, 6, 7, "#fffaf0", 1)), estrela4(74, 40, 2.3), estrela4(30, 26, 1.1, "#ff8ab8"), estrela4(102, 80, 1.2, "#59f0d0"), estrela4(100, 16, 0.9, "#8fe3ff"), p("M56 20 L50 8 M90 54 L104 58 M54 54 L42 58", "none", 'stroke="#fff3c8" stroke-width="5"'), text(28, 68, 32, "+1", "#fff")].join("")),
     livro_sem: () => prop("#a8573c", "#bd6d50", [p("M4 34 Q34 20 60 36 Q86 20 116 34 V104 Q86 92 60 108 Q34 92 4 104Z", "#3f3a8a"), p("M10 28 Q36 16 60 32 V100 Q36 86 10 96Z", "#fffaf0"), p("M110 28 Q84 16 60 32 V100 Q84 86 110 96Z", "#f0e6d2"), p("M20 40 Q34 34 50 42 M20 52 Q34 46 50 54 M20 64 Q34 58 50 66 M70 42 Q86 34 100 40 M70 54 Q86 46 100 52", "none", 'stroke="#8a7fb0" stroke-width="3.400"'), text(84, 82, 26, "12", "#c2314f"), text(34, 86, 22, "12", "#c2314f"), p("M60 30 Q72 6 96 8 Q88 20 60 32 M60 32 Q44 4 24 8 Q34 22 60 32", "#fffaf0", 'stroke-width="3"')].join("")),
-    chapeus: () => prop("#4a3f9a", "#5c50b0", [chapeu(38, 80, -14, 1.15, "#7a4fc0", "#ffd34d"), chapeu(84, 82, 12, 1.15, "#2f9a8a", "#ff8ab8"), text(60, 116, 30, "?", "#fff3c8"), estrela3(60, 22, 1.1)].join("")),
+    chapeus: () => prop("#4a3f9a", "#5c50b0", [chapeu(38, 80, -14, 1.15, "#7a4fc0", "#ffd34d"), chapeu(84, 82, 12, 1.15, "#2f9a8a", "#ff8ab8"), text(60, 116, 30, "?", "#fff3c8"), estrela4(60, 22, 1.1)].join("")),
     duas_varinhas: () => prop("#c23f80", "#d65a96", [g("scale(1.500) translate(-2 4)", varinha(24, 50, 34, "#ffd34d") + varinha(58, 50, -34, "#59f0d0")), p("M60 26 L52 42 H66 L56 60", "none", 'stroke-width="11"'), p("M60 26 L52 42 H66 L56 60", "none", 'stroke="#fff3c8" stroke-width="5"')].join(""))
   };
 
@@ -7721,6 +7820,127 @@
   var portrait = (id, icon) => ART[id]?.() ?? `<span class="emoji">${icon}</span>`;
   var drawn = () => Object.keys(ART);
 
+  // src/ui/diario.js
+  var MAX = 400;
+  var nomeDe = (snap, t) => {
+    if (typeof t === "string") return t === "hero:player" ? "Você" : snap.sides.enemy.name;
+    for (const s of ["player", "enemy"]) for (const l2 of [snap.sides[s].board, snap.sides[s].discard]) {
+      const c = l2.find((x) => x.uid === t);
+      if (c) return CARDS[c.id].name;
+    }
+    return "Criatura";
+  };
+  var alvo2 = (snap, t) => t === "hero:player" ? "você" : nomeDe(snap, t);
+  var cartas = (n) => `${n} ${n > 1 ? "cartas" : "carta"}`;
+  var contra = (snap, l2) => l2?.length ? ` em ${l2.map((t) => alvo2(snap, t)).join(" e ")}` : "";
+  function frase(ev) {
+    const S = ev.snap.sides, quem2 = (s) => s === "player" ? "Você" : S.enemy.name;
+    switch (ev.t) {
+      case "play":
+        return { x: `${quem2(ev.side)} jogou ${CARDS[ev.id].name}${contra(ev.snap, ev.targets)}.`, forte: true };
+      case "cast":
+        return { x: `${quem2(ev.side)} lançou ${CARDS[ev.id].name}${contra(ev.snap, ev.targets)}.`, forte: true };
+      case "power":
+        return { x: ev.text, forte: true };
+      case "draw": {
+        if (ev.side === "enemy") return { soma: "recebe", n: 1, faz: (n) => `${S.enemy.name} recebeu ${cartas(n)}.` };
+        if (ev.de !== "baralho" || ev.text) return { x: ev.text };
+        const c = S.player.hand.find((x) => x.uid === ev.uid);
+        return c ? { soma: "compra", nome: CARDS[c.id].name, faz: (n, l2) => `Você comprou ${l2.join(", ")}.` } : "";
+      }
+      case "damage": {
+        const h = ev.hits.filter((x) => x.n > 0);
+        return h.length ? { x: h.map((x) => `${nomeDe(ev.snap, x.target)}: −${x.n} de vida`).join(". ") + "." } : "";
+      }
+      case "buff":
+        return /^\+|^[A-Za-zÀ-ú ]+$/.test(ev.text2 || "") ? { x: `${nomeDe(ev.snap, ev.target)}: ${ev.text2}.` } : "";
+      case "venom":
+        return { x: `O Veneno agiu em ${nomeDe(ev.snap, ev.target)}.` };
+      case "summon":
+      case "field":
+      case "arrow":
+      case "paw":
+      case "deal":
+      case "end":
+        return ev.text ? { x: ev.text } : "";
+      case "turn":
+        return "";
+      // o turno já é o título
+      case "shuffle":
+        return ev.n ? { x: `${cartas(ev.n)} ${ev.n > 1 ? "entraram" : "entrou"} no baralho ${ev.side === "player" ? "seu" : "dele"}.` } : "";
+      case "banner":
+        return { x: ev.text || ev.text2 };
+      default:
+        return ev.text ? { x: ev.text } : "";
+    }
+  }
+  function novoDiario(salvo) {
+    const linhas2 = salvo?.linhas ?? [];
+    let ativou = salvo?.ativou ?? null, aberto = null;
+    let vistas = linhas2.length, total = linhas2.length;
+    const poe = (l2) => {
+      linhas2.push(l2);
+      total++;
+      if (linhas2.length > MAX) linhas2.shift();
+    };
+    return {
+      // Anota um evento. Fica escondido até a animação dele acontecer (mostrou).
+      anota(ev) {
+        const { snap } = ev, turno = snap.active === "enemy" ? -snap.sides.enemy.turns : snap.sides.player.turns, agora = {};
+        for (const s of ["player", "enemy"]) for (const [id, n] of Object.entries(snap.sides[s].ativou || {})) {
+          agora[s + id] = n;
+          if (ativou && n > (ativou[s + id] || 0) && PASSIVES[id] && !(PASSIVES[id].secret && !snap.sides.enemy.once.rise)) {
+            poe({ t: turno, x: `Passiva: ${PASSIVES[id].name}.`, p: 1 });
+            aberto = null;
+          }
+        }
+        ativou = agora;
+        const f = frase(ev);
+        if (f?.soma) {
+          if (aberto?.soma === f.soma && aberto.t === turno) {
+            aberto.n++;
+            if (f.nome) aberto.nomes.push(f.nome);
+            aberto.linha.x = f.faz(aberto.n, aberto.nomes);
+          } else {
+            const linha5 = { t: turno };
+            aberto = { soma: f.soma, t: turno, n: 1, nomes: f.nome ? [f.nome] : [], linha: linha5 };
+            linha5.x = f.faz(1, aberto.nomes);
+            poe(linha5);
+          }
+        } else if (f?.x) {
+          poe({ t: turno, x: f.x, ...f.forte && { f: 1 } });
+          aberto = null;
+        }
+        ev.ate = total;
+      },
+      mostrou(ev) {
+        if (ev.ate > vistas) {
+          vistas = ev.ate;
+          return true;
+        }
+        return false;
+      },
+      tudo() {
+        vistas = total;
+      },
+      // Só o que já apareceu na mesa.
+      linhas: () => linhas2.slice(0, Math.max(0, linhas2.length - (total - vistas))),
+      salvo: () => ({ linhas: linhas2, ativou })
+    };
+  }
+  function desenhaDiario(linhas2, chefe2) {
+    if (!linhas2.length) return "<p>Nada aconteceu ainda.</p>";
+    let h = "", t = null;
+    for (const l2 of linhas2) {
+      if (l2.t !== t) {
+        t = l2.t;
+        h += `<h3 class="${t < 0 ? "dele" : ""}">${t < 0 ? `${chefe2}, turno ${-t}` : t ? `Seu turno ${t}` : "Começo da luta"}</h3>`;
+      }
+      h += `<p class="${l2.f ? "forte" : l2.p ? "pas" : ""}">${l2.x}</p>`;
+    }
+    return h;
+  }
+
   // src/ui/lib/storage.js
   var COPIA = ".copia";
   function le(chave, serve = () => true) {
@@ -7774,9 +7994,25 @@
     } catch {
     }
   }
+  var diarioDe = (run2) => lugar(run2) + ".historico";
+  function salvaDiario(run2, d) {
+    try {
+      localStorage.setItem(diarioDe(run2), JSON.stringify({ chave: chaveDe(run2), ...d }));
+    } catch {
+    }
+  }
+  function carregaDiario(run2) {
+    try {
+      const d = JSON.parse(localStorage.getItem(diarioDe(run2)));
+      return d?.chave === chaveDe(run2) && Array.isArray(d.linhas) ? d : null;
+    } catch {
+      return null;
+    }
+  }
   function apagaLuta(run2) {
     try {
       localStorage.removeItem(lugar(run2));
+      localStorage.removeItem(diarioDe(run2));
     } catch {
     }
   }
@@ -8157,8 +8393,8 @@ ${moeda(796, 922)}${moeda(768, 934)}${moeda(806, 942)}</g>`);
     },
     // Guerreira: a praça do mural de missões. Ninguém leu nenhuma.
     mural: () => {
-      const folha2 = (x, y, a, c, l2) => `<g transform="translate(${x} ${y}) rotate(${a})"><path d="M-20-26H20V26H-20z" fill="${c}" ${o2(4)}/><path d="M-12-12H12M-12 0H12M-12 12H4" ${o2(3)} opacity=".5"/><circle cy="-24" r="5" fill="${l2}" ${o2(3)}/></g>`, quadroM = (n) => `<path d="M-128 6V-190M128 6V-190" ${o2(22)}/><path d="M-128 6V-190M128 6V-190" stroke="#8a5a3c" stroke-width="11"/><path d="M-150-196H150V-44H-150z" fill="#a8734c" ${o2(8)}/><path d="M-170-196L0-250L170-196z" fill="#c8503f" ${o2(8)}/>` + rep(10, (i) => folha2(-116 + i % 5 * 58, i < 5 ? -156 : -92, ((i * 7 + n) % 5 - 2) * 6, ["#fff3dc", "#f3dfb6", "#ffe9a0"][(i + n) % 3], i % 3 ? "#d9505a" : "#5b8fd0")), marca2 = (x, y, s) => em(x, y, s, `<path d="M-16-120H16L10-44H-10z" fill="#ffd34d" ${o2(7)}/><circle cy="-22" r="14" fill="#ffd34d" ${o2(7)}/>`);
-      return ceu2("#e89a5a", "#f6cf8a") + `<circle cx="960" cy="200" r="120" fill="#fff0b0" opacity=".7"/>` + nuvem2(300, 40, 1.2, "#f8c890") + nuvem2(1580, 50, 1.3, "#f8c890") + nuvem2(-500, 60, 1.5, "#f8c890") + nuvem2(2400, 60, 1.5, "#f8c890") + morro(238, 40, "#b8805a", 0.7) + [[-760, 0], [-500, 1], [40, 2], [560, 0], [1370, 1], [1880, 2], [2180, 0], [2480, 1]].map(([x, i]) => em(x, 256, 1.1 + i * 0.1, casa(["#e8d0a4", "#d8b890", "#e0c4b0"][i], ["#8a4a5a", "#5a7a8a", "#a8644a"][i], "#fff0b0"))).join("") + em(270, 318, 1.12, quadroM(0)) + em(1650, 318, 1.12, quadroM(2)) + marca2(40, 250, 0.8) + marca2(1880, 250, 0.8) + chao("#c09a68", "#d8b680", "#a88254", 121) + [[-280, 480, 1.4], [2200, 480, 1.4]].map(([x, y, s], i) => em(x, y, s, quadroM(i + 1))).join("") + [[120, 420, -20], [1590, 410, 14], [1760, 440, -8], [1880, 560, 26], [40, 520, 12], [330, 372, 40], [1500, 372, -34]].map(([x, y, a], i) => `<g transform="translate(${x} ${y}) scale(1 .5)">${folha2(0, 0, a, i % 2 ? "#fff3dc" : "#f3dfb6", "#d9505a")}</g>`).join("") + em(1850, 700, 1.2, barril("#a8673c")) + espalha(38, 123, (r2, i) => i % 5 === 0 ? pedra("#b8a088") : tufo("#c8b070"));
+      const folha2 = (x, y, a, c, l2) => `<g transform="translate(${x} ${y}) rotate(${a})"><path d="M-20-26H20V26H-20z" fill="${c}" ${o2(4)}/><path d="M-12-12H12M-12 0H12M-12 12H4" ${o2(3)} opacity=".5"/><circle cy="-24" r="5" fill="${l2}" ${o2(3)}/></g>`, quadroM = (n) => `<path d="M-128 6V-190M128 6V-190" ${o2(22)}/><path d="M-128 6V-190M128 6V-190" stroke="#8a5a3c" stroke-width="11"/><path d="M-150-196H150V-44H-150z" fill="#a8734c" ${o2(8)}/><path d="M-170-196L0-250L170-196z" fill="#c8503f" ${o2(8)}/>` + rep(10, (i) => folha2(-116 + i % 5 * 58, i < 5 ? -156 : -92, ((i * 7 + n) % 5 - 2) * 6, ["#fff3dc", "#f3dfb6", "#ffe9a0"][(i + n) % 3], i % 3 ? "#d9505a" : "#5b8fd0")), marca3 = (x, y, s) => em(x, y, s, `<path d="M-16-120H16L10-44H-10z" fill="#ffd34d" ${o2(7)}/><circle cy="-22" r="14" fill="#ffd34d" ${o2(7)}/>`);
+      return ceu2("#e89a5a", "#f6cf8a") + `<circle cx="960" cy="200" r="120" fill="#fff0b0" opacity=".7"/>` + nuvem2(300, 40, 1.2, "#f8c890") + nuvem2(1580, 50, 1.3, "#f8c890") + nuvem2(-500, 60, 1.5, "#f8c890") + nuvem2(2400, 60, 1.5, "#f8c890") + morro(238, 40, "#b8805a", 0.7) + [[-760, 0], [-500, 1], [40, 2], [560, 0], [1370, 1], [1880, 2], [2180, 0], [2480, 1]].map(([x, i]) => em(x, 256, 1.1 + i * 0.1, casa(["#e8d0a4", "#d8b890", "#e0c4b0"][i], ["#8a4a5a", "#5a7a8a", "#a8644a"][i], "#fff0b0"))).join("") + em(270, 318, 1.12, quadroM(0)) + em(1650, 318, 1.12, quadroM(2)) + marca3(40, 250, 0.8) + marca3(1880, 250, 0.8) + chao("#c09a68", "#d8b680", "#a88254", 121) + [[-280, 480, 1.4], [2200, 480, 1.4]].map(([x, y, s], i) => em(x, y, s, quadroM(i + 1))).join("") + [[120, 420, -20], [1590, 410, 14], [1760, 440, -8], [1880, 560, 26], [40, 520, 12], [330, 372, 40], [1500, 372, -34]].map(([x, y, a], i) => `<g transform="translate(${x} ${y}) scale(1 .5)">${folha2(0, 0, a, i % 2 ? "#fff3dc" : "#f3dfb6", "#d9505a")}</g>`).join("") + em(1850, 700, 1.2, barril("#a8673c")) + espalha(38, 123, (r2, i) => i % 5 === 0 ? pedra("#b8a088") : tufo("#c8b070"));
     },
     // Guilda: o fundo do menu e das telas entre as lutas. Assoalho comum de madeira.
     guilda: () => {
@@ -8387,10 +8623,10 @@ ${moeda(796, 922)}${moeda(768, 934)}${moeda(806, 942)}</g>`);
     }
     if (v2 !== vez) return;
     if (!b2 || mudo) return;
-    const ini = Math.max(cx.currentTime, t + espera3), de = k === FUNDO ? ponto[k] ?? 0 : 0, { s, g: g2 } = solta2(k, b2, 1, true, 1, ini, de), alvo2 = g2.gain.value;
+    const ini = Math.max(cx.currentTime, t + espera3), de = k === FUNDO ? ponto[k] ?? 0 : 0, { s, g: g2 } = solta2(k, b2, 1, true, 1, ini, de), alvo3 = g2.gain.value;
     if (de || espera3) {
       g2.gain.setValueAtTime(0, ini);
-      g2.gain.linearRampToValueAtTime(alvo2, ini + 1.2);
+      g2.gain.linearRampToValueAtTime(alvo3, ini + 1.2);
     }
     tocando = { k, s, g: g2, t0: ini - de };
   }
@@ -9090,8 +9326,8 @@ ${moeda(796, 922)}${moeda(768, 934)}${moeda(806, 942)}</g>`);
     const id = Object.keys(run2.folha || {}).filter((k) => CARDS[k] && run2.folha[k].d > 0).sort((x, y) => run2.folha[y].d - run2.folha[x].d)[0];
     if (!id) return null;
     const { d, m, j } = run2.folha[id], vez2 = (n, um, mais) => `${n} ${n === 1 ? um : mais}`;
-    const frase2 = m >= 10 ? `Morreu ${m} vezes. Ainda sem aumento.` : m >= 3 ? `Morreu ${m} vezes e voltou ao serviço em todas.` : j >= 12 ? `Bateu ponto ${j} vezes. Hora extra: nenhuma.` : m ? `Morreu ${vez2(m, "vez", "vezes")}. O atestado não foi aceito.` : CARDS[id].type === "criatura" ? "Nunca morreu. O RH está investigando." : CARDS[id].type === "arma" ? "É uma arma. Ganhou de todo mundo." : "É uma magia. Os colegas protestaram.";
-    return { id, d, m, j, frase: frase2 };
+    const frase3 = m >= 10 ? `Morreu ${m} vezes. Ainda sem aumento.` : m >= 3 ? `Morreu ${m} vezes e voltou ao serviço em todas.` : j >= 12 ? `Bateu ponto ${j} vezes. Hora extra: nenhuma.` : m ? `Morreu ${vez2(m, "vez", "vezes")}. O atestado não foi aceito.` : CARDS[id].type === "criatura" ? "Nunca morreu. O RH está investigando." : CARDS[id].type === "arma" ? "É uma arma. Ganhou de todo mundo." : "É uma magia. Os colegas protestaram.";
+    return { id, d, m, j, frase: frase3 };
   }
   function fechaRun(ficha2, run2, agora = Date.now()) {
     const venceu = run2.stage === "vitoria", P = perfilDe(ficha2, run2.cls), nome = CLASSES[run2.cls].name, turnos = run2.stats.reduce((n, s) => n + s.turns, 0), ult2 = run2.stats.at(-1), novas = [];
@@ -9391,7 +9627,7 @@ ${moeda(796, 922)}${moeda(768, 934)}${moeda(806, 942)}</g>`);
       const P = poderDe(cls2, id), s = poderSolto(cls2, id);
       return `<button class="pw ${id === atual ? "sim" : ""} ${s ? "" : "preso"}" data-a="poder" data-v="${id ?? ""}" aria-pressed="${id === atual}" aria-label="${P.name}${s ? "" : ", trancado"}"><svg viewBox="0 0 104 104"><circle cx="52" cy="52" r="46" class="o" fill="#2f2a55"/>${ICONES[id ?? cls2]}</svg>${s ? "" : '<svg class="cad" viewBox="0 0 100 100"><use href="#s-cadeado"/></svg>'}</button>`;
     }).join("")}</div>
-<div class="info poderinfo"><b>${pw.name}</b>${pw.text}${solto ? "" : `<span>Para liberar: ${pw.cond.texto}${barraDe(pw.cond)}</span>`}</div>`;
+<div class="info poderinfo"><b>${pw.name}</b>${marca2(pw.text)}${solto ? "" : `<span>Para liberar: ${pw.cond.texto}${barraDe(pw.cond)}</span>`}</div>`;
   }
   var descobertaPresa = (id) => !!CARDS[id].descoberta && !ficha.achados[id];
   var celaDescoberta = (id, carta2) => `<div class="desc ${descobertaPresa(id) ? "presa" : ""}">${carta2}<span>${descobertaPresa(id) ? CARDS[id].cond.texto + barraDe(ALVOS[id]) : "Liberada"}</span></div>`;
@@ -9410,7 +9646,7 @@ ${moeda(796, 922)}${moeda(768, 934)}${moeda(806, 942)}</g>`);
     return `<h1 style="left:0;right:0;top:40px;text-align:center">Serviço de ${br(dia)}</h1><div class="chao" style="left:180px;top:930px;width:480px;height:76px"></div><img class="heroi" src="${heroi(s.cls)}" alt="${C.name}" style="left:420px;top:190px;height:790px;translate:-50% 0">
 <div class="folhadia"><p>${pronto ? "Você já cumpriu o serviço de hoje. Amanhã tem outro, e faltar não custa nada." : "Uma run por dia, igual para todo mundo: mesmas cartas iniciais, mesmos chefes, mesmas regras. Só vale uma tentativa."}</p>
 <div class="linhadia"><div class="obj">${quadro(antigo ? andando.deck[0] : s.deck[0])}</div><div><b>${C.name}</b>${antigo ? nomeDoBaralho(s.cls, andando.baralho) : `${s.deck.length} cartas iniciais, sorteadas para hoje.`}</div>${antigo ? "" : '<button class="btn sec men" data-a="vebaralhodia">Ver cartas</button>'}</div>
-<div class="linhadia"><div class="obj"><svg viewBox="0 0 104 104"><circle cx="52" cy="52" r="52" fill="#2f2a55"/>${ICONES[s.poder ?? s.cls]}</svg></div><div><b>${pw.name}</b>${pw.text}</div></div>
+<div class="linhadia"><div class="obj"><svg viewBox="0 0 104 104"><circle cx="52" cy="52" r="52" fill="#2f2a55"/>${ICONES[s.poder ?? s.cls]}</svg></div><div><b>${pw.name}</b>${marca2(pw.text)}</div></div>
 <h3>Características de hoje</h3>${listaCaracteristicas(s.caracteristicas)}
 ${pronto ? `<textarea readonly rows="3" aria-label="Resultado para copiar">${pronto}</textarea>` : ""}</div>
 <button class="btn sec men" data-a="menu" style="left:900px;top:960px">Voltar</button>${pronto ? '<button class="btn" data-a="copiadia" style="left:1090px;top:944px">Copiar resultado</button>' : `<button class="btn" data-a="${andando && !ontem ? "continuadia" : "comecadia"}" style="left:1090px;top:944px">${andando && !ontem ? "Continuar o serviço" : "Começar o serviço"}</button>`}${ontem ? `<button class="btn sec men" data-a="continuadia" style="left:1480px;top:960px;white-space:nowrap">Terminar o de ${br(andando.dia)}</button>` : ""}`;
@@ -9490,9 +9726,9 @@ ${runs ? "" : "<p>Sua ficha está em branco. Termine uma run e ela começa a con
   var negrito = (t) => t.replace(/(Ao entrar|Ao morrer|Maldição|Oferenda|Em campo):/g, "<b>$1:</b>");
   var texto = (d) => {
     const k = [...d.tribute ? [`Tributo ${d.tribute}`] : [], ...d.kw || []];
-    return (k.length ? `<b>${k.join(". ")}.</b> ` : "") + negrito(d.text || "");
+    return marca2((k.length ? `<b>${k.join(". ")}.</b> ` : "") + negrito(d.text || ""));
   };
-  var frase = (id) => PIADAS && (CARDS[id].fine || FRASES[id]) || "";
+  var frase2 = (id) => PIADAS && (CARDS[id].fine || FRASES[id]) || "";
   var nomeTipo = (d) => d.type === "magia" ? "Magia comum" : TYPE_NAMES[d.type];
   var FICHAS = { cacador: ["substituto"], shinobi: ["kunai", "clone_ficha"], hacker: ["popup_ficha", "folha_ficha", "encerrar"] };
   var dono = (id) => {
@@ -9510,7 +9746,7 @@ ${runs ? "" : "<p>Sua ficha está em branco. Termine uma run e ela começa a con
     const base2 = d.type === "criatura" ? ["losango", d.atk, "cera", d.hp] : d.type === "arma" ? ["losango", d.atk, "escudo", d.dur] : null;
     return `<div class="aba"></div><div class="corpo"></div>${selo(id)}<div class="nome ${d.name.length > 17 ? "longo" : ""}">${d.name}</div>
 <div class="jan">${quadro2(id)}</div>
-<div class="tipo">${nomeTipo(d)}${d.special ? " ★" : ""}</div><div class="texto ${t ? "" : "so"} ${n > 92 ? "mini" : n > 66 ? "med" : ""}">${t ? `<span>${t}</span>` : ""}<em>${frase(id)}</em></div>
+<div class="tipo">${nomeTipo(d)}${d.special ? " ★" : ""}</div><div class="texto ${t ? "" : "so"} ${n > 92 ? "mini" : n > 66 ? "med" : ""}">${t ? `<span>${t}</span>` : ""}<em>${frase2(id)}</em></div>
 <div class="custo">${us("tinteiro")}<div class="num">${d.cost}</div></div>${base2 ? `<div class="base"><div class="at">${us(base2[0])}<div class="num">${base2[1]}</div></div><div class="vi">${us(base2[2])}<div class="num">${base2[3]}</div></div></div>` : ""}`;
   }
   function mk(id, cl = "") {
@@ -9556,8 +9792,8 @@ ${runs ? "" : "<p>Sua ficha está em branco. Termine uma run e ela começa a con
   var cor = (v2, base2) => v2 > base2 ? " mais" : v2 < base2 ? " menosn" : "";
   function insp(id, c) {
     if (sel) cancela();
-    const d = CARDS[id], B = $2("#insp"), t = texto(d), ks = Object.keys(KEYWORDS).filter((k) => t.includes(k) || k === "Capture" && /captur/i.test(t));
-    B.innerHTML = `<div class="cx"><div class="mold"></div><dl>${(c?.equips || []).map((q) => `<dt class="${q.by !== (c.home || c.owner) ? "mald" : "eq"}">${CARDS[q.id].name}</dt><dd>${texto(CARDS[q.id])}</dd>`).join("")}${ks.map((k) => `<dt>${k}</dt><dd>${KEYWORDS[k]}</dd>`).join("") || `<dt>${nomeTipo(d)}</dt><dd>${{ criatura: "Ocupa uma das suas três colunas.", magia: "Faz efeito e vai para o descarte.", equipamento: "Fica preso a uma criatura. Cada uma pode levar vários, e todos somam.", campo: "Fica ativa pelo tempo escrito. Só uma de cada vez.", arma: "Seu herói ataca uma vez por turno e gasta 1 de durabilidade." }[d.type]}</dd>`}</dl></div>`;
+    const d = CARDS[id], B = $2("#insp"), t = texto(d), ks = palavrasDe(t);
+    B.innerHTML = `<div class="cx"><div class="mold"></div><dl>${(c?.equips || []).map((q) => `<dt class="${q.by !== (c.home || c.owner) ? "mald" : "eq"}">${CARDS[q.id].name}</dt><dd>${texto(CARDS[q.id])}</dd>`).join("")}${ks.map((k) => `<dt>${k}</dt><dd>${PALAVRAS[k].texto}</dd>`).join("") || `<dt>${nomeTipo(d)}</dt><dd>${{ criatura: "Ocupa uma das suas três colunas.", magia: "Faz efeito e vai para o descarte.", equipamento: "Fica preso a uma criatura. Cada uma pode levar vários, e todos somam.", campo: "Fica ativa pelo tempo escrito. Só uma de cada vez.", arma: "Seu herói ataca uma vez por turno e gasta 1 de durabilidade." }[d.type]}</dd>`}</dl></div>`;
     B.querySelector(".mold").append(mk(id));
     B.className = $2("#cartas").className && $2("#cartas .livro") ? "on livrao" : "on";
     an(B.querySelector(".mold"), [{ transform: "scale(.7) rotate(-6deg)" }, { transform: "none" }], { duration: 260, easing: QUICA });
@@ -9580,6 +9816,10 @@ ${runs ? "" : "<p>Sua ficha está em branco. Termine uma run e ela começa a con
     for (const v2 of ["pointerleave", "blur"]) e2.addEventListener(v2, () => {
       t.style.opacity = 0;
     });
+  }
+  function perto(el, tip) {
+    const r2 = el.getBoundingClientRect(), a = xy({ clientX: r2.left, clientY: r2.top }), c = xy({ clientX: r2.right, clientY: r2.bottom }), x0 = Math.min(a.x, c.x), y0 = Math.min(a.y, c.y), y1 = Math.max(a.y, c.y), w = tip.offsetWidth, h = tip.offsetHeight;
+    return { x: Math.max(20, Math.min(1900 - w, x0 - 20)), y: y0 - h - 12 > 10 ? y0 - h - 12 : y1 + 12 };
   }
   var dica = (t) => {
     $2("#dica span").textContent = t || "";
@@ -10135,10 +10375,35 @@ ${runs ? "" : "<p>Sua ficha está em branco. Termine uma run e ela começa a con
   function guarda2() {
     for (const ev of b.events) if (!ev.visto) {
       ev.visto = true;
+      diario.anota(ev);
       vigia(ev, !!run.debug);
     }
-    if (!run.debug) salvaLuta(run, b, contaAtual());
+    if (!run.debug) {
+      salvaLuta(run, b, contaAtual());
+      salvaDiario(run, diario.salvo());
+    }
   }
+  var diario = novoDiario();
+  var H_ = $2("#historico");
+  function pintaDiario() {
+    if (H_.hidden || !b) return;
+    const l2 = H_.lastElementChild, fim2 = l2.scrollHeight - l2.scrollTop - l2.clientHeight < 60;
+    l2.innerHTML = desenhaDiario(diario.linhas(), b.sides.enemy.name);
+    if (fim2) l2.scrollTop = l2.scrollHeight;
+  }
+  function abreDiario(sim) {
+    H_.hidden = !sim;
+    $2("#abrehist").setAttribute("aria-expanded", sim);
+    if (sim) {
+      pintaDiario();
+      H_.lastElementChild.scrollTop = 1e6;
+    }
+  }
+  $2("#abrehist").onclick = () => abreDiario(H_.hidden);
+  H_.querySelector("button").onclick = () => {
+    abreDiario(false);
+    $2("#abrehist").focus({ preventScroll: true });
+  };
   async function faz(fn) {
     const g2 = ger;
     sel = null;
@@ -10184,6 +10449,7 @@ ${runs ? "" : "<p>Sua ficha está em branco. Termine uma run e ela começa a con
       if (b.enemyId === "bruxa" && ev.t === "damage" && !golpe && L7[i + 1]?.t === "turn" && L7[i + 1].side === "player") usaHab();
       if (golpe && ev.t !== "damage") recolhe();
       await (MOSTRA[ev.t] || (async (x) => desenha(x.snap)))(ev);
+      if (g2 === ger && diario.mostrou(ev)) pintaDiario();
     }
     if (golpe) recolhe();
     if (g2 === ger && L7.length && !b.winner) {
@@ -10724,7 +10990,7 @@ ${runs ? "" : "<p>Sua ficha está em branco. Termine uma run e ela começa a con
       await esp(calma ? 400 : 1700);
       const e2 = document.createElement("div");
       e2.className = "falsa";
-      e2.innerHTML = '<h1>Dívida quitada!</h1><p>Dez serviços cumpridos.</p><div class="quitado">Quitado</div>';
+      e2.innerHTML = `<h1>Dívida quitada!</h1><p>Dez serviços cumpridos.</p>${QUITADO}`;
       st.append(e2);
       som("vitoria");
       await an(e2, [{ opacity: 0 }, { opacity: 1 }], { duration: 500 });
@@ -11009,6 +11275,8 @@ ${runs ? "" : "<p>Sua ficha está em branco. Termine uma run e ela começa a con
     const g2 = ger, id = enemyOf(run), E = ENEMIES[id], volta2 = run.debug ? null : carregaLuta(run);
     b = volta2?.luta ?? createBattle({ ...lutaDe(run), record: true });
     novaConta(volta2?.conta);
+    diario = novoDiario(volta2 && carregaDiario(run));
+    abreDiario(false);
     if (run.debug?.half) b.sides.enemy.hp = Math.floor(b.sides.enemy.maxHp / 2);
     calaMusica(false);
     $2("#rival").classList.remove("fera");
@@ -11057,7 +11325,7 @@ ${runs ? "" : "<p>Sua ficha está em branco. Termine uma run e ela começa a con
       e2.innerHTML = ri ? quadro2(ri) : quadro2("p_" + i);
       e2.setAttribute("aria-label", segredo(i) ? "Passiva secreta" : PASSIVES[i].name);
       P.append(e2);
-      dicaObj(e2, () => [segredo(i) ? "?" : PASSIVES[i].name, segredo(i) ? "Ninguém voltou para contar." : PASSIVES[i].text, ri ? 1560 : x, ri ? 206 : 740]);
+      dicaObj(e2, () => [segredo(i) ? "?" : PASSIVES[i].name, segredo(i) ? "Ninguém voltou para contar." : PASSIVES[i].text + explica(PASSIVES[i].text), ri ? 1560 : x, ri ? 206 : 740]);
     };
     [CLASSES[run.cls].passive, ...run.passives].forEach((i, k) => add(i, 92 + k * 70, 886));
     figura = "";
@@ -11170,7 +11438,7 @@ ${runs ? "" : "<p>Sua ficha está em branco. Termine uma run e ela começa a con
     heroi: () => {
       const h = CLASSES[cls], P = PASSIVES[h.passive];
       return `${fundo("guilda")}<h1 style="left:0;right:0;top:32px;text-align:center">Quem aceita o serviço?</h1>${Object.keys(CLASSES).map((k, i) => `<button class="nicho ${k === cls ? "sim" : ""}" aria-pressed="${k === cls}" data-a="ver" data-v="${k}" style="left:${120 + i * 580}px;--c:${{ cacador: "#2f6b57", shinobi: "#b8433a", hacker: "#2a8796" }[k]}"><div class="quem"><img src="${HER[k]}" alt=""></div><div class="plaq">${CLASSES[k].name}</div></button>`).join("")}
-<div class="info" style="left:120px;top:832px;width:400px"><b>${h.name}</b>${h.pitch}</div><div class="info" style="left:560px;top:832px;width:430px"><b>${P.name}</b>${P.text}</div><div class="info" style="left:1030px;top:832px;width:430px"><b>${h.power.name}</b>${h.power.text}</div>
+<div class="info" style="left:120px;top:832px;width:400px"><b>${h.name}</b>${h.pitch}</div><div class="info" style="left:560px;top:832px;width:430px"><b>${P.name}</b>${marca2(P.text)}</div><div class="info" style="left:1030px;top:832px;width:430px"><b>${h.power.name}</b>${marca2(h.power.text)}</div>
 <button class="btn" data-a="escolhido" style="left:1520px;top:844px;width:280px">Contratar</button><button class="btn sec men" data-a="menu" style="left:1520px;top:946px;width:280px">Voltar</button>`;
     },
     // Depois da classe: os dois baralhos dela. Clicar em um lista as cartas; o trancado mostra, mas não deixa começar.
@@ -11202,16 +11470,13 @@ ${novo ? `<div class="chao" style="left:120px;top:950px;width:700px;height:90px"
     },
     derrota: () => desfecho("Missão fracassada", run.stats.at(-1).reason === "deck" ? "Você comprou o quinto Quebra-Galho. Contrato rescindido por falta de pessoal." : "Contrato rescindido. O próximo da fila já foi chamado.", "Voltar ao balcão", "menu", 180) + novidades(run) + doMes(run),
     // Conclusão da run: resumo do baralho, dos turnos e das passivas, com as dez lutas embaixo.
-    final: () => {
-      const t = run.stats.reduce((n, s) => n + s.turns, 0);
-      return `${fundo("guilda")}<div class="chao" style="left:270px;top:920px;width:520px;height:80px"></div>${quem()}<div class="nomefim">${CLASSES[run.cls].name}${tituloEmUso()}</div><div class="quitado">Quitado</div>${doMes(run)}${novidades(run).replace('class="novas"', 'class="novas alto"')}<h1 style="left:960px;top:70px;width:900px;font-size:92px">Dívida quitada!</h1><p style="left:964px;top:186px;width:820px">Dez serviços cumpridos. A guilda carimbou o contrato e está procurando outra dívida para você.</p>
-<div class="resumo"><div><b>${t}</b>${t === 1 ? "turno" : "turnos"}</div><div><b>${run.deck.length}</b>cartas</div>${run.passives.map((k) => `<div class="pas"><i>${quadro2("p_" + k)}</i>${PASSIVES[k].name}</div>`).join("")}</div>${lutas()}<button class="btn" data-a="menu" style="left:960px;top:900px">Voltar ao balcão</button><button class="btn sec" data-a="baralho" style="left:1310px;top:900px">Ver baralho</button>${run.dia ? '<button class="btn sec" data-a="copiadia" style="left:1570px;top:900px;white-space:nowrap">Copiar resultado</button>' : ""}${run.debug ? '<button class="btn sec" data-a="denovo" style="left:1590px;top:900px">De novo</button>' : ""}`;
-    },
+    final: () => `${fundo("guilda")}<div class="chao" style="left:270px;top:920px;width:520px;height:80px"></div>${quem()}<div class="nomefim">${CLASSES[run.cls].name}${tituloEmUso()}</div>${QUITADO}${doMes(run)}${novidades(run).replace('class="novas"', 'class="novas alto"')}<h1 style="left:960px;top:70px;width:900px;font-size:92px">Dívida quitada!</h1><p style="left:964px;top:186px;width:820px">Dez serviços cumpridos. A guilda carimbou o contrato e está procurando outra dívida para você.</p>
+<div class="resumo">${run.passives.map((k) => `<div class="pas"><i>${quadro2("p_" + k)}</i>${PASSIVES[k].name}</div>`).join("")}</div>${lutas()}<button class="btn" data-a="menu" style="left:960px;top:900px">Voltar ao balcão</button><button class="btn sec" data-a="baralho" style="left:1310px;top:900px">Ver baralho</button>${run.dia ? '<button class="btn sec" data-a="copiadia" style="left:1570px;top:900px;white-space:nowrap">Copiar resultado</button>' : ""}${run.debug ? '<button class="btn sec" data-a="denovo" style="left:1590px;top:900px">De novo</button>' : ""}`,
     pacotes: () => `${fundo("guilda")}<h1 style="left:0;right:0;top:60px;text-align:center">Escolha seu pagamento</h1>${run.offer.map((p2, i) => `<div class="pac" style="left:${70 + i * 610}px"><div class="env"></div><div class="leq">${p2.cards.map((id, j) => {
       const onde = `left:${j * 178 + 12}px;top:${j === 1 ? 112 : 134}px;transform:rotate(${(j - 1) * 4}deg)`;
       return p2.fechado ? `<div class="mc lacrada" style="${onde}"><div class="carta guilda">${costas() || `<div class="costas">${us("cadeado")}</div>`}</div></div>` : mini(id, 0.6, `data-j="${j}"`).replace('style="', `style="${onde};`);
     }).join("")}</div>${p2.freela ? `<div class="freela">Freela: ${CLASSES[p2.freela].name}</div>` : ""}<div class="plaq">${CLASSES[p2.freela || run.cls].archetypes[p2.arch]}</div><button class="btn" data-a="leva" data-v="${i}">Levar este</button></div>`).join("")}<button class="btn sec men" data-a="recusa" style="left:960px;top:930px;translate:-50% 0;white-space:nowrap">${run.deck.length > MIN_DECK ? "Recusar e remover 1 carta do baralho" : "Recusar os três"}</button>`,
-    passiva: () => `${fundo("guilda")}<h1 style="left:0;right:0;top:60px;text-align:center">${run.offer.some((k) => PASSIVES[k].boss) ? "O prêmio do boss" : "Escolha uma passiva"}</h1><p style="left:0;right:0;top:142px;text-align:center">${run.offer.some((k) => PASSIVES[k].boss) ? "Escolha uma. " : ""}Vale até o fim da run.</p>${run.offer.map((k, i) => `<button class="rel ${PASSIVES[k].boss ? "boss" : ""}" data-a="pass" data-v="${i}" style="left:${745 + (i - (run.offer.length - 1) / 2) * 540}px"><div class="obj">${quadro2("p_" + k)}</div><b>${PASSIVES[k].name}</b><span>${PASSIVES[k].text}</span></button>`).join("")}`,
+    passiva: () => `${fundo("guilda")}<h1 style="left:0;right:0;top:60px;text-align:center">${run.offer.some((k) => PASSIVES[k].boss) ? "O prêmio do boss" : "Escolha uma passiva"}</h1><p style="left:0;right:0;top:142px;text-align:center">${run.offer.some((k) => PASSIVES[k].boss) ? "Escolha uma. " : ""}Vale até o fim da run.</p>${run.offer.map((k, i) => `<button class="rel ${PASSIVES[k].boss ? "boss" : ""}" data-a="pass" data-v="${i}" style="left:${745 + (i - (run.offer.length - 1) / 2) * 540}px"><div class="obj">${quadro2("p_" + k)}</div><b>${PASSIVES[k].name}</b><span>${marca2(PASSIVES[k].text)}</span></button>`).join("")}`,
     loja: () => {
       const { bought: l2, options } = run.offer, n = run.moedas;
       return `${fundo("guilda")}<h1 style="left:70px;top:50px">Loja da guilda</h1><div class="bolsa" aria-label="${n} ${n === 1 ? "moeda" : "moedas"} na bolsa">${moeda2(n)}<span>${n ? run.round < 9 ? "O que sobrar fica na bolsa." : "É a última loja da run." : "A bolsa está vazia."}</span></div>
@@ -11237,13 +11502,15 @@ ${novo ? `<div class="chao" style="left:120px;top:950px;width:700px;height:90px"
     pulo(T_.querySelector(".vende img"));
     if (nova) an(T_.querySelector(".sacola .mc:last-child"), [{ transform: "translate(-700px,-420px) rotateY(180deg) scale(2.2)" }, { transform: "translate(-700px,-420px) rotateY(0) scale(2.4)", offset: 0.4 }, { transform: "translate(-700px,-420px) scale(2.4)", offset: 0.75 }, { transform: "none" }], { duration: 1500, easing: SAI });
   }
-  var fichas3 = (ids2, a) => `<div class="escolhas">${ids2.map((k, i) => `<button class="esc" data-a="${a}" data-v="${i}"><div class="obj">${quadro2("p_" + k)}</div><b>${PASSIVES[k].name}</b><span>${PASSIVES[k].text}</span></button>`).join("")}</div>`;
+  var fichas3 = (ids2, a) => `<div class="escolhas">${ids2.map((k, i) => `<button class="esc" data-a="${a}" data-v="${i}"><div class="obj">${quadro2("p_" + k)}</div><b>${PASSIVES[k].name}</b><span>${marca2(PASSIVES[k].text)}</span></button>`).join("")}</div>`;
   var T_ = $2("#tela");
   var foca = (a, v2) => $2(`#cartas [data-a=${a}][data-v="${v2}"]`)?.focus({ preventScroll: true });
   function pinta(n) {
     const luta = n === "luta";
     T_.hidden = luta;
     st.classList.toggle("fora", !luta);
+    $2("#abrehist").hidden = !luta;
+    if (!luta) abreDiario(false);
     $2("#sair").hidden = !["luta", "missao", "quadro", "pacotes", "passiva"].includes(n);
     [...st.children].forEach((e2) => {
       if (!["tela", "insp", "cartas", "pasta", "sair", "ajustes"].includes(e2.id)) e2.inert = !luta;
@@ -11655,9 +11922,9 @@ ${novo ? `<div class="chao" style="left:120px;top:950px;width:700px;height:90px"
     },
     livro() {
       const bt = (a, v2, t, on) => `<button class="btn men ${on ? "" : "sec"}" data-a="${a}" data-v="${v2}" aria-pressed="${on}">${t}</button>`, abas = [...Object.keys(CLASSES).map((k) => [k, CLASSES[k].name]), ["neutras", "Neutras"], ...TESTE ? [["inimigas", "Inimigas (teste)"]] : []];
-      const G = gruposDe(livro.aba), [, lista] = G[livro.sub], mau = livro.aba === "inimigas", id = mau && lista[livro.ini], E = mau && ENEMIES[id], cartas = mau ? semFicha([...Object.keys(E.deck), ...invocadas(id)]) : lista, s = cartas.length > 12 ? 0.46 : cartas.length > 8 ? 0.56 : 0.6;
-      const sub = mau ? `${E.hp} de vida, ${Object.values(E.deck).reduce((a, n) => a + n, 0)} cartas. ${(E.passives || (E.passive ? [E.passive] : [])).filter((p2) => !PASSIVES[p2].secret).map((p2) => `<b>${PASSIVES[p2].name}:</b> ${PASSIVES[p2].text}`).join(" ")}` : cartas.some(descobertaPresa) ? "Cumpra a condição da carta trancada, e ela passa a poder sair nas suas próximas recompensas." : "Toque em uma carta para ver de perto.";
-      abre2("Compêndio", "", `<div class="livro"><div>${abas.map(([k, n]) => bt("laba", k, n, k === livro.aba)).join("")}</div>${G.length > 1 ? `<div>${G.map(([n], i) => bt("lsub", i, n, i === livro.sub)).join("")}</div>` : ""}${mau ? `<div>${lista.map((k, i) => bt("lini", i, ENEMIES[k].name, i === livro.ini)).join("")}</div>` : ""}</div><p class="${mau ? "miudo" : ""}">${sub}</p><div class="grade livreto">${cartas.map((c) => CARDS[c].descoberta ? celaDescoberta(c, mini(c, s)) : mini(c, s, "", mau ? E.deck[c] : 0)).join("")}</div>`);
+      const G = gruposDe(livro.aba), [, lista] = G[livro.sub], mau = livro.aba === "inimigas", id = mau && lista[livro.ini], E = mau && ENEMIES[id], cartas2 = mau ? semFicha([...Object.keys(E.deck), ...invocadas(id)]) : lista, s = cartas2.length > 12 ? 0.46 : cartas2.length > 8 ? 0.56 : 0.6;
+      const sub = mau ? `${E.hp} de vida, ${Object.values(E.deck).reduce((a, n) => a + n, 0)} cartas. ${(E.passives || (E.passive ? [E.passive] : [])).filter((p2) => !PASSIVES[p2].secret).map((p2) => `<b>${PASSIVES[p2].name}:</b> ${PASSIVES[p2].text}`).join(" ")}` : cartas2.some(descobertaPresa) ? "Cumpra a condição da carta trancada, e ela passa a poder sair nas suas próximas recompensas." : "Toque em uma carta para ver de perto.";
+      abre2("Compêndio", "", `<div class="livro"><div>${abas.map(([k, n]) => bt("laba", k, n, k === livro.aba)).join("")}</div>${G.length > 1 ? `<div>${G.map(([n], i) => bt("lsub", i, n, i === livro.sub)).join("")}</div>` : ""}${mau ? `<div>${lista.map((k, i) => bt("lini", i, ENEMIES[k].name, i === livro.ini)).join("")}</div>` : ""}</div><p class="${mau ? "miudo" : ""}">${sub}</p><div class="grade livreto">${cartas2.map((c) => CARDS[c].descoberta ? celaDescoberta(c, mini(c, s)) : mini(c, s, "", mau ? E.deck[c] : 0)).join("")}</div>`);
     },
     laba(v2) {
       Object.assign(livro, { aba: v2, sub: 0, ini: 0 });
@@ -11695,7 +11962,7 @@ ${novo ? `<div class="chao" style="left:120px;top:950px;width:700px;height:90px"
       vai("menu");
     },
     regras() {
-      abre2("Como jogar", "", `<div class="regras"><div><b>Vencer</b>Zere a vida do chefe antes que ele zere a sua.</div><div><b>Mesa vazia</b>O herói só pode ser atacado se não houver criaturas do lado dele. Esquivo e magias ignoram isso.</div><div><b>Mana</b>Sobe 1 por turno, até 7. O que sobra não passa para o próximo turno.</div><div><b>Criaturas</b>Cada lado tem três colunas. Uma criatura espera um turno para atacar.</div><div><b>Jogar e atacar</b>Arraste, ou clique na carta ou criatura e depois no alvo. Com a arma, clique no seu retrato. Esc cancela.</div><div><b>Teclado</b>1 a 7 escolhem a carta da mão. E encerra o turno, M liga ou desliga o som e Esc abre a saída.</div><div><b>Ver de perto</b>Clique com o botão direito em qualquer carta.</div><div><b>Fim do baralho</b>Cada compra vira um Quebra-Galho 1/1. Quem comprar o quinto perde.</div><div><b>Encerrar turno</b>Toque a sineta ou aperte E.</div><div><b>Contratos</b>Toda missão tem uma nota, de F a SSS. As mais difíceis pagam moedas a mais, e elas ficam na bolsa até você gastar.</div></div>`);
+      abre2("Como jogar", "", `<div class="regras"><div><b>Vencer</b>Zere a vida do chefe antes que ele zere a sua.</div><div><b>Mesa vazia</b>O herói só pode ser atacado se não houver criaturas do lado dele. Esquivo e magias ignoram isso.</div><div><b>Mana</b>Sobe 1 por turno, até 7. O que sobra não passa para o próximo turno.</div><div><b>Criaturas</b>Cada lado tem três colunas. Uma criatura espera um turno para atacar.</div><div><b>Jogar e atacar</b>Arraste, ou clique na carta ou criatura e depois no alvo. Com a arma, clique no seu retrato. Esc cancela.</div><div><b>Teclado</b>1 a 7 escolhem a carta da mão. E encerra o turno, M liga ou desliga o som, H abre o histórico e Esc abre a saída.</div><div><b>Ver de perto</b>Clique com o botão direito em qualquer carta.</div><div><b>Fim do baralho</b>Cada compra vira um Quebra-Galho 1/1. Quem comprar o quinto perde.</div><div><b>Encerrar turno</b>Toque a sineta ou aperte E.</div><div><b>Contratos</b>Toda missão tem uma nota, de F a SSS. As mais difíceis pagam moedas a mais, e elas ficam na bolsa até você gastar.</div></div>`);
     }
   };
   for (const q of ["#tela", "#cartas"]) $2(q).addEventListener("click", (e2) => {
@@ -11716,7 +11983,7 @@ ${novo ? `<div class="chao" style="left:120px;top:950px;width:700px;height:90px"
   });
   dicaObj($2("#poder"), () => {
     const p2 = poderDe(b.cls, b.poder), s = V.sides.player.power;
-    return [p2.name, `${p2.text} ${s.progress < p2.req ? `Faltam: ${s.progress} de ${p2.req} ${p2.reqText}.` : s.cooldown ? `Volta em ${s.cooldown} ${s.cooldown > 1 ? "turnos" : "turno"}.` : "Pronto para usar."}`, 490, 560];
+    return [p2.name, `${p2.text}${explica(p2.text)} ${s.progress < p2.req ? `Faltam: ${s.progress} de ${p2.req} ${p2.reqText}.` : s.cooldown ? `Volta em ${s.cooldown} ${s.cooldown > 1 ? "turnos" : "turno"}.` : "Pronto para usar."}`, 490, 560];
   });
   dicaObj($2("#deck"), () => {
     const p2 = V.sides.player;
@@ -11727,7 +11994,8 @@ ${novo ? `<div class="chao" style="left:120px;top:950px;width:700px;height:90px"
     const e2 = V.sides.enemy;
     return ["Baralho do chefe", `${e2.deck.length} cartas no baralho e ${e2.hand.length} na mão.${e2.fatigue ? ` Quebra-Galho ${e2.fatigue} de ${FATIGUE_LIMIT}.` : ""}`, 470, 110];
   });
-  dicaObj($2("#fumaca"), () => ["Fumaça", KEYWORDS.Fumaça, 40, 560]);
+  ligaPalavras($2("#tip"), perto, () => !sel);
+  dicaObj($2("#fumaca"), () => ["Fumaça", PALAVRAS.Fumaça.texto, 40, 560]);
   for (const [q, f] of [["#arma", () => V.sides.player.weapon], ["#rarma", () => V.sides.enemy.weapon], ["#campo-eu", () => V.sides.player.field], ["#campo-ri", () => V.sides.enemy.field]]) {
     const E = $2(q);
     E.addEventListener("pointerenter", () => {
@@ -11754,11 +12022,13 @@ ${novo ? `<div class="chao" style="left:120px;top:950px;width:700px;height:90px"
         fechaCartas();
         if (T_.hidden && b?.escolha) entrevista();
       } else if (sel) cancela();
+      else if (!H_.hidden) abreDiario(false);
       else if (!$2("#sair").hidden && !indo) $2("#sair").click();
     }
     if (e2.key.toLowerCase() === "e" && !e2.ctrlKey && !e2.metaKey && !e2.repeat && T_.hidden) $2("#sineta").click();
     if (/^[1-7]$/.test(e2.key) && !e2.ctrlKey && !e2.metaKey && !e2.altKey && !e2.repeat) escolhe(+e2.key - 1);
     if (e2.key.toLowerCase() === "m" && !e2.ctrlKey && !e2.metaKey && !e2.repeat && temSom) trocaSom();
+    if (e2.key.toLowerCase() === "h" && !e2.ctrlKey && !e2.metaKey && !e2.repeat && T_.hidden && !$2("#cartas").className && !$2("#troca").className) abreDiario(H_.hidden);
   });
   addEventListener("contextmenu", (e2) => {
     e2.preventDefault();

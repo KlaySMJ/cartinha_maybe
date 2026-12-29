@@ -26,7 +26,11 @@ export function loadRun(dia = false) {
 // Luta em andamento, salva a cada jogada: sair e voltar continua do mesmo ponto. conta: o que as conquistas já contaram nela.
 const LUTA = 'guild-for-hire.luta', lugar = run => (run.dia ? LUTA + '.dia' : LUTA), chaveDe = run => [run.seed, run.cls, run.round, run.enemies[run.round - 1]].join('.');
 export function salvaLuta(run, b, conta) { try { const { events, ...luta } = b; localStorage.setItem(lugar(run), JSON.stringify({ v: 1, chave: chaveDe(run), luta, conta })); } catch { /* sem salvamento */ } }
-export function apagaLuta(run) { try { localStorage.removeItem(lugar(run)); } catch { /* nada a apagar */ } }
+// Histórico da luta: separado do estado dela, para uma falha aqui não estragar a luta.
+const diarioDe = run => lugar(run) + '.historico';
+export function salvaDiario(run, d) { try { localStorage.setItem(diarioDe(run), JSON.stringify({ chave: chaveDe(run), ...d })); } catch { /* sem salvamento */ } }
+export function carregaDiario(run) { try { const d = JSON.parse(localStorage.getItem(diarioDe(run))); return d?.chave === chaveDe(run) && Array.isArray(d.linhas) ? d : null; } catch { return null; } }
+export function apagaLuta(run) { try { localStorage.removeItem(lugar(run)); localStorage.removeItem(diarioDe(run)); } catch { /* nada a apagar */ } }
 // Só devolve a luta da rodada atual desta run, e só se todas as cartas e passivas dela ainda existirem no jogo.
 export function carregaLuta(run) {
   try {

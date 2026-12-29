@@ -3128,17 +3128,20 @@ svg .f {
   z-index: 4;
 }
 .quitado {
-  left: 330px;
-  top: 720px;
+  left: 480px;
+  top: 620px;
   z-index: 3;
+  width: 400px;
+  height: 340px;
   transform: rotate(-14deg);
-  border: 9px solid var(--carim);
-  border-radius: 14px;
-  background: var(--papel);
-  color: #a81f4c;
-  padding: 4px 30px 10px;
-  font: 800 calc(66px*var(--t))/1.1 Gra;
-  text-transform: uppercase;
+}
+.quitado svg {
+  position: static;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 10px 0 #1a102059);
 }
 .resumo {
   left: 960px;
@@ -3219,17 +3222,17 @@ svg .f {
 }
 .falsa .quitado {
   position: absolute;
-  left: 810px;
-  top: 640px;
+  left: 760px;
+  top: 600px;
   opacity: 0;
 }
-.falsa svg {
+.falsa > svg {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
 }
-.falsa svg path {
+.falsa > svg path {
   fill: none;
   stroke: #fff;
   stroke-width: 7;
@@ -4554,6 +4557,178 @@ svg .f {
 }
 #insp dt.mald {
   color: #cdb0ff;
+}
+dfn {
+  font-style: normal;
+}
+.pc {
+  font-weight: 700;
+  text-decoration: underline dotted .09em;
+  text-underline-offset: .16em;
+  cursor: help;
+}
+.pcond {
+  cursor: help;
+}
+.carta .pcond {
+  color: #8a2f52;
+}
+.pcic {
+  position: static !important;
+  display: inline-block;
+  width: 1.5em;
+  height: 1.5em;
+  vertical-align: -.4em;
+  margin-right: .35em;
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 3.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.pcic .c {
+  fill: var(--manila);
+}
+#tip.dapc {
+  z-index: 99;
+}
+#tip.dapc b {
+  display: block;
+}
+.expl {
+  display: block;
+  font-size: .92em;
+  margin: 6px 0;
+  opacity: .85;
+}
+.dicaobj .expl b {
+  display: inline;
+  font: inherit;
+  font-weight: 700;
+}
+.gloss {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px 34px;
+  max-width: 1500px;
+  margin: 14px auto;
+  text-align: left;
+}
+.gloss > div {
+  display: flex;
+  gap: 18px;
+  align-items: center;
+  background: #3b2f4a;
+  border: 4px solid var(--ink);
+  border-radius: 12px 15px 11px 16px;
+  padding: 9px 18px;
+}
+.gloss p {
+  margin: 0;
+  font-size: calc(18px*var(--t));
+  line-height: 1.25;
+}
+.gloss b {
+  display: block;
+  font: 700 calc(23px*var(--t))/1.15 Gra;
+  color: var(--manila);
+}
+.gloss .pcic {
+  flex: none;
+  width: 58px;
+  height: 58px;
+  margin: 0;
+  padding: 7px;
+  box-sizing: border-box;
+  background: var(--papel);
+  border: 4px solid var(--ink);
+  border-radius: 50%;
+}
+#abrehist {
+  position: absolute;
+  right: 176px;
+  top: 18px;
+  width: 64px;
+  height: 64px;
+  z-index: 91;
+}
+#abrehist svg {
+  width: 100%;
+  height: 100%;
+}
+#abrehist:hover {
+  filter: brightness(1.25);
+}
+#abrehist[hidden],
+#historico[hidden] {
+  display: none;
+}
+#historico {
+  position: absolute;
+  right: 20px;
+  top: 96px;
+  width: 450px;
+  height: 360px;
+  z-index: 78;
+  display: flex;
+  flex-direction: column;
+  background: #2b2138f7;
+  border: 5px solid var(--ink);
+  border-radius: 16px 20px 14px 19px;
+  box-shadow: 0 12px 0 #1a102059;
+}
+.cel #historico {
+  height: 700px;
+}
+#historico header {
+  position: static;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 12px 8px 24px;
+  font: 700 calc(26px*var(--t))/1 Gra;
+  color: var(--manila);
+}
+#historico header button {
+  width: 60px;
+  height: 52px;
+  font: 800 42px/1 Gra;
+  color: var(--papel);
+}
+#historico > div {
+  position: static;
+  flex: 1;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 0 24px 20px;
+  font-size: calc(19px*var(--t));
+  line-height: 1.3;
+  scrollbar-width: thin;
+  scrollbar-color: var(--latao) transparent;
+}
+#historico h3 {
+  margin: 16px 0 6px;
+  font: 700 calc(20px*var(--t))/1.2 Gra;
+  color: var(--ceu);
+  border-bottom: 3px dotted #ffffff30;
+  padding-bottom: 4px;
+}
+#historico h3.dele {
+  color: #ff9db4;
+}
+#historico p {
+  position: static;
+  margin: 5px 0 5px 16px;
+  font-size: inherit;
+  opacity: .88;
+}
+#historico p.forte {
+  margin-left: 0;
+  font-weight: 700;
+  opacity: 1;
+}
+#historico p.pas {
+  color: var(--manila);
 }
 
 /* src/styles/index.css */
