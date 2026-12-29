@@ -452,11 +452,11 @@ Todos são sugestões. **[S39]** Cada um ensina uma parte do jogo.
 | Qtd. | Carta | Custo | Texto |
 |---|---|---|---|
 | 3 | Rato de Porão | 1 | 1/1. Quando outro rato entra do seu lado, recebe +1 de ataque. |
-| 3 | Ratazana | 2 | 2/2. Tem +1 de ataque para cada rato do seu lado que morreu nesta luta. |
+| 3 | Ratazana | 2 | 2/1. Tem +1 de ataque para cada rato do seu lado que morreu nesta luta. |
 | 2 | Guarda Rato | 3 | 3/3. Ao morrer: o próximo rato que ele jogar recebe +1 de ataque. Acumula; rato invocado não conta. |
 | 2 | Ninhada (magia) | 3 | Invoque dois Ratos. |
 | 2 | Rato | 2 | 1/1. Ao entrar: recebe +1 de ataque para cada outro rato do seu lado, e o bônus fica. A Ninhada invoca esta mesma criatura como ficha, sem o bônus. |
-| passiva | Ratazana Real | 5 | 10/10. Sofre o dobro do dano ao lutar com criaturas. Arma e magia causam dano normal. |
+| passiva | Ratazana Real | 6 | 10/9. Sofre o dobro do dano ao lutar com criaturas. Arma e magia causam dano normal. |
 
 **Lobo Solitário (12 de vida).** Ensina a se defender de pressão. *Sozinho Me Deito, Sem Chifres Me Levanto:* No início do turno dele, se ele tiver só uma criatura em campo, ela recebe +1 de vida, que fica até o fim da luta.
 
@@ -468,15 +468,15 @@ Todos são sugestões. **[S39]** Cada um ensina uma parte do jogo.
 | 2 | Lobo Veloz | 3 | 3/2. Investida. |
 | 2 | Uivo (magia) | 1 | Criaturas aliadas recebem +1 de ataque neste turno. |
 
-**Slime de Esgoto (12 de vida).** Ensina a passar por muros e o valor de Atropelar. *Divisão Celular:* A cada 3 criaturas dele que morrem, ele invoca uma Gosmícula 0/1. As Gosmículas também contam; as fichas que o Slime Médio deixa (Gotinhas), não.
+**Slime de Esgoto (12 de vida).** Ensina a passar por muros e o valor de Atropelar. *Divisão Celular:* A cada 5 criaturas dele que morrem, ele invoca uma Gosmícula 0/1. As Gosmículas também contam; as fichas que o Slime Médio deixa (Gotinhas), não.
 
 | Qtd. | Carta | Custo | Texto |
 |---|---|---|---|
-| 3 | Gosminha | 1 | 1/1. Ao entrar: invoque uma Gosmícula 0/1. |
+| 3 | Gosminha | 2 | 1/1. Ao entrar: invoque uma Gosmícula 0/1. |
 | 3 | Gelatina de Festa | 1 | 1/2. Ao morrer: uma criatura aliada aleatória recebe +1/+1. |
 | 1 | Slime Fominha | 4 | 2/2. Ao entrar: devore suas outras criaturas e receba +2/+2 para cada uma. |
-| 3 | Slime Médio | 2 | 1/2. Ao morrer: invoque uma ficha 1/1. |
-| 2 | Slime Gordo | 4 | 3/4. Ao morrer: invoque um Slime Médio. |
+| 3 | Slime Médio | 3 | 1/2. Ao morrer: invoque uma ficha 1/1. |
+| 2 | Slime Gordo | 5 | 3/4. Ao morrer: invoque um Slime Médio. |
 
 ## Rodada 2: decks de 15 cartas, com passiva
 
@@ -495,7 +495,7 @@ Todos são sugestões. **[S39]** Cada um ensina uma parte do jogo.
 
 | Qtd. | Carta | Custo | Texto |
 |---|---|---|---|
-| 3 | Esqueleto | 1 | 1/3 |
+| 3 | Esqueleto | 1 | 1/2 |
 | 3 | Arqueiro Esqueleto | 2 | 2/2. Ao entrar: cause 1 de dano a uma criatura. |
 | 1 | Carregadores de Caixão | 3 | 2/3. Ao morrer: invoque um Esqueleto, Arqueiro Esqueleto ou Cavaleiro Ossudo aleatório. |
 | 3 | Cavaleiro Ossudo | 3 | 4/3. Tributo 1. |
@@ -506,7 +506,7 @@ Todos são sugestões. **[S39]** Cada um ensina uma parte do jogo.
 
 | Qtd. | Carta | Custo | Texto |
 |---|---|---|---|
-| 3 | Esporo | 1 | 1/3 |
+| 3 | Esporo | 1 | 0/4 |
 | 2 | Cogumelo da Caverna | 2 | 1/1. A criatura que matar esta em combate é equipada com um Mofo, se sobreviver. |
 | 3 | Cogumelão | 3 | 2/5 |
 | 1 | Cogumelo do Prado | 3 | 2/3. Ao entrar: invoque uma cópia de um cogumelo aleatório dele que morreu nesta luta. |

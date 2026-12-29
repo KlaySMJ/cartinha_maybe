@@ -7,10 +7,10 @@ const limite = (side, fase) => Math.floor(side.maxHp * (3 - fase) / 3);
 const ITENS = ['bomba', 'gancho', 'espada'];
 
 export const inimigos = {
-  ninhada_furia: { name: 'Ninhada em Fúria', icon: '👑', text: 'Uma vez por luta, quando o sexto rato dele morre, ele recebe na mão a Ratazana Real, uma criatura 10/10.', conta: side => `${Math.min(6, side.fallen.rato || 0)}/6`,
+  ninhada_furia: { name: 'Ninhada em Fúria', icon: '👑', text: 'Uma vez por luta, quando o sexto rato dele morre, ele recebe na mão a Ratazana Real, uma criatura 10/9.', conta: side => `${Math.min(6, side.fallen.rato || 0)}/6`,
     onDeath: (g, c) => { if (g.def(c).tribe === 'rato' && g.side.fallen.rato === 6) { g.announce(t('A Ratazana Real vem aí!')); g.give('ratazana_real'); } } },
   sozinho: { name: 'Sozinho Me Deito, Sem Chifres Me Levanto', icon: '🐺', text: 'No início do turno dele, se ele tiver só uma criatura em campo, ela recebe +1 de vida.', onTurnStart: g => { const l = g.mine(); if (l.length === 1) g.buff(l[0].uid, 0, 1); } },
-  divisao: { name: 'Divisão Celular', icon: '🫧', text: 'A cada 3 criaturas dele que morrem, ele invoca uma Gosmícula 0/1.', conta: side => `${side.tally % 3}/3`, onDeath: (g, c) => { if (!CARDS[c.id].semDivisao && ++g.side.tally % 3 === 0) g.summon('gosmicula'); } },
+  divisao: { name: 'Divisão Celular', icon: '🫧', text: 'A cada 5 criaturas dele que morrem, ele invoca uma Gosmícula 0/1.', conta: side => `${side.tally % 5}/5`, onDeath: (g, c) => { if (!CARDS[c.id].semDivisao && ++g.side.tally % 5 === 0) g.summon('gosmicula'); } },
   quintaserie: { name: 'Quinta Série', icon: '👺', text: 'A cada 5 goblins que entram do lado dele, todos os goblins dele em campo recebem +1/+1.', conta: side => `${side.tally % 5}/5`, onJoin: (g, c) => {
     if (g.def(c).tribe !== 'goblin' || ++g.side.tally % 5) return;
     g.announce(t('Quinta Série!')); for (const x of g.mine()) if (g.def(x).tribe === 'goblin') g.buff(x.uid, 1, 1);

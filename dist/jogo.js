@@ -472,10 +472,10 @@
     rato: criatura("Rato de Porão", "🐀", 1, 1, 1, { tribe: "rato", text: "Quando outro rato entra do seu lado, recebe +1 de ataque.", onAllyIn: (g2, c) => {
       if (g2.def(c).tribe === "rato") g2.buff(g2.self, 1, 0);
     }, fine: "Procurado por barulho depois das 22h." }),
-    ratazana: criatura("Ratazana", "🐀", 2, 2, 2, { tribe: "rato", text: "Tem +1 de ataque para cada rato do seu lado que morreu nesta luta.", extraAtk: (side) => side.fallen.rato || 0, fine: "Procurada por morder o fiscal. Duas vezes." }),
+    ratazana: criatura("Ratazana", "🐀", 2, 2, 1, { tribe: "rato", text: "Tem +1 de ataque para cada rato do seu lado que morreu nesta luta.", extraAtk: (side) => side.fallen.rato || 0, fine: "Procurada por morder o fiscal. Duas vezes." }),
     guardarato: criatura("Guarda Rato", "🐭", 3, 3, 3, { tribe: "rato", text: "Ao morrer: o próximo rato que você jogar recebe +1 de ataque.", onDeath: (g2) => g2.buffNextOf("rato", 1), fine: "Procurado por porte ilegal de escorredor." }),
     // só entra na mão pela passiva do Rei dos Ratos
-    ratazana_real: criatura("Ratazana Real", "👑", 5, 10, 10, { tribe: "rato", frail: true, text: "Sofre o dobro do dano ao lutar com criaturas.", fine: "Usa a coroa para esconder a orelha roída." }),
+    ratazana_real: criatura("Ratazana Real", "👑", 6, 10, 9, { tribe: "rato", frail: true, text: "Sofre o dobro do dano ao lutar com criaturas.", fine: "Usa a coroa para esconder a orelha roída." }),
     ninhada: magia("Ninhada", "🧀", 3, "Invoque dois Ratos.", { fine: "Reunião extraordinária do condomínio.", ai: "invocar", needsSpace: true, play: (g2) => {
       g2.summon("rato_ficha");
       g2.summon("rato_ficha");
@@ -489,7 +489,7 @@
       if (g2.mine().length === 1) g2.buff(g2.self, 1, 1);
     } }),
     uivo: magia("Uivo", "🌕", 1, "Criaturas aliadas recebem +1 de ataque neste turno.", { ai: "grito", play: (g2) => g2.mine().forEach((c) => g2.temp(c.uid, 1)) }),
-    gosminha: criatura("Gosminha", "🟢", 1, 1, 1, { text: "Ao entrar: invoque uma Gosmícula 0/1.", onEnter: (g2) => g2.summon("gosmicula") }),
+    gosminha: criatura("Gosminha", "🟢", 2, 1, 1, { text: "Ao entrar: invoque uma Gosmícula 0/1.", onEnter: (g2) => g2.summon("gosmicula") }),
     gelatina: criatura("Gelatina de Festa", "🍮", 1, 1, 2, { text: "Ao morrer: uma criatura aliada aleatória recebe +1/+1.", fine: "Sobrou do aniversário do rei. Do rei anterior.", onDeath: (g2) => {
       const c = g2.randomAlly();
       if (c) g2.buff(c, 1, 1);
@@ -501,8 +501,8 @@
         g2.destroyMany(l2);
       }
     } }),
-    slimemedio: criatura("Slime Médio", "🟩", 2, 1, 2, { text: "Ao morrer: invoque uma Gotinha 1/1.", onDeath: (g2) => g2.summon("gosma_ficha") }),
-    slimegordo: criatura("Slime Gordo", "🫠", 4, 3, 4, { text: "Ao morrer: invoque um Slime Médio.", onDeath: (g2) => g2.summon("slimemedio") })
+    slimemedio: criatura("Slime Médio", "🟩", 3, 1, 2, { text: "Ao morrer: invoque uma Gotinha 1/1.", onDeath: (g2) => g2.summon("gosma_ficha") }),
+    slimegordo: criatura("Slime Gordo", "🫠", 5, 3, 4, { text: "Ao morrer: invoque um Slime Médio.", onDeath: (g2) => g2.summon("slimemedio") })
   };
 
   // src/data/cards/enemies/rodada2.js
@@ -521,13 +521,13 @@
       })
     }),
     faca: equipamento("Faca Enferrujada", "🔪", 1, "+2 de ataque.", { atk: 2, ai: "equipar" }),
-    esqueleto: criatura("Esqueleto", "💀", 1, 1, 3),
+    esqueleto: criatura("Esqueleto", "💀", 1, 1, 2),
     arqueiro: criatura("Arqueiro Esqueleto", "🏹", 2, 2, 2, { text: "Ao entrar: cause 1 de dano a uma criatura.", target: ["inimiga"], onEnter: (g2) => g2.damage(g2.targets[0], 1) }),
     ossudo: criatura("Cavaleiro Ossudo", "☠️", 3, 4, 3, { tribute: 1 }),
     carregadores: criatura("Carregadores de Caixão", "⚰️", 3, 2, 3, { text: "Ao morrer: invoque um esqueleto aleatório.", fine: "Eles dançam. Você paga o velório.", onDeath: (g2) => g2.summonRandom(["esqueleto", "arqueiro", "ossudo"]) }),
     mexer_esqueleto: campo("Mexer o Esqueleto", "🪩", 2, "Por 4 turnos: no fim do seu turno, invoque um esqueleto aleatório.", { ai: "campo", turns: 4, fine: "O corpo foi. O ritmo ficou.", onEnd: (g2) => g2.summonRandom(["esqueleto", "arqueiro", "ossudo"]) }),
     reerguer: magia("Reerguer", "🪦", 2, "Invoque a última criatura sua que morreu, exceto fichas.", { ai: "invocar", needsSpace: true, needsDead: true, play: (g2) => g2.revive() }),
-    esporo: criatura("Esporo", "🍄", 1, 1, 3, { tribe: "cogumelo" }),
+    esporo: criatura("Esporo", "🍄", 1, 0, 4, { tribe: "cogumelo" }),
     cogumelo_caverna: criatura("Cogumelo da Caverna", "🍄", 2, 1, 1, { tribe: "cogumelo", text: "A criatura que matar esta em combate é equipada com um Mofo.", fine: "Não coma. Não encoste. Não respire perto.", revenge: "mofo" }),
     cogumelao: criatura("Cogumelão", "🍄", 3, 2, 5, { tribe: "cogumelo" }),
     cogumelo_prado: criatura("Cogumelo do Prado", "🍄", 3, 2, 3, { tribe: "cogumelo", text: "Ao entrar: invoque uma cópia de um cogumelo aleatório seu que morreu nesta luta.", fine: "Brota onde outro caiu. Não pergunte o adubo.", onEnter: (g2) => g2.summonFallen("cogumelo") }),
@@ -1670,9 +1670,9 @@
       eco: ["Echo", "Once per battle, your first common spell that costs 2 or less takes effect twice."],
       superaquecimento: ["Overheating", "Overclock also activates on your fourth spell each turn."],
       combo: ["Infinite Combo", "When you play your third spell each turn, draw 1 card."],
-      ninhada_furia: ["Furious Litter", "Once per battle, when his sixth rat dies, he gets the Royal Rat in hand, a 10/10 creature."],
+      ninhada_furia: ["Furious Litter", "Once per battle, when his sixth rat dies, he gets the Royal Rat in hand, a 10/9 creature."],
       sozinho: ["Lone Wolf, Party of One", "At the start of his turn, if he has only one creature in play, it gains +1 health."],
-      divisao: ["Cell Division", "Every 3 of his creatures that die, he summons a 0/1 Slimelet."],
+      divisao: ["Cell Division", "Every 5 of his creatures that die, he summons a 0/1 Slimelet."],
       quintaserie: ["Class Clowns", "Every 5 goblins that enter on their side, all their goblins in play gain +1/+1."],
       ossoduro: ["A Bone to Pick", "Every 3 of their turns, they get a Bony Knight in hand."],
       oportunista: ["Opportunistic Fungus", "When one of your creatures loses attack to one of its curses, it draws 1 card."],
@@ -2595,11 +2595,11 @@
       "Mão cheia: {0} foi para o descarte": "Hand full: {0} went to the discard pile",
       "Sua vez": "Your turn",
       "Ninhada em Fúria": "Furious Litter",
-      "Depois que 6 ratos morrem, ele recebe a Ratazana Real 10/10.": "After 6 rats die, he gets the 10/10 Royal Rat.",
+      "Depois que 6 ratos morrem, ele recebe a Ratazana Real 10/9.": "After 6 rats die, he gets the 10/9 Royal Rat.",
       "Sozinho Me Deito, Sem Chifres Me Levanto": "Lone Wolf, Party of One",
       "Se tiver só uma criatura, ela recebe +1 de vida por turno.": "If he has only one creature, it gains +1 health per turn.",
       "Divisão Celular": "Cell Division",
-      "A cada 3 criaturas dele que morrem, invoca uma Gosmícula 0/1.": "Every 3 of his creatures that die, summons a 0/1 Slimelet.",
+      "A cada 5 criaturas dele que morrem, invoca uma Gosmícula 0/1.": "Every 5 of his creatures that die, summons a 0/1 Slimelet.",
       "Quinta Série": "Class Clowns",
       "A cada 5 goblins que entram, todos os goblins dele recebem +1/+1.": "Every 5 goblins that enter, all their goblins gain +1/+1.",
       "Osso Duro de Roer": "A Bone to Pick",
@@ -3352,9 +3352,9 @@
       eco: ["Eco", "Una vez por combate, tu primer hechizo común de costo hasta 2 hace efecto dos veces."],
       superaquecimento: ["Sobrecalentamiento", "Overclock también se activa con tu cuarto hechizo del turno."],
       combo: ["Combo Infinito", "Al jugar tu tercer hechizo en el turno, roba 1 carta."],
-      ninhada_furia: ["Camada en Furia", "Una vez por combate, cuando muere su sexta rata, recibe en la mano la Rata Real, una criatura 10/10."],
+      ninhada_furia: ["Camada en Furia", "Una vez por combate, cuando muere su sexta rata, recibe en la mano la Rata Real, una criatura 10/9."],
       sozinho: ["Mesa para Uno", "Al inicio de su turno, si tiene una sola criatura en juego, esta recibe +1 de vida."],
-      divisao: ["División Celular", "Cada 3 criaturas suyas que mueren, invoca una Babita 0/1."],
+      divisao: ["División Celular", "Cada 5 criaturas suyas que mueren, invoca una Babita 0/1."],
       quintaserie: ["Los del Fondo", "Cada 5 goblins que entran de su lado, todos sus goblins en juego reciben +1/+1."],
       ossoduro: ["Hueso Duro de Roer", "Cada 3 turnos suyos, recibe un Caballero Huesudo en la mano."],
       oportunista: ["Hongo Oportunista", "Cuando una criatura tuya pierde ataque por una maldición suya, roba 1 carta."],
@@ -4277,11 +4277,11 @@
       "Mão cheia: {0} foi para o descarte": "Mano llena: {0} fue al descarte",
       "Sua vez": "Tu turno",
       "Ninhada em Fúria": "Camada en Furia",
-      "Depois que 6 ratos morrem, ele recebe a Ratazana Real 10/10.": "Después de que mueren 6 ratas, recibe la Rata Real 10/10.",
+      "Depois que 6 ratos morrem, ele recebe a Ratazana Real 10/9.": "Después de que mueren 6 ratas, recibe la Rata Real 10/9.",
       "Sozinho Me Deito, Sem Chifres Me Levanto": "Mesa para Uno",
       "Se tiver só uma criatura, ela recebe +1 de vida por turno.": "Si tiene una sola criatura, recibe +1 de vida por turno.",
       "Divisão Celular": "División Celular",
-      "A cada 3 criaturas dele que morrem, invoca uma Gosmícula 0/1.": "Cada 3 criaturas suyas que mueren, invoca una Babita 0/1.",
+      "A cada 5 criaturas dele que morrem, invoca uma Gosmícula 0/1.": "Cada 5 criaturas suyas que mueren, invoca una Babita 0/1.",
       "Quinta Série": "Los del Fondo",
       "A cada 5 goblins que entram, todos os goblins dele recebem +1/+1.": "Cada 5 goblins que entran, todos sus goblins reciben +1/+1.",
       "Osso Duro de Roer": "Hueso Duro de Roer",
@@ -5595,7 +5595,7 @@
     ninhada_furia: {
       name: "Ninhada em Fúria",
       icon: "👑",
-      text: "Uma vez por luta, quando o sexto rato dele morre, ele recebe na mão a Ratazana Real, uma criatura 10/10.",
+      text: "Uma vez por luta, quando o sexto rato dele morre, ele recebe na mão a Ratazana Real, uma criatura 10/9.",
       conta: (side) => `${Math.min(6, side.fallen.rato || 0)}/6`,
       onDeath: (g2, c) => {
         if (g2.def(c).tribe === "rato" && g2.side.fallen.rato === 6) {
@@ -5608,8 +5608,8 @@
       const l2 = g2.mine();
       if (l2.length === 1) g2.buff(l2[0].uid, 0, 1);
     } },
-    divisao: { name: "Divisão Celular", icon: "🫧", text: "A cada 3 criaturas dele que morrem, ele invoca uma Gosmícula 0/1.", conta: (side) => `${side.tally % 3}/3`, onDeath: (g2, c) => {
-      if (!CARDS[c.id].semDivisao && ++g2.side.tally % 3 === 0) g2.summon("gosmicula");
+    divisao: { name: "Divisão Celular", icon: "🫧", text: "A cada 5 criaturas dele que morrem, ele invoca uma Gosmícula 0/1.", conta: (side) => `${side.tally % 5}/5`, onDeath: (g2, c) => {
+      if (!CARDS[c.id].semDivisao && ++g2.side.tally % 5 === 0) g2.summon("gosmicula");
     } },
     quintaserie: { name: "Quinta Série", icon: "👺", text: "A cada 5 goblins que entram do lado dele, todos os goblins dele em campo recebem +1/+1.", conta: (side) => `${side.tally % 5}/5`, onJoin: (g2, c) => {
       if (g2.def(c).tribe !== "goblin" || ++g2.side.tally % 5) return;
@@ -14782,9 +14782,9 @@ ${runs ? "" : `<p>${t("Sua ficha está em branco. Termine uma run e ela começa 
     return vai2([q(P.x, P.y - 60, 0, 0.16, 0, { offset: 0, opacity: 0.3 }), q(P.x + (de === "descarte" ? -150 : 0), P.y - 130, -6, 0.5, 0, { offset: 0.45, opacity: 1 })], { duration: 480, easing: SAI });
   }
   var CH = {
-    ratos: ["ratazana_real", t("Ninhada em Fúria"), t("Depois que 6 ratos morrem, ele recebe a Ratazana Real 10/10."), "porao"],
+    ratos: ["ratazana_real", t("Ninhada em Fúria"), t("Depois que 6 ratos morrem, ele recebe a Ratazana Real 10/9."), "porao"],
     lobo: ["lobocinza", t("Sozinho Me Deito, Sem Chifres Me Levanto"), t("Se tiver só uma criatura, ela recebe +1 de vida por turno."), "patio"],
-    slime: ["gosmicula", t("Divisão Celular"), t("A cada 3 criaturas dele que morrem, invoca uma Gosmícula 0/1."), "esgoto"],
+    slime: ["gosmicula", t("Divisão Celular"), t("A cada 5 criaturas dele que morrem, invoca uma Gosmícula 0/1."), "esgoto"],
     goblins: ["goblin_ko", t("Quinta Série"), t("A cada 5 goblins que entram, todos os goblins dele recebem +1/+1."), "penhor"],
     esqueletos: ["ossudo", t("Osso Duro de Roer"), t("A cada 3 turnos, recebe um Cavaleiro Ossudo."), "cemiterio"],
     cogumelo: ["mofo", t("Fungo Oportunista"), t("Compra 1 carta quando uma maldição tira ataque da sua criatura."), "horta"],

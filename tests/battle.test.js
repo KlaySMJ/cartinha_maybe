@@ -317,7 +317,7 @@ test('Rei dos Ratos: Rato, Rato de Porão, Ratazana e Guarda Rato', () => {
   B.endTurn(b); e.mana = 9; e.hand = [{ uid: 903, id: 'rato_ficha' }]; B.playCard(b, 'enemy', 903); const novo = e.board.find(c => c.uid === 903); assert.deepEqual(a(novo), [3, 1]);
   B.endTurn(b); m[0].attacks = 1; B.attack(b, m[0].uid, r2.uid); assert.deepEqual(a(novo), [3, 1], 'o bônus fica');
   B.endTurn(b); e.mana = 9; e.board = []; e.hand = [{ uid: 901, id: 'ratazana' }, { uid: 902, id: 'guardarato' }]; B.playCard(b, 'enemy', 901); B.playCard(b, 'enemy', 902);
-  assert.deepEqual(a(e.board.find(c => c.uid === 901)), [4, 2]); assert.ok(!e.board.find(c => c.uid === 902).block);
+  assert.deepEqual(a(e.board.find(c => c.uid === 901)), [4, 1]); assert.ok(!e.board.find(c => c.uid === 902).block);
 });
 test('Guarda Rato: ao morrer, o próximo rato jogado ganha +1 de ataque; invocado não gasta o bônus', () => {
   const { b, e, f, m } = setup({ enemy: 'ratos', foes: ['guardarato', 'guardarato'], mine: ['orc', 'orc'] }); m.forEach(c => { c.hp = 9; });
@@ -332,7 +332,7 @@ test('Ratazana Real: vem no sexto rato morto, uma vez, e sofre o dobro de criatu
   const mata = () => { poe('rato'); poe('rato'); for (const c of e.board) c.hp = 0; B.endTurn(b); };
   mata(); assert.equal(e.hand.filter(c => c.id === 'ratazana_real').length, 1);
   B.endTurn(b); mata(); assert.equal(e.hand.filter(c => c.id === 'ratazana_real').length, 1); B.endTurn(b);
-  const real = poe('ratazana_real'); m[0].hp = 99; B.attack(b, m[0].uid, real.uid); assert.equal(real.hp, 6, 'o cavaleiro tem 2 de ataque'); assert.equal(m[0].hp, 89);
+  const real = poe('ratazana_real'); m[0].hp = 99; B.attack(b, m[0].uid, real.uid); assert.equal(real.hp, 5, 'o cavaleiro tem 2 de ataque'); assert.equal(m[0].hp, 89);
 });
 
 test('Lobo Solitário: Filhote fere, Cinzento em dupla e +1 de vida para quem está sozinho', () => {
@@ -341,13 +341,13 @@ test('Lobo Solitário: Filhote fere, Cinzento em dupla e +1 de vida para quem es
   e.mana = 9; e.hand = [{ uid: 900, id: 'filhote' }]; B.playCard(b, 'enemy', 900, { targets: [m[0].uid] });
   assert.equal(m[0].hp, 2); assert.equal(B.getAtk(b, f[0]), 4); B.endTurn(b); e.hand = []; B.endTurn(b); assert.equal(f[0].hp, 3, 'com duas criaturas, nada');
 });
-test('Slime de Esgoto: Gosmícula ao entrar, Slime Médio ao morrer e a cada 3 mortes, sem contar as Gotinhas', () => {
+test('Slime de Esgoto: Gosmícula ao entrar, Slime Médio ao morrer e a cada 5 mortes, sem contar as Gotinhas', () => {
   const { b, e, f, m } = setup({ enemy: 'slime', foes: ['slimegordo'], mine: ['orc', 'cavaleiro'] }), nomes = () => e.board.map(c => c.id).sort();
   B.attack(b, m[0].uid, f[0].uid); assert.deepEqual(nomes(), ['slimemedio']); assert.equal(e.tally, 1);
   B.attack(b, m[1].uid, e.board[0].uid); assert.deepEqual(nomes(), ['gosma_ficha']); assert.equal(e.discard.filter(c => c.id === 'slimemedio').length, 0);
-  m[0].attacks = 1; B.attack(b, m[0].uid, e.board[0].uid); assert.deepEqual(nomes(), []); assert.equal(e.tally, 2, 'a Gotinha não conta');
+  m[0].attacks = 1; B.attack(b, m[0].uid, e.board[0].uid); assert.deepEqual(nomes(), []); assert.equal(e.tally, 2, 'a Gotinha não conta'); e.tally = 4;
   B.endTurn(b); e.mana = 9; e.hand = [{ uid: 900, id: 'gosminha' }]; B.playCard(b, 'enemy', 900); assert.deepEqual(nomes(), ['gosmicula', 'gosminha']);
-  e.board.find(c => c.id === 'gosmicula').hp = 0; resolveDeaths(b); assert.equal(e.tally, 3); assert.deepEqual(nomes(), ['gosmicula', 'gosminha'], 'a terceira morte traz outra');
+  e.board.find(c => c.id === 'gosmicula').hp = 0; resolveDeaths(b); assert.equal(e.tally, 5); assert.deepEqual(nomes(), ['gosmicula', 'gosminha'], 'a quinta morte traz outra');
 });
 test('Bando de Goblins: Caixa, Goblin K.O. e Quinta Série', () => {
   const { b, e, f, m } = setup({ enemy: 'goblins', foes: ['goblin_ko', 'ladrao'], mine: ['cavaleiro'] });

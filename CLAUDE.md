@@ -332,6 +332,16 @@ Proposta aprovada por K (`docs/fase-3-proposta.md`). Relatório: `docs/relatorio
 - **Quadro da missão:** subiu um pouco, porque o botão passava da borda em dois chefes.
 - **Falta:** revisão por quem fala inglês e espanhol, e comparar o texto de cada carta com o código dela.
 
+## Nerf dos primeiros chefes (29/12)
+
+Pedido de K, aplicado **sem medir no simulador, por escolha dele**. O Lobo Solitário está ok para ele.
+
+- **Slime:** Divisão Celular a cada 5 mortes (era 3). Gosminha custa 2, Slime Médio 3 e Slime Gordo 5 (1 a mais cada).
+- **Ratos:** Ratazana Real custa 6 e é 10/9 (era 5, 10/10). Ratazana 2/1 (era 2/2). Leitura nossa: "Razana custa 6" é a Real.
+- **Esqueletos:** Esqueleto 1/2 (era 1/3). Mexer o Esqueleto já não invocava Carregadores de Caixão: sorteia Esqueleto, Arqueiro ou Cavaleiro Ossudo, e ficou assim. Quem pode trazer os Carregadores de volta é o Reerguer.
+- **Cogumelo:** Esporo 0/4 (era 1/3).
+- **Falta:** `npm run treinar` e `npm run classificar`. As moedas pagas por esses chefes ainda seguem a dificuldade antiga.
+
 ## Depois
 
 - **PRD:** Fase 2 concluída. Fase 3 (idiomas) feita, falta K conferir. A próxima é a Fase 4, e as partes que pedem proposta esperam a aprovação dele.

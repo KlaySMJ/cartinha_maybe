@@ -150,9 +150,9 @@ test('toda criatura inimiga capturada funciona do lado do jogador, com qualquer 
   }
 });
 test('Slime: a Divisão Celular conta só as mortes das criaturas dele', () => {
-  const x = setup('cacador', { mine: ['cavaleiro', 'cavaleiro', 'cavaleiro'], foes: ['orc', 'rato', 'rato'] }); x.e.passives = ['divisao'];
-  damageMany(x.b, x.m.map(c => c.uid), 9); B.endTurn(x.b); assert.equal(x.e.tally, 0);
-  x.e.hand = []; damageMany(x.b, x.f.map(c => c.uid), 9); B.endTurn(x.b); assert.equal(x.e.tally, 3); assert.ok(x.e.board.some(c => c.id === 'gosmicula'));
+  const x = setup('cacador', { mine: ['cavaleiro', 'cavaleiro', 'cavaleiro'], foes: ['orc', 'rato', 'rato'] }); x.e.passives = ['divisao']; x.e.tally = 2;
+  damageMany(x.b, x.m.map(c => c.uid), 9); B.endTurn(x.b); assert.equal(x.e.tally, 2);
+  x.e.hand = []; damageMany(x.b, x.f.map(c => c.uid), 9); B.endTurn(x.b); assert.equal(x.e.tally, 5); assert.ok(x.e.board.some(c => c.id === 'gosmicula'));
 });
 test('Acesso Remoto: a criatura escolhida bate em outro inimigo, nunca nela mesma', () => {
   const quem = new Set();
