@@ -1,5 +1,5 @@
 // Ajustes do jogador: volume da música, volume dos efeitos e velocidade das animações. Ficam salvos no navegador.
-import { volumes } from './som.js';
+import { estaMudo, temSom, volumes } from './som.js';
 
 const KEY = 'guild-for-hire.ajustes';
 export const AJUSTES = {
@@ -22,7 +22,7 @@ Element.prototype.animate = function (quadros, op) {
 };
 
 const linha = k => { const a = AJUSTES[k]; return `<label class="ajuste"><span>${a.nome}</span><input type="range" data-ajuste="${k}" min="${a.min}" max="${a.max}" step="${a.passo}" value="${v[k]}" style="--p:${100 * (v[k] - a.min) / (a.max - a.min)}%"><output>${v[k]}%</output></label>`; };
-export const telaAjustes = () => `<div class="ajustes">${Object.keys(AJUSTES).map(linha).join('')}<button class="btn men sec" data-a="padroes">Voltar ao padrão</button></div>`;
+export const telaAjustes = () => `<div class="ajustes">${Object.keys(AJUSTES).map(linha).join('')}${temSom ? `<button class="btn men ${estaMudo() ? 'sec' : ''}" data-a="mudo" aria-pressed="${!estaMudo()}">Som ${estaMudo() ? 'desligado' : 'ligado'}</button>` : ''}<button class="btn men sec" data-a="padroes">Voltar ao padrão</button></div>`;
 export const padroes = () => { for (const k in AJUSTES) ajusta(k, AJUSTES[k].padrao); };
 // Arrastar já muda o som e a velocidade. Devolve o ajuste mexido, ou nada.
 export function arrasta(el) {

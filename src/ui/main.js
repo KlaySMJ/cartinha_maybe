@@ -18,7 +18,7 @@ import { KEYWORDS } from '../data/keywords.js';
 import { MIN_DECK, LAST_ROUND, FATIGUE_LIMIT, DEBUG, SHOP_COINS, UNLOCK_ENEMY } from '../data/config.js';
 import { drawn, portrait } from './art/index.js';
 import { apagaLuta, carregaLuta, lembraPassivas, libera, liberado, loadRun, passivasVistas, salvaLuta, saveRun } from './lib/storage.js';
-import { FRASES, TITULOS } from './textos.js';
+import { FRASES, PIADAS, TITULOS } from './textos.js';
 import GOB from './arte/spr_estagiario.webp';
 import FANTASMA from './arte/spr_entregadora.webp';
 import { FUNDO_ESTAGIARIO } from './art/fundos.js';
@@ -34,7 +34,7 @@ import CENA from './arte/cen_ratos.webp';
 import { cena } from './cenas.js';
 import { som, musica, temMusica, existe, preparaVozes, calaMusica, interrompe, preparaMusica, temSom, estaMudo, alternaSom } from './som.js';
 import { VOZES } from './invocacoes.js';
-import { confereAgora, contaAtual, costas, encerra, ficha, mostraTudo, novaConta, somDaSineta, telaConquistas, toqueNaSineta, trocaAba, usaPremio, vesteCartas, vestePremios, vigia } from './conquistas.js';
+import { confereAgora, contaAtual, costas, encerra, ficha, mostraTudo, novaConta, somDaSineta, telaConquistas, tituloEmUso, toqueNaSineta, trocaAba, usaPremio, vesteCartas, vestePremios, vigia } from './conquistas.js';
 import { arrasta, padroes, telaAjustes, velocidade } from './ajustes.js';
 import { carimbo, celaDescoberta, descobertaPresa, doMes, escolhaPoder, listaCaracteristicas, moeda, novidades, poderSolto, prepara, seletor, telaClasses, telaDia, telaFicha, telaQuadro, textoDoDia, trocaAbaFicha } from './guilda.js';
 import { ICONES } from './poderes.js';
@@ -68,8 +68,8 @@ const U = new Map(), M = new Map();
 const VIA = { criatura: '--manila', magia: '--azul', equipamento: '--verde', campo: '--rosa', arma: '--lilas' };
 const negrito = t => t.replace(/(Ao entrar|Ao morrer|Maldição|Oferenda|Em campo):/g, '<b>$1:</b>');
 const texto = d => { const k = [...(d.tribute ? [`Tributo ${d.tribute}`] : []), ...(d.kw || [])]; return (k.length ? `<b>${k.join('. ')}.</b> ` : '') + negrito(d.text || ''); };
-// A frase só aparece na carta ampliada do Compêndio (decisão de K). Quem esconde é o CSS.
-const frase = id => CARDS[id].fine || FRASES[id] || '';
+// A frase só aparece na carta ampliada do Compêndio (o CSS esconde no resto), e só com PIADAS ligado, em textos.js.
+const frase = id => (PIADAS && (CARDS[id].fine || FRASES[id])) || '';
 const nomeTipo = d => d.type === 'magia' ? 'Magia comum' : TYPE_NAMES[d.type];
 // Identidade de classe: um selo com o símbolo dela no canto de cima, à direita. Neutras e inimigas não têm.
 const FICHAS = { cacador: ['substituto'], shinobi: ['kunai', 'clone_ficha'], hacker: ['popup_ficha', 'folha_ficha', 'encerrar'] };
@@ -159,7 +159,7 @@ function desenha(s) {
   $('#eu .num').textContent = Math.max(0, p.hp); $('#rival .num').textContent = Math.max(0, e.hp); $('#eu .num').className = 'num' + (p.hp < p.maxHp ? ' ferida' : ''); $('#rival .num').className = 'num' + (e.hp < e.maxHp ? ' ferida' : '');
   for (const [q, l] of [['#eu', p], ['#rival', e]]) $(q).classList.toggle('panico', l.hp > 0 && l.hp <= l.maxHp * .35);
   barra($('#mana'), p.mana, p.maxMana); barra($('#rmana'), e.mana, e.maxMana);
-  $('#turno').textContent = `Rodada ${run.round} de ${LAST_ROUND} · Classe ${contrato(run).nota} · Turno ${Math.max(1, p.turns)}`;
+  $('#turno').textContent = `Turno ${Math.max(1, p.turns)}`;
   $('#deck .num').textContent = p.deck.length; $('#deck').classList.toggle('pouco', p.deck.length <= 2); const D = p.discard.length; $('#descarte .num').textContent = D || '';
   $('#folhas').innerHTML = Array.from({ length: Math.min(4, D) }, (_, i) => `<path class="o" style="stroke-width:4" fill="${['#f3f0e6', '#f4be3f', '#8fa8ee', '#8fd0b2'][i]}" d="M${14 + i * 2} ${92 - i * 13}l58-${6 + i * 3} 4 20-60 7z"/>`).join('');
   const pw = poderDe(s.cls, s.poder); $('#poder .anel').style.strokeDashoffset = 251.3 * (1 - (p.power.progress < pw.req ? p.power.progress / pw.req : p.power.cooldown ? 1 - p.power.cooldown / pw.cooldown : 1));
@@ -223,13 +223,15 @@ addEventListener('pointermove', e => {
 /* ---------- escolha e jogada ---------- */
 const xy = e => { const r = st.getBoundingClientRect(); return DEITA ? { x: (e.clientY - r.top) / ESC, y: (r.right - e.clientX) / ESC } : { x: (e.clientX - r.left) / ESC, y: (e.clientY - r.top) / ESC }; };
 const treme1 = el => an(el, [0, -7, 7, -5, 5, 0].map(x => ({ translate: x + 'px 0' })), { duration: 280 });
+// Por que nada responde agora. O aviso some quando a jogada termina.
+const espera = () => { if (b && !b.winner && b.phase === 'main') dica(b.active === 'enemy' || V.active === 'enemy' ? 'Aguarde a vez do chefe terminar.' : 'Aguarde a jogada terminar.'); };
 function pega(o, e) {
-  if (!vivo()) return false; if (sel) { cancela(); return false; }
+  if (!vivo()) { espera(); return false; } if (sel) { cancela(); return false; }
   const why = whyNotPlay(b, 'player', o.uid); if (why) { dica(why); treme1(o.el); return false; }
   sel = { kind: 'card', uid: o.uid, tributes: [], targets: [], ini: e && xy(e), lx: e && xy(e).x, r: 0 }; return true;
 }
 function mira(s, e) {
-  if (!vivo()) return; const heroi = s.kind === 'heroAttack', c = !heroi && find(b, s.uid);
+  if (!vivo()) return espera(); const heroi = s.kind === 'heroAttack', c = !heroi && find(b, s.uid);
   if (heroi ? !canHeroAttack(b, 'player') : !canAttack(b, c)) { dica(heroi ? (b.sides.player.heroStone ? 'Seu herói virou pedra e não ataca neste turno.' : b.sides.player.weapon ? b.sides.player.noFace && b.sides.player.weapon.attacks > 0 ? 'Neste turno, sua arma só ataca criaturas.' : 'Você já atacou com a arma neste turno.' : '') : c.stone ? `${def(c).name} ${c.sono ? c.sono === 'sono' ? 'está dormindo' : 'se distraiu' : 'virou pedra'} e não ataca neste turno.` : heldBy(b, c) ? `${def(c).name} não ataca por causa de: ${heldBy(b, c)}.` : c.sick ? `${def(c).name} só pode atacar no próximo turno.` : c.attacks < 1 ? `${def(c).name} já atacou neste turno.` : 'Sem ataque para usar.'); return; }
   sel = { ...s, ini: e && xy(e) }; if (!e) { if (direto()) return; sel.fixo = true; } marcas();
 }
@@ -274,7 +276,7 @@ addEventListener('pointerup', e => {
 $('#rival').addEventListener('click', e => { if (e.detail === 0 && sel) solta({ alvo: 'hero:enemy' }); });
 $('#eu').addEventListener('click', e => { if (e.detail === 0 && sel?.kind === 'card') solta({ alvo: 'hero:player' }); });
 for (const q of ['#eu', '#arma']) { $(q).addEventListener('pointerdown', e => { if (!e.button && !sel && b?.sides.player.weapon) { e.preventDefault(); mira({ kind: 'heroAttack', uid: 'hero:player' }, e); } }); $(q).addEventListener('click', e => { if (e.detail === 0 && !sel && b?.sides.player.weapon) mira({ kind: 'heroAttack', uid: 'hero:player' }); }); }
-$('#poder').onclick = () => { if (busy || !b) return; const w = whyNotPower(b); cancela(); if (w) return dica(w); faz(() => usePower(b)); };
+$('#poder').onclick = () => { if (!b) return; if (busy) return espera(); const w = whyNotPower(b); cancela(); if (w) return dica(w); faz(() => usePower(b)); };
 $('#sineta').onclick = () => { if (!vivo()) return; som(...somDaSineta()); cancela(); an($('#sineta .campa'), [0, 10, -10, 6, -4, 0].map(r => ({ transform: `rotate(${r}deg)` })), { duration: 520 }); faz(() => endTurn(b)); };
 
 /* ---------- eventos do motor viram animação ---------- */
@@ -284,7 +286,7 @@ async function faz(fn) {
   const g = ger; sel = null; hov = null; fio(); busy = true; dica(''); let erro = '';
   try { fn(); } catch (e) { erro = e.message; } guarda(); await toca(g);
   for (let i = 0; g === ger && b.active === 'enemy' && !b.winner; i++) { await esp(300); if (g !== ger) return; act(b, i < 60 ? enemyAction(b) : { t: 'end' }); guarda(); await toca(g); }
-  if (g !== ger) return; busy = false; vagaJogada = null; desenha(foto()); if (erro) dica(erro); if (b.winner) fim(); else if (b.escolha) entrevista();
+  if (g !== ger) return; busy = false; vagaJogada = null; desenha(foto()); dica(erro); if (b.winner) fim(); else if (b.escolha) entrevista();
 }
 // Entrevista em Grupo: as cartas do topo aparecem e a escolha precisa ser feita. Esc não fecha.
 function entrevista() { abre('Entrevista em Grupo', 'Clique na criatura que vai para a sua mão. As outras voltam para o fundo do baralho.', `<div class="grade">${b.escolha.cartas.map(c => mini(c.id, .8, CARDS[c.id].type === 'criatura' ? `data-a="contratado" data-v="${c.uid}"` : 'disabled')).join('')}</div>`, 'Não levar ninguém'); $('#cartas .btn:last-child').dataset.a = 'ninguem'; }
@@ -624,7 +626,7 @@ ${novo ? `<div class="chao" style="left:120px;top:950px;width:700px;height:90px"
   vitoria: () => { const s = run.stats.at(-1); return desfecho('Missão cumprida!', `${ENEMIES[s.enemyId].name} aceitou os termos. A guilda já descontou a parte dela.${s.moedas ? ` ${s.moedas} ${s.moedas > 1 ? 'moedas' : 'moeda'} na bolsa.` : ''}`, 'Receber pagamento', 'segue') + (liberou ? `<div class="liberou"><b>Baralho liberado: ${CLASSES[run.cls].novo.name}</b><span>Cartas de ${CLASSES[run.cls].archetypes[CLASSES[run.cls].novo.arch]} já podem aparecer nos pagamentos.</span></div>` : ''); },
   derrota: () => desfecho('Missão fracassada', run.stats.at(-1).reason === 'deck' ? 'Você comprou o quinto Quebra-Galho. Contrato rescindido por falta de pessoal.' : 'Contrato rescindido. O próximo da fila já foi chamado.', 'Voltar ao balcão', 'menu', 180) + novidades(run) + doMes(run),
   // Conclusão da run: resumo do baralho, dos turnos e das passivas, com as dez lutas embaixo.
-  final: () => { const t = run.stats.reduce((n, s) => n + s.turns, 0); return `${fundo('guilda')}<div class="chao" style="left:270px;top:920px;width:520px;height:80px"></div>${quem()}<div class="quitado">Quitado</div>${doMes(run)}${novidades(run).replace('class="novas"', 'class="novas alto"')}<h1 style="left:960px;top:70px;width:900px;font-size:92px">Dívida quitada!</h1><p style="left:964px;top:186px;width:820px">Dez serviços cumpridos. A guilda carimbou o contrato e está procurando outra dívida para você.</p>
+  final: () => { const t = run.stats.reduce((n, s) => n + s.turns, 0); return `${fundo('guilda')}<div class="chao" style="left:270px;top:920px;width:520px;height:80px"></div>${quem()}<div class="nomefim">${CLASSES[run.cls].name}${tituloEmUso()}</div><div class="quitado">Quitado</div>${doMes(run)}${novidades(run).replace('class="novas"', 'class="novas alto"')}<h1 style="left:960px;top:70px;width:900px;font-size:92px">Dívida quitada!</h1><p style="left:964px;top:186px;width:820px">Dez serviços cumpridos. A guilda carimbou o contrato e está procurando outra dívida para você.</p>
 <div class="resumo"><div><b>${t}</b>${t === 1 ? 'turno' : 'turnos'}</div><div><b>${run.deck.length}</b>cartas</div>${run.passives.map(k => `<div class="pas"><i>${quadro('p_' + k)}</i>${PASSIVES[k].name}</div>`).join('')}</div>${lutas()}<button class="btn" data-a="menu" style="left:960px;top:900px">Voltar ao balcão</button><button class="btn sec" data-a="baralho" style="left:1310px;top:900px">Ver baralho</button>${run.dia ? '<button class="btn sec" data-a="copiadia" style="left:1570px;top:900px;white-space:nowrap">Copiar resultado</button>' : ''}${run.debug ? '<button class="btn sec" data-a="denovo" style="left:1590px;top:900px">De novo</button>' : ''}`; },
   pacotes: () => `${fundo('guilda')}<h1 style="left:0;right:0;top:60px;text-align:center">Escolha seu pagamento</h1>${run.offer.map((p, i) => `<div class="pac" style="left:${70 + i * 610}px"><div class="env"></div><div class="leq">${p.cards.map((id, j) => { const onde = `left:${j * 178 + 12}px;top:${j === 1 ? 112 : 134}px;transform:rotate(${(j - 1) * 4}deg)`; return p.fechado ? `<div class="mc lacrada" style="${onde}"><div class="carta guilda">${costas() || `<div class="costas">${us('cadeado')}</div>`}</div></div>` : mini(id, .6, `data-j="${j}"`).replace('style="', `style="${onde};`); }).join('')}</div>${p.freela ? `<div class="freela">Freela: ${CLASSES[p.freela].name}</div>` : ''}<div class="plaq">${CLASSES[p.freela || run.cls].archetypes[p.arch]}</div><button class="btn" data-a="leva" data-v="${i}">Levar este</button></div>`).join('')}<button class="btn sec men" data-a="recusa" style="left:960px;top:930px;translate:-50% 0;white-space:nowrap">${run.deck.length > MIN_DECK ? 'Recusar e remover 1 carta do baralho' : 'Recusar os três'}</button>`,
   passiva: () => `${fundo('guilda')}<h1 style="left:0;right:0;top:60px;text-align:center">${run.offer.some(k => PASSIVES[k].boss) ? 'O prêmio do boss' : 'Escolha uma passiva'}</h1><p style="left:0;right:0;top:142px;text-align:center">${run.offer.some(k => PASSIVES[k].boss) ? 'Escolha uma. ' : ''}Vale até o fim da run.</p>${run.offer.map((k, i) => `<button class="rel ${PASSIVES[k].boss ? 'boss' : ''}" data-a="pass" data-v="${i}" style="left:${745 + (i - (run.offer.length - 1) / 2) * 540}px"><div class="obj">${quadro('p_' + k)}</div><b>${PASSIVES[k].name}</b><span>${PASSIVES[k].text}</span></button>`).join('')}`,
@@ -647,7 +649,7 @@ const fichas3 = (ids, a) => `<div class="escolhas">${ids.map((k, i) => `<button 
 const T_ = $('#tela');
 const foca = (a, v) => $(`#cartas [data-a=${a}][data-v="${v}"]`)?.focus({ preventScroll: true }); // devolve o foco ao botão depois de redesenhar a janela
 function pinta(n) {
-  const luta = n === 'luta'; T_.hidden = luta; st.classList.toggle('fora', !luta); $('#sair').hidden = !['luta', 'missao', 'quadro', 'pacotes', 'passiva'].includes(n); [...st.children].forEach(e => { if (!['tela', 'insp', 'cartas', 'pasta', 'som', 'sair', 'ajustes'].includes(e.id)) e.inert = !luta; }); const ganhou = n === 'vitoria' || n === 'final'; if (luta) { const M = 'musica_' + enemyOf(run); musica(temMusica(M) ? M : run.round === LAST_ROUND && temMusica('musica_final') ? 'musica_final' : 'musica_luta'); return comeca(); } musica(n === 'loja' ? 'musica_loja' : 'musica', ganhou || n === 'derrota' ? 3 : 0); ger++; T_.innerHTML = `<div class="pal">${TELA[n]()}</div>`;
+  const luta = n === 'luta'; T_.hidden = luta; st.classList.toggle('fora', !luta); $('#sair').hidden = !['luta', 'missao', 'quadro', 'pacotes', 'passiva'].includes(n); [...st.children].forEach(e => { if (!['tela', 'insp', 'cartas', 'pasta', 'sair', 'ajustes'].includes(e.id)) e.inert = !luta; }); const ganhou = n === 'vitoria' || n === 'final'; if (luta) { const M = 'musica_' + enemyOf(run); musica(temMusica(M) ? M : run.round === LAST_ROUND && temMusica('musica_final') ? 'musica_final' : 'musica_luta'); return comeca(); } musica(n === 'loja' ? 'musica_loja' : 'musica', ganhou || n === 'derrota' ? 3 : 0); ger++; T_.innerHTML = `<div class="pal">${TELA[n]()}</div>`;
   const P = (q, k, o) => T_.querySelectorAll(q).forEach((e, i) => e.animate(k, { fill: 'backwards', duration: calma ? 1 : 520, delay: calma ? 0 : i * 130 + (o || 150), easing: 'cubic-bezier(.34,1.4,.64,1)' }));
   if (n === 'missao' || n === 'quadro') confereAgora(run);
   const S = { vitoria: 'vitoria', final: 'vitoria', derrota: 'lampada', pacotes: 'maquina', passiva: 'maquina', especial: 'maquina', loja: 'sineta', quadro: 'papel' }[n]; if (S) setTimeout(som, 350, S);
@@ -694,7 +696,7 @@ const ACT = {
   dia: () => vai('dia'), vebaralhodia() { const s = servicoDoDia(hoje()); abre('Cartas iniciais de hoje', `${CLASSES[s.cls].name}. Hoje, todo mundo começa com estas ${s.deck.length}.`, `<div class="grade dodia">${s.deck.map(id => mini(id, .62)).join('')}</div>`); }, comecadia() { run = runDoDia(hoje()); salva(); segue(); }, continuadia() { run = loadRun(true); carregaLuta(run) ? vai('luta') : segue(); },
   async copiadia() { const t = textoDoDia(hoje(), run?.dia && ['vitoria', 'derrota'].includes(run.stage) && !T_.querySelector('.folhadia') ? run : null), B = T_.querySelector('[data-a=copiadia]'); let foi = false; try { await navigator.clipboard.writeText(t); foi = true; } catch { const A = document.createElement('textarea'); A.value = t; document.body.append(A); A.select(); try { foi = document.execCommand('copy'); } catch { /* sem cópia */ } A.remove(); } B.textContent = foi ? 'Copiado!' : 'Não deu. Copie o texto acima.'; },
   ficha() { abre(...telaFicha()); }, fichaaba(v) { trocaAbaFicha(v); ACT.ficha(); foca('fichaaba', v); }, poepremio(v) { if (ficha.uso[CONQUISTAS[v].premio.tipo] !== v) usaPremio(v); som(...(CONQUISTAS[v].premio.tipo === 'sineta' ? somDaSineta() : ['caneta'])); ACT.ficha(); foca('poepremio', v); }, tirapremio(t) { if (ficha.uso[t]) usaPremio(ficha.uso[t]); ACT.ficha(); foca('tirapremio', t); },
-  padroes() { padroes(); ajustes(); }, contratado(u) { fechaCartas(); faz(() => choose(b, +u)); }, ninguem() { fechaCartas(); faz(() => choose(b)); },
+  padroes() { padroes(); ajustes(); }, mudo: () => trocaSom(), contratado(u) { fechaCartas(); faz(() => choose(b, +u)); }, ninguem() { fechaCartas(); faz(() => choose(b)); },
   prod(id) {
     const m = run.offer.show[id], tres = a => `<div class="grade">${m.map((c, i) => mini(c, .8, `data-a="${a}" data-v="${i}"`)).join('')}</div>`;
     if (id === 'remover') return abre('Remover 1 carta', 'Clique na carta que sai do baralho até o fim da run.', grade(run.deck, true), 'Voltar à loja');
@@ -742,12 +744,14 @@ dicaObj($('#descarte'), () => ['Descarte', `${V.sides.player.discard.length} car
 dicaObj($('#fumaca'), () => ['Fumaça', KEYWORDS.Fumaça, 40, 560]);
 for (const [q, f] of [['#arma', () => V.sides.player.weapon], ['#rarma', () => V.sides.enemy.weapon], ['#campo-eu', () => V.sides.player.field], ['#campo-ri', () => V.sides.enemy.field]]) { const E = $(q); E.addEventListener('pointerenter', () => { const c = f(); if (c && !sel) foco(c.id); }); E.addEventListener('pointerleave', () => { if (!sel) foco(null); }); E.addEventListener('contextmenu', e => { e.preventDefault(); const c = f(); if (c) insp(c.id); }); }
 if (TESTE) addEventListener('keydown', e => { if ('dlc'.includes(e.key.toLowerCase()) && !e.ctrlKey && !e.metaKey && !e.repeat && !T_.hidden && T_.querySelector('[data-a=debug]') && !$('#cartas').className) ACT[{ d: 'debug', l: 'testaLoja', c: 'testaCartas' }[e.key.toLowerCase()]](); });
-addEventListener('keydown', e => { if (e.key === 'Escape') { if ($('#insp').className) $('#insp').className = ''; else if ($('#cartas').className) { if (T_.hidden && b?.escolha && !$('#cartas .ajustes')) return; fechaCartas(); if (T_.hidden && b?.escolha) entrevista(); } else if (sel) cancela(); else if (!$('#sair').hidden && !indo) $('#sair').click(); } if (e.key.toLowerCase() === 'e' && !e.ctrlKey && !e.metaKey && !e.repeat && T_.hidden) $('#sineta').click(); if (/^[1-7]$/.test(e.key) && !e.ctrlKey && !e.metaKey && !e.altKey && !e.repeat) escolhe(+e.key - 1); if (e.key.toLowerCase() === 'm' && !e.ctrlKey && !e.metaKey && !e.repeat && temSom) $('#som').click(); });
+addEventListener('keydown', e => { if (e.key === 'Escape') { if ($('#insp').className) $('#insp').className = ''; else if ($('#cartas').className) { if (T_.hidden && b?.escolha && !$('#cartas .ajustes')) return; fechaCartas(); if (T_.hidden && b?.escolha) entrevista(); } else if (sel) cancela(); else if (!$('#sair').hidden && !indo) $('#sair').click(); } if (e.key.toLowerCase() === 'e' && !e.ctrlKey && !e.metaKey && !e.repeat && T_.hidden) $('#sineta').click(); if (/^[1-7]$/.test(e.key) && !e.ctrlKey && !e.metaKey && !e.altKey && !e.repeat) escolhe(+e.key - 1); if (e.key.toLowerCase() === 'm' && !e.ctrlKey && !e.metaKey && !e.repeat && temSom) trocaSom(); });
 addEventListener('contextmenu', e => { e.preventDefault(); if (sel) cancela(); });
 // No celular em pé, a mesa aparece deitada: basta girar o aparelho.
 function ajusta() { const { clientWidth: w, clientHeight: h } = document.documentElement; DEITA = h > w && w < 700; ESC = DEITA ? Math.min(h / 1920, w / 1080) : Math.min(w / 1920, h / 1080); const r = document.documentElement.style; r.setProperty('--giro', DEITA ? '90deg' : '0deg'); r.setProperty('--s', ESC); const cel = ESC < .6; document.documentElement.classList.toggle('cel', cel); r.setProperty('--t', Math.min(cel ? 1.55 : 1.3, Math.max(1, .86 / ESC))); if (V && T_.hidden) mao(); }
-const mostraSom = () => { const e = $('#som'); e.hidden = !temSom; e.classList.toggle('mudo', estaMudo()); e.setAttribute('aria-pressed', !estaMudo()); };
-$('#som').onclick = () => { alternaSom(); mostraSom(); som('caneta'); }; mostraSom();
+// Um só controle de volume: o botão de Ajustes. Ele mostra uma marca quando o som está desligado (tecla M).
+const mostraSom = () => { $('#ajustes').classList.toggle('mudo', temSom && estaMudo()); };
+function trocaSom() { alternaSom(); mostraSom(); som('caneta'); if ($('#cartas .ajustes')) { ajustes(); $('#cartas [data-a=mudo]').focus(); } }
+mostraSom();
 function ajustes() { abre('Ajustes', 'Valem para todas as runs.', telaAjustes()); }
 $('#ajustes').onclick = () => { if (!indo) { if (sel) cancela(); ajustes(); } };
 $('#cartas').addEventListener('input', e => arrasta(e.target)); $('#cartas').addEventListener('change', e => { const k = arrasta(e.target); if (k === 'efeitos') som(...somDaSineta()); else if (k === 'velocidade') pulo(e.target.nextElementSibling); });

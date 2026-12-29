@@ -7842,6 +7842,7 @@
   }
 
   // src/ui/textos.js
+  var PIADAS = false;
   var FRASES = {
     aposentado: "Já foi aventureiro. Aí levou uma flechada no joelho.",
     mochileira: "Nunca entra em pânico. Nunca esquece a toalha.",
@@ -8366,7 +8367,7 @@ ${moeda(796, 922)}${moeda(768, 934)}${moeda(806, 942)}</g>`);
     if (b2) ajuste[k] ??= await mede(b2);
     return b2;
   });
-  async function ligaFundo(espera2 = 0) {
+  async function ligaFundo(espera3 = 0) {
     if (mudo || !cx || tocando?.k === pedida) return;
     const k = pedida, v2 = ++vez, t = cx.currentTime;
     if (tocando) {
@@ -8386,16 +8387,16 @@ ${moeda(796, 922)}${moeda(768, 934)}${moeda(806, 942)}</g>`);
     }
     if (v2 !== vez) return;
     if (!b2 || mudo) return;
-    const ini = Math.max(cx.currentTime, t + espera2), de = k === FUNDO ? ponto[k] ?? 0 : 0, { s, g: g2 } = solta2(k, b2, 1, true, 1, ini, de), alvo2 = g2.gain.value;
-    if (de || espera2) {
+    const ini = Math.max(cx.currentTime, t + espera3), de = k === FUNDO ? ponto[k] ?? 0 : 0, { s, g: g2 } = solta2(k, b2, 1, true, 1, ini, de), alvo2 = g2.gain.value;
+    if (de || espera3) {
       g2.gain.setValueAtTime(0, ini);
       g2.gain.linearRampToValueAtTime(alvo2, ini + 1.2);
     }
     tocando = { k, s, g: g2, t0: ini - de };
   }
-  function musica(k, espera2 = 0) {
+  function musica(k, espera3 = 0) {
     pedida = trilhas.includes(k) ? k : FUNDO;
-    ligaFundo(espera2);
+    ligaFundo(espera3);
   }
   function calaMusica(sim) {
     if (tocando) {
@@ -9218,6 +9219,10 @@ ${moeda(796, 922)}${moeda(768, 934)}${moeda(806, 942)}</g>`);
     const id = ficha.uso[tipo];
     return id && tem(id) && CONQUISTAS[id]?.premio?.tipo === tipo ? CONQUISTAS[id].premio : null;
   };
+  var tituloEmUso = () => {
+    const t = emUso("titulo");
+    return t ? `<small>${t.nome}</small>` : "";
+  };
   var desenho = (p2, x, y, k) => `<g transform="translate(${x} ${y}) scale(${k})" fill="none" stroke="#1a1020" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${p2.d}"/></g>`;
   var frente = (v2) => `<rect x="3" y="3" width="294" height="444" rx="22" fill="${v2.cor[1]}" stroke="#1a1020" stroke-width="6"/><rect x="24" y="24" width="252" height="402" rx="13" fill="none" stroke="${v2.cor[0]}" stroke-width="9"/>${[[62, 62], [238, 62], [62, 388], [238, 388]].map(([x, y]) => `<path d="M${x} ${y - 15}l15 15-15 15-15-15z" fill="${v2.cor[0]}"/>`).join("")}<circle cx="150" cy="225" r="88" fill="${v2.cor[0]}" stroke="#1a1020" stroke-width="6"/>${desenho({ d: v2.d }, 84, 159, 5.5)}`;
   var costas = () => {
@@ -9230,8 +9235,8 @@ ${moeda(796, 922)}${moeda(768, 934)}${moeda(806, 942)}</g>`);
     S.style.setProperty("--mol", m ? m.cor[0] : "");
   }
   function vestePremios(nome) {
-    const v2 = emUso("verso"), m = emUso("moldura"), s = emUso("sineta"), t = emUso("titulo"), P = $("#eu .plaq"), D = $("#deck svg"), S = $("#sineta");
-    P.innerHTML = `${t ? `<small>${t.nome}</small>` : ""}${nome}`;
+    const v2 = emUso("verso"), m = emUso("moldura"), s = emUso("sineta"), P = $("#eu .plaq"), D = $("#deck svg"), S = $("#sineta");
+    P.innerHTML = nome + tituloEmUso();
     P.style.background = m ? m.cor[0] : "";
     P.style.color = m ? m.cor[1] : "";
     D.querySelector(".verso")?.remove();
@@ -9322,7 +9327,7 @@ ${moeda(796, 922)}${moeda(768, 934)}${moeda(806, 942)}</g>`);
     const a = AJUSTES[k];
     return `<label class="ajuste"><span>${a.nome}</span><input type="range" data-ajuste="${k}" min="${a.min}" max="${a.max}" step="${a.passo}" value="${v[k]}" style="--p:${100 * (v[k] - a.min) / (a.max - a.min)}%"><output>${v[k]}%</output></label>`;
   };
-  var telaAjustes = () => `<div class="ajustes">${Object.keys(AJUSTES).map(linha4).join("")}<button class="btn men sec" data-a="padroes">Voltar ao padrão</button></div>`;
+  var telaAjustes = () => `<div class="ajustes">${Object.keys(AJUSTES).map(linha4).join("")}${temSom ? `<button class="btn men ${estaMudo() ? "sec" : ""}" data-a="mudo" aria-pressed="${!estaMudo()}">Som ${estaMudo() ? "desligado" : "ligado"}</button>` : ""}<button class="btn men sec" data-a="padroes">Voltar ao padrão</button></div>`;
   var padroes = () => {
     for (const k in AJUSTES) ajusta(k, AJUSTES[k].padrao);
   };
@@ -9420,13 +9425,13 @@ ${pronto ? `<textarea readonly rows="3" aria-label="Resultado para copiar">${pro
   var TOTAIS = [["lutas", "Lutas vencidas"], ["dano", "Dano aos chefes"], ["criaturas", "Criaturas em campo"], ["derrotou", "Criaturas destruídas"], ["veneno", "Veneno aplicado"], ["capturas", "Capturas"], ["scripts", "Scripts Prontos jogados"], ["tributos", "Tributos pagos"], ["melhorias", "Melhorias de arma"], ["dias", "Serviços do Dia"]];
   var tab = (l2) => `<dl class="nums">${l2.map(([t, n]) => `<div><dt>${t}</dt><dd>${n}</dd></div>`).join("")}</dl>`;
   var quando = (t) => new Date(t).toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit" });
-  var ONDE = { titulo: "Na placa do herói.", verso: "Costas do seu baralho.", moldura: "Placa do herói e cartas de criatura.", sineta: "Cor e som." };
+  var ONDE = { titulo: "Embaixo do nome da classe.", verso: "Costas do seu baralho.", moldura: "Placa do herói e cartas de criatura.", sineta: "Cor e som." };
   var CORPO = {
     resumo: () => {
       const T2 = Object.keys(CLASSES).map((c) => perfilDe(ficha, c)), runs = T2.reduce((n, p2) => n + p2.runs, 0);
       return `<div class="tresfichas">${Object.keys(CLASSES).map((c) => {
         const p2 = perfilDe(ficha, c);
-        return `<div class="fc"><div class="rosto" data-cls="${c}"><img src="${heroi(c)}" alt=""></div><div><b>${CLASSES[c].name}</b>${carimbo(CLASSES_CONTRATO[nivelLiberado(ficha, c)])}</div>${tab([["Runs", num2(p2.runs)], ["Vitórias", num2(p2.vitorias)], ["Melhor rodada", p2.rodada || "–"], ["Menos turnos", p2.turnos || "–"]])}</div>`;
+        return `<div class="fc"><div class="rosto" data-cls="${c}"><img src="${heroi(c)}" alt=""></div><div><b>${CLASSES[c].name}${tituloEmUso()}</b>${carimbo(CLASSES_CONTRATO[nivelLiberado(ficha, c)])}</div>${tab([["Runs", num2(p2.runs)], ["Vitórias", num2(p2.vitorias)], ["Melhor rodada", p2.rodada || "–"], ["Menos turnos", p2.turnos || "–"]])}</div>`;
       }).join("")}</div>
 ${runs ? "" : "<p>Sua ficha está em branco. Termine uma run e ela começa a contar.</p>"}`;
     },
@@ -9487,7 +9492,7 @@ ${runs ? "" : "<p>Sua ficha está em branco. Termine uma run e ela começa a con
     const k = [...d.tribute ? [`Tributo ${d.tribute}`] : [], ...d.kw || []];
     return (k.length ? `<b>${k.join(". ")}.</b> ` : "") + negrito(d.text || "");
   };
-  var frase = (id) => CARDS[id].fine || FRASES[id] || "";
+  var frase = (id) => PIADAS && (CARDS[id].fine || FRASES[id]) || "";
   var nomeTipo = (d) => d.type === "magia" ? "Magia comum" : TYPE_NAMES[d.type];
   var FICHAS = { cacador: ["substituto"], shinobi: ["kunai", "clone_ficha"], hacker: ["popup_ficha", "folha_ficha", "encerrar"] };
   var dono = (id) => {
@@ -9693,7 +9698,7 @@ ${runs ? "" : "<p>Sua ficha está em branco. Termine uma run e ela começa a con
     for (const [q, l2] of [["#eu", p2], ["#rival", e2]]) $2(q).classList.toggle("panico", l2.hp > 0 && l2.hp <= l2.maxHp * 0.35);
     barra($2("#mana"), p2.mana, p2.maxMana);
     barra($2("#rmana"), e2.mana, e2.maxMana);
-    $2("#turno").textContent = `Rodada ${run.round} de ${LAST_ROUND} · Classe ${contrato(run).nota} · Turno ${Math.max(1, p2.turns)}`;
+    $2("#turno").textContent = `Turno ${Math.max(1, p2.turns)}`;
     $2("#deck .num").textContent = p2.deck.length;
     $2("#deck").classList.toggle("pouco", p2.deck.length <= 2);
     const D = p2.discard.length;
@@ -9920,8 +9925,14 @@ ${runs ? "" : "<p>Sua ficha está em branco. Termine uma run e ela começa a con
     return DEITA ? { x: (e2.clientY - r2.top) / ESC, y: (r2.right - e2.clientX) / ESC } : { x: (e2.clientX - r2.left) / ESC, y: (e2.clientY - r2.top) / ESC };
   };
   var treme1 = (el) => an(el, [0, -7, 7, -5, 5, 0].map((x) => ({ translate: x + "px 0" })), { duration: 280 });
+  var espera2 = () => {
+    if (b && !b.winner && b.phase === "main") dica(b.active === "enemy" || V.active === "enemy" ? "Aguarde a vez do chefe terminar." : "Aguarde a jogada terminar.");
+  };
   function pega(o4, e2) {
-    if (!vivo2()) return false;
+    if (!vivo2()) {
+      espera2();
+      return false;
+    }
     if (sel) {
       cancela();
       return false;
@@ -9936,7 +9947,7 @@ ${runs ? "" : "<p>Sua ficha está em branco. Termine uma run e ela começa a con
     return true;
   }
   function mira(s, e2) {
-    if (!vivo2()) return;
+    if (!vivo2()) return espera2();
     const heroi2 = s.kind === "heroAttack", c = !heroi2 && find(b, s.uid);
     if (heroi2 ? !canHeroAttack(b, "player") : !canAttack(b, c)) {
       dica(heroi2 ? b.sides.player.heroStone ? "Seu herói virou pedra e não ataca neste turno." : b.sides.player.weapon ? b.sides.player.noFace && b.sides.player.weapon.attacks > 0 ? "Neste turno, sua arma só ataca criaturas." : "Você já atacou com a arma neste turno." : "" : c.stone ? `${def(c).name} ${c.sono ? c.sono === "sono" ? "está dormindo" : "se distraiu" : "virou pedra"} e não ataca neste turno.` : heldBy(b, c) ? `${def(c).name} não ataca por causa de: ${heldBy(b, c)}.` : c.sick ? `${def(c).name} só pode atacar no próximo turno.` : c.attacks < 1 ? `${def(c).name} já atacou neste turno.` : "Sem ataque para usar.");
@@ -10107,7 +10118,8 @@ ${runs ? "" : "<p>Sua ficha está em branco. Termine uma run e ela começa a con
     });
   }
   $2("#poder").onclick = () => {
-    if (busy || !b) return;
+    if (!b) return;
+    if (busy) return espera2();
     const w = whyNotPower(b);
     cancela();
     if (w) return dica(w);
@@ -10153,7 +10165,7 @@ ${runs ? "" : "<p>Sua ficha está em branco. Termine uma run e ela começa a con
     busy = false;
     vagaJogada = null;
     desenha(foto());
-    if (erro) dica(erro);
+    dica(erro);
     if (b.winner) fim();
     else if (b.escolha) entrevista();
   }
@@ -11192,7 +11204,7 @@ ${novo ? `<div class="chao" style="left:120px;top:950px;width:700px;height:90px"
     // Conclusão da run: resumo do baralho, dos turnos e das passivas, com as dez lutas embaixo.
     final: () => {
       const t = run.stats.reduce((n, s) => n + s.turns, 0);
-      return `${fundo("guilda")}<div class="chao" style="left:270px;top:920px;width:520px;height:80px"></div>${quem()}<div class="quitado">Quitado</div>${doMes(run)}${novidades(run).replace('class="novas"', 'class="novas alto"')}<h1 style="left:960px;top:70px;width:900px;font-size:92px">Dívida quitada!</h1><p style="left:964px;top:186px;width:820px">Dez serviços cumpridos. A guilda carimbou o contrato e está procurando outra dívida para você.</p>
+      return `${fundo("guilda")}<div class="chao" style="left:270px;top:920px;width:520px;height:80px"></div>${quem()}<div class="nomefim">${CLASSES[run.cls].name}${tituloEmUso()}</div><div class="quitado">Quitado</div>${doMes(run)}${novidades(run).replace('class="novas"', 'class="novas alto"')}<h1 style="left:960px;top:70px;width:900px;font-size:92px">Dívida quitada!</h1><p style="left:964px;top:186px;width:820px">Dez serviços cumpridos. A guilda carimbou o contrato e está procurando outra dívida para você.</p>
 <div class="resumo"><div><b>${t}</b>${t === 1 ? "turno" : "turnos"}</div><div><b>${run.deck.length}</b>cartas</div>${run.passives.map((k) => `<div class="pas"><i>${quadro2("p_" + k)}</i>${PASSIVES[k].name}</div>`).join("")}</div>${lutas()}<button class="btn" data-a="menu" style="left:960px;top:900px">Voltar ao balcão</button><button class="btn sec" data-a="baralho" style="left:1310px;top:900px">Ver baralho</button>${run.dia ? '<button class="btn sec" data-a="copiadia" style="left:1570px;top:900px;white-space:nowrap">Copiar resultado</button>' : ""}${run.debug ? '<button class="btn sec" data-a="denovo" style="left:1590px;top:900px">De novo</button>' : ""}`;
     },
     pacotes: () => `${fundo("guilda")}<h1 style="left:0;right:0;top:60px;text-align:center">Escolha seu pagamento</h1>${run.offer.map((p2, i) => `<div class="pac" style="left:${70 + i * 610}px"><div class="env"></div><div class="leq">${p2.cards.map((id, j) => {
@@ -11234,7 +11246,7 @@ ${novo ? `<div class="chao" style="left:120px;top:950px;width:700px;height:90px"
     st.classList.toggle("fora", !luta);
     $2("#sair").hidden = !["luta", "missao", "quadro", "pacotes", "passiva"].includes(n);
     [...st.children].forEach((e2) => {
-      if (!["tela", "insp", "cartas", "pasta", "som", "sair", "ajustes"].includes(e2.id)) e2.inert = !luta;
+      if (!["tela", "insp", "cartas", "pasta", "sair", "ajustes"].includes(e2.id)) e2.inert = !luta;
     });
     const ganhou = n === "vitoria" || n === "final";
     if (luta) {
@@ -11473,6 +11485,7 @@ ${novo ? `<div class="chao" style="left:120px;top:950px;width:700px;height:90px"
       padroes();
       ajustes();
     },
+    mudo: () => trocaSom(),
     contratado(u) {
       fechaCartas();
       faz(() => choose(b, +u));
@@ -11745,7 +11758,7 @@ ${novo ? `<div class="chao" style="left:120px;top:950px;width:700px;height:90px"
     }
     if (e2.key.toLowerCase() === "e" && !e2.ctrlKey && !e2.metaKey && !e2.repeat && T_.hidden) $2("#sineta").click();
     if (/^[1-7]$/.test(e2.key) && !e2.ctrlKey && !e2.metaKey && !e2.altKey && !e2.repeat) escolhe(+e2.key - 1);
-    if (e2.key.toLowerCase() === "m" && !e2.ctrlKey && !e2.metaKey && !e2.repeat && temSom) $2("#som").click();
+    if (e2.key.toLowerCase() === "m" && !e2.ctrlKey && !e2.metaKey && !e2.repeat && temSom) trocaSom();
   });
   addEventListener("contextmenu", (e2) => {
     e2.preventDefault();
@@ -11764,16 +11777,17 @@ ${novo ? `<div class="chao" style="left:120px;top:950px;width:700px;height:90px"
     if (V && T_.hidden) mao();
   }
   var mostraSom = () => {
-    const e2 = $2("#som");
-    e2.hidden = !temSom;
-    e2.classList.toggle("mudo", estaMudo());
-    e2.setAttribute("aria-pressed", !estaMudo());
+    $2("#ajustes").classList.toggle("mudo", temSom && estaMudo());
   };
-  $2("#som").onclick = () => {
+  function trocaSom() {
     alternaSom();
     mostraSom();
     som("caneta");
-  };
+    if ($2("#cartas .ajustes")) {
+      ajustes();
+      $2("#cartas [data-a=mudo]").focus();
+    }
+  }
   mostraSom();
   function ajustes() {
     abre2("Ajustes", "Valem para todas as runs.", telaAjustes());

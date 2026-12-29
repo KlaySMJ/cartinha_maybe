@@ -59,6 +59,8 @@ async function proximo() {
 
 /* ---------- prêmios em uso ---------- */
 export const emUso = tipo => { const id = ficha.uso[tipo]; return id && tem(id) && CONQUISTAS[id]?.premio?.tipo === tipo ? CONQUISTAS[id].premio : null; };
+// Título escolhido, em letra menor. Vai sempre embaixo do nome da classe.
+export const tituloEmUso = () => { const t = emUso('titulo'); return t ? `<small>${t.nome}</small>` : ''; };
 const desenho = (p, x, y, k) => `<g transform="translate(${x} ${y}) scale(${k})" fill="none" stroke="#1a1020" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${p.d}"/></g>`;
 // Costas de uma carta com o verso escolhido, em 300x450. Vazio sem verso em uso.
 const frente = v => `<rect x="3" y="3" width="294" height="444" rx="22" fill="${v.cor[1]}" stroke="#1a1020" stroke-width="6"/><rect x="24" y="24" width="252" height="402" rx="13" fill="none" stroke="${v.cor[0]}" stroke-width="9"/>${[[62, 62], [238, 62], [62, 388], [238, 388]].map(([x, y]) => `<path d="M${x} ${y - 15}l15 15-15 15-15-15z" fill="${v.cor[0]}"/>`).join('')}<circle cx="150" cy="225" r="88" fill="${v.cor[0]}" stroke="#1a1020" stroke-width="6"/>${desenho({ d: v.d }, 84, 159, 5.5)}`;
@@ -67,8 +69,8 @@ export const costas = () => { const v = emUso('verso'); return v ? `<svg class="
 export function vesteCartas() { const m = emUso('moldura'), S = $('#stage'); S.classList.toggle('moldurada', !!m); S.style.setProperty('--mol', m ? m.cor[0] : ''); }
 // Pinta a mesa com o que o jogador escolheu. Sem escolha, tudo volta ao original.
 export function vestePremios(nome) {
-  const v = emUso('verso'), m = emUso('moldura'), s = emUso('sineta'), t = emUso('titulo'), P = $('#eu .plaq'), D = $('#deck svg'), S = $('#sineta');
-  P.innerHTML = `${t ? `<small>${t.nome}</small>` : ''}${nome}`; P.style.background = m ? m.cor[0] : ''; P.style.color = m ? m.cor[1] : '';
+  const v = emUso('verso'), m = emUso('moldura'), s = emUso('sineta'), P = $('#eu .plaq'), D = $('#deck svg'), S = $('#sineta');
+  P.innerHTML = nome + tituloEmUso(); P.style.background = m ? m.cor[0] : ''; P.style.color = m ? m.cor[1] : '';
   D.querySelector('.verso')?.remove(); D.classList.toggle('vestido', !!v); vesteCartas();
   if (v) D.insertAdjacentHTML('beforeend', `<g class="verso">${[[40, 2, 7], [31, 1, -3], [24, 0, 1]].map(([x, y, g]) => `<g transform="translate(${x} ${y}) rotate(${g} 50 78) scale(.35)">${frente(v)}</g>`).join('')}</g>`);
   S.classList.toggle('vestida', !!s); if (s) ['--s1', '--s2', '--s3'].forEach((k, i) => S.style.setProperty(k, s.cor[i]));

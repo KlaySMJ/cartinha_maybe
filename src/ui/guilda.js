@@ -9,7 +9,7 @@ import { ALVOS, progresso } from '../engine/conquistas.js';
 import { funcionario, nivelLiberado, perfilDe, resumoDoDia } from '../engine/ficha.js';
 import { servicoDoDia } from '../engine/run/dia.js';
 import { nomeDoBaralho } from '../engine/run/index.js';
-import { amostra, emUso, ficha, temPremio } from './conquistas.js';
+import { amostra, emUso, tituloEmUso, ficha, temPremio } from './conquistas.js';
 import { ICONES } from './poderes.js';
 
 let quadro = null, heroi = null; // desenhos que moram no main.js
@@ -72,10 +72,10 @@ const RECORDES = [['golpe', 'Maior golpe de uma criatura', n => `${n} de dano`],
 const TOTAIS = [['lutas', 'Lutas vencidas'], ['dano', 'Dano aos chefes'], ['criaturas', 'Criaturas em campo'], ['derrotou', 'Criaturas destruídas'], ['veneno', 'Veneno aplicado'], ['capturas', 'Capturas'], ['scripts', 'Scripts Prontos jogados'], ['tributos', 'Tributos pagos'], ['melhorias', 'Melhorias de arma'], ['dias', 'Serviços do Dia']];
 const tab = l => `<dl class="nums">${l.map(([t, n]) => `<div><dt>${t}</dt><dd>${n}</dd></div>`).join('')}</dl>`;
 const quando = t => new Date(t).toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' });
-const ONDE = { titulo: 'Na placa do herói.', verso: 'Costas do seu baralho.', moldura: 'Placa do herói e cartas de criatura.', sineta: 'Cor e som.' };
+const ONDE = { titulo: 'Embaixo do nome da classe.', verso: 'Costas do seu baralho.', moldura: 'Placa do herói e cartas de criatura.', sineta: 'Cor e som.' };
 const CORPO = {
   resumo: () => { const T = Object.keys(CLASSES).map(c => perfilDe(ficha, c)), runs = T.reduce((n, p) => n + p.runs, 0);
-    return `<div class="tresfichas">${Object.keys(CLASSES).map(c => { const p = perfilDe(ficha, c); return `<div class="fc"><div class="rosto" data-cls="${c}"><img src="${heroi(c)}" alt=""></div><div><b>${CLASSES[c].name}</b>${carimbo(CLASSES_CONTRATO[nivelLiberado(ficha, c)])}</div>${tab([['Runs', num(p.runs)], ['Vitórias', num(p.vitorias)], ['Melhor rodada', p.rodada || '–'], ['Menos turnos', p.turnos || '–']])}</div>`; }).join('')}</div>
+    return `<div class="tresfichas">${Object.keys(CLASSES).map(c => { const p = perfilDe(ficha, c); return `<div class="fc"><div class="rosto" data-cls="${c}"><img src="${heroi(c)}" alt=""></div><div><b>${CLASSES[c].name}${tituloEmUso()}</b>${carimbo(CLASSES_CONTRATO[nivelLiberado(ficha, c)])}</div>${tab([['Runs', num(p.runs)], ['Vitórias', num(p.vitorias)], ['Melhor rodada', p.rodada || '–'], ['Menos turnos', p.turnos || '–']])}</div>`; }).join('')}</div>
 ${runs ? '' : '<p>Sua ficha está em branco. Termine uma run e ela começa a contar.</p>'}`; },
   chefes: () => `<div class="chefes">${Object.keys(ENEMIES).map(id => { const c = ficha.chefes[id], v = c?.v || 0; return `<div class="${v ? '' : 'falta'}"><i>${quadro('heroi_' + id)}</i><b>${c ? ENEMIES[id].name : '???'}</b><span>${c ? `${num(v)} V · ${num(c.d)} D` : `Rodada ${ENEMIES[id].round}`}</span></div>`; }).join('')}</div>`,
   recordes: () => `<div class="duas"><div><h3>Recordes</h3>${tab(RECORDES.map(([k, t, f]) => [t, ficha.rec[k] ? f(ficha.rec[k]) : '–']))}</div><div><h3>Totais</h3>${tab(TOTAIS.map(([k, t]) => [t, num(ficha.soma[k])]))}</div></div>`,

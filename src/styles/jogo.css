@@ -11,7 +11,7 @@ body{position:fixed;inset:0}
 #cena{will-change:transform;left:-960px;top:-540px;width:3840px;height:2160px;pointer-events:none}
 #cena>*,.fundo>*{display:block;width:100%;height:100%}
 /* Fora da luta, a mesa não é desenhada nem animada por trás da tela. */
-#stage.fora>:not(#tela,#insp,#cartas,#pasta,#som,#sair,#ajustes,#tip,#foco){display:none}
+#stage.fora>:not(#tela,#insp,#cartas,#pasta,#sair,#ajustes,#tip,#foco){display:none}
 .g{font-family:Gra,cursive;font-weight:800}
 .num{font-family:Gra,cursive;font-weight:800;color:var(--papel);-webkit-text-stroke:7px var(--ink);paint-order:stroke fill;line-height:1}
 svg{display:block;overflow:visible}
@@ -225,8 +225,7 @@ svg .f{stroke:var(--ink);stroke-width:3;stroke-linejoin:round;stroke-linecap:rou
 #tela .pal>.lutas{position:absolute}
 #pedido,#pedido+br{display:none}#prog{width:312px}#prog h1{font-size:28px;text-wrap:balance}#prog p{font-size:calc(17px*var(--t));margin-top:2px}
 #sair{position:absolute;right:98px;top:18px;width:64px;height:64px;z-index:91;padding:0;border:0;background:none;cursor:pointer}#sair[hidden]{display:none}#sair svg{width:100%;height:100%}
-#som{position:absolute;right:20px;top:18px;width:64px;height:64px;z-index:91;padding:0;border:0;background:none;cursor:pointer}
-#som[hidden]{display:none}#som svg{width:100%;height:100%}#som .off,#som.mudo .on{display:none}#som.mudo .off{display:inline}
+#ajustes .off{display:none}#ajustes.mudo .off{display:inline}
 /* Até dez lutas: duas filas de cinco, sem sair da tela. */
 .lutas.muitas{gap:14px}.lutas.muitas>div{width:140px;font-size:calc(16px*var(--t))}.lutas.muitas i{width:104px;height:104px}.lutas.muitas b{font-size:calc(19px*var(--t))}.lutas.filas{top:478px;width:900px;display:grid;grid-template-columns:repeat(5,164px);gap:18px 18px}.lutas.filas>div{width:164px}.lutas.filas i{width:94px;height:94px;margin-bottom:8px}
 .especiais{left:0;right:0;top:252px;display:flex;justify-content:center;gap:110px}.especiais .mc{position:relative;transition:transform .2s var(--quica)}.especiais .mc:hover{transform:translateY(-14px) rotate(-1.5deg)}
@@ -274,7 +273,7 @@ svg .f{stroke:var(--ink);stroke-width:3;stroke-linejoin:round;stroke-linecap:rou
 .livro{display:flex;flex-direction:column;gap:14px;margin:16px 0 14px}.livro>div{display:flex;justify-content:center;flex-wrap:wrap;gap:12px}.livro .btn.men{font-size:calc(20px*var(--t));padding:9px 18px 11px;white-space:nowrap}
 .livreto{margin:28px auto 30px;gap:30px 26px;max-width:1560px}#cartas p.miudo{font-size:calc(18px*var(--t));max-width:1500px;margin:0 auto}
 
-#sair:hover,#som:hover{filter:brightness(1.25)}
+#sair:hover{filter:brightness(1.25)}
 /* habilidade do chefe acontecendo: o ícone da passiva pisca */
 #passivas .ri.usa{animation:usa .9s}@keyframes usa{20%{transform:scale(1.35) rotate(-5deg);filter:brightness(1.5)}45%{transform:scale(1.2) rotate(4deg)}}
 /* vida nos heróis */
@@ -348,7 +347,7 @@ svg .f{stroke:var(--ink);stroke-width:3;stroke-linejoin:round;stroke-linecap:rou
 .moldurada .carta.criatura.minha .corpo{background:linear-gradient(var(--via),var(--via)) 11px 9px/calc(100% - 22px) 40px no-repeat,var(--mol)}.moldurada .carta.criatura.minha .aba{background:var(--mol)}
 #sineta.vestida .campa path:nth-of-type(1){fill:var(--s1)}#sineta.vestida .campa path:nth-of-type(2){fill:var(--s2)}#sineta.vestida .campa path:nth-of-type(4){fill:var(--s3)}
 /* Ajustes: botão no topo e controles deslizantes */
-#ajustes{position:absolute;right:176px;top:18px;width:64px;height:64px;z-index:91}#sair[hidden]~#ajustes{right:98px}#ajustes svg{width:100%;height:100%}#ajustes:hover{filter:brightness(1.25)}
+#ajustes{position:absolute;right:20px;padding:0;border:0;background:none;cursor:pointer;top:18px;width:64px;height:64px;z-index:91}#ajustes svg{width:100%;height:100%}#ajustes:hover{filter:brightness(1.25)}
 .ajustes{display:flex;flex-direction:column;align-items:center;gap:34px;margin:40px auto 44px}.ajuste{display:grid;grid-template-columns:430px 620px 130px;align-items:center;gap:34px;text-align:left;font:700 calc(28px*var(--t))/1.1 Gra}.ajuste output{font:800 calc(32px*var(--t))/1 Gra;color:var(--manila)}
 .ajuste input{-webkit-appearance:none;appearance:none;width:100%;height:60px;margin:0;background:none;cursor:pointer;touch-action:none}
 .ajuste input::-webkit-slider-runnable-track{height:26px;border:5px solid var(--ink);border-radius:15px;background:linear-gradient(90deg,var(--manila) var(--p),#4d4763 var(--p));box-sizing:border-box}.ajuste input::-moz-range-track{height:16px;border:5px solid var(--ink);border-radius:15px;background:linear-gradient(90deg,var(--manila) var(--p),#4d4763 var(--p))}
@@ -392,7 +391,8 @@ svg .f{stroke:var(--ink);stroke-width:3;stroke-linejoin:round;stroke-linecap:rou
 /* Ficha da Guilda */
 .ficha{height:690px;overflow-y:auto;margin:8px auto 26px;width:1640px;touch-action:pan-y;scrollbar-color:var(--latao) #3b2f4a}.ficha h3{font:800 calc(28px*var(--t))/1.2 Gra;margin:14px 0 10px;color:var(--manila)}.ficha h3 small{font-size:.7em;color:#d9cfe6}
 .nums{display:grid;gap:7px;margin:0}.nums div{display:flex;justify-content:space-between;gap:20px;border-bottom:3px dotted #ffffff33;font-size:calc(20px*var(--t));line-height:1.3;text-align:left}.nums dd{margin:0;font:700 calc(21px*var(--t))/1.3 Gra;white-space:nowrap}
-.tresfichas{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin:6px 0 20px}.fc{background:#3b2f4a;border:5px solid var(--ink);border-radius:14px 19px 13px 18px;padding:16px 24px 20px}.fc>div:nth-child(2){display:flex;align-items:center;justify-content:center;gap:14px;margin-bottom:10px;--n:56px}.fc>div>b:first-child{font:800 calc(32px*var(--t))/1.1 Gra}
+.tresfichas{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin:6px 0 20px}.fc{background:#3b2f4a;border:5px solid var(--ink);border-radius:14px 19px 13px 18px;padding:16px 24px 20px}.fc>div:nth-child(2){display:flex;align-items:center;justify-content:center;gap:14px;margin-bottom:10px;--n:56px}.fc>div>b:first-child{font:800 calc(32px*var(--t))/1.1 Gra}.fc b small,.nomefim small{display:block;font:700 calc(17px*var(--t))/1.2 Atk;opacity:.85}
+.nomefim{position:absolute;left:270px;width:520px;top:968px;text-align:center;font:800 calc(38px*var(--t))/1.1 Gra}
 /* Retrato da ficha: cada classe tem o seu enquadramento, porque o Caçador é baixinho e o rosto dele fica mais embaixo no desenho. */
 .fc .rosto{position:relative;width:210px;height:156px;margin:0 auto 12px;overflow:hidden;background:#5a4a70;border:5px solid var(--ink);border-radius:12px 15px 11px 14px;box-shadow:inset 0 0 0 4px var(--latao)}.fc .rosto img{position:absolute;max-width:none;height:460px;left:-65px;top:4px}
 .fc .rosto[data-cls=cacador] img{height:380px;left:-40px;top:-42px}.fc .rosto[data-cls=hacker] img{left:-56px}

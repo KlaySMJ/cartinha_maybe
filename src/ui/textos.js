@@ -1,3 +1,5 @@
+// Chave das frases de piada das cartas (as daqui e as "fine"). Desligada a pedido de K até a revisão delas; true traz tudo de volta.
+export const PIADAS = false;
 // Frases das cartas que não tinham (as outras ficam em "fine", em src/data/cards) e títulos das missões.
 export const FRASES = {
   aposentado: "Já foi aventureiro. Aí levou uma flechada no joelho.",

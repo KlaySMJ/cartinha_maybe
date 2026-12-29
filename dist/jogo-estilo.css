@@ -108,7 +108,7 @@ body {
   width: 100%;
   height: 100%;
 }
-#stage.fora > :not(#tela, #insp, #cartas, #pasta, #som, #sair, #ajustes, #tip, #foco) {
+#stage.fora > :not(#tela, #insp, #cartas, #pasta, #sair, #ajustes, #tip, #foco) {
   display: none;
 }
 .g {
@@ -2127,30 +2127,10 @@ svg .f {
   width: 100%;
   height: 100%;
 }
-#som {
-  position: absolute;
-  right: 20px;
-  top: 18px;
-  width: 64px;
-  height: 64px;
-  z-index: 91;
-  padding: 0;
-  border: 0;
-  background: none;
-  cursor: pointer;
-}
-#som[hidden] {
+#ajustes .off {
   display: none;
 }
-#som svg {
-  width: 100%;
-  height: 100%;
-}
-#som .off,
-#som.mudo .on {
-  display: none;
-}
-#som.mudo .off {
+#ajustes.mudo .off {
   display: inline;
 }
 .lutas.muitas {
@@ -2732,8 +2712,7 @@ svg .f {
   max-width: 1500px;
   margin: 0 auto;
 }
-#sair:hover,
-#som:hover {
+#sair:hover {
   filter: brightness(1.25);
 }
 #passivas .ri.usa {
@@ -3538,14 +3517,15 @@ svg .f {
 }
 #ajustes {
   position: absolute;
-  right: 176px;
+  right: 20px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
   top: 18px;
   width: 64px;
   height: 64px;
   z-index: 91;
-}
-#sair[hidden] ~ #ajustes {
-  right: 98px;
 }
 #ajustes svg {
   width: 100%;
@@ -4247,6 +4227,20 @@ svg .f {
 }
 .fc > div > b:first-child {
   font: 800 calc(32px*var(--t))/1.1 Gra;
+}
+.fc b small,
+.nomefim small {
+  display: block;
+  font: 700 calc(17px*var(--t))/1.2 Atk;
+  opacity: .85;
+}
+.nomefim {
+  position: absolute;
+  left: 270px;
+  width: 520px;
+  top: 968px;
+  text-align: center;
+  font: 800 calc(38px*var(--t))/1.1 Gra;
 }
 .fc .rosto {
   position: relative;
