@@ -289,7 +289,17 @@ Pedido de K: quem abre o menu principal precisa estar na última versão publica
 - **Versão:** `npm run montar` calcula a partir do jogo montado e grava em `dist/versao.json` e no `?v=` do `index.html`. Publique os três juntos: `index.html`, `dist/versao.json` e o resto do `dist`.
 - **Limites:** aberto com dois cliques ou sem internet, não confere nada. Não foi testado no site publicado nem no artefato.
 
+## Login (29/12)
+
+Pedido de K: login simples, com e-mail e senha, para levar o progresso a outro aparelho, de graça. Pronto e **desligado**: falta K criar o projeto do Firebase e mandar a configuração. Passo a passo, funcionamento e código em `docs/login.md`.
+
+- **Tela:** botão redondo de conta, só no menu, ao lado de Ajustes. Os botões do menu não mudaram.
+- **Testado** no emulador do Firebase com dois aparelhos: junção, queda de internet, conflito de run, troca de conta, apagar conta e acesso à conta alheia. **Não testado** em um projeto real.
+- **Escolhas nossas, a confirmar:** textos e desenho do botão, e o botão Apagar a conta.
+
 ## Depois
+
+- Ligar o login: receber de K o `firebaseConfig` e pôr em `src/ui/lib/nuvem-config.js`.
 
 - Ajustar os números do Rodolf com K e dar a ele vozes e imagens próprias (falta no brief).
 - Terceiro inimigo das rodadas 8 e 9.

@@ -16,6 +16,7 @@
   "devDependencies": {
     "@fontsource/atkinson-hyperlegible-next": "^5.3.1",
     "@fontsource/grandstander": "^5.3.1",
-    "esbuild": "0.25.0"
+    "esbuild": "0.25.0",
+    "firebase": "13.5.1"
   }
 }

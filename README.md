@@ -21,6 +21,7 @@ Jogo de cartas PVE por turnos. Regras em [docs/regras.md](docs/regras.md).
 | `src/data/contratos.js`, `conquistas.js` | Notas e Características da Guilda; conquistas |
 | `src/ui/main.js`, `cenas.js`, `textos.js` | Telas, animações e controles; cor de cada lugar; frases e títulos |
 | `src/ui/guilda.js`, `conquistas.js`, `ajustes.js` | Quadro, Ficha, Balcão e Serviço do Dia; conquistas; volumes e velocidade |
+| `src/ui/nuvem.js` | Conta e progresso na nuvem, desligados até haver projeto: [docs/login.md](docs/login.md) |
 | `src/ui/arte` | Artes novas aprovadas |
 | `src/ui/som.js`, `src/ui/sons` | Sons: cada `.mp3` da pasta entra no jogo pelo nome do arquivo. Rode `npm run montar` depois de trocar |
 | `src/ui/art` | Desenhos antigos em SVG, usados enquanto a arte nova de cada carta não chega |
