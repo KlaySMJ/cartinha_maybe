@@ -1,11 +1,11 @@
 // Toca os sons de src/ui/sons. O nome do arquivo, sem .mp3, é o nome do som. Som sem arquivo é ignorado.
 import ARQ, { trilhas, vozes } from 'sons:arquivos';
-const VOL = { carimbo: .7, caneta: .35, papel: .4, pasta: .45, teclas: .5, baque: .75, gaveta: .55, sineta: .6, senha: .4, altofalante: .5, faca: .5, spray: .5, cafe: .5, grampo: .5, maquina: .5, lampada: .5, escritorio: .1, musica: .2, musica_luta: .18, musica_silverpawn: .13, musica_loja: .18, musica_final: .15, pata: .8, bis: .3, inv_fa: .25, vitoria: .35, poder_cacador: .7, poder_shinobi: .7, poder_hacker: .6, derrota: .7, dano_forte: .8, dano_heroi: .75, reducao: .5, bloqueio: .55, golpe_arma: .6, flecha: .45, magia_cacador: .5, magia_shinobi: .5, magia_hacker: .5, magia_inimigo: .55, chefe_medusa: .6, petrificar: .6, chefe_flautista: .6, chefe_semcabeca: .7, chefe_paladino: .6, chefe_feiticeira: .55, compra: .55, chefe_lince: .6, chefe_cobra: .6, alarme: .45, mina: .7, bote: .65 };
+const VOL = { musica_rodolf: .17, musica_javali: .19, carimbo: .7, caneta: .35, papel: .4, pasta: .45, teclas: .5, baque: .75, gaveta: .55, sineta: .6, senha: .4, altofalante: .5, faca: .5, spray: .5, cafe: .5, grampo: .5, maquina: .5, lampada: .5, escritorio: .1, musica: .2, musica_luta: .18, musica_silverpawn: .13, musica_loja: .18, musica_final: .15, pata: .8, bis: .3, inv_fa: .25, vitoria: .35, poder_cacador: .7, poder_shinobi: .7, poder_hacker: .6, derrota: .7, dano_forte: .8, dano_heroi: .75, reducao: .5, bloqueio: .55, golpe_arma: .6, flecha: .45, magia_cacador: .5, magia_shinobi: .5, magia_hacker: .5, magia_inimigo: .55, chefe_medusa: .6, petrificar: .6, chefe_flautista: .6, chefe_semcabeca: .7, chefe_paladino: .6, chefe_feiticeira: .55, compra: .55, chefe_lince: .6, chefe_cobra: .6, alarme: .45, mina: .7, bote: .65 };
 // As músicas substituem o ruído de escritório assim que src/ui/sons/musica.mp3 existir. Cada uma vem de dist/musica*.js,
 // quando a tela pede, depois do primeiro toque e só com o som ligado, para o jogo abrir leve.
 const FUNDO = trilhas.includes('musica') ? 'musica' : 'escritorio';
 // Duração do laço de cada música, em segundos. O arquivo passa meio segundo do fim do laço, para a emenda cair fora do silêncio que o .mp3 põe nas pontas.
-const LACO = { musica: 104.3478, musica_luta: 106.6667, musica_silverpawn: 101.6471, musica_loja: 102.8571, musica_final: 101.8182 }, COMECO = .2;
+const LACO = { musica_rodolf: 100, musica_javali: 91.428571, musica: 104.3478, musica_luta: 106.6667, musica_silverpawn: 101.6471, musica_loja: 102.8571, musica_final: 101.8182 }, COMECO = .2;
 const KEY = 'guild-for-hire.som', buf = {}, ult = {}, ajuste = {};
 let cx = null, geral = null, mudo = false;
 // Dois volumes, escolhidos em Ajustes. O ouvido percebe volume em curva: por isso o quadrado.
@@ -37,6 +37,13 @@ async function ligaFundo(espera = 0) {
 }
 // Troca a música de fundo. `espera` segura a entrada da nova, para um som de vitória aparecer sozinho.
 export function musica(k, espera = 0) { pedida = trilhas.includes(k) ? k : FUNDO; ligaFundo(espera); }
+// Cala a música sem trocar de faixa, ou devolve o volume dela. Usado na falsa vitória do Rodolf.
+export function calaMusica(sim) { if (tocando) { const { k, g } = tocando, t = cx.currentTime; g.gain.cancelScheduledValues(t); g.gain.setTargetAtTime(sim ? 0 : (VOL[k] ?? .5) * ajuste[k].ganho, t, .15); } }
+// Carrega uma música antes da hora, para ela entrar sem espera.
+export function preparaMusica(k) { if (trilhas.includes(k) && cx && !mudo) carrega(k).catch(() => { delete faixas[k]; }); }
+// Interrompe um som no meio.
+const ultimoSom = {};
+export function interrompe(k) { const x = ultimoSom[k]; if (!x) return; const t = cx.currentTime; x.g.gain.setTargetAtTime(0, t, .02); x.s.stop(t + .15); delete ultimoSom[k]; }
 // Vozes das criaturas: cada uma vem de dist/vozes na primeira vez que é pedida e depois fica na memória.
 const voz = {}, espera = 350; let fila = [], buscando = 0;
 const carregaVoz = k => (voz[k] ??= new Promise((ok, no) => {
@@ -76,7 +83,7 @@ export function som(k, tom = 1, forca = 1) {
   // Voz que falha ou demora mais que `espera` dá lugar ao carimbo, para o som não chegar atrasado.
   if (fala) { Promise.race([carregaVoz(k), new Promise(r => setTimeout(r, espera, null))]).then(b => { b ? solta(k, b, tom * (.95 + Math.random() * .1), false, forca) : som('carimbo'); }); return; }
   // Varia um pouco o tom para a repetição não cansar.
-  Promise.resolve(buf[k]).then(b => { if (b) solta(k, b, tom * (.95 + Math.random() * .1), false, forca); });
+  Promise.resolve(buf[k]).then(b => { if (b) ultimoSom[k] = solta(k, b, tom * (.95 + Math.random() * .1), false, forca); });
 }
 export function alternaSom() {
   mudo = !mudo; if (geral) geral.gain.setTargetAtTime(mudo ? 0 : 1, cx.currentTime, .03); ligaFundo(); buscaVozes();

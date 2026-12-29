@@ -21,7 +21,7 @@ export function playCard(b, s, uid, { tributes = [], targets = [], slot } = {}) 
   let menos = 0; // dano a menos da magia, pelo Gato Preto
   if (new Set(tributes).size !== (d.tribute || 0) || tributes.some(t => !side.board.some(c => c.uid === t))) throw new Error('Tributo inválido.');
   (d.target || []).forEach((spec, i) => {
-    const valid = validTargets(b, s, spec);
+    const valid = validTargets(b, s, spec, d);
     if (isCreature && !valid.length) return;
     if (!valid.includes(targets[i])) throw new Error('Alvo inválido.');
   });
@@ -102,16 +102,20 @@ function afterCard(b, s) {
   const foe = b.sides[other(s)], n = b.sides[s].cardsPlayed, limite = cardLimit(b, s);
   for (const c of [...foe.board]) if (!b.winner && c.hp > 0 && foe.board.includes(c)) def(c).onFoeCard?.(ctx(b, other(s), { self: c.uid }), n);
   resolveDeaths(b);
+  if (b.cut) return cutTurn(b);
   if (b.winner || !limite || n < limite || b.active !== s) return;
   emit(b, 'skip', {}, `${foe.name} pulou o resto do turno.`);
   endTurn(b);
 }
 
+// O Rodolf levantou como javali no meio da jogada: o turno do jogador acaba quando ela termina.
+export function cutTurn(b) { if (b.cut && !b.winner && b.active === 'player') endTurn(b); }
+
 // Avisa quem reage a magias. A própria magia recém-jogada não reage a si mesma.
 function afterSpell(b, s, uid, spell) {
   const side = b.sides[s];
   for (const c of [...side.board]) if (!b.winner && side.board.includes(c)) def(c).onSpell?.(ctx(b, s, { self: c.uid }), spell);
-  if (!b.winner && side.field && side.field.uid !== uid) def(side.field).onSpell?.(ctx(b, s), spell);
+  if (!b.winner && side.field && side.field.uid !== uid) def(side.field).onSpell?.(ctx(b, s, { field: true }), spell);
   resolveDeaths(b);
   if (b.winner) return;
   for (const id of side.passives) PASSIVES[id].onSpell?.(ctx(b, s), spell);
@@ -126,7 +130,7 @@ export function attack(b, uid, target) {
   const side = b.sides[c.owner], resort = side.field && def(side.field).resort && !c.home;
   if (resort) side.reserved = c.slot; // ninguém ocupa a coluna de quem vai voltar
   strike(b, c, target);
-  if (!resort) return;
+  if (!resort || b.cut) { side.reserved = null; return cutTurn(b); }
   // Resort de Luxo: morre, volta como nova, ataca um inimigo aleatório e morre de novo.
   if (find(b, uid)) { c.doomed = true; resolveDeaths(b); }
   side.reserved = null;
@@ -139,6 +143,7 @@ export function attack(b, uid, target) {
   joined(b, c.owner, volta);
   strike(b, volta, pick(b, ['hero:' + foe, ...b.sides[foe].board.map(x => x.uid)]));
   if (!b.winner && find(b, uid)) { volta.doomed = true; resolveDeaths(b); }
+  cutTurn(b);
 }
 // Um golpe de criatura, do anúncio às mortes.
 function strike(b, c, target) {
@@ -153,6 +158,8 @@ function strike(b, c, target) {
     if (back) hits.push({ target: uid, n: back });
     if (hits.length) emit(b, 'damage', { hits });
     revenge(b, c, t); revenge(b, t, c);
+    if (t.hp <= 0) def(c).onKill?.(ctx(b, c.owner, { self: uid }));
+    if (c.hp <= 0) def(t).onKill?.(ctx(b, t.owner, { self: target }));
     if (excess > 0 && hasKw(b, c, 'Atropelar')) feriu(damageHero(b, foe, excess));
   }
   if (typeof target === 'number' && c.hp > 0 && find(b, target)?.hp <= 0) def(c).onKill?.(ctx(b, c.owner, { self: uid }));
@@ -172,6 +179,7 @@ export function usePower(b) {
   emit(b, 'power', { side: 'player' }, `Você: ${pw.name}.`);
   pw.use(ctx(b, 'player'));
   resolveDeaths(b);
+  cutTurn(b);
 }
 
 // Entrevista em Grupo: leva uma das criaturas vistas (uid) ou nenhuma (null). O resto vai para o fundo do baralho.

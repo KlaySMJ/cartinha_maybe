@@ -10,7 +10,7 @@ export const ENEMY_EXTRA_MANA = 1; // o inimigo compensa jogar em segundo: come�
 export const FATIGUE_LIMIT = 5;
 export const UNLOCK_ENEMY = 'silverpawn'; // vencer este inimigo libera o segundo baralho da classe e o quinto tipo de carta. As recompensas novas dos tipos antigos valem desde a primeira run
 
-export const LAST_ROUND = 10; // a 10 tem só o Boss Provisório, até o definitivo ser escolhido
+export const LAST_ROUND = 10;
 export const MIN_DECK = 8;
 export const PASSIVE_ROUNDS = [1, 5]; // a primeira passiva vem logo depois da primeira vitória
 export const SPECIAL_ROUNDS = [3, 6, 9];

@@ -166,9 +166,14 @@ Pedido de K: Shinobi e Hacker aparecem só da cintura para cima, cortados na tá
 
 ## Rodada 10 e conclusão (26/12)
 
-- **Boss provisório, a pedido de K:** só para fechar o ciclo da run e pensar nas próximas mudanças. `provisorio`, em `src/data/enemies/rodada10.js`: 50 de vida, 42 cartas, nada próprio (Praga, Olhem pra Mim!, desenho do Dragão no Meio da Frase e cenário `masmorra`). O definitivo está em aberto. Para trocar, apague as linhas de `provisorio` em `main.js`, `textos.js`, `art/index.js` e `tests/rodada10.test.js`.
+- **Rodolf, aprovado por K (27/12):** boss final, no lugar do provisório. Orcs com cara de porco. **Nada dele tem piada**, nem nome nem frase: o contraste com o resto do jogo é a ideia de K, que também quer que ele seja punitivo. Regras em `docs/regras.md`.
+- **Código:** cartas e boss nos dois `rodada10.js`, desenhos em `rodolf.js`, cenário `trono`, testes em `tests/rodada10.test.js`. Motor: `g.steal`, `stealWeapon`, `stealCreature`, `spellProof`, `armedKw`, `rise` (em `deaths.js`), `b.cut` e `cutTurn` (o turno do jogador acaba quando ele levanta), `thorns`, `onKill`, `forever`, `g.fetchType`. `validTargets` recebe a carta no quarto argumento. Na tela: `steal`, `fall`, `rise` e `segredo`.
+- **Efeito de magia de campo:** o contexto agora leva `field: true`, para a imunidade valer também para ela. Campo novo que fira o herói precisa disso.
+- **Ajustes a pedido de K (28/12):** o roubo vai para a mão do Rodolf; as presas do javali não contam como arma (`armed`, em `queries.js`); o jogador compra 2 cartas quando ele levanta. Duas músicas compostas por código, `musica_rodolf` e `musica_javali` (`tools/musica_rodolf_*`). **Medição atual (`npm run classificar`, 240 runs por classe, com os baralhos novos): Caçador 29%, Shinobi 22%, Hacker 37%.** Vale no lugar das outras. Em `vitorias.js`, só a linha do Rodolf mudou.
+- **Escolhas nossas, para K avaliar:** a arma roubada também vai para a mão dele e perde os bônus; o javali limpa a mesa sem ativar Ao morrer; nome da secreta (O Rei Não Cai), "Rodolf, a Fera", as frases e os sons emprestados. A Relíquia é um medalhão quebrado em três, e não o triângulo do Zelda.
+- **Muito difícil no simulador:** Números de K em 27/12: roubo ao acaso, 40 de vida, javali com 15 de vida e 3 de ataque, 1 Arsenal Real (deck de 40). Simulador, 200 lutas por classe (Caçador, Shinobi, Hacker): 17/2/4%, sem treino novo e sem os baralhos novos. O que pesa é a soma das passivas. O mais leve testado, e não aplicado, está em `docs/plano.md`.
 - **Tela de conclusão, a pedido de K:** `TELA.final`, em `main.js`, com turnos, cartas, passivas, as dez lutas e o carimbo "Quitado" (`.quitado` e `.resumo`, no CSS). Textos nossos, para K avaliar.
-- **Medição (100 lutas por classe, Caçador/Shinobi/Hacker):** 90/45/63. Em runs completas, com a loja da 9: 93/62/71 contra ele, e 35%/21%/21% das 200 runs venceram as 10 rodadas. O simulador não tinha sido treinado de novo nessa medição.
+- **Medição do boss provisório, que saiu (100 lutas por classe, Caçador/Shinobi/Hacker):** 90/45/63. Em runs completas, com a loja da 9: 93/62/71 contra ele, e 35%/21%/21% das 200 runs venceram as 10 rodadas. O simulador não tinha sido treinado de novo nessa medição.
 
 ## Ao Vivo reduzido (26/12)
 
@@ -278,7 +283,7 @@ Pedido de K: implantar dez propostas da análise de design (documento "Guild for
 
 ## Depois
 
-- Escolher o boss definitivo da rodada 10, no lugar do provisório.
+- Ajustar os números do Rodolf com K e dar a ele vozes e imagens próprias (falta no brief).
 - Terceiro inimigo das rodadas 8 e 9.
 - Gerar o Lote 1 de imagens (`docs/redesign/GUILD_FOR_HIRE_GPT_ASSET_BRIEF.md`), usando as 4 artes do Lote 0 como referência.
 - K ainda não disse se a esteira que pediu era mesmo a das rodadas.

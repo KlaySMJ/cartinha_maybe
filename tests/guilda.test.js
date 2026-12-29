@@ -66,7 +66,7 @@ test('Características: cada uma muda o que diz', () => {
   const cria = (enemyId, k) => B.createBattle({ deck: Array(12).fill('cavaleiro'), enemyId, seed: 5, caracteristicas: k ? [k] : [] });
   assert.equal(cria('lobo', 'vida').sides.enemy.hp, ENEMIES.lobo.hp + 3); assert.equal(B.vidaDoChefe('lobo', ['vida']), 15);
   assert.equal(cria('lobo', 'carta').sides.enemy.hand.length, 4); assert.equal(cria('lobo').sides.enemy.hand.length, 3);
-  assert.equal(cria('lobo', 'fragil').sides.player.maxHp, 16); assert.equal(cria('provisorio', 'final').sides.enemy.hp, 60); assert.equal(cria('lobo', 'final').sides.enemy.hp, 12);
+  assert.equal(cria('lobo', 'fragil').sides.player.maxHp, 16); assert.equal(cria('rodolf', 'final').sides.enemy.hp, 50); assert.equal(cria('lobo', 'final').sides.enemy.hp, 12);
   for (const [id, n] of [['mimico', 2], ['lince', 2], ['troll', 3]]) { const b = cria(id, 'mao'); assert.equal(b.sides.player.hand.length, n); assert.equal(b.sides.player.deck.length + n, 12); }
   for (const id of Object.keys(ENEMIES)) { const b = cria(id, 'plantao'); B.mulligan(b, []); const n = b.sides.enemy.board.length, base = cria(id); B.mulligan(base, []); assert.equal(n - base.sides.enemy.board.length, ENEMIES[id].round >= 6 ? 1 : 0, id); }
   for (const [k, n] of [[null, 2], ['fas', 3]]) { const b = cria('silverpawn', k); B.mulligan(b, []); b.sides.enemy.hp = 5; B.endTurn(b); assert.equal(b.sides.enemy.board.filter(c => c.id === 'fa_ficha').length, n); }

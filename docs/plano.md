@@ -16,7 +16,7 @@ Registro da conversa de 24/12/2026. As rodadas 6 e 7, as passivas de boss, a loj
 ## Em aberto
 
 - A vida volta cheia a cada luta (como hoje) ou o dano passa para a próxima? Sem resposta, segue como hoje.
-- O boss da rodada 10 continua sendo o Dragão Credor?
+- Números do Rodolf, o boss da rodada 10: 29/22/37% no simulador com os baralhos novos.
 - Dificuldade das rodadas 1 a 5: você vence sempre com o Caçador, e apertado. Shinobi e Hacker foram reduzidos em 24/12 e esperam o seu teste. Simulador: 64% de runs completas com o Caçador, 75% com o Shinobi e 77% com o Hacker. A meta das regras é cerca de 72%.
 - Fênix Teimosa parecia forte demais e foi reduzida em 25/12: agora só volta para a mão no fim do turno. Falta medir. Botão Vermelho, Espada na Pedra, Cheat de Mana e Lua de Sangue parecem fracas.
 
@@ -97,6 +97,14 @@ Nenhuma foi aprovada. São anteriores à receita atual dos inimigos (ver `docs/m
 | 8, para depois | Samurai em Negação (20 de vida). Proposta feita, falta a resposta do dono | Um Golpe Só: a cada 2 turnos, 4 de dano à sua criatura com mais ataque, e a sobra vai em você. Foi Só um Arranhão: na primeira vez que chega a 0, volta com 8 de vida e ataca. |
 
 A Capivara Suprema (se você não atacar, ela também não ataca) ficou de reserva.
+
+## Feito: Rodolf, o boss final (27/12)
+
+- Aprovado por K: orcs com cara de porco, três passivas visíveis e uma secreta, tudo sério, sem piada. Substitui o Boss Provisório. Cartas e regras em `docs/regras.md`.
+- K quer que seja punitivo e pediu para ajustar efeitos e números depois.
+- Números de K em 27/12: roubo ao acaso, 40 de vida, javali com 15 de vida e 3 de ataque, 1 Arsenal Real (deck de 40). Simulador, 200 lutas por classe (Caçador, Shinobi, Hacker): 17/2/4%, sem treino novo e sem os baralhos novos. O que pesa é a soma das passivas.
+- Ajustes de K em 28/12: roubo vai para a mão dele, presas não contam como arma, o jogador compra 2 cartas quando ele levanta, duas músicas. Com os baralhos novos do jogo: 29/22/37% (Caçador, Shinobi, Hacker).
+- **Testado e não aplicado:** 40 de vida, orcs e armas um ponto mais fracos, javali com 10 de vida e presas de 3, sem Arsenal Real e roubo a cada 4 turnos: 38/24/14.
 
 ## Feito: sistemas da guilda, conquistas progressivas e Descoberta (27/12)
 

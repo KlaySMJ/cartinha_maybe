@@ -6,9 +6,9 @@ import { FATIGUE_LIMIT, HAND_LIMIT, SLOTS } from '../../data/config.js';
 import { pick, rand, shuffle } from '../rng.js';
 import { finish, resolveDeaths } from './deaths.js';
 import { emit } from './events.js';
-import { def, find, getAtk, hidden, isToken, openSlots, other, validTargets } from './queries.js';
+import { def, find, getAtk, hidden, isToken, openSlots, other, spellProof, validTargets } from './queries.js';
 import { newCreature } from './state.js';
-import { equipWeapon, smokeBlocks, throwPower, weaponCtx } from './weapons.js';
+import { equipWeapon, smokeBlocks, stealWeapon, throwPower, weaponCtx } from './weapons.js';
 
 // Avança o requisito do poder heroico quando acontece o evento que ele conta.
 export function countForPower(b, s, event) {
@@ -186,6 +186,8 @@ export function copyCreature(b, s, src, n = 1) {
 export function foeAttacked(b, s, who, target) {
   const side = b.sides[other(s)], fogo = side.field && def(side.field).burn, c = typeof who === 'number' && find(b, who);
   if (fogo && c && !side.turn.burned) { side.turn.burned = true; if (c.hp > 0) damageMany(b, [who], fogo); }
+  const alvo = typeof target === 'number' && find(b, target);
+  if (alvo && def(alvo).thorns) typeof who === 'string' ? damageHero(b, s, def(alvo).thorns) : damageMany(b, [who], def(alvo).thorns);
   for (const id of side.passives) PASSIVES[id].onFoeAttack?.(ctx(b, other(s)), who, target);
 }
 // Vira pedra: não ataca mais neste turno nem no próximo turno do dono.
@@ -214,6 +216,41 @@ export function lure(b, uid) {
   cross(b, c, to, autoSlot(b, to, open));
   c.sick = false; c.attacks = 1; c.stone = 0;
   emit(b, 'cross', { uid, lured: true }, `${def(c).name} mudou de lado.`);
+}
+// ---------- Rodolf ----------
+// O que ele rouba vai para a mão dele, como carta nova: ele precisa pagar para usar. Com a mão cheia, vai para o descarte.
+const levaParaMao = (b, s, c) => { const side = b.sides[s]; if (side.hand.length < HAND_LIMIT) side.hand.push({ uid: c.uid, id: c.id }); else if (!isToken(c)) side.discard.push({ uid: c.uid, id: c.id }); };
+export function stealCreature(b, s, uid) {
+  const c = find(b, uid);
+  if (!c || c.owner === s || c.hp <= 0) return false;
+  removeEquip(b, c);
+  const dono = b.sides[c.owner]; dono.board = dono.board.filter(x => x !== c); syncHorda(b);
+  levaParaMao(b, s, c);
+  emit(b, 'steal', { what: 'criatura', id: c.id, target: uid }, `${b.sides[s].name} roubou ${def(c).name}.`);
+  return true;
+}
+function stealCard(b, s) {
+  const dono = b.sides[other(s)], side = b.sides[s];
+  if (!dono.hand.length || side.hand.length >= HAND_LIMIT) return false;
+  const c = pick(b, dono.hand);
+  dono.hand = dono.hand.filter(x => x !== c); side.hand.push(c);
+  emit(b, 'steal', { what: 'carta', id: c.id, uid: c.uid }, `${side.name} roubou ${def(c).name} da mão.`);
+  return true;
+}
+// É Meu!: sorteia entre a arma, uma criatura e uma carta da mão, só com o que você tiver. A criatura e a carta também são sorteadas.
+function steal(b, s) {
+  const dono = b.sides[other(s)], vivas = dono.board.filter(x => x.hp > 0), op = [];
+  if (dono.weapon) op.push(() => levaParaMao(b, s, stealWeapon(b, s)));
+  if (vivas.length) op.push(() => stealCreature(b, s, pick(b, vivas).uid));
+  if (dono.hand.length && b.sides[s].hand.length < HAND_LIMIT) op.push(() => stealCard(b, s));
+  if (op.length) pick(b, op)();
+}
+// Tira todas as criaturas da mesa, dos dois lados, sem ativar Ao morrer. As cartas vão para o descarte.
+export function sweepBoards(b) {
+  const todas = [...b.sides.player.board, ...b.sides.enemy.board];
+  if (todas.length) emit(b, 'death', { uids: todas.map(c => c.uid) });
+  for (const c of todas) { removeEquip(b, c); if (!isToken(c)) b.sides[c.home || c.owner].discard.push({ uid: c.uid, id: c.id }); }
+  b.sides.player.board = []; b.sides.enemy.board = [];
 }
 export function sendBack(b, uid) {
   const c = find(b, uid), open = c && openSlots(b, c.home);
@@ -353,11 +390,13 @@ export function clearField(b, s) {
 export function ctx(b, s, extra = {}) {
   const foe = other(s);
   const plus = n => (extra.spell ? Math.max(0, n + b.sides[s].board.reduce((t, c) => t + (def(c).spellPower || 0), 0) - (extra.menos || 0)) : n);
+  // Magia contra um herói imune: aparece "Imune!" e nada acontece.
+  const barra = t => (extra.spell || extra.field) && typeof t === 'string' && t !== 'hero:' + s && spellProof(b, foe) && (emit(b, 'immune', { side: foe }, `${b.sides[foe].name}: magias não o afetam.`), true);
   const g = {
     self: null, targets: [], hero: 'hero:' + s, foeHero: 'hero:' + foe, side: b.sides[s], def,
     discount: n => { b.sides[s].discount = n; },
     mine: () => [...b.sides[s].board], theirs: () => [...b.sides[foe].board],
-    damage: (t, n) => (typeof t === 'string' ? damageHero(b, t.slice(5), plus(n)) : damageMany(b, [t], plus(n))),
+    damage: (t, n) => barra(t) ? 0 : (typeof t === 'string' ? damageHero(b, t.slice(5), plus(n)) : damageMany(b, [t], plus(n))),
     damageMany: (list, n) => damageMany(b, list, plus(n)),
     destroy: t => { const c = find(b, t); if (c) { c.doomed = true; resolveDeaths(b); } },
     destroyMany: list => { for (const u of list) { const c = find(b, u); if (c) c.doomed = true; } resolveDeaths(b); },
@@ -426,6 +465,8 @@ export function ctx(b, s, extra = {}) {
         side.hand.push(card); emit(b, 'draw', { side: s, uid: card.uid }, `${def(card).name} veio do baralho.`);
       }
     },
+    // o mesmo, com a primeira carta do baralho desse tipo
+    fetchType: type => { const c = b.sides[s].deck.find(x => def(x).type === type); if (c) g.fetch(c.id, 1); },
     // prende em uma criatura, de graça, o primeiro equipamento do baralho que não seja maldição
     equipFromDeck: t => {
       const d = b.sides[s].deck, i = d.findIndex(c => def(c).type === 'equipamento' && def(c).target[0] === 'aliada'), c = find(b, t);
@@ -444,7 +485,7 @@ export function ctx(b, s, extra = {}) {
       const n = throwPower(b, s, op) + extra, c = typeof t === 'number' ? find(b, t) : null;
       emit(b, 'arrow', { side: s, target: t, kunai: true });
       g.damage(t, n);
-      if (sobra && c && c.hp < 0) damageHero(b, foe, -c.hp);
+      if (sobra && c && c.hp < 0 && !barra(g.foeHero)) damageHero(b, foe, -c.hp);
       const matou = !!c && c.hp <= 0;
       for (const x of [...b.sides[s].board]) if (x.hp > 0 && !x.doomed) def(x).onThrow?.(ctx(b, s, { self: x.uid }));
       return matou;
@@ -478,7 +519,7 @@ export function ctx(b, s, extra = {}) {
     undoSpell: () => { const side = b.sides[s], c = g.lastMagic(); if (!c || side.hand.length >= HAND_LIMIT) return; side.discard = side.discard.filter(x => x !== c); side.hand.push(c); emit(b, 'draw', { side: s, uid: c.uid }, `${def(c).name} voltou para a mão.`); },
     petrify: t => petrify(b, t), sleep: t => petrify(b, t, 'sono'), distract: t => petrify(b, t, 'distraido'), barrelBroken: () => barrelBroken(b, s),
     me: () => find(b, g.self), oneOf: l => pick(b, l), hiding: () => hidden(b, s), layMine: () => { b.sides[s].mines++; },
-    lure: t => lure(b, t),
+    lure: t => lure(b, t), steal: () => steal(b, s), stealCreature: t => stealCreature(b, s, t),
     sendBack: t => sendBack(b, t),
     inDiscard: () => b.sides[s].discard.some(c => c.uid === g.self),
     bounce: t => bounce(b, t), transform: (t, id) => transform(b, t, id),

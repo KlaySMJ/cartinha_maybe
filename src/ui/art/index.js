@@ -30,13 +30,13 @@ import { passivasBoss } from './characters/passivas_boss.js';
 import { feiticeira } from './characters/feiticeira.js';
 import { flautista } from './characters/flautista.js';
 import { ratos } from './characters/ratos.js';
+import { rodolfArte } from './characters/rodolf.js';
 import { shinobi } from './characters/shinobi.js';
 import { silverpawn } from './characters/silverpawn.js';
 import { trolls } from './characters/trolls.js';
 import { vampiro } from './characters/vampiro.js';
 
-const ART = { ...cacador, ...cacadorRecompensas, ...neutras, ...ratos, ...lobos, ...gosmas, ...goblins, ...esqueletos, ...cogumelos, ...brejo, ...trolls, ...passivas, ...shinobi, ...hacker, ...mimico, ...disco, ...vampiro, ...silverpawn, ...especiais, ...medusa, ...flautista, ...abobora, ...passivasBoss, ...compra, ...paladino, ...feiticeira, ...arqueira, ...loja, ...grupos, ...linceArte, ...cobraArte, ...contrarioArte, ...blablaArte, ...novosArte, ...descobertasArte,
-  heroi_provisorio: blablaArte.dragao_frase }; // boss provisório da rodada 10: desenho emprestado
+const ART = { ...cacador, ...cacadorRecompensas, ...neutras, ...ratos, ...lobos, ...gosmas, ...goblins, ...esqueletos, ...cogumelos, ...brejo, ...trolls, ...passivas, ...shinobi, ...hacker, ...mimico, ...disco, ...vampiro, ...silverpawn, ...especiais, ...medusa, ...flautista, ...abobora, ...passivasBoss, ...compra, ...paladino, ...feiticeira, ...arqueira, ...loja, ...grupos, ...linceArte, ...cobraArte, ...contrarioArte, ...blablaArte, ...novosArte, ...descobertasArte, ...rodolfArte };
 export const portrait = (id, icon) => ART[id]?.() ?? `<span class="emoji">${icon}</span>`;
 export const heroPortrait = (id, icon) => portrait('heroi_' + id, icon);
 export const drawn = () => Object.keys(ART);

@@ -8,7 +8,7 @@ import { improveWeapon, weaponTurnEnd, weaponTurnStart } from './weapons.js';
 
 export function startTurn(b, s) {
   const side = b.sides[s];
-  b.active = s;
+  b.active = s; b.cut = false;
   side.immune = false;
   side.turns++;
   side.maxMana = Math.min(MAX_MANA, side.maxMana + 1);
@@ -29,7 +29,7 @@ export function startTurn(b, s) {
   // Invocações marcadas (Turnê Mundial). Sem espaço, espera o próximo turno.
   side.agenda = side.agenda.filter(x => { x.turns = Math.max(0, x.turns - 1); return x.turns || !summon(b, s, x.id); });
   if (side.field && side.field === campo) {
-    def(side.field).onStart?.(ctx(b, s));
+    def(side.field).onStart?.(ctx(b, s, { field: true }));
     if (side.field.turns !== null && --side.field.turns <= 0) clearField(b, s);
     resolveDeaths(b);
   }
@@ -49,8 +49,8 @@ export function endTurn(b) {
   for (const id of side.passives) PASSIVES[id].onTurnEnd?.(ctx(b, s));
   for (const c of [...side.board]) if (c.home) sendBack(b, c.uid); // criatura roubada volta no fim do turno
   for (const c of [...side.board]) if (c.hp > 0) def(c).onTurnEnd?.(ctx(b, s, { self: c.uid }));
-  if (side.field) def(side.field).onEnd?.(ctx(b, s));
-  if (b.sides[other(s)].field) def(b.sides[other(s)].field).onFoeEnd?.(ctx(b, other(s)));
+  if (side.field) def(side.field).onEnd?.(ctx(b, s, { field: true }));
+  if (b.sides[other(s)].field) def(b.sides[other(s)].field).onFoeEnd?.(ctx(b, other(s), { field: true }));
   for (const id of b.sides[other(s)].passives) PASSIVES[id].onFoeTurnEnd?.(ctx(b, other(s)));
   tickPoison(b, other(s)); // o Veneno nas criaturas do oponente age no fim do seu turno
   resolveDeaths(b);

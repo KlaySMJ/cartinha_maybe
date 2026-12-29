@@ -9,6 +9,8 @@
 // sweep: dano que o golpe da arma do herói causa também às outras criaturas do oponente. face(side): desenho do ícone que muda durante a luta.
 // onEquipped (uma criatura sua recebeu equipamento seu).
 // cardLimit(side): quantas cartas o oponente joga antes de o turno dele acabar (0 = sem limite). mutes(side, oponente): a criatura que ele joga agora entra calada.
+// armedKw: palavra-chave que o grupo tribe tem enquanto o herói estiver armado. spellProof: magias não afetam o herói.
+// rise: vida com que ele se levanta na primeira vez que chega a 0. secret: aparece como "?" até acontecer.
 // Valores diretos: coupon (desconto na primeira carta cara), rescue (cura com pouca vida), calmAttack, softAttack (dano a menos no herói ao atacar criatura), throwBonus, extraHp, extraCards, firstTurnMana, earlyMana, secondLife, echo.
 import { cacador } from './cacador.js';
 import { hacker } from './hacker.js';

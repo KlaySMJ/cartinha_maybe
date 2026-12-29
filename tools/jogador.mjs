@@ -27,7 +27,7 @@ export function acoes(b) {
     vistas.add(igual); // cópias iguais na mão são a mesma jogada
     const d = CARDS[c.id];
     let targets = [[]];
-    for (const spec of d.target || []) targets = targets.flatMap(t => validTargets(b, 'player', spec === 'criatura' && b.sides.enemy.board.length ? 'inimiga' : spec).map(x => [...t, x]));
+    for (const spec of d.target || []) targets = targets.flatMap(t => validTargets(b, 'player', spec === 'criatura' && b.sides.enemy.board.length ? 'inimiga' : spec, d).map(x => [...t, x]));
     if (d.type === 'criatura') targets = targets.length ? targets : [[]];
     if (d.type === 'equipamento' && (d.atk || 0) >= 0 && d.target[0] === 'aliada') targets = targets.filter(([u]) => !find(b, u).equip);
     for (const tributes of combos(p.board.map(x => x.uid), d.tribute || 0)) {
@@ -71,6 +71,8 @@ export function nota(b) {
   if (p.weapon) n += getWeaponAtk(b, 'player') * Math.min(3, p.weapon.dur) * w.arma;
   n += p.smoke * w.fumaca + ((p.field ? 1 : 0) - (e.field ? 1 : 0)) * w.campo - p.fatigue * w.fadiga;
   n += (p.shield - e.shield) * 3 * w.vida; // escudo: vale mais ou menos um golpe
+  // Rodolf: enquanto ele não levanta, conta a segunda vida e a mesa que vai se perder. Sem isso, o jogador evitaria derrubá-lo.
+  if (e.passives.includes('javali') && !e.once.rise) n -= 15 * w.chefe + 60;
   for (const [s, v] of [[p, -w.vida], [e, w.vida]]) for (const c of s.board) if (c.poison) n += v * Math.min(c.hp, c.poison * (c.poison + 1) / 2) * .8; // Veneno: dano que ainda vai cair
   n += p.charge * w.arma; // golpe carregado
   if (e.barrel) n -= (2 * w.chefe + 4 * w.vida) * (.5 + e.barrel / 12); // barril da Cobra: quebrar evita o bote e pode feri-la

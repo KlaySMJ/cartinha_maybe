@@ -5,6 +5,7 @@ import { resolveDeaths } from './deaths.js';
 import { ativa, countForPower, ctx, damageHero, damageMany, foeAttacked, soak } from './effects.js';
 import { emit } from './events.js';
 import { def, find, getAtk, hidden, other } from './queries.js';
+import { cutTurn } from './actions.js';
 
 export const MAX_SMOKE = 3;
 export const weaponState = () => ({ weapon: null, weaponTemp: 0, smoke: 0, offered: false, stepped: false, noFace: false, heroAttacks: 1 });
@@ -47,7 +48,7 @@ function breakWeapon(b, s) {
   for (const p of b.sides[s].passives) PASSIVES[p].onBreak?.(ctx(b, s));
   for (const c of [...b.sides[s].board]) if (c.hp > 0 && !c.doomed) def(c).onBreak?.(ctx(b, s, { self: c.uid }));
 }
-const wear = (b, s) => { const side = b.sides[s]; if (!(side.field && def(side.field).keepsWeapon) && --side.weapon.dur <= 0) breakWeapon(b, s); };
+const wear = (b, s) => { const side = b.sides[s]; if (!def(side.weapon).forever && !(side.field && def(side.field).keepsWeapon) && --side.weapon.dur <= 0) breakWeapon(b, s); };
 // Arremesso: gasta 1 de durabilidade (ou quebra a arma) e devolve o dano. Sem arma, é uma Kunai de 1, que não conta como arma.
 // kunai: arremessa uma Kunai avulsa, sem gastar a arma.
 export function throwPower(b, s, { quebra = false, kunai = false } = {}) {
@@ -64,6 +65,21 @@ export function equipWeapon(b, s, id, uid = b.nextUid++) {
   for (const p of side.passives) PASSIVES[p].onEquip?.(side.weapon, d, ctx(b, s));
   emit(b, 'weapon', { side: s, equipou: id }, `${side.name}: arma equipada, ${d.name} ${side.weapon.atk}/${side.weapon.dur}.`);
 }
+// É Meu!: a arma do outro lado vai para a mão do lado s, sem os bônus. Quem chama guarda a carta (ver stealCreature).
+export function stealWeapon(b, s) {
+  const dono = b.sides[other(s)], w = dono.weapon;
+  if (!w) return null;
+  dono.weapon = null; dono.weaponTemp = 0;
+  emit(b, 'steal', { what: 'arma', id: w.id }, `${b.sides[s].name} roubou ${def(w).name}.`);
+  return w;
+}
+// As presas do javali: não quebram e não saem.
+export function growTusks(b, s) {
+  const side = b.sides[s]; dropWeapon(b, s);
+  side.weapon = { uid: b.nextUid++, id: 'presas', atk: def({ id: 'presas' }).atk, dur: 1, kw: [], attacks: 1 };
+  side.heroAttacks = 1; side.weaponTemp = 0;
+}
+
 // Melhora a arma. Sem arma, a passiva da classe pode fornecer uma (a Kunai), que já recebe a melhoria.
 export function improveWeapon(b, s, { atk = 0, dur = 0, kw = null, temp = 0 }) {
   const side = b.sides[s];
@@ -106,6 +122,7 @@ export function heroAttack(b, target) {
   if (def(w).growth) { w.atk += def(w).growth; emit(b, 'weapon', { side: s }, `${name}: +${def(w).growth} de ataque.`); }
   if (side.weapon === w) wear(b, s);
   resolveDeaths(b);
+  cutTurn(b);
 }
 
 // ---------- Oferenda ----------
@@ -116,6 +133,7 @@ export function offer(b, uid) {
   b.sides[c.owner].offered = true;
   c.doomed = c.sacrificed = true;
   resolveDeaths(b);
+  cutTurn(b);
 }
 
 // ---------- Fumaça ----------

@@ -1,8 +1,9 @@
 // Mortes, efeitos de "Ao morrer" e fim da luta.
 import { PASSIVES } from '../../data/passives/index.js';
-import { ativa, ctx, heal, removeEquip, syncHorda } from './effects.js';
+import { ativa, ctx, draw, heal, removeEquip, sweepBoards, syncHorda } from './effects.js';
 import { emit } from './events.js';
 import { def, isToken, other } from './queries.js';
+import { growTusks } from './weapons.js';
 
 // Avisa cada criatura na primeira vez que ela sofre dano, mesmo que morra.
 function firstHurt(b) {
@@ -37,7 +38,7 @@ export function resolveDeaths(b) {
       for (const ally of [...side.board]) if (!dead.includes(ally)) def(ally).onAllyDeath?.(ctx(b, s, { self: ally.uid, near: c.slot }), c);
       const rival = b.sides[other(s)];
       for (const x of [...rival.board]) if (!dead.includes(x)) def(x).onFoeDeath?.(ctx(b, other(s), { self: x.uid }), c);
-      if (side.field) def(side.field).onAllyDeath?.(ctx(b, s));
+      if (side.field) def(side.field).onAllyDeath?.(ctx(b, s, { field: true }));
       for (const x of ['player', 'enemy']) for (const id of b.sides[x].passives) PASSIVES[id].onAnyDeath?.(ctx(b, x), c);
     }
   }
@@ -53,7 +54,20 @@ export function checkEnd(b) {
   const kit = p.passives.map(id => PASSIVES[id].rescue).find(Boolean);
   if (kit && p.hp > 0 && p.hp <= kit.ate && !p.once.kit) { p.once.kit = true; heal(b, 'player', kit.cura); ativa(b, 'player', p.passives.find(id => PASSIVES[id].rescue)); }
   if (b.sides.player.hp <= 0) finish(b, 'enemy', 'vida'); // empate também é derrota
+  else if (b.sides.enemy.hp <= 0 && rise(b)) return;
   else if (b.sides.enemy.hp <= 0) finish(b, 'player', 'vida');
+}
+// Passiva secreta do Rodolf: levanta como javali, limpa a mesa sem ativar Ao morrer e encerra o turno do jogador.
+function rise(b) {
+  const e = b.sides.enemy, vida = e.passives.map(id => PASSIVES[id].rise).find(Boolean);
+  if (!vida || e.once.rise) return false;
+  emit(b, 'fall', {}, `${e.name} caiu.`);
+  sweepBoards(b); growTusks(b, 'enemy'); e.once.rise = true;
+  e.hp = e.maxHp = vida; e.heroStone = 0;
+  if (b.active === 'player') b.cut = true;
+  emit(b, 'rise', {}, `${e.name} se levantou como um javali, com ${vida} de vida.`);
+  const p = b.sides.player; for (let i = Math.min(2, p.deck.length); i > 0; i--) draw(b, 'player'); // último fôlego: não causa fim de baralho
+  return true;
 }
 export function finish(b, winner, reason) {
   if (b.winner) return;

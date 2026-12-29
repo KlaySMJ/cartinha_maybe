@@ -26,6 +26,8 @@
 //   onWearerAttack(g) (equipamento): a criatura que o carrega atacou
 //   onFoeEnd(g) (campo): no fim do turno do oponente de quem jogou
 //   needsFoeCreature: só pode ser jogada com uma criatura inimiga em campo
+//   thorns: dano que quem ataca esta criatura sofre, inclusive um herói; onKill(g): ela matou uma criatura em combate
+//   forever (arma): não gasta durabilidade e não pode ser trocada
 //   dmgOn(atk, hp): dano da magia "remover" que depende do alvo (a IA usa no lugar de dmg)
 //   Inverter (g.invert) e calar (g.mute) estão em effects.js; uma criatura calada usa a ficha vazia de queries.js
 export const criatura = (name, icon, cost, atk, hp, extra = {}) => ({ type: 'criatura', name, icon, cost, atk, hp, kw: [], text: '', ...extra });

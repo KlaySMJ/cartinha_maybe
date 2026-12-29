@@ -23,7 +23,7 @@ function setup({ hand = [], mine = [], foes = [], enemy = 'slime', passives = []
 test('decks têm o tamanho definido', () => {
   assert.equal(CLASSES.cacador.deck.length, 10);
   for (const e of Object.values(ENEMIES)) {
-    assert.equal(Object.values(e.deck).reduce((a, n) => a + n), { 6: 30, 7: 34, 8: 38, 9: 40, 10: 42 }[e.round] ?? 9 + e.round * 3);
+    assert.equal(Object.values(e.deck).reduce((a, n) => a + n), { 6: 30, 7: 34, 8: 38, 9: 40, 10: 40 }[e.round] ?? 9 + e.round * 3);
     for (const id of Object.keys(e.deck)) assert.ok(CARDS[id], id);
   }
 });
@@ -165,7 +165,7 @@ test('cartas nunca se perdem nem se duplicam durante lutas completas', () => {
     const novas = b.nextUid; // cartas criadas durante a luta não contam
     const count = s => { const x = b.sides[s]; const eq = [...b.sides.player.board, ...b.sides.enemy.board].filter(c => c.equip?.by === s && c.equip.uid < novas).length;
       return x.hand.filter(c => c.gift?.uid < novas).length + x.deck.filter(c => c.uid < novas).length + [...x.hand, ...x.discard, ...x.board.filter(c => !c.home), ...b.sides[s === 'player' ? 'enemy' : 'player'].board.filter(c => c.home)].filter(c => !c.token && !CARDS[c.id].token && c.uid < novas).length + (x.field?.uid < novas ? 1 : 0) + (x.weapon?.uid < novas ? 1 : 0) + eq; };
-    const total = { player: count('player'), enemy: count('enemy') };
+    const total = { player: count('player'), enemy: count('enemy') }, rouba = ENEMIES[enemyId].passives?.includes('meu'); // o Rodolf fica com cartas suas: só o total se mantém
     for (let i = 0; i < 80 && !b.winner; i++) {
       if (b.active === 'enemy') enemyTurn(b);
       else {
@@ -180,7 +180,8 @@ test('cartas nunca se perdem nem se duplicam durante lutas completas', () => {
         assert.ok(slots.every(x => [0, 1, 2].includes(x)));
         assert.deepEqual(slots, [...new Set(slots)].sort(), 'colunas únicas e em ordem');
       }
-      if (!b.winner) { assert.equal(count('player'), total.player, enemyId); assert.equal(count('enemy'), total.enemy, enemyId); }
+      if (!b.winner && rouba) assert.equal(count('player') + count('enemy'), total.player + total.enemy, enemyId);
+      else if (!b.winner) { assert.equal(count('player'), total.player, enemyId); assert.equal(count('enemy'), total.enemy, enemyId); }
     }
   }
 });

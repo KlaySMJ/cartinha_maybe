@@ -826,30 +826,42 @@ Dois inimigos por enquanto, como a 8. No máximo 3 cópias de cada carta.
 | 1 | Dragão no Meio da Frase | 7 | 5/5. Ao entrar: Cale todas as criaturas inimigas e cause 2 de dano a cada uma. |
 | Ficha | Missão Principal | 0 | 6/6. |
 
-## Rodada 10: boss provisório, deck de 42 cartas
+## Rodada 10: Rodolf, deck de 40 cartas
 
-Só para fechar a run. Usa cartas, passivas, desenho e cenário de outros inimigos, e sai quando o boss definitivo for escolhido.
+Boss final, com quatro passivas. As cartas dele não têm piada, nem no nome nem na frase.
 
-**Boss Provisório (50 de vida).** *Praga:* no fim do turno, se jogou uma magia, causa 1 de dano a você. *Olhem pra Mim!:* se ele não sofrer dano no seu turno, causa 3 de dano a você. Não vale no seu primeiro turno.
+**Rodolf (40 de vida).**
+- *É Meu!:* a cada 3 turnos dele, rouba algo seu para sempre, ao acaso, e leva para a mão dele: a arma, uma criatura ou uma carta da mão. Ele paga o custo para usar. Com a mão cheia, vai para o descarte dele. Só entra no sorteio o que você tiver.
+- *Vilão Principal:* magias, comuns ou de campo, não afetam o Rodolf. Criaturas, armas, poder heroico e efeitos de criaturas funcionam. Magias ainda valem contra os orcs.
+- *Rei dos Porcos:* enquanto ele tiver uma arma equipada, todos os orcs dele têm Investida.
+- *Secreta, O Rei Não Cai:* na primeira vez que a vida dele chega a 0, ele se levanta como um javali, com 15 de vida. A tela de missão não fala dela, e na luta o ícone é um "?" até acontecer.
+
+**O roubo:** vale só naquela luta; o baralho da run não perde a carta. A arma vem com a durabilidade e os bônus que tinha, e ele fica com a melhor das duas. A criatura roubada só ataca no turno seguinte dele. Com a mesa dele cheia, ela vai para a mão dele.
+
+**O javali:** quando ele levanta, a mesa dos dois lados some, sem ativar Ao morrer, o seu turno acaba e você compra 2 cartas (só as que houver no baralho). Ele para de roubar e ataca com as Presas 3/∞, que têm Atropelar e não contam como arma para os orcs: eles perdem a Investida do Rei dos Porcos. As Presas não podem ser trocadas.
 
 | Qtd. | Carta | Custo | Texto |
 |---|---|---|---|
-| 3 | Pergaminho Lacrado | 1 | 1/2. Ao morrer: compre 1 carta. |
-| 3 | Potro Confuso | 1 | 2/1. Ao morrer: Inverta uma criatura inimiga aleatória. |
-| 3 | Peixe com Pernas | 1 | 1/3. No início de cada turno seu: inverte o ataque e a vida. |
-| 3 | Resumo do Resumo (magia) | 1 | Compre 1 carta. Neste turno, sua próxima criatura custa 1 a menos. |
-| 3 | Morcego em Pé | 2 | 2/2. Esquivo. |
-| 3 | Papagaio Resumidor | 2 | 2/2. Esquivo. |
-| 3 | Zé Lootinho | 2 | 1/4. Ao entrar: a próxima criatura que você jogar recebe +1/+1. |
-| 3 | Tartaruga de Barriga pra Cima | 2 | 1/6. |
-| 3 | Cavalo Montado em Gente | 3 | 4/2. Investida. |
-| 3 | Já Vi Esse Final (magia) | 3 | Compre 2 cartas. |
-| 3 | Soldado Número 47 | 4 | 4/4. Ao morrer: invoque o Número 48 2/2. |
-| 3 | Dona Spoiler | 4 | 4/4. Ao entrar: compre 1 carta e recupere 2 de vida. |
-| 3 | Centauro Normal | 5 | 5/6. Atropelar. |
-| 1 | Engenhoca de Duas Pernas | 7 | 7/7. Atropelar. Ao entrar: cause 4 de dano à criatura inimiga com mais ataque. |
-| 1 | Cavalo de Duas Frentes | 7 | 6/8. Ao entrar: Inverta todas as criaturas inimigas e cause 2 de dano a cada uma. |
-| 1 | Dragão no Meio da Frase | 7 | 5/5. Ao entrar: Cale todas as criaturas inimigas e cause 2 de dano a cada uma. |
+| 3 | Armeiro Orc | 1 | 1/3. Ao entrar: a arma do seu herói recebe +1 de durabilidade. |
+| 3 | Guarda de Espinhos | 2 | 1/4. Quem ataca esta criatura sofre 1 de dano. |
+| 1 | Arsenal Real (magia) | 2 | Coloque na mão uma arma do seu baralho. |
+| 3 | Arqueiro da Horda | 3 | 2/3. Ao entrar: cause 2 de dano a um inimigo aleatório. |
+| 3 | Cavaleiro de Javali | 3 | 3/3. Atropelar. Recebe +2 de ataque enquanto o seu herói tiver uma arma. |
+| 3 | Primeiro Irmão | 3 | 1/1. Ao morrer: invoque o Segundo Irmão 2/2. |
+| 3 | Tridente do Rei (arma) | 3 | 3/3. |
+| 3 | Conselho de Guerra (magia) | 3 | Compre 2 cartas. |
+| 3 | Relíquia Dourada (magia) | 3 | Sorteie: Força, seus orcs em campo recebem +1 de ataque; Sabedoria, compre 2 cartas; Coragem, recupere 4 de vida. |
+| 2 | Convocar a Horda (magia) | 3 | Invoque dois Recrutas Orcs 1/1. |
+| 3 | Carrasco do Rei | 4 | 4/4. Ao matar uma criatura em combate: seu herói recupera 2 de vida. |
+| 3 | Orc Condenado | 4 | 5/3. Ao morrer: cause 1 de dano a todas as criaturas inimigas. |
+| 2 | Réquiem da Torre (magia) | 4 | Cause 2 de dano a todas as criaturas inimigas. |
+| 3 | Capitã da Horda | 5 | 4/5. Ao entrar: seus outros orcs recebem +1/+1. |
+| 1 | Lâmina da Ruína (arma) | 5 | 5/2. |
+| 1 | Campeão do Rei | 7 | 7/8. Ao entrar: roube a criatura inimiga mais fraca. |
+| Ficha | Segundo Irmão | 0 | 2/2. Ao morrer: invoque o Último Irmão 3/3. |
+| Ficha | Último Irmão | 0 | 3/3. |
+| Ficha | Recruta Orc | 0 | 1/1. |
+| Arma | Presas do Javali (arma) | 0 | 3/∞. Atropelar. Não gasta durabilidade e não conta como arma para os orcs. |
 
 Vencer a rodada 10 leva à tela de conclusão, com os turnos, as cartas, as passivas e as dez lutas da run.
 
@@ -902,7 +914,7 @@ Tudo aqui foi decidido nas nossas conversas:
 
 # 6. Protótipo
 
-Documento aprovado e protótipo criado: as 3 classes, rodadas 1 a 10, no navegador, a 10 com um boss provisório. Depois do Silverpawn, na rodada 5, vêm a passiva de boss e a loja. Depois da 9 vêm pacote, carta especial e loja. Vencer a 10 termina a run.
+Documento aprovado e protótipo criado: as 3 classes, rodadas 1 a 10, no navegador. Depois do Silverpawn, na rodada 5, vêm a passiva de boss e a loja. Depois da 9 vêm pacote, carta especial e loja. Vencer a 10 termina a run.
 
 Para as recompensas funcionarem, foi preciso criar cartas e passivas que não estavam na versão aprovada. **Todas são sugestões. [S40]** As cartas do deck inicial que pertencem a um arquétipo também podem aparecer nos pacotes.
 

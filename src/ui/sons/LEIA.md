@@ -43,6 +43,8 @@ Coloque aqui os sons em `.mp3` com estes nomes e rode `npm run montar`.
 | `musica_final` | Música da luta da última rodada, seja qual for o chefe |
 | `musica_luta` | Música das lutas |
 | `musica_silverpawn` | Música da luta do Silverpawn. Outro chefe ganha a dele com `musica_` + o id dele |
+| `musica_rodolf` | Primeira fase do Rodolf |
+| `musica_javali` | Segunda fase do Rodolf: entra quando ele se levanta |
 | `escritorio` | Fundo antigo, usado só enquanto não houver `musica` |
 | `inv_...` | Voz de cada criatura ao entrar; a lista está em `src/ui/invocacoes.js`. Sai em `dist/vozes` e só carrega na luta que usa |
 | `pata` | Pata de Metal do Silverpawn |

@@ -21,8 +21,14 @@ export function openSlots(b, s, tributes = []) {
   return Array.from({ length: SLOTS }, (_, i) => i).filter(i => i !== side.reserved && !taken.includes(i));
 }
 
+// Rei dos Porcos: enquanto o Rodolf estiver armado, o grupo dele tem a palavra-chave.
+// As presas do javali não contam como arma.
+export const armed = side => !!side.weapon && !def(side.weapon).forever;
+const auraKw = (b, c, kw) => armed(b.sides[c.owner]) && !!def(c).tribe && b.sides[c.owner].passives.some(id => PASSIVES[id].armedKw?.kw === kw && PASSIVES[id].armedKw.tribe === def(c).tribe);
+// Vilão Principal: magias, comuns ou de campo, não afetam o herói desse lado.
+export const spellProof = (b, s) => b.sides[s].passives.some(id => PASSIVES[id].spellProof);
 export function hasKw(b, c, kw) {
-  return !!(def(c).kw?.includes(kw) || c.kw.includes(kw) || c.tempKw.includes(kw) || (c.equip && def(c.equip).kw?.includes(kw)));
+  return !!(auraKw(b, c, kw) || def(c).kw?.includes(kw) || c.kw.includes(kw) || c.tempKw.includes(kw) || (c.equip && def(c.equip).kw?.includes(kw)));
 }
 // Dano que a criatura sofre em combate com outra criatura.
 export const combatDamage = (c, n) => (def(c).frail ? n * 2 : n);
@@ -53,13 +59,14 @@ export function getCost(b, s, card) {
   if (foeField && def(foeField).toll && side.cardsPlayed === 0) cost += def(foeField).toll;
   return Math.max(0, cost);
 }
+// d: a carta que vai mirar. Magia não pode escolher um herói imune a magias.
 // Alvos de Captura: criatura inimiga com até essa vida.
 export const LIMITE = { captura2: 2, captura4: 4 };
-export function validTargets(b, s, spec) {
+export function validTargets(b, s, spec, d) {
   const mine = b.sides[s].board.map(c => c.uid), foes = b.sides[other(s)].board.map(c => c.uid);
   if (LIMITE[spec]) return b.sides[other(s)].board.filter(c => c.hp > 0 && c.hp <= LIMITE[spec]).map(c => c.uid);
   if (spec === 'envenenada') return b.sides[other(s)].board.filter(c => c.poison > 0).map(c => c.uid);
-  if (spec === 'inimigo') return [...foes, 'hero:' + other(s)]; // criatura ou herói
+  if (spec === 'inimigo') return ['magia', 'campo'].includes(d?.type) && spellProof(b, other(s)) ? foes : [...foes, 'hero:' + other(s)]; // criatura ou herói
   return spec === 'aliada' ? mine : spec === 'inimiga' ? foes : [...mine, ...foes];
 }
 // Devolve '' se a carta pode ser jogada, ou o motivo de não poder.
@@ -69,12 +76,13 @@ export function whyNotPlay(b, s, uid) {
   if (b.escolha) return 'Escolha uma carta primeiro.';
   if (!card) return 'A carta não está na mão.';
   const d = def(card);
+  if (d.type === 'arma' && side.weapon && def(side.weapon).forever) return 'Javali não segura arma.';
   if (getCost(b, s, card) > side.mana) return 'Mana insuficiente.';
   if (d.type === 'criatura') {
     if (d.tribute && side.board.length < d.tribute) return `Precisa de ${d.tribute} criatura${d.tribute > 1 ? 's' : ''} sua${d.tribute > 1 ? 's' : ''} para o tributo.`;
     if (!d.tribute && side.board.length >= SLOTS) return 'Sua mesa está cheia.';
   } else {
-    for (const spec of d.target || []) if (!validTargets(b, s, spec).length) return LIMITE[spec] ? `Precisa de uma criatura inimiga com até ${LIMITE[spec]} de vida.` : spec === 'envenenada' ? 'Precisa de uma criatura inimiga com Veneno.' : spec === 'aliada' ? 'Precisa de uma criatura sua em campo.' : 'Precisa de uma criatura inimiga em campo.';
+    for (const spec of d.target || []) if (!validTargets(b, s, spec, d).length) return LIMITE[spec] ? `Precisa de uma criatura inimiga com até ${LIMITE[spec]} de vida.` : spec === 'envenenada' ? 'Precisa de uma criatura inimiga com Veneno.' : spec === 'aliada' ? 'Precisa de uma criatura sua em campo.' : 'Precisa de uma criatura inimiga em campo.';
     if (d.needsSpace && side.board.length >= SLOTS) return 'Sua mesa está cheia.';
     if (d.needsSmoke && !side.smoke) return 'Você não tem Fumaça.';
     if (d.needsFoeCreature && !b.sides[other(s)].board.length) return 'Precisa de uma criatura inimiga em campo.';

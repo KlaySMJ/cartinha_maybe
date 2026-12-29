@@ -41,6 +41,8 @@ export const VOZES = {
   // Rodada 9: turma do avesso e missões puladas (vozes emprestadas, até existirem as próprias)
   peixe_pernas: ['praia', 1.2], potro: ['cavalo_escovado', 1.3], morcego_pe: ['morcego', .8], tartaruga_barriga: ['tartaruga', .9], cavalo_gente: ['cavalo_trevas', 1.15], lobisomem: ['lobo', .8], valdir: ['pop_gente', .75], espelho_torto: ['espelho', .8], centauro_normal: ['centauro', .9], duas_frentes: ['cavalo_madeira', .85],
   pergaminho: ['caderno', 1.1], seta: ['popup', 1], lootinho: ['mochila', 1], papagaio: ['corvo', 1.25], missao_sec: ['ingressos', .9], missao_prin: ['falcao', .7], sabio: ['velho', .9], spoiler: ['taverneira', 1.15], dragao_frase: ['dragao', .9],
+  // Horda do Rodolf: sons emprestados, mais graves
+  armeiro: ['ferramentas', .85], guarda_espinhos: ['armadura', .8], arqueiro_horda: ['arco', .85], cavaleiro_javali: ['minotauro', .85], irmao1: ['ogro', 1.1], irmao2: ['ogro', 1], irmao3: ['ogro', .85], carrasco: ['ogro', .75], condenado: ['golem', .85], capita: ['ogro', .95], campeao_rei: ['minotauro', .7], recruta_orc: ['ogro', 1.25],
   // Baralhos novos (vozes emprestadas, até existirem as próprias)
   minhoca: ['gosma', 1.45], perdigueiro: ['cachorro', .9], pescador: ['velho', .95], avestruz: ['corvo', .75], mamute: ['trex', 1.2], figurinhas: ['pop_gente', 1.15], safari: ['cauboi', .9], domadora: ['taverneira', 1.1], balao: ['aldeao', 1.15], elefante: ['trex', 1.35], campeao: ['minotauro', 1.2], skatista: ['patinete', .9], costureira: ['tesoura', 1.1],
   baiacu: ['praia', 1.3], garcom: ['ingressos', 1.1], sushiman: ['tesoura', .85], critica: ['pincel', .9], vigilancia: ['espia', .85], rival: ['kiai', .85], bigorna_estima: ['bigorna', 1.15], primo: ['ninja', .8], cao_busca: ['cachorro', 1.2],

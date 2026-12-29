@@ -7,7 +7,7 @@ Leia inteiro antes de mexer em algo. Serve para qualquer IA ou pessoa que contin
 
 Roguelike de cartas no navegador, por turnos, contra o computador. Tom de paródia, com humor brasileiro. A pasta no PC do dono é `C:\Users\Kk\Desktop\cartinha_maybe`.
 
-São 10 rodadas planejadas e **9 prontas** (a 8 e a 9 com dois inimigos cada; falta o terceiro das duas). A 10 tem um boss provisório, só com cartas que já existem, e a run termina ao vencê-lo, na tela de conclusão. Há 3 classes: Caçador, Shinobi e Hacker.
+São 10 rodadas planejadas e todas jogáveis (a 8 e a 9 com dois inimigos cada; falta o terceiro das duas). O boss da 10 é o Rodolf, e a run termina ao vencê-lo, na tela de conclusão. Há 3 classes: Caçador, Shinobi e Hacker.
 
 ## Como trabalhar com o dono
 
@@ -46,7 +46,7 @@ São 10 rodadas planejadas e **9 prontas** (a 8 e a 9 com dois inimigos cada; fa
 | 7 | Paladino Vaidoso, Feiticeira Indecisa, Arqueira Míope |
 | 8 | Lince, Cobra no Barril |
 | 9 | Centauro ao Contrário, Guerreira Blá-Blá-Blá |
-| 10 | Boss Provisório, até o definitivo ser escolhido |
+| 10 | Rodolf |
 
 - Passiva nova depois das rodadas **1** e 5 (`PASSIVE_ROUNDS`). Na 5, pelo menos uma das 3 opções é de boss.
 - Pacotes de 3 cartas em todas as rodadas (`PACK_SIZE`), a pedido do dono, para acompanhar os inimigos de 30 de vida.
@@ -67,12 +67,12 @@ São 10 rodadas planejadas e **9 prontas** (a 8 e a 9 com dois inimigos cada; fa
 3. Nomes, frases, números, condições e desenhos das 31 descobertas, dos 6 poderes e das 58 conquistas progressivas são escolhas nossas.
 4. A dificuldade da rodada 7 está boa? O som do iPhone foi confirmado?
 
-**Em andamento:** terceiro inimigo das rodadas 8 e 9 e o boss definitivo da 10. O que já foi recusado: Assassino Exibido, Necromante Carente, Monge Impaciente, Bárbaro Sensível e Druida Alérgico. O que costuma agradar é defeito que dá para ver no desenho.
+**Em andamento:** terceiro inimigo das rodadas 8 e 9, e os números do Rodolf, boss final da 10. O que já foi recusado: Assassino Exibido, Necromante Carente, Monge Impaciente, Bárbaro Sensível e Druida Alérgico. O que costuma agradar é defeito que dá para ver no desenho.
 
 **Ainda não aprovado, não faça sem perguntar**
 - Boss próprio do Hacker na rodada 5. O dono quer um, mas nenhuma ideia agradou. Por enquanto o Hacker enfrenta o Silverpawn.
 - Apertar as rodadas 1 a 5.
-- O boss da 10 (o Dragão Credor é a ideia antiga) e tudo o que está em `docs/sugestoes.md`.
+- O Dragão Credor, ideia antiga para o boss da 10, e tudo o que está em `docs/sugestoes.md`.
 - O dano passar de uma luta para a outra. Hoje a vida volta cheia.
 
 **Commit:** confira com `git status` se há algo sem commit no PC dele.

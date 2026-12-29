@@ -1,5 +1,5 @@
 // Decisão do inimigo: uma ação por vez, na ordem descrita em docs/regras.md (1.10).
-import { act, attackTargets, canAttack, canHeroAttack, combatDamage, def, find, getAtk, getCost, getWeaponAtk, hasKw, heroAttackTargets, other, validTargets, whyNotPlay } from '../battle/index.js';
+import { act, armed, attackTargets, canAttack, canHeroAttack, combatDamage, def, find, getAtk, getCost, getWeaponAtk, hasKw, heroAttackTargets, other, validTargets, whyNotPlay } from '../battle/index.js';
 import { PASSIVES } from '../../data/passives/index.js';
 import { SLOTS } from '../../data/config.js';
 
@@ -158,6 +158,9 @@ export function enemyAction(b) {
   const arma = playable.find(c => def(c).type === 'arma' && (!side.weapon || def(c).atk > getWeaponAtk(b, s)));
   if (arma) return { t: 'play', uid: arma.uid };
 
+  // Arsenal Real: busca uma arma quando não há nenhuma na mão nem equipada.
+  const busca = by('buscar_arma');
+  if (busca && !side.weapon && !side.hand.some(c => def(c).type === 'arma') && side.deck.some(c => def(c).type === 'arma')) return { t: 'play', uid: busca.uid };
   const removal = removalAction(b, s, playable);
   if (removal) return removal;
   const feitico = feiticoAction(b, s, playable);
@@ -165,13 +168,14 @@ export function enemyAction(b) {
   const vira = flipAction(b, s, playable);
   if (vira) return vira;
 
-  const rush = side.passives.some(id => PASSIVES[id].rushFirst?.(side)) && side.creaturesPlayed === 0 ? creatures : creatures.filter(c => def(c).kw.includes('Investida'));
+  const rush = side.passives.some(id => PASSIVES[id].rushFirst?.(side)) && side.creaturesPlayed === 0 ? creatures : creatures.filter(c => def(c).kw.includes('Investida') || (armed(side) && side.passives.some(id => PASSIVES[id].armedKw?.tribe && PASSIVES[id].armedKw.tribe === def(c).tribe)));
   const rushed = creatureAction(b, s, rush);
   if (rushed) return rushed;
 
   if (by('grito') && ready.length) return { t: 'play', uid: by('grito').uid };
   const holder = side.board.filter(c => !c.home).filter(c => !c.equip || (def(c.equip).atk || 0) < 0).sort((x, y) => (getAtk(b, y) > 0) - (getAtk(b, x) > 0) || y.hp - x.hp)[0];
-  if (by('equipar') && holder) return { t: 'play', uid: by('equipar').uid, targets: [holder.uid] };
+  const veste = by('equipar') || playable.find(c => def(c).type === 'equipamento' && !def(c).ai && def(c).target[0] === 'aliada'); // sem "ai": equipamento roubado do jogador
+  if (veste && holder) return { t: 'play', uid: veste.uid, targets: [holder.uid] };
 
   const hit = heroStrike(b, s) || bestAttack(b, s);
   if (hit) return hit;
@@ -187,7 +191,7 @@ export function enemyAction(b) {
   if (solta && (!creature || side.board.length >= 2 || side.mana >= custo(creature) + custo(solta))) return { t: 'play', uid: solta.uid };
   if (creature) return creature;
   // Magias sem uso para ela (as de arma) saem com a mana que sobrou.
-  const sobra = playable.find(c => ['magia', 'campo'].includes(def(c).type) && !def(c).ai && !USOS[c.id] && !def(c).target && !(def(c).type === 'campo' && side.field));
+  const sobra = playable.find(c => ['magia', 'campo'].includes(def(c).type) && (!def(c).ai || c === busca) && !USOS[c.id] && !def(c).target && !(def(c).type === 'campo' && side.field));
   return sobra ? { t: 'play', uid: sobra.uid } : { t: 'end' };
 }
 

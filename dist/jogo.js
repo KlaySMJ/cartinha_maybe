@@ -1356,8 +1356,55 @@
     }, fine: "Era uma vez um dra" })
   };
 
+  // src/data/cards/enemies/rodada10.js
+  var rodada10 = (() => {
+    const orc = (name, icon, cost, atk, hp, extra) => criatura(name, icon, cost, atk, hp, { tribe: "orc", ...extra });
+    const armado = (side) => !!side.weapon && side.weapon.id !== "presas";
+    const orcs = (g2) => g2.mine().filter((c) => g2.def(c).tribe === "orc" && c.hp > 0);
+    return {
+      armeiro: orc("Armeiro Orc", "🔨", 1, 1, 3, { text: "Ao entrar: a arma do seu herói recebe +1 de durabilidade.", onEnter: (g2) => {
+        if (armado(g2.side)) g2.improve({ dur: 1 });
+      }, fine: "Forjou a arma que matou o irmão." }),
+      guarda_espinhos: orc("Guarda de Espinhos", "🛡️", 2, 1, 4, { text: "Quem ataca esta criatura sofre 1 de dano.", thorns: 1, fine: "Ninguém passou por ele. Ninguém tentou duas vezes." }),
+      arqueiro_horda: orc("Arqueiro da Horda", "🏹", 3, 2, 3, { text: "Ao entrar: cause 2 de dano a um inimigo aleatório.", onEnter: (g2) => g2.damage(g2.randomFoe(), 2), fine: "A flecha já saiu quando você ouve a corda." }),
+      cavaleiro_javali: orc("Cavaleiro de Javali", "🐗", 3, 3, 3, { kw: ["Atropelar"], text: "Recebe +2 de ataque enquanto o seu herói tiver uma arma.", extraAtk: (side) => armado(side) ? 2 : 0, fine: "A terra treme antes de ele aparecer." }),
+      irmao1: orc("Primeiro Irmão", "⚔️", 3, 1, 1, { text: "Ao morrer: invoque o Segundo Irmão 2/2.", onDeath: (g2) => g2.summon("irmao2"), fine: "Foi na frente para que os outros vivessem." }),
+      irmao2: orc("Segundo Irmão", "⚔️", 0, 2, 2, { token: true, text: "Ao morrer: invoque o Último Irmão 3/3.", onDeath: (g2) => g2.summon("irmao3"), fine: "Viu o primeiro cair." }),
+      irmao3: orc("Último Irmão", "⚔️", 0, 3, 3, { token: true, fine: "Não tem mais por quem voltar." }),
+      carrasco: orc("Carrasco do Rei", "🪓", 4, 4, 4, { text: "Ao matar uma criatura em combate: seu herói recupera 2 de vida.", onKill: (g2) => g2.heal(2), fine: "O rei nunca precisou repetir uma ordem." }),
+      condenado: orc("Orc Condenado", "⛓️", 4, 5, 3, { text: "Ao morrer: cause 1 de dano a todas as criaturas inimigas.", onDeath: (g2) => g2.damageMany(g2.theirs().map((c) => c.uid), 1), fine: "Já estava morto quando a guerra começou." }),
+      capita: orc("Capitã da Horda", "🚩", 5, 4, 5, { text: "Ao entrar: seus outros orcs recebem +1/+1.", onEnter: (g2) => {
+        for (const c of orcs(g2)) if (c.uid !== g2.self) g2.buff(c.uid, 1, 1);
+      }, fine: "Onde a bandeira dela está, ninguém recua." }),
+      campeao_rei: orc("Campeão do Rei", "🏆", 7, 7, 8, { text: "Ao entrar: roube a criatura inimiga mais fraca.", onEnter: (g2) => {
+        const c = g2.theirs().filter((x) => x.hp > 0).sort((x, y) => g2.atk(x) - g2.atk(y) || x.hp - y.hp)[0];
+        if (c) g2.stealCreature(c.uid);
+      }, fine: "Cem duelos. Nenhum foi longo." }),
+      recruta_orc: orc("Recruta Orc", "🗡️", 0, 1, 1, { token: true, fine: "Ontem ainda cuidava dos campos." }),
+      tridente: arma("Tridente do Rei", "🔱", 3, 3, 3, { fine: "Três pontas. Uma para cada reino que caiu." }),
+      lamina_ruina: arma("Lâmina da Ruína", "🗡️", 5, 5, 2, { fine: "Só saiu da bainha duas vezes." }),
+      presas: arma("Presas do Javali", "🐗", 0, 3, 1, { token: true, forever: true, kw: ["Atropelar"], text: "Não gasta durabilidade e não conta como arma para os orcs.", fine: "O que sobrou dele não sabe mais falar." }),
+      arsenal: magia("Arsenal Real", "🏰", 2, "Coloque na mão uma arma do seu baralho.", { ai: "buscar_arma", play: (g2) => g2.fetchType("arma"), fine: "As portas só abrem para o rei." }),
+      conselho: magia("Conselho de Guerra", "🗺️", 3, "Compre 2 cartas.", { ai: "comprar", play: (g2) => g2.draw(2), fine: "Decidiram o seu destino antes de você chegar." }),
+      reliquia: magia("Relíquia Dourada", "🏅", 3, "Sorteie: Força, seus orcs em campo recebem +1 de ataque; Sabedoria, compre 2 cartas; Coragem, recupere 4 de vida.", { ai: "sempre", fine: "Eram três partes. Ele ficou com todas.", play: (g2) => {
+        const l2 = orcs(g2), op = [["Sabedoria", () => g2.draw(2)], ["Coragem", () => g2.heal(4)]];
+        if (l2.length) op.push(["Força", () => {
+          for (const c of l2) g2.buff(c.uid, 1, 0);
+        }]);
+        const [nome, faz2] = g2.oneOf(op);
+        g2.announce(nome);
+        faz2();
+      } }),
+      convocar: magia("Convocar a Horda", "📯", 3, "Invoque dois Recrutas Orcs 1/1.", { ai: "invocar", needsSpace: true, play: (g2) => {
+        g2.summon("recruta_orc");
+        g2.summon("recruta_orc");
+      }, fine: "Uma nota só. O vale inteiro respondeu." }),
+      requiem: magia("Réquiem da Torre", "🎼", 4, "Cause 2 de dano a todas as criaturas inimigas.", { ai: "varrer", dmg: 2, play: (g2) => g2.damageMany(g2.theirs().map((c) => c.uid), 2), fine: "Ele toca sozinho, todas as noites, para os que matou." })
+    };
+  })();
+
   // src/data/cards/index.js
-  var CARDS = { ...fichas, ...neutras, ...cacador, ...shinobi, ...hacker, ...especiais, ...descobertas, ...novosCacador, ...novosShinobi, ...novosHacker, ...rodada1, ...rodada2, ...rodada3, ...rodada4, ...rodada5, ...rodada6, ...rodada7, ...rodada8, ...rodada9 };
+  var CARDS = { ...fichas, ...neutras, ...cacador, ...shinobi, ...hacker, ...especiais, ...descobertas, ...novosCacador, ...novosShinobi, ...novosHacker, ...rodada1, ...rodada2, ...rodada3, ...rodada4, ...rodada5, ...rodada6, ...rodada7, ...rodada8, ...rodada9, ...rodada10 };
 
   // src/data/classes/cacador.js
   var cacador2 = {
@@ -1794,21 +1841,21 @@
   };
 
   // src/data/enemies/rodada10.js
-  var rodada10 = {
-    provisorio: {
+  var rodada102 = {
+    rodolf: {
       round: 10,
-      name: "Boss Provisório",
-      icon: "🐉",
-      hp: 50,
-      mission: "Vencer quem está cobrindo a vaga de chefe final",
-      tip: "Acerte-o todo turno.",
-      passives: ["bruxa", "olhempramim"],
-      deck: { pergaminho: 3, potro: 3, peixe_pernas: 3, resumo: 3, morcego_pe: 3, papagaio: 3, lootinho: 3, tartaruga_barriga: 3, cavalo_gente: 3, final_visto: 3, soldado47: 3, spoiler: 3, centauro_normal: 3, engenhoca: 1, duas_frentes: 1, dragao_frase: 1 }
+      name: "Rodolf",
+      icon: "👑",
+      hp: 40,
+      mission: "Derrotar Rodolf.",
+      tip: "Ele rouba a cada 3 turnos. Magias não o ferem.",
+      passives: ["meu", "vilao", "reiporcos", "javali"],
+      deck: { armeiro: 3, guarda_espinhos: 3, arsenal: 1, arqueiro_horda: 3, cavaleiro_javali: 3, irmao1: 3, tridente: 3, conselho: 3, reliquia: 3, convocar: 2, carrasco: 3, condenado: 3, requiem: 2, capita: 3, lamina_ruina: 1, campeao_rei: 1 }
     }
   };
 
   // src/data/enemies/index.js
-  var ENEMIES = { ...rodada12, ...rodada22, ...rodada32, ...rodada42, ...rodada52, ...rodada62, ...rodada72, ...rodada82, ...rodada92, ...rodada10 };
+  var ENEMIES = { ...rodada12, ...rodada22, ...rodada32, ...rodada42, ...rodada52, ...rodada62, ...rodada72, ...rodada82, ...rodada92, ...rodada102 };
 
   // src/data/passives/cacador.js
   var cacador3 = {
@@ -2241,7 +2288,20 @@
       conta: (side) => side.turns && side.turns % 2 === 0 ? "!" : 2 - side.turns % 2,
       cardLimit: (side) => side.turns > 0 && side.turns % 2 === 0 ? 3 : 0
     },
-    pavio: { name: "Pavio Curto", icon: "😤", text: "Cada criatura dele que morre dá 1 de estresse. Com 4, ele perde a cabeça: causa 2 de dano a todas as suas criaturas e volta a zero.", stressMax: 4, onDeath: (g2) => g2.stress(1) }
+    pavio: { name: "Pavio Curto", icon: "😤", text: "Cada criatura dele que morre dá 1 de estresse. Com 4, ele perde a cabeça: causa 2 de dano a todas as suas criaturas e volta a zero.", stressMax: 4, onDeath: (g2) => g2.stress(1) },
+    // Rodada 10: Rodolf. A última é secreta: na luta aparece como "?", e a tela de missão não fala dela.
+    meu: {
+      name: "É Meu!",
+      icon: "✊",
+      text: "A cada 3 turnos dele, rouba algo seu para sempre, ao acaso, e leva para a mão dele: a arma, uma criatura ou uma carta da mão.",
+      conta: (side) => side.once.rise ? "" : 3 - side.turns % 3,
+      onTurnStart: (g2) => {
+        if (!g2.side.once.rise && g2.side.turns % 3 === 0) g2.steal();
+      }
+    },
+    vilao: { name: "Vilão Principal", icon: "🛡️", text: "Magias não podem afetar o Rodolf.", spellProof: true },
+    reiporcos: { name: "Rei dos Porcos", icon: "👑", text: "Enquanto o Rodolf tiver uma arma equipada, todos os orcs dele têm Investida.", armedKw: { tribe: "orc", kw: "Investida" } },
+    javali: { name: "O Rei Não Cai", icon: "🐗", text: "Quando a vida dele chega a 0, ele se levanta como um javali, com 15 de vida, e você compra 2 cartas. As presas dele não quebram, mas não contam como arma para os orcs.", secret: true, rise: 15 }
   };
 
   // src/data/passives/index.js
@@ -2309,8 +2369,11 @@
     const side = b2.sides[s], taken = side.board.filter((c) => !tributes.includes(c.uid)).map((c) => c.slot);
     return Array.from({ length: SLOTS }, (_, i) => i).filter((i) => i !== side.reserved && !taken.includes(i));
   }
+  var armed = (side) => !!side.weapon && !def(side.weapon).forever;
+  var auraKw = (b2, c, kw) => armed(b2.sides[c.owner]) && !!def(c).tribe && b2.sides[c.owner].passives.some((id) => PASSIVES[id].armedKw?.kw === kw && PASSIVES[id].armedKw.tribe === def(c).tribe);
+  var spellProof = (b2, s) => b2.sides[s].passives.some((id) => PASSIVES[id].spellProof);
   function hasKw(b2, c, kw) {
-    return !!(def(c).kw?.includes(kw) || c.kw.includes(kw) || c.tempKw.includes(kw) || c.equip && def(c.equip).kw?.includes(kw));
+    return !!(auraKw(b2, c, kw) || def(c).kw?.includes(kw) || c.kw.includes(kw) || c.tempKw.includes(kw) || c.equip && def(c.equip).kw?.includes(kw));
   }
   var combatDamage = (c, n) => def(c).frail ? n * 2 : n;
   function getAtk(b2, c) {
@@ -2343,11 +2406,11 @@
     return Math.max(0, cost);
   }
   var LIMITE = { captura2: 2, captura4: 4 };
-  function validTargets(b2, s, spec) {
+  function validTargets(b2, s, spec, d) {
     const mine = b2.sides[s].board.map((c) => c.uid), foes = b2.sides[other(s)].board.map((c) => c.uid);
     if (LIMITE[spec]) return b2.sides[other(s)].board.filter((c) => c.hp > 0 && c.hp <= LIMITE[spec]).map((c) => c.uid);
     if (spec === "envenenada") return b2.sides[other(s)].board.filter((c) => c.poison > 0).map((c) => c.uid);
-    if (spec === "inimigo") return [...foes, "hero:" + other(s)];
+    if (spec === "inimigo") return ["magia", "campo"].includes(d?.type) && spellProof(b2, other(s)) ? foes : [...foes, "hero:" + other(s)];
     return spec === "aliada" ? mine : spec === "inimiga" ? foes : [...mine, ...foes];
   }
   function whyNotPlay(b2, s, uid) {
@@ -2356,12 +2419,13 @@
     if (b2.escolha) return "Escolha uma carta primeiro.";
     if (!card) return "A carta não está na mão.";
     const d = def(card);
+    if (d.type === "arma" && side.weapon && def(side.weapon).forever) return "Javali não segura arma.";
     if (getCost(b2, s, card) > side.mana) return "Mana insuficiente.";
     if (d.type === "criatura") {
       if (d.tribute && side.board.length < d.tribute) return `Precisa de ${d.tribute} criatura${d.tribute > 1 ? "s" : ""} sua${d.tribute > 1 ? "s" : ""} para o tributo.`;
       if (!d.tribute && side.board.length >= SLOTS) return "Sua mesa está cheia.";
     } else {
-      for (const spec of d.target || []) if (!validTargets(b2, s, spec).length) return LIMITE[spec] ? `Precisa de uma criatura inimiga com até ${LIMITE[spec]} de vida.` : spec === "envenenada" ? "Precisa de uma criatura inimiga com Veneno." : spec === "aliada" ? "Precisa de uma criatura sua em campo." : "Precisa de uma criatura inimiga em campo.";
+      for (const spec of d.target || []) if (!validTargets(b2, s, spec, d).length) return LIMITE[spec] ? `Precisa de uma criatura inimiga com até ${LIMITE[spec]} de vida.` : spec === "envenenada" ? "Precisa de uma criatura inimiga com Veneno." : spec === "aliada" ? "Precisa de uma criatura sua em campo." : "Precisa de uma criatura inimiga em campo.";
       if (d.needsSpace && side.board.length >= SLOTS) return "Sua mesa está cheia.";
       if (d.needsSmoke && !side.smoke) return "Você não tem Fumaça.";
       if (d.needsFoeCreature && !b2.sides[other(s)].board.length) return "Precisa de uma criatura inimiga em campo.";
@@ -2396,84 +2460,309 @@
     return pw.whyNot?.(ctx(b2, "player")) || "";
   }
 
-  // src/engine/battle/deaths.js
-  function firstHurt(b2) {
-    for (const s of ["player", "enemy"]) for (const c of [...b2.sides[s].board]) if (c.hurt && !c.hurtDone && !b2.winner) {
-      c.hurtDone = true;
-      def(c).onHurt?.(ctx(b2, s, { self: c.uid }));
+  // src/engine/battle/turns.js
+  function startTurn(b2, s) {
+    const side = b2.sides[s];
+    b2.active = s;
+    b2.cut = false;
+    side.immune = false;
+    side.turns++;
+    side.maxMana = Math.min(MAX_MANA, side.maxMana + 1);
+    side.mana = side.maxMana + (side.turns === 1 ? side.passives.reduce((n, id) => n + (PASSIVES[id].firstTurnMana || 0), 0) : 0) + side.passives.filter((id) => side.turns <= (PASSIVES[id].earlyMana || 0)).length;
+    side.mana = Math.max(0, side.mana - side.manaDebt);
+    side.manaDebt = 0;
+    for (const x of ["player", "enemy"]) {
+      b2.sides[x].lastHurt = !!b2.sides[x].turn.hurt;
+      b2.sides[x].turn = {};
     }
+    side.cardsPlayed = side.creaturesPlayed = side.spellsPlayed = 0;
+    b2.sides.player.diedThisTurn = b2.sides.enemy.diedThisTurn = false;
+    b2.sides.player.guardUsed = b2.sides.enemy.guardUsed = false;
+    for (const c of side.board) {
+      c.attacked = false;
+      c.sick = false;
+      c.attacks = c.stone ? 0 : 1;
+    }
+    for (const x of ["player", "enemy"]) for (const c of b2.sides[x].board) c.used = false;
+    weaponTurnStart(side);
+    if (side.power?.cooldown > 0) side.power.cooldown--;
+    emit(b2, "turn", { side: s }, s === "player" ? `Seu turno ${side.turns}` : `Turno de ${side.name}`);
+    if (side.charge) {
+      const n = side.charge;
+      side.charge = 0;
+      side.noFace = true;
+      improveWeapon(b2, s, { temp: n });
+    }
+    const campo2 = side.field;
+    for (const id of side.passives) PASSIVES[id].onTurnStart?.(ctx(b2, s));
+    side.agenda = side.agenda.filter((x) => {
+      x.turns = Math.max(0, x.turns - 1);
+      return x.turns || !summon(b2, s, x.id);
+    });
+    if (side.field && side.field === campo2) {
+      def(side.field).onStart?.(ctx(b2, s, { field: true }));
+      if (side.field.turns !== null && --side.field.turns <= 0) clearField(b2, s);
+      resolveDeaths(b2);
+    }
+    for (const c of [...b2.sides[other(s)].board, ...side.board]) if (c.equip?.by === s) def(c.equip).onTick?.(ctx(b2, s, { self: c.uid }));
+    for (const c of [...side.board]) if (c.hp > 0 && !b2.winner) def(c).onTurnStart?.(ctx(b2, s, { self: c.uid }));
+    resolveDeaths(b2);
+    if (!b2.winner) draw(b2, s);
   }
-  function resolveDeaths(b2) {
-    while (!b2.winner) {
-      firstHurt(b2);
-      if (b2.winner) break;
-      const dead = [b2.active, other(b2.active)].flatMap((s) => b2.sides[s].board.filter((c) => c.hp <= 0 || c.doomed));
-      if (!dead.length) break;
-      emit(b2, "death", { uids: dead.map((c) => c.uid) }, dead.map((c) => def(c).name).join(", ") + (dead.length > 1 ? " morreram." : " morreu."));
-      for (const s of ["player", "enemy"]) b2.sides[s].board = b2.sides[s].board.filter((c) => !dead.includes(c));
-      syncHorda(b2);
-      const equips = new Map(dead.map((c) => [c, c.equip]));
-      for (const c of dead) {
-        removeEquip(b2, c);
-        if (!isToken(c)) {
-          const dono2 = b2.sides[c.home || c.owner];
-          dono2.discard.push({ uid: c.uid, id: c.id });
-          dono2.lastDead = c.uid;
+  function endTurn(b2) {
+    if (b2.phase !== "main" || b2.winner) return;
+    const s = b2.active, side = b2.sides[s];
+    if (b2.escolha) {
+      side.deck.push(...b2.escolha.cartas);
+      b2.escolha = null;
+    }
+    side.spellDiscount = 0;
+    side.copyNext = false;
+    if (side.turn.desconto) side.discount = 0;
+    for (const x of ["player", "enemy"]) for (const c of b2.sides[x].board) {
+      c.tempAtk = 0;
+      c.tempKw = [];
+      c.noHero = false;
+      if (x === s && c.stone && !--c.stone) c.sono = "";
+    }
+    if (side.heroStone) side.heroStone--;
+    weaponTurnEnd(side);
+    for (const id of side.passives) PASSIVES[id].onTurnEnd?.(ctx(b2, s));
+    for (const c of [...side.board]) if (c.home) sendBack(b2, c.uid);
+    for (const c of [...side.board]) if (c.hp > 0) def(c).onTurnEnd?.(ctx(b2, s, { self: c.uid }));
+    if (side.field) def(side.field).onEnd?.(ctx(b2, s, { field: true }));
+    if (b2.sides[other(s)].field) def(b2.sides[other(s)].field).onFoeEnd?.(ctx(b2, other(s), { field: true }));
+    for (const id of b2.sides[other(s)].passives) PASSIVES[id].onFoeTurnEnd?.(ctx(b2, other(s)));
+    tickPoison(b2, other(s));
+    resolveDeaths(b2);
+    if (!b2.winner) for (const x of ["player", "enemy"]) for (const uid of b2.sides[x].returning.splice(0)) ctx(b2, x, { self: uid }).recall();
+    if (!b2.winner) startTurn(b2, other(s));
+  }
+
+  // src/engine/battle/actions.js
+  var COPY_MAX_COST = 3;
+  function playCard(b2, s, uid, { tributes = [], targets = [], slot } = {}) {
+    const why = whyNotPlay(b2, s, uid);
+    if (why) throw new Error(why);
+    const side = b2.sides[s], card = side.hand.find((c) => c.uid === uid), d = def(card);
+    const isCreature = d.type === "criatura";
+    let menos = 0;
+    if (new Set(tributes).size !== (d.tribute || 0) || tributes.some((t) => !side.board.some((c) => c.uid === t))) throw new Error("Tributo inválido.");
+    (d.target || []).forEach((spec, i) => {
+      const valid = validTargets(b2, s, spec, d);
+      if (isCreature && !valid.length) return;
+      if (!valid.includes(targets[i])) throw new Error("Alvo inválido.");
+    });
+    if (isCreature) {
+      const open = openSlots(b2, s, tributes);
+      slot ??= s === "player" && tributes.length ? find(b2, tributes[0]).slot : autoSlot(b2, s, open);
+      if (!open.includes(slot)) throw new Error("Essa coluna está ocupada.");
+    }
+    side.mana -= getCost(b2, s, card);
+    const cupons = side.passives.filter((id) => couponFor(side, id, d));
+    for (const id of cupons) side.once[id] = true;
+    side.hand = side.hand.filter((c) => c !== card);
+    side.cardsPlayed++;
+    if (card.id === "script") side.scripts++;
+    if (isCreature) {
+      if (side.discount) side.turn.descontou = true;
+      side.discount = 0;
+    } else if (d.type !== "arma") {
+      side.spellDiscount = 0;
+      menos = side.hex;
+      side.hex = 0;
+      side.spellsPlayed++;
+      countForPower(b2, s, "magia");
+    }
+    emit(b2, "play", { side: s, id: card.id, targets }, `${side.name}: ${d.name}.`);
+    if (d.type === "magia" || d.type === "campo") side.lastSpell = card.id;
+    for (const id of cupons) ativa(b2, s, id);
+    if (side.spellNull && (d.type === "magia" || d.type === "campo")) {
+      side.spellNull--;
+      side.discard.push(card);
+      emit(b2, "banner", { text2: "Magia anulada!", side: other(s) }, `${d.name} foi anulada.`);
+      return afterCard(b2, s);
+    }
+    if (isCreature) {
+      if (d.tribute) {
+        side.reserved = slot;
+        for (const t of tributes) find(b2, t).doomed = find(b2, t).sacrificed = true;
+        resolveDeaths(b2);
+        side.reserved = null;
+        for (const x of [...side.board]) def(x).onTribute?.(ctx(b2, s, { self: x.uid }));
+        if (b2.winner) return;
+      }
+      const c = newCreature(card, s);
+      if (card.cap) c.cap = true;
+      if (side.nextBuff) {
+        c.atk += side.nextBuff.atk;
+        c.hp += side.nextBuff.hp;
+        c.maxHp += side.nextBuff.hp;
+        side.nextBuff = null;
+      }
+      if (d.tribe && side.nextOf[d.tribe]) {
+        c.atk += side.nextOf[d.tribe];
+        side.nextOf[d.tribe] = 0;
+      }
+      for (const id of side.passives) PASSIVES[id].onPlayCreature?.(ctx(b2, s), c);
+      for (const id of b2.sides[other(s)].passives) if (PASSIVES[id].mutes?.(b2.sides[other(s)], side)) c.mute = true;
+      side.creaturesPlayed++;
+      enter(b2, s, c, slot);
+      emit(b2, "summon", { uid });
+      joined(b2, s, c);
+      if (card.gift) attach(b2, s, c, card.gift);
+      if (c.mute) emit(b2, "mute", { target: uid }, `${d.name} entrou calada.`);
+      def(c).onEnter?.(ctx(b2, s, { self: uid, targets }));
+      for (const id of b2.sides[other(s)].passives) PASSIVES[id].onFoeCreature?.(ctx(b2, other(s)), c, side.creaturesPlayed === 1);
+      if (find(b2, uid)) for (const id of side.passives) PASSIVES[id].onCreatureIn?.(ctx(b2, s), c);
+      trap(b2, s, c);
+    } else if (d.type === "equipamento") {
+      attach(b2, s, find(b2, targets[0]), card);
+    } else if (d.type === "arma") {
+      equipWeapon(b2, s, card.id, uid);
+    } else if (d.type === "campo") {
+      clearField(b2, s);
+      side.field = { uid, id: card.id, turns: d.turns ?? null };
+      emit(b2, "field", { side: s });
+    } else {
+      const byPower = side.copyNext && d.cost <= COPY_MAX_COST;
+      const echo = !byPower && !side.once.echo && side.passives.some((id) => d.cost <= (PASSIVES[id].echo ?? -1));
+      const twice = byPower || echo;
+      d.play(ctx(b2, s, { targets, spell: true, menos, card: uid }));
+      if (twice) {
+        if (echo) {
+          side.once.echo = true;
+          ativa(b2, s, side.passives.find((id) => PASSIVES[id].echo));
+        } else side.copyNext = false;
+        resolveDeaths(b2);
+        if (!b2.winner) {
+          emit(b2, "copy", { side: s, id: card.id, targets }, `${d.name} fez efeito de novo.`);
+          d.play(ctx(b2, s, { targets, spell: true, menos, card: uid }));
         }
       }
-      for (const c of dead) {
-        const s = c.home || c.owner, side = b2.sides[s], eq = equips.get(c), grupo = def(c).tribe;
-        side.fallenIds.push(c.id);
-        side.turn.mortes = (side.turn.mortes || 0) + 1;
-        if (grupo) {
-          side.fallen[grupo] = (side.fallen[grupo] || 0) + 1;
-          side.graves.push(c.id);
-        }
-        if (!side.diedThisTurn) {
-          side.diedThisTurn = true;
-          for (const id of side.passives) PASSIVES[id].onFirstDeath?.(ctx(b2, s));
-        }
-        for (const id of side.passives) PASSIVES[id].onDeath?.(ctx(b2, s, { self: c.uid }), c);
-        if (c.sacrificed && def(c).offer) {
-          const g2 = ctx(b2, s, { self: c.uid });
-          def(c).offer.use(g2);
-          g2.draw(1);
-        }
-        def(c).onDeath?.(ctx(b2, s, { self: c.uid, near: c.slot }));
-        if (eq) def(eq).onDeath?.(ctx(b2, s, { self: c.uid, near: c.slot, equip: eq }));
-        for (const ally of [...side.board]) if (!dead.includes(ally)) def(ally).onAllyDeath?.(ctx(b2, s, { self: ally.uid, near: c.slot }), c);
-        const rival = b2.sides[other(s)];
-        for (const x of [...rival.board]) if (!dead.includes(x)) def(x).onFoeDeath?.(ctx(b2, other(s), { self: x.uid }), c);
-        if (side.field) def(side.field).onAllyDeath?.(ctx(b2, s));
-        for (const x of ["player", "enemy"]) for (const id of b2.sides[x].passives) PASSIVES[id].onAnyDeath?.(ctx(b2, x), c);
-      }
+      side.discard.push(card);
     }
-    checkEnd(b2);
+    resolveDeaths(b2);
+    if (!isCreature) afterSpell(b2, s, uid, d);
+    afterCard(b2, s);
   }
-  function checkEnd(b2) {
-    if (b2.winner) return;
-    const p2 = b2.sides.player, life = p2.passives.map((id) => PASSIVES[id].secondLife).find(Boolean);
-    if (p2.hp <= 0 && life && !p2.once.secondLife) {
-      p2.once.secondLife = true;
-      p2.hp = life;
-      emit(b2, "banner", { text2: "Segunda chance!", side: "player" }, `Você: voltou com ${life} de vida.`);
-      ativa(b2, "player", p2.passives.find((id) => PASSIVES[id].secondLife));
-    }
-    const kit = p2.passives.map((id) => PASSIVES[id].rescue).find(Boolean);
-    if (kit && p2.hp > 0 && p2.hp <= kit.ate && !p2.once.kit) {
-      p2.once.kit = true;
-      heal(b2, "player", kit.cura);
-      ativa(b2, "player", p2.passives.find((id) => PASSIVES[id].rescue));
-    }
-    if (b2.sides.player.hp <= 0) finish(b2, "enemy", "vida");
-    else if (b2.sides.enemy.hp <= 0) finish(b2, "player", "vida");
+  function afterCard(b2, s) {
+    const foe = b2.sides[other(s)], n = b2.sides[s].cardsPlayed, limite = cardLimit(b2, s);
+    for (const c of [...foe.board]) if (!b2.winner && c.hp > 0 && foe.board.includes(c)) def(c).onFoeCard?.(ctx(b2, other(s), { self: c.uid }), n);
+    resolveDeaths(b2);
+    if (b2.cut) return cutTurn(b2);
+    if (b2.winner || !limite || n < limite || b2.active !== s) return;
+    emit(b2, "skip", {}, `${foe.name} pulou o resto do turno.`);
+    endTurn(b2);
   }
-  function finish(b2, winner, reason) {
+  function cutTurn(b2) {
+    if (b2.cut && !b2.winner && b2.active === "player") endTurn(b2);
+  }
+  function afterSpell(b2, s, uid, spell) {
+    const side = b2.sides[s];
+    for (const c of [...side.board]) if (!b2.winner && side.board.includes(c)) def(c).onSpell?.(ctx(b2, s, { self: c.uid }), spell);
+    if (!b2.winner && side.field && side.field.uid !== uid) def(side.field).onSpell?.(ctx(b2, s, { field: true }), spell);
+    resolveDeaths(b2);
     if (b2.winner) return;
-    b2.winner = winner;
-    b2.endReason = reason;
-    b2.phase = "over";
-    emit(b2, "end", { winner });
+    for (const id of side.passives) PASSIVES[id].onSpell?.(ctx(b2, s), spell);
+    resolveDeaths(b2);
+  }
+  function attack(b2, uid, target) {
+    const c = find(b2, uid);
+    if (!c || !canAttack(b2, c)) throw new Error("Esta criatura não pode atacar agora.");
+    if (!attackTargets(b2, c).includes(target)) throw new Error("Alvo inválido.");
+    c.attacks--;
+    const side = b2.sides[c.owner], resort = side.field && def(side.field).resort && !c.home;
+    if (resort) side.reserved = c.slot;
+    strike(b2, c, target);
+    if (!resort || b2.cut) {
+      side.reserved = null;
+      return cutTurn(b2);
+    }
+    if (find(b2, uid)) {
+      c.doomed = true;
+      resolveDeaths(b2);
+    }
+    side.reserved = null;
+    const i = side.discard.findIndex((x) => x.uid === uid);
+    if (b2.winner || i < 0 && !isToken(c)) return;
+    const volta2 = newCreature(i < 0 ? { uid, id: c.id } : side.discard.splice(i, 1)[0], c.owner), foe = other(c.owner);
+    volta2.token = c.token;
+    volta2.attacks = 0;
+    enter(b2, c.owner, volta2, c.slot);
+    emit(b2, "summon", { uid });
+    joined(b2, c.owner, volta2);
+    strike(b2, volta2, pick(b2, ["hero:" + foe, ...b2.sides[foe].board.map((x) => x.uid)]));
+    if (!b2.winner && find(b2, uid)) {
+      volta2.doomed = true;
+      resolveDeaths(b2);
+    }
+    cutTurn(b2);
+  }
+  function strike(b2, c, target) {
+    const uid = c.uid, a = getAtk(b2, c), foe = other(c.owner);
+    emit(b2, "attack", { uid, target }, `${def(c).name} atacou ${typeof target === "string" ? foe === "player" ? "você" : b2.sides[foe].name : def(find(b2, target)).name}.`);
+    const feriu = (n) => {
+      heroHit(b2, c.owner, n);
+      if (n > 0) def(c).onHeroHit?.(ctx(b2, c.owner, { self: uid }));
+    };
+    if (typeof target === "string") feriu(damageHero(b2, foe, a - guard(b2, foe)));
+    else {
+      const t = find(b2, target), back = soak(b2, c, combatDamage(c, getAtk(b2, t))), dado = soak(b2, t, combatDamage(t, a)), excess = Math.floor((dado - t.hp) / combatDamage(t, 1));
+      t.hp -= dado;
+      c.hp -= back;
+      if (dado > 0) t.hurt = true;
+      if (back > 0) c.hurt = true;
+      const hits = dado ? [{ target, n: dado }] : [];
+      if (back) hits.push({ target: uid, n: back });
+      if (hits.length) emit(b2, "damage", { hits });
+      revenge(b2, c, t);
+      revenge(b2, t, c);
+      if (t.hp <= 0) def(c).onKill?.(ctx(b2, c.owner, { self: uid }));
+      if (c.hp <= 0) def(t).onKill?.(ctx(b2, t.owner, { self: target }));
+      if (excess > 0 && hasKw(b2, c, "Atropelar")) feriu(damageHero(b2, foe, excess));
+    }
+    if (typeof target === "number" && c.hp > 0 && find(b2, target)?.hp <= 0) def(c).onKill?.(ctx(b2, c.owner, { self: uid }));
+    if (c.hp > 0) def(c).onAttack?.(ctx(b2, c.owner, { self: uid }));
+    c.attacked = true;
+    if (c.equip) def(c.equip).onWearerAttack?.(ctx(b2, c.equip.by, { self: uid }));
+    if (typeof target === "number") {
+      const t = find(b2, target);
+      if (t) def(t).onAttacked?.(ctx(b2, t.owner, { self: target }), uid);
+    }
+    foeAttacked(b2, c.owner, uid, target);
+    resolveDeaths(b2);
+  }
+  function usePower(b2) {
+    const why = whyNotPower(b2);
+    if (why) throw new Error(why);
+    const pw = poderDe(b2.cls, b2.poder);
+    b2.sides.player.power.cooldown = pw.cooldown;
+    emit(b2, "power", { side: "player" }, `Você: ${pw.name}.`);
+    pw.use(ctx(b2, "player"));
+    resolveDeaths(b2);
+    cutTurn(b2);
+  }
+  function choose(b2, uid = null) {
+    const e2 = b2.escolha, side = b2.sides[b2.active];
+    if (!e2) throw new Error("Não há nada para escolher.");
+    const card = uid === null ? null : e2.cartas.find((c) => c.uid === uid);
+    if (uid !== null && (!card || def(card).type !== "criatura")) throw new Error("Escolha uma criatura.");
+    b2.escolha = null;
+    side.deck.push(...e2.cartas.filter((c) => c !== card));
+    if (card) {
+      side.hand.push(card);
+      emit(b2, "draw", { side: b2.active, uid: card.uid }, `${def(card).name} foi contratado.`);
+    }
+  }
+  function act(b2, a) {
+    if (a.t === "play") playCard(b2, b2.active, a.uid, a);
+    else if (a.t === "attack") attack(b2, a.uid, a.target);
+    else if (a.t === "power") usePower(b2);
+    else if (a.t === "heroAttack") heroAttack(b2, a.target);
+    else if (a.t === "offer") offer(b2, a.uid);
+    else if (a.t === "choose") choose(b2, a.uid);
+    else endTurn(b2);
   }
 
   // src/engine/battle/weapons.js
@@ -2519,7 +2808,7 @@
   }
   var wear = (b2, s) => {
     const side = b2.sides[s];
-    if (!(side.field && def(side.field).keepsWeapon) && --side.weapon.dur <= 0) breakWeapon(b2, s);
+    if (!def(side.weapon).forever && !(side.field && def(side.field).keepsWeapon) && --side.weapon.dur <= 0) breakWeapon(b2, s);
   };
   function throwPower(b2, s, { quebra = false, kunai: kunai4 = false } = {}) {
     const side = b2.sides[s], bonus = side.passives.reduce((n2, p2) => n2 + (PASSIVES[p2].throwBonus || 0), 0);
@@ -2535,6 +2824,21 @@
     side.weapon = { uid, id, atk: d.atk, dur: d.dur, kw: [], attacks: side.heroAttacks };
     for (const p2 of side.passives) PASSIVES[p2].onEquip?.(side.weapon, d, ctx(b2, s));
     emit(b2, "weapon", { side: s, equipou: id }, `${side.name}: arma equipada, ${d.name} ${side.weapon.atk}/${side.weapon.dur}.`);
+  }
+  function stealWeapon(b2, s) {
+    const dono2 = b2.sides[other(s)], w = dono2.weapon;
+    if (!w) return null;
+    dono2.weapon = null;
+    dono2.weaponTemp = 0;
+    emit(b2, "steal", { what: "arma", id: w.id }, `${b2.sides[s].name} roubou ${def(w).name}.`);
+    return w;
+  }
+  function growTusks(b2, s) {
+    const side = b2.sides[s];
+    dropWeapon(b2, s);
+    side.weapon = { uid: b2.nextUid++, id: "presas", atk: def({ id: "presas" }).atk, dur: 1, kw: [], attacks: 1 };
+    side.heroAttacks = 1;
+    side.weaponTemp = 0;
   }
   function improveWeapon(b2, s, { atk = 0, dur = 0, kw = null, temp = 0 }) {
     const side = b2.sides[s];
@@ -2587,6 +2891,7 @@
     }
     if (side.weapon === w) wear(b2, s);
     resolveDeaths(b2);
+    cutTurn(b2);
   }
   function offer(b2, uid) {
     const c = find(b2, uid);
@@ -2594,6 +2899,7 @@
     b2.sides[c.owner].offered = true;
     c.doomed = c.sacrificed = true;
     resolveDeaths(b2);
+    cutTurn(b2);
   }
   function gainSmoke(b2, s, n) {
     const side = b2.sides[s], real = Math.min(n, MAX_SMOKE - side.smoke);
@@ -2654,6 +2960,102 @@
       emit(b2, "weapon", { side: s }, `${def(w).name} trocou: ${w.atk}/${w.dur}.`);
     }
   });
+
+  // src/engine/battle/deaths.js
+  function firstHurt(b2) {
+    for (const s of ["player", "enemy"]) for (const c of [...b2.sides[s].board]) if (c.hurt && !c.hurtDone && !b2.winner) {
+      c.hurtDone = true;
+      def(c).onHurt?.(ctx(b2, s, { self: c.uid }));
+    }
+  }
+  function resolveDeaths(b2) {
+    while (!b2.winner) {
+      firstHurt(b2);
+      if (b2.winner) break;
+      const dead = [b2.active, other(b2.active)].flatMap((s) => b2.sides[s].board.filter((c) => c.hp <= 0 || c.doomed));
+      if (!dead.length) break;
+      emit(b2, "death", { uids: dead.map((c) => c.uid) }, dead.map((c) => def(c).name).join(", ") + (dead.length > 1 ? " morreram." : " morreu."));
+      for (const s of ["player", "enemy"]) b2.sides[s].board = b2.sides[s].board.filter((c) => !dead.includes(c));
+      syncHorda(b2);
+      const equips = new Map(dead.map((c) => [c, c.equip]));
+      for (const c of dead) {
+        removeEquip(b2, c);
+        if (!isToken(c)) {
+          const dono2 = b2.sides[c.home || c.owner];
+          dono2.discard.push({ uid: c.uid, id: c.id });
+          dono2.lastDead = c.uid;
+        }
+      }
+      for (const c of dead) {
+        const s = c.home || c.owner, side = b2.sides[s], eq = equips.get(c), grupo = def(c).tribe;
+        side.fallenIds.push(c.id);
+        side.turn.mortes = (side.turn.mortes || 0) + 1;
+        if (grupo) {
+          side.fallen[grupo] = (side.fallen[grupo] || 0) + 1;
+          side.graves.push(c.id);
+        }
+        if (!side.diedThisTurn) {
+          side.diedThisTurn = true;
+          for (const id of side.passives) PASSIVES[id].onFirstDeath?.(ctx(b2, s));
+        }
+        for (const id of side.passives) PASSIVES[id].onDeath?.(ctx(b2, s, { self: c.uid }), c);
+        if (c.sacrificed && def(c).offer) {
+          const g2 = ctx(b2, s, { self: c.uid });
+          def(c).offer.use(g2);
+          g2.draw(1);
+        }
+        def(c).onDeath?.(ctx(b2, s, { self: c.uid, near: c.slot }));
+        if (eq) def(eq).onDeath?.(ctx(b2, s, { self: c.uid, near: c.slot, equip: eq }));
+        for (const ally of [...side.board]) if (!dead.includes(ally)) def(ally).onAllyDeath?.(ctx(b2, s, { self: ally.uid, near: c.slot }), c);
+        const rival = b2.sides[other(s)];
+        for (const x of [...rival.board]) if (!dead.includes(x)) def(x).onFoeDeath?.(ctx(b2, other(s), { self: x.uid }), c);
+        if (side.field) def(side.field).onAllyDeath?.(ctx(b2, s, { field: true }));
+        for (const x of ["player", "enemy"]) for (const id of b2.sides[x].passives) PASSIVES[id].onAnyDeath?.(ctx(b2, x), c);
+      }
+    }
+    checkEnd(b2);
+  }
+  function checkEnd(b2) {
+    if (b2.winner) return;
+    const p2 = b2.sides.player, life = p2.passives.map((id) => PASSIVES[id].secondLife).find(Boolean);
+    if (p2.hp <= 0 && life && !p2.once.secondLife) {
+      p2.once.secondLife = true;
+      p2.hp = life;
+      emit(b2, "banner", { text2: "Segunda chance!", side: "player" }, `Você: voltou com ${life} de vida.`);
+      ativa(b2, "player", p2.passives.find((id) => PASSIVES[id].secondLife));
+    }
+    const kit = p2.passives.map((id) => PASSIVES[id].rescue).find(Boolean);
+    if (kit && p2.hp > 0 && p2.hp <= kit.ate && !p2.once.kit) {
+      p2.once.kit = true;
+      heal(b2, "player", kit.cura);
+      ativa(b2, "player", p2.passives.find((id) => PASSIVES[id].rescue));
+    }
+    if (b2.sides.player.hp <= 0) finish(b2, "enemy", "vida");
+    else if (b2.sides.enemy.hp <= 0 && rise(b2)) return;
+    else if (b2.sides.enemy.hp <= 0) finish(b2, "player", "vida");
+  }
+  function rise(b2) {
+    const e2 = b2.sides.enemy, vida = e2.passives.map((id) => PASSIVES[id].rise).find(Boolean);
+    if (!vida || e2.once.rise) return false;
+    emit(b2, "fall", {}, `${e2.name} caiu.`);
+    sweepBoards(b2);
+    growTusks(b2, "enemy");
+    e2.once.rise = true;
+    e2.hp = e2.maxHp = vida;
+    e2.heroStone = 0;
+    if (b2.active === "player") b2.cut = true;
+    emit(b2, "rise", {}, `${e2.name} se levantou como um javali, com ${vida} de vida.`);
+    const p2 = b2.sides.player;
+    for (let i = Math.min(2, p2.deck.length); i > 0; i--) draw(b2, "player");
+    return true;
+  }
+  function finish(b2, winner, reason) {
+    if (b2.winner) return;
+    b2.winner = winner;
+    b2.endReason = reason;
+    b2.phase = "over";
+    emit(b2, "end", { winner });
+  }
 
   // src/engine/battle/effects.js
   function countForPower(b2, s, event) {
@@ -2870,6 +3272,8 @@
       side.turn.burned = true;
       if (c.hp > 0) damageMany(b2, [who], fogo);
     }
+    const alvo2 = typeof target === "number" && find(b2, target);
+    if (alvo2 && def(alvo2).thorns) typeof who === "string" ? damageHero(b2, s, def(alvo2).thorns) : damageMany(b2, [who], def(alvo2).thorns);
     for (const id of side.passives) PASSIVES[id].onFoeAttack?.(ctx(b2, other(s)), who, target);
   }
   function petrify(b2, who, sono = "") {
@@ -2906,6 +3310,48 @@
     c.attacks = 1;
     c.stone = 0;
     emit(b2, "cross", { uid, lured: true }, `${def(c).name} mudou de lado.`);
+  }
+  var levaParaMao = (b2, s, c) => {
+    const side = b2.sides[s];
+    if (side.hand.length < HAND_LIMIT) side.hand.push({ uid: c.uid, id: c.id });
+    else if (!isToken(c)) side.discard.push({ uid: c.uid, id: c.id });
+  };
+  function stealCreature(b2, s, uid) {
+    const c = find(b2, uid);
+    if (!c || c.owner === s || c.hp <= 0) return false;
+    removeEquip(b2, c);
+    const dono2 = b2.sides[c.owner];
+    dono2.board = dono2.board.filter((x) => x !== c);
+    syncHorda(b2);
+    levaParaMao(b2, s, c);
+    emit(b2, "steal", { what: "criatura", id: c.id, target: uid }, `${b2.sides[s].name} roubou ${def(c).name}.`);
+    return true;
+  }
+  function stealCard(b2, s) {
+    const dono2 = b2.sides[other(s)], side = b2.sides[s];
+    if (!dono2.hand.length || side.hand.length >= HAND_LIMIT) return false;
+    const c = pick(b2, dono2.hand);
+    dono2.hand = dono2.hand.filter((x) => x !== c);
+    side.hand.push(c);
+    emit(b2, "steal", { what: "carta", id: c.id, uid: c.uid }, `${side.name} roubou ${def(c).name} da mão.`);
+    return true;
+  }
+  function steal(b2, s) {
+    const dono2 = b2.sides[other(s)], vivas = dono2.board.filter((x) => x.hp > 0), op = [];
+    if (dono2.weapon) op.push(() => levaParaMao(b2, s, stealWeapon(b2, s)));
+    if (vivas.length) op.push(() => stealCreature(b2, s, pick(b2, vivas).uid));
+    if (dono2.hand.length && b2.sides[s].hand.length < HAND_LIMIT) op.push(() => stealCard(b2, s));
+    if (op.length) pick(b2, op)();
+  }
+  function sweepBoards(b2) {
+    const todas4 = [...b2.sides.player.board, ...b2.sides.enemy.board];
+    if (todas4.length) emit(b2, "death", { uids: todas4.map((c) => c.uid) });
+    for (const c of todas4) {
+      removeEquip(b2, c);
+      if (!isToken(c)) b2.sides[c.home || c.owner].discard.push({ uid: c.uid, id: c.id });
+    }
+    b2.sides.player.board = [];
+    b2.sides.enemy.board = [];
   }
   function sendBack(b2, uid) {
     const c = find(b2, uid), open = c && openSlots(b2, c.home);
@@ -3059,6 +3505,7 @@
   function ctx(b2, s, extra = {}) {
     const foe = other(s);
     const plus = (n) => extra.spell ? Math.max(0, n + b2.sides[s].board.reduce((t, c) => t + (def(c).spellPower || 0), 0) - (extra.menos || 0)) : n;
+    const barra2 = (t) => (extra.spell || extra.field) && typeof t === "string" && t !== "hero:" + s && spellProof(b2, foe) && (emit(b2, "immune", { side: foe }, `${b2.sides[foe].name}: magias não o afetam.`), true);
     const g2 = {
       self: null,
       targets: [],
@@ -3071,7 +3518,7 @@
       },
       mine: () => [...b2.sides[s].board],
       theirs: () => [...b2.sides[foe].board],
-      damage: (t, n) => typeof t === "string" ? damageHero(b2, t.slice(5), plus(n)) : damageMany(b2, [t], plus(n)),
+      damage: (t, n) => barra2(t) ? 0 : typeof t === "string" ? damageHero(b2, t.slice(5), plus(n)) : damageMany(b2, [t], plus(n)),
       damageMany: (list, n) => damageMany(b2, list, plus(n)),
       destroy: (t) => {
         const c = find(b2, t);
@@ -3183,6 +3630,11 @@
           emit(b2, "draw", { side: s, uid: card.uid }, `${def(card).name} veio do baralho.`);
         }
       },
+      // o mesmo, com a primeira carta do baralho desse tipo
+      fetchType: (type) => {
+        const c = b2.sides[s].deck.find((x) => def(x).type === type);
+        if (c) g2.fetch(c.id, 1);
+      },
       // prende em uma criatura, de graça, o primeiro equipamento do baralho que não seja maldição
       equipFromDeck: (t) => {
         const d = b2.sides[s].deck, i = d.findIndex((c2) => def(c2).type === "equipamento" && def(c2).target[0] === "aliada"), c = find(b2, t);
@@ -3207,7 +3659,7 @@
         const n = throwPower(b2, s, op) + extra2, c = typeof t === "number" ? find(b2, t) : null;
         emit(b2, "arrow", { side: s, target: t, kunai: true });
         g2.damage(t, n);
-        if (sobra && c && c.hp < 0) damageHero(b2, foe, -c.hp);
+        if (sobra && c && c.hp < 0 && !barra2(g2.foeHero)) damageHero(b2, foe, -c.hp);
         const matou = !!c && c.hp <= 0;
         for (const x of [...b2.sides[s].board]) if (x.hp > 0 && !x.doomed) def(x).onThrow?.(ctx(b2, s, { self: x.uid }));
         return matou;
@@ -3282,6 +3734,8 @@
         b2.sides[s].mines++;
       },
       lure: (t) => lure(b2, t),
+      steal: () => steal(b2, s),
+      stealCreature: (t) => stealCreature(b2, s, t),
       sendBack: (t) => sendBack(b2, t),
       inDiscard: () => b2.sides[s].discard.some((c) => c.uid === g2.self),
       bounce: (t) => bounce(b2, t),
@@ -3354,84 +3808,6 @@
       ...extra
     };
     return g2;
-  }
-
-  // src/engine/battle/turns.js
-  function startTurn(b2, s) {
-    const side = b2.sides[s];
-    b2.active = s;
-    side.immune = false;
-    side.turns++;
-    side.maxMana = Math.min(MAX_MANA, side.maxMana + 1);
-    side.mana = side.maxMana + (side.turns === 1 ? side.passives.reduce((n, id) => n + (PASSIVES[id].firstTurnMana || 0), 0) : 0) + side.passives.filter((id) => side.turns <= (PASSIVES[id].earlyMana || 0)).length;
-    side.mana = Math.max(0, side.mana - side.manaDebt);
-    side.manaDebt = 0;
-    for (const x of ["player", "enemy"]) {
-      b2.sides[x].lastHurt = !!b2.sides[x].turn.hurt;
-      b2.sides[x].turn = {};
-    }
-    side.cardsPlayed = side.creaturesPlayed = side.spellsPlayed = 0;
-    b2.sides.player.diedThisTurn = b2.sides.enemy.diedThisTurn = false;
-    b2.sides.player.guardUsed = b2.sides.enemy.guardUsed = false;
-    for (const c of side.board) {
-      c.attacked = false;
-      c.sick = false;
-      c.attacks = c.stone ? 0 : 1;
-    }
-    for (const x of ["player", "enemy"]) for (const c of b2.sides[x].board) c.used = false;
-    weaponTurnStart(side);
-    if (side.power?.cooldown > 0) side.power.cooldown--;
-    emit(b2, "turn", { side: s }, s === "player" ? `Seu turno ${side.turns}` : `Turno de ${side.name}`);
-    if (side.charge) {
-      const n = side.charge;
-      side.charge = 0;
-      side.noFace = true;
-      improveWeapon(b2, s, { temp: n });
-    }
-    const campo2 = side.field;
-    for (const id of side.passives) PASSIVES[id].onTurnStart?.(ctx(b2, s));
-    side.agenda = side.agenda.filter((x) => {
-      x.turns = Math.max(0, x.turns - 1);
-      return x.turns || !summon(b2, s, x.id);
-    });
-    if (side.field && side.field === campo2) {
-      def(side.field).onStart?.(ctx(b2, s));
-      if (side.field.turns !== null && --side.field.turns <= 0) clearField(b2, s);
-      resolveDeaths(b2);
-    }
-    for (const c of [...b2.sides[other(s)].board, ...side.board]) if (c.equip?.by === s) def(c.equip).onTick?.(ctx(b2, s, { self: c.uid }));
-    for (const c of [...side.board]) if (c.hp > 0 && !b2.winner) def(c).onTurnStart?.(ctx(b2, s, { self: c.uid }));
-    resolveDeaths(b2);
-    if (!b2.winner) draw(b2, s);
-  }
-  function endTurn(b2) {
-    if (b2.phase !== "main" || b2.winner) return;
-    const s = b2.active, side = b2.sides[s];
-    if (b2.escolha) {
-      side.deck.push(...b2.escolha.cartas);
-      b2.escolha = null;
-    }
-    side.spellDiscount = 0;
-    side.copyNext = false;
-    if (side.turn.desconto) side.discount = 0;
-    for (const x of ["player", "enemy"]) for (const c of b2.sides[x].board) {
-      c.tempAtk = 0;
-      c.tempKw = [];
-      c.noHero = false;
-      if (x === s && c.stone && !--c.stone) c.sono = "";
-    }
-    if (side.heroStone) side.heroStone--;
-    weaponTurnEnd(side);
-    for (const id of side.passives) PASSIVES[id].onTurnEnd?.(ctx(b2, s));
-    for (const c of [...side.board]) if (c.home) sendBack(b2, c.uid);
-    for (const c of [...side.board]) if (c.hp > 0) def(c).onTurnEnd?.(ctx(b2, s, { self: c.uid }));
-    if (side.field) def(side.field).onEnd?.(ctx(b2, s));
-    if (b2.sides[other(s)].field) def(b2.sides[other(s)].field).onFoeEnd?.(ctx(b2, other(s)));
-    for (const id of b2.sides[other(s)].passives) PASSIVES[id].onFoeTurnEnd?.(ctx(b2, other(s)));
-    tickPoison(b2, other(s));
-    resolveDeaths(b2);
-    if (!b2.winner) for (const x of ["player", "enemy"]) for (const uid of b2.sides[x].returning.splice(0)) ctx(b2, x, { self: uid }).recall();
-    if (!b2.winner) startTurn(b2, other(s));
   }
 
   // src/engine/battle/state.js
@@ -3543,221 +3919,6 @@
       const [card] = deck.splice(i, 1);
       summon(b2, "enemy", card.id, { card });
     }
-  }
-
-  // src/engine/battle/actions.js
-  var COPY_MAX_COST = 3;
-  function playCard(b2, s, uid, { tributes = [], targets = [], slot } = {}) {
-    const why = whyNotPlay(b2, s, uid);
-    if (why) throw new Error(why);
-    const side = b2.sides[s], card = side.hand.find((c) => c.uid === uid), d = def(card);
-    const isCreature = d.type === "criatura";
-    let menos = 0;
-    if (new Set(tributes).size !== (d.tribute || 0) || tributes.some((t) => !side.board.some((c) => c.uid === t))) throw new Error("Tributo inválido.");
-    (d.target || []).forEach((spec, i) => {
-      const valid = validTargets(b2, s, spec);
-      if (isCreature && !valid.length) return;
-      if (!valid.includes(targets[i])) throw new Error("Alvo inválido.");
-    });
-    if (isCreature) {
-      const open = openSlots(b2, s, tributes);
-      slot ??= s === "player" && tributes.length ? find(b2, tributes[0]).slot : autoSlot(b2, s, open);
-      if (!open.includes(slot)) throw new Error("Essa coluna está ocupada.");
-    }
-    side.mana -= getCost(b2, s, card);
-    const cupons = side.passives.filter((id) => couponFor(side, id, d));
-    for (const id of cupons) side.once[id] = true;
-    side.hand = side.hand.filter((c) => c !== card);
-    side.cardsPlayed++;
-    if (card.id === "script") side.scripts++;
-    if (isCreature) {
-      if (side.discount) side.turn.descontou = true;
-      side.discount = 0;
-    } else if (d.type !== "arma") {
-      side.spellDiscount = 0;
-      menos = side.hex;
-      side.hex = 0;
-      side.spellsPlayed++;
-      countForPower(b2, s, "magia");
-    }
-    emit(b2, "play", { side: s, id: card.id, targets }, `${side.name}: ${d.name}.`);
-    if (d.type === "magia" || d.type === "campo") side.lastSpell = card.id;
-    for (const id of cupons) ativa(b2, s, id);
-    if (side.spellNull && (d.type === "magia" || d.type === "campo")) {
-      side.spellNull--;
-      side.discard.push(card);
-      emit(b2, "banner", { text2: "Magia anulada!", side: other(s) }, `${d.name} foi anulada.`);
-      return afterCard(b2, s);
-    }
-    if (isCreature) {
-      if (d.tribute) {
-        side.reserved = slot;
-        for (const t of tributes) find(b2, t).doomed = find(b2, t).sacrificed = true;
-        resolveDeaths(b2);
-        side.reserved = null;
-        for (const x of [...side.board]) def(x).onTribute?.(ctx(b2, s, { self: x.uid }));
-        if (b2.winner) return;
-      }
-      const c = newCreature(card, s);
-      if (card.cap) c.cap = true;
-      if (side.nextBuff) {
-        c.atk += side.nextBuff.atk;
-        c.hp += side.nextBuff.hp;
-        c.maxHp += side.nextBuff.hp;
-        side.nextBuff = null;
-      }
-      if (d.tribe && side.nextOf[d.tribe]) {
-        c.atk += side.nextOf[d.tribe];
-        side.nextOf[d.tribe] = 0;
-      }
-      for (const id of side.passives) PASSIVES[id].onPlayCreature?.(ctx(b2, s), c);
-      for (const id of b2.sides[other(s)].passives) if (PASSIVES[id].mutes?.(b2.sides[other(s)], side)) c.mute = true;
-      side.creaturesPlayed++;
-      enter(b2, s, c, slot);
-      emit(b2, "summon", { uid });
-      joined(b2, s, c);
-      if (card.gift) attach(b2, s, c, card.gift);
-      if (c.mute) emit(b2, "mute", { target: uid }, `${d.name} entrou calada.`);
-      def(c).onEnter?.(ctx(b2, s, { self: uid, targets }));
-      for (const id of b2.sides[other(s)].passives) PASSIVES[id].onFoeCreature?.(ctx(b2, other(s)), c, side.creaturesPlayed === 1);
-      if (find(b2, uid)) for (const id of side.passives) PASSIVES[id].onCreatureIn?.(ctx(b2, s), c);
-      trap(b2, s, c);
-    } else if (d.type === "equipamento") {
-      attach(b2, s, find(b2, targets[0]), card);
-    } else if (d.type === "arma") {
-      equipWeapon(b2, s, card.id, uid);
-    } else if (d.type === "campo") {
-      clearField(b2, s);
-      side.field = { uid, id: card.id, turns: d.turns ?? null };
-      emit(b2, "field", { side: s });
-    } else {
-      const byPower = side.copyNext && d.cost <= COPY_MAX_COST;
-      const echo = !byPower && !side.once.echo && side.passives.some((id) => d.cost <= (PASSIVES[id].echo ?? -1));
-      const twice = byPower || echo;
-      d.play(ctx(b2, s, { targets, spell: true, menos, card: uid }));
-      if (twice) {
-        if (echo) {
-          side.once.echo = true;
-          ativa(b2, s, side.passives.find((id) => PASSIVES[id].echo));
-        } else side.copyNext = false;
-        resolveDeaths(b2);
-        if (!b2.winner) {
-          emit(b2, "copy", { side: s, id: card.id, targets }, `${d.name} fez efeito de novo.`);
-          d.play(ctx(b2, s, { targets, spell: true, menos, card: uid }));
-        }
-      }
-      side.discard.push(card);
-    }
-    resolveDeaths(b2);
-    if (!isCreature) afterSpell(b2, s, uid, d);
-    afterCard(b2, s);
-  }
-  function afterCard(b2, s) {
-    const foe = b2.sides[other(s)], n = b2.sides[s].cardsPlayed, limite = cardLimit(b2, s);
-    for (const c of [...foe.board]) if (!b2.winner && c.hp > 0 && foe.board.includes(c)) def(c).onFoeCard?.(ctx(b2, other(s), { self: c.uid }), n);
-    resolveDeaths(b2);
-    if (b2.winner || !limite || n < limite || b2.active !== s) return;
-    emit(b2, "skip", {}, `${foe.name} pulou o resto do turno.`);
-    endTurn(b2);
-  }
-  function afterSpell(b2, s, uid, spell) {
-    const side = b2.sides[s];
-    for (const c of [...side.board]) if (!b2.winner && side.board.includes(c)) def(c).onSpell?.(ctx(b2, s, { self: c.uid }), spell);
-    if (!b2.winner && side.field && side.field.uid !== uid) def(side.field).onSpell?.(ctx(b2, s), spell);
-    resolveDeaths(b2);
-    if (b2.winner) return;
-    for (const id of side.passives) PASSIVES[id].onSpell?.(ctx(b2, s), spell);
-    resolveDeaths(b2);
-  }
-  function attack(b2, uid, target) {
-    const c = find(b2, uid);
-    if (!c || !canAttack(b2, c)) throw new Error("Esta criatura não pode atacar agora.");
-    if (!attackTargets(b2, c).includes(target)) throw new Error("Alvo inválido.");
-    c.attacks--;
-    const side = b2.sides[c.owner], resort = side.field && def(side.field).resort && !c.home;
-    if (resort) side.reserved = c.slot;
-    strike(b2, c, target);
-    if (!resort) return;
-    if (find(b2, uid)) {
-      c.doomed = true;
-      resolveDeaths(b2);
-    }
-    side.reserved = null;
-    const i = side.discard.findIndex((x) => x.uid === uid);
-    if (b2.winner || i < 0 && !isToken(c)) return;
-    const volta2 = newCreature(i < 0 ? { uid, id: c.id } : side.discard.splice(i, 1)[0], c.owner), foe = other(c.owner);
-    volta2.token = c.token;
-    volta2.attacks = 0;
-    enter(b2, c.owner, volta2, c.slot);
-    emit(b2, "summon", { uid });
-    joined(b2, c.owner, volta2);
-    strike(b2, volta2, pick(b2, ["hero:" + foe, ...b2.sides[foe].board.map((x) => x.uid)]));
-    if (!b2.winner && find(b2, uid)) {
-      volta2.doomed = true;
-      resolveDeaths(b2);
-    }
-  }
-  function strike(b2, c, target) {
-    const uid = c.uid, a = getAtk(b2, c), foe = other(c.owner);
-    emit(b2, "attack", { uid, target }, `${def(c).name} atacou ${typeof target === "string" ? foe === "player" ? "você" : b2.sides[foe].name : def(find(b2, target)).name}.`);
-    const feriu = (n) => {
-      heroHit(b2, c.owner, n);
-      if (n > 0) def(c).onHeroHit?.(ctx(b2, c.owner, { self: uid }));
-    };
-    if (typeof target === "string") feriu(damageHero(b2, foe, a - guard(b2, foe)));
-    else {
-      const t = find(b2, target), back = soak(b2, c, combatDamage(c, getAtk(b2, t))), dado = soak(b2, t, combatDamage(t, a)), excess = Math.floor((dado - t.hp) / combatDamage(t, 1));
-      t.hp -= dado;
-      c.hp -= back;
-      if (dado > 0) t.hurt = true;
-      if (back > 0) c.hurt = true;
-      const hits = dado ? [{ target, n: dado }] : [];
-      if (back) hits.push({ target: uid, n: back });
-      if (hits.length) emit(b2, "damage", { hits });
-      revenge(b2, c, t);
-      revenge(b2, t, c);
-      if (excess > 0 && hasKw(b2, c, "Atropelar")) feriu(damageHero(b2, foe, excess));
-    }
-    if (typeof target === "number" && c.hp > 0 && find(b2, target)?.hp <= 0) def(c).onKill?.(ctx(b2, c.owner, { self: uid }));
-    if (c.hp > 0) def(c).onAttack?.(ctx(b2, c.owner, { self: uid }));
-    c.attacked = true;
-    if (c.equip) def(c.equip).onWearerAttack?.(ctx(b2, c.equip.by, { self: uid }));
-    if (typeof target === "number") {
-      const t = find(b2, target);
-      if (t) def(t).onAttacked?.(ctx(b2, t.owner, { self: target }), uid);
-    }
-    foeAttacked(b2, c.owner, uid, target);
-    resolveDeaths(b2);
-  }
-  function usePower(b2) {
-    const why = whyNotPower(b2);
-    if (why) throw new Error(why);
-    const pw = poderDe(b2.cls, b2.poder);
-    b2.sides.player.power.cooldown = pw.cooldown;
-    emit(b2, "power", { side: "player" }, `Você: ${pw.name}.`);
-    pw.use(ctx(b2, "player"));
-    resolveDeaths(b2);
-  }
-  function choose(b2, uid = null) {
-    const e2 = b2.escolha, side = b2.sides[b2.active];
-    if (!e2) throw new Error("Não há nada para escolher.");
-    const card = uid === null ? null : e2.cartas.find((c) => c.uid === uid);
-    if (uid !== null && (!card || def(card).type !== "criatura")) throw new Error("Escolha uma criatura.");
-    b2.escolha = null;
-    side.deck.push(...e2.cartas.filter((c) => c !== card));
-    if (card) {
-      side.hand.push(card);
-      emit(b2, "draw", { side: b2.active, uid: card.uid }, `${def(card).name} foi contratado.`);
-    }
-  }
-  function act(b2, a) {
-    if (a.t === "play") playCard(b2, b2.active, a.uid, a);
-    else if (a.t === "attack") attack(b2, a.uid, a.target);
-    else if (a.t === "power") usePower(b2);
-    else if (a.t === "heroAttack") heroAttack(b2, a.target);
-    else if (a.t === "offer") offer(b2, a.uid);
-    else if (a.t === "choose") choose(b2, a.uid);
-    else endTurn(b2);
   }
 
   // src/engine/ai/index.js
@@ -3982,18 +4143,21 @@
     if (lethal && typeof lethal.target === "string" && ready.reduce((n, c) => n + getAtk(b2, c), 0) >= foe.hp) return lethal;
     const arma2 = playable.find((c) => def(c).type === "arma" && (!side.weapon || def(c).atk > getWeaponAtk(b2, s)));
     if (arma2) return { t: "play", uid: arma2.uid };
+    const busca = by("buscar_arma");
+    if (busca && !side.weapon && !side.hand.some((c) => def(c).type === "arma") && side.deck.some((c) => def(c).type === "arma")) return { t: "play", uid: busca.uid };
     const removal = removalAction(b2, s, playable);
     if (removal) return removal;
     const feitico = feiticoAction(b2, s, playable);
     if (feitico) return feitico;
     const vira = flipAction(b2, s, playable);
     if (vira) return vira;
-    const rush = side.passives.some((id) => PASSIVES[id].rushFirst?.(side)) && side.creaturesPlayed === 0 ? creatures : creatures.filter((c) => def(c).kw.includes("Investida"));
+    const rush = side.passives.some((id) => PASSIVES[id].rushFirst?.(side)) && side.creaturesPlayed === 0 ? creatures : creatures.filter((c) => def(c).kw.includes("Investida") || armed(side) && side.passives.some((id) => PASSIVES[id].armedKw?.tribe && PASSIVES[id].armedKw.tribe === def(c).tribe));
     const rushed = creatureAction(b2, s, rush);
     if (rushed) return rushed;
     if (by("grito") && ready.length) return { t: "play", uid: by("grito").uid };
     const holder = side.board.filter((c) => !c.home).filter((c) => !c.equip || (def(c.equip).atk || 0) < 0).sort((x, y) => (getAtk(b2, y) > 0) - (getAtk(b2, x) > 0) || y.hp - x.hp)[0];
-    if (by("equipar") && holder) return { t: "play", uid: by("equipar").uid, targets: [holder.uid] };
+    const veste = by("equipar") || playable.find((c) => def(c).type === "equipamento" && !def(c).ai && def(c).target[0] === "aliada");
+    if (veste && holder) return { t: "play", uid: veste.uid, targets: [holder.uid] };
     const hit = heroStrike(b2, s) || bestAttack(b2, s);
     if (hit) return hit;
     const creature = creatureAction(b2, s, creatures);
@@ -4005,7 +4169,7 @@
     const solta4 = by("sempre");
     if (solta4 && (!creature || side.board.length >= 2 || side.mana >= custo(creature) + custo(solta4))) return { t: "play", uid: solta4.uid };
     if (creature) return creature;
-    const sobra = playable.find((c) => ["magia", "campo"].includes(def(c).type) && !def(c).ai && !USOS[c.id] && !def(c).target && !(def(c).type === "campo" && side.field));
+    const sobra = playable.find((c) => ["magia", "campo"].includes(def(c).type) && (!def(c).ai || c === busca) && !USOS[c.id] && !def(c).target && !(def(c).type === "campo" && side.field));
     return sobra ? { t: "play", uid: sobra.uid } : { t: "end" };
   }
 
@@ -4018,7 +4182,7 @@
     const left = (d.tribute || 0) - sel2.tributes.length;
     if (left > 0) return { kind: "tribute", valid: p2.board.map((c) => c.uid).filter((u) => !sel2.tributes.includes(u)), hint: `Escolha ${left} criatura${left > 1 ? "s" : ""} sua${left > 1 ? "s" : ""} para sacrificar.` };
     const spec = (d.target || [])[sel2.targets.length];
-    const valid = spec ? validTargets(b2, "player", spec) : [];
+    const valid = spec ? validTargets(b2, "player", spec, d) : [];
     if (spec && (valid.length || d.type !== "criatura")) return { kind: "target", valid, hint: LIMITE[spec] ? `Escolha quem capturar: até ${LIMITE[spec]} de vida.` : spec === "envenenada" ? "Escolha uma criatura com Veneno." : spec === "aliada" ? "Escolha uma criatura sua." : spec === "inimigo" ? "Escolha um inimigo." : spec === "inimiga" ? "Escolha uma criatura inimiga." : "Escolha uma criatura." };
     if (d.type === "criatura" && sel2.slot === void 0) return { kind: "slot", valid: openSlots(b2, "player", sel2.tributes), hint: "Escolha a coluna." };
     return { kind: "confirm", valid: [], hint: "Solte a carta para usar." };
@@ -4049,7 +4213,7 @@
     cobra: { cacador: 97, shinobi: 88, hacker: 88 },
     contrario: { cacador: 95, shinobi: 98, hacker: 98 },
     blabla: { cacador: 99, shinobi: 97, hacker: 99 },
-    provisorio: { cacador: 87, shinobi: 59, hacker: 79 }
+    rodolf: { cacador: 29, shinobi: 22, hacker: 37 }
   };
 
   // src/data/contratos.js
@@ -6973,6 +7137,95 @@
     ].join(""))
   };
 
+  // src/ui/art/characters/rodolf.js
+  var rodolfArte = (() => {
+    const L7 = "none", risco7 = (d, w = 3) => p(d, L7, `stroke-width="${w}"`), luz5 = (d, c = "#fff3c8", w = 4) => p(d, L7, `stroke="${c}" stroke-width="${w}"`), fio6 = (d, c, w = 5) => risco7(d, w + 6) + luz5(d, c, w);
+    const FERRO = "#4a4a66", FERRO2 = "#33334c", OURO = "#d9a53a", OURO2 = "#a8752a", SANGUE = "#8f2436", SANGUE2 = "#651a2c", PRESA = "#f3e6c8";
+    const fundo2 = (body3) => mugshot("#2e2438", "#3a2e46", body3), fogo = (body3) => prop("#3a2030", "#4c2a3a", body3);
+    const espelha = (d) => d + g("translate(120 0) scale(-1 1)", d);
+    const orc = ({ pele: pele2 = "#74845a", escura = "#53633f", focinho = "#a08c68", olho = "#ffb02e", presa = 1, orelha: orelha2 = true, cicatriz = "" } = {}) => [
+      orelha2 ? espelha(p("M32 44 L6 30 L12 56 L30 64Z", pele2) + flat("M28 48 L13 38 L17 53 L28 58Z", escura)) : "",
+      p("M28 50 Q28 22 60 20 Q92 22 92 50 L97 72 Q92 96 60 98 Q28 96 23 72Z", pele2),
+      flat("M90 50 L95 72 Q90 93 64 96 Q86 76 78 25 Q90 32 90 50Z", escura),
+      eyes(espelha(p("M34 48 L56 56 L51 63 Q38 62 34 48Z", INK) + e(46, 57, 3.6, 3.2, olho, 'stroke="none"'))),
+      espelha(p("M29 42 L58 54 L57 45 L35 32Z", escura)),
+      p("M42 68 Q44 58 60 58 Q76 58 78 68 Q79 82 60 83 Q41 82 42 68Z", focinho),
+      e(53, 71, 3.6, 5, INK, 'stroke="none"'),
+      e(67, 71, 3.6, 5, INK, 'stroke="none"'),
+      risco7("M38 89 Q60 95 82 89"),
+      espelha(g(`translate(39 90) scale(${presa}) translate(-39 -90)`, p("M34 91 Q27 76 33 62 Q42 74 46 90Z", PRESA))),
+      cicatriz
+    ].join("");
+    const corpo3 = (c = FERRO, c2 = FERRO2) => p("M6 124 Q10 96 36 88 H84 Q110 96 114 124Z", c) + flat("M112 124 Q108 98 84 90 L78 124Z", c2);
+    const ombreira = (c = FERRO, c2 = FERRO2) => espelha(p("M2 112 Q2 88 26 86 Q40 90 38 108 Q20 118 2 112Z", c) + p("M8 90 L2 72 L20 86Z M22 86 L22 68 L34 88Z", PRESA, 'stroke-width="2.6"')) + flat("M118 110 Q116 92 98 89 Q108 100 104 114Z", c2);
+    const elmo = (c = FERRO, c2 = FERRO2) => p("M26 48 Q24 12 60 10 Q96 12 94 48 L78 40 L64 46 V60 H56 V46 L42 40Z", c) + flat("M92 46 Q92 18 70 12 Q82 26 80 39Z", c2);
+    const crina = (c = "#a8321f", c2 = "#7a2118") => p("M20 52 Q8 20 34 8 Q46 -6 62 2 Q82 -8 92 10 Q114 22 100 54 Q98 74 106 88 Q92 82 88 60 Q88 34 60 32 Q32 34 32 60 Q28 82 14 88 Q22 72 20 52Z", c) + flat("M98 52 Q96 72 102 84 Q92 78 90 58 Q92 34 72 20 Q98 22 98 52Z", c2);
+    const coroa = (q = "") => p("M34 26 L28 -2 L44 12 L60 -10 L76 12 L92 -2 L86 26 Q60 16 34 26Z", OURO) + flat("M84 24 L89 4 L77 15 L62 -4 V17 Q74 18 84 24Z", OURO2) + p("M60 2 L66 10 L60 18 L54 10Z", "#c8283c", 'stroke-width="2.6"') + q;
+    const lamina2 = p("M52 84 L48 22 L60 -4 L72 22 L68 84Z", "#8a8fa8") + flat("M70 23 L66 82 H61 V0Z", "#5c607a") + luz5("M55 26 L57 76", "#c8283c", 3) + p("M26 78 L36 88 H84 L94 78 L90 96 H30Z", OURO2) + r(54, 95, 12, 22, "#4a2030", 3) + p("M60 114 L68 121 L60 128 L52 121Z", "#c8283c");
+    const tridente = risco7("M60 30 V126", 14) + luz5("M60 34 V124", "#6a3a3a", 7) + p("M54 50 Q28 48 28 18 L22 22 L30 -2 L40 20 L35 19 Q36 36 54 38 V10 L48 12 L60 -14 L72 12 L66 10 V38 Q84 36 85 19 L80 20 L90 -2 L98 22 L92 18 Q92 48 66 50Z", OURO) + flat("M66 48 Q88 46 89 20 L93 16 L90 4 L83 17 L88 18 Q88 38 66 41Z", OURO2) + r(52, 48, 16, 9, "#c8283c", 3);
+    const machado = risco7("M30 122 L78 18", 13) + luz5("M31 120 L77 20", "#6a4a3a", 6) + p("M66 20 Q84 -8 114 12 Q118 40 96 56 Q92 40 76 36Z", "#9a9fb8") + flat("M110 14 Q114 38 97 52 Q100 34 92 12Z", "#c8cde0") + p("M64 22 L48 14 L52 32Z", "#9a9fb8");
+    const bandeira = risco7("M22 -4 V124", 12) + luz5("M22 -2 V122", "#6a4a3a", 5) + p("M26 4 H98 L84 24 L98 46 H26Z", SANGUE) + flat("M92 6 L80 24 L92 43 H60 L66 24 L60 6Z", SANGUE2) + p("M40 34 Q34 24 40 12 Q46 20 48 32Z M62 34 Q68 24 62 12 Q56 20 54 32Z", PRESA, 'stroke-width="2.6"');
+    const javali = [
+      p("M-6 124 Q-8 60 30 34 L22 14 L42 22 L46 -2 L60 14 L74 -2 L78 22 L98 14 L90 34 Q128 60 126 124Z", "#7a2118"),
+      flat("M124 124 Q124 66 90 38 Q104 84 94 124Z", "#581812"),
+      espelha(p("M34 40 L12 18 L10 46 L28 60Z", "#54463e") + flat("M28 44 L16 28 L15 44 L26 54Z", "#7a4a44")),
+      p("M26 54 Q28 28 60 26 Q92 28 94 54 L90 84 Q82 108 60 110 Q38 108 30 84Z", "#66564a"),
+      flat("M92 54 L88 84 Q80 105 64 107 Q84 80 78 30 Q92 38 92 54Z", "#463a34"),
+      eyes(espelha(p("M32 52 L55 62 L49 70 Q36 68 32 52Z", INK) + e(45, 63, 4.6, 3.8, "#ff3a2a", 'stroke="none"') + dot(45, 63, 1.6, "#ffe08a"))),
+      espelha(p("M27 46 L58 60 L57 49 L35 34Z", "#463a34")),
+      p("M38 82 Q38 68 60 68 Q82 68 82 82 Q83 100 60 101 Q37 100 38 82Z", "#8a6f5c"),
+      e(51, 85, 4.6, 6.4, INK, 'stroke="none"'),
+      e(69, 85, 4.6, 6.4, INK, 'stroke="none"'),
+      espelha(p("M34 106 Q8 100 4 62 Q20 78 32 82 Q42 90 44 104Z", PRESA) + luz5("M12 76 Q18 92 32 98", "#cdb98c", 3)),
+      risco7("M42 106 Q60 114 78 106", 3.4),
+      g("translate(66 6) rotate(16) scale(.62) translate(-60 -16)", coroa(risco7("M48 22 L56 10 L52 2", 3))),
+      risco7("M70 34 L80 46 L76 54 M44 36 L38 44", 2.6)
+    ].join("");
+    const irmao = (faixa2, extra) => fundo2([corpo3("#5a4a3a", "#40342a"), orc({ pele: "#7f8c62", escura: "#5c6a46", presa: 0.8 }), p("M26 38 Q60 22 94 38 L93 48 Q60 32 27 48Z", faixa2), p("M92 40 L112 34 L106 46 L114 56 L92 48Z", faixa2), extra].join(""));
+    return {
+      heroi_rodolf: () => mugshot("#2a1a2a", "#3a2436", [
+        p("M-8 124 Q-4 78 30 74 H90 Q124 78 128 124Z", SANGUE),
+        flat("M126 124 Q122 82 92 77 L98 124Z", SANGUE2),
+        p("M20 124 Q22 92 42 88 H78 Q98 92 100 124Z", FERRO2),
+        p("M46 92 L60 108 L74 92 L70 124 H50Z", FERRO),
+        espelha(p("M4 106 Q4 78 30 76 Q46 82 42 102 Q22 114 4 106Z", FERRO) + luz5("M10 100 Q12 86 28 83", OURO, 4)),
+        p("M60 98 L68 108 L60 118 L52 108Z", "#c8283c", 'stroke-width="2.8"'),
+        crina(),
+        g("translate(0 4)", orc({ pele: "#66734e", escura: "#465238", focinho: "#8f7a5a", olho: "#ff8a1e", presa: 1.2, cicatriz: risco7("M72 32 L80 50 M84 60 L88 70", 2.8) })),
+        p("M34 90 Q36 116 60 122 Q84 116 86 90 Q74 102 60 102 Q46 102 34 90Z", "#a8321f"),
+        flat("M84 94 Q82 114 62 120 Q74 108 74 98Z", "#7a2118"),
+        espelha(p("M34 96 Q26 80 32 64 Q42 76 47 95Z", PRESA)),
+        coroa()
+      ].join("")),
+      heroi_rodolf_javali: () => mugshot("#3a1218", "#4e1a22", javali),
+      presas: () => prop("#4a1820", "#5e222a", espelha(p("M50 112 Q8 100 10 18 Q26 62 60 74 V104Z", PRESA) + luz5("M18 48 Q26 84 48 98", "#cdb98c", 5)) + p("M40 96 Q60 84 80 96 L76 118 H44Z", "#66564a")),
+      armeiro: () => fundo2([corpo3("#6a4a3a", "#4c342a"), orc({ pele: "#808a68", escura: "#5c6648", presa: 0.8 }), r(26, 30, 68, 9, "#4a342a", 3), espelha(e(42, 26, 11, 9, "#8a7a5a") + e(42, 26, 6, 5, "#ffb35a")), g("translate(100 78) rotate(16)", r(-4, 0, 9, 46, "#6a4a3a", 3) + r(-18, -18, 36, 22, "#8a8fa8", 3)), luz5("M78 68 L86 58 M86 80 L74 74", "#ffb35a", 3)].join("")),
+      guarda_espinhos: () => fundo2([corpo3(), ombreira(), orc({ orelha: false }), elmo(), espelha(p("M30 24 L16 4 L42 14Z M24 42 L6 30 L26 32Z", PRESA)), p("M54 10 L60 -12 L66 10Z", PRESA)].join("")),
+      arqueiro_horda: () => fundo2([corpo3("#4a5a44", "#364232"), orc({ pele: "#6c7c58", escura: "#4c5a3e", presa: 0.8 }), p("M18 66 Q12 12 60 8 Q108 12 102 66 L90 50 Q86 28 60 28 Q34 28 30 50Z", "#3f4d3a"), flat("M100 60 Q104 18 70 11 Q92 26 90 48Z", "#2c382a"), risco7("M100 18 Q128 66 96 116", 11), luz5("M100 18 Q128 66 96 116", "#8a5a3a", 5), luz5("M100 18 L82 68 L96 116", "#f3e6c8", 2.4), risco7("M34 76 L116 64", 7), luz5("M34 76 L112 65", "#c9a06a", 3)].join("")),
+      cavaleiro_javali: () => fundo2([g("translate(60 22) scale(.62) translate(-60 -20)", corpo3() + orc({ orelha: false }) + elmo("#6a4a5a", "#4c3442")), g("translate(60 88) scale(.86) translate(-60 -76)", espelha(p("M36 44 L16 26 L16 50 L30 60Z", "#5a4638")) + p("M26 56 Q28 32 60 30 Q92 32 94 56 L90 84 Q80 106 60 107 Q40 106 30 84Z", "#6f5744") + flat("M92 56 L88 84 Q78 103 64 105 Q84 80 78 34 Q92 42 92 56Z", "#4e3c30") + eyes(espelha(e(43, 60, 5, 4, "#ffb02e") + dot(44, 60, 2))) + espelha(risco7("M32 50 L54 58", 5)) + p("M40 82 Q40 70 60 70 Q80 70 80 82 Q80 98 60 98 Q40 98 40 82Z", "#96785e") + dot(52, 84, 3.6) + dot(68, 84, 3.6) + espelha(p("M36 100 Q14 92 12 66 Q24 80 42 86Z", PRESA)) + p("M30 42 Q60 30 90 42 L88 50 Q60 38 32 50Z", SANGUE))].join("")),
+      irmao1: () => irmao("#a8321f", risco7("M34 104 L86 122", 7)),
+      irmao2: () => irmao("#3f5a8a", g("translate(100 86) rotate(20) scale(.5) translate(-60 -60)", machado)),
+      irmao3: () => irmao("#e8e0cc", luz5("M44 66 V84 M76 66 V80", "#a8d0e8", 3.4) + risco7("M70 28 L84 58", 3) + g("translate(18 88) rotate(-20) scale(.5) translate(-60 -60)", lamina2)),
+      carrasco: () => fundo2([corpo3("#3a3040", "#2a2230"), orc({ orelha: false }), p("M22 74 Q14 16 60 8 Q106 16 98 74 L88 60 L66 58 L60 50 L54 58 L32 60Z", "#241a2e"), flat("M96 70 Q100 24 68 11 Q92 30 88 58Z", "#17101f"), eyes(espelha(e(45, 49, 5, 3.4, "#ff5a2a"))), g("translate(94 76) scale(.8) translate(-60 -60)", machado)].join("")),
+      condenado: () => fundo2([corpo3("#6a5a4a", "#4e4236"), orc({ pele: "#8a917c", escura: "#666d5c", olho: "#e8e8d8", presa: 0.7, cicatriz: risco7("M30 34 L48 42 M66 26 L74 40 M80 74 L90 84", 3) }), p("M24 100 Q60 112 96 100 V114 Q60 126 24 114Z", "#4a4a66"), ...[34, 60, 86].map((x) => e(x, 116, 9, 6, L7, 'stroke="#241a2e" stroke-width="7"') + e(x, 116, 9, 6, L7, 'stroke="#8a8fa8" stroke-width="3"'))].join("")),
+      capita: () => fundo2([g("translate(4 0)", bandeira), g("translate(66 66) scale(.9) translate(-60 -58)", p("M24 60 Q14 20 60 14 Q106 20 96 60 Q104 86 96 112 L84 88 H36 L24 112 Q16 86 24 60Z", "#3a2030") + corpo3("#6a2a3a", "#4c1e2c") + orc({ pele: "#7c8a5e", escura: "#5a6842", presa: 0.8 }) + p("M32 34 Q60 20 88 34 L86 42 Q60 28 34 42Z", OURO) + risco7("M74 62 L88 70 M76 68 L88 77", 2.8))].join("")),
+      campeao_rei: () => fundo2([corpo3(OURO2, "#7a5420"), ombreira(OURO, OURO2), orc({ pele: "#5f6b4c", escura: "#434d36", orelha: false, olho: "#ff5a2a", presa: 1.15 }), elmo(OURO, OURO2), espelha(p("M30 24 Q2 20 6 -8 Q18 8 42 10Z", PRESA)), p("M52 12 Q60 -16 68 12Z", SANGUE)].join("")),
+      recruta_orc: () => fundo2([corpo3("#7a6a52", "#5a4e3c"), g("translate(60 64) scale(.88) translate(-60 -60)", orc({ pele: "#93a070", escura: "#6e7a52", olho: "#ffe08a", presa: 0.55 })), p("M28 40 Q30 14 60 14 Q90 14 92 40 Q60 28 28 40Z", "#8a7a62"), g("translate(104 78) rotate(12)", risco7("M0 -50 V50", 10) + luz5("M0 -48 V48", "#8a6a4a", 4) + p("M-9 -44 L0 -68 L9 -44Z", "#9a9fb8"))].join("")),
+      tridente: () => fogo(g("rotate(18 60 60) translate(0 4)", tridente)),
+      lamina_ruina: () => prop("#241a34", "#34244a", luz5("M60 60 L20 -8 M60 60 L100 -8 M60 60 L-6 70 M60 60 L126 70", "#8f2436", 7) + g("rotate(14 60 60)", lamina2)),
+      arsenal: () => prop("#2e3450", "#3a4264", [p("M12 118 V44 Q14 8 60 6 Q106 8 108 44 V118Z", "#5a5a78"), p("M24 118 V48 Q26 20 60 18 Q94 20 96 48 V118Z", "#1c1626"), g("translate(40 74) rotate(-10) scale(.56) translate(-60 -60)", lamina2), g("translate(80 74) rotate(10) scale(.56) translate(-60 -60)", tridente), g("translate(60 78) scale(.5) translate(-60 -60)", p("M20 20 Q60 4 100 20 Q104 80 60 114 Q16 80 20 20Z", SANGUE) + luz5("M20 20 Q60 4 100 20 Q104 80 60 114 Q16 80 20 20Z", OURO, 6))].join("")),
+      conselho: () => prop("#3a2e28", "#4a3c34", [p("M2 34 L104 14 L118 96 L16 114Z", "#d8c08a"), flat("M104 16 L116 94 L70 103 Q100 70 88 19Z", "#b89a64"), luz5("M22 92 Q40 60 58 72 T96 38", SANGUE, 5), risco7("M30 48 L42 58 M42 46 L31 60", 4), p("M84 30 L98 26 L96 44Z", "#5a7a5a", 'stroke-width="2.6"'), g("translate(66 58) rotate(28) scale(.42) translate(-60 -110)", lamina2), e(20, 26, 9, 5, "#f3e6c8"), r(12, 26, 16, 22, "#f3e6c8", 3), p("M20 22 Q12 10 20 -2 Q28 10 20 22Z", "#ffb35a")].join("")),
+      reliquia: () => prop("#4a3414", "#63481e", ["rotate(0 60 60) translate(0 -3)", "rotate(120 60 60) translate(0 -3)", "rotate(240 60 60) translate(0 -3)"].map((t, i) => g(t, p("M45 49 A19 19 0 0 1 75 49 L100 30 A50 50 0 0 0 20 30Z", OURO) + flat("M65 41 L72 14 A48 48 0 0 1 98 31 L76 48Z", OURO2) + e(60, 26, 7, 7, ["#c8283c", "#3f7ac8", "#4f9a5a"][i], 'stroke-width="2.8"'))).join("") + p("M60 47 L71 60 L60 73 L49 60Z", "#fff3c8")),
+      convocar: () => prop("#3a2434", "#4c3044", [p("M12 88 Q34 96 60 78 Q82 62 88 30 L114 38 Q108 88 68 108 Q36 120 10 104Z", PRESA), flat("M110 42 Q102 84 66 104 Q38 116 14 102 Q44 104 68 88 Q92 72 98 36Z", "#cdb98c"), p("M86 32 Q100 18 116 36 Q108 46 86 32Z", "#4a3a34"), fio6("M44 84 L52 104 M72 66 L88 84", OURO, 5), p("M12 86 L4 90 V104 L12 106Z", OURO), luz5("M96 14 L100 0 M112 18 L122 6 M84 16 L80 2", "#ffe08a")].join("")),
+      requiem: () => prop("#221a34", "#2e2446", [...[[14, 40], [28, 24], [42, 10], [56, -2], [70, 10], [84, 24], [98, 40]].map(([x, y]) => p(`M${x} 88 V${y} L${x + 6} ${y - 8} L${x + 12} ${y} V88Z`, OURO) + flat(`M${x + 11} 87 V${y + 1} L${x + 7} ${y - 4} V87Z`, OURO2) + p(`M${x + 2} 74 H${x + 10} L${x + 6} 66Z`, INK, 'stroke="none"')), p("M4 86 H116 V122 H4Z", "#4a2a34"), r(16, 96, 88, 14, PRESA, 2), risco7("M30 96 V110 M44 96 V110 M58 96 V110 M72 96 V110 M86 96 V110", 2.4), flat("M26 96 H34 V104 H26Z M40 96 H48 V104 H40Z M68 96 H76 V104 H68Z M82 96 H90 V104 H82Z", INK)].join("")),
+      p_meu: () => prop("#5a1a2a", "#722436", [g("translate(60 50) rotate(150) scale(.62) translate(-60 -60)", lamina2), p("M28 124 L32 84 Q22 62 34 58 L82 56 Q98 58 94 78 L86 124Z", "#66734e"), flat("M92 78 L84 124 H70 Q86 90 80 57 Q96 60 92 78Z", "#465238"), risco7("M46 58 V78 M62 57 V78 M78 57 V76", 3.4), p("M28 74 Q40 66 58 76 L56 88 Q40 84 30 88Z", "#66734e")].join("")),
+      p_vilao: () => prop("#2a2444", "#3a3260", [p("M16 18 Q60 2 104 18 Q108 82 60 116 Q12 82 16 18Z", FERRO), flat("M102 20 Q104 80 62 112 Q86 72 80 12Z", FERRO2), luz5("M22 24 Q60 10 98 24 Q100 78 60 108 Q20 78 22 24Z", OURO, 4), p("M60 34 L68 52 L88 54 L73 66 L78 86 L60 75 L42 86 L47 66 L32 54 L52 52Z", "#8fc8ff"), risco7("M30 30 L92 96", 12), luz5("M30 30 L92 96", "#c8283c", 6)].join("")),
+      p_reiporcos: () => prop("#5a3a14", "#724c1e", g("translate(60 66) scale(.98) translate(-60 -56)", orc({ pele: "#66734e", escura: "#465238", presa: 1.1 }) + coroa())),
+      p_javali: () => prop("#4a1018", "#621822", g("translate(60 62) scale(.94) translate(-60 -58)", javali)),
+      p_segredo: () => prop("#1c1626", "#2a2038", p("M36 40 Q36 14 62 14 Q90 16 88 42 Q86 58 70 66 V78 H52 V60 Q70 52 70 42 Q70 32 61 32 Q53 32 53 42Z", "#8a8fa8") + e(61, 96, 10, 10, "#8a8fa8"))
+    };
+  })();
+
   // src/ui/art/characters/shinobi.js
   var steel = "#dfe5ee";
   var steelDark = "#a3adc0";
@@ -7395,44 +7648,7 @@
   };
 
   // src/ui/art/index.js
-  var ART = {
-    ...cacador4,
-    ...cacadorRecompensas,
-    ...neutras2,
-    ...ratos,
-    ...lobos,
-    ...gosmas,
-    ...goblins,
-    ...esqueletos,
-    ...cogumelos,
-    ...brejo,
-    ...trolls,
-    ...passivas,
-    ...shinobi5,
-    ...hacker4,
-    ...mimico,
-    ...disco,
-    ...vampiro,
-    ...silverpawn,
-    ...especiais3,
-    ...medusa,
-    ...flautista,
-    ...abobora,
-    ...passivasBoss,
-    ...compra,
-    ...paladino,
-    ...feiticeira,
-    ...arqueira,
-    ...loja,
-    ...grupos,
-    ...linceArte,
-    ...cobraArte,
-    ...contrarioArte,
-    ...blablaArte,
-    ...novosArte,
-    ...descobertasArte,
-    heroi_provisorio: blablaArte.dragao_frase
-  };
+  var ART = { ...cacador4, ...cacadorRecompensas, ...neutras2, ...ratos, ...lobos, ...gosmas, ...goblins, ...esqueletos, ...cogumelos, ...brejo, ...trolls, ...passivas, ...shinobi5, ...hacker4, ...mimico, ...disco, ...vampiro, ...silverpawn, ...especiais3, ...medusa, ...flautista, ...abobora, ...passivasBoss, ...compra, ...paladino, ...feiticeira, ...arqueira, ...loja, ...grupos, ...linceArte, ...cobraArte, ...contrarioArte, ...blablaArte, ...novosArte, ...descobertasArte, ...rodolfArte };
   var portrait = (id, icon) => ART[id]?.() ?? `<span class="emoji">${icon}</span>`;
   var drawn = () => Object.keys(ART);
 
@@ -7612,7 +7828,7 @@
     cobra: "O Barril do Quartel",
     contrario: "De Cabeça para Baixo",
     blabla: "Me Poupe dos Detalhes",
-    provisorio: "A Vaga do Chefe Final"
+    rodolf: "O Rei dos Porcos"
   };
 
   // src/ui/arte/spr_estagiario.webp
@@ -7798,6 +8014,8 @@ ${moeda(796, 922)}${moeda(768, 934)}${moeda(806, 942)}</g>`);
       return x > 700 && x < 1120 ? "" : em(x, 262, 1 + i * 3 % 4 * 0.12, pinheiro("#4a3a52", "#4f6a7a", "#435b6c"));
     }) + chao("#6f8698", "#8aa0ac", "#5c7286", 31) + em(1790, 480, 1.7, pinheiro("#4a3a52", "#476472", "#3b5564")) + em(70, 440, 1.4, pinheiro("#4a3a52", "#476472", "#3b5564")) + em(-260, 520, 2, pinheiro("#4a3a52", "#476472", "#3b5564")) + em(2180, 540, 2, pinheiro("#4a3a52", "#476472", "#3b5564")) + em(1610, 420, 1.1, `<path d="M-50 4L-44-44H44L52 4z" fill="#7a5a5e" ${o2()}/><ellipse cy="-44" rx="44" ry="14" fill="#d8b890" ${o2()}/><ellipse cy="-44" rx="24" ry="7" fill="none" ${o2(3.5)}/>`) + espalha(44, 33, (r2, i, m) => i % 5 === 0 ? pedra("#8f97b0") : i % 7 === 0 && !m ? em(0, 0, 0.5, cogu("#c76a7a")) : i % 6 === 0 ? `<g fill="#4a4a6a" opacity=".55"><ellipse rx="13" ry="7"/><circle cx="-15" cy="-9" r="5"/><circle cx="-5" cy="-13" r="5"/><circle cx="6" cy="-13" r="5"/><circle cx="16" cy="-9" r="5"/></g>` : tufo("#93b0ac")),
     // Mímico: masmorra com tochas e baús (um deles, quem sabe).
+    // Rodolf: a sala do trono. Lua vermelha nas janelas, estandartes e brasas.
+    trono: () => blocos("#2c2438", "#352b44", 13) + [-700, 330, 1590, 2400].map((x) => em(x, 214, 1.15, janela2("#4a1a2c", "#7a2434") + `<circle cx="6" cy="-150" r="24" fill="#e0523a" opacity=".85"/><path d="M0-232V0M-60-72H60M-60-146H60" ${o2(6)}/>`)).join("") + [-420, 130, 560, 1360, 1800, 2160].map((x) => em(x, 0, 1, `<path d="M-50-540H50V150L0 108L-50 150z" fill="#6a1c30" ${o2()}/><path d="M18-540H50V150L18 122z" fill="#4a1424"/><path d="M-26 40Q-38 4-24-30Q-8-8-6 32zM26 40Q38 4 24-30Q8-8 6 32z" fill="#d8c8a0" ${o2(5)}/>`)).join("") + `<path d="M760 256L786 40Q800-60 836-96L872-20L960-150L1048-20L1084-96Q1120-60 1134 40L1160 256z" fill="#3a3450" ${o2(8)}/><path d="M826 256L842 40Q960-20 1078 40L1094 256z" fill="#6a1c30" ${o2()}/><path d="M700 262H1220L1250 300H670z" fill="#4a4262" ${o2()}/><path d="M640 300H1280L1320 346H600z" fill="#3e3756" ${o2()}/>` + piso("#3a3248", "#433a54") + `<path d="M640 300H1280L1320 346H600z" fill="#4a4262" ${o2()}/><path d="M700 258H1220L1250 300H670z" fill="#574e72" ${o2()}/><path d="M850 258H1070L1330 1620H590z" fill="#5a1828" opacity=".9" ${o2()}/><path d="M872 258L650 1620M1048 258L1270 1620" stroke="#a8752a" stroke-width="8"/>` + [[90, 420, 1.3], [1800, 420, 1.3], [-280, 490, 1.5], [2200, 490, 1.5]].map(([x, y, s]) => em(x, y, s, coluna(250, "#4a4262", "#383050"))).join("") + [[250, 372, 1], [1668, 372, 1], [-90, 420, 1.2], [2010, 420, 1.2]].map(([x, y, s]) => em(x, y, s, `<path d="M-44-54L-26 4H26L44-54z" fill="#33334c" ${o2()}/>` + em(0, -40, 1.2, tocha.slice(tocha.indexOf("<circle"))))).join(""),
     masmorra: () => blocos("#454266", "#504c74", 5) + [-560, 250, 1470, 2300].map((x) => em(x, 250, 1, `<path d="M-84 0V-110Q-80-186 0-190Q80-186 84-110V0z" fill="#6a678c" ${o2(7)}/><path d="M-60 0V-104Q-56-160 0-164Q56-160 60-104V0z" fill="#17142a" ${o2()}/><path d="M-30-154V0M0-164V0M30-154V0M-60-70H60" ${o2(8)}/>`)).join("") + [-300, 90, 420, 1330, 1640, 2060].map((x) => em(x, 190, 0.9, tocha)).join("") + piso("#625f82", "#6c698e") + em(1800, 420, 1.2, bau2) + em(1660, 372, 0.9, bau2) + em(110, 400, 1.15, bau2) + em(1860, 650, 1.4, bau2) + em(-240, 480, 1.4, bau2) + em(2180, 500, 1.5, bau2) + [[1590, 400], [1620, 420], [1690, 446], [1720, 430], [220, 420], [250, 402], [190, 440], [1730, 670], [1700, 690], [1760, 700]].map(([x, y]) => `<ellipse cx="${x}" cy="${y}" rx="16" ry="8" fill="#f4be3f" ${o2(4)}/>`).join("") + em(40, 520, 0.8, `<path d="M-30-14Q-44-66 0-68Q44-66 30-14V2H-30z" fill="#e8e2d0" ${o2()}/><circle cx="-14" cy="-34" r="9" fill="${K}"/><circle cx="14" cy="-34" r="9" fill="${K}"/><path d="M-10 0V-12M0 0V-12M10 0V-12" ${o2(4)}/>`),
     // Disco Voador: pasto de noite, com o celeiro e o desenho no trigo.
     pasto: () => ceu2("#1f2456", "#37407c") + estrelas(110, 41) + lua(240, 160, 34) + morro(238, 32, "#2c4a5c", 2.2) + em(1560, 254, 1.15, `<path d="M-90 4V-84L-60-130L0-160L60-130L90-84V4z" fill="#a34a4a" ${o2()}/><path d="M-102-78L-66-136L0-170L66-136L102-78" fill="none" stroke="#5a3040" stroke-width="16" stroke-linejoin="round"/><path d="M-34 4V-60H34V4z" fill="#d8b8a0" ${o2()}/><path d="M-34-60L34 4M34-60L-34 4" ${o2(5)}/><rect x="-16" y="-116" width="32" height="28" fill="#ffd88f" ${o2(5)}/>`) + em(1740, 254, 1.1, `<path d="M-32 4V-150Q0-184 32-150V4z" fill="#8b92ab" ${o2()}/><path d="M-32-110H32M-32-64H32M-32-20H32" ${o2(4)}/>`) + chao("#3c6a50", "#4f8260", "#2f5642", 43) + `<g fill="none" stroke="#b8c878" opacity=".5"><ellipse cx="960" cy="616" rx="500" ry="188" stroke-width="20"/><ellipse cx="960" cy="616" rx="300" ry="108" stroke-width="13"/></g><g fill="#b8c878" opacity=".45"><ellipse cx="350" cy="616" rx="64" ry="23"/><ellipse cx="1570" cy="616" rx="64" ry="23"/><ellipse cx="960" cy="616" rx="84" ry="30"/></g>` + em(-960, 312, 0.9, cerca(23, "#8a7a72")) + em(1440, 312, 0.9, cerca(28, "#8a7a72")) + em(120, 440, 1.2, `<ellipse cy="4" rx="82" ry="12" fill="${K}" opacity=".3"/><rect x="-78" y="-86" width="156" height="90" rx="40" fill="#d9b45a" ${o2()}/><path d="M-50-60H20M-30-34H54M-54-14H10" stroke="#a8803a" stroke-width="6" stroke-linecap="round"/><circle cx="44" cy="-41" r="42" fill="#e6c872" ${o2()}/><path d="M44-41m-24 0a24 24 0 1 1 24 24a14 14 0 1 1 12-14" fill="none" ${o2(5)}/>`) + em(1790, 420, 1, `<ellipse cy="4" rx="80" ry="10" fill="${K}" opacity=".3"/><path d="M-46-30V4M-26-30V4M34-30V4M52-30V4" ${o2(13)}/><path d="M-62-84Q0-100 60-82Q74-40 58-24H-54Q-74-50-62-84z" fill="#f3f0e6" ${o2()}/><path d="M-20-91Q6-70 28-91zM30-50Q48-62 64-50Q60-28 40-26zM-60-60Q-40-56-44-34L-58-28z" fill="#3a3350"/><path d="M-62-92Q-96-104-104-76Q-104-52-82-52Q-60-54-58-78z" fill="#f3f0e6" ${o2()}/><path d="M-104-70Q-110-52-92-50Q-82-52-82-64z" fill="#ee9aa8" ${o2(4)}/><circle cx="-82" cy="-80" r="4" fill="${K}"/>`) + espalha(44, 45, (r2, i) => i % 8 === 0 ? flor("#e8e2d0", "#2f5642") : tufo("#6a9e6c")),
@@ -7999,13 +8217,13 @@ ${moeda(796, 922)}${moeda(768, 934)}${moeda(806, 942)}</g>`);
 
   // sons:arquivos
   var arquivos_default = { "alarme": alarme_default, "altofalante": altofalante_default, "baque": baque_default, "bis": bis_default, "bloqueio": bloqueio_default, "bote": bote_default, "cafe": cafe_default, "caneta": caneta_default, "carimbo": carimbo_default, "chefe_cobra": chefe_cobra_default, "chefe_feiticeira": chefe_feiticeira_default, "chefe_flautista": chefe_flautista_default, "chefe_lince": chefe_lince_default, "chefe_medusa": chefe_medusa_default, "chefe_paladino": chefe_paladino_default, "chefe_semcabeca": chefe_semcabeca_default, "compra": compra_default, "dano_forte": dano_forte_default, "dano_heroi": dano_heroi_default, "derrota": derrota_default, "faca": faca_default, "flecha": flecha_default, "gaveta": gaveta_default, "golpe_arma": golpe_arma_default, "grampo": grampo_default, "lampada": lampada_default, "magia_cacador": magia_cacador_default, "magia_hacker": magia_hacker_default, "magia_inimigo": magia_inimigo_default, "magia_shinobi": magia_shinobi_default, "maquina": maquina_default, "mina": mina_default, "papel": papel_default, "pasta": pasta_default, "pata": pata_default, "petrificar": petrificar_default, "poder_cacador": poder_cacador_default, "poder_hacker": poder_hacker_default, "poder_shinobi": poder_shinobi_default, "reducao": reducao_default, "senha": senha_default, "sineta": sineta_default, "spray": spray_default, "teclas": teclas_default, "vitoria": vitoria_default };
-  var trilhas = ["musica", "musica_final", "musica_loja", "musica_luta", "musica_silverpawn"];
+  var trilhas = ["musica", "musica_final", "musica_javali", "musica_loja", "musica_luta", "musica_rodolf", "musica_silverpawn"];
   var vozes = ["inv_abobora", "inv_afiador", "inv_alaude", "inv_aldeao", "inv_alien", "inv_androide", "inv_apito", "inv_aplauso", "inv_arbusto", "inv_arco", "inv_armadura", "inv_aspirador", "inv_assistente", "inv_baixo", "inv_bardo", "inv_bateria", "inv_bau", "inv_bigorna", "inv_bobo", "inv_cabra", "inv_cachorro", "inv_cadeira", "inv_caderno", "inv_caldeirao", "inv_caminhao", "inv_carroca", "inv_carruagem", "inv_carteiro", "inv_cauboi", "inv_cavalo_escovado", "inv_cavalo_madeira", "inv_cavalo_trevas", "inv_centauro", "inv_cervo", "inv_chatbot", "inv_ciclope", "inv_clone", "inv_cobra", "inv_cogumelo", "inv_convidado_pedra", "inv_corrida", "inv_coruja", "inv_corvo", "inv_dragao", "inv_drone", "inv_drone_falha", "inv_elfo", "inv_engenhoca", "inv_escudeiro_vela", "inv_espelho", "inv_espia", "inv_estatua_cinzel", "inv_estatua_viva", "inv_fa", "inv_fadinha", "inv_falcao", "inv_fantasma", "inv_fenix", "inv_ferramentas", "inv_filhote", "inv_flechas", "inv_gato", "inv_gato_teclado", "inv_goblin", "inv_goblin_chefe", "inv_goblin_dinamite", "inv_goblin_ladrao", "inv_goblin_marketing", "inv_goblin_megafone", "inv_golem", "inv_gorgona", "inv_gosma", "inv_ia", "inv_impressora", "inv_ingressos", "inv_irmao", "inv_kiai", "inv_kiai_fogo", "inv_kitsune", "inv_lince", "inv_lobo", "inv_luneta", "inv_minotauro", "inv_mochila", "inv_moedas", "inv_morcego", "inv_nave", "inv_necromante", "inv_ninja", "inv_ogro", "inv_origami", "inv_ossos", "inv_palha", "inv_patinete", "inv_pincel", "inv_pombo", "inv_pop_gente", "inv_popup", "inv_porta", "inv_praia", "inv_raposa", "inv_rascunho", "inv_rato", "inv_rato_guarda", "inv_samurai", "inv_sapo", "inv_satiro", "inv_servidor", "inv_soldado", "inv_sonda", "inv_tartaruga", "inv_taverneira", "inv_telefone", "inv_tesoura", "inv_torre", "inv_trex", "inv_troll", "inv_uivo", "inv_urso", "inv_vaca", "inv_vampiro", "inv_vaso", "inv_vassoura", "inv_velho"];
 
   // src/ui/som.js
-  var VOL = { carimbo: 0.7, caneta: 0.35, papel: 0.4, pasta: 0.45, teclas: 0.5, baque: 0.75, gaveta: 0.55, sineta: 0.6, senha: 0.4, altofalante: 0.5, faca: 0.5, spray: 0.5, cafe: 0.5, grampo: 0.5, maquina: 0.5, lampada: 0.5, escritorio: 0.1, musica: 0.2, musica_luta: 0.18, musica_silverpawn: 0.13, musica_loja: 0.18, musica_final: 0.15, pata: 0.8, bis: 0.3, inv_fa: 0.25, vitoria: 0.35, poder_cacador: 0.7, poder_shinobi: 0.7, poder_hacker: 0.6, derrota: 0.7, dano_forte: 0.8, dano_heroi: 0.75, reducao: 0.5, bloqueio: 0.55, golpe_arma: 0.6, flecha: 0.45, magia_cacador: 0.5, magia_shinobi: 0.5, magia_hacker: 0.5, magia_inimigo: 0.55, chefe_medusa: 0.6, petrificar: 0.6, chefe_flautista: 0.6, chefe_semcabeca: 0.7, chefe_paladino: 0.6, chefe_feiticeira: 0.55, compra: 0.55, chefe_lince: 0.6, chefe_cobra: 0.6, alarme: 0.45, mina: 0.7, bote: 0.65 };
+  var VOL = { musica_rodolf: 0.17, musica_javali: 0.19, carimbo: 0.7, caneta: 0.35, papel: 0.4, pasta: 0.45, teclas: 0.5, baque: 0.75, gaveta: 0.55, sineta: 0.6, senha: 0.4, altofalante: 0.5, faca: 0.5, spray: 0.5, cafe: 0.5, grampo: 0.5, maquina: 0.5, lampada: 0.5, escritorio: 0.1, musica: 0.2, musica_luta: 0.18, musica_silverpawn: 0.13, musica_loja: 0.18, musica_final: 0.15, pata: 0.8, bis: 0.3, inv_fa: 0.25, vitoria: 0.35, poder_cacador: 0.7, poder_shinobi: 0.7, poder_hacker: 0.6, derrota: 0.7, dano_forte: 0.8, dano_heroi: 0.75, reducao: 0.5, bloqueio: 0.55, golpe_arma: 0.6, flecha: 0.45, magia_cacador: 0.5, magia_shinobi: 0.5, magia_hacker: 0.5, magia_inimigo: 0.55, chefe_medusa: 0.6, petrificar: 0.6, chefe_flautista: 0.6, chefe_semcabeca: 0.7, chefe_paladino: 0.6, chefe_feiticeira: 0.55, compra: 0.55, chefe_lince: 0.6, chefe_cobra: 0.6, alarme: 0.45, mina: 0.7, bote: 0.65 };
   var FUNDO = trilhas.includes("musica") ? "musica" : "escritorio";
-  var LACO = { musica: 104.3478, musica_luta: 106.6667, musica_silverpawn: 101.6471, musica_loja: 102.8571, musica_final: 101.8182 };
+  var LACO = { musica_rodolf: 100, musica_javali: 91.428571, musica: 104.3478, musica_luta: 106.6667, musica_silverpawn: 101.6471, musica_loja: 102.8571, musica_final: 101.8182 };
   var COMECO = 0.2;
   var KEY2 = "guild-for-hire.som";
   var buf = {};
@@ -8086,6 +8304,27 @@ ${moeda(796, 922)}${moeda(768, 934)}${moeda(806, 942)}</g>`);
   function musica(k, espera2 = 0) {
     pedida = trilhas.includes(k) ? k : FUNDO;
     ligaFundo(espera2);
+  }
+  function calaMusica(sim) {
+    if (tocando) {
+      const { k, g: g2 } = tocando, t = cx.currentTime;
+      g2.gain.cancelScheduledValues(t);
+      g2.gain.setTargetAtTime(sim ? 0 : (VOL[k] ?? 0.5) * ajuste[k].ganho, t, 0.15);
+    }
+  }
+  function preparaMusica(k) {
+    if (trilhas.includes(k) && cx && !mudo) carrega(k).catch(() => {
+      delete faixas[k];
+    });
+  }
+  var ultimoSom = {};
+  function interrompe(k) {
+    const x = ultimoSom[k];
+    if (!x) return;
+    const t = cx.currentTime;
+    x.g.gain.setTargetAtTime(0, t, 0.02);
+    x.s.stop(t + 0.15);
+    delete ultimoSom[k];
   }
   var voz = {};
   var espera = 350;
@@ -8198,7 +8437,7 @@ ${moeda(796, 922)}${moeda(768, 934)}${moeda(806, 942)}</g>`);
       return;
     }
     Promise.resolve(buf[k]).then((b2) => {
-      if (b2) solta2(k, b2, tom * (0.95 + Math.random() * 0.1), false, forca);
+      if (b2) ultimoSom[k] = solta2(k, b2, tom * (0.95 + Math.random() * 0.1), false, forca);
     });
   }
   function alternaSom() {
@@ -8449,6 +8688,19 @@ ${moeda(796, 922)}${moeda(768, 934)}${moeda(806, 942)}</g>`);
     sabio: ["velho", 0.9],
     spoiler: ["taverneira", 1.15],
     dragao_frase: ["dragao", 0.9],
+    // Horda do Rodolf: sons emprestados, mais graves
+    armeiro: ["ferramentas", 0.85],
+    guarda_espinhos: ["armadura", 0.8],
+    arqueiro_horda: ["arco", 0.85],
+    cavaleiro_javali: ["minotauro", 0.85],
+    irmao1: ["ogro", 1.1],
+    irmao2: ["ogro", 1],
+    irmao3: ["ogro", 0.85],
+    carrasco: ["ogro", 0.75],
+    condenado: ["golem", 0.85],
+    capita: ["ogro", 0.95],
+    campeao_rei: ["minotauro", 0.7],
+    recruta_orc: ["ogro", 1.25],
     // Baralhos novos (vozes emprestadas, até existirem as próprias)
     minhoca: ["gosma", 1.45],
     perdigueiro: ["cachorro", 0.9],
@@ -9363,7 +9615,7 @@ ${runs ? "" : "<p>Sua ficha está em branco. Termine uma run e ela começa a con
       const [x, y] = W.querySelectorAll(".num");
       x.textContent = a;
       x.className = "num" + cor(a, CARDS[w.id].atk);
-      y.textContent = w.dur;
+      y.textContent = CARDS[w.id].forever ? "∞" : w.dur;
       y.className = "num" + cor(w.dur, CARDS[w.id].dur);
     }
     $2("#fumaca").innerHTML = Array.from({ length: p2.smoke }, () => `<i>${us("fumo")}</i>`).join("");
@@ -9379,7 +9631,7 @@ ${runs ? "" : "<p>Sua ficha está em branco. Termine uma run e ela começa a con
     $2("#estado").innerHTML = [p2.copyNext && "Próxima magia em dobro", p2.stepped && "Arma alcança o chefe", p2.charge && `Próximo turno: arma +${p2.charge}, só contra criaturas`, p2.noFace && "Arma só ataca criaturas neste turno", p2.weapon?.garantia && "Arma na garantia", p2.immune && "Imune a dano", p2.heroStone && "Seu herói virou pedra", e2.glare && "Sem óculos: quem atacar vira pedra", hidden(s, "enemy") && "A Cobra se escondeu: quebre o barril dela ou sofra 4", e2.mines && `Mina no chão: sua próxima criatura sofre 3${e2.mines > 1 ? ` (${e2.mines} minas)` : ""}`, p2.mines && "Mina no chão: a próxima criatura dele sofre 3", s.active === "player" && mostra && e2.turns > 0 && !e2.turn.hurt && e2.passives.includes("olhempramim") && "Ele quer atenção: cause dano a ele ou sofra 3", s.active === "player" && mostra && cardLimit(s, "player") && `Ela vai pular seu turno: ${cardLimit(s, "player") - p2.cardsPlayed > 1 ? `mais ${cardLimit(s, "player") - p2.cardsPlayed} cartas` : "só mais 1 carta"}`, s.active === "player" && mostra && e2.passives.some((i) => PASSIVES[i].mutes?.(e2, p2)) && "Sua próxima criatura entra calada", e2.nextOf.rato && `Próximo rato dele: +${e2.nextOf.rato} de ataque`, e2.shield && `Escudo dele: anula ${e2.shield > 1 ? `os próximos ${e2.shield} danos` : "o próximo dano"}`, p2.shield && "Seu escudo anula o próximo dano", p2.spellNull && `Sua${p2.spellNull > 1 ? `s próximas ${p2.spellNull} magias serão anuladas` : " próxima magia será anulada"}`, ...e2.agenda.map((x) => `${CARDS[x.id].name} dele chega em ${x.turns || 1} ${x.turns > 1 ? "turnos" : "turno"}`), ...p2.agenda.map((x) => `Sua ${CARDS[x.id].name} chega em ${x.turns || 1} ${x.turns > 1 ? "turnos" : "turno"}`), p2.nextBuff && `Próxima criatura +${p2.nextBuff.atk}/+${p2.nextBuff.hp}`, p2.fatigue && `Quebra-Galho ${p2.fatigue} de ${FATIGUE_LIMIT}`].filter(Boolean).map((t) => `<span>${t}</span>`).join("");
     $2("#rbarril").hidden = !e2.barrel;
     $2("#rbarril .num").textContent = e2.barrel;
-    const jeito = hidden(s, "enemy") ? "_oculta" : e2.glare ? "_olhar" : e2.stress ? "_" + e2.stress : "";
+    const jeito = e2.once.rise && figura !== "_caido" ? "_javali" : hidden(s, "enemy") ? "_oculta" : e2.glare ? "_olhar" : e2.stress ? "_" + e2.stress : "";
     if (jeito !== figura) {
       figura = jeito;
       $2("#rival .figc").innerHTML = chefe(s.enemyId + jeito);
@@ -10310,6 +10562,82 @@ ${runs ? "" : "<p>Sua ficha está em branco. Termine uma run e ela começa a con
       F2.style.zIndex = "";
       if (ev.lured) await faixa(`${CARDS[U.get(ev.uid)?.id]?.name || "Criatura"} ${b.enemyId === "flautista" ? "seguiu a flauta" : "mudou de lado"}!`, 620);
     },
+    // Rodolf: anuncia o roubo e leva a carta para a mão dele.
+    async steal(ev) {
+      som("chefe_semcabeca");
+      usaHab();
+      an($2("#rival .figc"), [{ transform: "none" }, { transform: "translateY(16px) scale(1.12)", offset: 0.4 }, { transform: "none" }], { duration: 620 });
+      treme(7);
+      const L7 = ev.target && lugar2(ev.target);
+      if (ev.target) tiraU(ev.target);
+      const A = L7 ? { x: L7.x, y: L7.y } : ev.what === "arma" ? { x: 436, y: 806 } : { x: 960, y: 900 }, f = mk(ev.id), at = (x, y, z) => `translate(${x}px,${y}px) scale(${z})`;
+      f.style.cssText += ";left:-150px;top:-225px;z-index:74";
+      f.classList.add("mostra");
+      st.append(f);
+      if (ev.what === "arma") $2("#arma").hidden = true;
+      else desenha(ev.snap);
+      faixa("É meu!", 1e3);
+      await an(f, [{ transform: at(A.x, A.y, 0.2) }, { transform: at(700, 540, 0.8), offset: 0.3 }, { transform: at(700, 540, 0.8), offset: 0.72, easing: "cubic-bezier(.6,0,.9,.6)" }, { transform: at(960, 190, 0.12) }], { duration: 1300, easing: SAI });
+      f.remove();
+      desenha(ev.snap);
+    },
+    // A falsa vitória: ele cai, tudo para, o "Quitado" começa a descer e o javali quebra a tela.
+    async fall(ev) {
+      desenha(ev.snap);
+      const F2 = $2("#rival .figc");
+      figura = "_caido";
+      if (golpe) recolhe();
+      await esp(200);
+      calaMusica(true);
+      som("gaveta");
+      preparaMusica("musica_javali");
+      F2.animate([{ transform: "none", filter: "none" }, { transform: "translateY(30px) rotate(-6deg)", filter: "saturate(.4)", offset: 0.4 }, { transform: "translateY(190px) rotate(-14deg) scale(.9)", filter: "saturate(0) brightness(.5)", opacity: 0 }], { duration: calma ? 1 : 1300, easing: "ease-in", fill: "forwards" });
+      await esp(calma ? 400 : 1700);
+      const e2 = document.createElement("div");
+      e2.className = "falsa";
+      e2.innerHTML = '<h1>Dívida quitada!</h1><p>Dez serviços cumpridos.</p><div class="quitado">Quitado</div>';
+      st.append(e2);
+      som("vitoria");
+      await an(e2, [{ opacity: 0 }, { opacity: 1 }], { duration: 500 });
+      const Q = e2.querySelector(".quitado");
+      await esp(700);
+      Q.style.opacity = 1;
+      await an(Q, [{ transform: "rotate(-14deg) scale(3.4)", opacity: 0 }, { transform: "rotate(-14deg) scale(1.7)", opacity: 1 }], { duration: 620, easing: "ease-in" });
+      Q.style.transform = "rotate(-14deg) scale(1.7)";
+      interrompe("vitoria");
+      await esp(calma ? 300 : 750);
+    },
+    async rise(ev) {
+      const T2 = document.querySelector(".falsa"), F2 = $2("#rival .figc"), nome = $2("#rplaca");
+      F2.getAnimations().forEach((a) => a.cancel());
+      som("inv_minotauro", 0.6, 1.6);
+      som("mina");
+      figura = "";
+      desenha(ev.snap);
+      nome.textContent = "Rodolf, a Fera";
+      const P = [...document.querySelectorAll("#passivas .ri")].at(-1);
+      if (P) {
+        P.innerHTML = quadro2("p_javali");
+        P.setAttribute("aria-label", PASSIVES.javali.name);
+      }
+      $2("#rival").classList.add("fera");
+      $2("#cena").classList.add("fera");
+      if (!calma) st.animate([0, 1, -1, 0.8, -0.7, 0.5, -0.3, 0].map((y) => ({ translate: `${y * 16}px ${y * 26}px` })), { duration: 620 });
+      if (T2) {
+        T2.classList.add("quebra");
+        T2.insertAdjacentHTML("beforeend", '<svg viewBox="0 0 1920 1080"><path d="M960 200L700 0M960 200L420 330L0 300M960 200L760 620L520 1080M960 200L1130 640L1080 1080M960 200L1500 420L1920 380M960 200L1240 0M420 330L300 700L0 820M1500 420L1560 760L1920 900M760 620L1130 640M300 700L520 1080M1560 760L1400 1080"/></svg>');
+      }
+      an(F2, [{ transform: "scale(.4) translateY(80px)", opacity: 0 }, { transform: "scale(2.6) translateY(60px)", opacity: 1, offset: 0.35 }, { transform: "scale(2.4) translateY(60px)", offset: 0.55 }, { transform: "none" }], { duration: 1500, easing: "ease-out" });
+      await esp(calma ? 300 : 800);
+      if (T2) {
+        await an(T2, [{ opacity: 1 }, { opacity: 0, transform: "scale(1.15)" }], { duration: 380 });
+        T2.remove();
+      }
+      await esp(calma ? 200 : 600);
+      if (temMusica("musica_javali")) musica("musica_javali");
+      else calaMusica(false);
+      desenha(ev.snap);
+    },
     async stress(ev) {
       desenha(ev.snap);
       som("grampo");
@@ -10466,15 +10794,20 @@ ${runs ? "" : "<p>Sua ficha está em branco. Termine uma run e ela começa a con
     cobra: ["esconderijo", "É Só um Barril", "A cada 2 turnos, se esconde no próprio barril. Quebre-o: ou ela sofre 4 de dano, ou vem um guarda.", "quartel", "bote_cobra", "Bote", "Se você não quebrar o barril a tempo, ela causa 4 de dano a você."],
     contrario: ["p_inverte", "Ao Contrário", "A cada 2 turnos dele, sua criatura com mais vida troca o ataque pela vida.", "avesso", "p_coice", "Tá Olhando o Quê?", "Se ele sofrer dano no seu turno, causa 3 de dano à sua criatura com mais ataque."],
     blabla: ["p_cala", "Nem Se Apresentou", "A cada 2 turnos dela, sua primeira criatura do turno seguinte entra calada, sem os efeitos da carta.", "mural", "p_tatata", "Tá, Tá, Tá", "A cada 2 turnos dela, seu turno seguinte acaba na terceira carta."],
-    provisorio: ["raio", "Praga", "Causa 1 de dano a você no fim do turno em que usar magia.", "masmorra", "espelho", "Olhem pra Mim!", "Se ele não sofrer dano no seu turno, causa 3 de dano a você. Não vale no seu primeiro turno."]
+    rodolf: ["p_meu", "É Meu!", "A cada 3 turnos, rouba para a mão dele, ao acaso: a sua arma, uma criatura ou uma carta.", "trono", "p_vilao", "Vilão Principal", "Magias não podem afetar o Rodolf.", 0, "p_reiporcos", "Rei dos Porcos", "Enquanto ele tiver uma arma, todos os orcs dele têm Investida."]
   };
+  var iconeChefe = (id, k, i) => PASSIVES[i].secret ? "p_segredo" : CH[id][k * 4];
   var chefe = (id, at = "") => id === "ratos" ? `<img class="novo" src="${che_ratos_default}" alt="" draggable="false" ${at}>` : img("heroi_" + id, 1, at);
+  var segredo = (i) => PASSIVES[i].secret && !b?.sides.enemy.once.rise;
   function comeca() {
     ger++;
     const g2 = ger, id = enemyOf(run), E = ENEMIES[id], volta2 = run.debug ? null : carregaLuta(run);
     b = volta2?.luta ?? createBattle({ ...lutaDe(run), record: true });
     novaConta(volta2?.conta);
     if (run.debug?.half) b.sides.enemy.hp = Math.floor(b.sides.enemy.maxHp / 2);
+    calaMusica(false);
+    $2("#rival").classList.remove("fera");
+    $2("#cena").classList.remove("fera");
     if (run.debug?.mao) {
       const { player: p2, enemy: e2 } = b.sides;
       p2.deck.push(...p2.hand);
@@ -10494,7 +10827,7 @@ ${runs ? "" : "<p>Sua ficha está em branco. Termine uma run e ela começa a con
     for (const k of [...U.keys()]) tiraU(k);
     for (const c of M.values()) c.el.remove();
     M.clear();
-    document.querySelectorAll(".salto,.pap,.vaga,.faixa,.corte-golpe,.pata-golpe,.holofotes,.notinha,.clarao,.mostra,.aponta").forEach((e2) => e2.remove());
+    document.querySelectorAll(".salto,.pap,.vaga,.faixa,.corte-golpe,.pata-golpe,.holofotes,.notinha,.clarao,.mostra,.aponta,.falsa").forEach((e2) => e2.remove());
     $2("#cena").innerHTML = paisagem(CH[id][3]);
     $2("#prog h1").textContent = TITULOS[id];
     $2("#pedido").textContent = E.mission;
@@ -10517,16 +10850,16 @@ ${runs ? "" : "<p>Sua ficha está em branco. Termine uma run e ela começa a con
       e2.className = ri ? "extra ri" : "extra";
       e2.style.cssText = `left:${x}px;top:${y}px`;
       e2.innerHTML = ri ? quadro2(ri) : quadro2("p_" + i);
-      e2.setAttribute("aria-label", PASSIVES[i].name);
+      e2.setAttribute("aria-label", segredo(i) ? "Passiva secreta" : PASSIVES[i].name);
       P.append(e2);
-      dicaObj(e2, () => [PASSIVES[i].name, PASSIVES[i].text, ri ? 1560 : x, ri ? 206 : 740]);
+      dicaObj(e2, () => [segredo(i) ? "?" : PASSIVES[i].name, segredo(i) ? "Ninguém voltou para contar." : PASSIVES[i].text, ri ? 1560 : x, ri ? 206 : 740]);
     };
     [CLASSES[run.cls].passive, ...run.passives].forEach((i, k) => add(i, 92 + k * 70, 886));
     figura = "";
     selos.clear();
     b.sides.enemy.passives.forEach((i, k) => {
       const x = 1752 - k * 76;
-      add(i, x, 100, CH[id][k ? 4 : 0]);
+      add(i, x, 100, iconeChefe(id, k, i));
       const s = document.createElement("b");
       s.icone = P.lastChild;
       s.className = "num conta";
@@ -10668,7 +11001,7 @@ ${["base", "novo"].map((k, i) => {
     },
     missao: () => {
       const id = enemyOf(run), E = ENEMIES[id], c = CH[id], novo = id === "ratos", dois = !!c[4], K2 = contrato(run);
-      return `${fundo(c[3])}<div class="veu"></div>${passos()}<div class="pedido">${carimbo(K2.nota)}<h1>${TITULOS[id]}</h1><div class="car">${E.mission}</div>${[0, 4].slice(0, dois ? 2 : 1).map((k) => `<div class="hab ${dois ? "par" : ""}"><div class="obj">${quadro2(c[k])}</div><div><b>${c[k + 1]}</b>${c[k + 2]}</div></div>`).join("")}<div class="acoes"><button class="btn" data-a="luta">Aceitar missão</button><button class="btn sec men" data-a="baralho">Ver baralho</button>${run.caracteristicas.length ? '<button class="btn sec men" data-a="regrasdarun">Características</button>' : ""}${K2.moedas ? `<span class="paga">${moeda2(K2.moedas)}</span>` : ""}</div></div>
+      return `${fundo(c[3])}<div class="veu"></div>${passos()}<div class="pedido">${carimbo(K2.nota)}<h1>${TITULOS[id]}</h1><div class="car">${E.mission}</div>${[0, 4, 8].filter((k) => c[k]).map((k) => `<div class="hab ${c[8] ? "par tres" : dois ? "par" : ""}"><div class="obj">${quadro2(c[k])}</div><div><b>${c[k + 1]}</b>${c[k + 2]}</div></div>`).join("")}<div class="acoes"><button class="btn" data-a="luta">Aceitar missão</button><button class="btn sec men" data-a="baralho">Ver baralho</button>${run.caracteristicas.length ? '<button class="btn sec men" data-a="regrasdarun">Características</button>' : ""}${K2.moedas ? `<span class="paga">${moeda2(K2.moedas)}</span>` : ""}</div></div>
 ${novo ? `<div class="chao" style="left:120px;top:950px;width:700px;height:90px"></div><img class="chefao" src="${che_ratos_default}" alt="${E.name}" style="left:125px;top:85px;height:925px">` : `<div class="caixa" style="left:130px;top:215px;width:610px;height:610px;transform:rotate(-4deg)">${quadro2("heroi_" + id)}</div>`}<div class="nomec" style="top:${novo ? 905 : 800}px"><i>${us("cera")}<span class="num">${vidaDoChefe(id, run.caracteristicas)}</span></i>${E.name}</div>`;
     },
     // Quadro de Missões: dois chefes, um serviço.
@@ -10803,7 +11136,7 @@ ${novo ? `<div class="chao" style="left:120px;top:950px;width:700px;height:90px"
     const ids2 = Object.keys(q).sort((x, y) => CARDS[x].cost - CARDS[y].cost || CARDS[x].name.localeCompare(CARDS[y].name)), s = ids2.length > 14 ? 0.48 : ids2.length > 7 ? 0.6 : 0.66;
     return `<div class="grade" ${s === 0.6 ? 'style="padding:0 90px"' : ""}>${ids2.map((id) => mini(id, s, rem ? `data-a="${acao}" data-v="${id}"` : "", q[id])).join("")}</div>`;
   }
-  var invocadas = (id) => ({ ratos: ["rato_ficha", "ratazana_real"], slime: ["gosma_ficha", "gosmicula"], goblins: ["caixa", "goblin_ficha"], bruxa: ["lama", "sapo_ficha"], troll: ["pedrinha"], mimico: ["bau_ficha", "espada_ficha"], disco: ["homenzinho_ficha"], silverpawn: ["fa_ficha"], medusa: ["atena"], flautista: ["rato_fa", "ratinho", "tartaruguinha"], semcabeca: ["cavalinho", "aldeao_furioso"], paladino: ["estatua_feia"], lince: ["espada_madeira", "espada_montanha"], cobra: ["barril", "guarda_plantao", "reforco", "soldado48"], contrario: ["valdir"], blabla: ["missao_prin"], provisorio: ["soldado48"] }[id] || []).filter((c) => CARDS[c] && !ENEMIES[id].deck[c]);
+  var invocadas = (id) => ({ ratos: ["rato_ficha", "ratazana_real"], slime: ["gosma_ficha", "gosmicula"], goblins: ["caixa", "goblin_ficha"], bruxa: ["lama", "sapo_ficha"], troll: ["pedrinha"], mimico: ["bau_ficha", "espada_ficha"], disco: ["homenzinho_ficha"], silverpawn: ["fa_ficha"], medusa: ["atena"], flautista: ["rato_fa", "ratinho", "tartaruguinha"], semcabeca: ["cavalinho", "aldeao_furioso"], paladino: ["estatua_feia"], lince: ["espada_madeira", "espada_montanha"], cobra: ["barril", "guarda_plantao", "reforco", "soldado48"], contrario: ["valdir"], blabla: ["missao_prin"], rodolf: ["irmao2", "irmao3", "recruta_orc", "presas"] }[id] || []).filter((c) => CARDS[c] && !ENEMIES[id].deck[c]);
   var livro = { aba: "cacador", sub: 0, ini: 0 };
   var semFicha = (l2) => l2.sort((x, y) => !!CARDS[x].descoberta - !!CARDS[y].descoberta || !!CARDS[x].token - !!CARDS[y].token || CARDS[x].cost - CARDS[y].cost || CARDS[x].name.localeCompare(CARDS[y].name));
   function gruposDe(aba3) {
@@ -11097,7 +11430,7 @@ ${novo ? `<div class="chao" style="left:120px;top:950px;width:700px;height:90px"
       repinta("baralhos");
     },
     testaCartas() {
-      abre2("Testar cartas novas", "Escolha até 6: elas já começam na sua mão, com 7 de mana. O resto do baralho é o novo da classe. Não mexe na run salva.", `<div class="debug"><div>${Object.keys(CLASSES).map((k) => botao2("ccls", k, CLASSES[k].name, k === teste.cls)).join("")}</div><div class="provas">${testadas(teste.cls).map((k) => mini(k, 0.42, `data-a="cpeg" data-v="${k}" aria-pressed="${teste.mao.includes(k)}"`)).join("")}</div><div>${["slime", "goblins", "troll", "silverpawn", "medusa", "provisorio"].map((k) => botao2("cini", k, ENEMIES[k].name, k === teste.ini)).join("")}</div><div><button class="btn gr" data-a="cvai">Lutar</button></div></div>`);
+      abre2("Testar cartas novas", "Escolha até 6: elas já começam na sua mão, com 7 de mana. O resto do baralho é o novo da classe. Não mexe na run salva.", `<div class="debug"><div>${Object.keys(CLASSES).map((k) => botao2("ccls", k, CLASSES[k].name, k === teste.cls)).join("")}</div><div class="provas">${testadas(teste.cls).map((k) => mini(k, 0.42, `data-a="cpeg" data-v="${k}" aria-pressed="${teste.mao.includes(k)}"`)).join("")}</div><div>${["slime", "goblins", "troll", "silverpawn", "medusa", "rodolf"].map((k) => botao2("cini", k, ENEMIES[k].name, k === teste.ini)).join("")}</div><div><button class="btn gr" data-a="cvai">Lutar</button></div></div>`);
     },
     ccls(v2) {
       teste.cls = v2;
@@ -11133,7 +11466,7 @@ ${novo ? `<div class="chao" style="left:120px;top:950px;width:700px;height:90px"
     livro() {
       const bt = (a, v2, t, on) => `<button class="btn men ${on ? "" : "sec"}" data-a="${a}" data-v="${v2}" aria-pressed="${on}">${t}</button>`, abas = [...Object.keys(CLASSES).map((k) => [k, CLASSES[k].name]), ["neutras", "Neutras"], ...TESTE ? [["inimigas", "Inimigas (teste)"]] : []];
       const G = gruposDe(livro.aba), [, lista] = G[livro.sub], mau = livro.aba === "inimigas", id = mau && lista[livro.ini], E = mau && ENEMIES[id], cartas = mau ? semFicha([...Object.keys(E.deck), ...invocadas(id)]) : lista, s = cartas.length > 12 ? 0.46 : cartas.length > 8 ? 0.56 : 0.6;
-      const sub = mau ? `${E.hp} de vida, ${Object.values(E.deck).reduce((a, n) => a + n, 0)} cartas. ${(E.passives || (E.passive ? [E.passive] : [])).map((p2) => `<b>${PASSIVES[p2].name}:</b> ${PASSIVES[p2].text}`).join(" ")}` : cartas.some(descobertaPresa) ? "Cumpra a condição da carta trancada, e ela passa a poder sair nas suas próximas recompensas." : "Toque em uma carta para ver de perto.";
+      const sub = mau ? `${E.hp} de vida, ${Object.values(E.deck).reduce((a, n) => a + n, 0)} cartas. ${(E.passives || (E.passive ? [E.passive] : [])).filter((p2) => !PASSIVES[p2].secret).map((p2) => `<b>${PASSIVES[p2].name}:</b> ${PASSIVES[p2].text}`).join(" ")}` : cartas.some(descobertaPresa) ? "Cumpra a condição da carta trancada, e ela passa a poder sair nas suas próximas recompensas." : "Toque em uma carta para ver de perto.";
       abre2("Compêndio", "", `<div class="livro"><div>${abas.map(([k, n]) => bt("laba", k, n, k === livro.aba)).join("")}</div>${G.length > 1 ? `<div>${G.map(([n], i) => bt("lsub", i, n, i === livro.sub)).join("")}</div>` : ""}${mau ? `<div>${lista.map((k, i) => bt("lini", i, ENEMIES[k].name, i === livro.ini)).join("")}</div>` : ""}</div><p class="${mau ? "miudo" : ""}">${sub}</p><div class="grade livreto">${cartas.map((c) => CARDS[c].descoberta ? celaDescoberta(c, mini(c, s)) : mini(c, s, "", mau ? E.deck[c] : 0)).join("")}</div>`);
     },
     laba(v2) {
@@ -11248,7 +11581,9 @@ ${novo ? `<div class="chao" style="left:120px;top:950px;width:700px;height:90px"
     const r2 = document.documentElement.style;
     r2.setProperty("--giro", DEITA ? "90deg" : "0deg");
     r2.setProperty("--s", ESC);
-    r2.setProperty("--t", Math.min(1.3, Math.max(1, 0.86 / ESC)));
+    const cel = ESC < 0.6;
+    document.documentElement.classList.toggle("cel", cel);
+    r2.setProperty("--t", Math.min(cel ? 1.55 : 1.3, Math.max(1, 0.86 / ESC)));
     if (V && T_.hidden) mao();
   }
   var mostraSom = () => {

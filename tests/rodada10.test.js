@@ -84,7 +84,7 @@ test('Rei dos Porcos: orcs têm Investida só com ele armado, e criatura roubada
   assert.ok(B.hasKw(x.b, o, 'Investida')); assert.ok(!B.hasKw(x.b, c, 'Investida'));
 });
 test('Orcs: espinhos, irmãos, carrasco, condenado, capitã e campeão', () => {
-  const a = setup({ mine: ['cavaleiro'], foes: ['guarda_espinhos'], arma: 'katana', cls: 'shinobi' }), v = a.p.hp;
+  const a = setup({ mine: ['cavaleiro'], foes: ['guarda_espinhos'], arma: 'katana', cls: 'shinobi' }), v = a.p.hp; a.p.passives = []; // sem a passiva do Shinobi, que tira 1 do dano devolvido
   B.heroAttack(a.b, a.f[0].uid); assert.equal(a.p.hp, v - 1 - 1); // 1 de volta e 1 dos espinhos
   const i = setup({ mine: ['cavaleiro'], foes: ['irmao1'] }); B.attack(i.b, i.m[0].uid, i.f[0].uid); assert.deepEqual(ids(i.e), ['irmao2']);
   i.e.board[0].hp = 0; B.endTurn(i.b); assert.ok(ids(i.e).includes('irmao3'));
