@@ -20,7 +20,7 @@ export function contaTipos(deck, cls) { const n = Object.fromEntries(Object.keys
 const MINIMO = 3; // cartas do tipo para ele contar como plano de jogo
 export function motivo(run, id) {
   const n = contaTipos(run.deck, run.cls), tipo = [...estilosDe(id)].sort((x, y) => n[y] - n[x])[0];
-  return n[tipo] >= MINIMO ? { tipo, n: n[tipo], texto: `Combina com ${CLASSES[run.cls].archetypes[tipo]}: ${n[tipo]} cartas no baralho` } : null;
+  return n[tipo] >= MINIMO ? { tipo, n: n[tipo] } : null;
 }
 // Peso no sorteio: carta que combina com o baralho aparece mais.
 export function peso(run, id) {

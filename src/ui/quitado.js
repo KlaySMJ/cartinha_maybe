@@ -1,12 +1,7 @@
-// Carimbo "Quitado" da conclusão da run (e da falsa vitória do Rodolf): lacre de cera com o nome da guilda em volta e uma fita por cima.
-const pontas = Array.from({ length: 24 }, (_, i) => { const a = i * Math.PI / 12, b = a + Math.PI / 24, P = (r, t) => `${(200 + r * Math.cos(t)).toFixed(1)} ${(170 + r * Math.sin(t)).toFixed(1)}`; return `${i ? 'L' : 'M'}${P(158, a)}Q${P(166, (a + b) / 2)} ${P(150, b)}`; }).join('') + 'Z';
-const estrela = (x, y, s) => `<path transform="translate(${x} ${y}) scale(${s})" d="M0-10l3 6.500 7 .8-5.200 4.700 1.500 7L0 5.500-6.300 9l1.500-7L-10-2.700l7-.8z" fill="#ffe6b0"/>`;
+// Selo "Quitado" da conclusão da run (e da falsa vitória do Rodolf): a folha do contrato com os dez serviços marcados e a palavra carimbada em tinta por cima.
+const caixas = Array.from({ length: 10 }, (_, i) => `<g transform="translate(${92 + i % 5 * 46} ${112 + (i / 5 | 0) * 46})"><rect width="30" height="30" rx="5" fill="#fffaf0" stroke="#1a1020" stroke-width="5"/><path d="M6 15l8 9 17-24" fill="none" stroke="#2f9e76" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></g>`).join('');
 export const QUITADO = `<div class="quitado" role="img" aria-label="Quitado"><svg viewBox="0 0 400 340">
-<defs><path id="qt-c" d="M84 170a116 116 0 0 1 232 0"/><path id="qt-b" d="M72 170a128 128 0 0 0 256 0"/></defs>
-<path d="${pontas}" fill="#c22a50" stroke="#1a1020" stroke-width="9" stroke-linejoin="round"/><path d="M62 128a144 144 0 0 1 116-100" fill="none" stroke="#ff8fa9" stroke-width="8" stroke-linecap="round"/>
-<circle cx="200" cy="170" r="134" fill="none" stroke="#8d1838" stroke-width="5"/><circle cx="200" cy="170" r="92" fill="#a81f43" stroke="#8d1838" stroke-width="5"/>
-<g fill="#ffe6b0" font-family="Gra" font-weight="800" font-size="27" text-anchor="middle"><text><textPath href="#qt-c" startOffset="50%" textLength="258">GUILD FOR HIRE</textPath></text><text font-size="22"><textPath href="#qt-b" startOffset="50%" textLength="222">DEZ SERVIÇOS</textPath></text></g>
-${estrela(200, 108, 1.7)}${estrela(166, 118, 1)}${estrela(234, 118, 1)}${estrela(200, 234, 1.7)}${estrela(166, 224, 1)}${estrela(234, 224, 1)}
-<g stroke="#1a1020" stroke-width="8" stroke-linejoin="round"><path d="M4 146h52v62H4l18-31zM396 146h-52v62h52l-18-31z" fill="#c98a1f"/><path d="M34 208v18l24-18zM366 208v18l-24-18z" fill="#7a4d10"/><path d="M34 132q166-14 332 0v76q-166-14-332 0z" fill="#f4be3f"/></g>
-<path d="M46 143q154-12 308 0" fill="none" stroke="#fff0bf" stroke-width="5" stroke-linecap="round"/>
-<text x="200" y="190" font-family="Gra" font-weight="800" font-size="64" text-anchor="middle" textLength="270" lengthAdjust="spacingAndGlyphs" fill="#fffaf0" stroke="#1a1020" stroke-width="13" stroke-linejoin="round" paint-order="stroke fill">QUITADO</text></svg></div>`;
+<path d="M62 22l262-8 14 292-34 14-30-12-34 15-32-13-34 14-32-13-32 14-34-13z" fill="#f3e3bd" stroke="#1a1020" stroke-width="9" stroke-linejoin="round"/><path d="M324 14l14 292-34 14-6-305z" fill="#dcc48f"/>
+<text x="192" y="78" font-family="Gra" font-weight="800" font-size="38" text-anchor="middle" fill="#1a1020">CONTRATO</text><path d="M88 92h212" stroke="#1a1020" stroke-width="5" stroke-linecap="round"/>
+${caixas}<path d="M88 288q14-26 24-6t24-4 26 0 30-4" fill="none" stroke="#3d4aa8" stroke-width="5" stroke-linecap="round"/>
+<g transform="rotate(-9 200 218)" fill="none" stroke="#c81e46"><rect x="14" y="170" width="372" height="98" rx="14" fill="#fbeed0" stroke-width="11"/><rect x="29" y="185" width="342" height="68" rx="7" stroke-width="4"/><text x="200" y="244" font-family="Gra" font-weight="800" font-size="70" text-anchor="middle" textLength="312" lengthAdjust="spacingAndGlyphs" fill="#c81e46" stroke="none">QUITADO</text></g></svg></div>`;

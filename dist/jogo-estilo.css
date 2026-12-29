@@ -3145,40 +3145,22 @@ svg .f {
 }
 .resumo {
   left: 960px;
-  top: 290px;
+  top: 286px;
   width: 900px;
   display: flex;
-  gap: 16px;
-  align-items: stretch;
-}
-.resumo > div {
-  background: var(--papel);
-  color: var(--ink);
-  border: 5px solid var(--ink);
-  border-radius: 12px 16px 11px 15px;
-  padding: 10px 20px;
-  font: 700 calc(19px*var(--t))/1.15 Gra;
-  text-align: center;
-}
-.resumo b {
-  display: block;
-  font: 800 calc(50px*var(--t))/1 Gra;
-}
-.resumo .pas {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  text-align: left;
+  gap: 20px;
 }
 .resumo i {
   position: relative;
-  flex: none;
   display: block;
-  width: 76px;
-  height: 76px;
+  width: 104px;
+  height: 104px;
   border-radius: 50%;
-  border: 4px solid var(--ink);
+  border: 6px solid var(--ink);
+  box-shadow: 0 0 0 5px var(--latao), 0 9px 0 5px #1a102059;
   overflow: hidden;
+  cursor: help;
+  margin: 5px;
 }
 .hab.par.tres {
   margin-top: 14px;
@@ -4668,7 +4650,7 @@ dfn {
   right: 20px;
   top: 96px;
   width: 450px;
-  height: 360px;
+  height: 430px;
   z-index: 78;
   display: flex;
   flex-direction: column;
@@ -4718,17 +4700,253 @@ dfn {
 }
 #historico p {
   position: static;
-  margin: 5px 0 5px 16px;
   font-size: inherit;
-  opacity: .88;
 }
-#historico p.forte {
-  margin-left: 0;
-  font-weight: 700;
-  opacity: 1;
+#historico .jogada {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px 10px;
+  padding: 8px 10px;
+  margin: 7px 0;
+  background: #3b3566;
+  border-left: 9px solid var(--ceu);
+  border-radius: 8px 12px 9px 11px;
 }
-#historico p.pas {
+#historico .jogada.dele {
+  background: #4d2b46;
+  border-color: #ff7d9c;
+}
+.fig {
+  position: relative;
+  flex: none;
+  display: block;
+  width: 72px;
+  height: 72px;
+  border: 4px solid var(--ink);
+  border-radius: 12px;
+  background: #5a4a70;
+}
+.fig[data-hc] {
+  cursor: pointer;
+}
+.fig[data-hc]:hover {
+  border-color: var(--manila);
+}
+.fig > .quadro,
+.fig > svg:first-child {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 8px;
+  overflow: hidden;
+}
+.fig.med,
+.fig.med > .quadro {
+  border-radius: 50%;
+}
+.fig.mini {
+  width: 42px;
+  height: 42px;
+  margin-left: -20px;
+  align-self: flex-end;
+}
+.fig .cara {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 8px;
+  object-fit: cover;
+  object-position: 50% 0;
+}
+.fig.morta > .quadro {
+  filter: grayscale(1) brightness(.6);
+}
+.fig b {
+  position: absolute;
+  right: -11px;
+  bottom: -11px;
+  min-width: 30px;
+  box-sizing: border-box;
+  padding: 3px 5px;
+  border: 3px solid var(--ink);
+  border-radius: 15px;
+  font: 800 20px/1 Gra;
+  text-align: center;
+  color: #fff;
+  background: #d8344f;
+}
+.fig b.mais {
+  background: #2f9e76;
+}
+.fig b.novo {
+  background: #4a4fb5;
+  right: auto;
+  left: -11px;
+  bottom: auto;
+  top: -11px;
+}
+.fig .morte {
+  position: absolute;
+  right: -12px;
+  top: -12px;
+  width: 32px;
+  height: 32px;
+}
+.sinal {
+  flex: none;
+  width: 36px;
+  height: 36px;
+}
+.sinal,
+.fig .morte {
+  fill: none;
+  stroke: var(--papel);
+  stroke-width: 3.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.sinal .c {
+  fill: var(--manila);
+  stroke: var(--ink);
+}
+.fig .morte {
+  stroke: var(--ink);
+}
+.fig .morte .c {
+  fill: var(--papel);
+}
+#historico .res {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+#historico small {
+  font-size: calc(16px*var(--t));
+  line-height: 1.1;
+  max-width: 150px;
+}
+#historico .nota-h {
+  max-width: 100%;
+}
+.livro .abas {
+  gap: 0;
+  border-bottom: 5px solid var(--latao);
+  align-self: center;
+}
+.livro .abas .btn.men {
+  font-size: calc(24px*min(var(--t), 1.3));
+  margin: 0 5px;
+  border-bottom: 0;
+  border-radius: 14px 14px 0 0;
+  box-shadow: none;
+  transform: none;
+}
+.livro + .ficha {
+  height: 660px;
+  margin-bottom: 20px;
+}
+#tela .deck {
+  top: 142px;
+  height: 150px;
+  padding: 11px 22px 8px 160px;
+}
+#tela .deck b {
+  white-space: nowrap;
+}
+.cel #tela .deck span {
+  font-size: 23px;
+  line-height: 1.12;
+}
+.deck small {
+  display: block;
+  font: 700 calc(18px*min(var(--t), 1.35))/1.15 Gra;
+  color: var(--ceu);
+  margin-bottom: 3px;
+}
+#tela .deck span {
+  line-height: 1.2;
+}
+.minhas {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 900px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 26px;
+  font-size: calc(20px*var(--t));
+}
+.minhas > b {
+  font: 700 calc(23px*var(--t))/1 Gra;
   color: var(--manila);
+}
+.minhas .tem {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: help;
+}
+.minhas .obj {
+  position: relative;
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  border: 5px solid var(--ink);
+  overflow: hidden;
+}
+.passivas .obj {
+  position: relative;
+  flex: none;
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  border: 5px solid var(--ink);
+  overflow: hidden;
+}
+.gloss b em {
+  font: 700 .68em/1 Gra;
+  color: var(--ceu);
+  margin-left: 8px;
+}
+.doclasse .fc > p {
+  text-align: left;
+  margin: 12px 0 0;
+  font-size: calc(18px*var(--t));
+  line-height: 1.25;
+}
+.doclasse .fc > p b {
+  display: block;
+  color: var(--manila);
+}
+#cartas:has(.livro) {
+  align-items: start;
+}
+#cartas:has(.livro) .cx {
+  margin-top: 574px;
+}
+.cel .lutas.filas > div {
+  font-size: 19px;
+  line-height: 1.15;
+}
+.cel .lutas.filas b {
+  font-size: 24px;
+}
+.cel .lutas.filas {
+  gap: 10px 18px;
+  top: 452px;
+}
+.cel .resumo i {
+  width: 86px;
+  height: 86px;
+}
+.cel .cqs {
+  max-height: 600px;
+}
+.cel .resumo {
+  top: 300px;
 }
 
 /* src/styles/index.css */

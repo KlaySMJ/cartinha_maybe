@@ -9,7 +9,7 @@ import { CLASSES } from '../src/data/classes/index.js';
 import { ENEMIES } from '../src/data/enemies/index.js';
 import * as B from '../src/engine/battle/index.js';
 import { enemyAction } from '../src/engine/ai/index.js';
-import { desenhaDiario, novoDiario } from '../src/ui/diario.js';
+import { desenhaDiario, frase, novoDiario } from '../src/ui/diario.js';
 
 test('Palavras-chave: toda palavra de carta existe, todo termo do catálogo é usado, e a troca não muda o texto', () => {
   const textos = [...Object.values(CARDS), ...Object.values(PASSIVES)].map(d => [...(d.kw || []), d.tribute ? 'Tributo' : '', d.text || ''].join('. '));
@@ -40,22 +40,28 @@ function joga(enemyId, seed, turnos, cls = 'cacador') {
   }
   return { b, d, l: d.linhas() };
 }
-test('Histórico: toda luta vira frases inteiras, sem erro, contra todos os chefes', () => {
+const textos = (d, b) => d.linhas().map(l => frase(l, b.sides.enemy.name));
+test('Histórico: toda luta vira jogadas com frase e desenho, sem erro, contra todos os chefes', () => {
   for (const id of Object.keys(ENEMIES)) {
     const { l, d, b } = joga(id, 4, 7); assert.ok(l.length > 8, id);
-    for (const x of l) assert.ok(x.x && !/undefined|null|NaN|\[object/.test(x.x), `${id}: ${x.x}`);
+    for (const x of textos(d, b)) assert.ok(x.length > 3 && !/undefined|null|NaN|\[object/.test(x), `${id}: ${x}`);
+    const h = desenhaDiario(l, b.sides.enemy.name, k => `<i>${k}</i>`); assert.ok(!/undefined|null|NaN|\[object/.test(h), id);
     assert.deepEqual(JSON.parse(JSON.stringify(d.salvo())), d.salvo()); assert.ok(l.some(x => x.t > 0) && l.some(x => x.t < 0));
-    for (const x of l) if (x.x.startsWith(`${b.sides.enemy.name} recebeu`)) assert.match(x.x, /recebeu \d+ cartas?\.$/);
+    for (const x of l) if (x.k === 'compra' && x.l === 'enemy') assert.ok(x.r.every(r => r.q === 'mao'), id);
   }
 });
-test('Histórico: carta comprada pelo inimigo não tem nome, e passiva secreta não aparece antes da hora', () => {
-  const { b, l } = joga('rodolf', 9, 6); assert.ok(l.some(x => /^Rodolf recebeu \d/.test(x.x)));
-  if (!b.sides.enemy.once.rise) assert.ok(!l.some(x => x.x.includes(PASSIVES[b.sides.enemy.passives.find(i => PASSIVES[i].secret)].name)));
+test('Histórico: o dano e as mortes ficam na jogada que os causou', () => {
+  const { d, b } = joga('troll', 4, 6), a = d.linhas().filter(l => l.k === 'ataca'); assert.ok(a.length > 1);
+  assert.ok(a.every(l => l.r.length)); assert.ok(a.some(l => l.r.some(r => r.d))); assert.ok(textos(d, b).some(x => /atacou/.test(x)));
 });
-test('Histórico: só mostra o que já foi animado, junta compras seguidas e volta igual depois de salvo', () => {
-  const { b, d, l } = joga('lobo', 3, 2); assert.ok(l.some(x => /^Você comprou .+\./.test(x.x)));
-  const antes = d.linhas().length; B.endTurn(b); const evs = b.events.splice(0); for (const ev of evs) d.anota(ev);
-  assert.equal(d.linhas().length, antes); for (const ev of evs) d.mostrou(ev); assert.ok(d.linhas().length > antes);
-  const volta = novoDiario({ ...JSON.parse(JSON.stringify(d.salvo())) }); assert.deepEqual(volta.linhas(), d.linhas());
-  assert.ok(desenhaDiario(d.linhas(), 'Lobo').includes('Seu turno 1')); assert.ok(desenhaDiario([], 'Lobo').includes('Nada'));
+test('Histórico: carta comprada pelo inimigo não tem nome, e passiva secreta não aparece antes da hora', () => {
+  const { b, d } = joga('rodolf', 9, 6), T = textos(d, b); assert.ok(T.some(x => /Rodolf comprou.*carta escondida/.test(x)));
+  assert.ok(!b.sides.enemy.once.rise); assert.ok(!T.some(x => x.includes(PASSIVES[b.sides.enemy.passives.find(i => PASSIVES[i].secret)].name)));
+});
+test('Histórico: só mostra o que já foi animado e volta igual depois de salvo', () => {
+  const { b, d } = joga('lobo', 3, 2); assert.ok(textos(d, b).some(x => /^Você comprou/.test(x)));
+  const antes = JSON.stringify(d.linhas()); B.endTurn(b); const evs = b.events.splice(0); for (const ev of evs) d.anota(ev);
+  assert.equal(JSON.stringify(d.linhas()), antes); for (const ev of evs) d.mostrou(ev); assert.notEqual(JSON.stringify(d.linhas()), antes);
+  const volta = novoDiario(JSON.parse(JSON.stringify(d.salvo()))); assert.deepEqual(volta.linhas().map(l => frase(l, 'Lobo')), d.linhas().map(l => frase(l, 'Lobo')));
+  assert.ok(desenhaDiario(d.linhas(), 'Lobo', () => '').includes('Seu turno 1')); assert.ok(desenhaDiario([], 'Lobo', () => '').includes('Nada'));
 });

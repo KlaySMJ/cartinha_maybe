@@ -63,7 +63,7 @@ test('Oferta de carta especial: só especiais, e pelo menos uma combina com o ba
     const o = makeSpecials(run); assert.equal(new Set(o).size, 3); assert.ok(o.every(id => CARDS[id].special === cls && !run.deck.includes(id))); assert.ok(o.some(id => motivo(run, id)), `${cls} ${tipo}`);
   }
   const run = newRun(1, 'shinobi'); run.deck = Array(9).fill('wasabi').concat(['rodizio', 'critica', 'esteira_sushi', 'vigilancia']);
-  assert.ok(peso(run, 'chuva') > 5 * peso(run, 'kitsune')); assert.match(motivo(run, 'chuva').texto, /Veneno: 4/); assert.equal(motivo(run, 'kitsune'), null);
+  assert.ok(peso(run, 'chuva') > 5 * peso(run, 'kitsune')); assert.deepEqual(motivo(run, 'chuva'), { tipo: 'veneno', n: 4 }); assert.equal(motivo(run, 'kitsune'), null);
 });
 
 test('Caçador: as sete fazem o que dizem', () => {

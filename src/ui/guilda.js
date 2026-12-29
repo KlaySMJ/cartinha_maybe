@@ -67,23 +67,27 @@ ${pronto ? `<textarea readonly rows="3" aria-label="Resultado para copiar">${pro
 export const textoDoDia = (dia, run) => (run?.dia ? resumoDoDia(run) : ficha.dias[dia]);
 
 /* ---------- Ficha da Guilda ---------- */
-const ABAS = { resumo: 'Resumo', chefes: 'Chefes', recordes: 'Recordes', historico: 'Histórico', balcao: 'Balcão' };
+const ABAS = { resumo: 'Resumo', chefes: 'Chefes', recordes: 'Recordes', historico: 'Histórico' };
 let aba = 'resumo'; export const trocaAbaFicha = k => { aba = k; };
+// Janela da Guilda: três partes no topo. A Ficha tem as próprias abas embaixo.
+export const partesGuilda = p => `<div class="abas">${[['ficha', 'Ficha'], ['conquistas', 'Conquistas'], ['balcao', 'Balcão']].map(([k, n]) => botao('gaba', k, n, k === p)).join('')}</div>`;
 const RECORDES = [['golpe', 'Maior golpe de uma criatura', n => `${n} de dano`], ['arma', 'Arma mais forte em um ataque', n => `${n} de ataque`], ['venenoUm', 'Maior Veneno em uma criatura', num], ['invocou', 'Criaturas em campo no mesmo turno', num], ['acao', 'Criaturas destruídas em uma ação', num], ['magiasTurno', 'Magias no mesmo turno', num], ['cura', 'Vida recuperada em um turno', num], ['protecao', 'Danos anulados em uma luta', num], ['ativacao', 'Mesma passiva em uma luta', n => `${n} vezes`], ['efeitos', 'Dano por efeitos em uma luta', num]];
 const TOTAIS = [['lutas', 'Lutas vencidas'], ['dano', 'Dano aos chefes'], ['criaturas', 'Criaturas em campo'], ['derrotou', 'Criaturas destruídas'], ['veneno', 'Veneno aplicado'], ['capturas', 'Capturas'], ['scripts', 'Scripts Prontos jogados'], ['tributos', 'Tributos pagos'], ['melhorias', 'Melhorias de arma'], ['dias', 'Serviços do Dia']];
 const tab = l => `<dl class="nums">${l.map(([t, n]) => `<div><dt>${t}</dt><dd>${n}</dd></div>`).join('')}</dl>`;
 const quando = t => new Date(t).toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' });
 const ONDE = { titulo: 'Embaixo do nome da classe.', verso: 'Costas do seu baralho.', moldura: 'Placa do herói e cartas de criatura.', sineta: 'Cor e som.' };
+// Também aparece no Compêndio.
+export const listaChefes = () => `<div class="chefes">${Object.keys(ENEMIES).map(id => { const c = ficha.chefes[id], v = c?.v || 0; return `<div class="${v ? '' : 'falta'}"><i>${quadro('heroi_' + id)}</i><b>${c ? ENEMIES[id].name : '???'}</b><span>${c ? `${num(v)} V · ${num(c.d)} D` : `Rodada ${ENEMIES[id].round}`}</span></div>`; }).join('')}</div>`;
 const CORPO = {
   resumo: () => { const T = Object.keys(CLASSES).map(c => perfilDe(ficha, c)), runs = T.reduce((n, p) => n + p.runs, 0);
     return `<div class="tresfichas">${Object.keys(CLASSES).map(c => { const p = perfilDe(ficha, c); return `<div class="fc"><div class="rosto" data-cls="${c}"><img src="${heroi(c)}" alt=""></div><div><b>${CLASSES[c].name}${tituloEmUso()}</b>${carimbo(CLASSES_CONTRATO[nivelLiberado(ficha, c)])}</div>${tab([['Runs', num(p.runs)], ['Vitórias', num(p.vitorias)], ['Melhor rodada', p.rodada || '–'], ['Menos turnos', p.turnos || '–']])}</div>`; }).join('')}</div>
 ${runs ? '' : '<p>Sua ficha está em branco. Termine uma run e ela começa a contar.</p>'}`; },
-  chefes: () => `<div class="chefes">${Object.keys(ENEMIES).map(id => { const c = ficha.chefes[id], v = c?.v || 0; return `<div class="${v ? '' : 'falta'}"><i>${quadro('heroi_' + id)}</i><b>${c ? ENEMIES[id].name : '???'}</b><span>${c ? `${num(v)} V · ${num(c.d)} D` : `Rodada ${ENEMIES[id].round}`}</span></div>`; }).join('')}</div>`,
+  chefes: () => listaChefes(),
   recordes: () => `<div class="duas"><div><h3>Recordes</h3>${tab(RECORDES.map(([k, t, f]) => [t, ficha.rec[k] ? f(ficha.rec[k]) : '–']))}</div><div><h3>Totais</h3>${tab(TOTAIS.map(([k, t]) => [t, num(ficha.soma[k])]))}</div></div>`,
   historico: () => (ficha.historico.length ? `<div class="hist">${ficha.historico.map(h => `<div class="${h.venceu ? 'sim' : ''}"><span>${quando(h.em)}${h.dia ? '<br>do dia' : ''}</span>${carimbo(CLASSES_CONTRATO[h.nivel])}<div><b>${CLASSES[h.cls].name}, ${nomeDoBaralho(h.cls, h.baralho)}</b>${h.venceu ? 'Dez serviços cumpridos' : `Caiu na rodada ${h.rodada} para: ${ENEMIES[h.chefe]?.name ?? '?'}`} em ${h.turnos} turnos.</div>${h.func && CARDS[h.func.id] ? `<i title="Funcionário do Mês">${quadro(h.func.id)}</i>` : '<i></i>'}</div>`).join('')}</div>` : '<p>Nenhuma run terminada ainda.</p>'),
   // Balcão Personalizado: os prêmios das conquistas, separados por tipo. Nenhum muda a força.
   balcao: () => `<div class="balcoes">${Object.keys(TIPOS).map(t => { const l = Object.keys(CONQUISTAS).filter(id => CONQUISTAS[id].premio?.tipo === t), meus = l.filter(temPremio), uso = emUso(t);
     return `<div><h3>${TIPOS[t]} <small>${meus.length} de ${l.length}</small></h3><p>${ONDE[t]}</p></div><div class="vitrine"><button class="premiado ${uso ? '' : 'sim'}" data-a="tirapremio" data-v="${t}" aria-pressed="${!uso}"><span>Original</span></button>${meus.map(id => { const p = CONQUISTAS[id].premio; return `<button class="premiado ${uso === p ? 'sim' : ''}" data-a="poepremio" data-v="${id}" aria-pressed="${uso === p}">${t === 'titulo' ? '' : amostra(p)}<span>${p.nome}</span></button>`; }).join('')}</div>`; }).join('')}</div>`,
 };
-export const telaFicha = () => ['Ficha da Guilda', '', `<div class="livro"><div>${Object.entries(ABAS).map(([k, n]) => botao('fichaaba', k, n, k === aba)).join('')}</div></div><div class="ficha">${CORPO[aba]()}</div>`];
+export const telaFicha = () => ['Guilda', '', `<div class="livro">${partesGuilda(aba === 'balcao' ? 'balcao' : 'ficha')}${aba === 'balcao' ? '' : `<div>${Object.entries(ABAS).map(([k, n]) => botao('fichaaba', k, n, k === aba)).join('')}</div>`}</div><div class="ficha">${CORPO[aba]()}</div>`];
 export { NIVEL_MAX };

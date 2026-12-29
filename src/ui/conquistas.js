@@ -97,9 +97,10 @@ function item(id) {
   return `<div class="cq ${feita ? 'feita' : c.grau > 1 ? 'meia' : ''}" style="--cor:${COR[c.cat]}"><i class="med">${feita || c.grau > 1 ? MEDALHA : '<svg viewBox="0 0 100 100"><use href="#s-cadeado"/></svg>'}${pinos}</i><div class="qual"><b>${oculta ? '???' : c.nome}</b><span>${oculta ? 'Conquista secreta.' : c.req}</span>${feita ? `<em>${c.texto}</em>` : c.meta ? `${antes ? `<em>${antes}</em>` : ''}<u role="img" aria-label="${num(n)} de ${num(c.meta)}"><i style="width:${100 * n / c.meta}%"></i><small>${num(n)} de ${num(c.meta)}</small></u>` : ''}</div>
 <div class="premio">${oculta ? '<i class="am tit">?</i>' : amostra(p)}<span>${oculta ? 'Prêmio secreto' : `${TIPOS[p.tipo]}<br><b>${p.nome}</b>`}</span>${pode ? `<button class="btn men ${usa ? '' : 'sec'}" data-a="cqusa" data-v="${dono}" aria-pressed="${usa}">${usa ? 'Em uso' : 'Usar'}</button>` : ''}</div></div>`;
 }
-export function telaConquistas(teste) {
+// partes: as abas da janela da Guilda.
+export function telaConquistas(teste, partes = '') {
   const feitas = l => l.filter(feito).length, da = k => ids.filter(id => CONQUISTAS[id].cat === k), bt = (a, v, t, on) => `<button class="btn men ${on ? '' : 'sec'}" data-a="${a}" data-v="${v}" aria-pressed="${on}">${t}</button>`;
-  return [`Conquistas`, `${feitas(ids)} de ${ids.length}`, `<div class="livro"><div>${Object.keys(CATEGORIAS).map(k => bt('cqaba', k, `${CATEGORIAS[k]} ${feitas(da(k))}/${da(k).length}`, k === aba)).join('')}</div>${teste ? `<div>${bt('cqtudo', '', tudo ? 'Mostrando todas (teste)' : 'Mostrar todas (teste)', tudo)}</div>` : ''}</div><div class="cqs">${cartoes(aba).map(item).join('')}</div>`];
+  return ['Guilda', '', `<div class="livro">${partes}<div>${Object.keys(CATEGORIAS).map(k => bt('cqaba', k, `${CATEGORIAS[k]} ${feitas(da(k))}/${da(k).length}`, k === aba)).join('')}</div>${teste ? `<div>${bt('cqtudo', '', tudo ? 'Mostrando todas (teste)' : 'Mostrar todas (teste)', tudo)}</div>` : ''}</div><p class="miudo">${feitas(ids)} de ${ids.length} conquistas</p><div class="cqs">${cartoes(aba).map(item).join('')}</div>`];
 }
 export const trocaAba = k => { aba = k; };
 export const mostraTudo = () => { tudo = !tudo; };
