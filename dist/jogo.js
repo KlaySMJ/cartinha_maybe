@@ -3158,7 +3158,46 @@
       "Para liberar": "To unlock",
       "Mudou na luta": "Changed in battle",
       "Só o nome ou o desenho": "Only the name or the art",
-      "Esquivo": "Elusive"
+      "Esquivo": "Elusive",
+      "A senha precisa ter pelo menos 6 caracteres.": "The password needs at least 6 characters.",
+      "Apagar a conta": "Delete account",
+      "Apagar a conta?": "Delete the account?",
+      "Conferindo a conta…": "Checking the account…",
+      "Confira o e-mail.": "Check the email address.",
+      "Conta": "Account",
+      "Continuar esta": "Continue this one",
+      "Criar conta": "Create account",
+      "Digite a senha.": "Enter the password.",
+      "Digite o e-mail.": "Enter the email address.",
+      "E-mail ou senha errados.": "Wrong email or password.",
+      "E-mail": "Email",
+      "Entrar para salvar o progresso": "Sign in to save your progress",
+      "Entrar": "Sign in",
+      "Entre para continuar do mesmo ponto em outro aparelho. Sem conta, o jogo continua salvando só neste.": "Sign in to pick up where you left off on another device. Without an account, the game keeps saving on this one only.",
+      "Esqueci a senha": "Forgot password",
+      "Há uma run neste aparelho e outra na conta. A que você não escolher some. Conquistas e desbloqueios não mudam.": "There is one run on this device and another in the account. The one you don't choose is lost. Achievements and unlocks don't change.",
+      "Já existe uma conta com esse e-mail. Use Entrar.": "An account with this email already exists. Use Sign in.",
+      "Muitas tentativas. Espere alguns minutos.": "Too many attempts. Wait a few minutes.",
+      "Na conta": "In the account",
+      "Neste aparelho": "On this device",
+      "Não deu certo. Tente de novo.": "That didn't work. Try again.",
+      "Não deu para salvar na conta agora. O progresso está neste aparelho e o jogo tenta de novo.": "Couldn't save to the account right now. Your progress is on this device and the game will try again.",
+      "O progresso guardado na conta some de vez. O deste aparelho continua aqui. Digite a senha para confirmar.": "The progress stored in the account is gone for good. The progress on this device stays. Enter the password to confirm.",
+      "Progresso salvo na conta às {0}.": "Progress saved to the account at {0}.",
+      "Qual Serviço do Dia continuar?": "Which Daily Job to continue?",
+      "Qual run continuar?": "Which run to continue?",
+      "Rodada {0}, contra {1}": "Round {0}, against {1}",
+      "Sair da conta": "Sign out",
+      "Salvando na conta…": "Saving to the account…",
+      "Salvar agora": "Save now",
+      "Se houver uma conta com esse e-mail, chega uma mensagem para criar outra senha. Olhe também o spam.": "If there is an account with this email, you'll get a message to set a new password. Check your spam folder too.",
+      "Sem internet. O progresso está neste aparelho e vai para a conta quando a conexão voltar.": "No internet. Your progress is on this device and will go to the account when the connection returns.",
+      "Sem internet. Tente de novo quando a conexão voltar.": "No internet. Try again when the connection returns.",
+      "Senha errada.": "Wrong password.",
+      "Senha": "Password",
+      "um chefe a escolher": "a boss yet to be chosen",
+      "Decidir depois": "Decide later",
+      "{0} {0|vitória|vitórias}, {1} cartas": "{0} {0|win|wins}, {1} cards"
     }
   };
 
@@ -5069,7 +5108,46 @@
       "Para liberar": "Para desbloquear",
       "Mudou na luta": "Cambió en el combate",
       "Só o nome ou o desenho": "Solo el nombre o el dibujo",
-      "Esquivo": "Evasivo"
+      "Esquivo": "Evasivo",
+      "A senha precisa ter pelo menos 6 caracteres.": "La contraseña necesita al menos 6 caracteres.",
+      "Apagar a conta": "Borrar la cuenta",
+      "Apagar a conta?": "¿Borrar la cuenta?",
+      "Conferindo a conta…": "Revisando la cuenta…",
+      "Confira o e-mail.": "Revisa el correo.",
+      "Conta": "Cuenta",
+      "Continuar esta": "Continuar esta",
+      "Criar conta": "Crear cuenta",
+      "Digite a senha.": "Escribe la contraseña.",
+      "Digite o e-mail.": "Escribe el correo.",
+      "E-mail ou senha errados.": "Correo o contraseña incorrectos.",
+      "E-mail": "Correo",
+      "Entrar para salvar o progresso": "Entra para guardar el progreso",
+      "Entrar": "Entrar",
+      "Entre para continuar do mesmo ponto em outro aparelho. Sem conta, o jogo continua salvando só neste.": "Entra para continuar desde el mismo punto en otro dispositivo. Sin cuenta, el juego sigue guardando solo en este.",
+      "Esqueci a senha": "Olvidé la contraseña",
+      "Há uma run neste aparelho e outra na conta. A que você não escolher some. Conquistas e desbloqueios não mudam.": "Hay una partida en este dispositivo y otra en la cuenta. La que no elijas se pierde. Los logros y desbloqueos no cambian.",
+      "Já existe uma conta com esse e-mail. Use Entrar.": "Ya existe una cuenta con ese correo. Usa Entrar.",
+      "Muitas tentativas. Espere alguns minutos.": "Demasiados intentos. Espera unos minutos.",
+      "Na conta": "En la cuenta",
+      "Neste aparelho": "En este dispositivo",
+      "Não deu certo. Tente de novo.": "No funcionó. Inténtalo de nuevo.",
+      "Não deu para salvar na conta agora. O progresso está neste aparelho e o jogo tenta de novo.": "No se pudo guardar en la cuenta ahora. El progreso está en este dispositivo y el juego lo intentará de nuevo.",
+      "O progresso guardado na conta some de vez. O deste aparelho continua aqui. Digite a senha para confirmar.": "El progreso guardado en la cuenta se pierde para siempre. El de este dispositivo sigue aquí. Escribe la contraseña para confirmar.",
+      "Progresso salvo na conta às {0}.": "Progreso guardado en la cuenta a las {0}.",
+      "Qual Serviço do Dia continuar?": "¿Qué Servicio del Día continuar?",
+      "Qual run continuar?": "¿Qué partida continuar?",
+      "Rodada {0}, contra {1}": "Ronda {0}, contra {1}",
+      "Sair da conta": "Salir de la cuenta",
+      "Salvando na conta…": "Guardando en la cuenta…",
+      "Salvar agora": "Guardar ahora",
+      "Se houver uma conta com esse e-mail, chega uma mensagem para criar outra senha. Olhe também o spam.": "Si hay una cuenta con ese correo, llegará un mensaje para crear otra contraseña. Mira también el spam.",
+      "Sem internet. O progresso está neste aparelho e vai para a conta quando a conexão voltar.": "Sin internet. El progreso está en este dispositivo y pasará a la cuenta cuando vuelva la conexión.",
+      "Sem internet. Tente de novo quando a conexão voltar.": "Sin internet. Inténtalo de nuevo cuando vuelva la conexión.",
+      "Senha errada.": "Contraseña incorrecta.",
+      "Senha": "Contraseña",
+      "um chefe a escolher": "un jefe por elegir",
+      "Decidir depois": "Decidir después",
+      "{0} {0|vitória|vitórias}, {1} cartas": "{0} {0|victoria|victorias}, {1} cartas"
     }
   };
 
@@ -5371,9 +5449,9 @@
         if (l2.length) op.push([t("Força"), () => {
           for (const c of l2) g2.buff(c.uid, 1, 0);
         }]);
-        const [nome, faz2] = g2.oneOf(op);
+        const [nome, faz3] = g2.oneOf(op);
         g2.announce(nome);
-        faz2();
+        faz3();
       } }),
       convocar: magia("Convocar a Horda", "📯", 3, "Invoque dois Recrutas Orcs 1/1.", { ai: "invocar", needsSpace: true, play: (g2) => {
         g2.summon("recruta_orc");
@@ -5851,7 +5929,7 @@
   var titulo = (nome) => ({ tipo: "titulo", nome });
   var verso = (nome, a, b2, d) => ({ tipo: "verso", nome, cor: [a, b2], d });
   var moldura = (nome, fundo2, letra3 = "#1a1020") => ({ tipo: "moldura", nome, cor: [fundo2, letra3] });
-  var sineta = (nome, a, b2, botao3, som3) => ({ tipo: "sineta", nome, cor: [a, b2, botao3], som: som3 });
+  var sineta = (nome, a, b2, botao4, som3) => ({ tipo: "sineta", nome, cor: [a, b2, botao4], som: som3 });
   var TIPOS = { titulo: "Título", verso: "Verso", moldura: "Moldura", sineta: "Sineta" };
   var ROMANO = ["I", "II", "III", "IV"];
   var PROGRESSIVAS = [];
@@ -5962,10 +6040,10 @@
     carta: { nome: "Mão Extra", texto: "O chefe começa com 1 carta a mais.", peso: 0.15 },
     loja: { nome: "Estoque Baixo", texto: "Loja com 2 opções e 1 moeda a menos.", peso: 0.06, vale: (r2) => r2 > 3 },
     fas: { nome: "Casa Cheia", texto: "Chefe já com criatura nas rodadas 5 e 7.", peso: (r2) => r2 === 7 ? 0.8 : 0.1, vale: (r2) => PLANTAO_ANTES.includes(r2) },
-    mao: { nome: "Corte de Pessoal", texto: "Nas rodadas 3, 5 e 8, você começa com 1 carta a menos.", peso: 0.35, vale: (r2, lista) => MAO_MENOR.includes(r2) && !lista.includes("final") },
+    mao: { nome: "Corte de Pessoal", texto: "Nas rodadas 3, 5 e 8, você começa com 1 carta a menos.", peso: 0.35, vale: (r2, lista2) => MAO_MENOR.includes(r2) && !lista2.includes("final") },
     fragil: { nome: "Plano de Saúde Básico", texto: "Você começa cada luta com 3 de vida a menos.", peso: 0.2 },
     passiva: { nome: "Treinamento Corrido", texto: "Cada oferta de passiva mostra 2 opções em vez de 3.", peso: 0.1, vale: (r2) => r2 > 1 },
-    plantao: { nome: "Chefe de Plantão", texto: "Da rodada 6 em diante, o chefe começa com uma criatura em campo.", peso: 0.35, vale: (r2, lista) => r2 >= 6 && !(r2 === 7 && lista.includes("fas")) },
+    plantao: { nome: "Chefe de Plantão", texto: "Da rodada 6 em diante, o chefe começa com uma criatura em campo.", peso: 0.35, vale: (r2, lista2) => r2 >= 6 && !(r2 === 7 && lista2.includes("fas")) },
     final: { nome: "Juros sobre Juros", texto: "1 carta a menos em todas as lutas.", peso: 0.35 }
   };
   var ORDEM = Object.keys(CARACTERISTICAS);
@@ -5973,16 +6051,16 @@
   var caracteristicasDe = (nivel3) => ORDEM.slice(0, nivel3);
   var CORTES = [95, 91, 87, 82, 76, 69, 60, 50, 38, 25];
   var logit = (p2) => Math.log(p2 / (1 - p2));
-  function chance(id, cls2, lista = []) {
+  function chance(id, cls2, lista2 = []) {
     const p2 = Math.min(0.97, Math.max(0.02, (VITORIA[id]?.[cls2] ?? 80) / 100)), r2 = ENEMIES[id].round;
-    const peso2 = lista.reduce((n, k) => {
+    const peso2 = lista2.reduce((n, k) => {
       const c = CARACTERISTICAS[k];
-      return n + (c.vale && !c.vale(r2, lista) ? 0 : typeof c.peso === "function" ? c.peso(r2) : c.peso);
+      return n + (c.vale && !c.vale(r2, lista2) ? 0 : typeof c.peso === "function" ? c.peso(r2) : c.peso);
     }, 0);
     return 100 / (1 + Math.exp(+peso2.toFixed(4) - logit(p2)));
   }
-  function nota(id, cls2, lista = []) {
-    const p2 = chance(id, cls2, lista), i = CORTES.findIndex((n) => p2 >= n);
+  function nota(id, cls2, lista2 = []) {
+    const p2 = chance(id, cls2, lista2), i = CORTES.findIndex((n) => p2 >= n);
     return CLASSES_CONTRATO[i < 0 ? CORTES.length : i];
   }
   var PAGA = { F: 0, E: 0, D: 0, C: 0, B: 0, A: 1, "A+": 1, S: 2, "S+": 2, SS: 3, SSS: 3 };
@@ -7691,10 +7769,10 @@
     for (const x of [...side.board]) if (x.hp > 0 && !x.doomed) def(x).onCapture?.(ctx(b2, s, { self: x.uid }), c);
   }
   function trap(b2, s, c) {
-    const dono2 = other(s), side = b2.sides[dono2], campo2 = side.fields.find((f) => def(f).trap), max = campo2 && def(campo2).trap;
+    const dono2 = other(s), side = b2.sides[dono2], campo3 = side.fields.find((f) => def(f).trap), max = campo3 && def(campo3).trap;
     if (!max || c.hp <= 0 || c.hp > max || c.doomed || !b2.sides[s].board.includes(c)) return;
-    if (campo2.vezes > 1) campo2.vezes--;
-    else dropField(b2, dono2, campo2);
+    if (campo3.vezes > 1) campo3.vezes--;
+    else dropField(b2, dono2, campo3);
     capture(b2, dono2, c.uid);
   }
   function poison(b2, uid, n) {
@@ -7725,11 +7803,11 @@
     damageHero(b2, s, 1);
   }
   var maldicao = (card) => def(card).target?.[0] === "inimiga";
-  function attach(b2, s, c, card, extra = false, conta = true) {
-    if (card.id === "peca" && conta && c.owner === s) b2.sides[s].pecas++;
+  function attach(b2, s, c, card, extra = false, conta2 = true) {
+    if (card.id === "peca" && conta2 && c.owner === s) b2.sides[s].pecas++;
     const antes2 = getAtk(b2, c), d = def(card);
-    const igual = maldicao(card) && c.equips.find((q) => q.id === card.id);
-    if (igual) dropEquip(b2, c, igual);
+    const igual2 = maldicao(card) && c.equips.find((q) => q.id === card.id);
+    if (igual2) dropEquip(b2, c, igual2);
     c.equips.push({ uid: card.uid, id: card.id, by: s, extra });
     if (d.hp) {
       c.hp += d.hp;
@@ -7794,10 +7872,10 @@
     emit(b2, "block", { target: c.uid }, t("{0} bloqueou o dano.", def(c).name));
     return 0;
   }
-  function damageMany(b2, uids2, total) {
+  function damageMany(b2, uids2, total2) {
     const hits = [];
     for (const u of uids2) {
-      const c = find(b2, u), n = c ? soak(b2, c, total) : 0;
+      const c = find(b2, u), n = c ? soak(b2, c, total2) : 0;
       if (c && n > 0) {
         c.hp -= n;
         c.hurt = true;
@@ -8007,11 +8085,11 @@
     emit(b2, "summon", { uid: n.uid }, t("{0} virou {1}.", def(c).name, def(n).name));
   }
   var FEITICOS = Object.keys(CARDS).filter((id) => ["magia", "campo"].includes(CARDS[id].type) && !CARDS[id].token);
-  function castRandom(b2, s, lista = FEITICOS) {
+  function castRandom(b2, s, lista2 = FEITICOS) {
     if (b2.winner) return;
     const foes = b2.sides[other(s)].board.filter((c) => c.hp > 0).map((c) => c.uid), mine = b2.sides[s].board.filter((c) => c.hp > 0).map((c) => c.uid);
     const alvos = { inimigo: ["hero:" + other(s), ...foes], criatura: foes, inimiga: foes, aliada: mine, aliado: ["hero:" + s, ...mine], ...Object.fromEntries(["captura2", "captura4", "envenenada"].map((t2) => [t2, validTargets(b2, s, t2)])) };
-    const pode = lista.filter((id2) => {
+    const pode = lista2.filter((id2) => {
       const d = CARDS[id2];
       return (d.target || []).every((t2) => alvos[t2].length) && !(d.needsSpace && !openSlots(b2, s).length) && !(d.needsSmoke && !b2.sides[s].smoke) && !(d.needsDead && !b2.sides[s].lastDead) && !(d.needsFoeCreature && !foes.length) && !(d.needsFoeHand && !b2.sides[other(s)].hand.length) && !(d.needsDeck && !b2.sides[s].deck.some((c) => c.id === d.needsDeck)) && !(d.needsScripts && !b2.sides[s].scripts) && !(d.needsFallen && !b2.sides[s].fallenIds.length) && !(d.needsCaught && !b2.sides[s].caught) && !(d.needsTracked && !b2.sides[s].ultimaRast) && !(d.needsAlly && mine.length < d.needsAlly);
     });
@@ -8129,14 +8207,14 @@
     for (const q of [...c.equips]) dropEquip(b2, c, q);
   }
   function putField(b2, s, id, uid = b2.nextUid++) {
-    const side = b2.sides[s], turns = CARDS[id].turns ?? null, igual = side.fields.find((f) => f.id === id);
-    if (!igual) side.fields.push({ uid, id, turns });
+    const side = b2.sides[s], turns = CARDS[id].turns ?? null, igual2 = side.fields.find((f) => f.id === id);
+    if (!igual2) side.fields.push({ uid, id, turns });
     else {
-      if (turns === null) igual.vezes = (igual.vezes || 1) + 1;
-      else igual.turns += turns;
+      if (turns === null) igual2.vezes = (igual2.vezes || 1) + 1;
+      else igual2.turns += turns;
       side.discard.push({ uid, id });
     }
-    emit(b2, "field", { side: s, id, somou: !!igual });
+    emit(b2, "field", { side: s, id, somou: !!igual2 });
   }
   function dropField(b2, s, f) {
     const side = b2.sides[s];
@@ -8459,10 +8537,10 @@
       },
       // ---------- Terceiros baralhos ----------
       // Prende n Peças na criatura, de graça. conta: entram na conta do Robô de Corda.
-      equipPeca: (t2, n, conta = true) => {
+      equipPeca: (t2, n, conta2 = true) => {
         for (let i = 0; i < n; i++) {
           const c = find(b2, t2);
-          if (c && c.hp > 0) attach(b2, s, c, { uid: b2.nextUid++, id: "peca" }, true, conta);
+          if (c && c.hp > 0) attach(b2, s, c, { uid: b2.nextUid++, id: "peca" }, true, conta2);
         }
       },
       // equipamentos que este lado prendeu nas próprias criaturas, em todas ou em uma
@@ -8998,8 +9076,8 @@
     return n[tipo] >= MINIMO ? { tipo, n: n[tipo] } : null;
   }
   function peso(run2, id) {
-    const n = contaTipos(run2.deck, run2.cls), total = Object.values(n).reduce((a, x) => a + x, 0) || 1;
-    return 1 + Math.max(0, ...estilosDe(id).map((k) => n[k] / total)) * 6;
+    const n = contaTipos(run2.deck, run2.cls), total2 = Object.values(n).reduce((a, x) => a + x, 0) || 1;
+    return 1 + Math.max(0, ...estilosDe(id).map((k) => n[k] / total2)) * 6;
   }
   var sorteia = (run2, ids2) => {
     let r2 = rand(run2) * ids2.reduce((n, id) => n + peso(run2, id), 0);
@@ -9068,8 +9146,8 @@
     run2.offer.bought.push(id);
     return id;
   };
-  var da3 = (lista, i) => {
-    const x = lista?.[i];
+  var da3 = (lista2, i) => {
+    const x = lista2?.[i];
     if (x === void 0) throw new Error(t("Escolha inválida."));
     return x;
   };
@@ -12778,10 +12856,10 @@ ${caixas}<path d="M88 288q14-26 24-6t24-4 26 0 30-4" fill="none" stroke="#3d4aa8
   var LUTA = "guild-for-hire.luta";
   var lugar = (run2) => run2.dia ? LUTA + ".dia" : LUTA;
   var chaveDe = (run2) => [run2.seed, run2.cls, run2.round, run2.enemies[run2.round - 1]].join(".");
-  function salvaLuta(run2, b2, conta) {
+  function salvaLuta(run2, b2, conta2) {
     try {
       const { events, ...luta } = b2;
-      localStorage.setItem(lugar(run2), JSON.stringify({ v: 1, chave: chaveDe(run2), luta, conta }));
+      localStorage.setItem(lugar(run2), JSON.stringify({ v: 1, chave: chaveDe(run2), luta, conta: conta2 }));
     } catch {
     }
   }
@@ -12880,6 +12958,26 @@ ${caixas}<path d="M88 288q14-26 24-6t24-4 26 0 30-4" fill="none" stroke="#3d4aa8
     } catch {
     }
   }
+  var poe = (k, v2) => v2 ? localStorage.setItem(k, JSON.stringify(v2)) : localStorage.removeItem(k);
+  var comLuta = (k, l2) => {
+    const run2 = le(k);
+    return run2?.v === 1 ? { run: run2, luta: le(l2), historico: le(l2 + ".historico") } : null;
+  };
+  var leTudo = () => ({ ficha: carregaFicha(), baralhos: liberados(), passivas: le(VISTAS) || {}, run: comLuta(KEY2, LUTA), dia: comLuta(DIA, LUTA + ".dia") });
+  function gravaTudo(d) {
+    poe(FICHA, d.ficha);
+    poe(BARALHOS, d.baralhos);
+    poe(VISTAS, d.passivas);
+    poe(KEY2, d.run?.run);
+    poe(LUTA, d.run?.luta);
+    poe(LUTA + ".historico", d.run?.historico);
+    poe(DIA, d.dia?.run);
+    poe(LUTA + ".dia", d.dia?.luta);
+    poe(LUTA + ".dia.historico", d.dia?.historico);
+  }
+  var CONTA = "guild-for-hire.conta";
+  var leConta = (uid = "") => le(CONTA + (uid && "." + uid));
+  var gravaConta = (c, uid = "") => poe(CONTA + (uid && "." + uid), c);
 
   // src/ui/lib/versao.js
   var minha = new URL(document.currentScript?.src || location.href).searchParams.get("v");
@@ -12973,253 +13071,372 @@ ${caixas}<path d="M88 288q14-26 24-6t24-4 26 0 30-4" fill="none" stroke="#3d4aa8
     return [t("Patch notes"), NOTAS.length > 1 ? "" : data(N.dia), `<div class="livro"><div class="abas">${abas.map(([k, n]) => M.botao("ntaba", k, n, k === vendo2.aba)).join("")}</div>${NOTAS.length > 1 ? linha7(NOTAS.map((n, j) => M.botao("ntdia", j, data(n.dia), j === i))) : ""}${vendo2.aba === "cartas" ? linha7(cheios.map((k) => M.botao("ntgrupo", k, CLASSES[k]?.name || t("Neutras"), k === vendo2.grupo))) : ""}</div><div class="ficha notas ${vendo2.aba === "cartas" || NOTAS.length > 1 ? "menor" : ""}">${CORPO[vendo2.aba](i)}</div>`];
   }
 
-  // src/ui/arte/spr_estagiario.webp
-  var spr_estagiario_default = "dist/arte/spr_estagiario.webp";
-
-  // src/ui/arte/spr_entregadora.webp
-  var spr_entregadora_default = "dist/arte/spr_entregadora.webp";
-
-  // src/ui/art/fundos.js
-  var o = (w = 3) => `stroke="#4a2a44" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"`;
-  var pilha = (x, base2, n, s) => Array.from({ length: n }, (_, i) => {
-    const dx = [0, 4, -3, 2, -5, 3, -1, 5][(i + s) % 8];
-    return `<rect x="${x + dx}" y="${base2 - 8 * (i + 1)}" width="48" height="8" rx="1.5" fill="${["#f3dfb6", "#e6c795", "#f8e9c8"][(i + s) % 3]}" ${o(2.2)}/>`;
-  }).join("");
-  var tijolo = (x, y, w = 26) => `<rect x="${x}" y="${y}" width="${w}" height="12" rx="3" fill="#b9705a"/>`;
-  var rolo2 = (x, y, c = "#f3dfb6") => `<circle cx="${x}" cy="${y}" r="7" fill="${c}" ${o(2.4)}/><path d="M${x - 2} ${y}a2.5 2.5 0 1 1 2.5 2.5" fill="none" ${o(1.8)}/>`;
-  var FUNDO_ESTAGIARIO = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 200" width="768" height="600" preserveAspectRatio="xMidYMid slice">
-<rect width="256" height="200" fill="#c98263"/>
-${[[92, 10], [128, 24], [104, 40], [2, 96], [30, 110], [222, 84], [196, 98], [228, 112], [150, 8], [8, 124]].map((a) => tijolo(...a)).join("")}
-<circle cx="118" cy="82" r="92" fill="#f2b56b" opacity=".55"/><circle cx="118" cy="82" r="60" fill="#ffd88f" opacity=".6"/>
-<path d="M16 84V40a28 28 0 0 1 56 0V84Z" fill="#6d4a80" ${o(4)}/>
-<circle cx="52" cy="36" r="9" fill="#ffe7ad"/><path d="M18 82V66h8v-8h7v8h9V54l7-8 7 8v12h14v16Z" fill="#432c5c"/>
-<path d="M44 12V84M16 52H72" ${o(3.4)}/><rect x="10" y="82" width="68" height="8" rx="2" fill="#8a4f3c" ${o()}/>
-<rect x="196" y="72" width="70" height="7" fill="#8a4f3c" ${o()}/>${rolo2(210, 64)}${rolo2(225, 64, "#e6c795")}${rolo2(240, 64)}${rolo2(217, 51, "#f8e9c8")}${rolo2(232, 51)}
-<rect x="-6" y="168" width="268" height="40" fill="#8a4f3c" ${o(4)}/><path d="M0 180H256" stroke="#a9654a" stroke-width="4"/>
-${pilha(2, 167, 8, 0)}${pilha(206, 167, 9, 3)}
-</svg>`;
-
-  // src/ui/arte/her_cacador_neutro.webp
-  var her_cacador_neutro_default = "dist/arte/her_cacador_neutro.webp";
-
-  // src/ui/arte/her_shinobi_neutro.webp
-  var her_shinobi_neutro_default = "dist/arte/her_shinobi_neutro.webp";
-
-  // src/ui/arte/her_hacker_neutro.webp
-  var her_hacker_neutro_default = "dist/arte/her_hacker_neutro.webp";
-
-  // src/ui/arte/npc_atendente.webp
-  var npc_atendente_default = "dist/arte/npc_atendente.webp";
-
-  // src/ui/arte/tela_menu.webp
-  var tela_menu_default = "dist/arte/tela_menu.webp";
-
-  // src/ui/arte/menu_atendente.webp
-  var menu_atendente_default = "dist/arte/menu_atendente.webp";
-
-  // src/ui/menu.js
-  var T3 = "#241c3b";
-  var L5 = (d, f, w = 6) => `<path d="${d}" fill="${f}" stroke="${T3}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"/>`;
-  var F = (d, f, o4 = 1) => `<path d="${d}" fill="${f}" opacity="${o4}"/>`;
-  var R2 = (d, c, w = 4, o4 = 1) => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" opacity="${o4}"/>`;
-  var svg = (s) => `<svg class="menu-arte" viewBox="0 0 1920 1080" aria-hidden="true">${s}</svg>`;
-  var espada = (x, y, a, e2 = 1) => `<g transform="translate(${x} ${y}) rotate(${a}) scale(${e2})">${L5("M-11 0L-10 -132L0 -156L10 -132L11 0Z", "#c9cee2")}${F("M1 -148L7 -131L8 -3H1Z", "#8f94b5")}${L5("M-34 -6Q0 8 34 -6L36 10Q0 22 -36 10Z", "#e0a63a")}${L5("M-8 14H8V50H-8Z", "#8a3a3f")}${R2("M-7 27L7 21M-7 40L7 34", T3, 3)}${L5("M0 48A11 11 0 1 0 .1 48Z", "#e0a63a")}</g>`;
-  var brasao = (x, y, e2, c, k) => `<g transform="translate(${x} ${y}) scale(${e2})">${espada(-38, 52, 38, 0.72)}${espada(38, 52, -38, 0.72)}${L5("M-50 -52Q0 -70 50 -52Q58 26 0 66Q-58 26 -50 -52Z", "#e0a63a", 7)}${L5("M-36 -40Q0 -53 36 -40Q42 18 0 48Q-42 18 -36 -40Z", c, 4)}${F("M0 -46Q20 -47 36 -40Q42 18 0 48Z", "#241c3b", 0.22)}${F("M-22 6Q-12 -8 0 -8T22 6Q26 26 0 26T-22 6ZM-25 -14a8 11 0 1 0 .1 0ZM-9 -28a8 12 0 1 0 .1 0ZM9 -28a8 12 0 1 0 .1 0ZM25 -14a8 11 0 1 0 .1 0Z", k)}</g>`;
-  var moeda = (x, y) => L5(`M${x - 13} ${y}a13 7 0 1 0 26 0a13 7 0 1 0 -26 0v5a13 7 0 0 0 26 0v-5`, "#f4be3f", 4) + R2(`M${x - 6} ${y - 2}q5 -3 10 -1`, "#ffe59a", 3);
-  var MENU_TRAS = svg(`<defs>
-<radialGradient id="mlamp"><stop offset="0" stop-color="#ffcf6b" stop-opacity=".62"/><stop offset=".45" stop-color="#ff9a3c" stop-opacity=".25"/><stop offset="1" stop-color="#ff9a3c" stop-opacity="0"/></radialGradient>
-<radialGradient id="mchao"><stop offset="0" stop-color="#ffb347" stop-opacity=".34"/><stop offset="1" stop-color="#ffb347" stop-opacity="0"/></radialGradient></defs>
-<ellipse cx="1750" cy="230" rx="330" ry="270" fill="url(#mlamp)"/>
-<ellipse cx="1290" cy="860" rx="620" ry="230" fill="url(#mchao)"/>
-${brasao(1503, 132, 0.92, "#4a4fb5", "#f4be3f")}`);
-  var MENU_FRENTE = svg(`<g transform="translate(52 2)"><!-- sineta -->${L5("M1562 424H1612V434H1562Z", "#8a5237", 5)}${L5("M1566 424Q1566 396 1587 396T1608 424Z", "#f4be3f", 5)}${F("M1590 399Q1605 402 1605 421H1594Z", "#b5702b", 0.7)}${R2("M1573 416Q1574 405 1582 402", "#fff0b8", 3)}${L5("M1587 396v-7m-5 0h10", "none", 5)}</g>
-<g><!-- contratos e vela -->${L5("M1838 424L1896 419L1902 434L1842 438Z", "#eadfc0", 5)}${L5("M1842 413L1894 410L1898 422L1845 426Z", "#f7f0dc", 5)}${R2("M1852 419L1884 416", "#b9a98c", 3)}${L5("M1889 404a10 7 0 1 0 .1 0Z", "#d94a4a", 4)}</g>
-<g transform="translate(176 126) scale(.86)"><!-- baú com a espada encostada -->
-<path d="M786 902L1016 890Q1080 892 1092 914Q1060 944 822 946Q780 936 786 902Z" fill="#1a1020" opacity=".5"/>${espada(1012, 858, 14, 1.12)}
-${L5("M812 800L1000 792L1008 908L822 922Z", "#a8673c", 7)}${F("M930 795L1000 792L1008 908L934 914Z", "#241c3b", 0.24)}${R2("M818 846L1004 836", T3, 5)}${R2("M822 806L992 799", "#d9965a", 4)}
-${L5("M804 800Q800 728 862 722L952 716Q1008 716 1004 792Z", "#8a4f33", 7)}${F("M916 720L952 716Q1008 716 1004 792L926 796Z", "#241c3b", 0.26)}${R2("M818 780Q820 742 864 736", "#c98650", 4)}
-${L5("M838 726L860 722L870 918L846 920Z", "#e0a63a", 5)}${L5("M950 716L972 718L984 909L960 911Z", "#c98a2c", 5)}
-${L5("M890 822L926 820L928 862Q909 874 892 864Z", "#f4be3f", 5)}${F("M906 836a6 6 0 1 1 6 1l2 14h-9l1 -14Z", T3)}
-${moeda(796, 922)}${moeda(768, 934)}${moeda(806, 942)}</g>`);
-
-  // src/ui/arte/che_ratos.webp
-  var che_ratos_default = "dist/arte/che_ratos.webp";
-
-  // src/ui/arte/cen_ratos.webp
-  var cen_ratos_default = "dist/arte/cen_ratos.webp";
-
-  // src/ui/cenas.js
-  var K = "#1a1020";
-  var o2 = (w = 6) => `stroke="${K}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"`;
-  var em = (x, y, s, h, vira = 1) => `<g transform="translate(${x} ${y}) scale(${s * vira} ${s})">${h}</g>`;
-  var rep = (n, f) => Array.from({ length: n }, (_, i) => f(i)).join("");
-  var sorte = (s) => () => (s = Math.imul(s, 48271) % 2147483647, (s & 65535) / 65536);
-  var ceu2 = (a, b2) => `<rect x="-960" y="-540" width="3840" height="800" fill="${b2}"/><rect x="-960" y="-540" width="3840" height="560" fill="${a}"/><path d="M-960 20Q-700 60-420 24T120 30T660 22T1200 34T1760 20T2300 34T2880 22V-20H-960z" fill="${a}"/>`;
-  var estrelas = (n, s, c = "#ffe9d0") => {
-    const r2 = sorte(s);
-    return rep(n, () => `<circle cx="${(r2() * 3840 - 960).toFixed(0)}" cy="${(r2() * 700 - 530).toFixed(0)}" r="${(2 + r2() * 3).toFixed(1)}" fill="${c}" opacity="${(0.4 + r2() * 0.5).toFixed(2)}"/>`);
+  // src/ui/lib/junta.js
+  var ordena = (x) => Array.isArray(x) ? x.map(ordena) : x && typeof x === "object" ? Object.fromEntries(Object.keys(x).filter((k) => x[k] !== void 0).sort().map((k) => [k, ordena(x[k])])) : x;
+  var igual = (x, y) => JSON.stringify(ordena(x ?? null)) === JSON.stringify(ordena(y ?? null));
+  var vazio = () => ({ ficha: null, baralhos: {}, passivas: {}, run: null, dia: null });
+  var chaves = (...l2) => [...new Set(l2.flatMap((x) => Object.keys(x || {})))];
+  var cada = (f, b2, l2, r2) => Object.fromEntries(chaves(l2, r2).map((k) => [k, f(b2?.[k], l2?.[k], r2?.[k])]).filter(([, v2]) => v2 !== void 0));
+  var mapa = (f) => (b2, l2, r2) => cada(f, b2, l2, r2);
+  var total = (b2 = 0, l2 = 0, r2 = 0) => Math.max(l2, r2, l2 + r2 - b2);
+  var maior = (b2, l2, r2) => l2 === void 0 ? r2 : r2 === void 0 ? l2 : Math.max(l2, r2);
+  var menor = (b2, l2, r2) => l2 && r2 ? Math.min(l2, r2) : l2 || r2;
+  var lista = (b2, l2, r2) => [.../* @__PURE__ */ new Set([...l2 || [], ...r2 || []])];
+  var primeiro = (b2, l2, r2) => l2 ?? r2;
+  var mudou = (b2, l2, r2) => igual(l2, b2) ? r2 : l2;
+  var PERFIL = { rodada: maior, turnos: menor };
+  var FICHA2 = {
+    v: maior,
+    feitas: mapa(menor),
+    achados: mapa(menor),
+    cartas: lista,
+    venceu: mapa(lista),
+    runs: mapa(total),
+    rodada: maior,
+    uso: mapa(mudou),
+    soma: mapa(total),
+    rec: mapa(maior),
+    estilos: mapa(primeiro),
+    nivel: mapa(maior),
+    chefes: mapa(mapa(total)),
+    dias: mapa(primeiro),
+    migrada: primeiro,
+    perfil: mapa((b2, l2, r2) => Object.fromEntries(chaves(l2, r2).map((k) => [k, (PERFIL[k] || total)(b2?.[k], l2?.[k], r2?.[k])]))),
+    historico: (b2, l2, r2) => [...new Map([...l2 || [], ...r2 || []].map((h) => [h.em, h])).values()].sort((x, y) => y.em - x.em).slice(0, 30)
   };
-  var lua2 = (x, y, r2, c = "#f6e3b4") => `<circle cx="${x}" cy="${y}" r="${r2 * 1.7}" fill="${c}" opacity=".1"/><circle cx="${x}" cy="${y}" r="${r2 * 1.3}" fill="${c}" opacity=".14"/><circle cx="${x}" cy="${y}" r="${r2}" fill="${c}" ${o2()}/><g fill="${K}" opacity=".12"><circle cx="${x - r2 * 0.3}" cy="${y - r2 * 0.2}" r="${r2 * 0.22}"/><circle cx="${x + r2 * 0.35}" cy="${y + r2 * 0.3}" r="${r2 * 0.16}"/><circle cx="${x + r2 * 0.2}" cy="${y - r2 * 0.5}" r="${r2 * 0.1}"/></g>`;
-  var nuvem2 = (x, y, s, c) => em(x, y, s, `<path d="M-90 20C-130 20-128-22-90-24C-84-66-22-72-8-40C16-66 66-52 62-18C104-22 108 20 74 20z" fill="${c}"/>`);
-  var morro = (y, a, c, f = 0, w = 6) => {
-    let d = `M-960 ${y}`;
-    for (let x = -960; x < 2880; x += 320) d += `Q${x + 160} ${(y - a * (1 + Math.sin(x / 300 + f))).toFixed(0)} ${x + 320} ${y}`;
-    return `<path d="${d}V300H-960z" fill="${c}" ${o2(w)}/>`;
-  };
-  var chao = (c, clara, escura, s = 7) => {
-    const r2 = sorte(s);
-    return `<path d="M-960 252Q-560 238-160 252T640 250T1440 252T2240 248T2880 252V1620H-960z" fill="${c}" ${o2()}/>` + rep(26, (i) => {
-      const y = 300 + r2() * 800, t2 = (y - 200) / 500;
-      return `<ellipse cx="${(r2() * 3600 - 840).toFixed(0)}" cy="${y.toFixed(0)}" rx="${(80 + 130 * t2 * (1 + r2())).toFixed(0)}" ry="${(9 + 20 * t2).toFixed(0)}" fill="${i % 2 ? escura : clara}" opacity=".5"/>`;
-    }) + `<path d="M330 610C300 440 620 372 960 370S1640 440 1610 612S1330 860 960 862S360 790 330 610z" fill="${clara}" opacity=".55"/><path d="M470 612C450 480 690 424 960 422S1480 480 1460 614S1260 806 960 808S492 760 470 612z" fill="${clara}" opacity=".6"/>`;
-  };
-  var tapado = (x, y) => x > -20 && x < 480 && y > 540 || x > 1480 && x < 1940 && (y > 860 || y > 450 && y < 680);
-  var espalha = (n, s, f) => {
-    const r2 = sorte(s);
-    return rep(n, (i) => {
-      const y = 285 + i / n * 800, x = r2() * 3700 - 900, meio = x > 480 && x < 1440 && y > 360;
-      return tapado(x, y) ? "" : em(x.toFixed(0), y.toFixed(0), ((0.45 + (y - 250) / 700) * (meio ? 0.7 : 1)).toFixed(2), `<g opacity="${meio ? 0.45 : 1}">${f(r2, i, meio)}</g>`);
-    });
-  };
-  var tufo = (c) => `<path d="M-20 2Q-20-14-28-22Q-12-18-8-6Q-8-26-2-36Q6-22 6-6Q12-20 26-22Q18-12 18 2z" fill="${c}" ${o2(4)}/>`;
-  var flor = (c, h) => `<path d="M0 4V-22" stroke="${h}" stroke-width="5" stroke-linecap="round"/><path d="M0-40q9-6 10 4q10 5 1 11q-3 10-11 4q-9 6-11-4q-9-6 1-11q1-10 10-4z" fill="${c}" ${o2(3.5)}/><circle cy="-29" r="4" fill="#f4be3f"/>`;
-  var pedra = (c) => `<path d="M-34 4Q-40-16-20-26Q2-36 22-22Q38-12 34 4z" fill="${c}" ${o2(5)}/><path d="M-20-12Q-8-24 8-20" fill="none" stroke="#ffffff" stroke-opacity=".28" stroke-width="5" stroke-linecap="round"/>`;
-  var vinheta = (k, f = 0.8) => `<defs><radialGradient id="vg${k}" cx=".5" cy=".49" r=".42"><stop offset=".45" stop-color="${K}" stop-opacity="0"/><stop offset="1" stop-color="${K}" stop-opacity="${f}"/></radialGradient><linearGradient id="vb${k}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${K}" stop-opacity="0"/><stop offset="1" stop-color="${K}" stop-opacity=".62"/></linearGradient></defs><rect x="-960" y="-540" width="3840" height="2160" fill="url(#vg${k})"/><rect x="-960" y="800" width="3840" height="280" fill="url(#vb${k})"/><rect x="-960" y="1079" width="3840" height="541" fill="${K}" opacity=".62"/>`;
-  var FY = [252, 284, 324, 376, 444, 530, 640, 780, 960, 1190, 1620];
-  var px = (u, y) => (960 + u * (y + 90) / 340).toFixed(0);
-  var piso = (a, b2, xadrez) => `<rect x="-960" y="252" width="3840" height="1368" fill="${a}"/>` + FY.slice(0, -1).map((y, l2) => {
-    const z = FY[l2 + 1];
-    let h = "";
-    for (let i = -16; i < 16; i++) {
-      const u = i * 124 + (xadrez ? 0 : l2 % 2 * 62), c = xadrez ? i + l2 & 1 : ((i * 7 + l2 * 5) % 4 + 4) % 4 === 0;
-      if (c) h += `<path d="M${px(u, y)} ${y}H${px(u + 124, y)}L${px(u + 124, z)} ${z}H${px(u, z)}z" fill="${b2}"/>`;
-      h += `<path d="M${px(u, y)} ${y}L${px(u, z)} ${z}" stroke="${K}" stroke-opacity=".28" stroke-width="4"/>`;
+  function juntaFicha(b2, l2, r2) {
+    if (!l2 || !r2) return l2 || r2 || null;
+    const f = Object.fromEntries(chaves(l2, r2).map((k) => [k, (FICHA2[k] || mudou)(b2?.[k], l2[k], r2[k])]));
+    if (f.soma && Object.keys(f.dias || {}).length) f.soma.dias = Object.keys(f.dias).length;
+    return f;
+  }
+  var acabou = (x) => ["derrota", "vitoria"].includes(x.run.stage);
+  function qualRun(b2, l2, r2) {
+    if (igual(l2, r2) || igual(r2, b2) || !r2) return "aqui";
+    if (igual(l2, b2) || !l2) return "conta";
+    if (l2.run.dia !== r2.run.dia) return (l2.run.dia || "") > (r2.run.dia || "") ? "aqui" : "conta";
+    if (acabou(l2) && acabou(r2)) return "aqui";
+    if (acabou(l2) !== acabou(r2)) return acabou(l2) === (l2.run.seed === r2.run.seed) ? "aqui" : "conta";
+    return null;
+  }
+  function junta(base2, local2, remoto, { escolha = {}, jogando = false } = {}) {
+    const b2 = base2 || vazio(), l2 = local2 || vazio(), r2 = remoto || vazio(), pendentes2 = [];
+    const comum = { ficha: juntaFicha(b2.ficha, l2.ficha, r2.ficha), baralhos: mapa((x, y, z) => !!(y || z))(b2.baralhos, l2.baralhos, r2.baralhos), passivas: mapa(mudou)(b2.passivas, l2.passivas, r2.passivas) };
+    const aqui2 = { ...comum }, conta2 = { ...comum }, nova = { ...comum };
+    for (const k of ["run", "dia"]) {
+      let q = qualRun(b2[k], l2[k], r2[k]);
+      if (!q && escolha[k]) q = escolha[k];
+      if (!q || q === "conta" && jogando) {
+        aqui2[k] = l2[k] ?? null;
+        conta2[k] = r2[k] ?? null;
+        nova[k] = b2[k] ?? null;
+        pendentes2.push(k);
+      } else aqui2[k] = conta2[k] = nova[k] = (q === "aqui" ? l2 : r2)[k] ?? null;
     }
-    return h + `<path d="M-960 ${y}h3840" stroke="${K}" stroke-opacity="${l2 ? 0.28 : 1}" stroke-width="${l2 ? 4 : 7}"/>`;
-  }).join("");
-  var blocos = (a, b2, s = 3) => {
-    const r2 = sorte(s);
-    return `<rect x="-960" y="-540" width="3840" height="792" fill="${a}"/>` + rep(11, (l2) => rep(28, (i) => r2() < 0.3 ? `<rect x="${-960 + i * 144 + l2 % 2 * 72}" y="${-540 + l2 * 72}" width="144" height="72" fill="${b2}"/>` : "")) + `<path d="${rep(11, (l2) => `M-960 ${-540 + l2 * 72}h3840` + rep(28, (i) => `M${-960 + i * 144 + l2 % 2 * 72} ${-540 + l2 * 72}v72`))}" stroke="${K}" stroke-opacity=".34" stroke-width="4" fill="none"/>`;
-  };
-  var arvore = (t2, c, d) => `<path d="M-18 4Q-10-40-14-90H14Q10-40 20 4z" fill="${t2}" ${o2()}/><path d="M-72-80C-116-96-104-150-70-154C-72-206-8-226 14-196C52-218 98-184 82-148C120-130 104-78 66-80C40-60-40-60-72-80z" fill="${c}" ${o2()}/><path d="M-72-80C-90-88-96-104-92-120C-60-94 30-92 96-122C100-100 88-80 66-80C40-60-40-60-72-80z" fill="${d}"/>`;
-  var pinheiro = (t2, c, d) => `<path d="M-12 4V-40H12V4z" fill="${t2}" ${o2()}/><path d="M0-250L48-164H26L70-92H40L88-24H-88L-40-92H-70L-26-164H-48z" fill="${c}" ${o2()}/><path d="M0-250L48-164H26L70-92H40L88-24H20L14-92L10-164z" fill="${d}"/>`;
-  var seca = (c) => `<path d="M-22 4Q-8-50-14-104Q-44-126-62-168Q-36-150-22-142Q-30-176-24-206Q-10-170-2-146Q14-176 44-190Q30-160 14-120Q44-136 72-134Q36-116 14-88Q10-40 26 4z" fill="${c}" ${o2()}/>`;
-  var moita = (c, d) => `<path d="M-74 4C-104-4-96-46-64-46C-58-84-8-88 4-62C26-84 70-70 66-40C98-40 100 0 74 4z" fill="${c}" ${o2()}/><path d="M-74 4C-90 0-94-12-90-24C-50-8 40-8 90-26C96-10 88 2 74 4z" fill="${d}"/>`;
-  var cerca = (n, c) => `<path d="M0-52H${n * 60}M0-26H${n * 60}" stroke="${K}" stroke-width="20"/><path d="M0-52H${n * 60}M0-26H${n * 60}" stroke="${c}" stroke-width="9"/>` + rep(n + 1, (i) => `<path d="M${i * 60 - 10} 4V-64L${i * 60}-76L${i * 60 + 10}-64V4z" fill="${c}" ${o2(5)}/>`);
-  var casa = (p2, t2, luz5) => `<path d="M-70 4V-90H70V4z" fill="${p2}" ${o2()}/><path d="M-92-84L0-168L92-84z" fill="${t2}" ${o2()}/><path d="M38-134V-176H58V-116" fill="${p2}" ${o2()}/><path d="M-50-66H-14V-30H-50zM16 4V-54Q34-70 52-54V4z" fill="${luz5}" ${o2(5)}/><path d="M-32-66V-30M-50-48H-14" stroke="${K}" stroke-width="4"/>`;
-  var lapide = (c, t2 = 0) => `<path d="M-46 6Q0-8 46 6z" fill="${K}" opacity=".35"/>` + (t2 % 3 === 1 ? `<path d="M-11 4V-52H-38V-76H-11V-108H11V-76H38V-52H11V4z" fill="${c}" ${o2()}/>` : `<path d="M-36 4V-66Q-34-104 0-106Q34-104 36-66V4z" fill="${c}" ${o2()}/><path d="M20 4V-70Q18-92 4-105Q34-102 36-66V4z" fill="${K}" opacity=".16"/>` + (t2 % 3 ? `<path d="M-14-66L4-50L-8-38L6-20" fill="none" ${o2(4)}/>` : `<path d="M-16-66H14M-16-48H8" ${o2(4)} opacity=".6"/>`));
-  var abob = (c, d, cara) => `<path d="M-6-52Q-8-72 8-80L16-72Q6-66 8-52z" fill="#5a7a4a" ${o2(5)}/><path d="M0-56C40-70 66-48 62-22C58 6 30 8 0 6C-30 8-58 6-62-22C-66-48-40-70 0-56z" fill="${c}" ${o2()}/><path d="M-22-56Q-42-24-22 4M22-56Q42-24 22 4M0-54V4" fill="none" stroke="${d}" stroke-width="5"/>` + (cara ? `<path d="M-34-30L-14-36L-18-20zM34-30L14-36L18-20zM-32-12L-16-8L-8-14L0-6L8-14L16-8L32-12Q20 4 0 4T-32-12z" fill="#ffe08a" ${o2(4)}/>` : "");
-  var tocha = `<path d="M-9 0L-6-62H6L9 0z" fill="#8a5638" ${o2(5)}/><path d="M-16-58H16L12-76H-12z" fill="#5a5878" ${o2(5)}/><circle cy="-104" r="78" fill="#ffb347" opacity=".13"/><circle cy="-104" r="48" fill="#ffb347" opacity=".2"/><path d="M0-146Q26-116 20-94Q14-76 0-76Q-16-76-20-94Q-22-110-8-122Q-4-130 0-146z" fill="#f08a3c" ${o2(5)}/><path d="M2-116Q14-98 8-86Q0-78-7-86Q-10-98 2-116z" fill="#ffe08a"/>`;
-  var barril = (c) => `<path d="M-36 4Q-48-44-36-92H36Q48-44 36 4z" fill="${c}" ${o2()}/><path d="M-41-66H41M-41-22H41" stroke="${K}" stroke-width="13"/><path d="M-40-66H40M-40-22H40" stroke="#8b92ab" stroke-width="5"/>`;
-  var caixote = (c) => `<path d="M-46 4V-84H46V4z" fill="${c}" ${o2()}/><path d="M-32-10V-70H32V-10zM-32-10L32-70" fill="none" ${o2(5)}/>`;
-  var bau2 = `<path d="M-60 4V-50H60V4z" fill="#a8673c" ${o2()}/><path d="M-60-50Q-60-94-20-94H20Q60-94 60-50z" fill="#c0804a" ${o2()}/><path d="M-40 4V-88M40 4V-88" stroke="#e0a63a" stroke-width="10"/><rect x="-14" y="-62" width="28" height="30" rx="5" fill="#e0a63a" ${o2(5)}/>`;
-  var coluna = (h, c, d) => `<path d="M-34 0V${-h}H34V0z" fill="${c}" ${o2()}/><path d="M12 0V${-h}H34V0z" fill="${d}"/><path d="M-12-20V${20 - h}" stroke="${K}" stroke-opacity=".3" stroke-width="5"/><path d="M-52 6V-22H52V6zM-52 ${-h + 8}V${-h - 24}H52V${-h + 8}z" fill="${c}" ${o2()}/>`;
-  var cogu = (c, p2 = "#f3dfb6") => `<path d="M-14 4Q-8-26-14-50H14Q8-26 16 4z" fill="${p2}" ${o2(5)}/><path d="M-52-44Q-46-96 0-98Q46-96 52-44Q0-30-52-44z" fill="${c}" ${o2()}/><g fill="#fff3dc" opacity=".85"><circle cx="-20" cy="-66" r="9"/><circle cx="10" cy="-80" r="7"/><circle cx="26" cy="-58" r="8"/></g>`;
-  var taboa = (c) => `<path d="M-16 4Q-14-70-22-130M4 4Q4-80 6-160M22 4Q22-60 36-112" fill="none" stroke="${K}" stroke-width="13" stroke-linecap="round"/><path d="M-16 4Q-14-70-22-130M4 4Q4-80 6-160M22 4Q22-60 36-112" fill="none" stroke="${c}" stroke-width="5"/><g fill="#8a5638" ${o2(5)}><rect x="-32" y="-150" width="19" height="50" rx="9"/><rect x="-4" y="-184" width="19" height="54" rx="9"/><rect x="26" y="-132" width="19" height="44" rx="9"/></g>`;
-  var holofote = (x, c, a) => `<path d="M${x} -60L${x + a - 190} 700H${x + a + 190}z" fill="url(#lz${x})"/><defs><linearGradient id="lz${x}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c}" stop-opacity=".26"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></linearGradient></defs>${em(x, -30, 1, `<path d="M-32-30H32L42 34H-42z" fill="#3b3a5c" ${o2()}/><ellipse cy="34" rx="42" ry="11" fill="${c}" ${o2(5)}/>`)}`;
-  var caixaSom = `<path d="M-74 4V-210H74V4z" fill="#34304c" ${o2(7)}/><circle cy="-70" r="50" fill="#1f1b30" ${o2()}/><circle cy="-70" r="20" fill="#5a5478" ${o2(5)}/><circle cy="-164" r="28" fill="#1f1b30" ${o2()}/><circle cy="-164" r="10" fill="#5a5478"/>`;
-  var estante = (s, c) => {
-    const r2 = sorte(s), L7 = ["#c76a92", "#5aa89a", "#d9a441", "#6a86b8", "#a9705a", "#8f79c0"];
-    return `<path d="M-130 4V-330H130V4z" fill="${c}" ${o2(7)}/>` + rep(4, (l2) => {
-      let x = -112, h = `<rect x="-114" y="${-316 + l2 * 80}" width="228" height="66" fill="${K}" opacity=".5"/>`;
-      while (x < 84) {
-        const w = 16 + r2() * 16, a = 38 + r2() * 22;
-        h += `<rect x="${x.toFixed(0)}" y="${(-250 + l2 * 80 - a).toFixed(0)}" width="${w.toFixed(0)}" height="${a.toFixed(0)}" fill="${L7[r2() * 6 | 0]}" ${o2(4)}/>`;
-        x += w + (r2() < 0.2 ? 22 : 1);
+    return { aqui: aqui2, conta: conta2, base: nova, pendentes: pendentes2 };
+  }
+
+  // src/ui/lib/nuvem-config.js
+  var PROJETO = null;
+  var SITES = ["klaysmj.github.io", "localhost"];
+
+  // src/engine/conquistas.js
+  var fichaNova = () => ({ v: 1, feitas: {}, cartas: [], venceu: {}, runs: {}, rodada: 0, uso: {}, soma: {}, rec: {}, achados: {}, estilos: {}, nivel: {}, perfil: {}, chefes: {}, historico: [], dias: {} });
+  var forma = (x) => Array.isArray(x) ? "lista" : x === null ? "nada" : typeof x;
+  function juntaFicha2(salva2) {
+    const f = fichaNova();
+    for (const k in salva2 || {}) if (!(k in f) || forma(salva2[k]) === forma(f[k])) f[k] = salva2[k];
+    return f;
+  }
+  var contaNova = () => ({ meuTurno: false, agiu: false, dano: 0, maxDano: 0, dele: 0, maxDele: 0, minhas: 0, maxMinhas: 0, cartas: 0, maxCartas: 0, parado: 0, maxParado: 0, criaturas: 0, fenix: 0, capturadas: 0, toques: 0, maxGolpe: 0, perdeu: false, sufoco: false, mesaCheia: false, barril: false, ratazana: false, bis: false, telaAzul: false, poder: false, origem: null, alvo: null, golpe: null, fonte: null, acao: 0, magias: 0, cura: 0, invocou: 0, efeitos: 0, protecao: 0, ativou: {}, folha: {} });
+  function olha(l2, ev, ficha2) {
+    const { player: p2, enemy: e2 } = ev.snap.sides, meu = ev.side === "player";
+    if (p2.hp > 0 && p2.hp <= 5 && e2.hp >= 15) l2.sufoco = true;
+    if (e2.board.length === 3) l2.mesaCheia = true;
+    if (e2.encore) l2.bis = true;
+    if ((e2.fallen.rato || 0) >= 6) l2.ratazana = true;
+    l2.capturadas = Math.max(l2.capturadas, p2.board.filter((c) => c.cap).length);
+    estatistica(l2, ev, ficha2);
+    switch (ev.t) {
+      case "turn":
+        if (l2.meuTurno && !meu) {
+          l2.parado = l2.agiu ? 0 : l2.parado + 1;
+          l2.maxParado = Math.max(l2.maxParado, l2.parado);
+        }
+        l2.meuTurno = meu;
+        l2.agiu = false;
+        l2.dano = l2.dele = l2.minhas = l2.cartas = 0;
+        l2.origem = null;
+        break;
+      case "play":
+        l2.origem = null;
+        if (!meu) break;
+        l2.agiu = true;
+        l2.maxCartas = Math.max(l2.maxCartas, ++l2.cartas);
+        if (CARDS[ev.id].type === "criatura") l2.criaturas++;
+        if (ev.id === "fenix") l2.fenix++;
+        if (ev.id === "telaazul" && e2.board.some((c) => c.uid === ev.targets?.[0] && c.id === "dragao_frase")) l2.telaAzul = true;
+        if (ficha2 && !CARDS[ev.id].token && !ficha2.cartas.includes(ev.id)) ficha2.cartas.push(ev.id);
+        break;
+      case "attack":
+        l2.alvo = ev.target;
+        l2.origem = ev.uid === "hero:player" ? "arma" : p2.board.find((c) => c.uid === ev.uid)?.id ?? null;
+        if (l2.origem) l2.agiu = true;
+        break;
+      case "power":
+        l2.agiu = l2.poder = true;
+        l2.origem = null;
+        break;
+      case "damage":
+        for (const h of ev.hits) {
+          if (h.target === "hero:player") l2.perdeu = true;
+          if (h.target === "hero:enemy") {
+            l2.golpe = l2.origem;
+            if (l2.meuTurno) l2.maxDano = Math.max(l2.maxDano, l2.dano += h.n);
+          }
+          if (l2.origem === "arma" && h.target === l2.alvo) l2.maxGolpe = Math.max(l2.maxGolpe, h.n);
+        }
+        break;
+      case "death":
+        l2.origem = null;
+        if (e2.board.some((c) => ev.uids.includes(c.uid) && c.id === "barril")) l2.barril = true;
+        if (!l2.meuTurno) break;
+        l2.maxDele = Math.max(l2.maxDele, l2.dele += e2.board.filter((c) => ev.uids.includes(c.uid)).length);
+        {
+          const n = p2.board.filter((c) => ev.uids.includes(c.uid)).length;
+          if (n) l2.agiu = true;
+          l2.maxMinhas = Math.max(l2.maxMinhas, l2.minhas += n);
+        }
+        break;
+      case "found":
+      case "alarm":
+        l2.barril = true;
+        break;
+      case "copy":
+      case "cast":
+      case "arrow":
+      case "venom":
+      case "paw":
+        l2.origem = null;
+        break;
+    }
+  }
+  var vale = (id, kw) => CARDS[id].kw?.includes(kw);
+  function estatistica(l2, ev, ficha2) {
+    const { player: p2, enemy: e2 } = ev.snap.sides, cls2 = ev.snap.cls, meu = ev.side === "player", dele = (u) => e2.board.some((c) => c.uid === u);
+    const soma3 = (k, n = 1) => {
+      if (ficha2 && n > 0) ficha2.soma[k] = (ficha2.soma[k] || 0) + n;
+    }, rec3 = (k, n) => {
+      if (ficha2 && n > (ficha2.rec[k] || 0)) ficha2.rec[k] = n;
+    };
+    const folha2 = (id, k, n = 1) => {
+      if (id) (l2.folha[id] ??= { d: 0, m: 0, j: 0 })[k] += n;
+    };
+    let total2 = 0;
+    for (const id in p2.ativou) {
+      const n = p2.ativou[id] - (l2.ativou[id] || 0);
+      total2 += p2.ativou[id];
+      if (n > 0) {
+        soma3("passiva." + id, n);
+        l2.ativou[id] = p2.ativou[id];
       }
-      return h;
-    });
-  };
-  var janela2 = (c, d) => `<path d="M-60 0V-150Q-60-220 0-236Q60-220 60-150V0z" fill="${c}" ${o2(8)}/><path d="M-60 0V-60L60-140V0z" fill="${d}" opacity=".5"/><path d="M0-232V0M-60-72H60M-60-146H60" ${o2(6)}/><path d="M-76 8V-10H76V8z" fill="#b9a9cc" ${o2()}/>`;
-  var estatua = (x, y, q, b2) => `<g transform="translate(${x} ${y}) scale(${q},1)" fill="#8f89ad" stroke="#1a1020" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"><path d="M-62 0h124v26h-124z" fill="#766f96"/><path d="M-34 0q-8-92 4-150q30-16 60 0q12 58 4 150z"/><path d="M-30-60L30-128M-32-20L32-90" stroke-width="4" opacity=".6"/><path d="${b2}" fill="none" stroke-width="30"/><path d="${b2}" fill="none" stroke="#8f89ad" stroke-width="17"/><circle cy="-186" r="33"/><path d="M-12-190h6M10-190h6" stroke-width="6"/><circle cy="-170" r="7" fill="#4b4566"/><path d="M-20-212L2-268L24-210z" fill="#c76a92"/></g>`;
-  var L6 = {
-    // Lobo Solitário: campo à noite, com o condomínio que reclama do barulho lá no fundo.
-    patio: () => ceu2("#2b3068", "#454a86") + estrelas(70, 11) + lua2(1500, 92, 62) + nuvem2(180, 170, 1, "#565b98") + nuvem2(1240, 40, 0.8, "#3a3f7a") + nuvem2(2200, 80, 1.3, "#3a3f7a") + morro(236, 34, "#3a4a78", 1) + [[-520, 0.8], [96, 0.62], [300, 0.74], [1360, 0.6], [1700, 0.7], [2260, 0.9]].map(([x, s], i) => em(x, 252, s, casa(["#6d6a9c", "#7d6a8e"][i % 2], ["#8a4a62", "#5a4a82"][i % 2], i % 3 ? "#ffd88f" : "#4a4a78"))).join("") + chao("#3f6a68", "#548478", "#335a5e") + em(-960, 306, 0.9, cerca(24, "#8a6a72")) + em(1420, 306, 0.9, cerca(28, "#8a6a72")) + espalha(46, 5, (r2, i) => i % 6 === 0 ? pedra("#6b7098") : i % 5 === 0 ? flor("#c9bcf0", "#335a5e") : tufo("#5f9a84")) + em(1800, 470, 1.15, arvore("#6a4a5a", "#3f7a72", "#326460")) + em(70, 440, 1, moita("#3f7a72", "#326460")),
-    // Slime: galeria do esgoto, com canos e poças verdes.
-    esgoto: () => blocos("#2f6064", "#37696b") + `<path d="M-960 40h3840" stroke="${K}" stroke-width="58"/><path d="M-960 40h3840" stroke="#7a8a5a" stroke-width="44"/><path d="M-960 30h3840" stroke="#a3b574" stroke-width="8" opacity=".7"/>` + [-700, 60, 1210, 1900, 2500].map((x) => `<rect x="${x}" y="6" width="34" height="68" rx="6" fill="#93a468" ${o2()}/>`).join("") + [-420, 210, 1500, 2240].map((x) => em(x, 250, 1, `<path d="M-104 0V-70Q-100-160 0-162Q100-160 104-70V0z" fill="#4f8080" ${o2(7)}/><path d="M-78 0V-66Q-74-134 0-136Q74-134 78-66V0z" fill="#12282c" ${o2()}/><path d="M-40-128V0M0-136V0M40-128V0" ${o2(9)}/><path d="M-60 6Q-50-34-20-28Q0-46 24-26Q52-32 60 6z" fill="#86d86a" ${o2()}/>`)).join("") + piso("#3f7a72", "#47857b") + [[210, 372, 190, 40], [1580, 384, 220, 44], [-440, 420, 260, 50], [2330, 420, 260, 50], [1760, 700, 180, 44], [70, 560, 120, 30], [960, 860, 280, 34]].map(([x, y, a, b2]) => `<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b2}" fill="#6cc05a" ${o2()}/><ellipse cx="${x - a * 0.1}" cy="${y - b2 * 0.16}" rx="${a * 0.78}" ry="${b2 * 0.62}" fill="#8fe070"/><ellipse cx="${x - a * 0.4}" cy="${y - b2 * 0.3}" rx="${a * 0.16}" ry="${b2 * 0.16}" fill="#d6ffb0"/>`).join("") + em(1880, 520, 1, barril("#6a7a4a")),
-    // Goblins: a loja de penhores, cheia de coisa dos outros.
-    penhor: () => `<rect x="-960" y="-540" width="3840" height="792" fill="#5c4030"/>` + rep(20, (i) => `<rect x="${-960 + i * 192}" y="-540" width="96" height="792" fill="#664836"/>`) + [-700, 180, 1530, 2380].map((x, q) => em(x, 0, 1, `<path d="M-190 130H190V152H-190zM-190 14H190V36H-190z" fill="#8a5a3a" ${o2()}/>` + em(-130, 128, 0.6, barril("#a8673c")) + em(-40, 128, 0.6, `<path d="M-30 2Q-60-30-30-62V-84H30V-62Q60-30 30 2z" fill="#5aa89a" ${o2(8)}/>`) + em(50, 128, 0.55, bau2) + em(136, 128, 0.6, `<path d="M-26 2H26L12-20V-52H44V-108H-44V-52H-12V-20z" fill="#e0a63a" ${o2(8)}/>`) + em(-120, 12, 0.55, caixote("#a8673c")) + em(110, 12, 0.6, `<circle cy="-46" r="46" fill="#d8c8a0" ${o2(8)}/><path d="M0-76V-46L20-34" fill="none" ${o2(7)}/>`))).join("") + `<path d="M-960 214h3840v40h-3840z" fill="#7a4a30" ${o2()}/>` + piso("#7f6046", "#8a6a4e") + `<ellipse cx="960" cy="618" rx="600" ry="232" fill="#8a3f4e" ${o2()}/><ellipse cx="960" cy="618" rx="556" ry="208" fill="none" stroke="#e0a63a" stroke-width="7" opacity=".7"/><ellipse cx="960" cy="618" rx="520" ry="190" fill="#9c4c58"/>` + em(1780, 440, 1.1, bau2) + em(1890, 540, 1.1, caixote("#a8673c")) + em(100, 420, 1.1, barril("#a8673c")) + em(10, 470, 1.1, caixote("#b57a4a")) + [[1650, 450], [1690, 470], [1640, 478], [200, 452], [230, 470], [1720, 640], [1700, 660]].map(([x, y]) => `<ellipse cx="${x}" cy="${y}" rx="17" ry="9" fill="#f4be3f" ${o2(4)}/>`).join(""),
-    // Esqueletos: o cemitério da festa.
-    cemiterio: () => ceu2("#2a2a5e", "#4c4580") + estrelas(50, 23) + lua2(1560, 84, 70, "#dfe6c8") + nuvem2(1420, 130, 1, "#3d3a72") + nuvem2(260, 60, 1.1, "#3d3a72") + morro(240, 30, "#3a3a68", 2) + em(150, 250, 0.95, `<path d="M-90 4V-110H90V4z" fill="#6a688e" ${o2()}/><path d="M-112-104L0-176L112-104z" fill="#565478" ${o2()}/><path d="M-28 4V-56Q0-86 28-56V4z" fill="#221e3c" ${o2()}/><path d="M0-176V-214M-14-200H14" ${o2(9)}/><path d="M-70 4V-100M70 4V-100" ${o2(8)}/>`) + [-640, 1700, 2400].map((x, i) => em(x, 254, 0.9 + i * 0.1, seca("#3a3050"))).join("") + `<path d="M-960 236h3840M-960 176h3840" stroke="${K}" stroke-width="7"/>` + rep(96, (i) => `<path d="M${-950 + i * 40} 252V${166 - i % 2 * 8}" stroke="${K}" stroke-width="7" stroke-linecap="round"/>`) + chao("#456a62", "#587f70", "#385852", 9) + [[60, 330, 0.8, 0], [230, 350, 0.85, 1], [400, 322, 0.7, 2], [1500, 330, 0.75, 1], [1660, 356, 0.9, 0], [1830, 336, 0.8, 2], [40, 480, 1.15, 2], [1850, 500, 1.25, 0], [1880, 790, 1.4, 0], [-160, 420, 1, 1], [-340, 350, 0.9, 0], [-420, 560, 1.3, 2], [2080, 400, 1, 1], [2260, 350, 0.9, 2], [2300, 580, 1.4, 0]].map(([x, y, s, t2]) => em(x, y, s, lapide(t2 % 2 ? "#8f93ae" : "#a3a6bc", t2))).join("") + espalha(40, 8, (r2, i) => i % 7 === 0 ? `<path d="M-26-4L22-18" stroke="${K}" stroke-width="17" stroke-linecap="round"/><path d="M-26-4L22-18" stroke="#e8e2d0" stroke-width="8" stroke-linecap="round"/><g fill="#e8e2d0" ${o2(3.5)}><circle cx="-29" cy="-9" r="6"/><circle cx="-26" cy="2" r="6"/><circle cx="22" cy="-24" r="6"/><circle cx="26" cy="-13" r="6"/></g>` : tufo("#6a9a80")),
-    // Cogumelo: a horta suspeita, no fim da tarde.
-    horta: () => ceu2("#8a5a78", "#d08a72") + `<circle cx="1530" cy="190" r="84" fill="#ffd88f" ${o2()}/>` + nuvem2(240, 40, 1.2, "#a86f80") + nuvem2(1240, 60, 0.9, "#a86f80") + nuvem2(2300, 40, 1.2, "#a86f80") + morro(238, 36, "#7a5a6a", 0) + em(180, 252, 0.9, casa("#c98a6a", "#7a4a5a", "#ffe08a")) + em(1720, 256, 0.8, arvore("#6a4a4a", "#8a8a4a", "#74743e")) + em(-420, 256, 1, arvore("#6a4a4a", "#8a8a4a", "#74743e")) + em(2300, 256, 1, arvore("#6a4a4a", "#8a8a4a", "#74743e")) + chao("#7a7a4c", "#92905c", "#66683e", 13) + em(-960, 300, 0.85, cerca(26, "#b58a62")) + em(1390, 300, 0.85, cerca(30, "#b58a62")) + [[190, 390, 1], [150, 450, 1.25], [1690, 392, 1], [1760, 452, 1.25], [-420, 400, 1.2], [2360, 400, 1.2]].map(([x, y, s]) => em(x, y, s, `<ellipse rx="170" ry="22" fill="#5a4038" ${o2()}/>` + rep(5, (i) => em(-124 + i * 62, 2, 0.62, i % 3 === 1 ? `<path d="M0-12Q-34-60-14-84Q-4-60 0-46Q2-72 18-90Q32-60 0-12z" fill="#7aa85a" ${o2(7)}/><path d="M-17-12Q0-26 17-12L4 12H-4z" fill="#f08a3c" ${o2(7)}/>` : `<path d="M-46 4Q-60-40-22-46Q0-70 24-46Q60-38 46 4z" fill="#8fbf6a" ${o2(7)}/><path d="M0 0V-40M0-14L-22-30M0-14L22-30" fill="none" ${o2(4)}/>`)))).join("") + em(1830, 640, 1.25, cogu("#9a5ab0")) + em(1896, 668, 0.9, cogu("#c76a92")) + em(64, 330, 0.7, cogu("#c76a92")) + em(1560, 330, 0.62, cogu("#9a5ab0")) + em(1610, 326, 0.45, cogu("#c76a92")) + espalha(38, 15, (r2, i) => i % 6 === 0 ? em(0, 0, 0.45, cogu(i % 4 ? "#c76a92" : "#9a5ab0")) : i % 7 === 0 ? pedra("#9a8a80") : tufo("#a3a862")),
-    // Bruxa: brejo com água, tábuas e a cabana torta.
-    brejo: () => ceu2("#2c4a68", "#4a7480") + lua2(1540, 70, 48, "#e6f0c0") + nuvem2(1700, 130, 1.2, "#3a5c74") + nuvem2(220, 50, 1, "#3a5c74") + morro(240, 30, "#345f68", 1.4) + [-760, -420, 340, 1420, 1840, 2300, 2620].map((x, i) => em(x, 256, 0.8 + i % 3 * 0.18, seca("#2c3f48"))).join("") + em(170, 262, 0.95, `<path d="M-60 10L-70 50M60 10L72 50M0 10V46" ${o2(12)}/><path d="M-80 12L-70-84H64L84 12z" fill="#7a5a4a" ${o2()}/><path d="M-104-74Q-20-104-14-196Q50-150 104-82z" fill="#4a3f5e" ${o2()}/><path d="M-50-56H-12V-18H-50z" fill="#c6f27a" ${o2(5)}/><path d="M18 12V-50H50V12z" fill="#4a342e" ${o2(5)}/><path d="M-31-56V-18M-50-37H-12" stroke="${K}" stroke-width="4"/>`) + chao("#417a6a", "#56917a", "#33645c", 21) + [[170, 392, 230, 44], [1700, 380, 260, 46], [1830, 640, 200, 52], [-520, 460, 330, 70], [2460, 470, 330, 70], [20, 560, 110, 26]].map(([x, y, a, b2]) => `<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b2}" fill="#2c5f6e" ${o2()}/><ellipse cx="${x}" cy="${y + b2 * 0.12}" rx="${a * 0.84}" ry="${b2 * 0.66}" fill="#3a7684"/><path d="M${x - a * 0.5} ${y}h${a * 0.34}M${x + a * 0.1} ${y + b2 * 0.3}h${a * 0.4}" stroke="#8fd0c8" stroke-width="5" stroke-linecap="round" opacity=".6"/>` + em(x + a * 0.3, y - b2 * 0.2, 0.8, `<path d="M0 0L30-9A36 13 0 1 1 26-13z" fill="#7ab860" ${o2(5)}/>`) + em(x - a * 0.3, y + b2 * 0.3, 0.9, `<path d="M0 0L-30-9A36 13 0 1 0-26-13z" fill="#8fc86a" ${o2(5)}/>`)).join("") + em(1610, 356, 0.8, taboa("#7ab860")) + em(1850, 380, 1, taboa("#7ab860")) + em(40, 390, 1, taboa("#7ab860")) + em(1890, 690, 1, taboa("#7ab860")) + espalha(38, 17, (r2, i) => i % 7 === 0 ? pedra("#5a7f80") : i % 9 === 0 ? em(0, 0, 0.5, cogu("#8f79c0")) : tufo("#6fae80")),
-    // Troll: a ponte de pedra atravessa o fundo; a luta é na margem.
-    ponte: () => ceu2("#5a6c98", "#93a4bc") + nuvem2(240, 70, 1.3, "#a9b6cc") + nuvem2(1500, 60, 1.5, "#a9b6cc") + nuvem2(2400, 60, 1.6, "#a9b6cc") + nuvem2(-560, 60, 1.5, "#a9b6cc") + `<path d="M-960 200L-600 60L-300 190L40 30L420 200L800 90L1200 200L1620 20L1960 190L2360 60L2880 210V260H-960z" fill="#74819f" ${o2()}/><path d="M-20 62L40 30L100 58L70 74L44 60L14 80zM1556 50L1620 20L1690 56L1654 74L1624 56L1590 76z" fill="#eef2f6" ${o2(5)}/><rect x="-960" y="226" width="3840" height="150" fill="#4f8fae" ${o2()}/><path d="${rep(30, (i) => `M${-920 + i * 128} ${262 + i % 3 * 26}q26-10 52 0`)}" fill="none" stroke="#a9dcea" stroke-width="6" stroke-linecap="round"/><path d="M-960 150H2880V214H2820${rep(8, (i) => {
-      const x = 2820 - i * 480;
-      return `V330H${x - 90}V300Q${x - 260} 170 ${x - 420} 300V330H${x - 480}V214`;
-    })}z" fill="#8b90a6" ${o2(7)}/><path d="M-960 150H2880V178H-960z" fill="#a9aec0" ${o2()}/>` + rep(40, (i) => `<rect x="${-950 + i * 98}" y="112" width="58" height="40" fill="#a0a5b9" ${o2()}/>`) + `<path d="${rep(34, (i) => `M${-930 + i * 114} ${196 + i % 2 * 14}h36`)}" ${o2(4)} opacity=".45"/><g transform="translate(0 96)">` + chao("#6f8a6c", "#86a07a", "#5c765e", 25) + `</g>` + em(1660, 440, 1.1, `<path d="M-9 4V-120H9V4z" fill="#8a5a3c" ${o2()}/><path d="M-84-140H70L96-108L70-76H-84z" fill="#c08a54" ${o2()}/><path d="M-58-116H40M-58-98H14" ${o2(6)} opacity=".7"/>`) + em(60, 446, 1.4, pedra("#8b92ab")) + em(150, 462, 0.9, pedra("#a0a6ba")) + em(1840, 480, 1.7, pedra("#8b92ab")) + em(1860, 700, 1.3, moita("#6a9464", "#567c54")) + em(-300, 480, 1.6, moita("#6a9464", "#567c54")) + em(2240, 480, 1.6, moita("#6a9464", "#567c54")) + espalha(44, 27, (r2, i, m) => i < 11 ? "" : i % 6 === 0 ? pedra("#9aa0b4") : i % 7 === 0 ? flor("#f3e2a0", "#567c54") : tufo("#8fb07c")),
-    // Alfa: bosque fechado, com neblina.
-    bosque: () => ceu2("#6a5f92", "#9a90b8") + rep(26, (i) => em(-920 + i * 150, 246, 0.8 + i * 7 % 5 * 0.1, pinheiro("#5a4a6a", "#6f6a98", "#655f8c"))) + `<rect x="-960" y="150" width="3840" height="110" fill="#c9c4e2" opacity=".28"/>` + rep(20, (i) => {
-      const x = -900 + i * 200 + i * 37 % 60;
-      return x > 700 && x < 1120 ? "" : em(x, 262, 1 + i * 3 % 4 * 0.12, pinheiro("#4a3a52", "#4f6a7a", "#435b6c"));
-    }) + chao("#6f8698", "#8aa0ac", "#5c7286", 31) + em(1790, 480, 1.7, pinheiro("#4a3a52", "#476472", "#3b5564")) + em(70, 440, 1.4, pinheiro("#4a3a52", "#476472", "#3b5564")) + em(-260, 520, 2, pinheiro("#4a3a52", "#476472", "#3b5564")) + em(2180, 540, 2, pinheiro("#4a3a52", "#476472", "#3b5564")) + em(1610, 420, 1.1, `<path d="M-50 4L-44-44H44L52 4z" fill="#7a5a5e" ${o2()}/><ellipse cy="-44" rx="44" ry="14" fill="#d8b890" ${o2()}/><ellipse cy="-44" rx="24" ry="7" fill="none" ${o2(3.5)}/>`) + espalha(44, 33, (r2, i, m) => i % 5 === 0 ? pedra("#8f97b0") : i % 7 === 0 && !m ? em(0, 0, 0.5, cogu("#c76a7a")) : i % 6 === 0 ? `<g fill="#4a4a6a" opacity=".55"><ellipse rx="13" ry="7"/><circle cx="-15" cy="-9" r="5"/><circle cx="-5" cy="-13" r="5"/><circle cx="6" cy="-13" r="5"/><circle cx="16" cy="-9" r="5"/></g>` : tufo("#93b0ac")),
-    // Mímico: masmorra com tochas e baús (um deles, quem sabe).
-    // Rodolf: a sala do trono. Lua vermelha nas janelas, estandartes e brasas.
-    trono: () => blocos("#2c2438", "#352b44", 13) + [-700, 330, 1590, 2400].map((x) => em(x, 214, 1.15, janela2("#4a1a2c", "#7a2434") + `<circle cx="6" cy="-150" r="24" fill="#e0523a" opacity=".85"/><path d="M0-232V0M-60-72H60M-60-146H60" ${o2(6)}/>`)).join("") + [-420, 130, 560, 1360, 1800, 2160].map((x) => em(x, 0, 1, `<path d="M-50-540H50V150L0 108L-50 150z" fill="#6a1c30" ${o2()}/><path d="M18-540H50V150L18 122z" fill="#4a1424"/><path d="M-26 40Q-38 4-24-30Q-8-8-6 32zM26 40Q38 4 24-30Q8-8 6 32z" fill="#d8c8a0" ${o2(5)}/>`)).join("") + `<path d="M760 256L786 40Q800-60 836-96L872-20L960-150L1048-20L1084-96Q1120-60 1134 40L1160 256z" fill="#3a3450" ${o2(8)}/><path d="M826 256L842 40Q960-20 1078 40L1094 256z" fill="#6a1c30" ${o2()}/><path d="M700 262H1220L1250 300H670z" fill="#4a4262" ${o2()}/><path d="M640 300H1280L1320 346H600z" fill="#3e3756" ${o2()}/>` + piso("#3a3248", "#433a54") + `<path d="M640 300H1280L1320 346H600z" fill="#4a4262" ${o2()}/><path d="M700 258H1220L1250 300H670z" fill="#574e72" ${o2()}/><path d="M850 258H1070L1330 1620H590z" fill="#5a1828" opacity=".9" ${o2()}/><path d="M872 258L650 1620M1048 258L1270 1620" stroke="#a8752a" stroke-width="8"/>` + [[90, 420, 1.3], [1800, 420, 1.3], [-280, 490, 1.5], [2200, 490, 1.5]].map(([x, y, s]) => em(x, y, s, coluna(250, "#4a4262", "#383050"))).join("") + [[250, 372, 1], [1668, 372, 1], [-90, 420, 1.2], [2010, 420, 1.2]].map(([x, y, s]) => em(x, y, s, `<path d="M-44-54L-26 4H26L44-54z" fill="#33334c" ${o2()}/>` + em(0, -40, 1.2, tocha.slice(tocha.indexOf("<circle"))))).join(""),
-    masmorra: () => blocos("#454266", "#504c74", 5) + [-560, 250, 1470, 2300].map((x) => em(x, 250, 1, `<path d="M-84 0V-110Q-80-186 0-190Q80-186 84-110V0z" fill="#6a678c" ${o2(7)}/><path d="M-60 0V-104Q-56-160 0-164Q56-160 60-104V0z" fill="#17142a" ${o2()}/><path d="M-30-154V0M0-164V0M30-154V0M-60-70H60" ${o2(8)}/>`)).join("") + [-300, 90, 420, 1330, 1640, 2060].map((x) => em(x, 190, 0.9, tocha)).join("") + piso("#625f82", "#6c698e") + em(1800, 420, 1.2, bau2) + em(1660, 372, 0.9, bau2) + em(110, 400, 1.15, bau2) + em(1860, 650, 1.4, bau2) + em(-240, 480, 1.4, bau2) + em(2180, 500, 1.5, bau2) + [[1590, 400], [1620, 420], [1690, 446], [1720, 430], [220, 420], [250, 402], [190, 440], [1730, 670], [1700, 690], [1760, 700]].map(([x, y]) => `<ellipse cx="${x}" cy="${y}" rx="16" ry="8" fill="#f4be3f" ${o2(4)}/>`).join("") + em(40, 520, 0.8, `<path d="M-30-14Q-44-66 0-68Q44-66 30-14V2H-30z" fill="#e8e2d0" ${o2()}/><circle cx="-14" cy="-34" r="9" fill="${K}"/><circle cx="14" cy="-34" r="9" fill="${K}"/><path d="M-10 0V-12M0 0V-12M10 0V-12" ${o2(4)}/>`),
-    // Disco Voador: pasto de noite, com o celeiro e o desenho no trigo.
-    pasto: () => ceu2("#1f2456", "#37407c") + estrelas(110, 41) + lua2(240, 160, 34) + morro(238, 32, "#2c4a5c", 2.2) + em(1560, 254, 1.15, `<path d="M-90 4V-84L-60-130L0-160L60-130L90-84V4z" fill="#a34a4a" ${o2()}/><path d="M-102-78L-66-136L0-170L66-136L102-78" fill="none" stroke="#5a3040" stroke-width="16" stroke-linejoin="round"/><path d="M-34 4V-60H34V4z" fill="#d8b8a0" ${o2()}/><path d="M-34-60L34 4M34-60L-34 4" ${o2(5)}/><rect x="-16" y="-116" width="32" height="28" fill="#ffd88f" ${o2(5)}/>`) + em(1740, 254, 1.1, `<path d="M-32 4V-150Q0-184 32-150V4z" fill="#8b92ab" ${o2()}/><path d="M-32-110H32M-32-64H32M-32-20H32" ${o2(4)}/>`) + chao("#3c6a50", "#4f8260", "#2f5642", 43) + `<g fill="none" stroke="#b8c878" opacity=".5"><ellipse cx="960" cy="616" rx="500" ry="188" stroke-width="20"/><ellipse cx="960" cy="616" rx="300" ry="108" stroke-width="13"/></g><g fill="#b8c878" opacity=".45"><ellipse cx="350" cy="616" rx="64" ry="23"/><ellipse cx="1570" cy="616" rx="64" ry="23"/><ellipse cx="960" cy="616" rx="84" ry="30"/></g>` + em(-960, 312, 0.9, cerca(23, "#8a7a72")) + em(1440, 312, 0.9, cerca(28, "#8a7a72")) + em(120, 440, 1.2, `<ellipse cy="4" rx="82" ry="12" fill="${K}" opacity=".3"/><rect x="-78" y="-86" width="156" height="90" rx="40" fill="#d9b45a" ${o2()}/><path d="M-50-60H20M-30-34H54M-54-14H10" stroke="#a8803a" stroke-width="6" stroke-linecap="round"/><circle cx="44" cy="-41" r="42" fill="#e6c872" ${o2()}/><path d="M44-41m-24 0a24 24 0 1 1 24 24a14 14 0 1 1 12-14" fill="none" ${o2(5)}/>`) + em(1790, 420, 1, `<ellipse cy="4" rx="80" ry="10" fill="${K}" opacity=".3"/><path d="M-46-30V4M-26-30V4M34-30V4M52-30V4" ${o2(13)}/><path d="M-62-84Q0-100 60-82Q74-40 58-24H-54Q-74-50-62-84z" fill="#f3f0e6" ${o2()}/><path d="M-20-91Q6-70 28-91zM30-50Q48-62 64-50Q60-28 40-26zM-60-60Q-40-56-44-34L-58-28z" fill="#3a3350"/><path d="M-62-92Q-96-104-104-76Q-104-52-82-52Q-60-54-58-78z" fill="#f3f0e6" ${o2()}/><path d="M-104-70Q-110-52-92-50Q-82-52-82-64z" fill="#ee9aa8" ${o2(4)}/><circle cx="-82" cy="-80" r="4" fill="${K}"/>`) + espalha(44, 45, (r2, i) => i % 8 === 0 ? flor("#e8e2d0", "#2f5642") : tufo("#6a9e6c")),
-    // Vampiro: a praia dele, ao pôr do sol.
-    praia: () => ceu2("#e8845a", "#f6b06a") + nuvem2(250, 60, 1.3, "#f6a878") + nuvem2(1720, 40, 1.2, "#f6a878") + nuvem2(-500, 60, 1.5, "#f6a878") + nuvem2(2500, 60, 1.5, "#f6a878") + `<rect x="-960" y="180" width="3840" height="140" fill="#3f93a8" ${o2()}/><path d="M1120 200h150M1150 218h200M660 206h110M600 224h150" stroke="#ffe08a" stroke-width="7" stroke-linecap="round" opacity=".8"/><path d="${rep(28, (i) => `M${-900 + i * 138} ${200 + i % 3 * 16}q22-9 44 0`)}" fill="none" stroke="#a9e4e4" stroke-width="5" stroke-linecap="round" opacity=".7"/>` + em(300, 190, 0.8, `<path d="M-60 0H64L44 26H-44z" fill="#a8583c" ${o2()}/><path d="M0-4V-110L62-14zM-8-10V-92L-50-14z" fill="#fff3dc" ${o2()}/>`) + `<path d="M-960 282Q-800 258-640 280T-320 278T0 282T320 276T640 282T960 276T1280 282T1600 276T1920 282T2240 276T2560 282T2880 278V1620H-960z" fill="#fff3dc" ${o2()}/><g transform="translate(0 46)">` + chao("#e0b878", "#efcd92", "#cfa466", 47) + `</g>` + em(1780, 470, 1.25, `<path d="M-6 6L-22-190H-10L6 6z" fill="#fff3dc" ${o2()}/><path d="M-150-150Q-120-250-20-256Q90-246 124-172z" fill="#d9505a" ${o2()}/><path d="M-90-157Q-70-236-20-256Q-24-206-32-163zM30-168Q20-226-20-256Q56-240 80-171z" fill="#fff3dc" ${o2(5)}/><path d="M-120 24L60 12L86 40L-104 54z" fill="#4a3f78" ${o2()}/><path d="M-60 20L-46 50M0 16L18 46" stroke="#d9505a" stroke-width="10"/>`) + em(90, 430, 1.25, `<path d="M-24 4Q20-90-14-220L10-226Q46-100 16 4z" fill="#a8704a" ${o2()}/><path d="M-12-40H24M-2-84H30M-2-130H26M-10-176H16" ${o2(5)} opacity=".6"/><g fill="#5aa070" ${o2()}><path d="M0-222Q-60-280-130-222Q-60-240 0-222zM0-222Q-90-220-104-140Q-60-206 0-222zM0-222Q60-290 132-234Q60-246 0-222zM0-222Q86-216 100-136Q60-200 0-222zM0-222Q-20-300 40-320Q20-270 0-222z"/></g>`) + em(1840, 690, 1, `<circle cy="-40" r="44" fill="#fff3dc" ${o2()}/><path d="M0-40L-34-68A44 44 0 0 1 4-84zM0-40L42-52A44 44 0 0 1 28-6zM0-40L-10 3A44 44 0 0 1-43-32z" fill="#3fb6c9" ${o2(4)}/>`) + espalha(30, 49, (r2, i, m) => i < 5 ? "" : i % 3 === 0 ? `<path d="M0-34L9-14L31-12L14 2L20 22L0 11L-20 22L-14 2L-31-12L-9-14z" transform="scale(.8 .5)" fill="#f08a5a" ${o2(6)}/>` : i % 3 === 1 ? `<path d="M-20 0Q-22-22 0-24Q22-22 20 0L0 7z" fill="#f6d8d0" ${o2(4)}/><path d="M0 4V-20M-6 2L-13-16M6 2L13-16" ${o2(3)} opacity=".6"/>` : `<path d="M-30 0q15-8 30 0t30 0" fill="none" stroke="#b88a50" stroke-width="5" stroke-linecap="round"/>`),
-    // Silverpawn: o palco do show.
-    palco: () => `<rect x="-960" y="-540" width="3840" height="800" fill="#2a1a3c"/>` + rep(16, (i) => {
-      const x = -960 + i * 240;
-      return `<path d="M${x} -540H${x + 240}V230Q${x + 120} 262 ${x} 230z" fill="${i % 2 ? "#7a2f58" : "#8a3864"}" ${o2()}/><path d="M${x + 70} -540V228M${x + 160} -540V232" stroke="${K}" stroke-opacity=".25" stroke-width="9"/>`;
-    }) + `<path d="M-960-40H2880M-960-84H2880" stroke="${K}" stroke-width="18"/><path d="M-960-40H2880M-960-84H2880" stroke="#8b92ab" stroke-width="8"/><path d="M-960 252H2880V1620H-960z" fill="#4a4168" ${o2(7)}/><ellipse cx="960" cy="612" rx="720" ry="262" fill="#5c5180"/><ellipse cx="960" cy="612" rx="560" ry="200" fill="#6e6296"/><ellipse cx="960" cy="612" rx="360" ry="126" fill="#8074a8"/>` + holofote(180, "#8fe3ff", 480) + holofote(1740, "#ff8ac0", -480) + holofote(560, "#ffe08a", 160) + holofote(1400, "#ffe08a", -160) + [[90, 330, 1.05], [250, 316, 0.9], [1560, 316, 0.9], [1720, 330, 1.05], [1880, 360, 1.2], [-90, 360, 1.2], [-300, 400, 1.4], [2090, 400, 1.4]].map(([x, y, s]) => em(x, y, s, caixaSom)).join("") + `<path d="M260 316Q330 420 210 470T60 560M1560 316Q1500 400 1640 440T1900 560" fill="none" stroke="${K}" stroke-width="9" stroke-linecap="round"/>` + em(1840, 690, 1.1, `<path d="M-46 4L0-24L46 4M0-24V-190" ${o2(10)} fill="none"/><path d="M0-190L-40-206" ${o2(10)}/><ellipse cx="-50" cy="-210" rx="20" ry="14" fill="#a9b2c8" ${o2()}/>`) + [[60, 760], [1860, 780]].map(([x, y]) => em(x, y, 1, `<path d="M0-26L9-8L29-6L14 8L18 27L0 17L-18 27L-14 8L-29-6L-9-8z" fill="#f4be3f" ${o2(5)}/>`)).join(""),
-    // Flautista: a praça da vila, com o chafariz e os ratos na plateia.
-    praca: () => ceu2("#6f8cc0", "#a9c0d8") + nuvem2(300, 40, 1.2, "#cddbe8") + nuvem2(1560, 50, 1.3, "#cddbe8") + nuvem2(-420, 30, 1.5, "#cddbe8") + nuvem2(2400, 30, 1.5, "#cddbe8") + rep(18, (i) => em(-880 + i * 214, 252, 1.05 + i * 5 % 3 * 0.12, casa(["#d8b890", "#c98a7a", "#b8a8c0", "#e0c8a0"][i % 4], ["#a34a4a", "#5a5a88", "#8a5a3c"][i % 3], i % 2 ? "#ffe08a" : "#4a5a88"))) + `<path d="M-960 30Q-600 110-240 34T480 30M1360 30Q1700 110 2060 34T2880 30" fill="none" ${o2(5)}/>` + rep(34, (i) => {
-      const x = i < 17 ? -930 + i * 84 : 1390 + (i - 17) * 86, y = 40 + 26 * Math.abs(Math.sin((x + 960) / 230));
-      return `<path d="M${x} ${y.toFixed(0)}h42l-21 46z" fill="${["#d9a441", "#c76a92", "#5aa89a"][i % 3]}" ${o2(4)}/>`;
-    }) + `<rect x="-960" y="252" width="3840" height="1368" fill="#a8988c" ${o2()}/>` + ((r2) => rep(230, (i) => {
-      const l2 = i / 230, y = 268 + l2 * l2 * 800, s = 0.4 + (y - 250) / 420;
-      return `<ellipse cx="${(r2() * 3800 - 940).toFixed(0)}" cy="${y.toFixed(0)}" rx="${(34 * s).toFixed(0)}" ry="${(13 * s).toFixed(0)}" fill="${["#b8a89a", "#9a8a80", "#c2b4a4"][i % 3]}" stroke="${K}" stroke-opacity=".22" stroke-width="4"/>`;
-    }))(sorte(53)) + `<ellipse cx="960" cy="616" rx="640" ry="244" fill="#c8b8a4" opacity=".55"/>` + em(1740, 450, 1.1, `<ellipse cy="0" rx="150" ry="40" fill="#8b92ab" ${o2(7)}/><path d="M-150-34V0A150 40 0 0 0 150 0V-34z" fill="#a0a6ba" ${o2()}/><ellipse cy="-34" rx="150" ry="38" fill="#a9aec0" ${o2()}/><ellipse cy="-34" rx="124" ry="27" fill="#4f9fc0" ${o2(5)}/><path d="M-16-34V-130H16V-34z" fill="#a0a6ba" ${o2()}/><ellipse cy="-132" rx="54" ry="15" fill="#a9aec0" ${o2()}/><path d="M-6-136Q-50-190-78-52M6-136Q50-190 78-52M0-136V-176" fill="none" stroke="#c9f0f6" stroke-width="9" stroke-linecap="round"/>`) + em(100, 400, 1.1, barril("#a8673c")) + em(20, 430, 1.2, caixote("#b57a4a")) + em(1850, 700, 1.1, caixote("#b57a4a")) + em(210, 420, 0.8, `<path d="M30 0Q74 6 76-28" fill="none" ${o2(9)}/><path d="M-40 4Q-46-44 0-44Q40-42 36 4z" fill="#8a7f94" ${o2()}/><circle cx="-26" cy="-42" r="13" fill="#c08a98" ${o2(5)}/><circle cx="-34" cy="-14" r="4.5" fill="${K}"/><circle cx="-48" cy="-4" r="5" fill="#ee9aa8"/>`),
-    // Medusa: ruínas gregas no fim da festa. As estátuas são os convidados.
-    festa: () => ceu2("#4a3f80", "#8a6a9c") + estrelas(50, 61) + lua2(1660, 70, 44) + morro(240, 26, "#6a5a90", 0.6) + [-820, -560, -300, 210, 1330, 1690, 2140, 2400, 2660].map((x, i) => em(x, 252, 1, coluna([210, 210, 130, 250, 240, 170, 210, 210, 140][i], "#c0b8d2", "#a298bc"))).join("") + `<path d="M-900 10H-480V44H-900zM2080 10H2740V44H2080z" fill="#c0b8d2" ${o2()}/><path d="M-960 -14Q-300 96 330 -10T1590 -10T2880 -14" fill="none" ${o2(6)}/>` + rep(30, (i) => {
-      const x = -900 + i * 126, y = 22 + 34 * Math.sin((x + 960) / 200);
-      return `<path d="M${x} ${y.toFixed(0)}h54l-27 58z" fill="${["#d9a441", "#c76a92", "#5aa89a"][i % 3]}" ${o2(5)}/>`;
-    }) + piso("#a298bc", "#b0a6c8", 1) + estatua(420, 262, 1, "M-34-132q-40-46-26-104M34-132q44-20 34-74") + estatua(1500, 262, -1, "M-34-128q-54 26-22 70M34-132q50-34 28-98") + estatua(80, 380, -1, "M-34-132q-46-30-34-92M34-128q48 28 16 72") + estatua(1840, 400, 1, "M-34-132q-40-46-26-104M34-128q54 26 22 70") + [[1720, 620], [60, 520], [1650, 420], [260, 420]].map(([x, y], i) => em(x, y, 0.9, i % 2 ? `<path d="M-15-50H15L9 2H-9z" fill="#d9505a" ${o2(5)}/><path d="M-15-50H15L13-34H-13z" fill="#fff3dc" ${o2(4)}/>` : `<path d="M-44 0L30-22L36-4L-38 18z" fill="#5aa070" ${o2(5)}/><path d="M30-22L58-26L60-14L36-4z" fill="#5aa070" ${o2(5)}/>`)).join("") + rep(30, (i) => `<rect x="${-300 + i * 263 % 2500}" y="${330 + i * 97 % 460}" width="15" height="9" transform="rotate(${i * 47 % 90} ${-300 + i * 263 % 2500} ${330 + i * 97 % 460})" fill="${["#f4be3f", "#ee7a9b", "#8fe3ff"][i % 3]}"/>`),
-    // Cavaleiro sem Cabeça: plantação de abóboras à noite.
-    abobora: () => ceu2("#2c2250", "#5a3a68") + estrelas(50, 71) + lua2(300, 120, 72, "#ffc46a") + nuvem2(1500, 60, 1.3, "#43306a") + nuvem2(360, 170, 0.9, "#43306a") + morro(240, 40, "#3a2c58", 1) + [-700, 80, 1400, 1760, 2360].map((x, i) => em(x, 256, 1 + i % 2 * 0.2, seca("#2c2038"))).join("") + em(1590, 254, 0.8, casa("#5a4a68", "#3a2c4a", "#ffb347")) + chao("#5f4c52", "#776060", "#4c3c46", 73) + em(-960, 304, 0.9, cerca(23, "#6a5058")) + em(1420, 304, 0.9, cerca(28, "#6a5058")) + [[60, 376, 1], [190, 356, 0.7], [330, 340, 0.6], [1640, 372, 0.9], [1770, 398, 1.1], [1500, 336, 0.6], [20, 540, 1.3], [1860, 540, 1.4], [1800, 720, 1.3], [-200, 460, 1.4], [-420, 380, 1], [2140, 440, 1.4], [2380, 380, 1]].map(([x, y, s], i) => em(x, y, s, `<path d="M-64 0Q-110 14-120-10M64 0Q104 10 116-14" fill="none" stroke="#5a7a4a" stroke-width="8" stroke-linecap="round"/>` + abob("#d9783a", "#a8542c", i % 3 === 1 || i === 7))).join("") + espalha(36, 75, (r2, i) => i % 5 === 0 ? pedra("#7a6a80") : i % 4 === 0 ? `<path d="M0 0Q-22-14 0-28Q22-14 0 0z" transform="rotate(${r2() * 180 | 0})" fill="#c8783a" ${o2(4)}/>` : tufo("#8a8258")),
-    // Paladino: salão do castelo, com janelas, estandartes e espelhos.
-    salao: () => `<rect x="-960" y="-540" width="3840" height="792" fill="#8a76a4"/><path d="${rep(20, (i) => `M${-960 + i * 200} -540V252`)}" stroke="${K}" stroke-opacity=".14" stroke-width="5"/><path d="M-960 206H2880V252H-960z" fill="#d9a441" ${o2()}/>` + [-760, -380, 180, 1700, 2100, 2500].map((x) => em(x, 196, 0.95, janela2("#a9d4ec", "#e6f4fa"))).join("") + [-570, 370, 1540, 1880, 2300].map((x, i) => em(x, 0, 1, `<path d="M-46-540H46V120L0 84L-46 120z" fill="${i % 2 ? "#4a5aa8" : "#a83a58"}" ${o2()}/><path d="M0-10L14 20L46 24L22 44L28 74L0 58L-28 74L-22 44L-46 24L-14 20z" transform="translate(0 -10) scale(.66)" fill="#f4be3f" ${o2(6)}/>`)).join("") + piso("#cbbeda", "#b5a5c8", 1) + `<path d="M760 252H1160L1500 1620H420z" fill="#a83a58" ${o2()}/><path d="M790 252L486 1620M1130 252L1434 1620" stroke="#f4be3f" stroke-width="11"/>` + [[80, 420, 1.2], [1800, 420, 1.2], [-260, 480, 1.4], [2180, 480, 1.4]].map(([x, y, s]) => em(x, y, s, `<path d="M-40 4L-20-24H20L40 4z" fill="#e0a63a" ${o2()}/><ellipse cy="-120" rx="62" ry="102" fill="#e0a63a" ${o2(7)}/><ellipse cy="-120" rx="46" ry="84" fill="#bfe4f2" ${o2(5)}/><path d="M-22-86L18-160M-4-70L28-130" stroke="#ffffff" stroke-width="9" stroke-linecap="round" opacity=".8"/>`)).join("") + em(1660, 372, 0.9, coluna(90, "#e6dcee", "#cdbfdc") + em(0, -112, 0.8, `<path d="M-30 0H30V-14H12V-34Q44-44 44-90H-44Q-44-44-12-34V-14H-30z" fill="#f4be3f" ${o2(7)}/>`)),
-    // Feiticeira: a torre, com livros demais e um círculo de magia no chão.
-    torre: () => blocos("#3f4478", "#494e86", 9) + em(1500, 210, 1, `<circle cy="-120" r="98" fill="#8a7a9c" ${o2(7)}/><circle cy="-120" r="76" fill="#1f2456" ${o2()}/><path d="M-20-168A46 46 0 1 0 34-96A54 54 0 0 1-20-168z" fill="#f6e3b4"/><circle cx="34" cy="-158" r="4" fill="#fff"/><circle cx="50" cy="-120" r="3" fill="#fff"/><path d="M0-196V-44M-76-120H76" ${o2(6)}/>`) + [[-760, 3], [-480, 5], [180, 7], [1780, 9], [2060, 11], [2560, 13]].map(([x, s]) => em(x, 258, 0.92, estante(s, "#7a4f6a"))).join("") + piso("#5f5488", "#6a5f94") + `<g fill="none" stroke="#c9a4ff" opacity=".6"><ellipse cx="960" cy="616" rx="560" ry="210" stroke-width="9"/><ellipse cx="960" cy="616" rx="500" ry="184" stroke-width="5"/><path d="M960 432L1393 708H527zM960 800L527 524H1393z" stroke-width="6" stroke-linejoin="round"/></g><ellipse cx="960" cy="616" rx="560" ry="210" fill="#c9a4ff" opacity=".08"/>` + em(1750, 452, 1.2, `<path d="M-40 4L-48-16M40 4L48-16" ${o2(12)}/><path d="M-64-84Q-92-8 0-6Q92-8 64-84z" fill="#3b3a5c" ${o2(7)}/><ellipse cy="-84" rx="72" ry="19" fill="#4f4d78" ${o2()}/><ellipse cy="-84" rx="56" ry="12" fill="#8dffb8" ${o2(4)}/><circle cx="-14" cy="-112" r="13" fill="#8dffb8" ${o2(4)}/><circle cx="18" cy="-136" r="9" fill="#8dffb8" ${o2(4)}/>`) + em(80, 420, 1, rep(5, (i) => `<rect x="${-56 + i * 13 % 19}" y="${-24 - i * 24}" width="100" height="24" rx="4" fill="${["#c76a92", "#5aa89a", "#d9a441", "#6a86b8", "#a9705a"][i]}" ${o2(5)}/>`) + em(-4, -120, 1, `<path d="M-12 0V-40H12V0z" fill="#fff3dc" ${o2(5)}/><circle cy="-58" r="34" fill="#ffb347" opacity=".25"/><path d="M0-76Q12-56 0-46Q-12-56 0-76z" fill="#ffb347" ${o2(4)}/>`)) + em(1850, 690, 1, rep(3, (i) => `<rect x="${-56 + i * 17 % 23}" y="${-24 - i * 24}" width="104" height="24" rx="4" fill="${["#6a86b8", "#c76a92", "#d9a441"][i]}" ${o2(5)}/>`)),
-    // Arqueira: clareira de treino. As flechas acertaram tudo, menos os alvos.
-    clareira: () => ceu2("#7ab8c0", "#b8dcc0") + nuvem2(260, 50, 1.2, "#d8ece0") + nuvem2(1500, 30, 1.2, "#d8ece0") + rep(26, (i) => em(-920 + i * 150, 250, 0.85 + i * 7 % 5 * 0.1, arvore("#7a5a4a", "#74ac7c", "#649a70"))) + rep(17, (i) => {
-      const x = -900 + i * 236;
-      return x > 700 && x < 1140 ? "" : em(x, 266, 1.1 + i % 3 * 0.14, arvore("#6b4a34", "#4f8c60", "#417852"));
-    }) + chao("#7fa45e", "#9cbc72", "#6a8e4e", 81) + [[1700, 420, 1.1], [130, 400, 1], [-300, 440, 1.3], [2240, 440, 1.3]].map(([x, y, s]) => em(x, y, s, `<path d="M-50 6L-24-120M50 6L24-120" ${o2(13)}/><circle cy="-96" r="70" fill="#f3f0e6" ${o2(7)}/><circle cy="-96" r="50" fill="#d9505a" ${o2(4)}/><circle cy="-96" r="30" fill="#f3f0e6" ${o2(4)}/><circle cy="-96" r="12" fill="#d9505a" ${o2(4)}/>`)).join("") + [[1590, 440, 10], [1812, 470, -14], [1850, 420, 20], [250, 430, -12], [30, 470, 16], [1890, 760, 12], [70, 330, -20], [1560, 340, 8]].map(([x, y, a]) => `<g transform="translate(${x} ${y}) rotate(${a})"><path d="M0 4V-84" stroke="${K}" stroke-width="13" stroke-linecap="round"/><path d="M0 2V-84" stroke="#c08a54" stroke-width="5"/><path d="M0-62L-15-76V-104L0-90L15-104V-76z" fill="#ee7a9b" ${o2(4)}/></g>`).join("") + em(1870, 610, 1.2, moita("#5a9862", "#4a8454")) + espalha(48, 83, (r2, i) => i % 4 === 0 ? flor(["#fff3dc", "#f0a0b8", "#f4d870"][i % 3], "#5a8448") : i % 9 === 0 ? pedra("#a3b0a0") : tufo("#a8cc78")),
-    // Lince: a vila de manhã. Não sobrou um vaso inteiro.
-    vilarejo: () => {
-      const vaso = (c, q) => q ? `<path d="M-40 4Q-52-20-36-34L-22-22L-8-40L6-20L22-36L38-18Q48-4 38 4z" fill="${c}" ${o2()}/><path d="M50 4l18-14l14 12zM-78 4l10-16l16 14z" fill="${c}" ${o2(5)}/>` : `<path d="M-26 4Q-54-24-34-56Q-22-66-22-76H22Q22-66 34-56Q54-24 26 4z" fill="${c}" ${o2()}/><path d="M-28-74H28V-90H-28z" fill="${c}" ${o2()}/><path d="M-42-36Q0-22 42-36" fill="none" stroke="#fff3dc" stroke-width="7"/>`;
-      return ceu2("#7fc0d8", "#cfe6d8") + nuvem2(240, 50, 1.2, "#eaf4f0") + nuvem2(1560, 40, 1.3, "#eaf4f0") + nuvem2(-480, 60, 1.4, "#eaf4f0") + nuvem2(2380, 50, 1.5, "#eaf4f0") + morro(236, 44, "#7fb08a", 0.4) + morro(248, 20, "#6a9e74", 2) + [[-700, 0], [-420, 1], [150, 2], [360, 1], [1530, 0], [1760, 2], [2140, 1], [2440, 0]].map(([x, i]) => em(x, 256, 1.15 + i * 0.1, casa(["#e8d0a4", "#d8b890", "#e0c4b0"][i], ["#c8683c", "#5a8a9a", "#a8804a"][i], "#fff0b0"))).join("") + [-560, 20, 1880, 2620].map((x) => em(x, 258, 1, arvore("#7a5a4a", "#6aa86c", "#5a945e"))).join("") + chao("#a3b86a", "#c0cf84", "#8aa258", 91) + em(-960, 306, 0.9, cerca(20, "#c09a6a")) + em(1560, 306, 0.9, cerca(25, "#c09a6a")) + [[90, 392, 1.1, "#c8683c", 1], [214, 372, 0.9, "#5b8fd0", 1], [330, 352, 0.8, "#c8683c", 1], [1600, 372, 0.9, "#d9a441", 1], [1720, 404, 1.15, "#c8683c", 1], [1850, 440, 1.3, "#5b8fd0", 0], [20, 520, 1.3, "#d9a441", 1], [1880, 660, 1.3, "#c8683c", 1], [-260, 460, 1.4, "#5b8fd0", 1], [2180, 480, 1.4, "#d9a441", 1]].map(([x, y, s, c, q]) => em(x, y, s, vaso(c, q))).join("") + espalha(46, 93, (r2, i) => i % 5 === 0 ? flor(["#fff3dc", "#f0a0b8", "#f4d870"][i % 3], "#6a8a48") : i % 7 === 0 ? `<path d="M-14 4L-8-14L12-10L16 2z" fill="${i % 2 ? "#c8683c" : "#5b8fd0"}" ${o2(4)}/>` : tufo("#b8d07c"));
-    },
-    // Cobra: o pátio do quartel, de noite. Tem barril demais.
-    quartel: () => ceu2("#1f2a4c", "#38486c") + estrelas(60, 97) + lua2(1640, 60, 40, "#e6ecd0") + nuvem2(260, 70, 1.2, "#2f3c60") + nuvem2(2300, 70, 1.4, "#2f3c60") + `<path d="M-960 70H2880V256H-960z" fill="#56607c" ${o2(7)}/>` + rep(28, (i) => `<path d="M${-950 + i * 138} 74V34H${-874 + i * 138}V74z" fill="#646e8c" ${o2()}/>`) + `<path d="${rep(60, (i) => `M${-920 + i * 64} ${110 + i % 3 * 46}h36`)}" ${o2(4)} opacity=".35"/>` + [-560, 130, 1790, 2460].map((x) => em(x, 256, 1.05, `<path d="M-64 0V-250H64V0z" fill="#646e8c" ${o2(7)}/><path d="M-80-250V-304H-46V-280H-18V-304H18V-280H46V-304H80V-250z" fill="#727d9c" ${o2(7)}/><path d="M-20-150V-190Q0-214 20-190V-150z" fill="#ffd88f" ${o2()}/>`)).join("") + holofote(330, "#ffe8a0", 260) + holofote(1600, "#ffe8a0", -260) + chao("#54627a", "#66758e", "#465268", 99) + [[60, 400, 1.2], [180, 376, 1], [310, 352, 0.85], [1580, 360, 0.9], [1690, 392, 1.1], [1820, 430, 1.3], [1890, 660, 1.4], [10, 520, 1.35], [-240, 460, 1.5], [-420, 420, 1.2], [2150, 470, 1.5], [2340, 420, 1.2]].map(([x, y, s], i) => em(x, y, s, barril(i % 3 ? "#9a6440" : "#a8734c") + (i === 4 ? `<path d="M-24-52H24V-34H-24z" fill="${K}"/><circle cx="-11" cy="-43" r="5" fill="#ffe46b"/><circle cx="11" cy="-43" r="5" fill="#ffe46b"/>` : ""))).join("") + em(1760, 340, 0.9, caixote("#8a6a50")) + em(240, 334, 0.8, caixote("#8a6a50")) + espalha(34, 101, (r2, i) => i % 4 === 0 ? pedra("#7884a0") : tufo("#5f7a6c")),
-    // Centauro: um pasto em que tudo nasceu de ponta-cabeça, menos o chão.
-    avesso: () => {
-      const vira = (x, y, s, h) => `<g transform="translate(${x} ${y}) scale(${s} ${-s})">${h}</g>`;
-      return ceu2("#c88ab0", "#f0c0b0") + `<circle cx="1560" cy="110" r="58" fill="#ffe6a0" ${o2()}/>` + [[250, 60, 1.3], [1290, 40, 1], [-480, 60, 1.5], [2360, 50, 1.6]].map(([x, y, s]) => vira(x, y, s, nuvem2(0, 0, 1, "#ffe6e0"))).join("") + morro(240, 34, "#9a7aa0", 1.1) + morro(250, 16, "#7f8f7a", 2.6) + [[-640, 1.3, 0], [120, 1.15, 1], [420, 0.95, 2], [1500, 1, 2], [1800, 1.2, 0], [2380, 1.35, 1]].map(([x, s, i]) => vira(x, 256 - 166 * s, s, casa(["#f3e0c0", "#e8c8b0", "#d8d0c0"][i], ["#d9505a", "#5a8a9a", "#a8804a"][i], "#fff0b0"))).join("") + chao("#8fae6a", "#a9c680", "#76945a", 111) + [[210, 420, 1.05], [1700, 420, 1.1], [-300, 470, 1.4], [2230, 470, 1.4]].map(([x, y, s]) => vira(x, y - 150 * s, s, arvore("#8a5a3c", "#5aa06a", "#4a8a5a"))).join("") + em(1868, 640, 1.3, `<path d="M-9 4V-120H9V4z" fill="#8a5a3c" ${o2()}/><path d="M84-140H-70L-96-108L-70-76H84z" fill="#c08a54" ${o2()}/><path d="M58-116H-40M58-98H-14" ${o2(6)} opacity=".7"/>`) + em(60, 330, 0.9, cerca(5, "#c09a6a")) + em(1580, 330, 0.9, cerca(12, "#c09a6a")) + espalha(46, 113, (r2, i) => i % 4 === 0 ? vira(0, -40, 1, flor(["#fff3dc", "#f0a0b8", "#f4d870"][i % 3], "#5a8448")) : i % 9 === 0 ? pedra("#a3a0a8") : tufo("#b4d088"));
-    },
-    // Guerreira: a praça do mural de missões. Ninguém leu nenhuma.
-    mural: () => {
-      const folha2 = (x, y, a, c, l2) => `<g transform="translate(${x} ${y}) rotate(${a})"><path d="M-20-26H20V26H-20z" fill="${c}" ${o2(4)}/><path d="M-12-12H12M-12 0H12M-12 12H4" ${o2(3)} opacity=".5"/><circle cy="-24" r="5" fill="${l2}" ${o2(3)}/></g>`, quadroM = (n) => `<path d="M-128 6V-190M128 6V-190" ${o2(22)}/><path d="M-128 6V-190M128 6V-190" stroke="#8a5a3c" stroke-width="11"/><path d="M-150-196H150V-44H-150z" fill="#a8734c" ${o2(8)}/><path d="M-170-196L0-250L170-196z" fill="#c8503f" ${o2(8)}/>` + rep(10, (i) => folha2(-116 + i % 5 * 58, i < 5 ? -156 : -92, ((i * 7 + n) % 5 - 2) * 6, ["#fff3dc", "#f3dfb6", "#ffe9a0"][(i + n) % 3], i % 3 ? "#d9505a" : "#5b8fd0")), marca4 = (x, y, s) => em(x, y, s, `<path d="M-16-120H16L10-44H-10z" fill="#ffd34d" ${o2(7)}/><circle cy="-22" r="14" fill="#ffd34d" ${o2(7)}/>`);
-      return ceu2("#e89a5a", "#f6cf8a") + `<circle cx="960" cy="200" r="120" fill="#fff0b0" opacity=".7"/>` + nuvem2(300, 40, 1.2, "#f8c890") + nuvem2(1580, 50, 1.3, "#f8c890") + nuvem2(-500, 60, 1.5, "#f8c890") + nuvem2(2400, 60, 1.5, "#f8c890") + morro(238, 40, "#b8805a", 0.7) + [[-760, 0], [-500, 1], [40, 2], [560, 0], [1370, 1], [1880, 2], [2180, 0], [2480, 1]].map(([x, i]) => em(x, 256, 1.1 + i * 0.1, casa(["#e8d0a4", "#d8b890", "#e0c4b0"][i], ["#8a4a5a", "#5a7a8a", "#a8644a"][i], "#fff0b0"))).join("") + em(270, 318, 1.12, quadroM(0)) + em(1650, 318, 1.12, quadroM(2)) + marca4(40, 250, 0.8) + marca4(1880, 250, 0.8) + chao("#c09a68", "#d8b680", "#a88254", 121) + [[-280, 480, 1.4], [2200, 480, 1.4]].map(([x, y, s], i) => em(x, y, s, quadroM(i + 1))).join("") + [[120, 420, -20], [1590, 410, 14], [1760, 440, -8], [1880, 560, 26], [40, 520, 12], [330, 372, 40], [1500, 372, -34]].map(([x, y, a], i) => `<g transform="translate(${x} ${y}) scale(1 .5)">${folha2(0, 0, a, i % 2 ? "#fff3dc" : "#f3dfb6", "#d9505a")}</g>`).join("") + em(1850, 700, 1.2, barril("#a8673c")) + espalha(38, 123, (r2, i) => i % 5 === 0 ? pedra("#b8a088") : tufo("#c8b070"));
-    },
-    // Guilda: o fundo do menu e das telas entre as lutas. Assoalho comum de madeira.
-    guilda: () => {
-      let t2 = "";
-      for (let i = -16; i <= 16; i++) t2 += `M${px(i * 124, 252)} 252L${px(i * 124, 1620)} 1620`;
-      for (let i = -16; i < 16; i++) for (let l2 = (i * 5 % 3 + 3) % 3; l2 < 10; l2 += 3) t2 += `M${px(i * 124, FY[l2])} ${FY[l2]}H${px(i * 124 + 124, FY[l2])}`;
-      return `<rect x="-960" y="-540" width="3840" height="792" fill="#2b2b5f"/>` + rep(32, (i) => `<rect x="${-960 + i * 120}" y="-540" width="121" height="790" fill="${i * 7 % 3 ? "#2f2f66" : "#2b2b5f"}"/><path d="M${-960 + i * 120} -540v790" stroke="${K}" stroke-opacity=".5" stroke-width="5"/>`) + `<rect x="-960" y="208" width="3840" height="46" fill="#6b4038" ${o2()}/><rect x="-960" y="252" width="3840" height="1368" fill="#7a4a48"/><path d="${t2}" stroke="${K}" stroke-opacity=".38" stroke-width="4" fill="none"/>`;
+      rec3("ativacao", p2.ativou[id]);
     }
+    rec3("ativacoes." + cls2, total2);
+    switch (ev.t) {
+      case "turn":
+        if (l2.meuTurno && !meu && p2.board.length === 3) soma3("cheia." + cls2);
+        l2.acao = l2.magias = l2.cura = l2.invocou = 0;
+        l2.fonte = null;
+        break;
+      case "play": {
+        l2.fonte = meu ? ev.id : null;
+        l2.acao = 0;
+        if (!meu) break;
+        const d = CARDS[ev.id];
+        folha2(ev.id, "j");
+        soma3("tributos", d.tribute || 0);
+        if (d.type === "criatura" || d.type === "arma") break;
+        rec3("magiasTurno", ++l2.magias);
+        if (ev.id === "script") soma3("scripts");
+        if (d.type === "equipamento") soma3(d.target[0] === "aliada" ? "equips" : "maldicoes");
+        break;
+      }
+      case "attack":
+        l2.acao = 0;
+        l2.fonte = ev.uid === "hero:player" ? p2.weapon?.id : p2.board.find((c) => c.uid === ev.uid)?.id ?? null;
+        if (ev.uid === "hero:player") rec3("arma", getWeaponAtk(ev.snap, "player"));
+        break;
+      case "power":
+        l2.acao = 0;
+        l2.fonte = null;
+        break;
+      case "cast":
+        l2.fonte = meu ? ev.id : null;
+        if (meu) soma3("casts");
+        break;
+      case "arrow":
+        if (meu && ev.kunai) soma3("arremessos");
+        break;
+      case "venom":
+      case "paw":
+        l2.fonte = null;
+        break;
+      case "summon":
+        if (p2.board.some((c) => c.uid === ev.uid)) {
+          soma3("criaturas");
+          soma3("criaturas." + cls2);
+          if (l2.meuTurno) rec3("invocou", ++l2.invocou);
+        }
+        break;
+      case "damage":
+        if (!l2.meuTurno) break;
+        for (const h of ev.hits) {
+          const chefe2 = h.target === "hero:enemy";
+          if (!chefe2 && !dele(h.target)) continue;
+          folha2(l2.fonte, "d", h.n);
+          if (chefe2) soma3("dano", h.n);
+          const golpe2 = l2.origem && h.target === l2.alvo;
+          if (golpe2 && l2.origem !== "arma") {
+            rec3("golpe", h.n);
+            rec3("golpe." + cls2, h.n);
+            if (chefe2 && (vale(l2.origem, "Investida") || vale(l2.origem, "Ímpeto"))) soma3("ligeiro", h.n);
+          }
+          if (!golpe2) rec3("efeitos", l2.efeitos += h.n);
+        }
+        break;
+      case "death": {
+        const meus = p2.board.filter((c) => ev.uids.includes(c.uid)), seus = e2.board.filter((c) => ev.uids.includes(c.uid)).length;
+        for (const c of meus) folha2(c.id, "m");
+        soma3("aoMorrer", meus.filter((c) => !c.mute && (CARDS[c.id].onDeath || c.equips.some((q) => CARDS[q.id].onDeath))).length);
+        soma3("derrotou", seus);
+        l2.fonte = null;
+        if (l2.meuTurno) rec3("acao", l2.acao += seus);
+        break;
+      }
+      case "heal":
+        if (ev.target === "hero:player") rec3("cura", l2.cura += ev.n);
+        break;
+      case "capture":
+        if (meu) soma3("capturas");
+        break;
+      case "poison":
+        if (ev.target === "hero:enemy") soma3("veneno", ev.n);
+        else if (dele(ev.target)) {
+          soma3("veneno", ev.n);
+          rec3("venenoUm", e2.board.find((c) => c.uid === ev.target).poison);
+        }
+        break;
+      case "weapon":
+        if (meu && ev.melhorou) soma3("melhorias");
+        if (meu && ev.equipou === "kunai") soma3("kunais");
+        break;
+      case "smoke":
+        if (meu && ev.anulou) {
+          soma3("fumaca");
+          rec3("protecao", ++l2.protecao);
+        }
+        break;
+      case "immune":
+        if (meu) rec3("protecao", ++l2.protecao);
+        break;
+      case "block":
+        if (ev.target === "hero:player" || p2.board.some((c) => c.uid === ev.target)) rec3("protecao", ++l2.protecao);
+        break;
+    }
+  }
+  var progresso = (ficha2, cond) => Math.min(cond.meta, ficha2[cond.de]?.[cond.chave] || 0);
+  var ALVOS = { ...Object.fromEntries(DESCOBERTAS.map((id) => [id, CARDS[id].cond])), ...Object.fromEntries(Object.values(CLASSES).flatMap((C) => Object.entries(C.poderes).map(([id, pw]) => ["poder:" + id, pw.cond]))) };
+  function achou(ficha2) {
+    const novos = Object.keys(ALVOS).filter((k) => !ficha2.achados[k] && progresso(ficha2, ALVOS[k]) >= ALVOS[k].meta);
+    for (const k of novos) ficha2.achados[k] = Date.now();
+    return novos;
+  }
+  function registra(ficha2, run2) {
+    ficha2.soma.lutas = (ficha2.soma.lutas || 0) + 1;
+    const tipos = {};
+    for (const id of run2.deck) {
+      const a = CARDS[id].arch;
+      if (a && a !== "neutra" && !CARDS[id].inicial) tipos[a] = (tipos[a] || 0) + 1;
+    }
+    for (const a in tipos) if (tipos[a] >= 8) ficha2.estilos[a] = true;
+    for (const s of run2.stats) if (s.won) {
+      const v2 = ficha2.venceu[s.enemyId] ??= [];
+      if (!v2.includes(run2.cls)) v2.push(run2.cls);
+    }
+    if (run2.stage === "vitoria") ficha2.runs[run2.cls] = (ficha2.runs[run2.cls] || 0) + 1;
+  }
+  function confere(ficha2, { l: l2 = contaNova(), run: run2, b: b2 = null, venceu = false, fimDaRun = false }) {
+    ficha2.rodada = Math.max(ficha2.rodada, run2.round);
+    const x = { f: ficha2, l: l2, run: run2, chefe: b2?.enemyId, vida: b2?.sides.player.hp, golpe: b2?.endReason === "vida" ? l2.golpe : null };
+    const agora = { luta: true, ficha: true, venceu, run: fimDaRun };
+    const novas = Object.keys(CONQUISTAS).filter((id) => {
+      const c = CONQUISTAS[id];
+      return !ficha2.feitas[id] && agora[c.quando] && (c.meta ? c.valor(ficha2) >= c.meta : c.ok(x));
+    });
+    for (const id of novas) ficha2.feitas[id] = Date.now();
+    return novas;
+  }
+
+  // src/engine/ficha.js
+  var HISTORICO = 30;
+  var perfilDe = (ficha2, cls2) => ficha2.perfil[cls2] ??= { runs: 0, vitorias: 0, rodada: 0, turnos: 0 };
+  var nivelLiberado = (ficha2, cls2) => Math.min(NIVEL_MAX, ficha2.nivel[cls2] ?? (ficha2.runs[cls2] ? 1 : 0));
+  function somaFolha(run2, folha2) {
+    for (const id in folha2) {
+      const f = (run2.folha ??= {})[id] ??= { d: 0, m: 0, j: 0 };
+      for (const k in f) f[k] += folha2[id][k] || 0;
+    }
+  }
+  function funcionario(run2) {
+    const id = Object.keys(run2.folha || {}).filter((k) => CARDS[k] && run2.folha[k].d > 0).sort((x, y) => run2.folha[y].d - run2.folha[x].d)[0];
+    if (!id) return null;
+    const { d, m, j } = run2.folha[id];
+    const frase3 = m >= 10 ? t("Morreu {0} vezes. Ainda sem aumento.", m) : m >= 3 ? t("Morreu {0} vezes e voltou ao serviço em todas.", m) : j >= 12 ? t("Bateu ponto {0} vezes. Hora extra: nenhuma.", j) : m ? t("Morreu {0} {0|vez|vezes}. O atestado não foi aceito.", m) : CARDS[id].type === "criatura" ? t("Nunca morreu. O RH está investigando.") : CARDS[id].type === "arma" ? t("É uma arma. Ganhou de todo mundo.") : t("É uma magia. Os colegas protestaram.");
+    return { id, d, m, j, frase: frase3 };
+  }
+  function fechaRun(ficha2, run2, agora = Date.now()) {
+    const venceu = run2.stage === "vitoria", P = perfilDe(ficha2, run2.cls), nome = CLASSES[run2.cls].name, turnos = run2.stats.reduce((n, s) => n + s.turns, 0), ult2 = run2.stats.at(-1), novas = [];
+    const primeira = !P.runs, vencidas = run2.stats.filter((s) => s.won);
+    if (run2.round > P.rodada && (run2.round > 1 || venceu)) {
+      if (!venceu) novas.push(primeira ? t("Primeira run com o {0}: chegou à rodada {1}.", nome, run2.round) : t("É a primeira vez que você chega à rodada {0} com o {1}.", run2.round, nome));
+    }
+    P.rodada = Math.max(P.rodada, run2.round);
+    P.runs++;
+    for (const s of run2.stats) {
+      const c = ficha2.chefes[s.enemyId] ??= { v: 0, d: 0 };
+      s.won ? c.v++ : c.d++;
+      if (s.won && c.v === 1) novas.push(t("Primeira vitória contra: {0}.", ENEMIES[s.enemyId].name));
+    }
+    if (venceu) {
+      P.vitorias++;
+      if (!P.turnos || turnos < P.turnos) {
+        if (P.turnos) novas.push(t("Novo recorde com o {0}: {1} turnos.", nome, turnos));
+        P.turnos = turnos;
+      }
+      if (!run2.dia && run2.nivel >= (ficha2.nivel[run2.cls] || 0) && run2.nivel < NIVEL_MAX) {
+        ficha2.nivel[run2.cls] = run2.nivel + 1;
+        novas.unshift(t("Contratos de classe {0} liberados para o {1}.", CLASSES_CONTRATO[run2.nivel + 1], nome));
+      }
+      if (!run2.dia) ficha2.rec.contrato = Math.max(ficha2.rec.contrato ?? -1, run2.nivel);
+    }
+    const func = funcionario(run2);
+    ficha2.historico.unshift({ em: agora, cls: run2.cls, baralho: run2.baralho, nivel: run2.nivel, dia: run2.dia || void 0, venceu, rodada: run2.round, chefe: venceu ? void 0 : ult2?.enemyId, turnos, vencidas: vencidas.length, func: func && { id: func.id, d: func.d, frase: func.frase } });
+    ficha2.historico.length = Math.min(ficha2.historico.length, HISTORICO);
+    if (run2.dia) {
+      ficha2.dias[run2.dia] = resumoDoDia(run2);
+      ficha2.soma.dias = Object.keys(ficha2.dias).length;
+    }
+    return novas;
+  }
+  var dataCurta = (dia) => {
+    const [, m, d] = dia.split("-");
+    return idioma === "en" ? `${m}/${d}` : `${d}/${m}`;
   };
-  function cena(k, CENA) {
-    if (k === "porao") return `<rect x="-960" y="-540" width="3840" height="2160" fill="#2c1d42"/><image href="${CENA}" x="-20" y="-212" width="1960" height="1307"/><defs><linearGradient id="rp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a1020" stop-opacity="0"/><stop offset="1" stop-color="#1a1020" stop-opacity=".82"/></linearGradient><linearGradient id="tp" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1a1020" stop-opacity=".85"/><stop offset="1" stop-color="#1a1020" stop-opacity="0"/></linearGradient></defs><rect x="-960" y="760" width="3840" height="330" fill="url(#rp)"/><rect x="-960" y="-540" width="920" height="2160" fill="#2c1d42"/><rect x="-40" y="-20" width="640" height="1120" fill="url(#tp)"/>`;
-    return L6[k]() + vinheta(k, k === "guilda" ? 0.86 : 0.62);
+  function resumoDoDia(run2) {
+    const turnos = run2.stats.reduce((n, s) => n + s.turns, 0), C = CLASSES[run2.cls], E = ENEMIES[run2.stats.at(-1)?.enemyId], venceu = run2.stage === "vitoria";
+    const fim2 = venceu ? t("cumpri as 10 rodadas") : t("rodada {0}, caí para: {1}", run2.round, E?.name);
+    return t("Guild for Hire · Serviço de {0}: {1} ({2}), {3}. {4} turnos. {5}", dataCurta(run2.dia), C.name, nomeDoBaralho(run2.cls, run2.baralho), fim2, turnos, run2.stats.map((s) => s.won ? "🟩" : "🟥").join(""));
   }
 
   // sons:arquivos
@@ -13481,6 +13698,642 @@ ${moeda(796, 922)}${moeda(768, 934)}${moeda(806, 942)}</g>`);
     } catch {
     }
     return mudo;
+  }
+
+  // src/ui/conquistas.js
+  var ficha = juntaFicha2(carregaFicha());
+  var ids = Object.keys(CONQUISTAS);
+  var $ = (s) => document.querySelector(s);
+  if (!ficha.migrada) {
+    for (const c in CLASSES) if (ficha.runs[c]) {
+      Object.assign(perfilDe(ficha, c), { runs: ficha.runs[c], vitorias: ficha.runs[c], rodada: 10 });
+      ficha.nivel[c] ??= 1;
+    }
+    for (const id in ficha.venceu) ficha.chefes[id] ??= { v: ficha.venceu[id].length, d: 0 };
+    ficha.migrada = true;
+    salvaFicha(ficha);
+  }
+  function recarregaFicha() {
+    for (const k in ficha) delete ficha[k];
+    Object.assign(ficha, juntaFicha2(carregaFicha()), { migrada: true });
+    vesteCartas();
+  }
+  var l = contaNova();
+  var aba = "combate";
+  var tudo = false;
+  var tem = (id) => tudo || !!ficha.feitas[id];
+  var novaConta = (salva2) => {
+    l = Object.assign(contaNova(), salva2);
+  };
+  var contaAtual = () => l;
+  var vigia = (ev, teste2) => olha(l, ev, teste2 ? null : ficha);
+  var toqueNaSineta = () => {
+    l.toques++;
+  };
+  function contaPassiva(run2) {
+    if (run2.debug) return;
+    const k = "passivas." + run2.cls;
+    ficha.soma[k] = (ficha.soma[k] || 0) + 1;
+    confereAgora(run2);
+  }
+  function confereAgora(run2, extra = {}) {
+    if (run2.debug) return;
+    if (extra.venceu) registra(ficha, run2);
+    if (l.poder && run2.marcas) run2.marcas.poder = true;
+    const achados = achou(ficha);
+    if (!run2.dia) run2.descobertas.push(...achados.filter((k) => CARDS[k] && !run2.descobertas.includes(k)));
+    const novas = confere(ficha, { l, run: run2, ...extra, fimDaRun: !!extra.venceu && run2.stage === "vitoria" });
+    salvaFicha(ficha);
+    [...achados, ...novas].forEach(avisa);
+  }
+  function encerra(run2) {
+    if (run2.debug) return;
+    somaFolha(run2, l.folha);
+    if (!["vitoria", "derrota"].includes(run2.stage)) return;
+    run2.novidades = fechaRun(ficha, run2);
+    salvaFicha(ficha);
+    confereAgora(run2);
+  }
+  var MEDALHA = '<svg viewBox="0 0 100 100"><path class="o" fill="#d93a6a" d="M30 6h40l-8 36H38z"/><path fill="#8f2247" d="M50 6h20l-8 36H50z"/><circle class="o" cx="50" cy="62" r="30" fill="#f4be3f"/><circle cx="50" cy="62" r="20" fill="none" stroke="#b57a26" stroke-width="4"/><path fill="#fff3c0" stroke="#b57a26" stroke-width="3" stroke-linejoin="round" d="M50 46l5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1z"/></svg>';
+  function anuncio(id) {
+    if (CARDS[id]?.descoberta) {
+      const d = CARDS[id], C = CLASSES[d.descoberta];
+      return { tipo: t("Descoberta"), nome: d.name, extra: !C ? t("Já pode sair nos pacotes de qualquer classe") : t("Já pode sair em {0}, de {1}", d.special ? t("Especiais") : C.archetypes[d.arch], C.name) };
+    }
+    if (id.startsWith("poder:")) {
+      const k = id.slice(6), C = Object.values(CLASSES).find((x) => x.poderes[k]);
+      return { tipo: t("Poder heroico novo"), nome: C.poderes[k].name, extra: t("Escolha na tela de baralho de {0}", C.name) };
+    }
+    const c = CONQUISTAS[id];
+    return { tipo: t("Conquista"), nome: c.nome, extra: c.premio ? `${TIPOS[c.premio.tipo]}: ${c.premio.nome}` : t("Grau {0} de {1}", c.grau, c.de) };
+  }
+  var fila2 = [];
+  var mostrando = false;
+  function avisa(id) {
+    fila2.push(id);
+    if (!mostrando) proximo();
+  }
+  async function proximo() {
+    const id = fila2.shift();
+    if (!id) {
+      mostrando = false;
+      return;
+    }
+    mostrando = true;
+    const c = anuncio(id), e2 = document.createElement("div");
+    e2.className = "conquista";
+    e2.setAttribute("role", "status");
+    e2.innerHTML = `${MEDALHA}<div><small>${c.tipo}</small><b>${c.nome}</b><span>${c.extra}</span></div>`;
+    $("#stage").append(e2);
+    som("carimbo");
+    await new Promise((r2) => setTimeout(r2, fila2.length ? 1700 : 3400));
+    e2.classList.add("sai");
+    await new Promise((r2) => setTimeout(r2, 350));
+    e2.remove();
+    proximo();
+  }
+  var emUso = (tipo) => {
+    const id = ficha.uso[tipo];
+    return id && tem(id) && CONQUISTAS[id]?.premio?.tipo === tipo ? CONQUISTAS[id].premio : null;
+  };
+  var tituloEmUso = () => {
+    const p2 = emUso("titulo");
+    return p2 ? `<small>${p2.nome}</small>` : "";
+  };
+  var desenho = (p2, x, y, k) => `<g transform="translate(${x} ${y}) scale(${k})" fill="none" stroke="#1a1020" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${p2.d}"/></g>`;
+  var frente = (v2) => `<rect x="3" y="3" width="294" height="444" rx="22" fill="${v2.cor[1]}" stroke="#1a1020" stroke-width="6"/><rect x="24" y="24" width="252" height="402" rx="13" fill="none" stroke="${v2.cor[0]}" stroke-width="9"/>${[[62, 62], [238, 62], [62, 388], [238, 388]].map(([x, y]) => `<path d="M${x} ${y - 15}l15 15-15 15-15-15z" fill="${v2.cor[0]}"/>`).join("")}<circle cx="150" cy="225" r="88" fill="${v2.cor[0]}" stroke="#1a1020" stroke-width="6"/>${desenho({ d: v2.d }, 84, 159, 5.5)}`;
+  var costas = () => {
+    const v2 = emUso("verso");
+    return v2 ? `<svg class="dorso" viewBox="0 0 300 450" preserveAspectRatio="none" aria-hidden="true">${frente(v2)}</svg>` : "";
+  };
+  function vesteCartas() {
+    const m = emUso("moldura"), S = $("#stage");
+    S.classList.toggle("moldurada", !!m);
+    S.style.setProperty("--mol", m ? m.cor[0] : "");
+  }
+  function vestePremios(nome) {
+    const v2 = emUso("verso"), m = emUso("moldura"), s = emUso("sineta"), P = $("#eu .plaq"), D2 = $("#deck svg"), S = $("#sineta");
+    P.innerHTML = nome + tituloEmUso();
+    P.style.background = m ? m.cor[0] : "";
+    P.style.color = m ? m.cor[1] : "";
+    D2.querySelector(".verso")?.remove();
+    D2.classList.toggle("vestido", !!v2);
+    vesteCartas();
+    if (v2) D2.insertAdjacentHTML("beforeend", `<g class="verso">${[[40, 2, 7], [31, 1, -3], [24, 0, 1]].map(([x, y, g2]) => `<g transform="translate(${x} ${y}) rotate(${g2} 50 78) scale(.35)">${frente(v2)}</g>`).join("")}</g>`);
+    S.classList.toggle("vestida", !!s);
+    if (s) ["--s1", "--s2", "--s3"].forEach((k, i) => S.style.setProperty(k, s.cor[i]));
+  }
+  var somDaSineta = () => emUso("sineta")?.som ?? ["sineta"];
+  var amostra = (p2) => ({
+    titulo: () => '<i class="am tit">“ ”</i>',
+    verso: () => `<i class="am"><svg viewBox="0 0 60 76"><rect class="o" style="stroke-width:4" x="4" y="4" width="52" height="68" rx="8" fill="${p2.cor[1]}"/><rect x="10" y="10" width="40" height="56" rx="4" fill="none" stroke="${p2.cor[0]}" stroke-width="4"/>${desenho(p2, 16, 24, 1.15)}</svg></i>`,
+    moldura: () => `<i class="am mol" style="background:${p2.cor[0]};color:${p2.cor[1]}">Aa</i>`,
+    sineta: () => `<i class="am"><svg viewBox="0 0 80 76"><path class="o" style="stroke-width:4" fill="#7a4636" d="M8 60h64l3 11H5z"/><path class="o" style="stroke-width:4" fill="${p2.cor[0]}" d="M12 58c0-26 10-40 28-40s28 14 28 40z"/><path fill="${p2.cor[1]}" d="M66 56H36c18-4 24-14 22-28 6 7 8 17 8 28z"/><path class="o" style="stroke-width:4" fill="${p2.cor[2]}" d="M34 17c-1-9 13-9 12 0z"/></svg></i>`
+  })[p2.tipo]();
+  var COR = { combate: "#e8503a", numeros: "#3fb6c9", carreira: "#c98a2c", progresso: "#4fb286", colecao: "#5b7fe0", dificil: "#4b3a78", secreta: "#1a1020", classe: "#e0a63a" };
+  var ultimo = (id) => {
+    const c = CONQUISTAS[id];
+    return c.grupo ? c.grupo + c.de : id;
+  };
+  var cartoes = (k) => {
+    const l2 = ids.filter((id) => CONQUISTAS[id].cat === k);
+    return l2.filter((id) => {
+      const c = CONQUISTAS[id];
+      return !c.grupo || (feito(id) ? c.grau === c.de : c.grau === 1 || feito(c.grupo + (c.grau - 1)));
+    });
+  };
+  var feito = (id) => !!ficha.feitas[id];
+  var num = (n) => n.toLocaleString(local);
+  function item(id) {
+    const c = CONQUISTAS[id], dono2 = ultimo(id), feita = c.grupo ? feito(id) : tem(id), pode = tem(dono2), oculta = c.secreta && !feita, p2 = CONQUISTAS[dono2].premio, usa = ficha.uso[p2.tipo] === dono2, n = c.meta && Math.min(c.meta, c.valor(ficha));
+    const antes2 = c.grau > 1 && !feita ? CONQUISTAS[c.grupo + (c.grau - 1)].texto : "", pinos = c.grupo ? `<small class="pinos" aria-label="${t("{0} de {1} graus", feita ? c.de : c.grau - 1, c.de)}">${Array.from({ length: c.de }, (_, i) => `<i class="${feito(c.grupo + (i + 1)) ? "on" : ""}"></i>`).join("")}</small>` : "";
+    return `<div class="cq ${feita ? "feita" : c.grau > 1 ? "meia" : ""}" style="--cor:${COR[c.cat]}"><i class="med">${feita || c.grau > 1 ? MEDALHA : '<svg viewBox="0 0 100 100"><use href="#s-cadeado"/></svg>'}${pinos}</i><div class="qual"><b>${oculta ? "???" : c.nome}</b><span>${oculta ? t("Conquista secreta.") : c.req}</span>${feita ? `<em>${c.texto}</em>` : c.meta ? `${antes2 ? `<em>${antes2}</em>` : ""}<u role="img" aria-label="${t("{0} de {1}", num(n), num(c.meta))}"><i style="width:${100 * n / c.meta}%"></i><small>${t("{0} de {1}", num(n), num(c.meta))}</small></u>` : ""}</div>
+<div class="premio">${oculta ? '<i class="am tit">?</i>' : amostra(p2)}<span>${oculta ? t("Prêmio secreto") : `${TIPOS[p2.tipo]}<br><b>${p2.nome}</b>`}</span>${pode ? `<button class="btn men ${usa ? "" : "sec"}" data-a="cqusa" data-v="${dono2}" aria-pressed="${usa}">${usa ? t("Em uso") : t("Usar")}</button>` : ""}</div></div>`;
+  }
+  function telaConquistas(teste2, partes = "") {
+    const feitas = (l2) => l2.filter(feito).length, da4 = (k) => ids.filter((id) => CONQUISTAS[id].cat === k), bt = (a, v2, x, on) => `<button class="btn men ${on ? "" : "sec"}" data-a="${a}" data-v="${v2}" aria-pressed="${on}">${x}</button>`;
+    return [t("Guilda"), "", `<div class="livro">${partes}<div>${Object.keys(CATEGORIAS).map((k) => bt("cqaba", k, `${CATEGORIAS[k]} ${feitas(da4(k))}/${da4(k).length}`, k === aba)).join("")}</div>${teste2 ? `<div>${bt("cqtudo", "", tudo ? "Mostrando todas (teste)" : "Mostrar todas (teste)", tudo)}</div>` : ""}</div><p class="miudo">${t("{0} de {1} conquistas", feitas(ids), ids.length)}</p><div class="cqs">${cartoes(aba).map(item).join("")}</div>`];
+  }
+  var trocaAba = (k) => {
+    aba = k;
+  };
+  var mostraTudo = () => {
+    tudo = !tudo;
+  };
+  var temPremio = tem;
+  function usaPremio(id) {
+    const k = CONQUISTAS[id].premio.tipo;
+    if (!tem(id)) return;
+    if (ficha.uso[k] === id) delete ficha.uso[k];
+    else ficha.uso[k] = id;
+    salvaFicha(ficha);
+    vesteCartas();
+  }
+
+  // src/ui/nuvem.js
+  var temNuvem = !!PROJETO && location.protocol.startsWith("http") && SITES.includes(location.hostname);
+  var aqui = document.currentScript?.src || location.href;
+  var conta = leConta();
+  var api = null;
+  var usuario;
+  var estado = "";
+  var pendentes = [];
+  var remotas = {};
+  var fila3 = Promise.resolve();
+  var jogo = { noMenu: () => false, mudou() {
+  }, trocou() {
+  } };
+  var diz = (x) => {
+    estado = x;
+    jogo.mudou();
+  };
+  var hora = () => (/* @__PURE__ */ new Date()).toLocaleTimeString(local, { hour: "2-digit", minute: "2-digit" });
+  var vindo = null;
+  var carrega2 = () => vindo ??= new Promise((ok, erro2) => {
+    const s = document.createElement("script");
+    s.src = new URL("nuvem.js" + new URL(aqui).search, aqui);
+    s.onload = ok;
+    s.onerror = () => {
+      vindo = null;
+      s.remove();
+      erro2(new Error("rede"));
+    };
+    document.head.append(s);
+  }).then(() => {
+    api = window.NUVEM(PROJETO, local);
+    return new Promise((ok) => api.vigia((u) => {
+      recebe(u);
+      ok();
+    }));
+  });
+  function recebe(u) {
+    usuario = u;
+    if (!u) {
+      if (conta?.dentro) {
+        conta.dentro = false;
+        gravaConta(conta);
+      }
+      return diz("");
+    }
+    if (conta?.uid !== u.uid) {
+      if (conta) {
+        gravaConta({ conta, dados: leTudo() }, conta.uid);
+        const volta2 = leConta(u.uid);
+        gravaTudo(volta2?.dados || vazio());
+        recarregaFicha();
+        conta = volta2?.conta || null;
+        jogo.trocou();
+      }
+      conta ??= { uid: u.uid, aparelho: crypto.randomUUID(), base: null, envios: [] };
+    }
+    Object.assign(conta, { nome: u.nome, dentro: true });
+    gravaConta(conta);
+    gravaConta(null, u.uid);
+    jogo.mudou();
+  }
+  function sincroniza(escolha) {
+    if (!temNuvem || !conta?.dentro) return Promise.resolve();
+    const vez3 = () => faz(escolha).catch((e2) => {
+      console.warn("conta:", e2);
+      diz(navigator.onLine && e2?.message !== "rede" ? t("Não deu para salvar na conta agora. O progresso está neste aparelho e o jogo tenta de novo.") : t("Sem internet. O progresso está neste aparelho e vai para a conta quando a conexão voltar."));
+    });
+    return fila3 = fila3.then(() => navigator.locks ? navigator.locks.request("guild-for-hire.conta", vez3) : vez3());
+  }
+  async function faz(escolha) {
+    await carrega2();
+    if (!usuario) return;
+    conta = leConta() || conta;
+    if (conta.uid !== usuario.uid) return;
+    for (const k in CLASSES) if (liberado(k)) libera(k);
+    const antes2 = leTudo(), jogando = !jogo.noMenu();
+    let J5;
+    if (jogando && !conta.envios.length && !pendentes.length && igual(antes2, { ...conta.base, vistos: void 0 })) return;
+    diz(t("Salvando na conta…"));
+    await api.troca((r2) => {
+      const veio = conta.envios.find((e2) => e2.id === r2?.vistos?.[conta.aparelho]);
+      if (veio) conta.base = veio.base;
+      J5 = junta(conta.base, antes2, r2, { escolha, jogando });
+      if (r2 && igual(J5.conta, { ...r2, vistos: void 0 })) {
+        conta.envios = [];
+        return null;
+      }
+      const id = crypto.randomUUID();
+      conta.envios = [...conta.envios.slice(-1), { id, base: J5.base }];
+      gravaConta(conta);
+      return { ...J5.conta, vistos: { ...r2?.vistos, [conta.aparelho]: id } };
+    });
+    const agora = leTudo(), K2 = junta(antes2, agora, J5.aqui, { jogando: !jogo.noMenu() }), base2 = { ...J5.base };
+    for (const k of K2.pendentes) base2[k] = conta.base?.[k] ?? null;
+    conta.base = base2;
+    conta.envios = [];
+    gravaConta(conta);
+    if (!igual(K2.aqui, agora)) {
+      gravaTudo(K2.aqui);
+      recarregaFicha();
+    }
+    remotas = J5.conta;
+    pendentes = [.../* @__PURE__ */ new Set([...J5.pendentes, ...K2.pendentes])];
+    diz(t("Progresso salvo na conta às {0}.", hora()));
+    if (jogo.noMenu()) {
+      if (!igual(K2.aqui.run, agora.run) || !igual(K2.aqui.dia, agora.dia) || !igual(K2.aqui.ficha, agora.ficha)) jogo.trocou();
+      if (pendentes.length) jogo.pergunta();
+    }
+  }
+  var botao = (a, nome, sec = true) => `<button class="btn ${sec ? "sec" : ""}" data-a="${a}">${nome}</button>`;
+  var erro = "";
+  var apagando = false;
+  var botaoConta = (teste2) => temNuvem ? `<button class="conta${conta?.dentro ? " dentro" : ""}" data-a="conta" aria-label="${t("Conta")}" title="${conta?.dentro ? t("Conta") : t("Entrar para salvar o progresso")}" style="right:${teste2 ? 440 : 106}px"><svg viewBox="0 0 70 70"><circle cx="35" cy="35" r="30" class="o" fill="#2f2a55"/><circle cx="35" cy="27" r="9" fill="#f3f0e6"/><path d="M18 52c1-19 33-19 34 0z" fill="#f3f0e6"/><circle class="luz" cx="55" cy="54" r="9" fill="#4fb286" stroke="#1a1020" stroke-width="4"/></svg></button>` : "";
+  var seguro = (x) => x.replace(/[&<>"]/g, (c) => `&#${c.charCodeAt()};`);
+  function telaConta() {
+    const aviso = `<p class="erro" role="alert">${erro}</p>`, senha = (nova) => `<label>${t("Senha")}<input name="senha" type="password" autocomplete="${nova ? "new-password" : "current-password"}"></label>`;
+    if (!conta?.dentro) return [t("Conta"), t("Entre para continuar do mesmo ponto em outro aparelho. Sem conta, o jogo continua salvando só neste."), `<form class="janela-conta" novalidate><label>${t("E-mail")}<input name="email" type="email" autocomplete="username" autocapitalize="none"></label>${senha()}${aviso}<div><button class="btn" data-a="entra" ${api ? "" : "disabled"}>${t("Entrar")}</button><button type="button" class="btn sec" data-a="criaconta" ${api ? "" : "disabled"}>${t("Criar conta")}</button><button type="button" class="btn sec" data-a="esqueci" ${api ? "" : "disabled"}>${t("Esqueci a senha")}</button></div></form>`];
+    if (apagando) return [t("Apagar a conta?"), t("O progresso guardado na conta some de vez. O deste aparelho continua aqui. Digite a senha para confirmar."), `<form class="janela-conta" novalidate>${senha()}${aviso}<div><button class="btn" data-a="apagasim">${t("Apagar a conta")}</button><button type="button" class="btn sec" data-a="conta">${t("Voltar")}</button></div></form>`];
+    return [seguro(conta.nome), estado || t("Conferindo a conta…"), `<div class="janela-conta">${aviso}<div>${botao("contasalva", t("Salvar agora"))}${botao("contasai", t("Sair da conta"))}${botao("apaga", t("Apagar a conta"))}</div></div>`];
+  }
+  var resumo2 = (x) => {
+    const r2 = x.run, n = r2.stats.filter((s) => s.won).length;
+    return `<b>${CLASSES[r2.cls].name}</b><span>${t("Rodada {0}, contra {1}", r2.round, ENEMIES[r2.enemies[r2.round - 1]]?.name || t("um chefe a escolher"))}</span><span>${t("{0} {0|vitória|vitórias}, {1} cartas", n, r2.deck.length)}</span>`;
+  };
+  function telaPergunta() {
+    const k = pendentes[0], l2 = leTudo()[k], r2 = remotas[k];
+    return [k === "dia" ? t("Qual Serviço do Dia continuar?") : t("Qual run continuar?"), t("Há uma run neste aparelho e outra na conta. A que você não escolher some. Conquistas e desbloqueios não mudam."), `<div class="duas-runs">${[["aqui", t("Neste aparelho"), l2], ["conta", t("Na conta"), r2]].map(([v2, lugar3, x]) => `<div><small>${lugar3}</small>${resumo2(x)}<button class="btn" data-a="ficarun" data-v="${v2}">${t("Continuar esta")}</button></div>`).join("")}</div>`, t("Decidir depois")];
+  }
+  var FALHAS = {
+    "auth/invalid-credential": t("E-mail ou senha errados."),
+    "auth/wrong-password": t("Senha errada."),
+    "auth/user-not-found": t("E-mail ou senha errados."),
+    "auth/invalid-email": t("Confira o e-mail."),
+    "auth/missing-email": t("Digite o e-mail."),
+    "auth/missing-password": t("Digite a senha."),
+    "auth/email-already-in-use": t("Já existe uma conta com esse e-mail. Use Entrar."),
+    "auth/weak-password": t("A senha precisa ter pelo menos 6 caracteres."),
+    "auth/too-many-requests": t("Muitas tentativas. Espere alguns minutos."),
+    "auth/network-request-failed": t("Sem internet. Tente de novo quando a conexão voltar.")
+  };
+  var mostraErro = (x) => {
+    erro = x;
+    jogo.mudou();
+  };
+  var falhou = (e2) => {
+    console.warn("conta:", e2?.code || e2);
+    mostraErro(FALHAS[e2?.code] ?? t("Não deu certo. Tente de novo."));
+  };
+  var campo2 = (n) => document.querySelector(`.janela-conta [name=${n}]`)?.value || "";
+  var ocupado = false;
+  var pede = async (f) => {
+    if (ocupado || !api) return;
+    ocupado = true;
+    erro = "";
+    try {
+      await f();
+    } catch (e2) {
+      falhou(e2);
+    } finally {
+      ocupado = false;
+    }
+  };
+  var ACOES = {
+    entra: () => pede(async () => {
+      await api.entra(campo2("email").trim(), campo2("senha"));
+      await sincroniza();
+    }),
+    criaconta: () => pede(async () => {
+      await api.cria(campo2("email").trim(), campo2("senha"));
+      await sincroniza();
+    }),
+    esqueci: () => pede(async () => {
+      await api.esqueci(campo2("email").trim()).catch((e2) => {
+        if (e2?.code !== "auth/user-not-found") throw e2;
+      });
+      mostraErro(t("Se houver uma conta com esse e-mail, chega uma mensagem para criar outra senha. Olhe também o spam."));
+    }),
+    contasalva: () => sincroniza(),
+    contasai: () => pede(async () => {
+      await sincroniza();
+      await api.sai();
+    }),
+    apaga() {
+      apagando = true;
+      erro = "";
+      jogo.mudou();
+    },
+    apagasim: () => pede(async () => {
+      const senha = campo2("senha");
+      await fila3;
+      await api.apaga(senha);
+      conta = null;
+      gravaConta(null);
+      apagando = false;
+      jogo.mudou();
+    }),
+    ficarun(v2) {
+      const k = pendentes[0];
+      jogo.fecha();
+      return sincroniza({ [k]: v2 });
+    }
+  };
+  function preparaConta() {
+    apagando = false;
+    erro = "";
+    if (!api) carrega2().then(jogo.mudou, () => {
+      mostraErro(FALHAS["auth/network-request-failed"]);
+    });
+  }
+  function ligaNuvem(j) {
+    jogo = j;
+    if (!temNuvem) return;
+    addEventListener("submit", (e2) => e2.preventDefault());
+    addEventListener("visibilitychange", () => sincroniza());
+    addEventListener("online", () => sincroniza());
+  }
+
+  // src/ui/arte/spr_estagiario.webp
+  var spr_estagiario_default = "dist/arte/spr_estagiario.webp";
+
+  // src/ui/arte/spr_entregadora.webp
+  var spr_entregadora_default = "dist/arte/spr_entregadora.webp";
+
+  // src/ui/art/fundos.js
+  var o = (w = 3) => `stroke="#4a2a44" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"`;
+  var pilha = (x, base2, n, s) => Array.from({ length: n }, (_, i) => {
+    const dx = [0, 4, -3, 2, -5, 3, -1, 5][(i + s) % 8];
+    return `<rect x="${x + dx}" y="${base2 - 8 * (i + 1)}" width="48" height="8" rx="1.5" fill="${["#f3dfb6", "#e6c795", "#f8e9c8"][(i + s) % 3]}" ${o(2.2)}/>`;
+  }).join("");
+  var tijolo = (x, y, w = 26) => `<rect x="${x}" y="${y}" width="${w}" height="12" rx="3" fill="#b9705a"/>`;
+  var rolo2 = (x, y, c = "#f3dfb6") => `<circle cx="${x}" cy="${y}" r="7" fill="${c}" ${o(2.4)}/><path d="M${x - 2} ${y}a2.5 2.5 0 1 1 2.5 2.5" fill="none" ${o(1.8)}/>`;
+  var FUNDO_ESTAGIARIO = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 200" width="768" height="600" preserveAspectRatio="xMidYMid slice">
+<rect width="256" height="200" fill="#c98263"/>
+${[[92, 10], [128, 24], [104, 40], [2, 96], [30, 110], [222, 84], [196, 98], [228, 112], [150, 8], [8, 124]].map((a) => tijolo(...a)).join("")}
+<circle cx="118" cy="82" r="92" fill="#f2b56b" opacity=".55"/><circle cx="118" cy="82" r="60" fill="#ffd88f" opacity=".6"/>
+<path d="M16 84V40a28 28 0 0 1 56 0V84Z" fill="#6d4a80" ${o(4)}/>
+<circle cx="52" cy="36" r="9" fill="#ffe7ad"/><path d="M18 82V66h8v-8h7v8h9V54l7-8 7 8v12h14v16Z" fill="#432c5c"/>
+<path d="M44 12V84M16 52H72" ${o(3.4)}/><rect x="10" y="82" width="68" height="8" rx="2" fill="#8a4f3c" ${o()}/>
+<rect x="196" y="72" width="70" height="7" fill="#8a4f3c" ${o()}/>${rolo2(210, 64)}${rolo2(225, 64, "#e6c795")}${rolo2(240, 64)}${rolo2(217, 51, "#f8e9c8")}${rolo2(232, 51)}
+<rect x="-6" y="168" width="268" height="40" fill="#8a4f3c" ${o(4)}/><path d="M0 180H256" stroke="#a9654a" stroke-width="4"/>
+${pilha(2, 167, 8, 0)}${pilha(206, 167, 9, 3)}
+</svg>`;
+
+  // src/ui/arte/her_cacador_neutro.webp
+  var her_cacador_neutro_default = "dist/arte/her_cacador_neutro.webp";
+
+  // src/ui/arte/her_shinobi_neutro.webp
+  var her_shinobi_neutro_default = "dist/arte/her_shinobi_neutro.webp";
+
+  // src/ui/arte/her_hacker_neutro.webp
+  var her_hacker_neutro_default = "dist/arte/her_hacker_neutro.webp";
+
+  // src/ui/arte/npc_atendente.webp
+  var npc_atendente_default = "dist/arte/npc_atendente.webp";
+
+  // src/ui/arte/tela_menu.webp
+  var tela_menu_default = "dist/arte/tela_menu.webp";
+
+  // src/ui/arte/menu_atendente.webp
+  var menu_atendente_default = "dist/arte/menu_atendente.webp";
+
+  // src/ui/menu.js
+  var T3 = "#241c3b";
+  var L5 = (d, f, w = 6) => `<path d="${d}" fill="${f}" stroke="${T3}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"/>`;
+  var F = (d, f, o4 = 1) => `<path d="${d}" fill="${f}" opacity="${o4}"/>`;
+  var R2 = (d, c, w = 4, o4 = 1) => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" opacity="${o4}"/>`;
+  var svg = (s) => `<svg class="menu-arte" viewBox="0 0 1920 1080" aria-hidden="true">${s}</svg>`;
+  var espada = (x, y, a, e2 = 1) => `<g transform="translate(${x} ${y}) rotate(${a}) scale(${e2})">${L5("M-11 0L-10 -132L0 -156L10 -132L11 0Z", "#c9cee2")}${F("M1 -148L7 -131L8 -3H1Z", "#8f94b5")}${L5("M-34 -6Q0 8 34 -6L36 10Q0 22 -36 10Z", "#e0a63a")}${L5("M-8 14H8V50H-8Z", "#8a3a3f")}${R2("M-7 27L7 21M-7 40L7 34", T3, 3)}${L5("M0 48A11 11 0 1 0 .1 48Z", "#e0a63a")}</g>`;
+  var brasao = (x, y, e2, c, k) => `<g transform="translate(${x} ${y}) scale(${e2})">${espada(-38, 52, 38, 0.72)}${espada(38, 52, -38, 0.72)}${L5("M-50 -52Q0 -70 50 -52Q58 26 0 66Q-58 26 -50 -52Z", "#e0a63a", 7)}${L5("M-36 -40Q0 -53 36 -40Q42 18 0 48Q-42 18 -36 -40Z", c, 4)}${F("M0 -46Q20 -47 36 -40Q42 18 0 48Z", "#241c3b", 0.22)}${F("M-22 6Q-12 -8 0 -8T22 6Q26 26 0 26T-22 6ZM-25 -14a8 11 0 1 0 .1 0ZM-9 -28a8 12 0 1 0 .1 0ZM9 -28a8 12 0 1 0 .1 0ZM25 -14a8 11 0 1 0 .1 0Z", k)}</g>`;
+  var moeda = (x, y) => L5(`M${x - 13} ${y}a13 7 0 1 0 26 0a13 7 0 1 0 -26 0v5a13 7 0 0 0 26 0v-5`, "#f4be3f", 4) + R2(`M${x - 6} ${y - 2}q5 -3 10 -1`, "#ffe59a", 3);
+  var MENU_TRAS = svg(`<defs>
+<radialGradient id="mlamp"><stop offset="0" stop-color="#ffcf6b" stop-opacity=".62"/><stop offset=".45" stop-color="#ff9a3c" stop-opacity=".25"/><stop offset="1" stop-color="#ff9a3c" stop-opacity="0"/></radialGradient>
+<radialGradient id="mchao"><stop offset="0" stop-color="#ffb347" stop-opacity=".34"/><stop offset="1" stop-color="#ffb347" stop-opacity="0"/></radialGradient></defs>
+<ellipse cx="1750" cy="230" rx="330" ry="270" fill="url(#mlamp)"/>
+<ellipse cx="1290" cy="860" rx="620" ry="230" fill="url(#mchao)"/>
+${brasao(1503, 132, 0.92, "#4a4fb5", "#f4be3f")}`);
+  var MENU_FRENTE = svg(`<g transform="translate(52 2)"><!-- sineta -->${L5("M1562 424H1612V434H1562Z", "#8a5237", 5)}${L5("M1566 424Q1566 396 1587 396T1608 424Z", "#f4be3f", 5)}${F("M1590 399Q1605 402 1605 421H1594Z", "#b5702b", 0.7)}${R2("M1573 416Q1574 405 1582 402", "#fff0b8", 3)}${L5("M1587 396v-7m-5 0h10", "none", 5)}</g>
+<g><!-- contratos e vela -->${L5("M1838 424L1896 419L1902 434L1842 438Z", "#eadfc0", 5)}${L5("M1842 413L1894 410L1898 422L1845 426Z", "#f7f0dc", 5)}${R2("M1852 419L1884 416", "#b9a98c", 3)}${L5("M1889 404a10 7 0 1 0 .1 0Z", "#d94a4a", 4)}</g>
+<g transform="translate(176 126) scale(.86)"><!-- baú com a espada encostada -->
+<path d="M786 902L1016 890Q1080 892 1092 914Q1060 944 822 946Q780 936 786 902Z" fill="#1a1020" opacity=".5"/>${espada(1012, 858, 14, 1.12)}
+${L5("M812 800L1000 792L1008 908L822 922Z", "#a8673c", 7)}${F("M930 795L1000 792L1008 908L934 914Z", "#241c3b", 0.24)}${R2("M818 846L1004 836", T3, 5)}${R2("M822 806L992 799", "#d9965a", 4)}
+${L5("M804 800Q800 728 862 722L952 716Q1008 716 1004 792Z", "#8a4f33", 7)}${F("M916 720L952 716Q1008 716 1004 792L926 796Z", "#241c3b", 0.26)}${R2("M818 780Q820 742 864 736", "#c98650", 4)}
+${L5("M838 726L860 722L870 918L846 920Z", "#e0a63a", 5)}${L5("M950 716L972 718L984 909L960 911Z", "#c98a2c", 5)}
+${L5("M890 822L926 820L928 862Q909 874 892 864Z", "#f4be3f", 5)}${F("M906 836a6 6 0 1 1 6 1l2 14h-9l1 -14Z", T3)}
+${moeda(796, 922)}${moeda(768, 934)}${moeda(806, 942)}</g>`);
+
+  // src/ui/arte/che_ratos.webp
+  var che_ratos_default = "dist/arte/che_ratos.webp";
+
+  // src/ui/arte/cen_ratos.webp
+  var cen_ratos_default = "dist/arte/cen_ratos.webp";
+
+  // src/ui/cenas.js
+  var K = "#1a1020";
+  var o2 = (w = 6) => `stroke="${K}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"`;
+  var em = (x, y, s, h, vira = 1) => `<g transform="translate(${x} ${y}) scale(${s * vira} ${s})">${h}</g>`;
+  var rep = (n, f) => Array.from({ length: n }, (_, i) => f(i)).join("");
+  var sorte = (s) => () => (s = Math.imul(s, 48271) % 2147483647, (s & 65535) / 65536);
+  var ceu2 = (a, b2) => `<rect x="-960" y="-540" width="3840" height="800" fill="${b2}"/><rect x="-960" y="-540" width="3840" height="560" fill="${a}"/><path d="M-960 20Q-700 60-420 24T120 30T660 22T1200 34T1760 20T2300 34T2880 22V-20H-960z" fill="${a}"/>`;
+  var estrelas = (n, s, c = "#ffe9d0") => {
+    const r2 = sorte(s);
+    return rep(n, () => `<circle cx="${(r2() * 3840 - 960).toFixed(0)}" cy="${(r2() * 700 - 530).toFixed(0)}" r="${(2 + r2() * 3).toFixed(1)}" fill="${c}" opacity="${(0.4 + r2() * 0.5).toFixed(2)}"/>`);
+  };
+  var lua2 = (x, y, r2, c = "#f6e3b4") => `<circle cx="${x}" cy="${y}" r="${r2 * 1.7}" fill="${c}" opacity=".1"/><circle cx="${x}" cy="${y}" r="${r2 * 1.3}" fill="${c}" opacity=".14"/><circle cx="${x}" cy="${y}" r="${r2}" fill="${c}" ${o2()}/><g fill="${K}" opacity=".12"><circle cx="${x - r2 * 0.3}" cy="${y - r2 * 0.2}" r="${r2 * 0.22}"/><circle cx="${x + r2 * 0.35}" cy="${y + r2 * 0.3}" r="${r2 * 0.16}"/><circle cx="${x + r2 * 0.2}" cy="${y - r2 * 0.5}" r="${r2 * 0.1}"/></g>`;
+  var nuvem2 = (x, y, s, c) => em(x, y, s, `<path d="M-90 20C-130 20-128-22-90-24C-84-66-22-72-8-40C16-66 66-52 62-18C104-22 108 20 74 20z" fill="${c}"/>`);
+  var morro = (y, a, c, f = 0, w = 6) => {
+    let d = `M-960 ${y}`;
+    for (let x = -960; x < 2880; x += 320) d += `Q${x + 160} ${(y - a * (1 + Math.sin(x / 300 + f))).toFixed(0)} ${x + 320} ${y}`;
+    return `<path d="${d}V300H-960z" fill="${c}" ${o2(w)}/>`;
+  };
+  var chao = (c, clara, escura, s = 7) => {
+    const r2 = sorte(s);
+    return `<path d="M-960 252Q-560 238-160 252T640 250T1440 252T2240 248T2880 252V1620H-960z" fill="${c}" ${o2()}/>` + rep(26, (i) => {
+      const y = 300 + r2() * 800, t2 = (y - 200) / 500;
+      return `<ellipse cx="${(r2() * 3600 - 840).toFixed(0)}" cy="${y.toFixed(0)}" rx="${(80 + 130 * t2 * (1 + r2())).toFixed(0)}" ry="${(9 + 20 * t2).toFixed(0)}" fill="${i % 2 ? escura : clara}" opacity=".5"/>`;
+    }) + `<path d="M330 610C300 440 620 372 960 370S1640 440 1610 612S1330 860 960 862S360 790 330 610z" fill="${clara}" opacity=".55"/><path d="M470 612C450 480 690 424 960 422S1480 480 1460 614S1260 806 960 808S492 760 470 612z" fill="${clara}" opacity=".6"/>`;
+  };
+  var tapado = (x, y) => x > -20 && x < 480 && y > 540 || x > 1480 && x < 1940 && (y > 860 || y > 450 && y < 680);
+  var espalha = (n, s, f) => {
+    const r2 = sorte(s);
+    return rep(n, (i) => {
+      const y = 285 + i / n * 800, x = r2() * 3700 - 900, meio = x > 480 && x < 1440 && y > 360;
+      return tapado(x, y) ? "" : em(x.toFixed(0), y.toFixed(0), ((0.45 + (y - 250) / 700) * (meio ? 0.7 : 1)).toFixed(2), `<g opacity="${meio ? 0.45 : 1}">${f(r2, i, meio)}</g>`);
+    });
+  };
+  var tufo = (c) => `<path d="M-20 2Q-20-14-28-22Q-12-18-8-6Q-8-26-2-36Q6-22 6-6Q12-20 26-22Q18-12 18 2z" fill="${c}" ${o2(4)}/>`;
+  var flor = (c, h) => `<path d="M0 4V-22" stroke="${h}" stroke-width="5" stroke-linecap="round"/><path d="M0-40q9-6 10 4q10 5 1 11q-3 10-11 4q-9 6-11-4q-9-6 1-11q1-10 10-4z" fill="${c}" ${o2(3.5)}/><circle cy="-29" r="4" fill="#f4be3f"/>`;
+  var pedra = (c) => `<path d="M-34 4Q-40-16-20-26Q2-36 22-22Q38-12 34 4z" fill="${c}" ${o2(5)}/><path d="M-20-12Q-8-24 8-20" fill="none" stroke="#ffffff" stroke-opacity=".28" stroke-width="5" stroke-linecap="round"/>`;
+  var vinheta = (k, f = 0.8) => `<defs><radialGradient id="vg${k}" cx=".5" cy=".49" r=".42"><stop offset=".45" stop-color="${K}" stop-opacity="0"/><stop offset="1" stop-color="${K}" stop-opacity="${f}"/></radialGradient><linearGradient id="vb${k}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${K}" stop-opacity="0"/><stop offset="1" stop-color="${K}" stop-opacity=".62"/></linearGradient></defs><rect x="-960" y="-540" width="3840" height="2160" fill="url(#vg${k})"/><rect x="-960" y="800" width="3840" height="280" fill="url(#vb${k})"/><rect x="-960" y="1079" width="3840" height="541" fill="${K}" opacity=".62"/>`;
+  var FY = [252, 284, 324, 376, 444, 530, 640, 780, 960, 1190, 1620];
+  var px = (u, y) => (960 + u * (y + 90) / 340).toFixed(0);
+  var piso = (a, b2, xadrez) => `<rect x="-960" y="252" width="3840" height="1368" fill="${a}"/>` + FY.slice(0, -1).map((y, l2) => {
+    const z = FY[l2 + 1];
+    let h = "";
+    for (let i = -16; i < 16; i++) {
+      const u = i * 124 + (xadrez ? 0 : l2 % 2 * 62), c = xadrez ? i + l2 & 1 : ((i * 7 + l2 * 5) % 4 + 4) % 4 === 0;
+      if (c) h += `<path d="M${px(u, y)} ${y}H${px(u + 124, y)}L${px(u + 124, z)} ${z}H${px(u, z)}z" fill="${b2}"/>`;
+      h += `<path d="M${px(u, y)} ${y}L${px(u, z)} ${z}" stroke="${K}" stroke-opacity=".28" stroke-width="4"/>`;
+    }
+    return h + `<path d="M-960 ${y}h3840" stroke="${K}" stroke-opacity="${l2 ? 0.28 : 1}" stroke-width="${l2 ? 4 : 7}"/>`;
+  }).join("");
+  var blocos = (a, b2, s = 3) => {
+    const r2 = sorte(s);
+    return `<rect x="-960" y="-540" width="3840" height="792" fill="${a}"/>` + rep(11, (l2) => rep(28, (i) => r2() < 0.3 ? `<rect x="${-960 + i * 144 + l2 % 2 * 72}" y="${-540 + l2 * 72}" width="144" height="72" fill="${b2}"/>` : "")) + `<path d="${rep(11, (l2) => `M-960 ${-540 + l2 * 72}h3840` + rep(28, (i) => `M${-960 + i * 144 + l2 % 2 * 72} ${-540 + l2 * 72}v72`))}" stroke="${K}" stroke-opacity=".34" stroke-width="4" fill="none"/>`;
+  };
+  var arvore = (t2, c, d) => `<path d="M-18 4Q-10-40-14-90H14Q10-40 20 4z" fill="${t2}" ${o2()}/><path d="M-72-80C-116-96-104-150-70-154C-72-206-8-226 14-196C52-218 98-184 82-148C120-130 104-78 66-80C40-60-40-60-72-80z" fill="${c}" ${o2()}/><path d="M-72-80C-90-88-96-104-92-120C-60-94 30-92 96-122C100-100 88-80 66-80C40-60-40-60-72-80z" fill="${d}"/>`;
+  var pinheiro = (t2, c, d) => `<path d="M-12 4V-40H12V4z" fill="${t2}" ${o2()}/><path d="M0-250L48-164H26L70-92H40L88-24H-88L-40-92H-70L-26-164H-48z" fill="${c}" ${o2()}/><path d="M0-250L48-164H26L70-92H40L88-24H20L14-92L10-164z" fill="${d}"/>`;
+  var seca = (c) => `<path d="M-22 4Q-8-50-14-104Q-44-126-62-168Q-36-150-22-142Q-30-176-24-206Q-10-170-2-146Q14-176 44-190Q30-160 14-120Q44-136 72-134Q36-116 14-88Q10-40 26 4z" fill="${c}" ${o2()}/>`;
+  var moita = (c, d) => `<path d="M-74 4C-104-4-96-46-64-46C-58-84-8-88 4-62C26-84 70-70 66-40C98-40 100 0 74 4z" fill="${c}" ${o2()}/><path d="M-74 4C-90 0-94-12-90-24C-50-8 40-8 90-26C96-10 88 2 74 4z" fill="${d}"/>`;
+  var cerca = (n, c) => `<path d="M0-52H${n * 60}M0-26H${n * 60}" stroke="${K}" stroke-width="20"/><path d="M0-52H${n * 60}M0-26H${n * 60}" stroke="${c}" stroke-width="9"/>` + rep(n + 1, (i) => `<path d="M${i * 60 - 10} 4V-64L${i * 60}-76L${i * 60 + 10}-64V4z" fill="${c}" ${o2(5)}/>`);
+  var casa = (p2, t2, luz5) => `<path d="M-70 4V-90H70V4z" fill="${p2}" ${o2()}/><path d="M-92-84L0-168L92-84z" fill="${t2}" ${o2()}/><path d="M38-134V-176H58V-116" fill="${p2}" ${o2()}/><path d="M-50-66H-14V-30H-50zM16 4V-54Q34-70 52-54V4z" fill="${luz5}" ${o2(5)}/><path d="M-32-66V-30M-50-48H-14" stroke="${K}" stroke-width="4"/>`;
+  var lapide = (c, t2 = 0) => `<path d="M-46 6Q0-8 46 6z" fill="${K}" opacity=".35"/>` + (t2 % 3 === 1 ? `<path d="M-11 4V-52H-38V-76H-11V-108H11V-76H38V-52H11V4z" fill="${c}" ${o2()}/>` : `<path d="M-36 4V-66Q-34-104 0-106Q34-104 36-66V4z" fill="${c}" ${o2()}/><path d="M20 4V-70Q18-92 4-105Q34-102 36-66V4z" fill="${K}" opacity=".16"/>` + (t2 % 3 ? `<path d="M-14-66L4-50L-8-38L6-20" fill="none" ${o2(4)}/>` : `<path d="M-16-66H14M-16-48H8" ${o2(4)} opacity=".6"/>`));
+  var abob = (c, d, cara) => `<path d="M-6-52Q-8-72 8-80L16-72Q6-66 8-52z" fill="#5a7a4a" ${o2(5)}/><path d="M0-56C40-70 66-48 62-22C58 6 30 8 0 6C-30 8-58 6-62-22C-66-48-40-70 0-56z" fill="${c}" ${o2()}/><path d="M-22-56Q-42-24-22 4M22-56Q42-24 22 4M0-54V4" fill="none" stroke="${d}" stroke-width="5"/>` + (cara ? `<path d="M-34-30L-14-36L-18-20zM34-30L14-36L18-20zM-32-12L-16-8L-8-14L0-6L8-14L16-8L32-12Q20 4 0 4T-32-12z" fill="#ffe08a" ${o2(4)}/>` : "");
+  var tocha = `<path d="M-9 0L-6-62H6L9 0z" fill="#8a5638" ${o2(5)}/><path d="M-16-58H16L12-76H-12z" fill="#5a5878" ${o2(5)}/><circle cy="-104" r="78" fill="#ffb347" opacity=".13"/><circle cy="-104" r="48" fill="#ffb347" opacity=".2"/><path d="M0-146Q26-116 20-94Q14-76 0-76Q-16-76-20-94Q-22-110-8-122Q-4-130 0-146z" fill="#f08a3c" ${o2(5)}/><path d="M2-116Q14-98 8-86Q0-78-7-86Q-10-98 2-116z" fill="#ffe08a"/>`;
+  var barril = (c) => `<path d="M-36 4Q-48-44-36-92H36Q48-44 36 4z" fill="${c}" ${o2()}/><path d="M-41-66H41M-41-22H41" stroke="${K}" stroke-width="13"/><path d="M-40-66H40M-40-22H40" stroke="#8b92ab" stroke-width="5"/>`;
+  var caixote = (c) => `<path d="M-46 4V-84H46V4z" fill="${c}" ${o2()}/><path d="M-32-10V-70H32V-10zM-32-10L32-70" fill="none" ${o2(5)}/>`;
+  var bau2 = `<path d="M-60 4V-50H60V4z" fill="#a8673c" ${o2()}/><path d="M-60-50Q-60-94-20-94H20Q60-94 60-50z" fill="#c0804a" ${o2()}/><path d="M-40 4V-88M40 4V-88" stroke="#e0a63a" stroke-width="10"/><rect x="-14" y="-62" width="28" height="30" rx="5" fill="#e0a63a" ${o2(5)}/>`;
+  var coluna = (h, c, d) => `<path d="M-34 0V${-h}H34V0z" fill="${c}" ${o2()}/><path d="M12 0V${-h}H34V0z" fill="${d}"/><path d="M-12-20V${20 - h}" stroke="${K}" stroke-opacity=".3" stroke-width="5"/><path d="M-52 6V-22H52V6zM-52 ${-h + 8}V${-h - 24}H52V${-h + 8}z" fill="${c}" ${o2()}/>`;
+  var cogu = (c, p2 = "#f3dfb6") => `<path d="M-14 4Q-8-26-14-50H14Q8-26 16 4z" fill="${p2}" ${o2(5)}/><path d="M-52-44Q-46-96 0-98Q46-96 52-44Q0-30-52-44z" fill="${c}" ${o2()}/><g fill="#fff3dc" opacity=".85"><circle cx="-20" cy="-66" r="9"/><circle cx="10" cy="-80" r="7"/><circle cx="26" cy="-58" r="8"/></g>`;
+  var taboa = (c) => `<path d="M-16 4Q-14-70-22-130M4 4Q4-80 6-160M22 4Q22-60 36-112" fill="none" stroke="${K}" stroke-width="13" stroke-linecap="round"/><path d="M-16 4Q-14-70-22-130M4 4Q4-80 6-160M22 4Q22-60 36-112" fill="none" stroke="${c}" stroke-width="5"/><g fill="#8a5638" ${o2(5)}><rect x="-32" y="-150" width="19" height="50" rx="9"/><rect x="-4" y="-184" width="19" height="54" rx="9"/><rect x="26" y="-132" width="19" height="44" rx="9"/></g>`;
+  var holofote = (x, c, a) => `<path d="M${x} -60L${x + a - 190} 700H${x + a + 190}z" fill="url(#lz${x})"/><defs><linearGradient id="lz${x}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c}" stop-opacity=".26"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></linearGradient></defs>${em(x, -30, 1, `<path d="M-32-30H32L42 34H-42z" fill="#3b3a5c" ${o2()}/><ellipse cy="34" rx="42" ry="11" fill="${c}" ${o2(5)}/>`)}`;
+  var caixaSom = `<path d="M-74 4V-210H74V4z" fill="#34304c" ${o2(7)}/><circle cy="-70" r="50" fill="#1f1b30" ${o2()}/><circle cy="-70" r="20" fill="#5a5478" ${o2(5)}/><circle cy="-164" r="28" fill="#1f1b30" ${o2()}/><circle cy="-164" r="10" fill="#5a5478"/>`;
+  var estante = (s, c) => {
+    const r2 = sorte(s), L7 = ["#c76a92", "#5aa89a", "#d9a441", "#6a86b8", "#a9705a", "#8f79c0"];
+    return `<path d="M-130 4V-330H130V4z" fill="${c}" ${o2(7)}/>` + rep(4, (l2) => {
+      let x = -112, h = `<rect x="-114" y="${-316 + l2 * 80}" width="228" height="66" fill="${K}" opacity=".5"/>`;
+      while (x < 84) {
+        const w = 16 + r2() * 16, a = 38 + r2() * 22;
+        h += `<rect x="${x.toFixed(0)}" y="${(-250 + l2 * 80 - a).toFixed(0)}" width="${w.toFixed(0)}" height="${a.toFixed(0)}" fill="${L7[r2() * 6 | 0]}" ${o2(4)}/>`;
+        x += w + (r2() < 0.2 ? 22 : 1);
+      }
+      return h;
+    });
+  };
+  var janela2 = (c, d) => `<path d="M-60 0V-150Q-60-220 0-236Q60-220 60-150V0z" fill="${c}" ${o2(8)}/><path d="M-60 0V-60L60-140V0z" fill="${d}" opacity=".5"/><path d="M0-232V0M-60-72H60M-60-146H60" ${o2(6)}/><path d="M-76 8V-10H76V8z" fill="#b9a9cc" ${o2()}/>`;
+  var estatua = (x, y, q, b2) => `<g transform="translate(${x} ${y}) scale(${q},1)" fill="#8f89ad" stroke="#1a1020" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"><path d="M-62 0h124v26h-124z" fill="#766f96"/><path d="M-34 0q-8-92 4-150q30-16 60 0q12 58 4 150z"/><path d="M-30-60L30-128M-32-20L32-90" stroke-width="4" opacity=".6"/><path d="${b2}" fill="none" stroke-width="30"/><path d="${b2}" fill="none" stroke="#8f89ad" stroke-width="17"/><circle cy="-186" r="33"/><path d="M-12-190h6M10-190h6" stroke-width="6"/><circle cy="-170" r="7" fill="#4b4566"/><path d="M-20-212L2-268L24-210z" fill="#c76a92"/></g>`;
+  var L6 = {
+    // Lobo Solitário: campo à noite, com o condomínio que reclama do barulho lá no fundo.
+    patio: () => ceu2("#2b3068", "#454a86") + estrelas(70, 11) + lua2(1500, 92, 62) + nuvem2(180, 170, 1, "#565b98") + nuvem2(1240, 40, 0.8, "#3a3f7a") + nuvem2(2200, 80, 1.3, "#3a3f7a") + morro(236, 34, "#3a4a78", 1) + [[-520, 0.8], [96, 0.62], [300, 0.74], [1360, 0.6], [1700, 0.7], [2260, 0.9]].map(([x, s], i) => em(x, 252, s, casa(["#6d6a9c", "#7d6a8e"][i % 2], ["#8a4a62", "#5a4a82"][i % 2], i % 3 ? "#ffd88f" : "#4a4a78"))).join("") + chao("#3f6a68", "#548478", "#335a5e") + em(-960, 306, 0.9, cerca(24, "#8a6a72")) + em(1420, 306, 0.9, cerca(28, "#8a6a72")) + espalha(46, 5, (r2, i) => i % 6 === 0 ? pedra("#6b7098") : i % 5 === 0 ? flor("#c9bcf0", "#335a5e") : tufo("#5f9a84")) + em(1800, 470, 1.15, arvore("#6a4a5a", "#3f7a72", "#326460")) + em(70, 440, 1, moita("#3f7a72", "#326460")),
+    // Slime: galeria do esgoto, com canos e poças verdes.
+    esgoto: () => blocos("#2f6064", "#37696b") + `<path d="M-960 40h3840" stroke="${K}" stroke-width="58"/><path d="M-960 40h3840" stroke="#7a8a5a" stroke-width="44"/><path d="M-960 30h3840" stroke="#a3b574" stroke-width="8" opacity=".7"/>` + [-700, 60, 1210, 1900, 2500].map((x) => `<rect x="${x}" y="6" width="34" height="68" rx="6" fill="#93a468" ${o2()}/>`).join("") + [-420, 210, 1500, 2240].map((x) => em(x, 250, 1, `<path d="M-104 0V-70Q-100-160 0-162Q100-160 104-70V0z" fill="#4f8080" ${o2(7)}/><path d="M-78 0V-66Q-74-134 0-136Q74-134 78-66V0z" fill="#12282c" ${o2()}/><path d="M-40-128V0M0-136V0M40-128V0" ${o2(9)}/><path d="M-60 6Q-50-34-20-28Q0-46 24-26Q52-32 60 6z" fill="#86d86a" ${o2()}/>`)).join("") + piso("#3f7a72", "#47857b") + [[210, 372, 190, 40], [1580, 384, 220, 44], [-440, 420, 260, 50], [2330, 420, 260, 50], [1760, 700, 180, 44], [70, 560, 120, 30], [960, 860, 280, 34]].map(([x, y, a, b2]) => `<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b2}" fill="#6cc05a" ${o2()}/><ellipse cx="${x - a * 0.1}" cy="${y - b2 * 0.16}" rx="${a * 0.78}" ry="${b2 * 0.62}" fill="#8fe070"/><ellipse cx="${x - a * 0.4}" cy="${y - b2 * 0.3}" rx="${a * 0.16}" ry="${b2 * 0.16}" fill="#d6ffb0"/>`).join("") + em(1880, 520, 1, barril("#6a7a4a")),
+    // Goblins: a loja de penhores, cheia de coisa dos outros.
+    penhor: () => `<rect x="-960" y="-540" width="3840" height="792" fill="#5c4030"/>` + rep(20, (i) => `<rect x="${-960 + i * 192}" y="-540" width="96" height="792" fill="#664836"/>`) + [-700, 180, 1530, 2380].map((x, q) => em(x, 0, 1, `<path d="M-190 130H190V152H-190zM-190 14H190V36H-190z" fill="#8a5a3a" ${o2()}/>` + em(-130, 128, 0.6, barril("#a8673c")) + em(-40, 128, 0.6, `<path d="M-30 2Q-60-30-30-62V-84H30V-62Q60-30 30 2z" fill="#5aa89a" ${o2(8)}/>`) + em(50, 128, 0.55, bau2) + em(136, 128, 0.6, `<path d="M-26 2H26L12-20V-52H44V-108H-44V-52H-12V-20z" fill="#e0a63a" ${o2(8)}/>`) + em(-120, 12, 0.55, caixote("#a8673c")) + em(110, 12, 0.6, `<circle cy="-46" r="46" fill="#d8c8a0" ${o2(8)}/><path d="M0-76V-46L20-34" fill="none" ${o2(7)}/>`))).join("") + `<path d="M-960 214h3840v40h-3840z" fill="#7a4a30" ${o2()}/>` + piso("#7f6046", "#8a6a4e") + `<ellipse cx="960" cy="618" rx="600" ry="232" fill="#8a3f4e" ${o2()}/><ellipse cx="960" cy="618" rx="556" ry="208" fill="none" stroke="#e0a63a" stroke-width="7" opacity=".7"/><ellipse cx="960" cy="618" rx="520" ry="190" fill="#9c4c58"/>` + em(1780, 440, 1.1, bau2) + em(1890, 540, 1.1, caixote("#a8673c")) + em(100, 420, 1.1, barril("#a8673c")) + em(10, 470, 1.1, caixote("#b57a4a")) + [[1650, 450], [1690, 470], [1640, 478], [200, 452], [230, 470], [1720, 640], [1700, 660]].map(([x, y]) => `<ellipse cx="${x}" cy="${y}" rx="17" ry="9" fill="#f4be3f" ${o2(4)}/>`).join(""),
+    // Esqueletos: o cemitério da festa.
+    cemiterio: () => ceu2("#2a2a5e", "#4c4580") + estrelas(50, 23) + lua2(1560, 84, 70, "#dfe6c8") + nuvem2(1420, 130, 1, "#3d3a72") + nuvem2(260, 60, 1.1, "#3d3a72") + morro(240, 30, "#3a3a68", 2) + em(150, 250, 0.95, `<path d="M-90 4V-110H90V4z" fill="#6a688e" ${o2()}/><path d="M-112-104L0-176L112-104z" fill="#565478" ${o2()}/><path d="M-28 4V-56Q0-86 28-56V4z" fill="#221e3c" ${o2()}/><path d="M0-176V-214M-14-200H14" ${o2(9)}/><path d="M-70 4V-100M70 4V-100" ${o2(8)}/>`) + [-640, 1700, 2400].map((x, i) => em(x, 254, 0.9 + i * 0.1, seca("#3a3050"))).join("") + `<path d="M-960 236h3840M-960 176h3840" stroke="${K}" stroke-width="7"/>` + rep(96, (i) => `<path d="M${-950 + i * 40} 252V${166 - i % 2 * 8}" stroke="${K}" stroke-width="7" stroke-linecap="round"/>`) + chao("#456a62", "#587f70", "#385852", 9) + [[60, 330, 0.8, 0], [230, 350, 0.85, 1], [400, 322, 0.7, 2], [1500, 330, 0.75, 1], [1660, 356, 0.9, 0], [1830, 336, 0.8, 2], [40, 480, 1.15, 2], [1850, 500, 1.25, 0], [1880, 790, 1.4, 0], [-160, 420, 1, 1], [-340, 350, 0.9, 0], [-420, 560, 1.3, 2], [2080, 400, 1, 1], [2260, 350, 0.9, 2], [2300, 580, 1.4, 0]].map(([x, y, s, t2]) => em(x, y, s, lapide(t2 % 2 ? "#8f93ae" : "#a3a6bc", t2))).join("") + espalha(40, 8, (r2, i) => i % 7 === 0 ? `<path d="M-26-4L22-18" stroke="${K}" stroke-width="17" stroke-linecap="round"/><path d="M-26-4L22-18" stroke="#e8e2d0" stroke-width="8" stroke-linecap="round"/><g fill="#e8e2d0" ${o2(3.5)}><circle cx="-29" cy="-9" r="6"/><circle cx="-26" cy="2" r="6"/><circle cx="22" cy="-24" r="6"/><circle cx="26" cy="-13" r="6"/></g>` : tufo("#6a9a80")),
+    // Cogumelo: a horta suspeita, no fim da tarde.
+    horta: () => ceu2("#8a5a78", "#d08a72") + `<circle cx="1530" cy="190" r="84" fill="#ffd88f" ${o2()}/>` + nuvem2(240, 40, 1.2, "#a86f80") + nuvem2(1240, 60, 0.9, "#a86f80") + nuvem2(2300, 40, 1.2, "#a86f80") + morro(238, 36, "#7a5a6a", 0) + em(180, 252, 0.9, casa("#c98a6a", "#7a4a5a", "#ffe08a")) + em(1720, 256, 0.8, arvore("#6a4a4a", "#8a8a4a", "#74743e")) + em(-420, 256, 1, arvore("#6a4a4a", "#8a8a4a", "#74743e")) + em(2300, 256, 1, arvore("#6a4a4a", "#8a8a4a", "#74743e")) + chao("#7a7a4c", "#92905c", "#66683e", 13) + em(-960, 300, 0.85, cerca(26, "#b58a62")) + em(1390, 300, 0.85, cerca(30, "#b58a62")) + [[190, 390, 1], [150, 450, 1.25], [1690, 392, 1], [1760, 452, 1.25], [-420, 400, 1.2], [2360, 400, 1.2]].map(([x, y, s]) => em(x, y, s, `<ellipse rx="170" ry="22" fill="#5a4038" ${o2()}/>` + rep(5, (i) => em(-124 + i * 62, 2, 0.62, i % 3 === 1 ? `<path d="M0-12Q-34-60-14-84Q-4-60 0-46Q2-72 18-90Q32-60 0-12z" fill="#7aa85a" ${o2(7)}/><path d="M-17-12Q0-26 17-12L4 12H-4z" fill="#f08a3c" ${o2(7)}/>` : `<path d="M-46 4Q-60-40-22-46Q0-70 24-46Q60-38 46 4z" fill="#8fbf6a" ${o2(7)}/><path d="M0 0V-40M0-14L-22-30M0-14L22-30" fill="none" ${o2(4)}/>`)))).join("") + em(1830, 640, 1.25, cogu("#9a5ab0")) + em(1896, 668, 0.9, cogu("#c76a92")) + em(64, 330, 0.7, cogu("#c76a92")) + em(1560, 330, 0.62, cogu("#9a5ab0")) + em(1610, 326, 0.45, cogu("#c76a92")) + espalha(38, 15, (r2, i) => i % 6 === 0 ? em(0, 0, 0.45, cogu(i % 4 ? "#c76a92" : "#9a5ab0")) : i % 7 === 0 ? pedra("#9a8a80") : tufo("#a3a862")),
+    // Bruxa: brejo com água, tábuas e a cabana torta.
+    brejo: () => ceu2("#2c4a68", "#4a7480") + lua2(1540, 70, 48, "#e6f0c0") + nuvem2(1700, 130, 1.2, "#3a5c74") + nuvem2(220, 50, 1, "#3a5c74") + morro(240, 30, "#345f68", 1.4) + [-760, -420, 340, 1420, 1840, 2300, 2620].map((x, i) => em(x, 256, 0.8 + i % 3 * 0.18, seca("#2c3f48"))).join("") + em(170, 262, 0.95, `<path d="M-60 10L-70 50M60 10L72 50M0 10V46" ${o2(12)}/><path d="M-80 12L-70-84H64L84 12z" fill="#7a5a4a" ${o2()}/><path d="M-104-74Q-20-104-14-196Q50-150 104-82z" fill="#4a3f5e" ${o2()}/><path d="M-50-56H-12V-18H-50z" fill="#c6f27a" ${o2(5)}/><path d="M18 12V-50H50V12z" fill="#4a342e" ${o2(5)}/><path d="M-31-56V-18M-50-37H-12" stroke="${K}" stroke-width="4"/>`) + chao("#417a6a", "#56917a", "#33645c", 21) + [[170, 392, 230, 44], [1700, 380, 260, 46], [1830, 640, 200, 52], [-520, 460, 330, 70], [2460, 470, 330, 70], [20, 560, 110, 26]].map(([x, y, a, b2]) => `<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b2}" fill="#2c5f6e" ${o2()}/><ellipse cx="${x}" cy="${y + b2 * 0.12}" rx="${a * 0.84}" ry="${b2 * 0.66}" fill="#3a7684"/><path d="M${x - a * 0.5} ${y}h${a * 0.34}M${x + a * 0.1} ${y + b2 * 0.3}h${a * 0.4}" stroke="#8fd0c8" stroke-width="5" stroke-linecap="round" opacity=".6"/>` + em(x + a * 0.3, y - b2 * 0.2, 0.8, `<path d="M0 0L30-9A36 13 0 1 1 26-13z" fill="#7ab860" ${o2(5)}/>`) + em(x - a * 0.3, y + b2 * 0.3, 0.9, `<path d="M0 0L-30-9A36 13 0 1 0-26-13z" fill="#8fc86a" ${o2(5)}/>`)).join("") + em(1610, 356, 0.8, taboa("#7ab860")) + em(1850, 380, 1, taboa("#7ab860")) + em(40, 390, 1, taboa("#7ab860")) + em(1890, 690, 1, taboa("#7ab860")) + espalha(38, 17, (r2, i) => i % 7 === 0 ? pedra("#5a7f80") : i % 9 === 0 ? em(0, 0, 0.5, cogu("#8f79c0")) : tufo("#6fae80")),
+    // Troll: a ponte de pedra atravessa o fundo; a luta é na margem.
+    ponte: () => ceu2("#5a6c98", "#93a4bc") + nuvem2(240, 70, 1.3, "#a9b6cc") + nuvem2(1500, 60, 1.5, "#a9b6cc") + nuvem2(2400, 60, 1.6, "#a9b6cc") + nuvem2(-560, 60, 1.5, "#a9b6cc") + `<path d="M-960 200L-600 60L-300 190L40 30L420 200L800 90L1200 200L1620 20L1960 190L2360 60L2880 210V260H-960z" fill="#74819f" ${o2()}/><path d="M-20 62L40 30L100 58L70 74L44 60L14 80zM1556 50L1620 20L1690 56L1654 74L1624 56L1590 76z" fill="#eef2f6" ${o2(5)}/><rect x="-960" y="226" width="3840" height="150" fill="#4f8fae" ${o2()}/><path d="${rep(30, (i) => `M${-920 + i * 128} ${262 + i % 3 * 26}q26-10 52 0`)}" fill="none" stroke="#a9dcea" stroke-width="6" stroke-linecap="round"/><path d="M-960 150H2880V214H2820${rep(8, (i) => {
+      const x = 2820 - i * 480;
+      return `V330H${x - 90}V300Q${x - 260} 170 ${x - 420} 300V330H${x - 480}V214`;
+    })}z" fill="#8b90a6" ${o2(7)}/><path d="M-960 150H2880V178H-960z" fill="#a9aec0" ${o2()}/>` + rep(40, (i) => `<rect x="${-950 + i * 98}" y="112" width="58" height="40" fill="#a0a5b9" ${o2()}/>`) + `<path d="${rep(34, (i) => `M${-930 + i * 114} ${196 + i % 2 * 14}h36`)}" ${o2(4)} opacity=".45"/><g transform="translate(0 96)">` + chao("#6f8a6c", "#86a07a", "#5c765e", 25) + `</g>` + em(1660, 440, 1.1, `<path d="M-9 4V-120H9V4z" fill="#8a5a3c" ${o2()}/><path d="M-84-140H70L96-108L70-76H-84z" fill="#c08a54" ${o2()}/><path d="M-58-116H40M-58-98H14" ${o2(6)} opacity=".7"/>`) + em(60, 446, 1.4, pedra("#8b92ab")) + em(150, 462, 0.9, pedra("#a0a6ba")) + em(1840, 480, 1.7, pedra("#8b92ab")) + em(1860, 700, 1.3, moita("#6a9464", "#567c54")) + em(-300, 480, 1.6, moita("#6a9464", "#567c54")) + em(2240, 480, 1.6, moita("#6a9464", "#567c54")) + espalha(44, 27, (r2, i, m) => i < 11 ? "" : i % 6 === 0 ? pedra("#9aa0b4") : i % 7 === 0 ? flor("#f3e2a0", "#567c54") : tufo("#8fb07c")),
+    // Alfa: bosque fechado, com neblina.
+    bosque: () => ceu2("#6a5f92", "#9a90b8") + rep(26, (i) => em(-920 + i * 150, 246, 0.8 + i * 7 % 5 * 0.1, pinheiro("#5a4a6a", "#6f6a98", "#655f8c"))) + `<rect x="-960" y="150" width="3840" height="110" fill="#c9c4e2" opacity=".28"/>` + rep(20, (i) => {
+      const x = -900 + i * 200 + i * 37 % 60;
+      return x > 700 && x < 1120 ? "" : em(x, 262, 1 + i * 3 % 4 * 0.12, pinheiro("#4a3a52", "#4f6a7a", "#435b6c"));
+    }) + chao("#6f8698", "#8aa0ac", "#5c7286", 31) + em(1790, 480, 1.7, pinheiro("#4a3a52", "#476472", "#3b5564")) + em(70, 440, 1.4, pinheiro("#4a3a52", "#476472", "#3b5564")) + em(-260, 520, 2, pinheiro("#4a3a52", "#476472", "#3b5564")) + em(2180, 540, 2, pinheiro("#4a3a52", "#476472", "#3b5564")) + em(1610, 420, 1.1, `<path d="M-50 4L-44-44H44L52 4z" fill="#7a5a5e" ${o2()}/><ellipse cy="-44" rx="44" ry="14" fill="#d8b890" ${o2()}/><ellipse cy="-44" rx="24" ry="7" fill="none" ${o2(3.5)}/>`) + espalha(44, 33, (r2, i, m) => i % 5 === 0 ? pedra("#8f97b0") : i % 7 === 0 && !m ? em(0, 0, 0.5, cogu("#c76a7a")) : i % 6 === 0 ? `<g fill="#4a4a6a" opacity=".55"><ellipse rx="13" ry="7"/><circle cx="-15" cy="-9" r="5"/><circle cx="-5" cy="-13" r="5"/><circle cx="6" cy="-13" r="5"/><circle cx="16" cy="-9" r="5"/></g>` : tufo("#93b0ac")),
+    // Mímico: masmorra com tochas e baús (um deles, quem sabe).
+    // Rodolf: a sala do trono. Lua vermelha nas janelas, estandartes e brasas.
+    trono: () => blocos("#2c2438", "#352b44", 13) + [-700, 330, 1590, 2400].map((x) => em(x, 214, 1.15, janela2("#4a1a2c", "#7a2434") + `<circle cx="6" cy="-150" r="24" fill="#e0523a" opacity=".85"/><path d="M0-232V0M-60-72H60M-60-146H60" ${o2(6)}/>`)).join("") + [-420, 130, 560, 1360, 1800, 2160].map((x) => em(x, 0, 1, `<path d="M-50-540H50V150L0 108L-50 150z" fill="#6a1c30" ${o2()}/><path d="M18-540H50V150L18 122z" fill="#4a1424"/><path d="M-26 40Q-38 4-24-30Q-8-8-6 32zM26 40Q38 4 24-30Q8-8 6 32z" fill="#d8c8a0" ${o2(5)}/>`)).join("") + `<path d="M760 256L786 40Q800-60 836-96L872-20L960-150L1048-20L1084-96Q1120-60 1134 40L1160 256z" fill="#3a3450" ${o2(8)}/><path d="M826 256L842 40Q960-20 1078 40L1094 256z" fill="#6a1c30" ${o2()}/><path d="M700 262H1220L1250 300H670z" fill="#4a4262" ${o2()}/><path d="M640 300H1280L1320 346H600z" fill="#3e3756" ${o2()}/>` + piso("#3a3248", "#433a54") + `<path d="M640 300H1280L1320 346H600z" fill="#4a4262" ${o2()}/><path d="M700 258H1220L1250 300H670z" fill="#574e72" ${o2()}/><path d="M850 258H1070L1330 1620H590z" fill="#5a1828" opacity=".9" ${o2()}/><path d="M872 258L650 1620M1048 258L1270 1620" stroke="#a8752a" stroke-width="8"/>` + [[90, 420, 1.3], [1800, 420, 1.3], [-280, 490, 1.5], [2200, 490, 1.5]].map(([x, y, s]) => em(x, y, s, coluna(250, "#4a4262", "#383050"))).join("") + [[250, 372, 1], [1668, 372, 1], [-90, 420, 1.2], [2010, 420, 1.2]].map(([x, y, s]) => em(x, y, s, `<path d="M-44-54L-26 4H26L44-54z" fill="#33334c" ${o2()}/>` + em(0, -40, 1.2, tocha.slice(tocha.indexOf("<circle"))))).join(""),
+    masmorra: () => blocos("#454266", "#504c74", 5) + [-560, 250, 1470, 2300].map((x) => em(x, 250, 1, `<path d="M-84 0V-110Q-80-186 0-190Q80-186 84-110V0z" fill="#6a678c" ${o2(7)}/><path d="M-60 0V-104Q-56-160 0-164Q56-160 60-104V0z" fill="#17142a" ${o2()}/><path d="M-30-154V0M0-164V0M30-154V0M-60-70H60" ${o2(8)}/>`)).join("") + [-300, 90, 420, 1330, 1640, 2060].map((x) => em(x, 190, 0.9, tocha)).join("") + piso("#625f82", "#6c698e") + em(1800, 420, 1.2, bau2) + em(1660, 372, 0.9, bau2) + em(110, 400, 1.15, bau2) + em(1860, 650, 1.4, bau2) + em(-240, 480, 1.4, bau2) + em(2180, 500, 1.5, bau2) + [[1590, 400], [1620, 420], [1690, 446], [1720, 430], [220, 420], [250, 402], [190, 440], [1730, 670], [1700, 690], [1760, 700]].map(([x, y]) => `<ellipse cx="${x}" cy="${y}" rx="16" ry="8" fill="#f4be3f" ${o2(4)}/>`).join("") + em(40, 520, 0.8, `<path d="M-30-14Q-44-66 0-68Q44-66 30-14V2H-30z" fill="#e8e2d0" ${o2()}/><circle cx="-14" cy="-34" r="9" fill="${K}"/><circle cx="14" cy="-34" r="9" fill="${K}"/><path d="M-10 0V-12M0 0V-12M10 0V-12" ${o2(4)}/>`),
+    // Disco Voador: pasto de noite, com o celeiro e o desenho no trigo.
+    pasto: () => ceu2("#1f2456", "#37407c") + estrelas(110, 41) + lua2(240, 160, 34) + morro(238, 32, "#2c4a5c", 2.2) + em(1560, 254, 1.15, `<path d="M-90 4V-84L-60-130L0-160L60-130L90-84V4z" fill="#a34a4a" ${o2()}/><path d="M-102-78L-66-136L0-170L66-136L102-78" fill="none" stroke="#5a3040" stroke-width="16" stroke-linejoin="round"/><path d="M-34 4V-60H34V4z" fill="#d8b8a0" ${o2()}/><path d="M-34-60L34 4M34-60L-34 4" ${o2(5)}/><rect x="-16" y="-116" width="32" height="28" fill="#ffd88f" ${o2(5)}/>`) + em(1740, 254, 1.1, `<path d="M-32 4V-150Q0-184 32-150V4z" fill="#8b92ab" ${o2()}/><path d="M-32-110H32M-32-64H32M-32-20H32" ${o2(4)}/>`) + chao("#3c6a50", "#4f8260", "#2f5642", 43) + `<g fill="none" stroke="#b8c878" opacity=".5"><ellipse cx="960" cy="616" rx="500" ry="188" stroke-width="20"/><ellipse cx="960" cy="616" rx="300" ry="108" stroke-width="13"/></g><g fill="#b8c878" opacity=".45"><ellipse cx="350" cy="616" rx="64" ry="23"/><ellipse cx="1570" cy="616" rx="64" ry="23"/><ellipse cx="960" cy="616" rx="84" ry="30"/></g>` + em(-960, 312, 0.9, cerca(23, "#8a7a72")) + em(1440, 312, 0.9, cerca(28, "#8a7a72")) + em(120, 440, 1.2, `<ellipse cy="4" rx="82" ry="12" fill="${K}" opacity=".3"/><rect x="-78" y="-86" width="156" height="90" rx="40" fill="#d9b45a" ${o2()}/><path d="M-50-60H20M-30-34H54M-54-14H10" stroke="#a8803a" stroke-width="6" stroke-linecap="round"/><circle cx="44" cy="-41" r="42" fill="#e6c872" ${o2()}/><path d="M44-41m-24 0a24 24 0 1 1 24 24a14 14 0 1 1 12-14" fill="none" ${o2(5)}/>`) + em(1790, 420, 1, `<ellipse cy="4" rx="80" ry="10" fill="${K}" opacity=".3"/><path d="M-46-30V4M-26-30V4M34-30V4M52-30V4" ${o2(13)}/><path d="M-62-84Q0-100 60-82Q74-40 58-24H-54Q-74-50-62-84z" fill="#f3f0e6" ${o2()}/><path d="M-20-91Q6-70 28-91zM30-50Q48-62 64-50Q60-28 40-26zM-60-60Q-40-56-44-34L-58-28z" fill="#3a3350"/><path d="M-62-92Q-96-104-104-76Q-104-52-82-52Q-60-54-58-78z" fill="#f3f0e6" ${o2()}/><path d="M-104-70Q-110-52-92-50Q-82-52-82-64z" fill="#ee9aa8" ${o2(4)}/><circle cx="-82" cy="-80" r="4" fill="${K}"/>`) + espalha(44, 45, (r2, i) => i % 8 === 0 ? flor("#e8e2d0", "#2f5642") : tufo("#6a9e6c")),
+    // Vampiro: a praia dele, ao pôr do sol.
+    praia: () => ceu2("#e8845a", "#f6b06a") + nuvem2(250, 60, 1.3, "#f6a878") + nuvem2(1720, 40, 1.2, "#f6a878") + nuvem2(-500, 60, 1.5, "#f6a878") + nuvem2(2500, 60, 1.5, "#f6a878") + `<rect x="-960" y="180" width="3840" height="140" fill="#3f93a8" ${o2()}/><path d="M1120 200h150M1150 218h200M660 206h110M600 224h150" stroke="#ffe08a" stroke-width="7" stroke-linecap="round" opacity=".8"/><path d="${rep(28, (i) => `M${-900 + i * 138} ${200 + i % 3 * 16}q22-9 44 0`)}" fill="none" stroke="#a9e4e4" stroke-width="5" stroke-linecap="round" opacity=".7"/>` + em(300, 190, 0.8, `<path d="M-60 0H64L44 26H-44z" fill="#a8583c" ${o2()}/><path d="M0-4V-110L62-14zM-8-10V-92L-50-14z" fill="#fff3dc" ${o2()}/>`) + `<path d="M-960 282Q-800 258-640 280T-320 278T0 282T320 276T640 282T960 276T1280 282T1600 276T1920 282T2240 276T2560 282T2880 278V1620H-960z" fill="#fff3dc" ${o2()}/><g transform="translate(0 46)">` + chao("#e0b878", "#efcd92", "#cfa466", 47) + `</g>` + em(1780, 470, 1.25, `<path d="M-6 6L-22-190H-10L6 6z" fill="#fff3dc" ${o2()}/><path d="M-150-150Q-120-250-20-256Q90-246 124-172z" fill="#d9505a" ${o2()}/><path d="M-90-157Q-70-236-20-256Q-24-206-32-163zM30-168Q20-226-20-256Q56-240 80-171z" fill="#fff3dc" ${o2(5)}/><path d="M-120 24L60 12L86 40L-104 54z" fill="#4a3f78" ${o2()}/><path d="M-60 20L-46 50M0 16L18 46" stroke="#d9505a" stroke-width="10"/>`) + em(90, 430, 1.25, `<path d="M-24 4Q20-90-14-220L10-226Q46-100 16 4z" fill="#a8704a" ${o2()}/><path d="M-12-40H24M-2-84H30M-2-130H26M-10-176H16" ${o2(5)} opacity=".6"/><g fill="#5aa070" ${o2()}><path d="M0-222Q-60-280-130-222Q-60-240 0-222zM0-222Q-90-220-104-140Q-60-206 0-222zM0-222Q60-290 132-234Q60-246 0-222zM0-222Q86-216 100-136Q60-200 0-222zM0-222Q-20-300 40-320Q20-270 0-222z"/></g>`) + em(1840, 690, 1, `<circle cy="-40" r="44" fill="#fff3dc" ${o2()}/><path d="M0-40L-34-68A44 44 0 0 1 4-84zM0-40L42-52A44 44 0 0 1 28-6zM0-40L-10 3A44 44 0 0 1-43-32z" fill="#3fb6c9" ${o2(4)}/>`) + espalha(30, 49, (r2, i, m) => i < 5 ? "" : i % 3 === 0 ? `<path d="M0-34L9-14L31-12L14 2L20 22L0 11L-20 22L-14 2L-31-12L-9-14z" transform="scale(.8 .5)" fill="#f08a5a" ${o2(6)}/>` : i % 3 === 1 ? `<path d="M-20 0Q-22-22 0-24Q22-22 20 0L0 7z" fill="#f6d8d0" ${o2(4)}/><path d="M0 4V-20M-6 2L-13-16M6 2L13-16" ${o2(3)} opacity=".6"/>` : `<path d="M-30 0q15-8 30 0t30 0" fill="none" stroke="#b88a50" stroke-width="5" stroke-linecap="round"/>`),
+    // Silverpawn: o palco do show.
+    palco: () => `<rect x="-960" y="-540" width="3840" height="800" fill="#2a1a3c"/>` + rep(16, (i) => {
+      const x = -960 + i * 240;
+      return `<path d="M${x} -540H${x + 240}V230Q${x + 120} 262 ${x} 230z" fill="${i % 2 ? "#7a2f58" : "#8a3864"}" ${o2()}/><path d="M${x + 70} -540V228M${x + 160} -540V232" stroke="${K}" stroke-opacity=".25" stroke-width="9"/>`;
+    }) + `<path d="M-960-40H2880M-960-84H2880" stroke="${K}" stroke-width="18"/><path d="M-960-40H2880M-960-84H2880" stroke="#8b92ab" stroke-width="8"/><path d="M-960 252H2880V1620H-960z" fill="#4a4168" ${o2(7)}/><ellipse cx="960" cy="612" rx="720" ry="262" fill="#5c5180"/><ellipse cx="960" cy="612" rx="560" ry="200" fill="#6e6296"/><ellipse cx="960" cy="612" rx="360" ry="126" fill="#8074a8"/>` + holofote(180, "#8fe3ff", 480) + holofote(1740, "#ff8ac0", -480) + holofote(560, "#ffe08a", 160) + holofote(1400, "#ffe08a", -160) + [[90, 330, 1.05], [250, 316, 0.9], [1560, 316, 0.9], [1720, 330, 1.05], [1880, 360, 1.2], [-90, 360, 1.2], [-300, 400, 1.4], [2090, 400, 1.4]].map(([x, y, s]) => em(x, y, s, caixaSom)).join("") + `<path d="M260 316Q330 420 210 470T60 560M1560 316Q1500 400 1640 440T1900 560" fill="none" stroke="${K}" stroke-width="9" stroke-linecap="round"/>` + em(1840, 690, 1.1, `<path d="M-46 4L0-24L46 4M0-24V-190" ${o2(10)} fill="none"/><path d="M0-190L-40-206" ${o2(10)}/><ellipse cx="-50" cy="-210" rx="20" ry="14" fill="#a9b2c8" ${o2()}/>`) + [[60, 760], [1860, 780]].map(([x, y]) => em(x, y, 1, `<path d="M0-26L9-8L29-6L14 8L18 27L0 17L-18 27L-14 8L-29-6L-9-8z" fill="#f4be3f" ${o2(5)}/>`)).join(""),
+    // Flautista: a praça da vila, com o chafariz e os ratos na plateia.
+    praca: () => ceu2("#6f8cc0", "#a9c0d8") + nuvem2(300, 40, 1.2, "#cddbe8") + nuvem2(1560, 50, 1.3, "#cddbe8") + nuvem2(-420, 30, 1.5, "#cddbe8") + nuvem2(2400, 30, 1.5, "#cddbe8") + rep(18, (i) => em(-880 + i * 214, 252, 1.05 + i * 5 % 3 * 0.12, casa(["#d8b890", "#c98a7a", "#b8a8c0", "#e0c8a0"][i % 4], ["#a34a4a", "#5a5a88", "#8a5a3c"][i % 3], i % 2 ? "#ffe08a" : "#4a5a88"))) + `<path d="M-960 30Q-600 110-240 34T480 30M1360 30Q1700 110 2060 34T2880 30" fill="none" ${o2(5)}/>` + rep(34, (i) => {
+      const x = i < 17 ? -930 + i * 84 : 1390 + (i - 17) * 86, y = 40 + 26 * Math.abs(Math.sin((x + 960) / 230));
+      return `<path d="M${x} ${y.toFixed(0)}h42l-21 46z" fill="${["#d9a441", "#c76a92", "#5aa89a"][i % 3]}" ${o2(4)}/>`;
+    }) + `<rect x="-960" y="252" width="3840" height="1368" fill="#a8988c" ${o2()}/>` + ((r2) => rep(230, (i) => {
+      const l2 = i / 230, y = 268 + l2 * l2 * 800, s = 0.4 + (y - 250) / 420;
+      return `<ellipse cx="${(r2() * 3800 - 940).toFixed(0)}" cy="${y.toFixed(0)}" rx="${(34 * s).toFixed(0)}" ry="${(13 * s).toFixed(0)}" fill="${["#b8a89a", "#9a8a80", "#c2b4a4"][i % 3]}" stroke="${K}" stroke-opacity=".22" stroke-width="4"/>`;
+    }))(sorte(53)) + `<ellipse cx="960" cy="616" rx="640" ry="244" fill="#c8b8a4" opacity=".55"/>` + em(1740, 450, 1.1, `<ellipse cy="0" rx="150" ry="40" fill="#8b92ab" ${o2(7)}/><path d="M-150-34V0A150 40 0 0 0 150 0V-34z" fill="#a0a6ba" ${o2()}/><ellipse cy="-34" rx="150" ry="38" fill="#a9aec0" ${o2()}/><ellipse cy="-34" rx="124" ry="27" fill="#4f9fc0" ${o2(5)}/><path d="M-16-34V-130H16V-34z" fill="#a0a6ba" ${o2()}/><ellipse cy="-132" rx="54" ry="15" fill="#a9aec0" ${o2()}/><path d="M-6-136Q-50-190-78-52M6-136Q50-190 78-52M0-136V-176" fill="none" stroke="#c9f0f6" stroke-width="9" stroke-linecap="round"/>`) + em(100, 400, 1.1, barril("#a8673c")) + em(20, 430, 1.2, caixote("#b57a4a")) + em(1850, 700, 1.1, caixote("#b57a4a")) + em(210, 420, 0.8, `<path d="M30 0Q74 6 76-28" fill="none" ${o2(9)}/><path d="M-40 4Q-46-44 0-44Q40-42 36 4z" fill="#8a7f94" ${o2()}/><circle cx="-26" cy="-42" r="13" fill="#c08a98" ${o2(5)}/><circle cx="-34" cy="-14" r="4.5" fill="${K}"/><circle cx="-48" cy="-4" r="5" fill="#ee9aa8"/>`),
+    // Medusa: ruínas gregas no fim da festa. As estátuas são os convidados.
+    festa: () => ceu2("#4a3f80", "#8a6a9c") + estrelas(50, 61) + lua2(1660, 70, 44) + morro(240, 26, "#6a5a90", 0.6) + [-820, -560, -300, 210, 1330, 1690, 2140, 2400, 2660].map((x, i) => em(x, 252, 1, coluna([210, 210, 130, 250, 240, 170, 210, 210, 140][i], "#c0b8d2", "#a298bc"))).join("") + `<path d="M-900 10H-480V44H-900zM2080 10H2740V44H2080z" fill="#c0b8d2" ${o2()}/><path d="M-960 -14Q-300 96 330 -10T1590 -10T2880 -14" fill="none" ${o2(6)}/>` + rep(30, (i) => {
+      const x = -900 + i * 126, y = 22 + 34 * Math.sin((x + 960) / 200);
+      return `<path d="M${x} ${y.toFixed(0)}h54l-27 58z" fill="${["#d9a441", "#c76a92", "#5aa89a"][i % 3]}" ${o2(5)}/>`;
+    }) + piso("#a298bc", "#b0a6c8", 1) + estatua(420, 262, 1, "M-34-132q-40-46-26-104M34-132q44-20 34-74") + estatua(1500, 262, -1, "M-34-128q-54 26-22 70M34-132q50-34 28-98") + estatua(80, 380, -1, "M-34-132q-46-30-34-92M34-128q48 28 16 72") + estatua(1840, 400, 1, "M-34-132q-40-46-26-104M34-128q54 26 22 70") + [[1720, 620], [60, 520], [1650, 420], [260, 420]].map(([x, y], i) => em(x, y, 0.9, i % 2 ? `<path d="M-15-50H15L9 2H-9z" fill="#d9505a" ${o2(5)}/><path d="M-15-50H15L13-34H-13z" fill="#fff3dc" ${o2(4)}/>` : `<path d="M-44 0L30-22L36-4L-38 18z" fill="#5aa070" ${o2(5)}/><path d="M30-22L58-26L60-14L36-4z" fill="#5aa070" ${o2(5)}/>`)).join("") + rep(30, (i) => `<rect x="${-300 + i * 263 % 2500}" y="${330 + i * 97 % 460}" width="15" height="9" transform="rotate(${i * 47 % 90} ${-300 + i * 263 % 2500} ${330 + i * 97 % 460})" fill="${["#f4be3f", "#ee7a9b", "#8fe3ff"][i % 3]}"/>`),
+    // Cavaleiro sem Cabeça: plantação de abóboras à noite.
+    abobora: () => ceu2("#2c2250", "#5a3a68") + estrelas(50, 71) + lua2(300, 120, 72, "#ffc46a") + nuvem2(1500, 60, 1.3, "#43306a") + nuvem2(360, 170, 0.9, "#43306a") + morro(240, 40, "#3a2c58", 1) + [-700, 80, 1400, 1760, 2360].map((x, i) => em(x, 256, 1 + i % 2 * 0.2, seca("#2c2038"))).join("") + em(1590, 254, 0.8, casa("#5a4a68", "#3a2c4a", "#ffb347")) + chao("#5f4c52", "#776060", "#4c3c46", 73) + em(-960, 304, 0.9, cerca(23, "#6a5058")) + em(1420, 304, 0.9, cerca(28, "#6a5058")) + [[60, 376, 1], [190, 356, 0.7], [330, 340, 0.6], [1640, 372, 0.9], [1770, 398, 1.1], [1500, 336, 0.6], [20, 540, 1.3], [1860, 540, 1.4], [1800, 720, 1.3], [-200, 460, 1.4], [-420, 380, 1], [2140, 440, 1.4], [2380, 380, 1]].map(([x, y, s], i) => em(x, y, s, `<path d="M-64 0Q-110 14-120-10M64 0Q104 10 116-14" fill="none" stroke="#5a7a4a" stroke-width="8" stroke-linecap="round"/>` + abob("#d9783a", "#a8542c", i % 3 === 1 || i === 7))).join("") + espalha(36, 75, (r2, i) => i % 5 === 0 ? pedra("#7a6a80") : i % 4 === 0 ? `<path d="M0 0Q-22-14 0-28Q22-14 0 0z" transform="rotate(${r2() * 180 | 0})" fill="#c8783a" ${o2(4)}/>` : tufo("#8a8258")),
+    // Paladino: salão do castelo, com janelas, estandartes e espelhos.
+    salao: () => `<rect x="-960" y="-540" width="3840" height="792" fill="#8a76a4"/><path d="${rep(20, (i) => `M${-960 + i * 200} -540V252`)}" stroke="${K}" stroke-opacity=".14" stroke-width="5"/><path d="M-960 206H2880V252H-960z" fill="#d9a441" ${o2()}/>` + [-760, -380, 180, 1700, 2100, 2500].map((x) => em(x, 196, 0.95, janela2("#a9d4ec", "#e6f4fa"))).join("") + [-570, 370, 1540, 1880, 2300].map((x, i) => em(x, 0, 1, `<path d="M-46-540H46V120L0 84L-46 120z" fill="${i % 2 ? "#4a5aa8" : "#a83a58"}" ${o2()}/><path d="M0-10L14 20L46 24L22 44L28 74L0 58L-28 74L-22 44L-46 24L-14 20z" transform="translate(0 -10) scale(.66)" fill="#f4be3f" ${o2(6)}/>`)).join("") + piso("#cbbeda", "#b5a5c8", 1) + `<path d="M760 252H1160L1500 1620H420z" fill="#a83a58" ${o2()}/><path d="M790 252L486 1620M1130 252L1434 1620" stroke="#f4be3f" stroke-width="11"/>` + [[80, 420, 1.2], [1800, 420, 1.2], [-260, 480, 1.4], [2180, 480, 1.4]].map(([x, y, s]) => em(x, y, s, `<path d="M-40 4L-20-24H20L40 4z" fill="#e0a63a" ${o2()}/><ellipse cy="-120" rx="62" ry="102" fill="#e0a63a" ${o2(7)}/><ellipse cy="-120" rx="46" ry="84" fill="#bfe4f2" ${o2(5)}/><path d="M-22-86L18-160M-4-70L28-130" stroke="#ffffff" stroke-width="9" stroke-linecap="round" opacity=".8"/>`)).join("") + em(1660, 372, 0.9, coluna(90, "#e6dcee", "#cdbfdc") + em(0, -112, 0.8, `<path d="M-30 0H30V-14H12V-34Q44-44 44-90H-44Q-44-44-12-34V-14H-30z" fill="#f4be3f" ${o2(7)}/>`)),
+    // Feiticeira: a torre, com livros demais e um círculo de magia no chão.
+    torre: () => blocos("#3f4478", "#494e86", 9) + em(1500, 210, 1, `<circle cy="-120" r="98" fill="#8a7a9c" ${o2(7)}/><circle cy="-120" r="76" fill="#1f2456" ${o2()}/><path d="M-20-168A46 46 0 1 0 34-96A54 54 0 0 1-20-168z" fill="#f6e3b4"/><circle cx="34" cy="-158" r="4" fill="#fff"/><circle cx="50" cy="-120" r="3" fill="#fff"/><path d="M0-196V-44M-76-120H76" ${o2(6)}/>`) + [[-760, 3], [-480, 5], [180, 7], [1780, 9], [2060, 11], [2560, 13]].map(([x, s]) => em(x, 258, 0.92, estante(s, "#7a4f6a"))).join("") + piso("#5f5488", "#6a5f94") + `<g fill="none" stroke="#c9a4ff" opacity=".6"><ellipse cx="960" cy="616" rx="560" ry="210" stroke-width="9"/><ellipse cx="960" cy="616" rx="500" ry="184" stroke-width="5"/><path d="M960 432L1393 708H527zM960 800L527 524H1393z" stroke-width="6" stroke-linejoin="round"/></g><ellipse cx="960" cy="616" rx="560" ry="210" fill="#c9a4ff" opacity=".08"/>` + em(1750, 452, 1.2, `<path d="M-40 4L-48-16M40 4L48-16" ${o2(12)}/><path d="M-64-84Q-92-8 0-6Q92-8 64-84z" fill="#3b3a5c" ${o2(7)}/><ellipse cy="-84" rx="72" ry="19" fill="#4f4d78" ${o2()}/><ellipse cy="-84" rx="56" ry="12" fill="#8dffb8" ${o2(4)}/><circle cx="-14" cy="-112" r="13" fill="#8dffb8" ${o2(4)}/><circle cx="18" cy="-136" r="9" fill="#8dffb8" ${o2(4)}/>`) + em(80, 420, 1, rep(5, (i) => `<rect x="${-56 + i * 13 % 19}" y="${-24 - i * 24}" width="100" height="24" rx="4" fill="${["#c76a92", "#5aa89a", "#d9a441", "#6a86b8", "#a9705a"][i]}" ${o2(5)}/>`) + em(-4, -120, 1, `<path d="M-12 0V-40H12V0z" fill="#fff3dc" ${o2(5)}/><circle cy="-58" r="34" fill="#ffb347" opacity=".25"/><path d="M0-76Q12-56 0-46Q-12-56 0-76z" fill="#ffb347" ${o2(4)}/>`)) + em(1850, 690, 1, rep(3, (i) => `<rect x="${-56 + i * 17 % 23}" y="${-24 - i * 24}" width="104" height="24" rx="4" fill="${["#6a86b8", "#c76a92", "#d9a441"][i]}" ${o2(5)}/>`)),
+    // Arqueira: clareira de treino. As flechas acertaram tudo, menos os alvos.
+    clareira: () => ceu2("#7ab8c0", "#b8dcc0") + nuvem2(260, 50, 1.2, "#d8ece0") + nuvem2(1500, 30, 1.2, "#d8ece0") + rep(26, (i) => em(-920 + i * 150, 250, 0.85 + i * 7 % 5 * 0.1, arvore("#7a5a4a", "#74ac7c", "#649a70"))) + rep(17, (i) => {
+      const x = -900 + i * 236;
+      return x > 700 && x < 1140 ? "" : em(x, 266, 1.1 + i % 3 * 0.14, arvore("#6b4a34", "#4f8c60", "#417852"));
+    }) + chao("#7fa45e", "#9cbc72", "#6a8e4e", 81) + [[1700, 420, 1.1], [130, 400, 1], [-300, 440, 1.3], [2240, 440, 1.3]].map(([x, y, s]) => em(x, y, s, `<path d="M-50 6L-24-120M50 6L24-120" ${o2(13)}/><circle cy="-96" r="70" fill="#f3f0e6" ${o2(7)}/><circle cy="-96" r="50" fill="#d9505a" ${o2(4)}/><circle cy="-96" r="30" fill="#f3f0e6" ${o2(4)}/><circle cy="-96" r="12" fill="#d9505a" ${o2(4)}/>`)).join("") + [[1590, 440, 10], [1812, 470, -14], [1850, 420, 20], [250, 430, -12], [30, 470, 16], [1890, 760, 12], [70, 330, -20], [1560, 340, 8]].map(([x, y, a]) => `<g transform="translate(${x} ${y}) rotate(${a})"><path d="M0 4V-84" stroke="${K}" stroke-width="13" stroke-linecap="round"/><path d="M0 2V-84" stroke="#c08a54" stroke-width="5"/><path d="M0-62L-15-76V-104L0-90L15-104V-76z" fill="#ee7a9b" ${o2(4)}/></g>`).join("") + em(1870, 610, 1.2, moita("#5a9862", "#4a8454")) + espalha(48, 83, (r2, i) => i % 4 === 0 ? flor(["#fff3dc", "#f0a0b8", "#f4d870"][i % 3], "#5a8448") : i % 9 === 0 ? pedra("#a3b0a0") : tufo("#a8cc78")),
+    // Lince: a vila de manhã. Não sobrou um vaso inteiro.
+    vilarejo: () => {
+      const vaso = (c, q) => q ? `<path d="M-40 4Q-52-20-36-34L-22-22L-8-40L6-20L22-36L38-18Q48-4 38 4z" fill="${c}" ${o2()}/><path d="M50 4l18-14l14 12zM-78 4l10-16l16 14z" fill="${c}" ${o2(5)}/>` : `<path d="M-26 4Q-54-24-34-56Q-22-66-22-76H22Q22-66 34-56Q54-24 26 4z" fill="${c}" ${o2()}/><path d="M-28-74H28V-90H-28z" fill="${c}" ${o2()}/><path d="M-42-36Q0-22 42-36" fill="none" stroke="#fff3dc" stroke-width="7"/>`;
+      return ceu2("#7fc0d8", "#cfe6d8") + nuvem2(240, 50, 1.2, "#eaf4f0") + nuvem2(1560, 40, 1.3, "#eaf4f0") + nuvem2(-480, 60, 1.4, "#eaf4f0") + nuvem2(2380, 50, 1.5, "#eaf4f0") + morro(236, 44, "#7fb08a", 0.4) + morro(248, 20, "#6a9e74", 2) + [[-700, 0], [-420, 1], [150, 2], [360, 1], [1530, 0], [1760, 2], [2140, 1], [2440, 0]].map(([x, i]) => em(x, 256, 1.15 + i * 0.1, casa(["#e8d0a4", "#d8b890", "#e0c4b0"][i], ["#c8683c", "#5a8a9a", "#a8804a"][i], "#fff0b0"))).join("") + [-560, 20, 1880, 2620].map((x) => em(x, 258, 1, arvore("#7a5a4a", "#6aa86c", "#5a945e"))).join("") + chao("#a3b86a", "#c0cf84", "#8aa258", 91) + em(-960, 306, 0.9, cerca(20, "#c09a6a")) + em(1560, 306, 0.9, cerca(25, "#c09a6a")) + [[90, 392, 1.1, "#c8683c", 1], [214, 372, 0.9, "#5b8fd0", 1], [330, 352, 0.8, "#c8683c", 1], [1600, 372, 0.9, "#d9a441", 1], [1720, 404, 1.15, "#c8683c", 1], [1850, 440, 1.3, "#5b8fd0", 0], [20, 520, 1.3, "#d9a441", 1], [1880, 660, 1.3, "#c8683c", 1], [-260, 460, 1.4, "#5b8fd0", 1], [2180, 480, 1.4, "#d9a441", 1]].map(([x, y, s, c, q]) => em(x, y, s, vaso(c, q))).join("") + espalha(46, 93, (r2, i) => i % 5 === 0 ? flor(["#fff3dc", "#f0a0b8", "#f4d870"][i % 3], "#6a8a48") : i % 7 === 0 ? `<path d="M-14 4L-8-14L12-10L16 2z" fill="${i % 2 ? "#c8683c" : "#5b8fd0"}" ${o2(4)}/>` : tufo("#b8d07c"));
+    },
+    // Cobra: o pátio do quartel, de noite. Tem barril demais.
+    quartel: () => ceu2("#1f2a4c", "#38486c") + estrelas(60, 97) + lua2(1640, 60, 40, "#e6ecd0") + nuvem2(260, 70, 1.2, "#2f3c60") + nuvem2(2300, 70, 1.4, "#2f3c60") + `<path d="M-960 70H2880V256H-960z" fill="#56607c" ${o2(7)}/>` + rep(28, (i) => `<path d="M${-950 + i * 138} 74V34H${-874 + i * 138}V74z" fill="#646e8c" ${o2()}/>`) + `<path d="${rep(60, (i) => `M${-920 + i * 64} ${110 + i % 3 * 46}h36`)}" ${o2(4)} opacity=".35"/>` + [-560, 130, 1790, 2460].map((x) => em(x, 256, 1.05, `<path d="M-64 0V-250H64V0z" fill="#646e8c" ${o2(7)}/><path d="M-80-250V-304H-46V-280H-18V-304H18V-280H46V-304H80V-250z" fill="#727d9c" ${o2(7)}/><path d="M-20-150V-190Q0-214 20-190V-150z" fill="#ffd88f" ${o2()}/>`)).join("") + holofote(330, "#ffe8a0", 260) + holofote(1600, "#ffe8a0", -260) + chao("#54627a", "#66758e", "#465268", 99) + [[60, 400, 1.2], [180, 376, 1], [310, 352, 0.85], [1580, 360, 0.9], [1690, 392, 1.1], [1820, 430, 1.3], [1890, 660, 1.4], [10, 520, 1.35], [-240, 460, 1.5], [-420, 420, 1.2], [2150, 470, 1.5], [2340, 420, 1.2]].map(([x, y, s], i) => em(x, y, s, barril(i % 3 ? "#9a6440" : "#a8734c") + (i === 4 ? `<path d="M-24-52H24V-34H-24z" fill="${K}"/><circle cx="-11" cy="-43" r="5" fill="#ffe46b"/><circle cx="11" cy="-43" r="5" fill="#ffe46b"/>` : ""))).join("") + em(1760, 340, 0.9, caixote("#8a6a50")) + em(240, 334, 0.8, caixote("#8a6a50")) + espalha(34, 101, (r2, i) => i % 4 === 0 ? pedra("#7884a0") : tufo("#5f7a6c")),
+    // Centauro: um pasto em que tudo nasceu de ponta-cabeça, menos o chão.
+    avesso: () => {
+      const vira = (x, y, s, h) => `<g transform="translate(${x} ${y}) scale(${s} ${-s})">${h}</g>`;
+      return ceu2("#c88ab0", "#f0c0b0") + `<circle cx="1560" cy="110" r="58" fill="#ffe6a0" ${o2()}/>` + [[250, 60, 1.3], [1290, 40, 1], [-480, 60, 1.5], [2360, 50, 1.6]].map(([x, y, s]) => vira(x, y, s, nuvem2(0, 0, 1, "#ffe6e0"))).join("") + morro(240, 34, "#9a7aa0", 1.1) + morro(250, 16, "#7f8f7a", 2.6) + [[-640, 1.3, 0], [120, 1.15, 1], [420, 0.95, 2], [1500, 1, 2], [1800, 1.2, 0], [2380, 1.35, 1]].map(([x, s, i]) => vira(x, 256 - 166 * s, s, casa(["#f3e0c0", "#e8c8b0", "#d8d0c0"][i], ["#d9505a", "#5a8a9a", "#a8804a"][i], "#fff0b0"))).join("") + chao("#8fae6a", "#a9c680", "#76945a", 111) + [[210, 420, 1.05], [1700, 420, 1.1], [-300, 470, 1.4], [2230, 470, 1.4]].map(([x, y, s]) => vira(x, y - 150 * s, s, arvore("#8a5a3c", "#5aa06a", "#4a8a5a"))).join("") + em(1868, 640, 1.3, `<path d="M-9 4V-120H9V4z" fill="#8a5a3c" ${o2()}/><path d="M84-140H-70L-96-108L-70-76H84z" fill="#c08a54" ${o2()}/><path d="M58-116H-40M58-98H-14" ${o2(6)} opacity=".7"/>`) + em(60, 330, 0.9, cerca(5, "#c09a6a")) + em(1580, 330, 0.9, cerca(12, "#c09a6a")) + espalha(46, 113, (r2, i) => i % 4 === 0 ? vira(0, -40, 1, flor(["#fff3dc", "#f0a0b8", "#f4d870"][i % 3], "#5a8448")) : i % 9 === 0 ? pedra("#a3a0a8") : tufo("#b4d088"));
+    },
+    // Guerreira: a praça do mural de missões. Ninguém leu nenhuma.
+    mural: () => {
+      const folha2 = (x, y, a, c, l2) => `<g transform="translate(${x} ${y}) rotate(${a})"><path d="M-20-26H20V26H-20z" fill="${c}" ${o2(4)}/><path d="M-12-12H12M-12 0H12M-12 12H4" ${o2(3)} opacity=".5"/><circle cy="-24" r="5" fill="${l2}" ${o2(3)}/></g>`, quadroM = (n) => `<path d="M-128 6V-190M128 6V-190" ${o2(22)}/><path d="M-128 6V-190M128 6V-190" stroke="#8a5a3c" stroke-width="11"/><path d="M-150-196H150V-44H-150z" fill="#a8734c" ${o2(8)}/><path d="M-170-196L0-250L170-196z" fill="#c8503f" ${o2(8)}/>` + rep(10, (i) => folha2(-116 + i % 5 * 58, i < 5 ? -156 : -92, ((i * 7 + n) % 5 - 2) * 6, ["#fff3dc", "#f3dfb6", "#ffe9a0"][(i + n) % 3], i % 3 ? "#d9505a" : "#5b8fd0")), marca4 = (x, y, s) => em(x, y, s, `<path d="M-16-120H16L10-44H-10z" fill="#ffd34d" ${o2(7)}/><circle cy="-22" r="14" fill="#ffd34d" ${o2(7)}/>`);
+      return ceu2("#e89a5a", "#f6cf8a") + `<circle cx="960" cy="200" r="120" fill="#fff0b0" opacity=".7"/>` + nuvem2(300, 40, 1.2, "#f8c890") + nuvem2(1580, 50, 1.3, "#f8c890") + nuvem2(-500, 60, 1.5, "#f8c890") + nuvem2(2400, 60, 1.5, "#f8c890") + morro(238, 40, "#b8805a", 0.7) + [[-760, 0], [-500, 1], [40, 2], [560, 0], [1370, 1], [1880, 2], [2180, 0], [2480, 1]].map(([x, i]) => em(x, 256, 1.1 + i * 0.1, casa(["#e8d0a4", "#d8b890", "#e0c4b0"][i], ["#8a4a5a", "#5a7a8a", "#a8644a"][i], "#fff0b0"))).join("") + em(270, 318, 1.12, quadroM(0)) + em(1650, 318, 1.12, quadroM(2)) + marca4(40, 250, 0.8) + marca4(1880, 250, 0.8) + chao("#c09a68", "#d8b680", "#a88254", 121) + [[-280, 480, 1.4], [2200, 480, 1.4]].map(([x, y, s], i) => em(x, y, s, quadroM(i + 1))).join("") + [[120, 420, -20], [1590, 410, 14], [1760, 440, -8], [1880, 560, 26], [40, 520, 12], [330, 372, 40], [1500, 372, -34]].map(([x, y, a], i) => `<g transform="translate(${x} ${y}) scale(1 .5)">${folha2(0, 0, a, i % 2 ? "#fff3dc" : "#f3dfb6", "#d9505a")}</g>`).join("") + em(1850, 700, 1.2, barril("#a8673c")) + espalha(38, 123, (r2, i) => i % 5 === 0 ? pedra("#b8a088") : tufo("#c8b070"));
+    },
+    // Guilda: o fundo do menu e das telas entre as lutas. Assoalho comum de madeira.
+    guilda: () => {
+      let t2 = "";
+      for (let i = -16; i <= 16; i++) t2 += `M${px(i * 124, 252)} 252L${px(i * 124, 1620)} 1620`;
+      for (let i = -16; i < 16; i++) for (let l2 = (i * 5 % 3 + 3) % 3; l2 < 10; l2 += 3) t2 += `M${px(i * 124, FY[l2])} ${FY[l2]}H${px(i * 124 + 124, FY[l2])}`;
+      return `<rect x="-960" y="-540" width="3840" height="792" fill="#2b2b5f"/>` + rep(32, (i) => `<rect x="${-960 + i * 120}" y="-540" width="121" height="790" fill="${i * 7 % 3 ? "#2f2f66" : "#2b2b5f"}"/><path d="M${-960 + i * 120} -540v790" stroke="${K}" stroke-opacity=".5" stroke-width="5"/>`) + `<rect x="-960" y="208" width="3840" height="46" fill="#6b4038" ${o2()}/><rect x="-960" y="252" width="3840" height="1368" fill="#7a4a48"/><path d="${t2}" stroke="${K}" stroke-opacity=".38" stroke-width="4" fill="none"/>`;
+    }
+  };
+  function cena(k, CENA) {
+    if (k === "porao") return `<rect x="-960" y="-540" width="3840" height="2160" fill="#2c1d42"/><image href="${CENA}" x="-20" y="-212" width="1960" height="1307"/><defs><linearGradient id="rp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a1020" stop-opacity="0"/><stop offset="1" stop-color="#1a1020" stop-opacity=".82"/></linearGradient><linearGradient id="tp" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1a1020" stop-opacity=".85"/><stop offset="1" stop-color="#1a1020" stop-opacity="0"/></linearGradient></defs><rect x="-960" y="760" width="3840" height="330" fill="url(#rp)"/><rect x="-960" y="-540" width="920" height="2160" fill="#2c1d42"/><rect x="-40" y="-20" width="640" height="1120" fill="url(#tp)"/>`;
+    return L6[k]() + vinheta(k, k === "guilda" ? 0.86 : 0.62);
   }
 
   // src/ui/invocacoes.js
@@ -13802,470 +14655,6 @@ ${moeda(796, 922)}${moeda(768, 934)}${moeda(806, 942)}</g>`);
     assistente: ["assistente", 1]
   };
 
-  // src/engine/conquistas.js
-  var fichaNova = () => ({ v: 1, feitas: {}, cartas: [], venceu: {}, runs: {}, rodada: 0, uso: {}, soma: {}, rec: {}, achados: {}, estilos: {}, nivel: {}, perfil: {}, chefes: {}, historico: [], dias: {} });
-  var forma = (x) => Array.isArray(x) ? "lista" : x === null ? "nada" : typeof x;
-  function juntaFicha(salva2) {
-    const f = fichaNova();
-    for (const k in salva2 || {}) if (!(k in f) || forma(salva2[k]) === forma(f[k])) f[k] = salva2[k];
-    return f;
-  }
-  var contaNova = () => ({ meuTurno: false, agiu: false, dano: 0, maxDano: 0, dele: 0, maxDele: 0, minhas: 0, maxMinhas: 0, cartas: 0, maxCartas: 0, parado: 0, maxParado: 0, criaturas: 0, fenix: 0, capturadas: 0, toques: 0, maxGolpe: 0, perdeu: false, sufoco: false, mesaCheia: false, barril: false, ratazana: false, bis: false, telaAzul: false, poder: false, origem: null, alvo: null, golpe: null, fonte: null, acao: 0, magias: 0, cura: 0, invocou: 0, efeitos: 0, protecao: 0, ativou: {}, folha: {} });
-  function olha(l2, ev, ficha2) {
-    const { player: p2, enemy: e2 } = ev.snap.sides, meu = ev.side === "player";
-    if (p2.hp > 0 && p2.hp <= 5 && e2.hp >= 15) l2.sufoco = true;
-    if (e2.board.length === 3) l2.mesaCheia = true;
-    if (e2.encore) l2.bis = true;
-    if ((e2.fallen.rato || 0) >= 6) l2.ratazana = true;
-    l2.capturadas = Math.max(l2.capturadas, p2.board.filter((c) => c.cap).length);
-    estatistica(l2, ev, ficha2);
-    switch (ev.t) {
-      case "turn":
-        if (l2.meuTurno && !meu) {
-          l2.parado = l2.agiu ? 0 : l2.parado + 1;
-          l2.maxParado = Math.max(l2.maxParado, l2.parado);
-        }
-        l2.meuTurno = meu;
-        l2.agiu = false;
-        l2.dano = l2.dele = l2.minhas = l2.cartas = 0;
-        l2.origem = null;
-        break;
-      case "play":
-        l2.origem = null;
-        if (!meu) break;
-        l2.agiu = true;
-        l2.maxCartas = Math.max(l2.maxCartas, ++l2.cartas);
-        if (CARDS[ev.id].type === "criatura") l2.criaturas++;
-        if (ev.id === "fenix") l2.fenix++;
-        if (ev.id === "telaazul" && e2.board.some((c) => c.uid === ev.targets?.[0] && c.id === "dragao_frase")) l2.telaAzul = true;
-        if (ficha2 && !CARDS[ev.id].token && !ficha2.cartas.includes(ev.id)) ficha2.cartas.push(ev.id);
-        break;
-      case "attack":
-        l2.alvo = ev.target;
-        l2.origem = ev.uid === "hero:player" ? "arma" : p2.board.find((c) => c.uid === ev.uid)?.id ?? null;
-        if (l2.origem) l2.agiu = true;
-        break;
-      case "power":
-        l2.agiu = l2.poder = true;
-        l2.origem = null;
-        break;
-      case "damage":
-        for (const h of ev.hits) {
-          if (h.target === "hero:player") l2.perdeu = true;
-          if (h.target === "hero:enemy") {
-            l2.golpe = l2.origem;
-            if (l2.meuTurno) l2.maxDano = Math.max(l2.maxDano, l2.dano += h.n);
-          }
-          if (l2.origem === "arma" && h.target === l2.alvo) l2.maxGolpe = Math.max(l2.maxGolpe, h.n);
-        }
-        break;
-      case "death":
-        l2.origem = null;
-        if (e2.board.some((c) => ev.uids.includes(c.uid) && c.id === "barril")) l2.barril = true;
-        if (!l2.meuTurno) break;
-        l2.maxDele = Math.max(l2.maxDele, l2.dele += e2.board.filter((c) => ev.uids.includes(c.uid)).length);
-        {
-          const n = p2.board.filter((c) => ev.uids.includes(c.uid)).length;
-          if (n) l2.agiu = true;
-          l2.maxMinhas = Math.max(l2.maxMinhas, l2.minhas += n);
-        }
-        break;
-      case "found":
-      case "alarm":
-        l2.barril = true;
-        break;
-      case "copy":
-      case "cast":
-      case "arrow":
-      case "venom":
-      case "paw":
-        l2.origem = null;
-        break;
-    }
-  }
-  var vale = (id, kw) => CARDS[id].kw?.includes(kw);
-  function estatistica(l2, ev, ficha2) {
-    const { player: p2, enemy: e2 } = ev.snap.sides, cls2 = ev.snap.cls, meu = ev.side === "player", dele = (u) => e2.board.some((c) => c.uid === u);
-    const soma3 = (k, n = 1) => {
-      if (ficha2 && n > 0) ficha2.soma[k] = (ficha2.soma[k] || 0) + n;
-    }, rec3 = (k, n) => {
-      if (ficha2 && n > (ficha2.rec[k] || 0)) ficha2.rec[k] = n;
-    };
-    const folha2 = (id, k, n = 1) => {
-      if (id) (l2.folha[id] ??= { d: 0, m: 0, j: 0 })[k] += n;
-    };
-    let total = 0;
-    for (const id in p2.ativou) {
-      const n = p2.ativou[id] - (l2.ativou[id] || 0);
-      total += p2.ativou[id];
-      if (n > 0) {
-        soma3("passiva." + id, n);
-        l2.ativou[id] = p2.ativou[id];
-      }
-      rec3("ativacao", p2.ativou[id]);
-    }
-    rec3("ativacoes." + cls2, total);
-    switch (ev.t) {
-      case "turn":
-        if (l2.meuTurno && !meu && p2.board.length === 3) soma3("cheia." + cls2);
-        l2.acao = l2.magias = l2.cura = l2.invocou = 0;
-        l2.fonte = null;
-        break;
-      case "play": {
-        l2.fonte = meu ? ev.id : null;
-        l2.acao = 0;
-        if (!meu) break;
-        const d = CARDS[ev.id];
-        folha2(ev.id, "j");
-        soma3("tributos", d.tribute || 0);
-        if (d.type === "criatura" || d.type === "arma") break;
-        rec3("magiasTurno", ++l2.magias);
-        if (ev.id === "script") soma3("scripts");
-        if (d.type === "equipamento") soma3(d.target[0] === "aliada" ? "equips" : "maldicoes");
-        break;
-      }
-      case "attack":
-        l2.acao = 0;
-        l2.fonte = ev.uid === "hero:player" ? p2.weapon?.id : p2.board.find((c) => c.uid === ev.uid)?.id ?? null;
-        if (ev.uid === "hero:player") rec3("arma", getWeaponAtk(ev.snap, "player"));
-        break;
-      case "power":
-        l2.acao = 0;
-        l2.fonte = null;
-        break;
-      case "cast":
-        l2.fonte = meu ? ev.id : null;
-        if (meu) soma3("casts");
-        break;
-      case "arrow":
-        if (meu && ev.kunai) soma3("arremessos");
-        break;
-      case "venom":
-      case "paw":
-        l2.fonte = null;
-        break;
-      case "summon":
-        if (p2.board.some((c) => c.uid === ev.uid)) {
-          soma3("criaturas");
-          soma3("criaturas." + cls2);
-          if (l2.meuTurno) rec3("invocou", ++l2.invocou);
-        }
-        break;
-      case "damage":
-        if (!l2.meuTurno) break;
-        for (const h of ev.hits) {
-          const chefe2 = h.target === "hero:enemy";
-          if (!chefe2 && !dele(h.target)) continue;
-          folha2(l2.fonte, "d", h.n);
-          if (chefe2) soma3("dano", h.n);
-          const golpe2 = l2.origem && h.target === l2.alvo;
-          if (golpe2 && l2.origem !== "arma") {
-            rec3("golpe", h.n);
-            rec3("golpe." + cls2, h.n);
-            if (chefe2 && (vale(l2.origem, "Investida") || vale(l2.origem, "Ímpeto"))) soma3("ligeiro", h.n);
-          }
-          if (!golpe2) rec3("efeitos", l2.efeitos += h.n);
-        }
-        break;
-      case "death": {
-        const meus = p2.board.filter((c) => ev.uids.includes(c.uid)), seus = e2.board.filter((c) => ev.uids.includes(c.uid)).length;
-        for (const c of meus) folha2(c.id, "m");
-        soma3("aoMorrer", meus.filter((c) => !c.mute && (CARDS[c.id].onDeath || c.equips.some((q) => CARDS[q.id].onDeath))).length);
-        soma3("derrotou", seus);
-        l2.fonte = null;
-        if (l2.meuTurno) rec3("acao", l2.acao += seus);
-        break;
-      }
-      case "heal":
-        if (ev.target === "hero:player") rec3("cura", l2.cura += ev.n);
-        break;
-      case "capture":
-        if (meu) soma3("capturas");
-        break;
-      case "poison":
-        if (ev.target === "hero:enemy") soma3("veneno", ev.n);
-        else if (dele(ev.target)) {
-          soma3("veneno", ev.n);
-          rec3("venenoUm", e2.board.find((c) => c.uid === ev.target).poison);
-        }
-        break;
-      case "weapon":
-        if (meu && ev.melhorou) soma3("melhorias");
-        if (meu && ev.equipou === "kunai") soma3("kunais");
-        break;
-      case "smoke":
-        if (meu && ev.anulou) {
-          soma3("fumaca");
-          rec3("protecao", ++l2.protecao);
-        }
-        break;
-      case "immune":
-        if (meu) rec3("protecao", ++l2.protecao);
-        break;
-      case "block":
-        if (ev.target === "hero:player" || p2.board.some((c) => c.uid === ev.target)) rec3("protecao", ++l2.protecao);
-        break;
-    }
-  }
-  var progresso = (ficha2, cond) => Math.min(cond.meta, ficha2[cond.de]?.[cond.chave] || 0);
-  var ALVOS = { ...Object.fromEntries(DESCOBERTAS.map((id) => [id, CARDS[id].cond])), ...Object.fromEntries(Object.values(CLASSES).flatMap((C) => Object.entries(C.poderes).map(([id, pw]) => ["poder:" + id, pw.cond]))) };
-  function achou(ficha2) {
-    const novos = Object.keys(ALVOS).filter((k) => !ficha2.achados[k] && progresso(ficha2, ALVOS[k]) >= ALVOS[k].meta);
-    for (const k of novos) ficha2.achados[k] = Date.now();
-    return novos;
-  }
-  function registra(ficha2, run2) {
-    ficha2.soma.lutas = (ficha2.soma.lutas || 0) + 1;
-    const tipos = {};
-    for (const id of run2.deck) {
-      const a = CARDS[id].arch;
-      if (a && a !== "neutra" && !CARDS[id].inicial) tipos[a] = (tipos[a] || 0) + 1;
-    }
-    for (const a in tipos) if (tipos[a] >= 8) ficha2.estilos[a] = true;
-    for (const s of run2.stats) if (s.won) {
-      const v2 = ficha2.venceu[s.enemyId] ??= [];
-      if (!v2.includes(run2.cls)) v2.push(run2.cls);
-    }
-    if (run2.stage === "vitoria") ficha2.runs[run2.cls] = (ficha2.runs[run2.cls] || 0) + 1;
-  }
-  function confere(ficha2, { l: l2 = contaNova(), run: run2, b: b2 = null, venceu = false, fimDaRun = false }) {
-    ficha2.rodada = Math.max(ficha2.rodada, run2.round);
-    const x = { f: ficha2, l: l2, run: run2, chefe: b2?.enemyId, vida: b2?.sides.player.hp, golpe: b2?.endReason === "vida" ? l2.golpe : null };
-    const agora = { luta: true, ficha: true, venceu, run: fimDaRun };
-    const novas = Object.keys(CONQUISTAS).filter((id) => {
-      const c = CONQUISTAS[id];
-      return !ficha2.feitas[id] && agora[c.quando] && (c.meta ? c.valor(ficha2) >= c.meta : c.ok(x));
-    });
-    for (const id of novas) ficha2.feitas[id] = Date.now();
-    return novas;
-  }
-
-  // src/engine/ficha.js
-  var HISTORICO = 30;
-  var perfilDe = (ficha2, cls2) => ficha2.perfil[cls2] ??= { runs: 0, vitorias: 0, rodada: 0, turnos: 0 };
-  var nivelLiberado = (ficha2, cls2) => Math.min(NIVEL_MAX, ficha2.nivel[cls2] ?? (ficha2.runs[cls2] ? 1 : 0));
-  function somaFolha(run2, folha2) {
-    for (const id in folha2) {
-      const f = (run2.folha ??= {})[id] ??= { d: 0, m: 0, j: 0 };
-      for (const k in f) f[k] += folha2[id][k] || 0;
-    }
-  }
-  function funcionario(run2) {
-    const id = Object.keys(run2.folha || {}).filter((k) => CARDS[k] && run2.folha[k].d > 0).sort((x, y) => run2.folha[y].d - run2.folha[x].d)[0];
-    if (!id) return null;
-    const { d, m, j } = run2.folha[id];
-    const frase3 = m >= 10 ? t("Morreu {0} vezes. Ainda sem aumento.", m) : m >= 3 ? t("Morreu {0} vezes e voltou ao serviço em todas.", m) : j >= 12 ? t("Bateu ponto {0} vezes. Hora extra: nenhuma.", j) : m ? t("Morreu {0} {0|vez|vezes}. O atestado não foi aceito.", m) : CARDS[id].type === "criatura" ? t("Nunca morreu. O RH está investigando.") : CARDS[id].type === "arma" ? t("É uma arma. Ganhou de todo mundo.") : t("É uma magia. Os colegas protestaram.");
-    return { id, d, m, j, frase: frase3 };
-  }
-  function fechaRun(ficha2, run2, agora = Date.now()) {
-    const venceu = run2.stage === "vitoria", P = perfilDe(ficha2, run2.cls), nome = CLASSES[run2.cls].name, turnos = run2.stats.reduce((n, s) => n + s.turns, 0), ult2 = run2.stats.at(-1), novas = [];
-    const primeira = !P.runs, vencidas = run2.stats.filter((s) => s.won);
-    if (run2.round > P.rodada && (run2.round > 1 || venceu)) {
-      if (!venceu) novas.push(primeira ? t("Primeira run com o {0}: chegou à rodada {1}.", nome, run2.round) : t("É a primeira vez que você chega à rodada {0} com o {1}.", run2.round, nome));
-    }
-    P.rodada = Math.max(P.rodada, run2.round);
-    P.runs++;
-    for (const s of run2.stats) {
-      const c = ficha2.chefes[s.enemyId] ??= { v: 0, d: 0 };
-      s.won ? c.v++ : c.d++;
-      if (s.won && c.v === 1) novas.push(t("Primeira vitória contra: {0}.", ENEMIES[s.enemyId].name));
-    }
-    if (venceu) {
-      P.vitorias++;
-      if (!P.turnos || turnos < P.turnos) {
-        if (P.turnos) novas.push(t("Novo recorde com o {0}: {1} turnos.", nome, turnos));
-        P.turnos = turnos;
-      }
-      if (!run2.dia && run2.nivel >= (ficha2.nivel[run2.cls] || 0) && run2.nivel < NIVEL_MAX) {
-        ficha2.nivel[run2.cls] = run2.nivel + 1;
-        novas.unshift(t("Contratos de classe {0} liberados para o {1}.", CLASSES_CONTRATO[run2.nivel + 1], nome));
-      }
-      if (!run2.dia) ficha2.rec.contrato = Math.max(ficha2.rec.contrato ?? -1, run2.nivel);
-    }
-    const func = funcionario(run2);
-    ficha2.historico.unshift({ em: agora, cls: run2.cls, baralho: run2.baralho, nivel: run2.nivel, dia: run2.dia || void 0, venceu, rodada: run2.round, chefe: venceu ? void 0 : ult2?.enemyId, turnos, vencidas: vencidas.length, func: func && { id: func.id, d: func.d, frase: func.frase } });
-    ficha2.historico.length = Math.min(ficha2.historico.length, HISTORICO);
-    if (run2.dia) {
-      ficha2.dias[run2.dia] = resumoDoDia(run2);
-      ficha2.soma.dias = Object.keys(ficha2.dias).length;
-    }
-    return novas;
-  }
-  var dataCurta = (dia) => {
-    const [, m, d] = dia.split("-");
-    return idioma === "en" ? `${m}/${d}` : `${d}/${m}`;
-  };
-  function resumoDoDia(run2) {
-    const turnos = run2.stats.reduce((n, s) => n + s.turns, 0), C = CLASSES[run2.cls], E = ENEMIES[run2.stats.at(-1)?.enemyId], venceu = run2.stage === "vitoria";
-    const fim2 = venceu ? t("cumpri as 10 rodadas") : t("rodada {0}, caí para: {1}", run2.round, E?.name);
-    return t("Guild for Hire · Serviço de {0}: {1} ({2}), {3}. {4} turnos. {5}", dataCurta(run2.dia), C.name, nomeDoBaralho(run2.cls, run2.baralho), fim2, turnos, run2.stats.map((s) => s.won ? "🟩" : "🟥").join(""));
-  }
-
-  // src/ui/conquistas.js
-  var ficha = juntaFicha(carregaFicha());
-  var ids = Object.keys(CONQUISTAS);
-  var $ = (s) => document.querySelector(s);
-  if (!ficha.migrada) {
-    for (const c in CLASSES) if (ficha.runs[c]) {
-      Object.assign(perfilDe(ficha, c), { runs: ficha.runs[c], vitorias: ficha.runs[c], rodada: 10 });
-      ficha.nivel[c] ??= 1;
-    }
-    for (const id in ficha.venceu) ficha.chefes[id] ??= { v: ficha.venceu[id].length, d: 0 };
-    ficha.migrada = true;
-    salvaFicha(ficha);
-  }
-  var l = contaNova();
-  var aba = "combate";
-  var tudo = false;
-  var tem = (id) => tudo || !!ficha.feitas[id];
-  var novaConta = (salva2) => {
-    l = Object.assign(contaNova(), salva2);
-  };
-  var contaAtual = () => l;
-  var vigia = (ev, teste2) => olha(l, ev, teste2 ? null : ficha);
-  var toqueNaSineta = () => {
-    l.toques++;
-  };
-  function contaPassiva(run2) {
-    if (run2.debug) return;
-    const k = "passivas." + run2.cls;
-    ficha.soma[k] = (ficha.soma[k] || 0) + 1;
-    confereAgora(run2);
-  }
-  function confereAgora(run2, extra = {}) {
-    if (run2.debug) return;
-    if (extra.venceu) registra(ficha, run2);
-    if (l.poder && run2.marcas) run2.marcas.poder = true;
-    const achados = achou(ficha);
-    if (!run2.dia) run2.descobertas.push(...achados.filter((k) => CARDS[k] && !run2.descobertas.includes(k)));
-    const novas = confere(ficha, { l, run: run2, ...extra, fimDaRun: !!extra.venceu && run2.stage === "vitoria" });
-    salvaFicha(ficha);
-    [...achados, ...novas].forEach(avisa);
-  }
-  function encerra(run2) {
-    if (run2.debug) return;
-    somaFolha(run2, l.folha);
-    if (!["vitoria", "derrota"].includes(run2.stage)) return;
-    run2.novidades = fechaRun(ficha, run2);
-    salvaFicha(ficha);
-    confereAgora(run2);
-  }
-  var MEDALHA = '<svg viewBox="0 0 100 100"><path class="o" fill="#d93a6a" d="M30 6h40l-8 36H38z"/><path fill="#8f2247" d="M50 6h20l-8 36H50z"/><circle class="o" cx="50" cy="62" r="30" fill="#f4be3f"/><circle cx="50" cy="62" r="20" fill="none" stroke="#b57a26" stroke-width="4"/><path fill="#fff3c0" stroke="#b57a26" stroke-width="3" stroke-linejoin="round" d="M50 46l5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1z"/></svg>';
-  function anuncio(id) {
-    if (CARDS[id]?.descoberta) {
-      const d = CARDS[id], C = CLASSES[d.descoberta];
-      return { tipo: t("Descoberta"), nome: d.name, extra: !C ? t("Já pode sair nos pacotes de qualquer classe") : t("Já pode sair em {0}, de {1}", d.special ? t("Especiais") : C.archetypes[d.arch], C.name) };
-    }
-    if (id.startsWith("poder:")) {
-      const k = id.slice(6), C = Object.values(CLASSES).find((x) => x.poderes[k]);
-      return { tipo: t("Poder heroico novo"), nome: C.poderes[k].name, extra: t("Escolha na tela de baralho de {0}", C.name) };
-    }
-    const c = CONQUISTAS[id];
-    return { tipo: t("Conquista"), nome: c.nome, extra: c.premio ? `${TIPOS[c.premio.tipo]}: ${c.premio.nome}` : t("Grau {0} de {1}", c.grau, c.de) };
-  }
-  var fila2 = [];
-  var mostrando = false;
-  function avisa(id) {
-    fila2.push(id);
-    if (!mostrando) proximo();
-  }
-  async function proximo() {
-    const id = fila2.shift();
-    if (!id) {
-      mostrando = false;
-      return;
-    }
-    mostrando = true;
-    const c = anuncio(id), e2 = document.createElement("div");
-    e2.className = "conquista";
-    e2.setAttribute("role", "status");
-    e2.innerHTML = `${MEDALHA}<div><small>${c.tipo}</small><b>${c.nome}</b><span>${c.extra}</span></div>`;
-    $("#stage").append(e2);
-    som("carimbo");
-    await new Promise((r2) => setTimeout(r2, fila2.length ? 1700 : 3400));
-    e2.classList.add("sai");
-    await new Promise((r2) => setTimeout(r2, 350));
-    e2.remove();
-    proximo();
-  }
-  var emUso = (tipo) => {
-    const id = ficha.uso[tipo];
-    return id && tem(id) && CONQUISTAS[id]?.premio?.tipo === tipo ? CONQUISTAS[id].premio : null;
-  };
-  var tituloEmUso = () => {
-    const p2 = emUso("titulo");
-    return p2 ? `<small>${p2.nome}</small>` : "";
-  };
-  var desenho = (p2, x, y, k) => `<g transform="translate(${x} ${y}) scale(${k})" fill="none" stroke="#1a1020" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${p2.d}"/></g>`;
-  var frente = (v2) => `<rect x="3" y="3" width="294" height="444" rx="22" fill="${v2.cor[1]}" stroke="#1a1020" stroke-width="6"/><rect x="24" y="24" width="252" height="402" rx="13" fill="none" stroke="${v2.cor[0]}" stroke-width="9"/>${[[62, 62], [238, 62], [62, 388], [238, 388]].map(([x, y]) => `<path d="M${x} ${y - 15}l15 15-15 15-15-15z" fill="${v2.cor[0]}"/>`).join("")}<circle cx="150" cy="225" r="88" fill="${v2.cor[0]}" stroke="#1a1020" stroke-width="6"/>${desenho({ d: v2.d }, 84, 159, 5.5)}`;
-  var costas = () => {
-    const v2 = emUso("verso");
-    return v2 ? `<svg class="dorso" viewBox="0 0 300 450" preserveAspectRatio="none" aria-hidden="true">${frente(v2)}</svg>` : "";
-  };
-  function vesteCartas() {
-    const m = emUso("moldura"), S = $("#stage");
-    S.classList.toggle("moldurada", !!m);
-    S.style.setProperty("--mol", m ? m.cor[0] : "");
-  }
-  function vestePremios(nome) {
-    const v2 = emUso("verso"), m = emUso("moldura"), s = emUso("sineta"), P = $("#eu .plaq"), D2 = $("#deck svg"), S = $("#sineta");
-    P.innerHTML = nome + tituloEmUso();
-    P.style.background = m ? m.cor[0] : "";
-    P.style.color = m ? m.cor[1] : "";
-    D2.querySelector(".verso")?.remove();
-    D2.classList.toggle("vestido", !!v2);
-    vesteCartas();
-    if (v2) D2.insertAdjacentHTML("beforeend", `<g class="verso">${[[40, 2, 7], [31, 1, -3], [24, 0, 1]].map(([x, y, g2]) => `<g transform="translate(${x} ${y}) rotate(${g2} 50 78) scale(.35)">${frente(v2)}</g>`).join("")}</g>`);
-    S.classList.toggle("vestida", !!s);
-    if (s) ["--s1", "--s2", "--s3"].forEach((k, i) => S.style.setProperty(k, s.cor[i]));
-  }
-  var somDaSineta = () => emUso("sineta")?.som ?? ["sineta"];
-  var amostra = (p2) => ({
-    titulo: () => '<i class="am tit">“ ”</i>',
-    verso: () => `<i class="am"><svg viewBox="0 0 60 76"><rect class="o" style="stroke-width:4" x="4" y="4" width="52" height="68" rx="8" fill="${p2.cor[1]}"/><rect x="10" y="10" width="40" height="56" rx="4" fill="none" stroke="${p2.cor[0]}" stroke-width="4"/>${desenho(p2, 16, 24, 1.15)}</svg></i>`,
-    moldura: () => `<i class="am mol" style="background:${p2.cor[0]};color:${p2.cor[1]}">Aa</i>`,
-    sineta: () => `<i class="am"><svg viewBox="0 0 80 76"><path class="o" style="stroke-width:4" fill="#7a4636" d="M8 60h64l3 11H5z"/><path class="o" style="stroke-width:4" fill="${p2.cor[0]}" d="M12 58c0-26 10-40 28-40s28 14 28 40z"/><path fill="${p2.cor[1]}" d="M66 56H36c18-4 24-14 22-28 6 7 8 17 8 28z"/><path class="o" style="stroke-width:4" fill="${p2.cor[2]}" d="M34 17c-1-9 13-9 12 0z"/></svg></i>`
-  })[p2.tipo]();
-  var COR = { combate: "#e8503a", numeros: "#3fb6c9", carreira: "#c98a2c", progresso: "#4fb286", colecao: "#5b7fe0", dificil: "#4b3a78", secreta: "#1a1020", classe: "#e0a63a" };
-  var ultimo = (id) => {
-    const c = CONQUISTAS[id];
-    return c.grupo ? c.grupo + c.de : id;
-  };
-  var cartoes = (k) => {
-    const l2 = ids.filter((id) => CONQUISTAS[id].cat === k);
-    return l2.filter((id) => {
-      const c = CONQUISTAS[id];
-      return !c.grupo || (feito(id) ? c.grau === c.de : c.grau === 1 || feito(c.grupo + (c.grau - 1)));
-    });
-  };
-  var feito = (id) => !!ficha.feitas[id];
-  var num = (n) => n.toLocaleString(local);
-  function item(id) {
-    const c = CONQUISTAS[id], dono2 = ultimo(id), feita = c.grupo ? feito(id) : tem(id), pode = tem(dono2), oculta = c.secreta && !feita, p2 = CONQUISTAS[dono2].premio, usa = ficha.uso[p2.tipo] === dono2, n = c.meta && Math.min(c.meta, c.valor(ficha));
-    const antes2 = c.grau > 1 && !feita ? CONQUISTAS[c.grupo + (c.grau - 1)].texto : "", pinos = c.grupo ? `<small class="pinos" aria-label="${t("{0} de {1} graus", feita ? c.de : c.grau - 1, c.de)}">${Array.from({ length: c.de }, (_, i) => `<i class="${feito(c.grupo + (i + 1)) ? "on" : ""}"></i>`).join("")}</small>` : "";
-    return `<div class="cq ${feita ? "feita" : c.grau > 1 ? "meia" : ""}" style="--cor:${COR[c.cat]}"><i class="med">${feita || c.grau > 1 ? MEDALHA : '<svg viewBox="0 0 100 100"><use href="#s-cadeado"/></svg>'}${pinos}</i><div class="qual"><b>${oculta ? "???" : c.nome}</b><span>${oculta ? t("Conquista secreta.") : c.req}</span>${feita ? `<em>${c.texto}</em>` : c.meta ? `${antes2 ? `<em>${antes2}</em>` : ""}<u role="img" aria-label="${t("{0} de {1}", num(n), num(c.meta))}"><i style="width:${100 * n / c.meta}%"></i><small>${t("{0} de {1}", num(n), num(c.meta))}</small></u>` : ""}</div>
-<div class="premio">${oculta ? '<i class="am tit">?</i>' : amostra(p2)}<span>${oculta ? t("Prêmio secreto") : `${TIPOS[p2.tipo]}<br><b>${p2.nome}</b>`}</span>${pode ? `<button class="btn men ${usa ? "" : "sec"}" data-a="cqusa" data-v="${dono2}" aria-pressed="${usa}">${usa ? t("Em uso") : t("Usar")}</button>` : ""}</div></div>`;
-  }
-  function telaConquistas(teste2, partes = "") {
-    const feitas = (l2) => l2.filter(feito).length, da4 = (k) => ids.filter((id) => CONQUISTAS[id].cat === k), bt = (a, v2, x, on) => `<button class="btn men ${on ? "" : "sec"}" data-a="${a}" data-v="${v2}" aria-pressed="${on}">${x}</button>`;
-    return [t("Guilda"), "", `<div class="livro">${partes}<div>${Object.keys(CATEGORIAS).map((k) => bt("cqaba", k, `${CATEGORIAS[k]} ${feitas(da4(k))}/${da4(k).length}`, k === aba)).join("")}</div>${teste2 ? `<div>${bt("cqtudo", "", tudo ? "Mostrando todas (teste)" : "Mostrar todas (teste)", tudo)}</div>` : ""}</div><p class="miudo">${t("{0} de {1} conquistas", feitas(ids), ids.length)}</p><div class="cqs">${cartoes(aba).map(item).join("")}</div>`];
-  }
-  var trocaAba = (k) => {
-    aba = k;
-  };
-  var mostraTudo = () => {
-    tudo = !tudo;
-  };
-  var temPremio = tem;
-  function usaPremio(id) {
-    const k = CONQUISTAS[id].premio.tipo;
-    if (!tem(id)) return;
-    if (ficha.uso[k] === id) delete ficha.uso[k];
-    else ficha.uso[k] = id;
-    salvaFicha(ficha);
-    vesteCartas();
-  }
-
   // src/ui/ajustes.js
   var KEY5 = "guild-for-hire.ajustes";
   var AJUSTES = {
@@ -14367,7 +14756,7 @@ ${moeda(796, 922)}${moeda(768, 934)}${moeda(806, 942)}</g>`);
   };
   var num2 = (n) => (n || 0).toLocaleString(local);
   var moedas = (n) => t("{0} {0|moeda|moedas}", n);
-  var botao = (a, v2, x, on) => `<button class="btn men ${on ? "" : "sec"}" data-a="${a}" data-v="${v2}" aria-pressed="${on}">${x}</button>`;
+  var botao2 = (a, v2, x, on) => `<button class="btn men ${on ? "" : "sec"}" data-a="${a}" data-v="${v2}" aria-pressed="${on}">${x}</button>`;
   var COR2 = { F: "#8d95a8", E: "#6fa04f", D: "#2f9e76", C: "#2a8fa3", B: "#4468cc", A: "#7a4fc0", "A+": "#a83fc9", S: "#d18a14", "S+": "#e0661a", SS: "#cf2f3a", SSS: "#1a1020" };
   var carimbo = (n, x = "") => `<b class="nota n${CLASSES_CONTRATO.indexOf(n)} ${x}" style="--c:${COR2[n]}" role="img" aria-label="${t("Contrato classe {0}", n)}"><span>${n}</span></b>`;
   var moeda2 = (n, x = "") => n > 6 ? `<i class="moeda ${x}"></i><b class="num mq">×${n}</b>` : `<i class="moeda ${x}"></i>`.repeat(n);
@@ -14424,7 +14813,7 @@ ${pronto ? `<textarea readonly rows="3" aria-label="${t("Resultado para copiar")
   var trocaAbaFicha = (k) => {
     aba2 = k;
   };
-  var partesGuilda = (p2) => `<div class="abas">${[["ficha", t("Ficha")], ["conquistas", t("Conquistas")], ["balcao", t("Balcão")]].map(([k, n]) => botao("gaba", k, n, k === p2)).join("")}</div>`;
+  var partesGuilda = (p2) => `<div class="abas">${[["ficha", t("Ficha")], ["conquistas", t("Conquistas")], ["balcao", t("Balcão")]].map(([k, n]) => botao2("gaba", k, n, k === p2)).join("")}</div>`;
   var RECORDES = [["golpe", t("Maior golpe de uma criatura"), (n) => t("{0} de dano", n)], ["arma", t("Arma mais forte em um ataque"), (n) => t("{0} de ataque", n)], ["venenoUm", t("Maior Veneno em uma criatura"), num2], ["invocou", t("Criaturas em campo no mesmo turno"), num2], ["acao", t("Criaturas destruídas em uma ação"), num2], ["magiasTurno", t("Magias no mesmo turno"), num2], ["cura", t("Vida restaurada em um turno"), num2], ["protecao", t("Danos anulados em uma luta"), num2], ["ativacao", t("Mesma passiva em uma luta"), (n) => t("{0} {0|vez|vezes}", n)], ["efeitos", t("Dano por efeitos em uma luta"), num2]];
   var TOTAIS = [["lutas", t("Lutas vencidas")], ["dano", t("Dano aos chefes")], ["criaturas", t("Criaturas em campo")], ["derrotou", t("Criaturas destruídas")], ["veneno", t("Veneno aplicado")], ["capturas", t("Capturas")], ["scripts", t("Scripts Prontos jogados")], ["tributos", t("Tributos pagos")], ["melhorias", t("Melhorias de arma")], ["dias", t("Serviços do Dia")]];
   var tab = (l2) => `<dl class="nums">${l2.map(([x, n]) => `<div><dt>${x}</dt><dd>${n}</dd></div>`).join("")}</dl>`;
@@ -14455,7 +14844,7 @@ ${runs ? "" : `<p>${t("Sua ficha está em branco. Termine uma run e ela começa 
       }).join("")}</div>`;
     }).join("")}</div>`
   };
-  var telaFicha = () => [t("Guilda"), "", `<div class="livro">${partesGuilda(aba2 === "balcao" ? "balcao" : "ficha")}${aba2 === "balcao" ? "" : `<div>${Object.entries(ABAS).map(([k, n]) => botao("fichaaba", k, n, k === aba2)).join("")}</div>`}</div><div class="ficha">${CORPO2[aba2]()}</div>`];
+  var telaFicha = () => [t("Guilda"), "", `<div class="livro">${partesGuilda(aba2 === "balcao" ? "balcao" : "ficha")}${aba2 === "balcao" ? "" : `<div>${Object.entries(ABAS).map(([k, n]) => botao2("fichaaba", k, n, k === aba2)).join("")}</div>`}</div><div class="ficha">${CORPO2[aba2]()}</div>`];
 
   // src/ui/especiais.js
   var st;
@@ -15060,13 +15449,13 @@ ${runs ? "" : `<p>${t("Sua ficha está em branco. Termine uma run e ela começa 
   var vivo2 = () => !!b && !busy && b.phase === "main" && b.active === "player" && !b.winner;
   var tint = (v2) => `<svg class="tint ${v2 ? "" : "vazio"}" viewBox="0 0 70 78"><path class="o" fill="#4b3a78" d="M10 28c-9 22-3 44 25 45 28 0 34-23 25-45z"/><path class="tinta" fill="#3fb6c9" d="M12 36c-4 18 2 31 23 32 21 0 27-14 23-32-15-5-31-4-46 0z"/><path class="o" fill="#e0a63a" d="M17 28l2-19h32l2 19z"/><path d="M17 44c-1 5-1 9 1 13" stroke="#ffffffaa" stroke-width="5" stroke-linecap="round" fill="none"/></svg>`;
   var posto = /* @__PURE__ */ new WeakMap();
-  var poe = (el, h) => {
+  var poe2 = (el, h) => {
     if (posto.get(el) !== h) {
       posto.set(el, h);
       el.innerHTML = h;
     }
   };
-  var barra = (el, n, m, mais = "") => poe(el, Array.from({ length: Math.max(n, m) }, (_, i) => tint(i < n)).join("") + `<b>${n}/${m}</b>` + mais);
+  var barra = (el, n, m, mais = "") => poe2(el, Array.from({ length: Math.max(n, m) }, (_, i) => tint(i < n)).join("") + `<b>${n}/${m}</b>` + mais);
   var GOTA = '<svg viewBox="0 0 60 70"><path class="o" style="stroke-width:5" fill="#7bd15a" d="M30 5C42 24 54 32 54 46a24 21 0 0 1-48 0C6 32 18 24 30 5z"/><path fill="#c9f7a8" d="M16 42c1-6 5-9 8-13 2 3-2 8-3 14-1 3-5 2-5-1z"/></svg><div class="num"></div>';
   function criaU(c) {
     const e2 = document.createElement("div"), id = c.id, l2 = c.owner;
@@ -15105,7 +15494,7 @@ ${runs ? "" : `<p>${t("Sua ficha está em branco. Termine uma run e ela começa 
       of.onclick = () => {
         if (vivo2()) {
           cancela();
-          faz(() => retreat(b, c.uid));
+          faz2(() => retreat(b, c.uid));
         }
       };
       dicaObj(of, () => [nomePalavra("Recuar"), PALAVRAS.Recuar.texto, XS.player[o4.slot] - 170, 330]);
@@ -15114,7 +15503,7 @@ ${runs ? "" : `<p>${t("Sua ficha está em branco. Termine uma run e ela começa 
       of.onclick = () => {
         if (vivo2()) {
           cancela();
-          faz(() => offer(b, c.uid));
+          faz2(() => offer(b, c.uid));
         }
       };
       dicaObj(of, () => [nomePalavra("Oferenda"), CARDS[id].offer.completo ? t("Sacrifica esta criatura: {0}. Você compra 1 carta. Uma vez por turno.", CARDS[id].offer.text) : t("Sacrifica esta criatura: {0} para a sua arma. Você compra 1 carta. Uma vez por turno.", CARDS[id].offer.text), XS.player[o4.slot] - 170, 330]);
@@ -15216,7 +15605,7 @@ ${runs ? "" : `<p>${t("Sua ficha está em branco. Termine uma run e ela começa 
       const k = i - (n - 1) / 2, w = Math.min(88, 420 / Math.max(1, n));
       x.style.transform = `translate(${k * w}px,${-k * k * 3}px) rotate(${180 - k * 5}deg) scale(.4)`;
     });
-    poe($2("#rivaldeck"), `<div class="pilha"></div><div class="num">${e2.deck.length}</div>`);
+    poe2($2("#rivaldeck"), `<div class="pilha"></div><div class="num">${e2.deck.length}</div>`);
     $2("#eu .vida .num").textContent = Math.max(0, p2.hp);
     $2("#rival .vida .num").textContent = Math.max(0, e2.hp);
     $2("#eu .vida .num").className = "num" + (p2.hp < p2.maxHp ? " ferida" : "");
@@ -15237,7 +15626,7 @@ ${runs ? "" : `<p>${t("Sua ficha está em branco. Termine uma run e ela começa 
     $2("#deck").classList.toggle("pouco", p2.deck.length <= 2);
     const D2 = p2.discard.length;
     $2("#descarte .num").textContent = D2 || "";
-    poe($2("#folhas"), Array.from({ length: Math.min(4, D2) }, (_, i) => `<path class="o" style="stroke-width:4" fill="${["#f3f0e6", "#f4be3f", "#8fa8ee", "#8fd0b2"][i]}" d="M${14 + i * 2} ${92 - i * 13}l58-${6 + i * 3} 4 20-60 7z"/>`).join(""));
+    poe2($2("#folhas"), Array.from({ length: Math.min(4, D2) }, (_, i) => `<path class="o" style="stroke-width:4" fill="${["#f3f0e6", "#f4be3f", "#8fa8ee", "#8fd0b2"][i]}" d="M${14 + i * 2} ${92 - i * 13}l58-${6 + i * 3} 4 20-60 7z"/>`).join(""));
     const pw = poderDe(s.cls, s.poder);
     $2("#poder .anel").style.strokeDashoffset = 251.3 * (1 - (p2.power.progress < pw.req ? p2.power.progress / pw.req : p2.power.cooldown ? 1 - p2.power.cooldown / pw.cooldown : 1));
     for (const [q, l2] of [["#arma", p2], ["#rarma", e2]]) {
@@ -15255,7 +15644,7 @@ ${runs ? "" : `<p>${t("Sua ficha está em branco. Termine uma run e ela começa 
       y.textContent = CARDS[w.id].forever ? "∞" : w.dur;
       y.className = "num" + cor(w.dur, CARDS[w.id].dur);
     }
-    poe($2("#fumaca"), Array.from({ length: p2.smoke }, () => `<i>${us("fumo")}</i>`).join(""));
+    poe2($2("#fumaca"), Array.from({ length: p2.smoke }, () => `<i>${us("fumo")}</i>`).join(""));
     $2("#estado").innerHTML = [p2.copyNext && t("Próxima magia em dobro"), p2.stepped && t("Arma alcança o chefe"), p2.charge && t("Próximo turno: arma +{0}, só contra criaturas", p2.charge), p2.noFace && t("Arma só ataca criaturas neste turno"), p2.weapon?.garantia && t("Arma na garantia"), p2.immune && t("Imune a dano"), p2.heroStone && t("Seu herói virou pedra"), e2.glare && t("Sem óculos: quem atacar vira pedra"), hidden(s, "enemy") && t("A Cobra se escondeu: quebre o barril dela ou sofra 4"), e2.mines && (e2.mines > 1 ? t("Mina no chão: sua próxima criatura sofre 3 ({0} minas)", e2.mines) : t("Mina no chão: sua próxima criatura sofre 3")), p2.mines && t("Mina no chão: a próxima criatura dele sofre 3"), s.active === "player" && mostra && e2.turns > 0 && !e2.turn.hurt && e2.passives.includes("olhempramim") && t("Ele quer atenção: cause dano a ele ou sofra 3"), s.active === "player" && mostra && cardLimit(s, "player") && t("Ela vai pular seu turno: mais {0} {0|carta|cartas}", cardLimit(s, "player") - p2.cardsPlayed), s.active === "player" && mostra && e2.passives.some((i) => PASSIVES[i].mutes?.(e2, p2)) && t("Sua próxima criatura entra calada"), e2.nextOf.rato && t("Próximo rato dele: +{0} de ataque", e2.nextOf.rato), e2.shield && (e2.shield > 1 ? t("Escudo dele: anula os próximos {0} danos", e2.shield) : t("Escudo dele: anula o próximo dano")), p2.shield && t("Seu escudo anula o próximo dano"), p2.spellNull && (p2.spellNull > 1 ? t("Suas próximas {0} magias serão anuladas", p2.spellNull) : t("Sua próxima magia será anulada")), ...e2.agenda.map((x) => t("{0} dele chega em {1} {1|turno|turnos}", CARDS[x.id].name, x.turns || 1)), ...p2.agenda.map((x) => t("Sua {0} chega em {1} {1|turno|turnos}", CARDS[x.id].name, x.turns || 1)), p2.nextBuff && t("Próxima criatura +{0}/+{1}", p2.nextBuff.atk, p2.nextBuff.hp), p2.capNext?.menos && t("Próxima capturada custa {0} a menos", p2.capNext.menos), p2.capNext?.bonus && t("Próxima capturada +{0}/+{0}", p2.capNext.bonus), p2.dourada && t("A próxima arma que quebrar vira uma Kunai Dourada"), p2.fatigue && t("Quebra-Galho {0} de {1}", p2.fatigue, FATIGUE_LIMIT)].filter(Boolean).map((x) => `<span>${x}</span>`).join("");
     $2("#rbarril").hidden = !e2.barrel;
     $2("#rbarril .num").textContent = e2.barrel;
@@ -15489,7 +15878,7 @@ ${runs ? "" : `<p>${t("Sua ficha está em branco. Termine uma run e ela começa 
     const h = sel.kind === "heroAttack", v2 = h ? heroAttackTargets(b, "player") : attackTargets(b, find(b, sel.uid));
     if (v2.length === 1 && v2[0] === "hero:enemy") {
       const u = sel.uid;
-      faz(() => h ? heroAttack(b, v2[0]) : attack(b, u, v2[0]));
+      faz2(() => h ? heroAttack(b, v2[0]) : attack(b, u, v2[0]));
       return true;
     }
     return false;
@@ -15527,7 +15916,7 @@ ${runs ? "" : `<p>${t("Sua ficha está em branco. Termine uma run e ela começa 
     }
     const j = { tributes: sel.tributes, targets: sel.targets, slot: sel.slot }, u = sel.uid;
     vagaJogada = sel.slot;
-    faz(() => playCard(b, "player", u, j));
+    faz2(() => playCard(b, "player", u, j));
   }
   function solta3(o4) {
     if (!sel || !vivo2()) return;
@@ -15540,7 +15929,7 @@ ${runs ? "" : `<p>${t("Sua ficha está em branco. Termine uma run e ela começa 
         return;
       }
       const u = sel.uid, h = s.kind === "heroAttack";
-      return faz(() => h ? heroAttack(b, k) : attack(b, u, k));
+      return faz2(() => h ? heroAttack(b, k) : attack(b, u, k));
     }
     if (s.kind === "confirm") return o4.fora ? volta() : avanca();
     if (s.kind === "slot") {
@@ -15648,14 +16037,14 @@ ${runs ? "" : `<p>${t("Sua ficha está em branco. Termine uma run e ela começa 
     const w = whyNotPower(b);
     cancela();
     if (w) return dica(w);
-    faz(() => usePower(b));
+    faz2(() => usePower(b));
   };
   $2("#sineta").onclick = () => {
     if (!vivo2()) return;
     som(...somDaSineta());
     cancela();
     an2($2("#sineta .campa"), [0, 10, -10, 6, -4, 0].map((r2) => ({ transform: `rotate(${r2}deg)` })), { duration: 520 });
-    faz(() => endTurn(b));
+    faz2(() => endTurn(b));
   };
   function guarda3() {
     for (const ev of b.events) if (!ev.visto) {
@@ -15710,18 +16099,18 @@ ${runs ? "" : `<p>${t("Sua ficha está em branco. Termine uma run e ela começa 
     abreDiario(false);
     $2("#abrehist").focus({ preventScroll: true });
   };
-  async function faz(fn) {
+  async function faz2(fn) {
     const g2 = ger;
     sel = null;
     hov = null;
     fio5();
     busy = true;
     dica("");
-    let erro = "";
+    let erro2 = "";
     try {
       fn();
     } catch (e2) {
-      erro = e2.message;
+      erro2 = e2.message;
     }
     guarda3();
     await toca(g2);
@@ -15736,7 +16125,7 @@ ${runs ? "" : `<p>${t("Sua ficha está em branco. Termine uma run e ela começa 
     busy = false;
     vagaJogada = null;
     desenha(foto());
-    dica(erro);
+    dica(erro2);
     if (b.winner) fim();
     else if (b.escolha) entrevista();
   }
@@ -16812,7 +17201,7 @@ ${runs ? "" : `<p>${t("Sua ficha está em branco. Termine uma run e ela começa 
       T5.className = "";
       T5.onclick = null;
       for (const c of M2.values()) c.novo = false;
-      setTimeout(() => g2 === ger && faz(() => {
+      setTimeout(() => g2 === ger && faz2(() => {
       }), 500);
       return;
     }
@@ -16832,7 +17221,7 @@ ${runs ? "" : `<p>${t("Sua ficha está em branco. Termine uma run e ela começa 
       if (!e2.target.closest(".btn")) return;
       T5.className = "";
       T5.onclick = null;
-      if (g2 === ger) faz(() => mulligan(b, [...troca3]));
+      if (g2 === ger) faz2(() => mulligan(b, [...troca3]));
     };
   }
   var liberou = false;
@@ -16851,7 +17240,10 @@ ${runs ? "" : `<p>${t("Sua ficha está em branco. Termine uma run e ela começa 
     confereAgora(run, { b, venceu: won });
     encerra(run);
     salva();
-    if (!run.debug) apagaLuta(run);
+    if (!run.debug) {
+      apagaLuta(run);
+      sincroniza();
+    }
     setTimeout(() => g2 === ger && vai2(won ? run.stage === "vitoria" ? "final" : "vitoria" : "derrota"), calma ? 50 : 700);
   }
   var salva = () => {
@@ -16900,7 +17292,7 @@ ${runs ? "" : `<p>${t("Sua ficha está em branco. Termine uma run e ela começa 
     menu: () => {
       const s = salvaRun();
       return `${fundo("guilda")}<img class="menu-fundo" src="${tela_menu_default}" alt="">${MENU_TRAS}<img class="heroi" src="${spr_entregadora_default}" alt="" style="animation-delay:-.7s;left:745px;top:170px;width:290px"><img class="menu-balcao" src="${menu_atendente_default}" alt="">${MENU_FRENTE}<div class="chao" style="left:1190px;top:905px;width:330px;height:66px"></div><img class="heroi" src="${HER.cacador}" alt="" style="left:1070px;top:130px;height:840px"><div class="chao" style="left:1540px;top:930px;width:300px;height:58px"></div><img class="heroi" src="${spr_estagiario_default}" alt="" style="animation-delay:-1.4s;left:1500px;top:575px;width:360px">
-<div class="logo">Guild<br><span>for</span> Hire</div>${botoesMenu(s)}${TESTE ? '<button class="btn sec men" data-a="debug" style="left:1500px;top:24px">Testar luta (D)</button><button class="btn sec men" data-a="testaLoja" style="left:1500px;top:104px">Testar loja (L)</button><button class="btn men" data-a="testaCartas" style="left:1500px;top:184px">Testar cartas novas (C)</button>' : ""}`;
+<div class="logo">Guild<br><span>for</span> Hire</div>${botoesMenu(s)}${TESTE ? '<button class="btn sec men" data-a="debug" style="left:1500px;top:24px">Testar luta (D)</button><button class="btn sec men" data-a="testaLoja" style="left:1500px;top:104px">Testar loja (L)</button><button class="btn men" data-a="testaCartas" style="left:1500px;top:184px">Testar cartas novas (C)</button>' : ""}${botaoConta(TESTE)}`;
     },
     heroi: () => {
       const h = CLASSES[cls], P = PASSIVES[h.passive];
@@ -16998,7 +17390,10 @@ ${liberou3 ? `<div class="liberou fim"><b>${t("Baralho liberado: {0}", CLASSES[r
     const P = (q, k, o4) => T_.querySelectorAll(q).forEach((e2, i) => e2.animate(k, { fill: "backwards", duration: seco() ? 1 : 520, delay: seco() ? 0 : i * 130 + (o4 || 150), easing: "cubic-bezier(.34,1.4,.64,1)" }));
     if (n === "missao" || n === "quadro") confereAgora(run);
     if (n === "missao") adianta();
-    if (n === "menu") confereVersao();
+    if (n === "menu") {
+      confereVersao();
+      sincroniza();
+    }
     const S = { vitoria: "vitoria", final: "vitoria", derrota: "lampada", pacotes: "maquina", passiva: "maquina", especial: "maquina", loja: "sineta", quadro: "papel" }[n];
     if (S) setTimeout(som, 350, S);
     if (n === "pacotes") P(".pac", [{ transform: "translateY(-900px) rotate(5deg)" }, { transform: "none" }], 250);
@@ -17030,6 +17425,18 @@ ${liberou3 ? `<div class="liberou fim"><b>${t("Baralho liberado: {0}", CLASSES[r
     T_.innerHTML = `<div class="pal">${TELA[n]()}</div>`;
   };
   var indo = false;
+  var janela3 = () => $2("#cartas").classList.contains("on");
+  var naConta = () => janela3() && !!$2("#cartas .janela-conta");
+  var mostraConta = () => {
+    const f = document.activeElement, q = f?.name ? `[name="${f.name}"]` : f?.dataset.a ? `[data-a="${f.dataset.a}"]` : "", tem2 = [...document.querySelectorAll("#cartas input")].map((i) => [i.name, i.value]);
+    abre2(...telaConta());
+    for (const [n, v2] of tem2) {
+      const i = $2(`#cartas [name="${n}"]`);
+      if (i) i.value = v2;
+    }
+    if (q) $2("#cartas " + q)?.focus({ preventScroll: true });
+  };
+  var noBalcao = () => !indo && !T_.hidden && !!T_.querySelector(".logo");
   async function vai2(n) {
     if (indo) return;
     indo = true;
@@ -17056,7 +17463,7 @@ ${liberou3 ? `<div class="liberou fim"><b>${t("Baralho liberado: {0}", CLASSES[r
     c.innerHTML = `<div class="cx"><h2>${tit}</h2><p>${sub}</p>${corpo5}<button class="btn sec" data-a="fecha">${bt}</button></div>`;
     c.className = "on";
     c.scrollTop = 0;
-    c.querySelector(".btn:last-child").focus({ preventScroll: true });
+    c.querySelector(".cx>.btn:last-child").focus({ preventScroll: true });
   }
   function grade(deck, rem, acao = "tira") {
     const q = {};
@@ -17093,8 +17500,8 @@ ${liberou3 ? `<div class="liberou fim"><b>${t("Baralho liberado: {0}", CLASSES[r
     debugShop(run, teste.ops, teste.cheio ? 7 : void 0);
     falaLoja = "";
   };
-  var botao2 = (a, v2, x, on) => `<button class="btn men ${on ? "" : "sec"}" data-a="${a}" data-v="${v2}" aria-pressed="${on}">${x}</button>`;
-  preparaNotas({ mini, quadro: quadro2, dono, invocadas, botao: botao2 });
+  var botao3 = (a, v2, x, on) => `<button class="btn men ${on ? "" : "sec"}" data-a="${a}" data-v="${v2}" aria-pressed="${on}">${x}</button>`;
+  preparaNotas({ mini, quadro: quadro2, dono, invocadas, botao: botao3 });
   var ACT = {
     jogar() {
       noJogar = true;
@@ -17278,11 +17685,11 @@ ${liberou3 ? `<div class="liberou fim"><b>${t("Baralho liberado: {0}", CLASSES[r
     mudo: () => trocaSom(),
     contratado(u) {
       fechaCartas();
-      faz(() => choose(b, +u));
+      faz2(() => choose(b, +u));
     },
     ninguem() {
       fechaCartas();
-      faz(() => choose(b));
+      faz2(() => choose(b));
     },
     prod(id) {
       const m = run.offer.show[id], tres = (a) => `<div class="grade">${m.map((c, i) => mini(c, 0.8, `data-a="${a}" data-v="${i}"`)).join("")}</div>`;
@@ -17310,7 +17717,7 @@ ${liberou3 ? `<div class="liberou fim"><b>${t("Baralho liberado: {0}", CLASSES[r
       usaLoja("passiva", { sai, entra: +i });
     },
     testaLoja() {
-      abre2("Testar loja", "O baralho e as passivas são sorteados como numa run até essa rodada. Não mexe na run salva.", `<div class="debug"><div>${Object.keys(CLASSES).map((k) => botao2("lcls", k, CLASSES[k].name, k === teste.cls)).join("")}</div><div>${Object.keys(SHOP_COINS).filter((r2) => r2 <= LAST_ROUND).map((r2) => botao2("lrod", r2, `Depois da rodada ${r2}`, +r2 === teste.loja)).join("")}${botao2("lnov", "", t("Baralho: {0}", doBaralho(teste.bar, teste.cls).name), teste.bar !== "base")}${botao2("lmoe", "", teste.cheio ? "Moedas: 7" : `Moedas: ${SHOP_COINS[teste.loja]} (normal)`, teste.cheio)}</div><p>${teste.ops.length ? `Vão aparecer ${teste.ops.length} de 3. As outras vagas ficam vazias.` : "Escolha até 3 opções, ou nenhuma para sortear como no jogo."}</p><div>${Object.keys(SHOP).map((k) => botao2("lop", k, `${SHOP[k].name} (${SHOP[k].cost})`, teste.ops.includes(k))).join("")}</div><div><button class="btn gr" data-a="dloja">Abrir loja</button></div></div>`);
+      abre2("Testar loja", "O baralho e as passivas são sorteados como numa run até essa rodada. Não mexe na run salva.", `<div class="debug"><div>${Object.keys(CLASSES).map((k) => botao3("lcls", k, CLASSES[k].name, k === teste.cls)).join("")}</div><div>${Object.keys(SHOP_COINS).filter((r2) => r2 <= LAST_ROUND).map((r2) => botao3("lrod", r2, `Depois da rodada ${r2}`, +r2 === teste.loja)).join("")}${botao3("lnov", "", t("Baralho: {0}", doBaralho(teste.bar, teste.cls).name), teste.bar !== "base")}${botao3("lmoe", "", teste.cheio ? "Moedas: 7" : `Moedas: ${SHOP_COINS[teste.loja]} (normal)`, teste.cheio)}</div><p>${teste.ops.length ? `Vão aparecer ${teste.ops.length} de 3. As outras vagas ficam vazias.` : "Escolha até 3 opções, ou nenhuma para sortear como no jogo."}</p><div>${Object.keys(SHOP).map((k) => botao3("lop", k, `${SHOP[k].name} (${SHOP[k].cost})`, teste.ops.includes(k))).join("")}</div><div><button class="btn gr" data-a="dloja">Abrir loja</button></div></div>`);
     },
     lcls(v2) {
       teste.cls = v2;
@@ -17377,7 +17784,7 @@ ${liberou3 ? `<div class="liberou fim"><b>${t("Baralho liberado: {0}", CLASSES[r
       if (T_.hidden && b?.escolha && !busy) entrevista();
     },
     debug() {
-      const o4 = botao2;
+      const o4 = botao3;
       abre2("Testar luta", "O baralho é sorteado como numa run até essa rodada. Não mexe na run salva.", `<div class="debug"><div>${Object.keys(CLASSES).map((k) => o4("dcls", k, CLASSES[k].name, k === teste.cls)).join("")}</div><div>${Object.keys(ENEMIES).reverse().map((k) => o4("dini", k, `${ENEMIES[k].round}. ${ENEMIES[k].name}`, k === teste.ini)).join("")}</div><div>${o4("dnov", "", t("Baralho: {0}", doBaralho(teste.bar, teste.cls).name), teste.bar !== "base")}${o4("dmeia", "", `Chefe com metade da vida: ${teste.half ? "sim" : "não"}`, teste.half)}${o4("dlib", "", `Baralhos novos: ${todos3() ? "liberados" : "trancados"}`, todos3())}</div><div><button class="btn gr" data-a="dvai">Lutar</button> <button class="btn sec" data-a="testaLoja">Testar loja</button></div></div>`);
     },
     dnov() {
@@ -17414,7 +17821,7 @@ ${liberou3 ? `<div class="liberou fim"><b>${t("Baralho liberado: {0}", CLASSES[r
       repinta("baralhos");
     },
     testaCartas() {
-      abre2("Testar cartas novas", "Escolha até 6: elas já começam na sua mão, com 7 de mana. O resto do baralho é o terceiro da classe. Não mexe na run salva.", `<div class="debug"><div>${Object.keys(CLASSES).map((k) => botao2("ccls", k, CLASSES[k].name, k === teste.cls)).join("")}</div><div class="provas">${testadas(teste.cls).map((k) => mini(k, 0.42, `data-a="cpeg" data-v="${k}" aria-pressed="${teste.mao.includes(k)}"`)).join("")}</div><div>${["slime", "goblins", "troll", "silverpawn", "medusa", "rodolf"].map((k) => botao2("cini", k, ENEMIES[k].name, k === teste.ini)).join("")}</div><div><button class="btn gr" data-a="cvai">Lutar</button></div></div>`);
+      abre2("Testar cartas novas", "Escolha até 6: elas já começam na sua mão, com 7 de mana. O resto do baralho é o terceiro da classe. Não mexe na run salva.", `<div class="debug"><div>${Object.keys(CLASSES).map((k) => botao3("ccls", k, CLASSES[k].name, k === teste.cls)).join("")}</div><div class="provas">${testadas(teste.cls).map((k) => mini(k, 0.42, `data-a="cpeg" data-v="${k}" aria-pressed="${teste.mao.includes(k)}"`)).join("")}</div><div>${["slime", "goblins", "troll", "silverpawn", "medusa", "rodolf"].map((k) => botao3("cini", k, ENEMIES[k].name, k === teste.ini)).join("")}</div><div><button class="btn gr" data-a="cvai">Lutar</button></div></div>`);
     },
     ccls(v2) {
       teste.cls = v2;
@@ -17448,12 +17855,12 @@ ${liberou3 ? `<div class="liberou fim"><b>${t("Baralho liberado: {0}", CLASSES[r
       vai2("luta");
     },
     livro() {
-      const partes = `<div class="abas">${Object.entries(PARTES).map(([k, n]) => botao2("lparte", k, n, k === livro.parte)).join("")}</div>`, P = livro.parte;
-      if (P !== "cartas") return abre2(t("Compêndio"), "", `<div class="livro">${partes}${P === "passivas" ? `<div>${GRUPOS_PASSIVA.map(([k, n]) => botao2("lpas", k, n, k === livro.pas)).join("")}</div>` : ""}</div><div class="ficha">${{ classes: () => listaClasses((k) => HER[k]), passivas: () => listaPassivas(livro.pas, quadro2), palavras: glossario, chefes: listaChefes, jogar: () => COMO }[P]()}</div>`);
-      const bt = botao2, abas = [...Object.keys(CLASSES).map((k) => [k, CLASSES[k].name]), ["neutras", t("Neutras")], ...TESTE ? [["inimigas", "Inimigas (teste)"]] : []];
-      const G = gruposDe(livro.aba), [, lista] = G[livro.sub], mau = livro.aba === "inimigas", id = mau && lista[livro.ini], E = mau && ENEMIES[id], cartas = mau ? semFicha([...Object.keys(E.deck), ...invocadas(id)]) : lista, s = cartas.length > 12 ? 0.46 : cartas.length > 8 ? 0.56 : 0.6;
+      const partes = `<div class="abas">${Object.entries(PARTES).map(([k, n]) => botao3("lparte", k, n, k === livro.parte)).join("")}</div>`, P = livro.parte;
+      if (P !== "cartas") return abre2(t("Compêndio"), "", `<div class="livro">${partes}${P === "passivas" ? `<div>${GRUPOS_PASSIVA.map(([k, n]) => botao3("lpas", k, n, k === livro.pas)).join("")}</div>` : ""}</div><div class="ficha">${{ classes: () => listaClasses((k) => HER[k]), passivas: () => listaPassivas(livro.pas, quadro2), palavras: glossario, chefes: listaChefes, jogar: () => COMO }[P]()}</div>`);
+      const bt = botao3, abas = [...Object.keys(CLASSES).map((k) => [k, CLASSES[k].name]), ["neutras", t("Neutras")], ...TESTE ? [["inimigas", "Inimigas (teste)"]] : []];
+      const G = gruposDe(livro.aba), [, lista2] = G[livro.sub], mau = livro.aba === "inimigas", id = mau && lista2[livro.ini], E = mau && ENEMIES[id], cartas = mau ? semFicha([...Object.keys(E.deck), ...invocadas(id)]) : lista2, s = cartas.length > 12 ? 0.46 : cartas.length > 8 ? 0.56 : 0.6;
       const sub = mau ? t("{0} de vida, {1} cartas. {2}", E.hp, Object.values(E.deck).reduce((a, n) => a + n, 0), (E.passives || (E.passive ? [E.passive] : [])).filter((p2) => !PASSIVES[p2].secret).map((p2) => `<b>${PASSIVES[p2].name}:</b> ${PASSIVES[p2].text}`).join(" ")) : cartas.some(descobertaPresa) ? t("Cumpra a condição da carta trancada, e ela passa a poder sair nas suas próximas recompensas.") : t("Toque em uma carta para ver de perto.");
-      abre2(t("Compêndio"), "", `<div class="livro">${partes}<div>${abas.map(([k, n]) => bt("laba", k, n, k === livro.aba)).join("")}</div>${G.length > 1 ? `<div>${G.map(([n], i) => bt("lsub", i, n, i === livro.sub)).join("")}</div>` : ""}${mau ? `<div>${lista.map((k, i) => bt("lini", i, ENEMIES[k].name, i === livro.ini)).join("")}</div>` : ""}</div><p class="${mau ? "miudo" : ""}">${sub}</p><div class="grade livreto">${cartas.map((c) => CARDS[c].descoberta ? celaDescoberta(c, mini(c, s)) : mini(c, s, "", mau ? E.deck[c] : 0)).join("")}</div>`);
+      abre2(t("Compêndio"), "", `<div class="livro">${partes}<div>${abas.map(([k, n]) => bt("laba", k, n, k === livro.aba)).join("")}</div>${G.length > 1 ? `<div>${G.map(([n], i) => bt("lsub", i, n, i === livro.sub)).join("")}</div>` : ""}${mau ? `<div>${lista2.map((k, i) => bt("lini", i, ENEMIES[k].name, i === livro.ini)).join("")}</div>` : ""}</div><p class="${mau ? "miudo" : ""}">${sub}</p><div class="grade livreto">${cartas.map((c) => CARDS[c].descoberta ? celaDescoberta(c, mini(c, s)) : mini(c, s, "", mau ? E.deck[c] : 0)).join("")}</div>`);
     },
     notas() {
       abre2(...telaNotas());
@@ -17615,6 +18022,7 @@ ${liberou3 ? `<div class="liberou fim"><b>${t("Baralho liberado: {0}", CLASSES[r
       else if (!H_.hidden) abreDiario(false);
       else if (!$2("#sair").hidden && !indo) $2("#sair").click();
     }
+    if (e2.target.closest?.(".janela-conta")) return;
     if (e2.key.toLowerCase() === "e" && !e2.ctrlKey && !e2.metaKey && !e2.repeat && T_.hidden) $2("#sineta").click();
     if (/^[1-7]$/.test(e2.key) && !e2.ctrlKey && !e2.metaKey && !e2.altKey && !e2.repeat) escolhe(+e2.key - 1);
     if (e2.key.toLowerCase() === "m" && !e2.ctrlKey && !e2.metaKey && !e2.repeat && temSom) trocaSom();
@@ -17683,6 +18091,23 @@ ${liberou3 ? `<div class="liberou fim"><b>${t("Baralho liberado: {0}", CLASSES[r
   }, true);
   addEventListener("visibilitychange", () => {
     if (!document.hidden) confereVersao();
+  });
+  Object.assign(ACT, ACOES, { conta() {
+    preparaConta();
+    abre2(...telaConta());
+  } });
+  ligaNuvem({
+    noMenu: noBalcao,
+    fecha: fechaCartas,
+    mudou() {
+      if (naConta()) mostraConta();
+    },
+    trocou() {
+      if (noBalcao()) repinta("menu");
+    },
+    pergunta() {
+      if (!janela3() || naConta()) abre2(...telaPergunta());
+    }
   });
   addEventListener("resize", ajusta2);
   ajusta2();

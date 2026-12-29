@@ -419,8 +419,18 @@ Pedido de K: botão no menu com as notas da atualização. A primeira traz tudo 
 - **De fora, de propósito:** trocas só de redação e a passiva secreta do Rodolf (com as Presas do Javali), para não estragar a surpresa.
 - **Junção:** o ramo `prd-fases-0-1` (Fases 0 a 6) foi juntado aqui com a "Versão sempre atual".
 
+## Login (29/12)
+
+Pedido de K: login simples, com e-mail e senha, para levar o progresso a outro aparelho, de graça. Pronto e **desligado**: falta K criar o projeto do Firebase e mandar a configuração. Passo a passo, funcionamento e código em `docs/login.md`.
+
+- **Tela:** botão redondo de conta, só no menu, ao lado de Ajustes. Os botões do menu não mudaram.
+- **Testado** no emulador do Firebase com dois aparelhos: junção, queda de internet, conflito de run, troca de conta, apagar conta e acesso à conta alheia. **Não testado** em um projeto real.
+- **Escolhas nossas, a confirmar:** textos e desenho do botão, e o botão Apagar a conta.
+- **Junção com as Fases 0 a 6 (29/12):** textos em inglês e espanhol, histórico da luta também na conta e o botão encostado em Ajustes. Conferido no navegador com um servidor de mentira, e não com o Firebase. Ao ligar o login, pôr a novidade nas patch notes do dia.
+
 ## Depois
 
+- Ligar o login: receber de K o `firebaseConfig` e pôr em `src/ui/lib/nuvem-config.js`.
 - **Ajustes pontuais:** feitos.
 - **PRD:** Fase 2 concluída. Fase 3 (idiomas) feita, falta K conferir. Fase 4 feita, menos falas e sons, que K deixou para depois. Da Fase 5, K pediu só a dificuldade da Ascensão, já feita.
 - **Planilha de cartas de 28/12:** feita (seção acima). Próximo na ordem de K: Fase 6 e só então o simulador.

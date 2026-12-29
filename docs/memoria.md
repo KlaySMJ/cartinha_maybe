@@ -54,6 +54,7 @@ São 10 rodadas planejadas e todas jogáveis (a 8 e a 9 com dois inimigos cada; 
 - Loja com 3 opções sorteadas entre 7 (`src/engine/run/shop.js`) depois das rodadas 3, 5 e 9. A guilda paga 2, 3 e 4 moedas, e o que sobra fica na bolsa (`run.moedas`).
 - Depois das rodadas 3, 6 e 9: carta especial.
 - Sistemas da guilda, de 27/12: Quadro de Missões, notas de F a SSS, Características da Guilda, Freela, poderes heroicos alternativos, Ficha da Guilda, Balcão, Serviço do Dia e Funcionário do Mês. Regras nas seções 1.11 e 8 de `docs/regras.md`; código na seção "Código", abaixo.
+- Login opcional com e-mail e senha, pronto e desligado até existir o projeto do Firebase: `docs/login.md`.
 - 92 conquistas, contando os patamares, com prêmios só visuais.
 - Compêndio no menu, com as descobertas dentro do tipo delas e o progresso de cada uma.
 - **Ferramentas de teste desligadas** (`DEBUG = false`, em `src/data/config.js`). Para usar sem mudar o código, abra `index.html#teste`: voltam os botões Testar luta, loja e cartas, e as cartas inimigas no Compêndio.
