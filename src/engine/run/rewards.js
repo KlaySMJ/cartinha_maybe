@@ -32,10 +32,10 @@ export function makePacks(run, size = 3) {
   return packs;
 }
 // Depois de um boss: normais e de boss no mesmo sorteio, com pelo menos uma de boss.
-export function makeBossPassives(run) {
+export function makeBossPassives(run, n = 3) {
   const free = shuffle(run, Object.keys(PASSIVES).filter(id => [run.cls, 'geral'].includes(PASSIVES[id].cls) && !run.passives.includes(id)));
   const first = free.find(id => PASSIVES[id].boss);
-  return shuffle(run, [first, ...free.filter(id => id !== first).slice(0, 2)]);
+  return shuffle(run, [first, ...free.filter(id => id !== first).slice(0, n - 1)]);
 }
 // Carta da loja: qualquer uma dos arquétipos da classe, sem as especiais.
 export const shopCard = run => pick(run, daClasse(run));

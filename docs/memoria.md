@@ -88,13 +88,13 @@ O `aprendido.json` guarda o treino de 26/12, mais o valor das cartas novas. Um t
 
 ## Código
 
-JavaScript puro em módulos, sem framework. O esbuild junta `src` em `dist`. Imagens (`dist/arte`) e trilha (`dist/musica.js`) ficam separadas e só carregam quando preciso: o jogo depende da pasta `dist` inteira.
+JavaScript puro em módulos, sem framework. O esbuild junta `src` em `dist`. Imagens (`dist/arte`), efeitos sonoros (`dist/efeitos.js`) e trilha (`dist/musica.js`) ficam separados e só carregam quando preciso: o jogo depende da pasta `dist` inteira.
 
 | Comando | O que faz |
 |---|---|
 | `npm install` | Só na primeira vez (Node 20 ou mais novo) |
 | `npm run montar` | Gera `dist`. Obrigatório depois de editar `src` |
-| `npm test` | Confere os dados, monta e testa. Em 29/12: 255 testes, todos passam |
+| `npm test` | Confere os dados, monta e testa. Em 29/12: 257 testes, todos passam |
 | `npm run validar` | Confere os dados: ids repetidos ou inexistentes, efeitos sem registro, arquivos que faltam, cartas inacessíveis e traduções. Também roda dentro do `montar`, que para se houver problema |
 | `npm run referencia -- 40` | Retrato do balanceamento, com sementes fixas, para comparar antes e depois de uma mudança (cerca de 4 min) |
 | `npm run simular -- 100 shinobi normal arqueira` | Mede uma luta. Classe pode ser `todas`; nível, `rapido`, `normal` ou `forte` |
@@ -116,7 +116,8 @@ Para jogar, abra `index.html`. O mapa das pastas está no `README.md`.
 | Poderes alternativos | `poderes`, em `src/data/classes` | `poderDe` | `escolhaPoder`; ícones em `src/ui/poderes.js` |
 | Estatísticas e condições | `cond` da carta ou do poder | `estatistica` e `achou`, em `engine/conquistas.js` | avisos em `src/ui/conquistas.js` |
 | Ficha, Funcionário e Serviço do Dia | | `engine/ficha.js` e `engine/run/dia.js` | `telaFicha`, `doMes` e `telaDia` |
-| Ajustes | | | `src/ui/ajustes.js` e `volumes`, em `som.js` |
+| Ajustes e qualidade visual | | | `src/ui/ajustes.js` e `volumes`, em `som.js` |
+| Efeito das cartas especiais | `special`, na carta | | `src/ui/especiais.js` e `destaca`, em `main.js` |
 
 - **Descoberta nova:** carta em `descobertas.js` com `arch` (o tipo, ou `neutra`) ou dentro de `especial(...)`, e `cond`; especial nova também precisa de `AFINIDADE`, em `engine/run/descoberta.js`, desenho em `characters/descobertas.js` e, se for magia, uma linha em `USOS`, na IA.
 - **Passiva nova** que faça efeito em um momento certo: chame `g.ativa('id')` nele, para contar nas conquistas e nas cartas que reagem a passivas.

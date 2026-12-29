@@ -2,9 +2,10 @@
 import { t } from '../../idiomas/index.js';
 import { CARDS } from '../../data/cards/index.js';
 import { CLASSES } from '../../data/classes/index.js';
+import { MAO_MENOR, PLANTAO_ANTES } from '../../data/contratos.js';
 import { ENEMIES } from '../../data/enemies/index.js';
 import { PASSIVES } from '../../data/passives/index.js';
-import { ENEMY_EXTRA_MANA, LAST_ROUND, playerHp, START_HAND } from '../../data/config.js';
+import { ENEMY_EXTRA_MANA, playerHp, START_HAND } from '../../data/config.js';
 import { shuffle } from '../rng.js';
 import { ctx, summon } from './effects.js';
 import { emit } from './events.js';
@@ -30,19 +31,18 @@ function makeSide(b, id, name, baseHp, ids, passives) {
 }
 
 // Vida do chefe com as características do contrato. A tela de missão mostra este número.
-export const vidaDoChefe = (id, caracteristicas = []) => ENEMIES[id].hp + (caracteristicas.includes('vida') ? 3 : 0) + (caracteristicas.includes('final') && ENEMIES[id].round === LAST_ROUND ? 10 : 0);
+export const vidaDoChefe = (id, caracteristicas = []) => ENEMIES[id].hp + (caracteristicas.includes('vida') ? 3 : 0);
 
 export function createBattle({ deck, enemyId, passives = [], cls = 'cacador', seed = 1, bonusHp = 0, novas = false, descobertas = [], poder = null, caracteristicas = [], record = false }) {
   exige(ENEMIES, 'Inimigo', enemyId, 'criação da luta'); exige(CLASSES, 'Classe', cls, 'criação da luta');
   const b = { rng: seed | 0, nextUid: 1, entered: 0, phase: 'mulligan', active: 'player', winner: null, endReason: '', enemyId, cls, novas, descobertas, poder, escolha: null, regras: caracteristicas, record, events: [], sides: {} };
   const e = ENEMIES[enemyId], regra = k => caracteristicas.includes(k); // Características da Guilda, em data/contratos.js
   const enemyDeck = Object.entries(e.deck).flatMap(([id, n]) => Array(n).fill(id));
-  b.sides.player = makeSide(b, 'player', t('Você'), playerHp(e.round) + bonusHp - (regra('fragil') ? 2 : 0), deck, [CLASSES[cls].passive, ...passives]);
-  if (regra('mao') && [4, 8].includes(e.round)) { const p = b.sides.player; p.deck.push(p.hand.pop()); }
+  b.sides.player = makeSide(b, 'player', t('Você'), playerHp(e.round) + bonusHp - (regra('fragil') ? 3 : 0), deck, [CLASSES[cls].passive, ...passives]);
+  if (regra('final') || (regra('mao') && MAO_MENOR.includes(e.round))) { const p = b.sides.player; p.deck.push(p.hand.pop()); }
   b.sides.enemy = makeSide(b, 'enemy', e.name, vidaDoChefe(enemyId, caracteristicas), enemyDeck, e.passives || (e.passive ? [e.passive] : []));
   b.sides.enemy.maxMana = ENEMY_EXTRA_MANA;
   if (regra('carta')) b.sides.enemy.hand.push(b.sides.enemy.deck.shift());
-  if (regra('fas')) b.sides.enemy.tresFas = true;
   b.sides.player.power = { progress: 0, cooldown: 0 };
   return b;
 }
@@ -62,10 +62,10 @@ export function mulligan(b, uids) {
   b.phase = 'main';
   emit(b, 'deal'); // a mão é distribuída antes de qualquer efeito de início de luta
   for (const s of ['player', 'enemy']) for (const id of b.sides[s].passives) PASSIVES[id].onBattleStart?.(ctx(b, s));
-  if (b.regras?.includes('plantao') && ENEMIES[b.enemyId].round >= 6) dePlantao(b);
+  const r = ENEMIES[b.enemyId].round; if ((b.regras?.includes('plantao') && r >= 6) || (b.regras?.includes('fas') && PLANTAO_ANTES.includes(r))) dePlantao(b);
   startTurn(b, 'player');
 }
-// Chefe de Plantão: uma criatura barata do baralho dele já começa em campo.
+// Chefe de Plantão e Casa Cheia: uma criatura barata do baralho dele já começa em campo.
 function dePlantao(b) {
   const { deck } = b.sides.enemy, i = deck.findIndex(c => { const d = CARDS[c.id]; return d.type === 'criatura' && d.cost <= 3 && !d.tribute; });
   if (i >= 0) { const [card] = deck.splice(i, 1); summon(b, 'enemy', card.id, { card }); }

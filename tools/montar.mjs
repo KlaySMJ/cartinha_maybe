@@ -1,5 +1,5 @@
 // Junta src/ em dist/jogo.js e dist/jogo-estilo.css, que o index.html abre sem servidor.
-// As imagens ficam soltas em dist/arte, as músicas em dist/musica*.js e as vozes em dist/vozes: só carregam quando o jogo precisa.
+// As imagens ficam soltas em dist/arte, os efeitos em dist/efeitos.js, as músicas em dist/musica*.js e as vozes em dist/vozes: só carregam quando o jogo precisa.
 // Uso: npm run montar  |  npm run dev (remonta sozinho a cada arquivo salvo)
 import { context } from 'esbuild';
 import { fileURLToPath } from 'node:url';
@@ -17,7 +17,9 @@ const sons = { name: 'sons', setup(b) {
     let l = []; try { l = readdirSync(pastaSons).filter(f => f.endsWith('.mp3')).sort(); } catch { /* pasta ainda sem sons */ }
     const trilhas = l.filter(f => /^musica.*\.mp3$/.test(f)).map(f => f.slice(0, -4)); l = l.filter(f => !trilhas.includes(f.slice(0, -4)) && !(trilhas.length && f === 'escritorio.mp3'));
     const vozes = l.filter(f => f.startsWith('inv_')).map(f => f.slice(0, -4)); l = l.filter(f => !f.startsWith('inv_'));
-    return { contents: l.map((f, i) => `import s${i} from './${f}';`).join('') + `export default {${l.map((f, i) => `${JSON.stringify(f.slice(0, -4))}:s${i}`)}};export const trilhas = ${JSON.stringify(trilhas)};export const vozes = ${JSON.stringify(vozes)};`, resolveDir: pastaSons, watchDirs: [pastaSons] };
+    // Os efeitos vão juntos em um arquivo só, pedido no primeiro toque: antes dele o navegador não toca nada, e eram dois terços do jogo.js.
+    mkdirSync(dist, { recursive: true }); writeFileSync(`${dist}/efeitos.js`, `// Gerado por "npm run montar".\nwindow.EFEITOS={${l.map(f => `${JSON.stringify(f.slice(0, -4))}:"${readFileSync(`${pastaSons}/${f}`).toString('base64')}"`)}};`);
+    return { contents: `export const efeitos = ${JSON.stringify(l.map(f => f.slice(0, -4)))};export const trilhas = ${JSON.stringify(trilhas)};export const vozes = ${JSON.stringify(vozes)};`, resolveDir: pastaSons, watchDirs: [pastaSons] };
   });
   // Vai como script, e não como .mp3, porque o navegador não deixa ler arquivos quando o jogo abre com dois cliques.
   b.onEnd(() => { try {

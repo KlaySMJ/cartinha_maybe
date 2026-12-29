@@ -30,7 +30,7 @@ export const inimigos = {
     onTurnStart: g => {
       if (g.side.encore || g.side.hp > g.side.maxHp / 2) return;
       g.side.encore = true; g.show('encore');
-      for (let i = g.side.tresFas ? 3 : 2; i > 0; i--) g.summon('fa_ficha');
+      for (let i = 2; i > 0; i--) g.summon('fa_ficha');
     },
     paw: true, conta: side => [!furioso(side) && 2 - side.turns % 2, side.pawBonus && `+${side.pawBonus}`, side.pawKill && '☠'].filter(Boolean).join(' '),
     onTurnEnd: g => { if (furioso(g.side) || g.side.turns % 2 === 0) g.paw(); } },

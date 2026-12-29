@@ -94,7 +94,7 @@ K achou rápido demais. Agora toda carta do inimigo para à esquerda pelo tempo 
 ## Desempenho (25/12)
 
 K achou o jogo pesado e pediu que as imagens carregassem só quando preciso.
-- **`dist` agora tem mais arquivos:** `jogo.js`, `jogo-estilo.css`, `musica.js`, `musica_luta.js`, `musica_silverpawn.js`, `musica_loja.js`, `musica_final.js` e as pastas `arte` e `vozes`. Copie todos ao mover o jogo.
+- **`dist` agora tem mais arquivos:** `jogo.js`, `jogo-estilo.css`, `efeitos.js`, `musica.js`, `musica_luta.js`, `musica_silverpawn.js`, `musica_loja.js`, `musica_final.js` e as pastas `arte` e `vozes`. Copie todos ao mover o jogo.
 - **Imagens:** cada `.webp` fica solto em `dist/arte` e carrega quando aparece. Os desenhos SVG das cartas e os cenários são montados no primeiro uso.
 - **Trilha:** carrega depois do primeiro toque e só com o som ligado. O ruído de escritório não entra mais no jogo montado. Agora são cinco músicas, uma por arquivo `dist/musica*.js`.
 - **Vozes, a pedido de K (26/12):** saíram do `jogo.js`, que caiu de 7,1 MB para 1 MB. Cada uma fica em `dist/vozes` e carrega no começo da luta que pode usá-la (`preparaVozes`, em `som.js`) ou na hora. Voz que falha ou demora mais de 0,35 s dá lugar ao carimbo.
@@ -342,9 +342,31 @@ Pedido de K, aplicado **sem medir no simulador, por escolha dele**. O Lobo Solit
 - **Cogumelo:** Esporo 0/4 (era 1/3).
 - **Falta:** `npm run treinar` e `npm run classificar`. As moedas pagas por esses chefes ainda seguem a dificuldade antiga.
 
+## Fase 4 do PRD: animações e desempenho (29/12)
+
+Relatório: `docs/relatorio-fase-4.md`. Nenhuma regra mudou. Falas dos chefes e sons do Caçador estão em `docs/fase-4-proposta.md`, **não aprovados**.
+
+- **Efeito para cada carta especial, a pedido de K:** 30, em `src/ui/especiais.js`. Desenhos nossos, que ele vai ajustar. Especial nova precisa de uma entrada em `EFEITOS`; o teste cobra. Para ver: `index.html#teste`, Testar cartas novas, ou `efeito('fenix')` no console durante a luta.
+- **Entrada das especiais:** `destaca` e `coluna`, em `main.js`, só nas cartas do jogador. Toca o som `especial` se ele existir; hoje toca o da magia da classe.
+- **Qualidade visual** (Ajustes): Completa, Reduzida e Mínima, em `ajustes.js`; classes `leve` e `minima` na raiz. Efeito novo deve respeitar `seco()` ou `qualidade()`. Contorno azul, dano e alvos aparecem sempre.
+- **Carregamento:** os efeitos sonoros ficam em `dist/efeitos.js`, carregado no primeiro toque. A tela da missão já traz a próxima luta (`adianta`).
+- **Falta:** K ver os efeitos, e testar em celular de verdade, Firefox, Safari e Linux.
+
+## Ascensão refeita (29/12)
+
+Item 3 da Fase 5, pedido e aprovado por K. Tabela em `docs/regras.md`; medição em `docs/ascensao-proposta.md`.
+
+- **Mudou:** B também paga 1 moeda a menos; A põe uma criatura do chefe em campo nas rodadas 5 e 7 (eram três Fãs no Bis); A+ vale nas rodadas 3, 5 e 8 (eram 4 e 8); S tira 3 de vida (eram 2); S+ tira uma opção das duas ofertas de passiva; SSS tira 1 carta em todas as lutas (era +10 de vida no Rodolf) e não soma com A+.
+- **Ids antigos mantidos:** `fas` é a Casa Cheia nova e `final` é o Juros sobre Juros novo, por causa das runs salvas.
+- **Medição:** lutas vencidas de 87% (F) a 65% (SSS), sem o salto que havia em SS. B e A quase não pesam (menos de 1 ponto, dentro da margem). O Caçador original é o que mais sofre no topo (48%).
+- **Falta:** `npm run treinar` e `npm run classificar`. O pagamento em moedas usa pesos nossos para as regras novas.
+
 ## Depois
 
-- **PRD:** Fase 2 concluída. Fase 3 (idiomas) feita, falta K conferir. A próxima é a Fase 4, e as partes que pedem proposta esperam a aprovação dele.
+- **Ajustes pontuais pedidos por K (29/12):** subplano em `docs/ajustes-proposta.md`, nada feito ainda. Ataque do Shinobi, ver baralho e descarte, magias de campo que somam, Veneno no chefe, efeitos das especiais e Investida nova.
+- **PRD:** Fase 2 concluída. Fase 3 (idiomas) feita, falta K conferir. Fase 4 feita, menos falas e sons, que K deixou para depois. Da Fase 5, K pediu só a dificuldade da Ascensão, já feita.
+- **Fase 6 (terceiro baralho por classe):** proposta em `docs/fase-6-proposta.md`, **não aprovada**. K pediu para não rodar o simulador antes de tudo pronto.
+- A cópia do PRD em Downloads tem uma seção a mais, "Ajustes Pontuais", ainda não feita: detalhe de maldição e equipamento do inimigo ao passar o mouse, ver o baralho e o descarte durante a luta, e não comprar no primeiro turno (muda regra).
 - Achar um lugar para o gráfico de custos do baralho, que K mandou tirar da caixa porque quebrava o texto.
 
 - Ajustar os números do Rodolf com K e dar a ele vozes e imagens próprias (falta no brief).

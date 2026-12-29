@@ -205,13 +205,13 @@ São 10 rodadas. Nas rodadas 2, 3, 4, 6 e 7, o jogador escolhe entre dois chefes
 | E | Chefe Bem Alimentado | Chefes com +3 de vida. |
 | D | Envelope Lacrado | Um dos três pacotes vem fechado e mostra só o tipo. |
 | C | Mão Extra | O chefe começa com 1 carta a mais. |
-| B | Estoque Baixo | A loja mostra 2 opções. |
-| A | Casa Cheia | O Bis do Silverpawn chama três Fãs. |
-| A+ | Corte de Pessoal | Nas rodadas 4 e 8, você começa com 1 carta a menos. |
-| S | Plano de Saúde Básico | Você começa cada luta com 2 de vida a menos. |
-| S+ | Treinamento Corrido | A primeira passiva oferece 2 opções. |
+| B | Estoque Baixo | A loja mostra 2 opções e paga 1 moeda a menos. |
+| A | Casa Cheia | Nas rodadas 5 e 7, o chefe começa com uma criatura de custo até 3 em campo. |
+| A+ | Corte de Pessoal | Nas rodadas 3, 5 e 8, você começa com 1 carta a menos. |
+| S | Plano de Saúde Básico | Você começa cada luta com 3 de vida a menos. |
+| S+ | Treinamento Corrido | As duas ofertas de passiva mostram 2 opções. A segunda ainda traz pelo menos uma de boss; a troca da loja continua com 3. |
 | SS | Chefe de Plantão | Da rodada 6 em diante, o chefe começa com uma criatura de custo até 3 em campo. |
-| SSS | Juros sobre Juros | O chefe da rodada 10 tem mais 10 de vida. |
+| SSS | Juros sobre Juros | Você começa todas as lutas com 1 carta a menos. Não soma com o Corte de Pessoal. |
 
 Duas regras são substitutas, porque as originais dependiam de sistemas que não existem: Corte de Pessoal no lugar da Letra Miúda obrigatória, e Juros sobre Juros no lugar da parcela de Fiado.
 

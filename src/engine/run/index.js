@@ -44,7 +44,7 @@ export function consertaRun(run) {
   drawEnemies(run);
   const o = run.offer, some = l => !Array.isArray(l) || l.some(id => !CARDS[id]);
   if (run.stage === 'pacote' && (!Array.isArray(o) || o.some(p => some(p?.cards)))) run.offer = makePacks(run, PACK_SIZE);
-  if (run.stage === 'passiva' && (!Array.isArray(o) || o.some(id => !PASSIVES[id]))) run.offer = (BOSS_ROUNDS.includes(run.round) ? makeBossPassives : makePassives)(run);
+  if (run.stage === 'passiva' && (!Array.isArray(o) || o.some(id => !PASSIVES[id]))) run.offer = ofertaPassiva(run);
   if (run.stage === 'especial' && some(o)) run.offer = makeSpecials(run);
   if (run.stage === 'loja' && (o.options.some(id => !SHOP[id]) || Object.values(o.show || {}).flat().some(id => typeof id === 'string' && !CARDS[id] && !PASSIVES[id]))) run.offer = makeShop(run);
   return run;
@@ -77,16 +77,18 @@ export function winBattle(run, stat) {
 }
 export function loseBattle(run, stat) { run.stats.push({ ...stat, nota: contrato(run).nota }); run.stage = 'derrota'; }
 
+// Treinamento Corrido: 2 opções. A troca de passiva da loja continua com 3.
+const ofertaPassiva = run => (BOSS_ROUNDS.includes(run.round) ? makeBossPassives(run, run.caracteristicas?.includes('passiva') ? 2 : 3) : makePassives(run));
 // Ordem: pacote, passiva, carta especial, loja.
 function afterPack(run) {
   // Sem nenhuma passiva: run salva na rodada 2 quando a primeira passiva só vinha depois dela.
-  if (PASSIVE_ROUNDS.includes(run.round) || !run.passives.length) { run.stage = 'passiva'; run.offer = (BOSS_ROUNDS.includes(run.round) ? makeBossPassives : makePassives)(run); } else afterPassive(run);
+  if (PASSIVE_ROUNDS.includes(run.round) || !run.passives.length) { run.stage = 'passiva'; run.offer = ofertaPassiva(run); } else afterPassive(run);
 }
 function afterPassive(run) {
   if (SPECIAL_ROUNDS.includes(run.round)) { run.stage = 'especial'; run.offer = makeSpecials(run); } else afterSpecial(run);
 }
 function afterSpecial(run) {
-  if (SHOP_COINS[run.round]) { run.moedas += SHOP_COINS[run.round]; run.stage = 'loja'; run.offer = makeShop(run); } else nextRound(run);
+  if (SHOP_COINS[run.round]) { run.moedas += SHOP_COINS[run.round] - (run.caracteristicas?.includes('loja') ? 1 : 0); /* Estoque Baixo */ run.stage = 'loja'; run.offer = makeShop(run); } else nextRound(run);
 }
 function nextRound(run) {
   run.offer = null;
