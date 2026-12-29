@@ -323,7 +323,7 @@ Proposta aprovada por K (`docs/fase-2-proposta.md`), com as mudanças que ele pe
 
 ## Depois
 
-- **PRD:** Fase 2 concluída. A próxima é a Fase 3.
+- **PRD:** Fase 2 concluída. Fase 3 (idiomas): proposta em `docs/fase-3-proposta.md`, esperando K decidir nomes, padronização e palavras nas artes. Nada implementado.
 - Achar um lugar para o gráfico de custos do baralho, que K mandou tirar da caixa porque quebrava o texto.
 
 - Ajustar os números do Rodolf com K e dar a ele vozes e imagens próprias (falta no brief).
