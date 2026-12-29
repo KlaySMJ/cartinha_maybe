@@ -17457,6 +17457,7 @@ ${liberou3 ? `<div class="liberou fim"><b>${t("Baralho liberado: {0}", CLASSES[r
   var segue = () => vai2({ missao: "missao", quadro: "quadro", pacote: "pacotes", passiva: "passiva", especial: "especial", loja: "loja", vitoria: "final" }[run.stage]);
   var fechaCartas = () => {
     $2("#cartas").className = "";
+    $2("#tip").style.opacity = 0;
   };
   function abre2(tit, sub, corpo5, bt = t("Fechar")) {
     const c = $2("#cartas");
@@ -17711,7 +17712,7 @@ ${liberou3 ? `<div class="liberou fim"><b>${t("Baralho liberado: {0}", CLASSES[r
     },
     devolve(i) {
       sai = +i;
-      abre2(t("Qual você quer no lugar?"), t("Você devolve {0}.", PASSIVES[run.passives[sai]].name), fichas3(run.offer.show.passiva, "recebe"), t("Voltar à loja"));
+      abre2(t("Qual você quer no lugar?"), t("Você devolve {0}.", `<i class="dev" data-ps="${run.passives[sai]}" tabindex="0" role="button">${quadro2("p_" + run.passives[sai]).replaceAll("<div", "<span").replaceAll("</div>", "</span>")}${PASSIVES[run.passives[sai]].name}</i>`), fichas3(run.offer.show.passiva, "recebe"), t("Voltar à loja"));
     },
     recebe(i) {
       usaLoja("passiva", { sai, entra: +i });
@@ -17977,20 +17978,28 @@ ${liberou3 ? `<div class="liberou fim"><b>${t("Baralho liberado: {0}", CLASSES[r
     });
   }
   ligaPalavras($2("#tip"), perto, () => !sel);
-  for (const ev of ["pointerover", "focusin"]) $2("#tela").addEventListener(ev, (e2) => {
-    const el = e2.target.closest("[data-ps]");
-    if (!el) return;
-    const P = PASSIVES[el.dataset.ps], tip = $2("#tip");
-    tip.classList.remove("dapc");
-    tip.innerHTML = `<b>${P.name}</b>${P.text}${explica(P.text)}`;
-    const { x, y } = perto(el, tip);
-    tip.style.left = x + "px";
-    tip.style.top = y + "px";
-    tip.style.opacity = 1;
-  });
-  for (const ev of ["pointerout", "focusout"]) $2("#tela").addEventListener(ev, (e2) => {
-    if (e2.target.closest("[data-ps]")) $2("#tip").style.opacity = 0;
-  });
+  for (const q of ["#tela", "#cartas"]) {
+    for (const ev of ["pointerover", "focusin", "click"]) $2(q).addEventListener(ev, (e2) => {
+      const el = e2.target.closest("[data-ps]");
+      if (!el) return;
+      const P = PASSIVES[el.dataset.ps], tip = $2("#tip");
+      tip.classList.toggle("dapc", q === "#cartas");
+      tip.innerHTML = `<b>${P.name}</b>${P.text}${explica(P.text)}`;
+      let { x, y } = perto(el, tip);
+      const o4 = q === "#cartas" && $2("#cartas .escolhas .esc:last-child");
+      if (o4) {
+        const r2 = o4.getBoundingClientRect(), a = xy({ clientX: r2.left, clientY: r2.top }), c = xy({ clientX: r2.right, clientY: r2.bottom });
+        x = Math.min(1900 - tip.offsetWidth, Math.max(a.x, c.x) + 24);
+        y = Math.min(a.y, c.y);
+      }
+      tip.style.left = x + "px";
+      tip.style.top = y + "px";
+      tip.style.opacity = 1;
+    });
+    for (const ev of ["pointerout", "focusout"]) $2(q).addEventListener(ev, (e2) => {
+      if (e2.target.closest("[data-ps]")) $2("#tip").style.opacity = 0;
+    });
+  }
   dicaObj($2("#fumaca"), () => [nomePalavra("Fumaça"), PALAVRAS.Fumaça.texto, 40, 560]);
   for (const [q, f] of [["#arma", () => V.sides.player.weapon], ["#rarma", () => V.sides.enemy.weapon]]) {
     const E = $2(q);

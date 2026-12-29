@@ -5531,5 +5531,31 @@ dfn {
   position: static;
   margin-top: 14px;
 }
+.dev {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  vertical-align: middle;
+  padding: 4px 16px 4px 6px;
+  border: 4px solid var(--ink);
+  border-radius: 32px;
+  background: #3b2f4a;
+  color: var(--manila);
+  font: 700 1em/1.1 Gra;
+  cursor: help;
+}
+.dev > :first-child {
+  position: relative;
+  display: block;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  overflow: hidden;
+  flex: none;
+}
+.dev:hover,
+.dev:focus-visible {
+  filter: brightness(1.2);
+}
 
 /* src/styles/index.css */
