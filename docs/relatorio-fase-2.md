@@ -12,7 +12,7 @@
 | Selo novo e medalhas na conclusão | Pronto; falta K ver o selo |
 | Tipo e estratégia nos baralhos; passivas que você já tem | Pronto |
 | Perfil das classes, "Combina com" e gráfico de custos | Feitos e retirados a pedido de K |
-| Fontes | Falta a comparação |
+| Fontes | Ficam as atuais, por decisão de K |
 
 ## Conferência
 

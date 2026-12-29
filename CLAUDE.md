@@ -318,11 +318,12 @@ Proposta aprovada por K (`docs/fase-2-proposta.md`), com as mudanças que ele pe
 - **Conclusão:** o selo "Quitado" é o contrato com os dez serviços marcados e a palavra carimbada (`quitado.js`; K recusou o carimbo simples e o lacre de cera). As passivas são só as medalhas. K ainda não viu este selo.
 - **Baralhos:** tipo e uma frase de estratégia (`PLANO`, em `src/ui/classes.js`; textos nossos, a confirmar).
 - **Escolha de passiva:** mostra as que o jogador já tem.
+- **Fontes:** ficam as atuais (Grandstander e Atkinson), decisão de K em 29/12. Não propor Grenze Gotisch nem Bree Serif de novo.
 - **Recusado por K:** "Combina com" nas passivas e nas cartas especiais, as três linhas de perfil da classe e o gráfico de custos na caixa do baralho.
 
 ## Depois
 
-- **Fase 2 do PRD:** falta só a comparação das fontes (Grenze Gotisch e Bree Serif, pacotes `@fontsource`, licença OFL). K aprova a comparação antes de trocar no jogo. Depois, Fase 3.
+- **PRD:** Fase 2 concluída. A próxima é a Fase 3.
 - Achar um lugar para o gráfico de custos do baralho, que K mandou tirar da caixa porque quebrava o texto.
 
 - Ajustar os números do Rodolf com K e dar a ele vozes e imagens próprias (falta no brief).
