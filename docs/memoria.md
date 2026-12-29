@@ -79,7 +79,7 @@ São 10 rodadas planejadas e todas jogáveis (a 8 e a 9 com dois inimigos cada; 
 
 ## Dificuldade medida
 
-Vitórias (%) do simulador contra cada chefe ficam em `src/data/vitorias.js`, geradas por `npm run classificar` (260 runs por classe, 27/12). As notas dos contratos saem dali: **rode de novo depois de mudar carta ou inimigo**. Os números antigos deste arquivo foram apagados porque eram de antes de várias mudanças.
+Vitórias (%) do simulador contra cada chefe ficam em `src/data/vitorias.js`, geradas por `npm run classificar` (260 runs por classe, 27/12). O pagamento em moedas de cada missão sai dali (a letra que aparece é a da ascensão): **rode de novo depois de mudar carta ou inimigo**. Os números antigos deste arquivo foram apagados porque eram de antes de várias mudanças.
 
 O simulador joga pior que o dono, que diz vencer sempre com o Caçador, mas apertado. Meta: 85% na rodada 6, 83% na 7 e 80% na 8.
 

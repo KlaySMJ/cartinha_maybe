@@ -4515,8 +4515,7 @@
   var battleSeed = (run2) => Math.imul(run2.seed + run2.round * 7919, 2654435761) | 0;
   var lutaDe = (run2) => ({ cls: run2.cls, deck: run2.deck, enemyId: enemyOf(run2), passives: run2.passives, bonusHp: run2.bonusHp, novas: run2.novas, descobertas: run2.descobertas, poder: run2.poder, caracteristicas: run2.caracteristicas, seed: battleSeed(run2) });
   function contrato(run2, id = enemyOf(run2), extra = run2.extra) {
-    const n = nota(id, run2.cls, run2.caracteristicas);
-    return { nota: n, moedas: run2.round === LAST_ROUND ? 0 : PAGA[n] + extra };
+    return { nota: CLASSES_CONTRATO[run2.nivel || 0], moedas: run2.round === LAST_ROUND ? 0 : PAGA[nota(id, run2.cls, run2.caracteristicas)] + extra };
   }
   function quadroDe(run2) {
     const ids2 = run2.quadro[run2.round], p2 = ids2.map((id) => chance(id, run2.cls, run2.caracteristicas));
@@ -11187,7 +11186,7 @@ ${novo ? `<div class="chao" style="left:120px;top:950px;width:700px;height:90px"
     dia: () => `${fundo("guilda")}${telaDia(hoje(), loadRun(true))}`,
     vitoria: () => {
       const s = run.stats.at(-1);
-      return desfecho("Missão cumprida!", `${ENEMIES[s.enemyId].name} aceitou os termos. A guilda já descontou a parte dela.${s.moedas ? ` Serviço de classe ${s.nota}: ${s.moedas} ${s.moedas > 1 ? "moedas" : "moeda"} na bolsa.` : ""}`, "Receber pagamento", "segue") + (liberou ? `<div class="liberou"><b>Baralho liberado: ${CLASSES[run.cls].novo.name}</b><span>Cartas de ${CLASSES[run.cls].archetypes[CLASSES[run.cls].novo.arch]} já podem aparecer nos pagamentos.</span></div>` : "");
+      return desfecho("Missão cumprida!", `${ENEMIES[s.enemyId].name} aceitou os termos. A guilda já descontou a parte dela.${s.moedas ? ` ${s.moedas} ${s.moedas > 1 ? "moedas" : "moeda"} na bolsa.` : ""}`, "Receber pagamento", "segue") + (liberou ? `<div class="liberou"><b>Baralho liberado: ${CLASSES[run.cls].novo.name}</b><span>Cartas de ${CLASSES[run.cls].archetypes[CLASSES[run.cls].novo.arch]} já podem aparecer nos pagamentos.</span></div>` : "");
     },
     derrota: () => desfecho("Missão fracassada", run.stats.at(-1).reason === "deck" ? "Você comprou o quinto Quebra-Galho. Contrato rescindido por falta de pessoal." : "Contrato rescindido. O próximo da fila já foi chamado.", "Voltar ao balcão", "menu", 180) + novidades(run) + doMes(run),
     // Conclusão da run: resumo do baralho, dos turnos e das passivas, com as dez lutas embaixo.

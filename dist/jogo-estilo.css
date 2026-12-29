@@ -3666,11 +3666,7 @@ svg .f {
 .nota.n10 span {
   font-size: .36em;
 }
-.nota.n6,
-.nota.n7,
-.nota.n8,
-.nota.n9,
-.nota.n10 {
+.nota.n6 {
   box-shadow:
     inset 0 0 0 .035em #ffffffb0,
     inset 0 -.08em 0 #1a102040,

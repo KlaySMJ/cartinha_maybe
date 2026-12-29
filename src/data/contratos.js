@@ -1,7 +1,7 @@
 // Classificação dos contratos e Características da Guilda.
 // A mesma escala, de F a SSS, serve para duas coisas:
 //   1. O contrato da run: o jogador escolhe a classe antes de começar. Cada classe acima de F soma uma característica.
-//   2. A missão: cada luta mostra a própria nota, calculada pela chance de vitória medida no simulador (VITORIA) e pelas características em vigor.
+//   2. A dificuldade de cada luta, pela chance de vitória medida no simulador (VITORIA) e pelas características. Só serve para o pagamento: a letra que a missão mostra é a do contrato.
 import { ENEMIES } from './enemies/index.js';
 import { VITORIA } from './vitorias.js';
 
@@ -41,5 +41,5 @@ export function nota(id, cls, lista = []) {
   const p = chance(id, cls, lista), i = CORTES.findIndex(n => p >= n);
   return CLASSES_CONTRATO[i < 0 ? CORTES.length : i];
 }
-// Moedas que a missão paga pela própria nota, ao vencer.
+// Moedas que a missão paga pela dificuldade, ao vencer.
 export const PAGA = { F: 0, E: 0, D: 0, C: 0, B: 0, A: 1, 'A+': 1, S: 2, 'S+': 2, SS: 3, SSS: 3 };

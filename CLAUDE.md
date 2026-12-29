@@ -260,7 +260,7 @@ Pedido de K: implantar dez propostas da análise de design (documento "Guild for
 
 - **DEBUG desligado.** `index.html#teste` traz as ferramentas de volta sem mudar o código.
 - **Ajustes:** botão no topo, com música, efeitos e velocidade das animações. Toda animação passa pelo `Element.prototype.animate` trocado em `ajustes.js`; esperas usam `esp`.
-- **Notas de F a SSS:** a nota de cada missão sai de `src/data/vitorias.js`. Depois de mudar carta ou inimigo, rode `npm run classificar`.
+- **Letra da missão, regra de K (29/12):** é a classe do contrato da run (a ascensão), igual em todos os chefes. `src/data/vitorias.js` agora só define as moedas. Depois de mudar carta ou inimigo, rode `npm run classificar`.
 - **Características da Guilda:** nome de K para as Notas de Rodapé. Duas regras são substitutas nossas, porque Letras Miúdas e Fiado não existem: Corte de Pessoal (A+) e Juros sobre Juros (SSS).
 - **Descoberta, regra de K (27/12):** não são cartas especiais. São 21 cartas comuns, cada uma do seu tipo (`arch`), que podem sair nos pacotes, na loja e nos sorteios depois de liberadas (`solta`, em `run/descoberta.js`; `descobertas`, na run e na luta). A primeira versão as punha na oferta de especiais, por engano nosso. Tipos das seis que reagem a passivas são escolha nossa (tabela em `docs/regras.md`). Simulador rápido, 150 runs com todas liberadas: Caçador 32%, Shinobi 49%, Hacker 9%.
 - **Poderes:** Entrevista em Grupo, Troca de Mão e Desfazer são da análise; Promoção Relâmpago, Tempero da Casa e Botnet são nossos. A Troca de Mão ganhou +1/+1, porque a versão pura vencia 19% das runs.
@@ -276,7 +276,7 @@ Pedido de K: implantar dez propostas da análise de design (documento "Guild for
 - **Conquistas, a pedido de K (27/12):** a categoria Engraçadas saiu, e as seis dela agora são secretas.
 - **Ficha da Guilda, a pedido de K (27/12):** saíram do Resumo a linha de totais e os retratos do Funcionário do Mês. O Balcão cabe sem barra de rolagem mesmo com todos os prêmios; prêmio novo não pode criar mais uma linha.
 - **Letras no celular, a pedido de K (27/12):** quando o jogo aparece abaixo de 60% do tamanho (`ESC < .6`, em `ajusta`), entra a classe `cel` na raiz. A carta dá mais espaço ao texto e menos ao desenho, a carta em foco cresce e `--t` vai até 1,55. Regras no fim de `jogo.css`. Texto novo de carta ou missão precisa caber também em 844x390.
-- **Pergunta em aberto (27/12):** K acha que a letra da missão devia ser a da ascensão, e não a dificuldade da luta. Proposta feita: letra só da ascensão, sem moedas por nota. Falta ele confirmar.
+- **Resolvido por K (29/12):** a letra da missão é a da ascensão. As moedas continuam pela dificuldade, sem mostrar letra (escolha nossa, para não mexer na loja). O anel amarelo do selo ficou só no A+; de S em diante ele aparecia por trás da estrela.
 - **Serviço do Dia, a pedido de K (27/12):** as cartas iniciais são sorteadas entre as dos dois baralhos da classe (`baralhoSorteado`, em `dia.js`), iguais para todas as runs do dia. Era um dos dois baralhos prontos. Runs completas com cartas sorteadas (100, nível rápido): Caçador 37%, Shinobi 30%, Hacker 45%.
 - **Retrato da Ficha (27/12):** cada classe tem o próprio enquadramento (`.fc .rosto[data-cls]`, no CSS). Arte nova de herói pede acertar o dela.
 - **Testes:** `tests/guilda.test.js` e `tests/descobertas.test.js`. Uma run completa e um Serviço do Dia foram jogados no navegador, com a página recarregada a cada luta.
@@ -302,6 +302,7 @@ K escolheu "A coroa se parte", de `docs/rodolf-proposta.md`; cartas, vida e java
 - **Decisão de K:** a Investida dos orcs começa com 26 de vida, vale até o fim e depende de ele ter arma. As Presas do Javali valem para isso (pedido de K, 29/12), mas não para o Cavaleiro de Javali nem para o Armeiro.
 - **Código:** `side.fase` (0 a 2), que só sobe, em `partem` (`deaths.js`); evento `crown`. Nas passivas: `crown` (avisos), `hordeKw` (era `armedKw`), `spellProof` agora é o número da fase, e `dorme` apaga o ícone. A coroa racha e depois entorta (`heroi_rodolf_1` e `_2`).
 - **Medição (192 lutas, nível rápido):** Caçador 48%, Shinobi 48%, Hacker 50% (era 27/22/39 no mesmo teste). Com o roubo e a imunidade valendo a luta toda: 19/25/36, **não aplicado**. Em `vitorias.js`, só a linha do Rodolf mudou.
+- **Javali redesenhado, a pedido de K (29/12):** mais bestial (pelo eriçado, boca aberta com dentes, presas maiores, orelha rasgada) e sem a crina e a capa vermelhas. O fundo e o ícone da passiva também deixaram de ser vermelhos. Os olhos seguem vermelhos, confirmado por K; a pedra da coroa também ficou vermelha. Desenho `javali`, em `rodolf.js`.
 - **Escolhas nossas, a confirmar:** os avisos "A coroa se parte!" e "O rei está acuado!" e o desenho da coroa rachada.
 
 ## Depois

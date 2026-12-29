@@ -194,8 +194,8 @@ São 10 rodadas. Nas rodadas 2, 3, 4, 6 e 7, o jogador escolhe entre dois chefes
 *Por que os preços mudaram:* antes, toda run tinha 9 moedas. Agora são de 9 a 11 para quem escolhe sempre o contrato mais fácil e de 14 a 16 para quem escolhe sempre o mais difícil (média de 300 runs simuladas por classe). Subiram as três opções que valem a run inteira; as baratas ficaram como estavam, para o troco continuar servindo.
 
 **Contratos**
-- **Nota da missão:** toda luta mostra uma nota antes de ser aceita: F, E, D, C, B, A, A+, S, S+, SS ou SSS. Ela sai da chance de vitória medida no simulador para aquela classe contra aquele chefe (`src/data/vitorias.js`), corrigida pelas Características da Guilda em vigor. Por isso o mesmo chefe pode ter notas diferentes para cada herói.
-- **Pagamento pela nota:** até B, só o pacote. A e A+, 1 moeda. S e S+, 2. SS e SSS, 3.
+- **Nota da missão:** é a classe do contrato da run (a ascensão), igual em todas as lutas: F, E, D, C, B, A, A+, S, S+, SS ou SSS. A dificuldade de cada luta, que só define o pagamento, sai da chance de vitória medida no simulador para aquela classe contra aquele chefe (`src/data/vitorias.js`), corrigida pelas Características da Guilda em vigor.
+- **Pagamento pela dificuldade:** com chance de vitória abaixo de 38%, 3; de 38% a 59%, 2; de 60% a 75%, 1; de 76% em diante, só o pacote. A dificuldade não aparece como letra.
 - **Quadro de Missões:** o mais difícil dos dois, para a classe, paga 1 moeda a mais. Empate não paga a ninguém.
 - **Classe do contrato:** antes da run, o jogador escolhe a classe, de F a SSS. Cada uma soma uma característica às anteriores. Vencer uma run na classe mais alta que você tem abre a próxima, em cada herói.
 

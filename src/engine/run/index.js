@@ -3,7 +3,7 @@ import { CLASSES } from '../../data/classes/index.js';
 import { CARDS } from '../../data/cards/index.js';
 import { ENEMIES } from '../../data/enemies/index.js';
 import { PASSIVES } from '../../data/passives/index.js';
-import { caracteristicasDe, chance, nota, PAGA } from '../../data/contratos.js';
+import { caracteristicasDe, chance, CLASSES_CONTRATO, nota, PAGA } from '../../data/contratos.js';
 import { BOSS_ROUNDS, LAST_ROUND, MIN_DECK, PASSIVE_ROUNDS, PACK_SIZE, QUADRO_BONUS, QUADRO_ROUNDS, SHOP_COINS, SPECIAL_ROUNDS } from '../../data/config.js';
 import { pick, shuffle } from '../rng.js';
 import { makeBossPassives, makePacks, makePassives, makeSpecials } from './rewards.js';
@@ -55,10 +55,10 @@ export const battleSeed = run => Math.imul(run.seed + run.round * 7919, 26544357
 export const lutaDe = run => ({ cls: run.cls, deck: run.deck, enemyId: enemyOf(run), passives: run.passives, bonusHp: run.bonusHp, novas: run.novas, descobertas: run.descobertas, poder: run.poder, caracteristicas: run.caracteristicas, seed: battleSeed(run) });
 
 // ---------- Contrato da missão ----------
-// Nota e pagamento de um chefe nesta run. extra: moedas do quadro, para o mais difícil dos dois.
+// A nota da missão é a classe do contrato da run (a ascensão). O pagamento sai da dificuldade do chefe, que não aparece como letra.
+// extra: moedas do quadro, para o mais difícil dos dois.
 export function contrato(run, id = enemyOf(run), extra = run.extra) {
-  const n = nota(id, run.cls, run.caracteristicas);
-  return { nota: n, moedas: run.round === LAST_ROUND ? 0 : PAGA[n] + extra };
+  return { nota: CLASSES_CONTRATO[run.nivel || 0], moedas: run.round === LAST_ROUND ? 0 : PAGA[nota(id, run.cls, run.caracteristicas)] + extra };
 }
 // Os dois contratos do quadro. O chefe com menos chance de vitória para a classe paga mais; empate não paga a ninguém.
 export function quadroDe(run) {

@@ -38,7 +38,7 @@ test('Quadro: rodadas 2, 3, 4, 6 e 7, dois chefes diferentes, e só o mais difí
     const run = newRun(s, cls); assert.deepEqual(Object.keys(run.quadro).map(Number), [2, 3, 4, 6, 7]);
     for (const r of [2, 3, 4, 6, 7]) {
       ate(run, r, 'quadro'); const q = quadroDe(run), [x, y] = q.map(m => chance(m.id, cls)); assert.notEqual(q[0].id, q[1].id);
-      assert.deepEqual(q.map(m => m.extra), x === y ? [0, 0] : x < y ? [1, 0] : [0, 1]); assert.equal(q[0].moedas, PAGA[q[0].nota] + q[0].extra);
+      assert.deepEqual(q.map(m => m.extra), x === y ? [0, 0] : x < y ? [1, 0] : [0, 1]); assert.equal(q[0].moedas, PAGA[nota(q[0].id, cls)] + q[0].extra);
       const antes = run.moedas, i = s % 2; chooseMission(run, i); assert.equal(enemyOf(run), q[i].id); assert.equal(contrato(run).moedas, q[i].moedas);
       winBattle(run, stat(run)); assert.equal(run.moedas, antes + q[i].moedas);
     }
@@ -51,6 +51,14 @@ test('Bolsa: o que sobra de uma loja vale na próxima, e a run antiga continua d
   const antes = run.moedas; run.offer.options[0] = 'escuro'; run.offer.used = []; useShop(run, 'escuro'); assert.equal(run.moedas, antes - SHOP.escuro.cost);
   const velha = newRun(3); for (const k of ['moedas', 'quadro', 'extra', 'caracteristicas', 'descobertas', 'folha', 'nivel']) delete velha[k];
   drawEnemies(velha); winBattle(velha, stat(velha)); takePack(velha, 0); takePassive(velha, 0); assert.equal(velha.stage, 'missao'); assert.equal(velha.moedas, velha.stats[0].moedas);
+});
+
+test('A letra da missão é a classe do contrato da run, em todo chefe, e o pagamento continua pela dificuldade', () => {
+  for (const cls in CLASSES) CLASSES_CONTRATO.forEach((letra, nivel) => {
+    const run = newRun(5, cls, { nivel });
+    for (const id in ENEMIES) { run.round = ENEMIES[id].round; const k = contrato(run, id, 0); assert.equal(k.nota, letra, id); assert.equal(k.moedas, run.round === 10 ? 0 : PAGA[nota(id, cls, run.caracteristicas)]); }
+  });
+  const run = newRun(5, 'cacador', { nivel: 3 }); assert.ok(quadroDe(Object.assign(run, { round: 2 })).every(m => m.nota === 'C')); winBattle(run, stat(run)); assert.equal(run.stats[0].nota, 'C');
 });
 
 test('Notas: dez características, uma por classe, e a dificuldade nunca cai quando a classe sobe', () => {
