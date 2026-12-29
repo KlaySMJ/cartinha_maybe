@@ -4,8 +4,8 @@ export const cacador = {
   // deck inicial
   estagiario: criatura('Goblin Estagiário', '👺', 1, 1, 1, { fine: 'Remuneração: experiência. Vale-goblin não incluso.', arch: 'descartaveis', text: 'Ao morrer: invoque um Substituto 1/1.', onDeath: g => g.summon('substituto') }),
   cavaleiro: criatura('Cavaleiro Desempregado', '🛡️', 2, 2, 3, { fine: 'Cláusula 7: traz a própria espada. Penhorada.' }),
-  entregadora: criatura('Entregadora Fantasma', '👻', 2, 2, 1, { fine: 'Já morreu uma vez em serviço. Não teve direito a nada.', arch: 'ligeiros', kw: ['Esquivo'] }),
-  capanga: criatura('Capanga Apressado', '🏃', 3, 3, 2, { fine: 'Atraso tolerado: nenhum. Atraso médio: todos.', arch: 'ligeiros', kw: ['Investida'] }),
+  entregadora: criatura('Entregadora Fantasma', '👻', 2, 2, 1, { fine: 'Já morreu uma vez em serviço. Não teve direito a nada.', arch: 'ligeiros', kw: ['Ímpeto'] }),
+  capanga: criatura('Capanga Apressado', '🏃', 3, 3, 3, { fine: 'Atraso tolerado: nenhum. Atraso médio: todos.', arch: 'ligeiros', kw: ['Investida'] }),
   orc: criatura('Orc Segurança', '🕶️', 4, 6, 5, { fine: 'Seu nome não está na lista. O de ninguém está.', arch: 'brutamontes', tribute: 1, kw: ['Atropelar'] }),
   rescisao: magia('Rescisão', '📄', 1, 'Destrua uma criatura sua. Cause 3 de dano a uma criatura inimiga.', { fine: 'Assine aqui, aqui e aqui. Agora corra.',
     target: ['aliada', 'inimiga'], play: g => { g.destroy(g.targets[0]); g.damage(g.targets[1], 3); } }),
@@ -28,20 +28,20 @@ export const cacador = {
 
   // Ligeiros
   patinete: criatura('Goblin de Patinete', '🛴', 2, 2, 1, { arch: 'ligeiros', kw: ['Investida'] }),
-  ninja: criatura('Ninja de Aplicativo', '🥷', 3, 3, 2, { arch: 'ligeiros', kw: ['Esquivo'] }),
+  ninja: criatura('Ninja de Aplicativo', '🥷', 3, 3, 2, { arch: 'ligeiros', kw: ['Ímpeto'] }),
   cauboi: criatura('Caubói Perdido', '🤠', 4, 4, 3, { arch: 'ligeiros', kw: ['Investida', 'Atropelar'] }),
   cafe: magia('Café Duplo', '☕', 2, 'Uma criatura sua recebe +1 de ataque neste turno e um ataque extra.', { arch: 'ligeiros', target: ['aliada'], play: g => { g.temp(g.targets[0], 1); g.extraAttack(g.targets[0]); } }),
-  bandeirada: campo('Bandeirada', '🏁', 2, 'Por 3 turnos: suas criaturas com Investida ou Esquivo têm +1 de ataque.', { arch: 'ligeiros', turns: 3, atkBonus: has => (has('Investida') || has('Esquivo') ? 1 : 0) }),
+  bandeirada: campo('Bandeirada', '🏁', 2, 'Por 3 turnos: suas criaturas com Investida ou Ímpeto têm +1 de ataque.', { arch: 'ligeiros', turns: 3, atkBonus: has => (has('Investida') ? 1 : 0) }),
 
   // Compra de cartas
   vale: magia('Vale-Refeição', '🍱', 1, 'Destrua uma criatura sua. Compre 2 cartas.', { arch: 'descartaveis', target: ['aliada'], fine: 'Não aceito em tavernas, cavernas e em lugar nenhum.', play: g => { g.destroy(g.targets[0]); g.draw(2); } }),
   olheiro: criatura('Olheiro de Talentos', '🔭', 3, 2, 4, { arch: 'brutamontes', text: 'Uma vez por turno, ao pagar um Tributo, compre 1 carta.', fine: 'Vê potencial em todo mundo. Principalmente nos outros.', onTribute: g => { if (g.once()) g.draw(1); } }),
-  carteiro: criatura('Carteiro Veloz', '📬', 2, 2, 2, { arch: 'ligeiros', kw: ['Esquivo'], text: 'Ao causar dano ao herói inimigo, compre 1 carta.', fine: 'Só para se o cachorro for maior que ele.', onHeroHit: g => g.draw(1) }),
+  carteiro: criatura('Carteiro Veloz', '📬', 2, 2, 2, { arch: 'ligeiros', kw: ['Ímpeto'], text: 'Ao causar dano ao herói inimigo, compre 1 carta.', fine: 'Só para se o cachorro for maior que ele.', onHeroHit: g => g.draw(1) }),
   // Equipados: poucas criaturas, bem armadas
-  colecionador: criatura('Cavaleiro Colecionador', '🏅', 2, 2, 2, { arch: 'equipados', text: 'Quando recebe um equipamento, ganha +1/+1.', fine: 'Guarda tudo na embalagem original. Inclusive a espada.', onEquipped: g => g.buff(g.self, 1, 1) }),
+  colecionador: criatura('Cavaleiro Colecionador', '🏅', 2, 2, 2, { arch: 'equipados', text: 'Quando é equipado, recebe +1/+1.', fine: 'Guarda tudo na embalagem original. Inclusive a espada.', onEquipped: g => g.buff(g.self, 1, 1) }),
   panela: equipamento('Panela na Cabeça', '🍲', 1, '+0/+1. Bloqueia o primeiro dano que a criatura sofrer.', { arch: 'equipados', atk: 0, hp: 1, fine: 'Protege contra goblins e contra a fome.', onAttach: g => { const c = g.mine().find(x => x.uid === g.self); if (c) c.block = true; } }),
-  asa: equipamento('Asa de Papelão', '🪽', 2, '+1/+1.', { arch: 'equipados', atk: 1, hp: 1, kw: ['Esquivo'], fine: 'Não testar em torres com mais de dois andares.' }),
-  anao: criatura('Anão da Feira', '🧔', 3, 2, 2, { arch: 'equipados', text: 'Ao entrar: coloque uma Panela na Cabeça na sua mão.', fine: 'Três por dez. Duas por dez. Tá, leva por cinco.', onEnter: g => g.give('panela') }),
+  asa: equipamento('Asa de Papelão', '🪽', 2, '+1/+1.', { arch: 'equipados', atk: 1, hp: 1, kw: ['Ímpeto'], fine: 'Não testar em torres com mais de dois andares.' }),
+  anao: criatura('Anão da Feira', '🧔', 3, 2, 2, { arch: 'equipados', text: 'Ao entrar: gere uma Panela na Cabeça na sua mão.', fine: 'Três por dez. Duas por dez. Tá, leva por cinco.', onEnter: g => g.give('panela') }),
   emprestada: criatura('Armadura Emprestada', '🥼', 4, 2, 4, { arch: 'equipados', text: 'Ao entrar: equipa de graça um equipamento do seu baralho.', fine: 'Devolver lavada até segunda-feira.', onEnter: g => g.equipFromDeck(g.self) }),
-  achados: magia('Achados e Perdidos', '📦', 1, 'Devolva à sua mão o último equipamento do seu descarte. Compre 1 carta.', { arch: 'equipados', fine: 'Tem três guarda-chuvas e uma espada lendária.', play: g => { g.recoverEquip(); g.draw(1); } }),
+  achados: magia('Achados e Perdidos', '📦', 1, 'O último equipamento do seu descarte volta para a sua mão. Compre 1 carta.', { arch: 'equipados', fine: 'Tem três guarda-chuvas e uma espada lendária.', play: g => { g.recoverEquip(); g.draw(1); } }),
 };

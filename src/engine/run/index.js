@@ -1,20 +1,23 @@
 // A run: rodadas, etapas e o que é salvo entre sessões.
+import { t } from '../../idiomas/index.js';
 import { CLASSES } from '../../data/classes/index.js';
+import { CARDS } from '../../data/cards/index.js';
 import { ENEMIES } from '../../data/enemies/index.js';
-import { caracteristicasDe, chance, nota, PAGA } from '../../data/contratos.js';
+import { PASSIVES } from '../../data/passives/index.js';
+import { caracteristicasDe, chance, CLASSES_CONTRATO, nota, PAGA } from '../../data/contratos.js';
 import { BOSS_ROUNDS, LAST_ROUND, MIN_DECK, PASSIVE_ROUNDS, PACK_SIZE, QUADRO_BONUS, QUADRO_ROUNDS, SHOP_COINS, SPECIAL_ROUNDS } from '../../data/config.js';
 import { pick, shuffle } from '../rng.js';
 import { makeBossPassives, makePacks, makePassives, makeSpecials } from './rewards.js';
-import { makeShop } from './shop.js';
+import { makeShop, SHOP } from './shop.js';
 
-// baralho: 'novo' usa o segundo baralho inicial da classe. novas: o quinto tipo de carta já foi liberado.
+// baralho: 'novo' usa o segundo baralho inicial da classe, e 'terceiro', o terceiro. novas: o quinto tipo de carta já foi liberado. terceiras: as cartas do terceiro baralho, também.
 // poder: poder heroico alternativo. nivel: classe do contrato, de 0 (F) a 10 (SSS). descobertas: cartas de Descoberta que o jogador já liberou e que podem sair nos pacotes, na loja e nos sorteios.
 // dia: data do Serviço do Dia (AAAA-MM-DD), que define as próprias características.
 // Nome do baralho inicial de uma run. 'sorteado' só existe no Serviço do Dia.
-export const nomeDoBaralho = (cls, baralho) => (baralho === 'sorteado' ? 'Baralho Sorteado' : baralho === 'novo' ? CLASSES[cls].novo.name : CLASSES[cls].deckName);
-export const deckOf = (cls, baralho) => (baralho === 'novo' ? CLASSES[cls].novo.deck : CLASSES[cls].deck);
-export function newRun(seed, cls = 'cacador', { baralho = 'base', novas = baralho === 'novo', poder = null, nivel = 0, caracteristicas = caracteristicasDe(nivel), descobertas = [], dia = null, deck = deckOf(cls, baralho) } = {}) {
-  const run = { v: 1, seed, rng: seed | 0, cls, round: 1, stage: 'missao', baralho, novas, poder, nivel, caracteristicas, descobertas: [...descobertas], dia, moedas: 0, extra: 0, deck: [...deck], passives: [], enemies: [], quadro: {}, offer: null, stats: [], folha: {} };
+export const nomeDoBaralho = (cls, baralho) => (baralho === 'sorteado' ? t('Baralho Sorteado') : CLASSES[cls][baralho]?.name ?? CLASSES[cls].deckName);
+export const deckOf = (cls, baralho) => CLASSES[cls][baralho]?.deck ?? CLASSES[cls].deck;
+export function newRun(seed, cls = 'cacador', { baralho = 'base', novas = baralho === 'novo', terceiras = baralho === 'terceiro', poder = null, nivel = 0, caracteristicas = caracteristicasDe(nivel), descobertas = [], dia = null, deck = deckOf(cls, baralho) } = {}) {
+  const run = { v: 1, seed, rng: seed | 0, cls, round: 1, stage: 'missao', baralho, novas, terceiras, poder, nivel, caracteristicas, descobertas: [...descobertas], dia, moedas: 0, extra: 0, deck: [...deck], passives: [], enemies: [], quadro: {}, offer: null, stats: [], folha: {} };
   drawEnemies(run);
   for (const r of QUADRO_ROUNDS) run.quadro[r] = shuffle(run, [run.enemies[r - 1], pick(run, daRodada(r).filter(id => id !== run.enemies[r - 1]))]);
   return run;
@@ -29,24 +32,41 @@ export function drawEnemies(run) {
   if (run.stage === 'loja' && !run.offer?.options) run.offer = makeShop(run); // loja salva antes das opções sorteadas
   return run;
 }
+// Run salva por outra versão do jogo: tira cartas e passivas que não existem mais e sorteia de novo a oferta que as usava.
+// O resto do progresso fica. Sem conserto (classe que saiu do jogo ou dados incompletos), devolve null.
+export function consertaRun(run) {
+  if (!CLASSES[run.cls] || !Array.isArray(run.deck) || !Array.isArray(run.enemies) || !Array.isArray(run.passives) || !(run.round >= 1 && run.round <= LAST_ROUND) || !Number.isFinite(run.rng) || !Number.isFinite(run.seed)) return null;
+  run.stats ??= [];
+  run.deck = run.deck.filter(id => CARDS[id]); run.passives = run.passives.filter(id => PASSIVES[id]);
+  if (run.descobertas) run.descobertas = run.descobertas.filter(id => CARDS[id]);
+  for (let i = 0; run.deck.length < MIN_DECK; i++) run.deck.push(CLASSES[run.cls].deck[i % CLASSES[run.cls].deck.length]);
+  for (const r in run.quadro || {}) if (run.quadro[r].some(id => !ENEMIES[id])) { delete run.quadro[r]; if (run.stage === 'quadro' && +r === run.round) run.stage = 'missao'; }
+  drawEnemies(run);
+  const o = run.offer, some = l => !Array.isArray(l) || l.some(id => !CARDS[id]);
+  if (run.stage === 'pacote' && (!Array.isArray(o) || o.some(p => some(p?.cards)))) run.offer = makePacks(run, PACK_SIZE);
+  if (run.stage === 'passiva' && (!Array.isArray(o) || o.some(id => !PASSIVES[id]))) run.offer = ofertaPassiva(run);
+  if (run.stage === 'especial' && some(o)) run.offer = makeSpecials(run);
+  if (run.stage === 'loja' && (o.options.some(id => !SHOP[id]) || Object.values(o.show || {}).flat().some(id => typeof id === 'string' && !CARDS[id] && !PASSIVES[id]))) run.offer = makeShop(run);
+  return run;
+}
 export const enemyOf = run => run.enemies[run.round - 1];
 // A mesma luta sempre usa a mesma semente: recarregar a página não muda a sorte.
 export const battleSeed = run => Math.imul(run.seed + run.round * 7919, 2654435761) | 0;
 // O que createBattle precisa saber desta run.
-export const lutaDe = run => ({ cls: run.cls, deck: run.deck, enemyId: enemyOf(run), passives: run.passives, bonusHp: run.bonusHp, novas: run.novas, descobertas: run.descobertas, poder: run.poder, caracteristicas: run.caracteristicas, seed: battleSeed(run) });
+export const lutaDe = run => ({ cls: run.cls, deck: run.deck, enemyId: enemyOf(run), passives: run.passives, bonusHp: run.bonusHp, novas: run.novas, terceiras: run.terceiras, descobertas: run.descobertas, poder: run.poder, caracteristicas: run.caracteristicas, seed: battleSeed(run) });
 
 // ---------- Contrato da missão ----------
-// Nota e pagamento de um chefe nesta run. extra: moedas do quadro, para o mais difícil dos dois.
+// A nota da missão é a classe do contrato da run (a ascensão). O pagamento sai da dificuldade do chefe, que não aparece como letra.
+// extra: moedas do quadro, para o mais difícil dos dois.
 export function contrato(run, id = enemyOf(run), extra = run.extra) {
-  const n = nota(id, run.cls, run.caracteristicas);
-  return { nota: n, moedas: run.round === LAST_ROUND ? 0 : PAGA[n] + extra };
+  return { nota: CLASSES_CONTRATO[run.nivel || 0], moedas: run.round === LAST_ROUND ? 0 : PAGA[nota(id, run.cls, run.caracteristicas)] + extra };
 }
 // Os dois contratos do quadro. O chefe com menos chance de vitória para a classe paga mais; empate não paga a ninguém.
 export function quadroDe(run) {
   const ids = run.quadro[run.round], p = ids.map(id => chance(id, run.cls, run.caracteristicas));
   return ids.map((id, i) => ({ id, ...contrato(run, id, p[i] < p[1 - i] ? QUADRO_BONUS : 0), extra: p[i] < p[1 - i] ? QUADRO_BONUS : 0 }));
 }
-export function chooseMission(run, i) { const q = quadroDe(run)[i]; if (!q) throw new Error('Escolha inválida.'); run.enemies[run.round - 1] = q.id; run.extra = q.extra; run.stage = 'missao'; }
+export function chooseMission(run, i) { const q = quadroDe(run)[i]; if (!q) throw new Error(t('Escolha inválida.')); run.enemies[run.round - 1] = q.id; run.extra = q.extra; run.stage = 'missao'; }
 
 export function winBattle(run, stat) {
   const { nota: n, moedas } = contrato(run);
@@ -57,16 +77,18 @@ export function winBattle(run, stat) {
 }
 export function loseBattle(run, stat) { run.stats.push({ ...stat, nota: contrato(run).nota }); run.stage = 'derrota'; }
 
+// Treinamento Corrido: 2 opções. A troca de passiva da loja continua com 3.
+const ofertaPassiva = run => (BOSS_ROUNDS.includes(run.round) ? makeBossPassives(run, run.caracteristicas?.includes('passiva') ? 2 : 3) : makePassives(run));
 // Ordem: pacote, passiva, carta especial, loja.
 function afterPack(run) {
   // Sem nenhuma passiva: run salva na rodada 2 quando a primeira passiva só vinha depois dela.
-  if (PASSIVE_ROUNDS.includes(run.round) || !run.passives.length) { run.stage = 'passiva'; run.offer = (BOSS_ROUNDS.includes(run.round) ? makeBossPassives : makePassives)(run); } else afterPassive(run);
+  if (PASSIVE_ROUNDS.includes(run.round) || !run.passives.length) { run.stage = 'passiva'; run.offer = ofertaPassiva(run); } else afterPassive(run);
 }
 function afterPassive(run) {
   if (SPECIAL_ROUNDS.includes(run.round)) { run.stage = 'especial'; run.offer = makeSpecials(run); } else afterSpecial(run);
 }
 function afterSpecial(run) {
-  if (SHOP_COINS[run.round]) { run.moedas += SHOP_COINS[run.round]; run.stage = 'loja'; run.offer = makeShop(run); } else nextRound(run);
+  if (SHOP_COINS[run.round]) { run.moedas += SHOP_COINS[run.round] - (run.caracteristicas?.includes('loja') ? 1 : 0); /* Estoque Baixo */ run.stage = 'loja'; run.offer = makeShop(run); } else nextRound(run);
 }
 function nextRound(run) {
   run.offer = null;

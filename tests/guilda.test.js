@@ -6,6 +6,7 @@ import { CLASSES, poderDe } from '../src/data/classes/index.js';
 import { CARACTERISTICAS, caracteristicasDe, chance, CLASSES_CONTRATO, NIVEL_MAX, nota, ORDEM, PAGA } from '../src/data/contratos.js';
 import { DEBUG, SHOP_COINS } from '../src/data/config.js';
 import { ENEMIES } from '../src/data/enemies/index.js';
+import { PASSIVES } from '../src/data/passives/index.js';
 import * as B from '../src/engine/battle/index.js';
 import { newCreature } from '../src/engine/battle/state.js';
 import { achou, confere, contaNova, fichaNova, olha, progresso, registra } from '../src/engine/conquistas.js';
@@ -38,7 +39,7 @@ test('Quadro: rodadas 2, 3, 4, 6 e 7, dois chefes diferentes, e só o mais difí
     const run = newRun(s, cls); assert.deepEqual(Object.keys(run.quadro).map(Number), [2, 3, 4, 6, 7]);
     for (const r of [2, 3, 4, 6, 7]) {
       ate(run, r, 'quadro'); const q = quadroDe(run), [x, y] = q.map(m => chance(m.id, cls)); assert.notEqual(q[0].id, q[1].id);
-      assert.deepEqual(q.map(m => m.extra), x === y ? [0, 0] : x < y ? [1, 0] : [0, 1]); assert.equal(q[0].moedas, PAGA[q[0].nota] + q[0].extra);
+      assert.deepEqual(q.map(m => m.extra), x === y ? [0, 0] : x < y ? [1, 0] : [0, 1]); assert.equal(q[0].moedas, PAGA[nota(q[0].id, cls)] + q[0].extra);
       const antes = run.moedas, i = s % 2; chooseMission(run, i); assert.equal(enemyOf(run), q[i].id); assert.equal(contrato(run).moedas, q[i].moedas);
       winBattle(run, stat(run)); assert.equal(run.moedas, antes + q[i].moedas);
     }
@@ -51,6 +52,14 @@ test('Bolsa: o que sobra de uma loja vale na próxima, e a run antiga continua d
   const antes = run.moedas; run.offer.options[0] = 'escuro'; run.offer.used = []; useShop(run, 'escuro'); assert.equal(run.moedas, antes - SHOP.escuro.cost);
   const velha = newRun(3); for (const k of ['moedas', 'quadro', 'extra', 'caracteristicas', 'descobertas', 'folha', 'nivel']) delete velha[k];
   drawEnemies(velha); winBattle(velha, stat(velha)); takePack(velha, 0); takePassive(velha, 0); assert.equal(velha.stage, 'missao'); assert.equal(velha.moedas, velha.stats[0].moedas);
+});
+
+test('A letra da missão é a classe do contrato da run, em todo chefe, e o pagamento continua pela dificuldade', () => {
+  for (const cls in CLASSES) CLASSES_CONTRATO.forEach((letra, nivel) => {
+    const run = newRun(5, cls, { nivel });
+    for (const id in ENEMIES) { run.round = ENEMIES[id].round; const k = contrato(run, id, 0); assert.equal(k.nota, letra, id); assert.equal(k.moedas, run.round === 10 ? 0 : PAGA[nota(id, cls, run.caracteristicas)]); }
+  });
+  const run = newRun(5, 'cacador', { nivel: 3 }); assert.ok(quadroDe(Object.assign(run, { round: 2 })).every(m => m.nota === 'C')); winBattle(run, stat(run)); assert.equal(run.stats[0].nota, 'C');
 });
 
 test('Notas: dez características, uma por classe, e a dificuldade nunca cai quando a classe sobe', () => {
@@ -66,10 +75,12 @@ test('Características: cada uma muda o que diz', () => {
   const cria = (enemyId, k) => B.createBattle({ deck: Array(12).fill('cavaleiro'), enemyId, seed: 5, caracteristicas: k ? [k] : [] });
   assert.equal(cria('lobo', 'vida').sides.enemy.hp, ENEMIES.lobo.hp + 3); assert.equal(B.vidaDoChefe('lobo', ['vida']), 15);
   assert.equal(cria('lobo', 'carta').sides.enemy.hand.length, 4); assert.equal(cria('lobo').sides.enemy.hand.length, 3);
-  assert.equal(cria('lobo', 'fragil').sides.player.maxHp, 16); assert.equal(cria('rodolf', 'final').sides.enemy.hp, 50); assert.equal(cria('lobo', 'final').sides.enemy.hp, 12);
-  for (const [id, n] of [['mimico', 2], ['lince', 2], ['troll', 3]]) { const b = cria(id, 'mao'); assert.equal(b.sides.player.hand.length, n); assert.equal(b.sides.player.deck.length + n, 12); }
-  for (const id of Object.keys(ENEMIES)) { const b = cria(id, 'plantao'); B.mulligan(b, []); const n = b.sides.enemy.board.length, base = cria(id); B.mulligan(base, []); assert.equal(n - base.sides.enemy.board.length, ENEMIES[id].round >= 6 ? 1 : 0, id); }
-  for (const [k, n] of [[null, 2], ['fas', 3]]) { const b = cria('silverpawn', k); B.mulligan(b, []); b.sides.enemy.hp = 5; B.endTurn(b); assert.equal(b.sides.enemy.board.filter(c => c.id === 'fa_ficha').length, n); }
+  assert.equal(cria('lobo', 'fragil').sides.player.maxHp, 15); for (const id in ENEMIES) assert.equal(cria(id, 'final').sides.player.hand.length, 2, id);
+  assert.equal(B.createBattle({ deck: Array(12).fill('cavaleiro'), enemyId: 'lince', caracteristicas: ['mao', 'final'] }).sides.player.hand.length, 2); // não somam
+  for (const [id, n] of [['mimico', 3], ['lince', 2], ['troll', 2], ['silverpawn', 2], ['medusa', 3]]) { const b = cria(id, 'mao'); assert.equal(b.sides.player.hand.length, n); assert.equal(b.sides.player.deck.length + n, 12); }
+  for (const [k, vale] of [['plantao', r => r >= 6], ['fas', r => r === 5 || r === 7]]) for (const id of Object.keys(ENEMIES)) { const b = cria(id, k); B.mulligan(b, []); const n = b.sides.enemy.board.length, base = cria(id); B.mulligan(base, []); assert.equal(n - base.sides.enemy.board.length, vale(ENEMIES[id].round) ? 1 : 0, id); }
+  for (const [nivel, dif] of [[3, 0], [4, 1]]) { const run = ate(newRun(7, 'hacker', { nivel }), 3, 'pacote'), tinha = run.moedas; ate(run, 3, 'loja'); assert.equal(run.moedas - tinha, SHOP_COINS[3] - dif); }
+  for (const [nivel, n] of [[7, 3], [8, 2]]) for (let s = 1; s < 20; s++) { const run = ate(newRun(s, 'cacador', { nivel }), 5, 'passiva'); assert.equal(run.offer.length, n); assert.ok(run.offer.some(id => PASSIVES[id].boss)); }
   for (let s = 1; s < 60; s++) {
     assert.equal(makePacks(newRun(s, 'hacker', { nivel: 2 })).filter(p => p.fechado).length, 1); assert.ok(makePacks(newRun(s, 'hacker', { nivel: 1 })).every(p => !p.fechado));
     const loja = newRun(s, 'hacker', { nivel: 4 }); Object.assign(loja, { round: 5, moedas: 4, passives: ['colete'] }); assert.equal(makeShop(loja).options.length, 2);
@@ -121,7 +132,7 @@ test('Funcionário do Mês: a carta que mais causou dano na run', () => {
 test('Serviço do Dia: a data define tudo, e o resumo serve para colar', () => {
   assert.equal(hoje(new Date(2026, 11, 27, 23, 59)), '2026-12-27'); assert.deepEqual(servicoDoDia('2026-12-27'), servicoDoDia('2026-12-27'));
   const vistos = new Set(), decks = new Set(); for (let d = 1; d < 29; d++) { const s = servicoDoDia(`2027-02-${String(d).padStart(2, '0')}`); vistos.add(s.cls + s.poder); decks.add(s.deck.join());
-    const l = [...CLASSES[s.cls].deck, ...CLASSES[s.cls].novo.deck], q = (d, id) => d.filter(x => x === id).length; assert.equal(s.deck.length, 10); assert.ok(s.deck.every(id => q(s.deck, id) <= q(l, id))); assert.ok(s.cls !== 'shinobi' || s.deck.some(id => CARDS[id].type === 'arma')); assert.equal(s.caracteristicas.length, 2); } assert.ok(vistos.size > 5); assert.ok(decks.size > 24);
+    const l = [...CLASSES[s.cls].deck, ...CLASSES[s.cls].novo.deck, ...CLASSES[s.cls].terceiro.deck], q = (d, id) => d.filter(x => x === id).length; assert.equal(s.deck.length, 10); assert.ok(s.deck.every(id => q(s.deck, id) <= q(l, id))); assert.ok(s.cls !== 'shinobi' || s.deck.some(id => CARDS[id].type === 'arma')); assert.equal(s.caracteristicas.length, 2); } assert.ok(vistos.size > 5); assert.ok(decks.size > 24);
   const x = runDoDia('2026-12-27'), y = runDoDia('2026-12-27'); assert.deepEqual(x, y); assert.deepEqual(x.deck, servicoDoDia('2026-12-27').deck); ate(x, 3, 'quadro'); ate(y, 3, 'quadro'); assert.deepEqual(x, y); assert.deepEqual(x.descobertas, []);
   ate(x, 4, 'missao'); loseBattle(x, { ...stat(x), won: false }); assert.match(resumoDoDia(x), /^Guild for Hire · Serviço de 27\/12: .+, rodada 4, caí para: .+\. \d+ turnos\. 🟩🟩🟩🟥$/u);
   const f = fichaNova(); fechaRun(f, x); assert.ok(f.dias['2026-12-27']); assert.equal(f.soma.dias, 1); assert.equal(nivelLiberado(f, x.cls), 0);

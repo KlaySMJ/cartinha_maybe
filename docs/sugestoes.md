@@ -31,7 +31,7 @@ Escrito em 27/12/2026, durante a implantação dos sistemas da guilda. **Nada da
 - **Plantão:** depois da rodada 10, chefes em ordem sorteada, cada um com uma característica a mais. Reaproveita as dez características.
 - **Do Outro Lado do Balcão:** jogar com o baralho de um chefe vencido.
 - **Finais diferentes** conforme a classe do contrato.
-- **Quarta classe**, só com as três atuais niveladas. A Vó continua sendo a minha favorita.
+- **Quarta classe**, só com as três atuais niveladas. Propostas em `docs/fase-7-proposta.md`.
 
 ## Conquistas adicionais
 

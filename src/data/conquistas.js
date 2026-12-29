@@ -3,7 +3,9 @@
 //   quando: 'luta' vale a qualquer momento da luta; 'venceu', só ao vencer uma luta; 'run', só ao vencer a run; 'ficha', depende do que está salvo.
 // valor(f) e meta: as que contam de pouco em pouco; a tela mostra a barra e ok é dispensado.
 // grupo e grau: conquista progressiva, com vários patamares. A tela junta o grupo num cartão só; premio é opcional e vem no último grau.
+// Os textos são traduzidos em src/idiomas/aplica.js, menos nome e req das progressivas, que são montados aqui.
 // secreta: aparece como "???" até ser feita.
+import { local, t } from '../idiomas/index.js';
 import { CARDS } from './cards/index.js';
 import { CLASSES } from './classes/index.js';
 import { ENEMIES } from './enemies/index.js';
@@ -24,7 +26,8 @@ export const TIPOS = { titulo: 'Título', verso: 'Verso', moldura: 'Moldura', si
 
 // Conquista progressiva: um objeto por patamar. req usa # no lugar da meta.
 const ROMANO = ['I', 'II', 'III', 'IV'];
-const graus = (cat, grupo, nome, req, valor, metas, textos, premio) => Object.fromEntries(metas.map((meta, i) => [`${grupo}${i + 1}`, { cat, grupo, grau: i + 1, de: metas.length, nome: `${nome} ${ROMANO[i]}`, texto: textos[i], req: (Array.isArray(req) ? req[i] : req).replace('#', meta.toLocaleString('pt-BR')), quando: 'ficha', meta, valor, premio: i === metas.length - 1 ? premio : undefined }]));
+export const PROGRESSIVAS = []; // nomes e pedidos como foram escritos, para conferir as traduções
+const graus = (cat, grupo, nome, req, valor, metas, textos, premio) => PROGRESSIVAS.push(nome, ...[req].flat()) && Object.fromEntries(metas.map((meta, i) => [`${grupo}${i + 1}`, { cat, grupo, grau: i + 1, de: metas.length, nome: `${t(nome)} ${ROMANO[i]}`, texto: textos[i], req: t(Array.isArray(req) ? req[i] : req).replace('#', meta.toLocaleString(local)), quando: 'ficha', meta, valor, premio: i === metas.length - 1 ? premio : undefined }]));
 const rec = k => f => f.rec[k] || 0, soma = k => f => f.soma[k] || 0;
 
 export const CONQUISTAS = {
@@ -75,7 +78,7 @@ export const CONQUISTAS = {
   ...graus('numeros', 'arma', 'Porte de Espada', 'Ataque com uma arma de # ou mais de ataque.', rec('arma'), [8, 14, 22], ['Registro em dia. Bom senso, nem tanto.', 'Não passa mais no detector. O detector foge.', 'A espada agora tem espada.'], titulo('Lâmina Registrada')),
   ...graus('numeros', 'turma', 'Contratação em Massa', 'Ponha # criaturas suas em campo no mesmo turno.', rec('invocou'), [3, 5, 8], ['Leu os currículos na vertical.', 'O refeitório pediu socorro.', 'Ninguém sabe o nome de ninguém.'], verso('Fila de Admissão', '#c98a2c', '#ffd34d', 'M5 8a2 2 0 1 0 .1 0M12 8a2 2 0 1 0 .1 0M19 8a2 2 0 1 0 .1 0M2 20q3-8 6 0M9 20q3-8 6 0M16 20q3-8 6 0')),
   ...graus('numeros', 'combo', 'Dois Coelhos', 'Destrua # criaturas inimigas com uma única ação.', rec('acao'), [2, 3], ['Uma cajadada. O cajado pediu férias.', 'O terceiro coelho só estava passando.'], sineta('Cajadada', '#c98a4b', '#8f5a2c', '#ffffff')),
-  ...graus('numeros', 'cura', 'Atestado Médico', 'Recupere # de vida no mesmo turno.', rec('cura'), [5, 8, 12], ['Sopa resolve quase tudo.', 'O médico assinou sem olhar.', 'Voltou melhor do que nasceu.'], titulo('Caso de Estudo')),
+  ...graus('numeros', 'cura', 'Atestado Médico', 'Restaure # de vida no mesmo turno.', rec('cura'), [5, 8, 12], ['Sopa resolve quase tudo.', 'O médico assinou sem olhar.', 'Voltou melhor do que nasceu.'], titulo('Caso de Estudo')),
   ...graus('numeros', 'escudo', 'Seguro Contra Tudo', 'Anule # danos na mesma luta, com Fumaça, bloqueio ou escudo.', rec('protecao'), [3, 6, 10], ['Leu a apólice. Funcionou.', 'O chefe errou? Não. Você é que é caro.', 'A seguradora faliu. Você, não.'], moldura('Blindada', 'repeating-linear-gradient(90deg,#77809d 0 18px,#aeb7cc 18px 22px)', '#ffffff')),
   ...graus('numeros', 'disco', 'Vira o Disco', 'Ative a mesma passiva # vezes na mesma luta.', rec('ativacao'), [5, 9, 14], ['É boa. Mas é a mesma.', 'O vizinho já sabe a letra.', 'A passiva pediu para ser ativa.'], sineta('Disco Riscado', '#3b3560', '#1a1020', '#e8503a')),
   ...graus('numeros', 'efeito', 'Efeito Colateral', 'Cause # de dano por efeitos, sem contar ataques, na mesma luta.', rec('efeitos'), [20, 40, 70], ['Estava na bula. Em letra pequena.', 'A bula virou livro.', 'O livro virou série.'], titulo('Contraindicado')),

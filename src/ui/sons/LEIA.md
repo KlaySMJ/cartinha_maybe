@@ -38,6 +38,7 @@ Coloque aqui os sons em `.mp3` com estes nomes e rode `npm run montar`.
 | `compra` | Compra na loja |
 | `maquina` | Telas de recompensa |
 | `lampada` | Derrota |
+| `especial` | Ainda não existe: entrada de carta especial. Sem ele, toca a magia da classe |
 | `musica` | Música do menu, das escolhas de cartas e das missões |
 | `musica_loja` | Música da loja |
 | `musica_final` | Música da luta da última rodada, seja qual for o chefe |
