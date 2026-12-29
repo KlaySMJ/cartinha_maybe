@@ -1,0 +1,60 @@
+# E-Ghoul (quarta classe): decisões de 29/12/2026
+
+Complementa `docs/fase-7-proposta.md`, do branch `prd-fases-0-1`, e vale no lugar da "Etapa 3" de lá. **Nada está no jogo nem foi medido.**
+
+| Etapa | Situação |
+|---|---|
+| 3. Baralho 3, Cemitério de Pets | Mudanças pedidas por K aplicadas |
+| Poderes alternativos | Números de K |
+| Passivas liberáveis dos baralhos 2 e 3 | Aprovadas por K |
+| 4. Recompensas de cada tipo | Em andamento, começando por Ghosting |
+| 5. Outras passivas da classe | Falta |
+| 6. Cartas especiais | Falta |
+
+A passiva da classe, Contatos Antigos, vale para os três baralhos.
+
+## Baralho 3: Cemitério de Pets
+
+| Qtd. | Carta | Tipo | Custo | Texto |
+|---|---|---|---|---|
+| 2 | Pega! | Magia | 1 | Descarte até 2 cartas. Compre a mesma quantidade. |
+| 2 | Cachorrinho | Criatura | 2 | 2/2. Ao entrar: descarte 1 carta. Ao ser removido do descarte: é invocado e causa 1 de dano a todos os inimigos. Uma vez por luta. |
+| 1 | Ursinho Suspeito | Criatura | 2 | 1/4. No início do seu turno, remova 1 carta do seu descarte. |
+| 1 | Hamster Imortal | Criatura | 2 | 2/3. Ao entrar: remova até 2 cartas do seu descarte. Recebe +1/+1 para cada uma. |
+| 1 | Uivo Solitário | Campo | 2 | Por 3 turnos: no fim do seu turno, remova 1 carta do seu descarte e cause 1 de dano a todos os inimigos. |
+| 1 | Caramelo Desenterrado | Criatura | 3 | 3/3. Ao entrar: se você removeu uma carta do descarte neste turno, destrua uma criatura inimiga. |
+| 1 | Poodle do Inferno | Criatura | 4 | 3/4. Ao entrar: remova até 3 cartas do seu descarte. Cause 1 de dano a todas as criaturas inimigas para cada uma. |
+| 1 | Hora da Ração | Magia | 4 | Remova 2 cartas do seu descarte. Destrua 2 criaturas inimigas aleatórias. |
+
+**Leituras nossas, a confirmar:** custo 2 do Cachorrinho; Hora da Ração só destrói criaturas inimigas; atributos e custos que K não citou ficaram como estavam; o Cachorrinho invocado some ao morrer e não ativa o Ao entrar.
+
+## Poderes alternativos
+
+| Poder | Efeito | Requisito | Recarga | Como liberar |
+|---|---|---|---|---|
+| Ghosting | Descarte 1 carta. Compre 1 carta. | Descartar 2 cartas | 2 | Descarte 60 cartas com a E-Ghoul |
+| Soltar o Furão | Coloque um Furão 3/3 com Investida no seu descarte. Ao ser removido de lá, ele é invocado. | Descartar 3 cartas | 3 | Invoque 25 criaturas do descarte com a E-Ghoul |
+
+**Escolhas nossas, a confirmar:** requisitos, formas de liberar, custo 3 do Furão e ele sumir ao morrer.
+
+**Risco:** no baralho 1 nada remove cartas do descarte, e o Furão fica fraco lá.
+
+## Passivas liberáveis
+
+| Baralho | Passiva | Efeito |
+|---|---|---|
+| Recaída | Contato Fixado | No começo de cada luta, uma criatura aleatória do seu baralho vai para o descarte. |
+| Recaída | Dessa Vez é Diferente | Em cada luta, a primeira criatura invocada do seu descarte recebe +2/+2. |
+| Cemitério de Pets | Osso Enterrado | Comece cada luta com um Cachorrinho no descarte. |
+| Cemitério de Pets | Barriga Cheia | A cada 2 turnos, ao remover uma carta do seu descarte, restaure 2 de vida. |
+
+## Recompensas de Ghosting (proposta, falta K revisar)
+
+| Carta | Tipo | Custo | Texto |
+|---|---|---|---|
+| Indireta | Magia | 1 | Cause 2 de dano a uma criatura. Se você descartou uma carta neste turno, cause 4. |
+| Vai e Volta | Criatura | 1 | 1/2. Ao descartar: no fim do turno, volta para a sua mão. |
+| Mensagem Repetida | Magia | 1 | Descarte 1 carta. O Ao descartar dela ativa duas vezes. |
+| Deixou no Vácuo | Magia | 2 | Ao jogar ou descartar: uma criatura inimiga perde o próximo ataque. |
+| Stalker de Lençol | Criatura | 3 | 2/4. Uma vez por turno, quando você descarta uma carta, cause 1 de dano a um inimigo aleatório. |
+| Médium Sem Sinal | Criatura | 4 | 3/4. Ao entrar: descarte 1 carta. Invoque dois Fantasminhas 1/1. |
