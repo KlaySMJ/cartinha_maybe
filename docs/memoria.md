@@ -98,6 +98,7 @@ JavaScript puro em módulos, sem framework. O esbuild junta `src` em `dist`. Ima
 | `npm test` | Confere os dados, monta e testa. Em 29/12: 257 testes, todos passam |
 | `npm run validar` | Confere os dados: ids repetidos ou inexistentes, efeitos sem registro, arquivos que faltam, cartas inacessíveis e traduções. Também roda dentro do `montar`, que para se houver problema |
 | `npm run referencia -- 40` | Retrato do balanceamento, com sementes fixas, para comparar antes e depois de uma mudança (cerca de 4 min) |
+| `npm run notas -- <commit>` | Lista como as cartas e passivas eram naquele commit, para a nota da atualização (`src/data/notas.js`) |
 | `npm run simular -- 100 shinobi normal arqueira` | Mede uma luta. Classe pode ser `todas`; nível, `rapido`, `normal` ou `forte` |
 | `npm run simular -- 100 hacker normal --novo` | Runs com o segundo baralho. `--novas`: baralho original com o quinto tipo. `--descobertas`, `--nivel=5` (classe A) e `--poder=entrevista` também funcionam |
 | `npm run classificar` | Mede cada chefe por classe e grava as notas dos contratos (cerca de 7 min) |

@@ -1443,3 +1443,5 @@ Cada patamar é uma conquista com frase própria. O prêmio vem no último.
 - Conta para conquistas, descobertas e para a Ficha, mas não abre classe de contrato.
 
 **Ajustes** (botão no topo de qualquer tela): volume da música, volume dos efeitos e velocidade das animações, de 50% a 300%. Ficam salvos no navegador.
+
+**Patch notes** (botão no menu): o que mudou em cada atualização, com cartas, passivas e contratos lado a lado, antes e agora.

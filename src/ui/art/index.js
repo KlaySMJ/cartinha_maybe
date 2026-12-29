@@ -1,5 +1,6 @@
 // Devolve o desenho de uma carta, herói ou passiva. Sem desenho, usa o emoji da definição.
 import { abobora } from './characters/abobora.js';
+import { antigas } from './characters/antigas.js';
 import { arqueira } from './characters/arqueira.js';
 import { blablaArte } from './characters/blabla.js';
 import { brejo } from './characters/brejo.js';
@@ -38,7 +39,7 @@ import { terceirosArte } from './characters/terceiros.js';
 import { trolls } from './characters/trolls.js';
 import { vampiro } from './characters/vampiro.js';
 
-const ART = { ...terceirosArte, ...cacador, ...cacadorRecompensas, ...neutras, ...ratos, ...lobos, ...gosmas, ...goblins, ...esqueletos, ...cogumelos, ...brejo, ...trolls, ...passivas, ...shinobi, ...hacker, ...mimico, ...disco, ...vampiro, ...silverpawn, ...especiais, ...medusa, ...flautista, ...abobora, ...passivasBoss, ...compra, ...paladino, ...feiticeira, ...arqueira, ...loja, ...grupos, ...linceArte, ...cobraArte, ...contrarioArte, ...blablaArte, ...novosArte, ...descobertasArte, ...rodolfArte, ...planilha };
+const ART = { ...antigas, ...terceirosArte, ...cacador, ...cacadorRecompensas, ...neutras, ...ratos, ...lobos, ...gosmas, ...goblins, ...esqueletos, ...cogumelos, ...brejo, ...trolls, ...passivas, ...shinobi, ...hacker, ...mimico, ...disco, ...vampiro, ...silverpawn, ...especiais, ...medusa, ...flautista, ...abobora, ...passivasBoss, ...compra, ...paladino, ...feiticeira, ...arqueira, ...loja, ...grupos, ...linceArte, ...cobraArte, ...contrarioArte, ...blablaArte, ...novosArte, ...descobertasArte, ...rodolfArte, ...planilha };
 export const portrait = (id, icon) => ART[id]?.() ?? `<span class="emoji">${icon}</span>`;
 export const heroPortrait = (id, icon) => portrait('heroi_' + id, icon);
 export const drawn = () => Object.keys(ART);

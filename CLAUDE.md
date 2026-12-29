@@ -408,6 +408,17 @@ Cartas revistas por K nas planilhas. **Sem medir no simulador, por ordem dele: p
 - **Leituras nossas, a confirmar:** a compra do Especialista em Cofres é automática; Curto-Circuito até 6 no total; o J.I.A.D. conta para o Robô de Corda; Rastrear não pode ser recusado e, com a mão cheia, perde a criatura; Chefe do Clã com alvos aleatórios; o Caminhão atira mesmo se morrer; a lista de quem não é rastreado; frases, traduções, desenhos, efeitos das especiais e vozes emprestadas.
 - **Falta:** as cartas novas no brief de imagens e as vozes próprias.
 
+## Patch notes (29/12)
+
+Pedido de K: botão no menu com as notas da atualização. A primeira traz tudo de 29/12, e as mudanças mostram a carta como era e como ficou.
+
+- **Janela:** abas Novidades, Cartas (por classe e neutras), Chefes (passivas e cartas) e Contrato (ascensão). Clicar em uma carta amplia a versão clicada.
+- **Dados:** `src/data/notas.js`, a nota mais nova primeiro. Só guarda como era; o "agora" vem do jogo ou da nota seguinte. **Toda mudança de carta, passiva ou característica precisa entrar na nota do dia.**
+- **Nota nova:** `npm run notas -- <commit de antes>` escreve as listas. Depois, escreva as novidades e traduza em `en.js` e `es.js`.
+- **Código:** `src/ui/notas.js`; testes em `tests/notas.test.js`. Desenhos que saíram do jogo ficam em `characters/antigas.js`. Ao trocar o desenho de uma carta, leve o antigo para lá e aponte com `arte`.
+- **De fora, de propósito:** trocas só de redação e a passiva secreta do Rodolf (com as Presas do Javali), para não estragar a surpresa.
+- **Junção:** o ramo `prd-fases-0-1` (Fases 0 a 6) foi juntado aqui com a "Versão sempre atual".
+
 ## Depois
 
 - **Ajustes pontuais:** feitos.

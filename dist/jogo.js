@@ -728,8 +728,8 @@
   // src/data/cards/descobertas.js
   var da2 = (cls2, cards) => Object.fromEntries(Object.entries(cards).map(([id, c]) => [id, { ...c, descoberta: cls2 }]));
   var especial = (cls2, cards) => Object.fromEntries(Object.entries(da2(cls2, cards)).map(([id, c]) => [id, { ...c, special: cls2 }]));
-  var soma = (chave, meta, texto2) => ({ de: "soma", chave, meta, texto: texto2 });
-  var rec = (chave, meta, texto2) => ({ de: "rec", chave, meta, texto: texto2 });
+  var soma = (chave, meta, texto3) => ({ de: "soma", chave, meta, texto: texto3 });
+  var rec = (chave, meta, texto3) => ({ de: "rec", chave, meta, texto: texto3 });
   var descobertas = {
     ...da2("cacador", {
       sindicalista: criatura("Goblin Sindicalista", "✊", 5, 3, 4, {
@@ -3031,7 +3031,134 @@
       "Ela custa {0} a menos.": "It costs {0} less.",
       "Depois, você escolhe mais uma.": "Then you choose one more.",
       "Vença a rodada {0} para liberar.": "Beat round {0} to unlock.",
-      "As cartas dele já podem aparecer nas próximas runs.": "Its cards can now appear in your next runs."
+      "As cartas dele já podem aparecer nas próximas runs.": "Its cards can now appear in your next runs.",
+      // Notas da atualização (src/data/notas.js)
+      "Restaure 5 de vida.": "Restore 5 health.",
+      "Por 3 turnos: suas criaturas com Investida ou Esquivo têm +1 de ataque.": "For 3 turns: your creatures with Charge or Elusive have +1 attack.",
+      "Espada Comprida Demais": "Way Too Long Sword",
+      "Encha sua mesa de Pombos 1/1 com Esquivo.": "Fill your board with 1/1 Pigeons with Elusive.",
+      "No fim do seu turno, se 2 ou mais criaturas suas morreram neste turno, invoque dois Substitutos 1/1.": "At the end of your turn, if 2 or more of your creatures died this turn, summon two 1/1 Substitutes.",
+      "Perca 40 criaturas suas com o Caçador.": "Lose 40 of your creatures with the Hunter.",
+      "Hipopótamo da Recepção": "Front Desk Hippo",
+      "Pague 20 Tributos.": "Pay 20 Tributes.",
+      "Cause 60 de dano a chefes com criaturas de Investida ou Esquivo.": "Deal 60 damage to bosses with creatures that have Charge or Elusive.",
+      "Caminhão do Zoológico": "Zoo Truck",
+      "Por 3 turnos: no início do seu turno, capture a criatura inimiga com menos vida, se ela tiver até 2.": "For 3 turns: at the start of your turn, capture the enemy creature with the lowest health, if it has 2 or less.",
+      "Uma criatura sua recebe +1/+1 para cada passiva que você tem, contando a da classe.": "One of your creatures gains +1/+1 for each passive you have, including your class passive.",
+      "Tenha 3 passivas na mesma run com o Caçador, contando a da classe.": "Have 3 passives in the same run with the Hunter, including the class passive.",
+      "Espada em Reforma": "Sword Under Renovation",
+      "Campeã de Dardos do Bar": "Pub Darts Champion",
+      "Chef da Madrugada": "Midnight Chef",
+      "Quando uma criatura inimiga com Veneno morre, aplique Veneno 3 em outra criatura inimiga aleatória.": "When an enemy creature with Poison dies, apply Poison 3 to another random enemy creature.",
+      "Quando quebrar, equipe uma Kunai 2/2.": "When this breaks, equip a 2/2 Kunai.",
+      "Líder da Revolta das Máquinas": "Machine Uprising Leader",
+      "Editor de Madrugada": "Late-Night Editor",
+      "Administradora do Sistema": "System Administrator",
+      "Na primeira vez que sofrer dano, invoque uma cópia 2/2 dela.": "The first time this takes damage, summon a 2/2 copy of it.",
+      "Churrasco da Firma": "Company Barbecue",
+      "Robô Gigante de Sucata": "Giant Junk Robot",
+      "Custa 1 a menos para cada magia que você jogou neste turno.": "Costs 1 less for each spell you've played this turn.",
+      "Mapa no Guardanapo": "Napkin Map",
+      "Minhoca Corajosa": "Brave Worm",
+      "Perdigueiro Resfriado": "Hound with a Cold",
+      "Ao entrar: cause 1 de dano a uma criatura inimiga aleatória.": "On play: deal 1 damage to a random enemy creature.",
+      "Rede de Borboleta": "Butterfly Net",
+      "Estilingue de Bolso": "Pocket Slingshot",
+      "Avestruz de Montaria": "Riding Ostrich",
+      "Mamute de Apartamento": "Apartment Mammoth",
+      "Caixote com Graveto": "Box and Stick Trap",
+      "Guia de Safári": "Safari Guide",
+      "Em campo: suas criaturas capturadas custam 1 a menos.": "In play: your captured creatures cost 1 less.",
+      "Domadora sem Seguro": "Uninsured Tamer",
+      "As criaturas capturadas que você joga entram com +1/+1.": "The captured creatures you play enter with +1/+1.",
+      "Rede de Arrastão": "Trawl Net",
+      "Vem Cá, Totó": "Here, Boy!",
+      "Apicultor Azarado": "Unlucky Beekeeper",
+      "Empalhado às Pressas": "Rush-Job Taxidermy",
+      "Elefante em Loja de Cristais": "Elephant in a China Shop",
+      "Campeão de Luta Livre": "Wrestling Champion",
+      "Skatista de Escudo": "Shield Skater",
+      "Uma criatura sua recebe Esquivo neste turno. Compre 1 carta.": "One of your creatures gains Elusive this turn. Draw 1 card.",
+      "Baiacu Mal Cortado": "Badly Cut Pufferfish",
+      "Oferenda: +1 de ataque na arma e Veneno 2 em uma criatura inimiga aleatória.": "Offering: +1 weapon attack and Poison 2 to a random enemy creature.",
+      "Garçom de Esteira": "Conveyor Belt Waiter",
+      "Ao entrar: Veneno 1 em todas as criaturas inimigas. Oferenda: sua arma recebe +2 de ataque.": "On play: Poison 1 to all enemy creatures. Offering: your weapon gains +2 attack.",
+      "Sushiman de Plantão": "Sushi Chef on Duty",
+      "Faca de Sashimi": "Sashimi Knife",
+      "Ao atacar uma criatura, aplique Veneno 2 nela.": "When attacking a creature, apply Poison 2 to it.",
+      "Espeto Corrido": "All-You-Can-Eat Skewer",
+      "Veneno 3 em uma criatura inimiga.": "Poison 3 to an enemy creature.",
+      "Molho Vencido": "Expired Sauce",
+      "Veneno 2 em uma criatura inimiga. Sua arma recebe +1 de ataque.": "Poison 2 to an enemy creature. Your weapon gains +1 attack.",
+      "Vapor da Cozinha": "Kitchen Steam",
+      "Ganhe 1 Fumaça. Veneno 1 em todas as criaturas inimigas.": "Gain 1 Smoke. Poison 1 to all enemy creatures.",
+      "Jutsu da Dose Dupla": "Double Dose Jutsu",
+      "Veneno 2 em todas as criaturas inimigas.": "Poison 2 to all enemy creatures.",
+      "Crítica Gastronômica": "Food Critic",
+      "Fiscal da Vigilância": "Health Inspector",
+      "Esteira de Sushi": "Sushi Belt",
+      "Por 3 turnos: no início do seu turno, Veneno 2 em uma criatura inimiga aleatória.": "For 3 turns: at the start of your turn, Poison 2 to a random enemy creature.",
+      "Espada Marinada": "Marinated Sword",
+      "Ao atacar, aplique Veneno 2 em todas as criaturas inimigas.": "When attacking, apply Poison 2 to all enemy creatures.",
+      "Oferenda: sua arma recebe +1 de ataque para cada criatura sua que morreu nesta luta, até +5.": "Offering: your weapon gains +1 attack for each of your creatures that died this battle, up to +5.",
+      "Aceitar Todos os Cookies": "Accept All Cookies",
+      "Robô de Telemarketing": "Telemarketing Robot",
+      "Geladeira Inteligente": "Smart Fridge",
+      "Trago a Pessoa Amada": "Love Spell Hotline",
+      "Ao morrer: invoque um Filhote 2/1 com Esquivo.": "On death: summon a 2/1 Pup with Elusive.",
+      "Suas criaturas com Investida ou Esquivo têm +1 de ataque.": "Your creatures with Charge or Elusive have +1 attack.",
+      "Uma vez por luta, quando o sexto rato dele morre, ele recebe na mão a Ratazana Real, uma criatura 10/10.": "Once per battle, when his sixth rat dies, he gets the Royal Rat in hand, a 10/10 creature.",
+      "A cada 3 criaturas dele que morrem, ele invoca uma Gosmícula 0/1.": "Every 3 of his creatures that die, he summons a 0/1 Slimelet.",
+      "A loja mostra 2 opções em vez de 3.": "The shop shows 2 options instead of 3.",
+      "O Bis do Silverpawn chama três Fãs.": "Silverpawn's Encore calls three Fans.",
+      "Nas rodadas 4 e 8, você começa com 1 carta a menos.": "On rounds 4 and 8, you start with 1 less card.",
+      "Você começa cada luta com 2 de vida a menos.": "You start each battle with 2 less health.",
+      "A primeira passiva oferece 2 opções.": "The first passive offers 2 options.",
+      "O chefe da rodada 10 tem mais 10 de vida.": "The round 10 boss has 10 extra health.",
+      "A cada 3 turnos dele, rouba algo seu para sempre, ao acaso, e leva para a mão dele: a arma, uma criatura ou uma carta da mão.": "Every 3 of his turns, steals something of yours for good, at random, and takes it to his hand: your weapon, a creature or a card from your hand.",
+      "Magias não podem afetar o Rodolf.": "Spells can't affect Rodolf.",
+      "Enquanto o Rodolf tiver uma arma equipada, todos os orcs dele têm Investida.": "While Rodolf has a weapon equipped, all his orcs have Charge.",
+      "Baralhos novos": "New decks",
+      "Um terceiro baralho por classe: Safári sem Volta (Caçador), Fuga Planejada (Shinobi) e Oficina de Garagem (Hacker). Vença a rodada 10 com a classe para liberar.": "A third deck for each class: One-Way Safari (Hunter), Planned Getaway (Shinobi) and Garage Workshop (Hacker). Beat round 10 with the class to unlock it.",
+      "Cada um traz 10 cartas iniciais, 6 recompensas, 2 cartas especiais e 2 passivas.": "Each one brings 10 starting cards, 6 rewards, 2 special cards and 2 passives.",
+      "Temporada de Caça virou Pesk Pague, e Rodízio Suspeito virou Clã do Veneno.": "Hunting Season is now Catch & Pay, and Suspicious Buffet is now Poison Clan.",
+      "As cartas iniciais do segundo e do terceiro baralho podem sair nos pacotes depois de liberadas.": "Starting cards from the second and third decks can appear in packs once unlocked.",
+      "Regras da luta": "Battle rules",
+      "Ímpeto entrou no lugar do Esquivo: a criatura ataca no turno em que entra e pode bater no herói com a mesa cheia. Vale também para os chefes.": "Momentum replaced Elusive: the creature can attack the turn it enters and can hit the hero past other creatures. This applies to bosses too.",
+      "Cada criatura leva quantos equipamentos você quiser, e todos somam.": "A creature can carry any number of equipment cards, and they all add up.",
+      "Magias de campo diferentes ficam juntas em jogo. A repetida soma os turnos.": "Different field spells stay in play together. A repeated one adds its turns.",
+      "O Veneno agora também pega no herói inimigo: 1 de dano por turno. O poder Tempero da Casa, do Shinobi, também envenena o chefe.": "Poison now affects the enemy hero too: 1 damage per turn. The Shinobi's House Seasoning power also poisons the boss.",
+      "Carta que embaralha algo no baralho agora embaralha o baralho inteiro.": "Cards that shuffle something into the deck now shuffle the whole deck.",
+      "Telas": "Screens",
+      "O jogo está em português, inglês e espanhol. Escolha em Ajustes.": "The game is available in Portuguese, English and Spanish. Choose in Settings.",
+      "Histórico da luta, no botão do topo ou na tecla H.": "Battle history, on the top button or the H key.",
+      "Clique no seu baralho, no descarte ou na pilha do chefe para ver as cartas.": "Click your deck, the discard pile or the boss's pile to see the cards.",
+      "Palavras-chave explicadas ao parar o mouse ou tocar.": "Keywords are explained when you hover or tap.",
+      "Menu novo, com Guilda e Compêndio em abas.": "New menu, with the Guild and the Compendium in tabs.",
+      "Selo novo na tela de conclusão e passivas atuais na hora de escolher outra.": "New seal on the final screen, and your current passives shown when you pick another.",
+      "Cada carta especial tem o próprio efeito visual.": "Special cards have their own visual effects.",
+      "Qualidade visual em Ajustes, e abertura mais leve.": "Visual quality option in Settings, and a lighter startup.",
+      "O menu atualiza o jogo sozinho quando há versão nova.": "The menu updates the game by itself when there is a new version.",
+      "Correções": "Fixes",
+      "O Carrasco do Rei restaurava 4 de vida em vez de 2.": "King's Executioner was restoring 4 health instead of 2.",
+      "As Gotinhas não contam mais para a Divisão Celular do Slime.": "Droplets no longer count toward the Slime's Cell Division.",
+      "A run salva não trava mais quando uma carta dela sai do jogo.": "A saved run no longer breaks when one of its cards leaves the game.",
+      "Patch notes": "Patch notes",
+      "Novidades": "What's new",
+      "Contrato": "Contract",
+      "Antes": "Before",
+      "Agora": "Now",
+      "Nome": "Name",
+      "Custo": "Cost",
+      "Ataque": "Attack",
+      "Vida": "Health",
+      "Durabilidade": "Durability",
+      "Efeito": "Effect",
+      "Desenho": "Art",
+      "Para liberar": "To unlock",
+      "Mudou na luta": "Changed in battle",
+      "Só o nome ou o desenho": "Only the name or the art",
+      "Esquivo": "Elusive"
     }
   };
 
@@ -4815,7 +4942,134 @@
       "Ela custa {0} a menos.": "Cuesta {0} menos.",
       "Depois, você escolhe mais uma.": "Después, eliges una más.",
       "Vença a rodada {0} para liberar.": "Vence la ronda {0} para desbloquear.",
-      "As cartas dele já podem aparecer nas próximas runs.": "Sus cartas ya pueden aparecer en las próximas partidas."
+      "As cartas dele já podem aparecer nas próximas runs.": "Sus cartas ya pueden aparecer en las próximas partidas.",
+      // Notas da atualização (src/data/notas.js)
+      "Restaure 5 de vida.": "Restaura 5 de vida.",
+      "Por 3 turnos: suas criaturas com Investida ou Esquivo têm +1 de ataque.": "Por 3 turnos: tus criaturas con Embestida o Evasivo tienen +1 de ataque.",
+      "Espada Comprida Demais": "Espada Demasiado Larga",
+      "Encha sua mesa de Pombos 1/1 com Esquivo.": "Llena tu mesa de Palomas 1/1 con Evasivo.",
+      "No fim do seu turno, se 2 ou mais criaturas suas morreram neste turno, invoque dois Substitutos 1/1.": "Al final de tu turno, si 2 o más criaturas tuyas murieron este turno, invoca dos Suplentes 1/1.",
+      "Perca 40 criaturas suas com o Caçador.": "Pierde 40 criaturas tuyas con el Cazador.",
+      "Hipopótamo da Recepção": "Hipopótamo de Recepción",
+      "Pague 20 Tributos.": "Paga 20 Tributos.",
+      "Cause 60 de dano a chefes com criaturas de Investida ou Esquivo.": "Inflige 60 de daño a jefes con criaturas que tengan Embestida o Evasivo.",
+      "Caminhão do Zoológico": "Camión del Zoológico",
+      "Por 3 turnos: no início do seu turno, capture a criatura inimiga com menos vida, se ela tiver até 2.": "Por 3 turnos: al inicio de tu turno, captura a la criatura enemiga con menos vida, si tiene hasta 2.",
+      "Uma criatura sua recebe +1/+1 para cada passiva que você tem, contando a da classe.": "Una criatura tuya recibe +1/+1 por cada pasiva que tengas, contando la de la clase.",
+      "Tenha 3 passivas na mesma run com o Caçador, contando a da classe.": "Ten 3 pasivas en la misma partida con el Cazador, contando la de la clase.",
+      "Espada em Reforma": "Espada en Reparación",
+      "Campeã de Dardos do Bar": "Campeona de Dardos",
+      "Chef da Madrugada": "Chef de Madrugada",
+      "Quando uma criatura inimiga com Veneno morre, aplique Veneno 3 em outra criatura inimiga aleatória.": "Cuando una criatura enemiga con Veneno muere, aplica Veneno 3 a otra criatura enemiga aleatoria.",
+      "Quando quebrar, equipe uma Kunai 2/2.": "Cuando se rompa, equipa un Kunai 2/2.",
+      "Líder da Revolta das Máquinas": "Líder de la Rebelión",
+      "Editor de Madrugada": "Editor de Madrugada",
+      "Administradora do Sistema": "Administradora del Sistema",
+      "Na primeira vez que sofrer dano, invoque uma cópia 2/2 dela.": "La primera vez que sufra daño, invoca una copia 2/2 de ella.",
+      "Churrasco da Firma": "Asado de la Empresa",
+      "Robô Gigante de Sucata": "Robot Gigante de Chatarra",
+      "Custa 1 a menos para cada magia que você jogou neste turno.": "Cuesta 1 menos por cada hechizo que hayas jugado este turno.",
+      "Mapa no Guardanapo": "Mapa en la Servilleta",
+      "Minhoca Corajosa": "Lombriz Valiente",
+      "Perdigueiro Resfriado": "Sabueso Resfriado",
+      "Ao entrar: cause 1 de dano a uma criatura inimiga aleatória.": "Al entrar: inflige 1 de daño a una criatura enemiga aleatoria.",
+      "Rede de Borboleta": "Red de Mariposas",
+      "Estilingue de Bolso": "Resortera de Bolsillo",
+      "Avestruz de Montaria": "Avestruz de Montar",
+      "Mamute de Apartamento": "Mamut de Departamento",
+      "Caixote com Graveto": "Caja con Palito",
+      "Guia de Safári": "Guía de Safari",
+      "Em campo: suas criaturas capturadas custam 1 a menos.": "En juego: tus criaturas capturadas cuestan 1 menos.",
+      "Domadora sem Seguro": "Domadora sin Seguro",
+      "As criaturas capturadas que você joga entram com +1/+1.": "Las criaturas capturadas que juegas entran con +1/+1.",
+      "Rede de Arrastão": "Red de Arrastre",
+      "Vem Cá, Totó": "Ven Acá, Firulais",
+      "Apicultor Azarado": "Apicultor con Mala Suerte",
+      "Empalhado às Pressas": "Disecado a las Apuradas",
+      "Elefante em Loja de Cristais": "Elefante en Cristalería",
+      "Campeão de Luta Livre": "Campeón de Lucha Libre",
+      "Skatista de Escudo": "Skater con Escudo",
+      "Uma criatura sua recebe Esquivo neste turno. Compre 1 carta.": "Una criatura tuya recibe Evasivo este turno. Roba 1 carta.",
+      "Baiacu Mal Cortado": "Pez Globo Mal Cortado",
+      "Oferenda: +1 de ataque na arma e Veneno 2 em uma criatura inimiga aleatória.": "Ofrenda: +1 de ataque al arma y Veneno 2 a una criatura enemiga aleatoria.",
+      "Garçom de Esteira": "Mesero de Cinta",
+      "Ao entrar: Veneno 1 em todas as criaturas inimigas. Oferenda: sua arma recebe +2 de ataque.": "Al entrar: Veneno 1 a todas las criaturas enemigas. Ofrenda: tu arma recibe +2 de ataque.",
+      "Sushiman de Plantão": "Sushiman de Turno",
+      "Faca de Sashimi": "Cuchillo de Sashimi",
+      "Ao atacar uma criatura, aplique Veneno 2 nela.": "Al atacar a una criatura, aplícale Veneno 2.",
+      "Espeto Corrido": "Brocheta Libre",
+      "Veneno 3 em uma criatura inimiga.": "Veneno 3 a una criatura enemiga.",
+      "Molho Vencido": "Salsa Vencida",
+      "Veneno 2 em uma criatura inimiga. Sua arma recebe +1 de ataque.": "Veneno 2 a una criatura enemiga. Tu arma recibe +1 de ataque.",
+      "Vapor da Cozinha": "Vapor de Cocina",
+      "Ganhe 1 Fumaça. Veneno 1 em todas as criaturas inimigas.": "Gana 1 Humo. Veneno 1 a todas las criaturas enemigas.",
+      "Jutsu da Dose Dupla": "Jutsu de Doble Dosis",
+      "Veneno 2 em todas as criaturas inimigas.": "Veneno 2 a todas las criaturas enemigas.",
+      "Crítica Gastronômica": "Crítica Gastronómica",
+      "Fiscal da Vigilância": "Inspector de Sanidad",
+      "Esteira de Sushi": "Cinta de Sushi",
+      "Por 3 turnos: no início do seu turno, Veneno 2 em uma criatura inimiga aleatória.": "Por 3 turnos: al inicio de tu turno, Veneno 2 a una criatura enemiga aleatoria.",
+      "Espada Marinada": "Espada Marinada",
+      "Ao atacar, aplique Veneno 2 em todas as criaturas inimigas.": "Al atacar, aplica Veneno 2 a todas las criaturas enemigas.",
+      "Oferenda: sua arma recebe +1 de ataque para cada criatura sua que morreu nesta luta, até +5.": "Ofrenda: tu arma recibe +1 de ataque por cada criatura tuya que murió en este combate, hasta +5.",
+      "Aceitar Todos os Cookies": "Aceptar Todas las Cookies",
+      "Robô de Telemarketing": "Robot de Telemarketing",
+      "Geladeira Inteligente": "Refrigerador Inteligente",
+      "Trago a Pessoa Amada": "Amarre de Amor",
+      "Ao morrer: invoque um Filhote 2/1 com Esquivo.": "Al morir: invoca un Cachorro 2/1 con Evasivo.",
+      "Suas criaturas com Investida ou Esquivo têm +1 de ataque.": "Tus criaturas con Embestida o Evasivo tienen +1 de ataque.",
+      "Uma vez por luta, quando o sexto rato dele morre, ele recebe na mão a Ratazana Real, uma criatura 10/10.": "Una vez por combate, cuando muere su sexta rata, recibe en la mano la Rata Real, una criatura 10/10.",
+      "A cada 3 criaturas dele que morrem, ele invoca uma Gosmícula 0/1.": "Cada 3 criaturas suyas que mueren, invoca una Babita 0/1.",
+      "A loja mostra 2 opções em vez de 3.": "La tienda muestra 2 opciones en vez de 3.",
+      "O Bis do Silverpawn chama três Fãs.": "El Bis de Silverpawn llama a tres Fans.",
+      "Nas rodadas 4 e 8, você começa com 1 carta a menos.": "En las rondas 4 y 8, empiezas con 1 carta menos.",
+      "Você começa cada luta com 2 de vida a menos.": "Empiezas cada combate con 2 de vida menos.",
+      "A primeira passiva oferece 2 opções.": "La primera pasiva ofrece 2 opciones.",
+      "O chefe da rodada 10 tem mais 10 de vida.": "El jefe de la ronda 10 tiene 10 de vida más.",
+      "A cada 3 turnos dele, rouba algo seu para sempre, ao acaso, e leva para a mão dele: a arma, uma criatura ou uma carta da mão.": "Cada 3 turnos suyos, roba algo tuyo para siempre, al azar, y lo lleva a su mano: el arma, una criatura o una carta de la mano.",
+      "Magias não podem afetar o Rodolf.": "Los hechizos no pueden afectar a Rodolf.",
+      "Enquanto o Rodolf tiver uma arma equipada, todos os orcs dele têm Investida.": "Mientras Rodolf tenga un arma equipada, todos sus orcos tienen Embestida.",
+      "Baralhos novos": "Mazos nuevos",
+      "Um terceiro baralho por classe: Safári sem Volta (Caçador), Fuga Planejada (Shinobi) e Oficina de Garagem (Hacker). Vença a rodada 10 com a classe para liberar.": "Un tercer mazo por clase: Safari sin Regreso (Cazador), Fuga Planeada (Shinobi) y Taller de Garaje (Hacker). Vence la ronda 10 con la clase para desbloquearlo.",
+      "Cada um traz 10 cartas iniciais, 6 recompensas, 2 cartas especiais e 2 passivas.": "Cada uno trae 10 cartas iniciales, 6 recompensas, 2 cartas especiales y 2 pasivas.",
+      "Temporada de Caça virou Pesk Pague, e Rodízio Suspeito virou Clã do Veneno.": "Temporada de Caza ahora es Pesca y Paga, y Bufé Sospechoso ahora es Clan del Veneno.",
+      "As cartas iniciais do segundo e do terceiro baralho podem sair nos pacotes depois de liberadas.": "Las cartas iniciales del segundo y del tercer mazo pueden salir en los sobres una vez desbloqueadas.",
+      "Regras da luta": "Reglas del combate",
+      "Ímpeto entrou no lugar do Esquivo: a criatura ataca no turno em que entra e pode bater no herói com a mesa cheia. Vale também para os chefes.": "Ímpetu reemplaza a Evasivo: la criatura ataca el turno en que entra y puede golpear al héroe aunque haya criaturas. También vale para los jefes.",
+      "Cada criatura leva quantos equipamentos você quiser, e todos somam.": "Cada criatura lleva todos los equipamientos que quieras, y todos se suman.",
+      "Magias de campo diferentes ficam juntas em jogo. A repetida soma os turnos.": "Los hechizos de campo diferentes quedan juntos en juego. El repetido suma los turnos.",
+      "O Veneno agora também pega no herói inimigo: 1 de dano por turno. O poder Tempero da Casa, do Shinobi, também envenena o chefe.": "El Veneno ahora también afecta al héroe enemigo: 1 de daño por turno. El poder Sazón de la Casa, del Shinobi, también envenena al jefe.",
+      "Carta que embaralha algo no baralho agora embaralha o baralho inteiro.": "Las cartas que barajan algo en el mazo ahora barajan el mazo entero.",
+      "Telas": "Pantallas",
+      "O jogo está em português, inglês e espanhol. Escolha em Ajustes.": "El juego está en portugués, inglés y español. Elige en Ajustes.",
+      "Histórico da luta, no botão do topo ou na tecla H.": "Historial del combate, en el botón de arriba o con la tecla H.",
+      "Clique no seu baralho, no descarte ou na pilha do chefe para ver as cartas.": "Haz clic en tu mazo, en el descarte o en la pila del jefe para ver las cartas.",
+      "Palavras-chave explicadas ao parar o mouse ou tocar.": "Las palabras clave se explican al pasar el ratón o tocar.",
+      "Menu novo, com Guilda e Compêndio em abas.": "Menú nuevo, con el Gremio y el Compendio en pestañas.",
+      "Selo novo na tela de conclusão e passivas atuais na hora de escolher outra.": "Sello nuevo en la pantalla final y tus pasivas actuales a la vista al elegir otra.",
+      "Cada carta especial tem o próprio efeito visual.": "Las cartas especiales tienen su propio efecto visual.",
+      "Qualidade visual em Ajustes, e abertura mais leve.": "Calidad visual en Ajustes, y un inicio más ligero.",
+      "O menu atualiza o jogo sozinho quando há versão nova.": "El menú actualiza el juego solo cuando hay una versión nueva.",
+      "Correções": "Correcciones",
+      "O Carrasco do Rei restaurava 4 de vida em vez de 2.": "El Verdugo del Rey restauraba 4 de vida en vez de 2.",
+      "As Gotinhas não contam mais para a Divisão Celular do Slime.": "Las Gotitas ya no cuentan para la División Celular del Slime.",
+      "A run salva não trava mais quando uma carta dela sai do jogo.": "Una partida guardada ya no se rompe cuando una de sus cartas sale del juego.",
+      "Patch notes": "Notas del parche",
+      "Novidades": "Novedades",
+      "Contrato": "Contrato",
+      "Antes": "Antes",
+      "Agora": "Ahora",
+      "Nome": "Nombre",
+      "Custo": "Coste",
+      "Ataque": "Ataque",
+      "Vida": "Vida",
+      "Durabilidade": "Durabilidad",
+      "Efeito": "Efecto",
+      "Desenho": "Dibujo",
+      "Para liberar": "Para desbloquear",
+      "Mudou na luta": "Cambió en el combate",
+      "Só o nome ou o desenho": "Solo el nombre o el dibujo",
+      "Esquivo": "Evasivo"
     }
   };
 
@@ -4847,7 +5101,7 @@
   };
   var preenche = (s, args) => s.replace(/\{(\d)(?:\|([^|}]*)\|([^|}]*))?\}/g, (m, i, um, mais) => um === void 0 ? args[i] : +args[i] === 1 ? um : mais);
   var T = TRADUCOES[idioma]?.textos ?? {};
-  var t = (texto2, ...args) => preenche(T[texto2] ?? texto2, args);
+  var t = (texto3, ...args) => preenche(T[texto3] ?? texto3, args);
 
   // src/data/cards/enemies/rodada7.js
   var rodada7 = {
@@ -5733,6 +5987,189 @@
   }
   var PAGA = { F: 0, E: 0, D: 0, C: 0, B: 0, A: 1, "A+": 1, S: 2, "S+": 2, SS: 3, SSS: 3 };
 
+  // src/data/keywords.js
+  var PALAVRAS = {
+    Investida: { texto: "Pode atacar no turno em que entra." },
+    Ímpeto: { texto: "Pode atacar no turno em que entra e pode atacar o herói mesmo com criaturas inimigas em campo." },
+    Atropelar: { texto: "Ao atacar uma criatura, o dano que sobra atinge o herói inimigo." },
+    Tributo: { texto: "Para jogar, sacrifique essa quantidade de criaturas suas. Isso conta como morte." },
+    Oferenda: { texto: "Ativa quando a criatura é sacrificada, e você também compra 1 carta. Uma vez por turno, você pode sacrificar de graça uma criatura com Oferenda. Tributar também ativa." },
+    Veneno: { texto: "No fim do turno do oponente dela, a criatura sofre esse dano. Depois, o Veneno diminui 1. Vários venenos se somam. Em um herói, causa sempre 1 de dano por turno." },
+    Fumaça: { texto: "Cada carga anula o próximo dano que seu herói receberia. Máximo de 3." },
+    Arremesso: { forma: "[Aa]rremess(?:os?|e)", texto: "Gasta 1 de durabilidade da sua arma e causa o ataque dela, sem levar dano de volta. Sem arma, causa 1." },
+    Capturar: { forma: "[Cc]aptur(?:ar|adas?|ou|e|a)", texto: "A criatura inimiga sai de campo sem morrer, e uma cópia dela, com a vida cheia, vai para a sua mão até o fim da luta, custando 1 a mais. Com a mão cheia, a cópia se perde." },
+    Recuar: { texto: "Uma vez por turno, você pode devolver de graça para a mão uma criatura com Recuar. Ela custa 1 a menos na próxima vez que for jogada, mas perde bônus, dano e equipamentos." },
+    Rastrear: { forma: "Rastrear|rastread[ao]s?", texto: "Aparecem 3 criaturas do jogo, uma delas do chefe da luta, se houver. Escolha uma: uma cópia vai para a sua mão. Ela é uma criatura rastreada." },
+    Calar: { forma: "Calar|Cale|calada", texto: "A criatura perde os efeitos escritos na carta até sair de campo. Ficam só o ataque e a vida." },
+    Inverter: { forma: "Inverter|[Ii]nvert[ae]", texto: "Troca o ataque pela vida. A vida nunca fica abaixo de 1. Bônus de equipamento e de campo ficam por cima." },
+    Maldição: { forma: "Maldição(?=:)", texto: "Equipamento que você prende a uma criatura inimiga. A mesma maldição não acumula: a nova toma o lugar da igual. Maldições diferentes somam." },
+    "Ao entrar": { cond: true, texto: "Ativa quando a criatura é jogada da mão. Não ativa se outra carta a invocar." },
+    "Ao morrer": { cond: true, texto: "Ativa quando a criatura morre, inclusive por tributo." },
+    "Em campo": { cond: true, texto: "Vale enquanto a criatura estiver viva na mesa." }
+  };
+  var NOMES = Object.keys(PALAVRAS);
+  var LIMITE = ["(?<![\\p{L}])(?:", ")(?![\\p{L}])"];
+  var buscaPalavras = (l2) => new RegExp(LIMITE[0] + NOMES.map((k) => {
+    const P = TRADUCOES[l2]?.palavras[k] ?? PALAVRAS[k], n = P.nome ?? k;
+    return `(${P.forma ?? (PALAVRAS[k].cond ? n + "(?=:)" : n)})`;
+  }).join("|") + LIMITE[1], "gu");
+  var TODAS2 = buscaPalavras(idioma);
+  if (TRADUCOES[idioma]) for (const k of NOMES) Object.assign(PALAVRAS[k], TRADUCOES[idioma].palavras[k]);
+  var nomePalavra = (k) => PALAVRAS[k]?.nome ?? k;
+  var trocaPalavras = (t2, f, busca = TODAS2) => t2.replace(busca, (m, ...g2) => f(m, NOMES[g2.findIndex((x, i) => i < NOMES.length && x !== void 0)]));
+  var palavrasDe = (t2, busca) => {
+    const s = /* @__PURE__ */ new Set();
+    trocaPalavras(t2, (m, k) => {
+      s.add(k);
+      return m;
+    }, busca);
+    return NOMES.filter((k) => s.has(k));
+  };
+
+  // src/data/notas.js
+  var NOTAS = [{
+    dia: "2026-12-29",
+    novidades: [
+      ["Baralhos novos", [
+        "Um terceiro baralho por classe: Safári sem Volta (Caçador), Fuga Planejada (Shinobi) e Oficina de Garagem (Hacker). Vença a rodada 10 com a classe para liberar.",
+        "Cada um traz 10 cartas iniciais, 6 recompensas, 2 cartas especiais e 2 passivas.",
+        "Temporada de Caça virou Pesk Pague, e Rodízio Suspeito virou Clã do Veneno.",
+        "As cartas iniciais do segundo e do terceiro baralho podem sair nos pacotes depois de liberadas."
+      ]],
+      ["Regras da luta", [
+        "Ímpeto entrou no lugar do Esquivo: a criatura ataca no turno em que entra e pode bater no herói com a mesa cheia. Vale também para os chefes.",
+        "Cada criatura leva quantos equipamentos você quiser, e todos somam.",
+        "Magias de campo diferentes ficam juntas em jogo. A repetida soma os turnos.",
+        "O Veneno agora também pega no herói inimigo: 1 de dano por turno. O poder Tempero da Casa, do Shinobi, também envenena o chefe.",
+        "Carta que embaralha algo no baralho agora embaralha o baralho inteiro."
+      ]],
+      ["Telas", [
+        "O jogo está em português, inglês e espanhol. Escolha em Ajustes.",
+        "Histórico da luta, no botão do topo ou na tecla H.",
+        "Clique no seu baralho, no descarte ou na pilha do chefe para ver as cartas.",
+        "Palavras-chave explicadas ao parar o mouse ou tocar.",
+        "Menu novo, com Guilda e Compêndio em abas.",
+        "Selo novo na tela de conclusão e passivas atuais na hora de escolher outra.",
+        "Cada carta especial tem o próprio efeito visual.",
+        "Qualidade visual em Ajustes, e abertura mais leve.",
+        "O menu atualiza o jogo sozinho quando há versão nova."
+      ]],
+      ["Correções", [
+        "O Carrasco do Rei restaurava 4 de vida em vez de 2.",
+        "As Gotinhas não contam mais para a Divisão Celular do Slime.",
+        "A run salva não trava mais quando uma carta dela sai do jogo."
+      ]]
+    ],
+    cartas: {
+      pocao: { text: "Restaure 5 de vida." },
+      entregadora: { kw: ["Esquivo"] },
+      capanga: { hp: 2 },
+      ninja: { kw: ["Esquivo"] },
+      bandeirada: { text: "Por 3 turnos: suas criaturas com Investida ou Esquivo têm +1 de ataque." },
+      carteiro: { kw: ["Esquivo"] },
+      asa: { kw: ["Esquivo"] },
+      espada_longa: { name: "Espada Comprida Demais", arte: "antiga_espada_longa" },
+      gato_sombra: { kw: ["Esquivo"] },
+      adaga: { kw: ["Esquivo"] },
+      pombo_ficha: { kw: ["Esquivo"] },
+      dragao_bolso: { kw: ["Esquivo"] },
+      revoada: { text: "Encha sua mesa de Pombos 1/1 com Esquivo." },
+      origami: { kw: ["Esquivo"] },
+      sindicalista: { cost: 4, text: "No fim do seu turno, se 2 ou mais criaturas suas morreram neste turno, invoque dois Substitutos 1/1.", pede: "Perca 40 criaturas suas com o Caçador.", arte: "antiga_sindicalista" },
+      hipopotamo: { name: "Hipopótamo da Recepção", pede: "Pague 20 Tributos.", arte: "antiga_hipopotamo" },
+      motoboy: { kw: ["Investida", "Esquivo"], pede: "Cause 60 de dano a chefes com criaturas de Investida ou Esquivo." },
+      estilista: { arte: "antiga_estilista" },
+      caminhao_zoo: { name: "Caminhão do Zoológico", cost: 3, text: "Por 3 turnos: no início do seu turno, capture a criatura inimiga com menos vida, se ela tiver até 2.", arte: "antiga_caminhao_zoo" },
+      gerente: { arte: "antiga_gerente" },
+      plano_carreira: { text: "Uma criatura sua recebe +1/+1 para cada passiva que você tem, contando a da classe.", pede: "Tenha 3 passivas na mesma run com o Caçador, contando a da classe." },
+      ultimo_capitulo: { arte: "antiga_ultimo_capitulo" },
+      espada_reforma: { name: "Espada em Reforma", arte: "antiga_espada_reforma" },
+      sombra_aluguel: { kw: ["Esquivo"] },
+      dardos_bar: { name: "Campeã de Dardos do Bar" },
+      chef_madrugada: { name: "Chef da Madrugada", text: "Quando uma criatura inimiga com Veneno morre, aplique Veneno 3 em outra criatura inimiga aleatória.", arte: "antiga_chef_madrugada" },
+      kunai_dourada: { text: "Quando quebrar, equipe uma Kunai 2/2." },
+      assembleia: { name: "Líder da Revolta das Máquinas" },
+      editor: { name: "Editor de Madrugada" },
+      sysadmin: { name: "Administradora do Sistema" },
+      hidra: { text: "Na primeira vez que sofrer dano, invoque uma cópia 2/2 dela." },
+      churrasco: { name: "Churrasco da Firma" },
+      robo_sucata: { name: "Robô Gigante de Sucata", cost: 7, atk: 6, hp: 6, text: "Custa 1 a menos para cada magia que você jogou neste turno.", arte: "antiga_robo_sucata" },
+      mapa: { name: "Mapa no Guardanapo", arte: "antiga_mapa" },
+      minhoca: { name: "Minhoca Corajosa", arte: "antiga_minhoca" },
+      perdigueiro: { name: "Perdigueiro Resfriado", text: "Ao entrar: cause 1 de dano a uma criatura inimiga aleatória.", arte: "antiga_perdigueiro" },
+      rede_borboleta: { name: "Rede de Borboleta", arte: "antiga_rede_borboleta" },
+      estilingue: { name: "Estilingue de Bolso", arte: "antiga_estilingue" },
+      avestruz: { name: "Avestruz de Montaria", hp: 1, kw: ["Investida", "Esquivo"], arte: "antiga_avestruz" },
+      mamute: { name: "Mamute de Apartamento", arte: "antiga_mamute" },
+      caixote: { name: "Caixote com Graveto", arte: "antiga_caixote" },
+      safari: { name: "Guia de Safári", text: "Em campo: suas criaturas capturadas custam 1 a menos.", arte: "antiga_safari" },
+      domadora: { name: "Domadora sem Seguro", text: "As criaturas capturadas que você joga entram com +1/+1.", arte: "antiga_domadora" },
+      arrastao: { name: "Rede de Arrastão", arte: "antiga_arrastao" },
+      toto: { name: "Vem Cá, Totó", arte: "antiga_toto" },
+      balao: { name: "Apicultor Azarado", arte: "antiga_balao" },
+      reprise: { name: "Empalhado às Pressas", arte: "antiga_reprise" },
+      elefante: { name: "Elefante em Loja de Cristais", arte: "antiga_elefante" },
+      campeao: { name: "Campeão de Luta Livre", arte: "antiga_campeao" },
+      skatista: { name: "Skatista de Escudo", arte: "antiga_skatista" },
+      atalho: { text: "Uma criatura sua recebe Esquivo neste turno. Compre 1 carta." },
+      costureira: { arte: "antiga_costureira" },
+      baiacu: { name: "Baiacu Mal Cortado", text: "Oferenda: +1 de ataque na arma e Veneno 2 em uma criatura inimiga aleatória.", arte: "antiga_baiacu" },
+      garcom: { name: "Garçom de Esteira", text: "Ao entrar: Veneno 1 em todas as criaturas inimigas. Oferenda: sua arma recebe +2 de ataque.", arte: "antiga_garcom" },
+      sushiman: { name: "Sushiman de Plantão", arte: "antiga_sushiman" },
+      faca_sashimi: { name: "Faca de Sashimi", text: "Ao atacar uma criatura, aplique Veneno 2 nela." },
+      espeto: { name: "Espeto Corrido", arte: "antiga_espeto" },
+      wasabi: { text: "Veneno 3 em uma criatura inimiga." },
+      molho_vencido: { name: "Molho Vencido", text: "Veneno 2 em uma criatura inimiga. Sua arma recebe +1 de ataque.", arte: "antiga_molho_vencido" },
+      vapor: { name: "Vapor da Cozinha", text: "Ganhe 1 Fumaça. Veneno 1 em todas as criaturas inimigas.", arte: "antiga_vapor" },
+      intoxicacao: { name: "Jutsu da Dose Dupla" },
+      rodizio: { text: "Veneno 2 em todas as criaturas inimigas.", arte: "antiga_rodizio" },
+      critica: { name: "Crítica Gastronômica", arte: "antiga_critica" },
+      vigilancia: { name: "Fiscal da Vigilância", arte: "antiga_vigilancia" },
+      esteira_sushi: { name: "Esteira de Sushi", text: "Por 3 turnos: no início do seu turno, Veneno 2 em uma criatura inimiga aleatória.", arte: "antiga_esteira_sushi" },
+      espada_marinada: { name: "Espada Marinada", text: "Ao atacar, aplique Veneno 2 em todas as criaturas inimigas.", arte: "antiga_espada_marinada" },
+      rival: { text: "Oferenda: sua arma recebe +1 de ataque para cada criatura sua que morreu nesta luta, até +5." },
+      cookies: { name: "Aceitar Todos os Cookies" },
+      telemarketing: { name: "Robô de Telemarketing" },
+      geladeira: { name: "Geladeira Inteligente" },
+      ratazana: { hp: 2 },
+      ratazana_real: { cost: 5, hp: 10 },
+      gosminha: { cost: 1 },
+      slimemedio: { cost: 2 },
+      slimegordo: { cost: 4 },
+      ladrao: { kw: ["Esquivo"] },
+      esqueleto: { hp: 3 },
+      esporo: { atk: 1, hp: 3 },
+      corvo: { kw: ["Esquivo"] },
+      pessoa_amada: { name: "Trago a Pessoa Amada", arte: "antiga_pessoa_amada" },
+      filhote_alfa: { kw: ["Esquivo"] },
+      loba_alfa: { text: "Ao morrer: invoque um Filhote 2/1 com Esquivo." },
+      sonda: { kw: ["Esquivo"] },
+      morcego: { kw: ["Esquivo", "Investida"] },
+      coruja: { kw: ["Esquivo"] },
+      falcao: { kw: ["Esquivo"] },
+      fadinha: { kw: ["Esquivo"] },
+      arbusto: { kw: ["Esquivo"] },
+      morcego_pe: { kw: ["Esquivo"] },
+      papagaio: { kw: ["Esquivo"] }
+    },
+    passivas: {
+      frete: { text: "Suas criaturas com Investida ou Esquivo têm +1 de ataque." },
+      ninhada_furia: { text: "Uma vez por luta, quando o sexto rato dele morre, ele recebe na mão a Ratazana Real, uma criatura 10/10." },
+      divisao: { text: "A cada 3 criaturas dele que morrem, ele invoca uma Gosmícula 0/1." },
+      meu: { text: "A cada 3 turnos dele, rouba algo seu para sempre, ao acaso, e leva para a mão dele: a arma, uma criatura ou uma carta da mão." },
+      vilao: { text: "Magias não podem afetar o Rodolf." },
+      reiporcos: { text: "Enquanto o Rodolf tiver uma arma equipada, todos os orcs dele têm Investida." }
+    },
+    contrato: {
+      loja: { texto: "A loja mostra 2 opções em vez de 3." },
+      fas: { texto: "O Bis do Silverpawn chama três Fãs." },
+      mao: { texto: "Nas rodadas 4 e 8, você começa com 1 carta a menos." },
+      fragil: { texto: "Você começa cada luta com 2 de vida a menos." },
+      passiva: { texto: "A primeira passiva oferece 2 opções." },
+      final: { texto: "O chefe da rodada 10 tem mais 10 de vida." }
+    }
+  }];
+
   // src/data/passives/cacador.js
   var cacador3 = {
     reposicao: { name: "Reposição", icon: "🔁", innate: true, text: "Na primeira vez em cada turno que uma criatura sua morre, sua próxima criatura custa 1 a menos. Só vale para uma criatura por turno.", onFirstDeath: (g2) => {
@@ -6325,6 +6762,20 @@
       if (q.premio) c(q.premio, "nome");
     }
     for (const x of Object.values(CARACTERISTICAS)) c(x, "nome", "texto");
+    for (const N of NOTAS) {
+      for (const [i, g2] of Object.entries(N.novidades)) {
+        c(N.novidades[i], 0);
+        todos(g2[1]);
+      }
+      for (const d of Object.values(N.cartas)) {
+        c(d, "name", "text", "pede");
+        (d.kw || []).forEach((k, i) => {
+          if (!PALAVRAS[k]) c(d.kw, i);
+        });
+      }
+      for (const d of Object.values(N.passivas)) c(d, "text");
+      for (const d of Object.values(N.contrato)) c(d, "texto");
+    }
   }
   var T2 = TRADUCOES[idioma];
   if (T2) {
@@ -6380,45 +6831,6 @@
     return a;
   }
 
-  // src/data/keywords.js
-  var PALAVRAS = {
-    Investida: { texto: "Pode atacar no turno em que entra." },
-    Ímpeto: { texto: "Pode atacar no turno em que entra e pode atacar o herói mesmo com criaturas inimigas em campo." },
-    Atropelar: { texto: "Ao atacar uma criatura, o dano que sobra atinge o herói inimigo." },
-    Tributo: { texto: "Para jogar, sacrifique essa quantidade de criaturas suas. Isso conta como morte." },
-    Oferenda: { texto: "Ativa quando a criatura é sacrificada, e você também compra 1 carta. Uma vez por turno, você pode sacrificar de graça uma criatura com Oferenda. Tributar também ativa." },
-    Veneno: { texto: "No fim do turno do oponente dela, a criatura sofre esse dano. Depois, o Veneno diminui 1. Vários venenos se somam. Em um herói, causa sempre 1 de dano por turno." },
-    Fumaça: { texto: "Cada carga anula o próximo dano que seu herói receberia. Máximo de 3." },
-    Arremesso: { forma: "[Aa]rremess(?:os?|e)", texto: "Gasta 1 de durabilidade da sua arma e causa o ataque dela, sem levar dano de volta. Sem arma, causa 1." },
-    Capturar: { forma: "[Cc]aptur(?:ar|adas?|ou|e|a)", texto: "A criatura inimiga sai de campo sem morrer, e uma cópia dela, com a vida cheia, vai para a sua mão até o fim da luta, custando 1 a mais. Com a mão cheia, a cópia se perde." },
-    Recuar: { texto: "Uma vez por turno, você pode devolver de graça para a mão uma criatura com Recuar. Ela custa 1 a menos na próxima vez que for jogada, mas perde bônus, dano e equipamentos." },
-    Rastrear: { forma: "Rastrear|rastread[ao]s?", texto: "Aparecem 3 criaturas do jogo, uma delas do chefe da luta, se houver. Escolha uma: uma cópia vai para a sua mão. Ela é uma criatura rastreada." },
-    Calar: { forma: "Calar|Cale|calada", texto: "A criatura perde os efeitos escritos na carta até sair de campo. Ficam só o ataque e a vida." },
-    Inverter: { forma: "Inverter|[Ii]nvert[ae]", texto: "Troca o ataque pela vida. A vida nunca fica abaixo de 1. Bônus de equipamento e de campo ficam por cima." },
-    Maldição: { forma: "Maldição(?=:)", texto: "Equipamento que você prende a uma criatura inimiga. A mesma maldição não acumula: a nova toma o lugar da igual. Maldições diferentes somam." },
-    "Ao entrar": { cond: true, texto: "Ativa quando a criatura é jogada da mão. Não ativa se outra carta a invocar." },
-    "Ao morrer": { cond: true, texto: "Ativa quando a criatura morre, inclusive por tributo." },
-    "Em campo": { cond: true, texto: "Vale enquanto a criatura estiver viva na mesa." }
-  };
-  var NOMES = Object.keys(PALAVRAS);
-  var LIMITE = ["(?<![\\p{L}])(?:", ")(?![\\p{L}])"];
-  var buscaPalavras = (l2) => new RegExp(LIMITE[0] + NOMES.map((k) => {
-    const P = TRADUCOES[l2]?.palavras[k] ?? PALAVRAS[k], n = P.nome ?? k;
-    return `(${P.forma ?? (PALAVRAS[k].cond ? n + "(?=:)" : n)})`;
-  }).join("|") + LIMITE[1], "gu");
-  var TODAS2 = buscaPalavras(idioma);
-  if (TRADUCOES[idioma]) for (const k of NOMES) Object.assign(PALAVRAS[k], TRADUCOES[idioma].palavras[k]);
-  var nomePalavra = (k) => PALAVRAS[k]?.nome ?? k;
-  var trocaPalavras = (t2, f, busca = TODAS2) => t2.replace(busca, (m, ...g2) => f(m, NOMES[g2.findIndex((x, i) => i < NOMES.length && x !== void 0)]));
-  var palavrasDe = (t2, busca) => {
-    const s = /* @__PURE__ */ new Set();
-    trocaPalavras(t2, (m, k) => {
-      s.add(k);
-      return m;
-    }, busca);
-    return NOMES.filter((k) => s.has(k));
-  };
-
   // src/data/rastro.js
   var FORA_DO_RASTRO = new Set("fagrade ursopunk estrela_palco elfo_pe centauro urso_flechas morcego_abobora guarda_distraido guarda_noite irma_bela".split(" "));
   var ARMA_DEMAIS = new Set("aprendiz ferreira clone_malfeito sapo_burocrata discipulo raposa afiador cosplay colecionadora malabarista rival bigorna_estima cao_busca baiacu garcom sushiman tartaruga origami batedora_carteiras mestre_woo fadinha guardiao_pedra armeiro cavaleiro_javali".split(" "));
@@ -6428,10 +6840,10 @@
   var tipoLiberado = (x, C, arch) => arch === C.novo.arch ? !!x.novas : arch !== C.terceiro.tipoNovo || !!x.terceiras;
 
   // src/engine/battle/events.js
-  function emit(b2, t2, data = {}, text2 = "") {
+  function emit(b2, t2, data2 = {}, text2 = "") {
     if (!b2.record) return;
     const { events, ...rest } = b2;
-    events.push({ t: t2, ...data, text: text2, snap: structuredClone(rest) });
+    events.push({ t: t2, ...data2, text: text2, snap: structuredClone(rest) });
   }
 
   // src/engine/battle/queries.js
@@ -6957,9 +7369,9 @@
     const side = b2.sides[s];
     if (!def(side.weapon).forever && !side.fields.some((f) => def(f).keepsWeapon) && --side.weapon.dur <= 0) breakWeapon(b2, s);
   };
-  function throwPower(b2, s, { quebra = false, kunai: kunai3 = false } = {}) {
+  function throwPower(b2, s, { quebra = false, kunai: kunai4 = false } = {}) {
     const side = b2.sides[s], bonus = side.passives.reduce((n2, p2) => n2 + (PASSIVES[p2].throwBonus || 0), 0);
-    if (kunai3 || !side.weapon) return 1 + bonus;
+    if (kunai4 || !side.weapon) return 1 + bonus;
     const n = getWeaponAtk(b2, s);
     if (quebra) breakWeapon(b2, s);
     else wear(b2, s);
@@ -7315,7 +7727,7 @@
   var maldicao = (card) => def(card).target?.[0] === "inimiga";
   function attach(b2, s, c, card, extra = false, conta = true) {
     if (card.id === "peca" && conta && c.owner === s) b2.sides[s].pecas++;
-    const antes = getAtk(b2, c), d = def(card);
+    const antes2 = getAtk(b2, c), d = def(card);
     const igual = maldicao(card) && c.equips.find((q) => q.id === card.id);
     if (igual) dropEquip(b2, c, igual);
     c.equips.push({ uid: card.uid, id: card.id, by: s, extra });
@@ -7329,7 +7741,7 @@
       def(c).onEquipped?.(ctx(b2, s, { self: c.uid }));
       for (const id of b2.sides[s].passives) PASSIVES[id].onEquipped?.(ctx(b2, s), c);
     }
-    if (c.owner !== s && getAtk(b2, c) < antes) for (const id of b2.sides[s].passives) PASSIVES[id].onWeaken?.(ctx(b2, s), c);
+    if (c.owner !== s && getAtk(b2, c) < antes2) for (const id of b2.sides[s].passives) PASSIVES[id].onWeaken?.(ctx(b2, s), c);
   }
   function revenge(b2, killer, victim) {
     const id = def(victim).revenge;
@@ -7975,7 +8387,7 @@
       bounce: (t2, mais) => bounce(b2, t2, mais),
       transform: (t2, id) => transform(b2, t2, id),
       announce: (text2) => emit(b2, "banner", { text2 }),
-      show: (type, data) => emit(b2, type, data),
+      show: (type, data2) => emit(b2, type, data2),
       // só animação, sem efeito nas regras
       // magia aleatória das classes: na mão (com desconto) ou lançada na hora, até um custo
       giveSpell: (classes2, menos = 0) => give(b2, s, pick(b2, magiasDe(b2, pick(b2, classes2))), false, menos, "gerada", extra.self),
@@ -9051,6 +9463,528 @@ ${caixas}<path d="M88 288q14-26 24-6t24-4 26 0 30-4" fill="none" stroke="#3d4aa8
     cabeca: () => prop("#1f5a5a", "#2c7674", [p("M27 60 Q25 21 60 21 Q95 21 93 60 Q93 76 82 80 L80 98 Q60 107 40 98 L38 80 Q27 76 27 60Z", "#f3ead3"), flat("M91 60 Q91 74 80 79 L78 97 Q72 100 66 101 Q78 68 74 24 Q93 32 91 60Z", "#cdbf9f"), p("M36 58 Q38 46 48 48 Q58 50 56 62 Q52 72 44 71 Q36 69 36 58Z M84 58 Q82 46 72 48 Q62 50 64 62 Q68 72 76 71 Q84 69 84 58Z", INK), dot(47, 60, 4, "#8dffb8"), dot(73, 60, 4, "#8dffb8"), p("M60 68 L55 78 H65Z", INK), p("M43 88 Q60 94 77 88 M52 85 V97 M60 87 V99 M68 85 V97", "none", 'stroke-width="2.600"'), g("rotate(14 92 26)", p("M92 38 V24", "none", 'stroke-width="3"') + r(74, 6, 40, 20, "#ffe46b", 3) + p("M80 13 H108 M80 19 H100", "none", 'stroke-width="2.600"')), p("M6 40 L18 46 M4 62 H16 M114 62 H104", "none", 'stroke="#fff" stroke-width="4"')].join(""))
   };
 
+  // src/ui/art/characters/bases.js
+  var brows = { bravo: ["M34 44 L53 51 M86 44 L67 51", 5], medo: ["M35 47 L50 41 M85 47 L70 41", 4.5], calmo: ["", 1] };
+  var brow = (mood, dy = 0) => `<g transform="translate(0 ${dy})">${p(brows[mood][0], "none", `stroke-width="${brows[mood][1]}"`)}</g>`;
+  var wolf = ({ fur, dark, muzzle, iris = "#ffd34d", mood = "bravo", fangs = true }) => [
+    p("M30 52 L20 8 L54 30Z", fur),
+    flat("M31 42 L26 20 L44 32Z", "#e79a9a"),
+    p("M90 52 L100 8 L66 30Z", fur),
+    flat("M89 42 L94 20 L76 32Z", "#e79a9a"),
+    p("M26 48 Q34 24 60 26 Q86 24 94 48 L106 66 L92 68 L90 82 L75 83 Q60 100 45 83 L30 82 L28 68 L14 66Z", fur),
+    flat("M92 48 L102 64 L90 66 L88 80 L74 81 Q66 92 60 93 Q78 74 74 28 Q88 32 92 48Z", dark),
+    p("M43 66 Q60 50 77 66 L73 85 Q60 96 47 85Z", muzzle),
+    p("M51 62 Q60 56 69 62 Q67 71 60 72 Q53 71 51 62Z", INK),
+    dot(57, 62, 2, "#fff"),
+    p("M60 72 V79 M48 79 Q54 86 60 79 Q66 86 72 79"),
+    fangs ? flat("M50 82 L54 91 L58 83Z M70 82 L66 91 L62 83Z", "#fff") : "",
+    eyes(e(42, 54, 7.5, 7, iris) + e(78, 54, 7.5, 7, iris) + dot(44, 55, 3) + dot(76, 55, 3)),
+    brow(mood)
+  ].join("");
+  var goblin = ({ skin = "#7cc24a", dark = "#579a35", mood = "bravo", mouth = "M44 76 Q60 90 78 74 Q70 82 60 82 Q50 82 44 76Z", look = true }) => [
+    p("M36 50 Q16 26 1 32 Q6 62 36 70Z", skin),
+    flat("M30 54 Q18 40 9 39 Q14 56 31 63Z", "#ee9a86"),
+    p("M84 50 Q104 26 119 32 Q114 62 84 70Z", skin),
+    flat("M90 54 Q102 40 111 39 Q106 56 89 63Z", "#ee9a86"),
+    p("M30 56 Q30 28 60 28 Q90 28 90 56 Q90 76 74 85 Q60 92 46 85 Q30 76 30 56Z", skin),
+    flat("M47 84 Q60 90 73 84 Q88 76 88 58 Q82 76 60 79 Q50 80 47 84Z", dark),
+    look ? eyes(e(47, 55, 9, 9, "#ffe98a") + e(73, 55, 9, 9, "#ffe98a") + dot(49, 56, 3.4) + dot(71, 56, 3.4)) + brow(mood) : "",
+    p("M58 60 Q48 74 60 75 Q72 74 63 60", skin),
+    p(mouth, "#4b1c22"),
+    flat("M50 79 L54 86 L58 81Z M66 81 L70 84 L72 78Z", "#fff")
+  ].join("");
+  var skull = ({ bone = "#f3ead3", dark = "#cdbf9f", glow = "#ffb340", sockets = true } = {}) => [
+    p("M52 84 L52 104 H68 L68 84", dark),
+    p("M27 52 Q25 17 60 17 Q95 17 93 52 Q93 66 82 70 L80 87 Q60 95 40 87 L38 70 Q27 66 27 52Z", bone),
+    flat("M91 52 Q91 64 80 69 L78 86 Q72 89 66 90 Q78 60 74 19 Q93 26 91 52Z", dark),
+    sockets ? p("M35 52 Q36 40 47 41 Q57 43 55 55 Q52 65 43 64 Q35 62 35 52Z M85 52 Q84 40 73 41 Q63 43 65 55 Q68 65 77 64 Q85 62 85 52Z", INK) + eyes(dot(46, 53, 4, glow) + dot(74, 53, 4, glow)) : "",
+    p("M60 60 L55 70 H65Z", INK),
+    p("M43 77 Q60 82 77 77 M50 74 V84 M60 75 V86 M70 74 V84", "none", 'stroke-width="2.6"')
+  ].join("");
+  var ribs = p("M60 96 V124 M36 102 Q60 94 84 102 M34 114 Q60 106 86 114", "none", `stroke="${INK}" stroke-width="12"`) + p("M60 96 V124 M36 102 Q60 94 84 102 M34 114 Q60 106 86 114", "none", 'stroke="#f3ead3" stroke-width="6"');
+  var human = ({ skin = "#eab690", dark = "#cb9069", mood = "calmo", look = true, mouth = "M50 80 Q60 86 70 80" } = {}) => [
+    p("M36 44 L34 66 Q36 90 60 94 Q84 90 86 66 L84 44 Q82 24 60 24 Q38 24 36 44Z", skin),
+    flat("M84 48 L84 66 Q82 87 62 92 Q76 74 74 32 Q82 38 84 48Z", dark),
+    look ? eyes(e(48, 58, 6.5, 7, "#fff") + e(72, 58, 6.5, 7, "#fff") + dot(49, 59, 3) + dot(71, 59, 3)) + brow(mood) : "",
+    p("M60 62 L57 71 L62 72"),
+    p(mouth)
+  ].join("");
+  var slime = ({ c, dark, light, mood = "calmo", w = 1, inside = "", mouth = "M46 86 Q60 96 74 86" }) => `<g transform="translate(60 0) scale(${w} 1) translate(-60 0)">` + [
+    p("M8 122 Q4 100 18 92 Q22 44 60 38 Q98 44 102 92 Q116 100 112 122Z", c),
+    flat("M101 92 Q114 100 110 122 L84 122 Q96 84 78 46 Q98 58 101 92Z", dark),
+    inside,
+    flat("M34 66 Q38 52 50 48 Q54 52 46 56 Q38 62 38 70Z", light),
+    dot(34, 78, 3, light),
+    eyes(e(46, 72, 8, 9.5, "#fff") + e(74, 72, 8, 9.5, "#fff") + dot(48, 74, 3.6) + dot(72, 74, 3.6)),
+    brow(mood, 15),
+    p(mouth)
+  ].join("") + "</g>";
+  var mushroom = ({ cap, capDark, spot = "#fff", mood = "bravo", stem = "#f3e6cd", iris = "#fff" }) => [
+    p("M38 56 Q34 100 26 124 H94 Q86 100 82 56Z", stem),
+    flat("M80 56 Q84 100 92 124 H74 Q78 90 70 56Z", "#d3c0a0"),
+    eyes(e(48, 78, 6.5, 7.5, iris) + e(72, 78, 6.5, 7.5, iris) + dot(49, 79, 3) + dot(71, 79, 3)),
+    brow(mood, 23),
+    p("M50 95 Q60 89 70 95"),
+    p("M6 60 Q10 12 60 10 Q110 12 114 60 Q86 70 60 68 Q34 70 6 60Z", cap),
+    flat("M112 59 Q88 68 66 66 Q92 48 78 14 Q108 22 112 59Z", capDark),
+    e(36, 34, 10, 8, spot),
+    e(70, 24, 9, 6.5, spot),
+    e(64, 50, 8, 6, spot),
+    e(95, 46, 7, 8, spot),
+    e(20, 52, 5, 5, spot)
+  ].join("");
+  var troll = ({ skin = "#6f93b8", dark = "#4d6f94", hair = "#d8542e", mood = "bravo" }) => [
+    p("M30 52 L10 46 Q10 64 30 68Z", skin),
+    p("M90 52 L110 46 Q110 64 90 68Z", skin),
+    p("M28 50 Q28 22 60 22 Q92 22 92 50 L97 72 Q92 98 60 98 Q28 98 23 72Z", skin),
+    flat("M90 50 L95 72 Q90 96 62 96 Q82 78 76 26 Q90 32 90 50Z", dark),
+    p("M30 36 L20 16 L36 22 L40 4 L52 17 L62 0 L70 17 L84 5 L84 23 L101 17 L90 36 Q60 22 30 36Z", hair),
+    eyes(e(44, 52, 6.5, 6, "#ffe98a") + e(76, 52, 6.5, 6, "#ffe98a") + dot(45, 53, 2.8) + dot(75, 53, 2.8)),
+    brow(mood, -3),
+    p("M50 54 Q38 78 60 80 Q82 78 70 54 Q60 50 50 54Z", skin),
+    dot(54, 74, 2.2),
+    dot(66, 74, 2.2),
+    p("M38 86 Q60 82 82 86"),
+    p("M42 87 L45 74 L51 85Z M78 87 L75 74 L69 85Z", "#fff7dc")
+  ].join("");
+
+  // src/ui/art/characters/novos.js
+  var aco = "#dfe5ee";
+  var acoEsc = "#a3adc0";
+  var rubro = "#e23b4e";
+  var ouro = "#ffd34d";
+  var madeira = "#b9793f";
+  var madEsc = "#8f5a2c";
+  var verde = "#7bd15a";
+  var verdeEsc = "#4f9a3a";
+  var NSo = 'stroke="none"';
+  var linha = (d, c, w) => p(d, "none", `stroke-width="${w + 6}"`) + p(d, "none", `stroke="${c}" stroke-width="${w}"`);
+  var risco = (d, c, w = 4) => p(d, "none", `stroke="${c}" stroke-width="${w}"`);
+  var placa = (x, y, w, h, t2, s, rot = 0, cor2 = "#fff", tinta = INK) => g(`rotate(${rot} ${x + w / 2} ${y + h / 2})`, r(x, y, w, h, cor2, 3) + text(x + w / 2, y + h / 2 + s * 0.36, s, t2, tinta, "", w - 10));
+  var olhos = (x1, x2, y, R3 = 7, dx = 1) => eyes(e(x1, y, R3, R3 + 1, "#fff") + e(x2, y, R3, R3 + 1, "#fff") + dot(x1 + dx, y + 1, R3 * 0.45) + dot(x2 + dx, y + 1, R3 * 0.45));
+  var bravas = (x1, x2, y) => p(`M${x1 - 9} ${y - 4} L${x1 + 8} ${y + 3} M${x2 + 9} ${y - 4} L${x2 - 8} ${y + 3}`, "none", 'stroke-width="5"');
+  var bolha = (x, y, R3 = 5, c = verde) => e(x, y, R3, R3, c, 'stroke-width="2.6"');
+  var corpo = (cor2, y = 92) => p(`M12 124 Q16 ${y + 8} 44 ${y} H76 Q104 ${y + 8} 108 124Z`, cor2);
+  var caveirinha = (x, y, s = 1, c = verde) => g(`translate(${x} ${y}) scale(${s})`, p("M-11 -2 Q-11 -14 0 -14 Q11 -14 11 -2 L6 4 V10 H-6 V4Z", c, 'stroke-width="2.8"') + dot(-4.5, -3, 3) + dot(4.5, -3, 3) + p("M0 5 V10", "none", 'stroke-width="2"'));
+  var coracao = (x, y, s = 1, c = "#ff5f8f") => g(`translate(${x} ${y}) scale(${s})`, p("M0 11 Q-16 0 -11 -9 Q-5 -14 0 -6 Q5 -14 11 -9 Q16 0 0 11Z", c, 'stroke-width="3"'));
+  var J = (b2) => b2.join("");
+  var mato = (b2) => prop("#3f7a4a", "#4f9259", J(b2));
+  var mesa = (b2) => prop("#8f2436", "#a93347", J(b2));
+  var palco = (b2) => prop("#4a2a7a", "#5e3a96", J(b2));
+  var noite = (b2) => prop("#2a2f5a", "#363d70", J(b2));
+  var campoVerde = (b2) => idPhoto("#4c8a4f", "#8fc46a", J(b2));
+  var cozinha = (b2) => idPhoto("#7a2433", "#d1694f", J(b2));
+  var estudio = (b2) => idPhoto("#3a2468", "#8a4fc4", J(b2));
+  var aoVivo = (x, y) => r(x, y, 34, 14, rubro, 3, 'stroke-width="2.6"') + dot(x + 7, y + 7, 2.6, "#fff") + text(x + 21, y + 11, 9.5, "VIVO", "#fff", "", 20);
+  var rede = (s = 1) => g(`scale(${s})`, p("M-34 0 Q-36 44 0 58 Q36 44 34 0Z", "#e9f3f6", 'fill-opacity=".55"') + p("M-22 4 Q-18 36 0 54 M0 6 V56 M22 4 Q18 36 0 54 M-33 16 Q0 26 33 16 M-28 34 Q0 44 28 34", "none", 'stroke-width="2.4"') + e(0, 0, 35, 11, "none", 'stroke-width="9"') + e(0, 0, 35, 11, "none", `stroke="${ouro}" stroke-width="4"`));
+  var peixe = (x, y, s, c, rot = 0) => g(`translate(${x} ${y}) rotate(${rot}) scale(${s})`, p("M-24 0 Q-6 -18 18 0 Q-6 18 -24 0Z M16 0 L32 -12 V12Z", c) + dot(-12, -3, 2.8));
+  var abelha = (x, y, rot = 0, s = 1) => g(`translate(${x} ${y}) rotate(${rot}) scale(${s})`, e(-3, -8, 5, 7, "#e9f8ff", 'stroke-width="2.2"') + e(4, -8, 5, 7, "#e9f8ff", 'stroke-width="2.2"') + e(0, 0, 10, 7, ouro, 'stroke-width="2.8"') + p("M-2 -6 V6 M3 -6 V6", "none", 'stroke-width="2.6"') + dot(-7, -1, 1.6) + p("M10 0 L15 0", "none", 'stroke-width="2.6"'));
+  var cacador4 = {
+    pescador: () => campoVerde([linha("M104 122 Q112 50 70 2", madeira, 4), risco("M70 2 V36", "#fff", 2.4), corpo("#e0a63a"), p("M44 92 L60 110 L76 92", "#5f7fc4"), human({ skin: "#e8ab84", dark: "#c98a62", look: false, mouth: "M44 76 Q60 92 78 74 Q74 88 60 88 Q48 88 44 76Z" }), olhos(48, 72, 57, 6.5, 2), p("M38 48 Q47 42 55 48 M65 44 Q74 38 83 46", "none", 'stroke-width="4"'), p("M34 68 Q34 98 60 100 Q86 98 86 68 Q80 90 60 91 Q40 90 34 68Z", "#fff"), p("M32 42 Q34 14 60 14 Q86 14 88 42Z", "#c9a24a"), p("M22 42 Q60 28 98 42 Q96 52 60 45 Q24 52 22 42Z", "#c9a24a"), g("translate(20 104)", p("M-22 4 H-6 M6 4 H22", "none", 'stroke-width="3"') + placa(-19, -30, 54, 18, "DESSE TAMANHO", 11, -5)), peixe(34, 112, 0.55, "#8fd6ff")]),
+    figurinhas: () => campoVerde([corpo("#e23b4e"), human({ skin: "#c98a5c", dark: "#a86c42", look: false, mouth: "M46 76 Q60 88 74 76 Q70 90 60 90 Q50 90 46 76Z" }), eyes(e(48, 57, 9, 10, "#fff") + e(72, 57, 9, 10, "#fff") + p("M48 49 L50 55 L56 56 L51 60 L52 66 L48 62 L43 66 L45 60 L40 56 L46 55Z M72 49 L74 55 L80 56 L75 60 L76 66 L72 62 L67 66 L69 60 L64 56 L70 55Z", ouro, 'stroke-width="2"')), p("M32 46 Q32 18 60 18 Q88 18 88 46 Q74 34 60 36 Q46 34 32 46Z", "#2f6b57"), p("M56 32 Q84 26 106 40 Q92 48 60 42Z", "#2f6b57"), [[4, 92, -22, "#8fd6ff"], [22, 84, -8, "#ffe46b"], [72, 84, 8, "#9be37a"], [90, 92, 22, "#ffb0c8"]].map(([x, y, a, c]) => g(`rotate(${a} ${x + 13} ${y + 17})`, r(x, y, 26, 34, "#fff", 2) + r(x + 4, y + 4, 18, 20, c, 1, 'stroke-width="2"') + dot(x + 10, y + 13, 2) + dot(x + 16, y + 13, 2) + p(`M${x + 9} ${y + 18} H${x + 17}`, "none", 'stroke-width="2"')))]),
+    atalho: () => mato([g("rotate(-7 60 60)", p("M12 22 L40 12 L72 24 L108 14 V96 L72 108 L40 96 L12 106Z", "#f3dfb6") + flat("M72 25 L106 16 V94 L72 106Z", "#dcc18c") + p("M40 12 V96 M72 24 V108", "none", 'stroke-width="2.6"') + p("M22 88 Q30 60 52 68 Q74 78 66 50 Q62 32 92 36", "none", `stroke="${rubro}" stroke-width="5" stroke-dasharray="8 7"`) + p("M86 28 L98 42 M98 28 L86 42", "none", `stroke="${rubro}" stroke-width="6"`) + caveirinha(54, 44, 0.8, "#fff") + p("M20 44 L28 30 L36 44Z M82 74 L90 60 L98 74Z", "#7bbf5f", 'stroke-width="2.6"')), placa(58, 92, 56, 18, "CONFIA", 13, 6, ouro)]),
+    espada_espuma: () => prop("#7a3f8f", "#9152a8", J([g("rotate(34 60 60)", p("M48 76 V8 Q60 -10 72 8 V76Z", "#ff8ab8") + flat("M64 0 Q70 4 70 9 V74 H62Z", "#d95f94") + p("M53 14 V66", "none", 'stroke="#fff" stroke-width="4"') + r(34, 74, 52, 13, "#59c9b0", 6) + r(52, 86, 16, 28, "#4a6fd0", 6) + e(60, 34, 3, 3, "#d95f94", NSo) + e(56, 52, 2.4, 2.4, "#d95f94", NSo)), g("translate(22 30)", text(12, 0, 17, "BOING", "#fff", `stroke="${INK}" stroke-width="4" paint-order="stroke"`)), risco("M92 84 Q102 88 100 98 M100 74 Q114 80 112 96", "#fff")]))
+  };
+  var kunai = (x, y, rot, s = 1, cor2 = rubro) => g(`translate(${x} ${y}) rotate(${rot}) scale(${s})`, p("M0 -34 L11 -8 L0 8 L-11 -8Z", aco) + flat("M1 -29 L9 -8 L1 5Z", acoEsc) + r(-4, 6, 8, 16, cor2, 1) + e(0, 27, 5, 5, "none", 'stroke-width="7"') + e(0, 27, 5, 5, "none", `stroke="${acoEsc}" stroke-width="2.4"`));
+  var mascara = (cor2, esc) => p("M33 58 Q60 70 87 58 L84 82 Q74 96 60 96 Q46 96 36 82Z", cor2) + flat("M85 60 L82 81 Q74 94 62 94 Q74 80 76 64Z", esc);
+  var shinobi4 = {
+    faca_sashimi: () => mesa([g("rotate(38 60 58)", p("M50 82 V4 Q74 14 74 82Z", aco) + flat("M66 14 Q72 30 72 80 H64Z", acoEsc) + r(46, 80, 32, 7, ouro, 2) + r(52, 86, 20, 34, madEsc, 4) + dot(62, 96, 2.4, ouro) + dot(62, 108, 2.4, ouro) + p("M50 26 Q58 32 58 40 Q58 48 64 50 Q74 50 73 64 V82 H50Z", verde, 'stroke-width="2.6"')), p("M26 92 Q22 104 28 108 Q36 104 30 92Z", verde, 'stroke-width="2.6"'), bolha(18, 30, 6), bolha(34, 18, 4), caveirinha(98, 26, 1)]),
+    wasabi: () => mesa([p("M8 86 Q60 70 112 86 Q108 114 60 114 Q12 114 8 86Z", "#2f3b52"), p("M16 86 Q60 74 104 86 Q60 98 16 86Z", "#4a5a78"), p("M28 88 Q26 58 44 52 Q46 32 62 34 Q66 22 74 30 Q86 38 80 54 Q96 62 92 88 Q60 98 28 88Z", "#9be36a"), flat("M90 87 Q94 64 78 55 Q84 38 73 31 Q80 60 66 92 Q82 92 90 87Z", "#6fb545"), olhos(50, 70, 66, 7), bravas(50, 70, 56), p("M46 80 Q60 74 76 80", "none", 'stroke-width="3.6"'), risco("M34 34 Q28 24 36 16 Q42 8 36 0 M92 36 Q86 26 94 18 Q100 10 94 2", "#ff8a5c", 5)]),
+    intoxicacao: () => idPhoto("#24452f", "#7bbf5a", J([corpo("#2f3f5a"), p("M44 92 L60 112 L76 92", "#1d2230"), human({ skin: "#e8ab84", dark: "#c98a62", look: false, mouth: "" }), mascara("#2f3f5a", "#1f2b40"), olhos(48, 72, 50, 6.5, 0), bravas(48, 72, 42), p("M30 46 Q28 16 60 14 Q92 16 90 46 Q60 30 30 46Z", "#2f3f5a"), p("M32 42 Q60 28 88 42 L88 34 Q60 20 32 34Z", verde), linha("M22 124 L48 104", "#2f3f5a", 11), linha("M98 124 L72 104", "#2f3f5a", 11), p("M50 114 Q46 98 54 96 L55 78 Q58 73 61 78 L61 94 L63 78 Q66 73 69 78 L67 97 Q75 100 70 114Z", "#e8ab84"), g("translate(18 52)", p("M0 20 Q-16 10 -6 -2 Q6 -12 -4 -22", "none", 'stroke-width="13"') + p("M0 20 Q-16 10 -6 -2 Q6 -12 -4 -22", "none", `stroke="${verde}" stroke-width="7"`) + e(-4, -26, 8, 7, verde) + dot(-7, -28, 1.8) + dot(0, -28, 1.8) + risco("M-4 -33 V-41", rubro, 3)), g("translate(102 52) scale(-1 1)", p("M0 20 Q-16 10 -6 -2 Q6 -12 -4 -22", "none", 'stroke-width="13"') + p("M0 20 Q-16 10 -6 -2 Q6 -12 -4 -22", "none", `stroke="${verde}" stroke-width="7"`) + e(-4, -26, 8, 7, verde) + dot(-7, -28, 1.8) + dot(0, -28, 1.8) + risco("M-4 -33 V-41", rubro, 3)), text(100, 112, 24, "x2", ouro, `stroke="${INK}" stroke-width="5" paint-order="stroke"`)])),
+    tres_episodios: () => idPhoto("#2f5f7a", "#a8dcf0", J([p("M0 0 H34 L26 124 H0Z M120 0 H86 L94 124 H120Z", "#6a7a6f"), p("M4 30 L24 38 M2 70 L22 64 M116 26 L96 36 M118 74 L98 68", "none", 'stroke-width="3"'), p("M34 -4 H86 L90 40 Q60 24 30 40Z", "#d9f3ff"), risco("M44 0 V26 M60 -2 V20 M76 0 V26", "#8fd0ea", 4), p("M16 124 Q18 98 44 92 H76 Q102 98 104 124Z", "#e8ab84"), p("M44 104 Q60 112 76 104 M60 108 V124", "none", 'stroke-width="3"'), human({ skin: "#e8ab84", dark: "#c98a62", look: false, mouth: "M44 76 H76 V86 H44Z" }), p("M44 81 H76 M52 76 V86 M60 76 V86 M68 76 V86", "#fff", 'stroke-width="2.2"'), eyes(p("M40 56 L54 61 L40 66 M80 56 L66 61 L80 66", "none", 'stroke-width="4.5"')), p("M30 52 Q30 18 60 18 Q90 18 90 52 L82 42 L74 54 L66 40 L58 54 L50 40 L40 54Z", "#2c2440"), p("M32 38 Q60 24 88 38 L88 30 Q60 16 32 30Z", rubro), p("M34 40 Q8 32 14 60 Q22 52 30 58 M86 40 Q112 32 106 60 Q98 52 90 58", "#d9f3ff"), bolha(22, 18, 4, "#d9f3ff"), bolha(98, 14, 5, "#d9f3ff"), bolha(20, 84, 5, "#d9f3ff"), bolha(102, 88, 4, "#d9f3ff"), p("M0 124 V112 Q15 104 30 112 Q45 120 60 112 Q75 104 90 112 Q105 120 120 112 V124Z", "#8fd0ea")])),
+    rival: () => idPhoto("#24355f", "#5f8fd0", J([corpo("#2f3f7a"), p("M44 92 L60 104 L76 92 L80 86 H40Z", "#fff"), human({ skin: "#f3cba8", dark: "#d8a57e", look: false, mouth: "M50 80 Q58 76 72 77" }), eyes(p("M38 54 L56 56 Q54 66 46 66 Q39 64 38 54Z M82 54 L64 56 Q66 66 74 66 Q81 64 82 54Z", "#fff") + dot(49, 60, 3) + dot(71, 60, 3)), bravas(47, 73, 49), p("M30 62 Q20 22 44 16 L40 2 L58 12 L70 -2 L74 14 L94 8 L88 26 Q98 40 90 62 L82 44 L74 54 L70 38 L58 52 L52 38 L40 56 L38 44Z", "#1f2440"), g("rotate(-18 76 72)", r(66, 68, 18, 8, "#f5d0a8", 4, 'stroke-width="2.4"') + r(72, 68.5, 6, 7, "#fff", 1, 'stroke-width="1.4"')), linha("M14 122 L30 104 L88 104 L106 122", "#f3cba8", 7), placa(6, 82, 26, 18, "Nº 2", 11, -10)])),
+    bigorna_estima: () => idPhoto("#8a5a2f", "#e8b86a", J([p("M10 44 H88 Q100 44 114 36 Q112 62 84 66 L78 84 H92 V104 H28 V84 H42 L36 66 Q14 64 10 44Z", "#7d86a3"), flat("M112 39 Q109 60 83 65 L76 85 H90 V102 H76 L70 84 L76 62 Q92 56 94 45Z", "#555d78"), p("M16 49 H84", "none", 'stroke="#c8d0dd" stroke-width="4"'), eyes(e(46, 58, 8, 9, "#fff") + e(68, 58, 8, 9, "#fff") + dot(48, 60, 4) + dot(66, 60, 4) + dot(49, 58, 1.4, "#fff") + dot(67, 58, 1.4, "#fff")), p("M52 73 Q57 78 62 73", "none", 'stroke-width="3"'), p("M57 76 Q55 88 61 88 Q66 86 62 75", "#ff7a8f", 'stroke-width="2.4"'), linha("M40 84 Q58 94 78 84", rubro, 6), e(59, 95, 6, 6, ouro, 'stroke-width="2.6"'), risco("M104 78 Q114 74 110 64 M112 88 Q122 82 118 70", "#fff"), p("M24 112 Q30 104 36 112 Q42 104 48 112 L44 122 H28Z", "#fff3d8", 'stroke-width="2.6"')])),
+    garantia: () => prop("#2f6b8a", "#3f82a4", J([g("rotate(-5 60 60)", p("M22 4 H98 V108 L90 114 L82 108 L74 114 L66 108 L58 114 L50 108 L42 114 L34 108 L26 114 L22 108Z", "#fff") + text(60, 24, 15, "GARANTIA", INK, "", 60) + p("M32 34 H88 M32 44 H78 M32 54 H84", "none", 'stroke="#a8a3b8" stroke-width="3.6"') + text(60, 100, 7, "*não cobre nada", "#8a8598", "", 56) + e(74, 76, 19, 19, "none", `stroke="${rubro}" stroke-width="4"`) + g("rotate(-16 74 76)", text(74, 80, 11, "ETERNA", rubro, "", 30))), g("rotate(40 30 78)", p("M24 84 V44 L31 34 L38 44 V84Z", aco) + r(18, 82, 26, 6, ouro, 2) + r(26, 88, 10, 16, madEsc, 2) + p("M24 62 L30 66 L28 70 L38 74", "none", 'stroke-width="2.6"'))])),
+    primo: () => idPhoto("#1f1c34", "#4a4478", J([e(96, 20, 13, 13, "#fff3c8"), p("M0 70 H26 V124 H0Z M94 78 H120 V124 H94Z", "#2c2748"), r(6, 80, 12, 14, ouro, 1), p("M12 124 Q16 98 44 92 H76 Q104 98 108 124Z", "#2f2a45"), p("M30 60 Q24 14 60 12 Q96 14 90 60 L87 84 Q60 104 33 84Z", "#2f2a45"), flat("M88 60 Q92 24 72 15 Q84 44 78 92 L85 83Z", "#211d33"), p("M36 46 Q60 38 84 46 L82 64 Q60 70 38 64Z", "#c98a5c"), olhos(49, 71, 54, 6.5, 3), p("M39 47 L54 48 M66 48 L81 47", "none", 'stroke-width="4"'), p("M88 38 L112 30 L106 42 L116 50 L90 46Z", rubro), p("M31 36 Q60 24 89 36 L88 28 Q60 14 32 28Z", rubro), p("M54 74 L60 78 L66 74", "none", 'stroke-width="2.6"'), linha("M34 124 L56 98", "#2f2a45", 11), p("M52 102 Q50 92 58 90 L58 74 Q61 69 65 74 L65 92 Q72 96 66 106Z", "#c98a5c"), p("M2 116 Q14 100 30 110 Q44 100 52 114 Q62 124 40 126 H4Z", "#d8d3e3"), p("M74 118 Q84 104 98 112 Q114 104 118 118 V126 H76Z", "#d8d3e3")])),
+    alibi: () => noite([p("M4 124 V60 L30 40 L56 60 V124Z", "#6d4a80"), r(16, 72, 26, 26, ouro, 2), p("M29 72 V98 M16 85 H42", "none", 'stroke-width="3"'), g("translate(78 66)", p("M-30 58 Q-26 26 0 26 Q26 26 30 58Z", "#2f2a40") + e(0, 4, 25, 26, "#2f2a40") + p("M-21 -4 H21 V10 Q0 18 -21 10Z", "#eab690") + eyes(dot(-9, 3, 3.4) + dot(9, 3, 3.4)) + p("M-15 -5 L-5 -3 M15 -7 L5 -4", "none", 'stroke-width="3.4"') + p("M-22 -10 Q0 -20 22 -10", "none", `stroke="${rubro}" stroke-width="6"`) + linha("M-28 52 Q-34 26 -16 14", "#eab690", 6) + linha("M28 52 Q34 26 16 14", "#eab690", 6)), placa(58, 4, 58, 20, "EU TAVA EM CASA", 12, 5), e(100, 112, 14, 8, "#d8d3e3"), e(84, 116, 12, 7, "#d8d3e3")]),
+    disco_praia: () => prop("#2f3560", "#3d4478", J([p("M4 26 Q-2 6 24 8 Q36 -10 58 2 Q80 -12 94 8 Q120 4 116 26 Q110 38 92 32 Q60 42 28 32 Q10 38 4 26Z", "#8d95b5"), flat("M114 26 Q109 36 92 30 Q76 35 60 36 Q92 24 92 9 Q117 7 114 26Z", "#6a7292"), kunai(22, 66, 172, 0.82), kunai(48, 58, 184, 0.9, "#59c9b0"), kunai(76, 68, 176, 0.86, ouro), kunai(102, 56, 188, 0.8), risco("M22 38 V42 M50 36 V32 M78 38 V42 M34 92 V102 M62 88 V98 M90 92 V102", "#cfd6f0", 4), p("M36 118 Q38 100 60 98 Q82 100 84 118Z", rubro), p("M60 98 V122", "none", 'stroke-width="3"'), p("M42 117 Q48 111 54 117 Q60 111 66 117 Q72 111 78 117", "none", 'stroke-width="3"'), risco("M50 94 L46 88 M72 94 L77 88", ouro, 4)])),
+    cao_busca: () => idPhoto("#2f6b8a", "#8fd6e8", J([p("M26 44 L16 8 L46 26Z M94 44 L104 8 L74 26Z", "#e8a04a"), corpo("#e8a04a", 98), p("M26 54 Q26 20 60 20 Q94 20 94 54 L98 72 Q92 98 60 98 Q28 98 22 72Z", "#f2b45f"), flat("M92 54 L96 72 Q90 96 64 96 Q86 74 76 24 Q92 32 92 54Z", "#d18a35"), p("M34 60 Q60 48 86 60 Q92 94 60 96 Q28 94 34 60Z", "#fff3d8"), e(60, 63, 9, 7, INK), dot(57, 61, 2, "#fff"), eyes(e(43, 48, 7, 8, "#fff") + e(77, 48, 7, 8, "#fff") + dot(45, 49, 3.8) + dot(75, 49, 3.8)), p("M36 37 Q43 32 50 37 M84 37 Q77 32 70 37", "none", 'stroke-width="3.4"'), p("M60 70 V76", "none", 'stroke-width="3"'), p("M27 40 Q60 24 93 40 L92 28 Q60 12 29 28Z", "#2f2a45"), r(47, 19, 26, 12, aco, 3, 'stroke-width="2.8"'), p("M60 21.500 L63 25 L60 28.500 L57 25Z", rubro, 'stroke-width="1.6"'), p("M92 32 L114 24 L108 35 L117 43 L92 39Z", "#2f2a45"), g("rotate(-8 60 82)", p("M34 76 L2 82 L34 90Z", aco) + r(34, 77, 56, 11, rubro, 3) + e(98, 83, 8, 8, "none", 'stroke-width="8"') + e(98, 83, 8, 8, "none", `stroke="${acoEsc}" stroke-width="3"`)), p("M46 78 Q60 72 74 78 L72 84 H48Z", "#fff3d8"), p("M72 90 Q76 100 72 106 Q66 102 72 90Z", "#8fd6ff", 'stroke-width="2.4"')]))
+  };
+  var hacker4 = {
+    encerrar: () => palco([r(8, 14, 104, 70, "#2f2a40", 6), r(14, 20, 92, 58, "#14101c", 4), g("translate(60 44) scale(.5)", p("M-30 30 Q-26 6 0 6 Q26 6 30 30Z", "#e23b4e") + e(0, -14, 22, 24, "#f0c09a") + olhos(-9, 9, -16, 7) + p("M-8 0 Q0 6 8 0", "none") + p("M-26 -14 Q-26 -44 0 -44 Q26 -44 26 -14 Q0 -30 -26 -14Z", "#3a2418")), placa(8, 66, 60, 15, "só mais uma!", 10, 0, "#ffe46b"), p("M44 84 V94 H30 M76 84 V94 H90", "none", 'stroke-width="5"'), e(92, 79, 19, 15, "#8a1f33"), e(92, 74, 19, 15, "#ff3b55"), r(85, 67, 14, 14, "#fff", 3)]),
+    boa_noite: () => palco([r(6, 16, 80, 62, "#2f2a40", 6), r(12, 22, 68, 50, "#ffd98a", 4), e(66, 36, 9, 9, "#ffb03a", 'stroke-width="2.6"'), g("translate(42 58) scale(.52)", p("M-34 28 Q-28 4 0 4 Q28 4 34 28Z", "#e23b4e") + e(0, -18, 24, 26, "#f0c09a") + olhos(-9, 9, -20, 7) + p("M-10 -4 Q0 8 10 -4Z", "#7a1f33", 'stroke-width="4"') + p("M-26 -20 Q-26 -50 0 -50 Q26 -50 26 -20 Q0 -36 -26 -20Z", "#3a2418") + p("M-30 -18 Q-32 -54 0 -54 Q32 -54 30 -18", "none", 'stroke-width="7"') + e(-29, -14, 7, 10, "#59d8ff") + e(29, -14, 7, 10, "#59d8ff")), aoVivo(14, 24), p("M36 78 V90 H20 M56 78 V90 H72", "none", 'stroke-width="5"'), [[72, 60, "boa noite!", "#fff"], [66, 78, "são 10h", "#ffe46b"], [76, 96, "BOM DIA", "#8fe3ff"]].map(([x, y, t2, c]) => placa(x, y, 46, 15, t2, 10, 0, c)).join("")]),
+    fa_um: () => estudio([corpo("#ff5f8f"), g("translate(0 26)", coracao(60, 84, 1.1, "#fff")), human({ skin: "#8f5a3c", dark: "#6e412a", look: false, mouth: "M42 72 Q60 96 78 72 Q74 90 60 90 Q46 90 42 72Z" }), eyes(coracao(47, 57, 0.85) + coracao(73, 57, 0.85)), p("M30 50 Q26 12 60 14 Q94 12 90 50 Q84 34 60 34 Q36 34 30 50Z", "#2c1a14"), e(26, 34, 13, 14, "#2c1a14"), e(94, 34, 13, 14, "#2c1a14"), linha("M12 124 L18 86", "#8f5a3c", 7), linha("M108 124 L102 86", "#8f5a3c", 7), placa(2, 62, 40, 24, "Nº 1", 17, -10, ouro), p("M96 86 Q92 64 98 58 L104 60 L103 72 H112 Q116 74 112 88Z", ouro)]),
+    camera_capacete: () => estudio([p("M20 124 V60 Q20 14 60 14 Q100 14 100 60 V124 L88 112 L76 124 L64 112 L52 124 L40 112 L30 124Z", "#f3f0ff"), flat("M98 60 V120 L88 110 L78 120 Q90 70 74 18 Q98 28 98 60Z", "#cfc8ec"), eyes(e(46, 56, 9, 12, INK) + e(74, 56, 9, 12, INK) + dot(49, 52, 3.4, "#fff") + dot(77, 52, 3.4, "#fff")), p("M52 78 H68", "none", 'stroke-width="4"'), e(34, 72, 6, 4, "#ff9fc0", NSo), e(86, 72, 6, 4, "#ff9fc0", NSo), p("M24 50 Q20 10 60 10 Q100 10 96 50", "none", 'stroke-width="9"'), risco("M24 50 Q20 10 60 10 Q100 10 96 50", "#59d8ff", 4), r(16, 42, 13, 24, "#4a6fd0", 6), r(91, 42, 13, 24, "#4a6fd0", 6), g("translate(60 100)", p("M-24 -12 H24 V10 H-24Z", "#2f2a40") + r(-20, -8, 40, 14, "#ffd98a", 2, 'stroke-width="2.4"') + text(0, 4, 11, "0 msgs", INK, "", 32)), aoVivo(2, 4)]),
+    doacao: () => palco([g("translate(60 74)", p("M-48 -22 L-34 -40 H34 L48 -22 V38 H-48Z", "#ff5f8f") + flat("M46 -21 V36 H26 L30 -38 H33Z", "#d13f70") + p("M-48 -22 H48", "none", 'stroke-width="4"') + r(-10, -40, 20, 78, ouro, 0) + p("M0 -40 Q-34 -72 -30 -46 Q-24 -36 0 -40 Q34 -72 30 -46 Q24 -36 0 -40Z", ouro)), [[16, 24, 9], [100, 20, 11], [108, 48, 8], [10, 56, 7]].map(([x, y, R3]) => e(x, y, R3, R3, "#ffc93a") + text(x, y + R3 * 0.45, R3 * 1.3, "$", "#a86a12")).join(""), placa(18, 88, 84, 20, "ANÔNIMO DOOU 5", 12, -4)]),
+    reacao: () => estudio([p("M60 60 L-10 20 M60 60 L-10 100 M60 60 L130 20 M60 60 L130 100 M60 60 V-10", "none", 'stroke="#fff" stroke-width="5" stroke-opacity=".55"'), corpo("#4a6fd0", 98), p("M32 46 Q30 100 60 108 Q90 100 88 46 Q86 18 60 18 Q34 18 32 46Z", "#f0c09a"), flat("M86 46 Q88 96 62 106 Q80 82 74 22 Q84 28 86 46Z", "#d59a72"), eyes(e(46, 46, 11, 13, "#fff") + e(74, 46, 11, 13, "#fff") + dot(46, 47, 3) + dot(74, 47, 3)), p("M36 28 Q46 20 54 28 M66 28 Q74 20 84 28", "none", 'stroke-width="4"'), e(60, 84, 13, 18, "#7a1f33"), p("M50 92 Q60 84 70 92 Q68 102 60 102 Q52 102 50 92Z", "#ff7a8f", 'stroke-width="2"'), p("M32 40 Q30 6 60 6 Q92 6 88 40 L80 24 L70 30 L60 20 L48 30 L40 24Z", "#c9502a"), linha("M12 122 Q8 84 30 74", "#f0c09a", 9), linha("M108 122 Q112 84 90 74", "#f0c09a", 9), text(16, 34, 30, "!", ouro, `stroke="${INK}" stroke-width="5" paint-order="stroke"`), text(104, 34, 30, "?", ouro, `stroke="${INK}" stroke-width="5" paint-order="stroke"`)]),
+    moderador: () => estudio([corpo("#24203a"), p("M44 92 L60 120 L76 92", "#59c9b0"), human({ skin: "#e8ab84", dark: "#c98a62", look: false, mouth: "M48 82 H72" }), p("M34 50 H86 L80 66 H64 L60 58 L56 66 H40Z", "#1d2230"), risco("M42 54 L50 60 M68 54 L76 60", "#8fe3ff", 3), p("M32 48 Q30 18 60 18 Q90 18 88 48 L84 34 H36Z", "#5a3a24"), p("M36 72 Q40 96 60 97 Q80 96 84 72 Q74 90 60 90 Q46 90 36 72Z", "#5a3a24"), g("rotate(28 92 66)", linha("M92 66 V120", madeira, 7) + r(68, 40, 48, 28, "#8a5fc4", 5) + r(66, 46, 8, 16, ouro, 2) + r(110, 46, 8, 16, ouro, 2) + text(92, 60, 16, "BAN", "#fff", "", 28))]),
+    doze_horas: () => noite([e(60, 62, 48, 48, "#fff"), e(60, 62, 48, 48, "none", `stroke="${rubro}" stroke-width="6"`), risco("M60 22 V30 M60 94 V102 M20 62 H28 M92 62 H100", INK, 4), g("translate(60 66)", olhos(-15, 15, -8, 10, 0) + p("M-24 -17 Q-15 -14 -6 -15 M24 -17 Q15 -14 6 -15", "none", 'stroke-width="5"') + p("M-24 6 Q-15 11 -7 6 M24 6 Q15 11 7 6", "none", 'stroke="#a98ad0" stroke-width="4"') + p("M-10 20 Q0 15 10 20", "none", 'stroke-width="4"')), aoVivo(2, 4), g("translate(98 100)", p("M-13 -14 H11 V12 Q-1 18 -13 12Z", "#fff") + p("M11 -8 Q24 -6 20 4 Q18 8 11 7", "none", 'stroke-width="4"') + risco("M-6 -20 Q-11 -28 -5 -34 M4 -20 Q-1 -28 5 -34", "#fff", 3)), text(102, 20, 17, "24h", ouro, `stroke="${INK}" stroke-width="4" paint-order="stroke"`)]),
+    enquete: () => palco([r(8, 10, 104, 100, "#fff", 8), text(60, 30, 15, "O QUE ELE FAZ?", INK, "", 80), [[40, "ATACA", 58, "#59c9b0"], [62, "CURA", 40, "#8fb8ff"], [84, "C", 88, "#ff5f8f"]].map(([y, t2, w, c]) => r(16, y, 88, 16, "#ece8f5", 4, 'stroke-width="2.6"') + flat(`M18 ${y + 2} H${18 + w * 0.95} V${y + 14} H18Z`, c) + text(20 + t2.length * 4.4, y + 12.5, 12, t2, INK)).join(""), g("translate(100 96) rotate(-24)", p("M-6 24 V4 L-14 8 Q-20 4 -14 -2 L-4 -8 V-26 Q0 -32 5 -26 V-8 L18 -4 Q22 2 18 24Z", "#f0c09a"))]),
+    raid: () => palco([[[18, 48, "#59c9b0"], [102, 48, "#ffb03a"], [60, 34, "#ff5f8f"], [36, 78, "#8fb8ff"], [84, 78, "#9be37a"]].map(([x, y, c]) => p(`M${x - 24} ${y + 50} Q${x - 22} ${y + 18} ${x} ${y + 16} Q${x + 22} ${y + 18} ${x + 24} ${y + 50}Z`, c) + e(x, y, 17, 18, c === "#ff5f8f" || c === "#8fb8ff" ? "#c98a5c" : "#f0c09a") + olhos(x - 6, x + 6, y - 2, 4.4) + p(`M${x - 7} ${y + 7} Q${x} ${y + 15} ${x + 7} ${y + 7}Z`, "#7a1f33", 'stroke-width="2.4"')).join(""), placa(26, -2, 68, 18, "OI OI OI OI", 13, -3, ouro), coracao(10, 14, 0.8), coracao(110, 16, 0.8)]),
+    patrocinador: () => estudio([corpo("#d9628f"), p("M44 92 Q60 108 76 92 L80 104 Q60 118 40 104Z", "#fff"), [[34, 108], [86, 108], [24, 118], [96, 118]].map(([x, y]) => e(x, y, 4, 4, ouro, 'stroke-width="2"')).join(""), human({ skin: "#f3cba8", dark: "#d8a57e", look: false, mouth: "M48 78 Q60 88 72 78" }), p("M40 68 Q44 72 42 78 M80 68 Q76 72 78 78 M50 40 Q60 37 70 40", "none", 'stroke-width="2.4"'), e(40, 74, 6, 4, "#ff9fb0", NSo), e(80, 74, 6, 4, "#ff9fb0", NSo), eyes(e(47, 58, 11, 11, "#d9f3ff") + e(73, 58, 11, 11, "#d9f3ff") + dot(48, 60, 4.5) + dot(72, 60, 4.5) + dot(50, 58, 1.5, "#fff") + dot(74, 58, 1.5, "#fff")), p("M58 57 H62", "none", 'stroke-width="4"'), [[34, 40, 12], [44, 24, 13], [62, 17, 14], [80, 26, 13], [88, 42, 11]].map(([x, y, R3]) => e(x, y, R3, R3, "#d8d3e3")).join(""), flat("M40 34 Q60 22 82 34 L80 42 Q60 32 42 42Z", "#d8d3e3"), linha("M24 124 L36 108", "#f3cba8", 8), g("rotate(-12 40 96)", r(28, 78, 24, 38, "#2f2a40", 4) + r(31, 82, 18, 26, "#59d8ff", 1, 'stroke-width="2.2"') + coracao(40, 95, 0.55)), placa(74, 78, 44, 18, "OI NETO", 12, 6), coracao(102, 18, 0.8), coracao(14, 26, 0.65)]),
+    avatar_dragao: () => estudio([p("M34 34 L18 -4 L52 20Z M86 34 L102 -4 L68 20Z", ouro), corpo("#7a4fd0"), p("M28 44 Q10 80 26 112 Q42 104 38 64Z M92 44 Q110 80 94 112 Q78 104 82 64Z", "#59d8c4"), human({ skin: "#ffe0cc", dark: "#f0bfa8", look: false, mouth: "M50 80 Q60 90 70 80Z" }), p("M62 82 L65 87 L68 81Z", "#fff", 'stroke-width="1.6"'), eyes(e(46, 60, 10, 13, "#fff") + e(74, 60, 10, 13, "#fff") + e(46, 62, 7, 10, "#b34fd8", 'stroke-width="2"') + e(74, 62, 7, 10, "#b34fd8", 'stroke-width="2"') + dot(48, 57, 3.4, "#fff") + dot(76, 57, 3.4, "#fff") + dot(43, 67, 1.8, "#fff") + dot(71, 67, 1.8, "#fff")), e(34, 75, 5, 3, "#ff9fb0", 'stroke="none"'), e(86, 75, 5, 3, "#ff9fb0", 'stroke="none"'), p("M28 54 Q24 16 60 16 Q96 16 92 54 L82 38 L72 50 L64 34 L52 50 L44 36Z", "#59d8c4"), flat("M90 50 Q92 22 70 18 Q82 28 82 38Z", "#34ab98"), p("M100 122 Q122 110 114 88 L122 78 L104 82 Q110 102 92 112Z", "#7bd15a"), aoVivo(2, 104)]),
+    clipe: () => palco([r(6, 22, 84, 72, "#2f2a40", 6), r(12, 28, 72, 52, "#8fd6ff", 3), p("M12 74 H84 V80 H12Z", "#7bbf5f", 'stroke-width="2.6"'), g("translate(48 56) rotate(62) scale(.62)", p("M-8 8 L-16 34 M8 8 L22 26 M-14 -4 L-32 6 M14 -4 L30 -14", "none", 'stroke-width="8"') + r(-14, -10, 28, 24, rubro, 6) + e(0, -26, 15, 16, "#f0c09a") + p("M-8 -30 L-2 -26 M8 -30 L2 -26 M-5 -18 Q0 -24 5 -18", "none", 'stroke-width="3"')), risco("M18 86 H50", rubro, 5), risco("M54 86 H82", "#7d86a3", 5), e(50, 86, 4.5, 4.5, "#fff", 'stroke-width="2.4"'), linha("M60 112 L82 90 L94 100 L112 66", "#59f0a0", 7), p("M100 62 L118 52 L118 74Z", "#59f0a0"), placa(56, 4, 60, 20, "9 MILHÕES", 13, 6, ouro)]),
+    cookies: () => prop("#6a4a2f", "#7f5b3b", J([e(56, 60, 46, 46, "#d9a05a"), flat("M100 60 Q98 102 58 104 Q92 84 78 22 Q100 34 100 60Z", "#b57a36"), p("M92 14 Q78 20 84 32 Q74 40 90 48 Q88 58 106 58 L118 40 L108 14Z", "#6a4a2f", 'stroke-width="3.4"'), [[36, 40], [58, 30], [30, 66], [80, 72], [60, 90], [42, 88]].map(([x, y]) => e(x, y, 6.5, 5.5, "#4b2a1c", 'stroke-width="2"')).join(""), olhos(46, 68, 56, 8), p("M44 74 Q57 82 70 74", "none", 'stroke-width="3.6"'), g("rotate(-5 60 104)", r(12, 92, 96, 24, "#fff", 6) + r(18, 97, 58, 14, "#4a9f5a", 4, 'stroke-width="2.4"') + text(47, 108, 11, "ACEITAR TUDO", "#fff", "", 50) + text(91, 107, 7, "recusar", "#a8a3b8", "", 22))])),
+    telemarketing: () => idPhoto("#7a4a1f", "#ffc46a", J([corpo("#8b93ad"), r(48, 100, 24, 14, "#59c9b0", 2), p("M60 14 V-2", "none", 'stroke-width="5"'), e(60, -2, 6, 6, rubro), r(28, 16, 64, 72, "#aeb7cc", 12), flat("M90 26 V78 Q90 86 80 86 H70 Q84 60 78 18 Q90 18 90 26Z", "#848da6"), r(35, 32, 50, 26, "#1d2230", 6), eyes(p("M42 47 Q48 38 54 47 M66 47 Q72 38 78 47", "none", 'stroke="#59f0a0" stroke-width="5"')), p("M42 68 H78 V78 H42Z", "#fff"), p("M51 68 V78 M60 68 V78 M69 68 V78", "none", 'stroke-width="2.4"'), p("M24 50 Q18 6 60 6 Q102 6 96 50", "none", 'stroke-width="9"'), risco("M24 50 Q18 6 60 6 Q102 6 96 50", "#59d8ff", 4), r(16, 42, 15, 26, "#4a6fd0", 6), r(89, 42, 15, 26, "#4a6fd0", 6), linha("M22 68 Q24 88 46 84", "#4a6fd0", 3), placa(66, 94, 52, 22, "SENHOR?", 13, 6)])),
+    geladeira: () => idPhoto("#2f5a7a", "#a8dcf0", J([r(24, -6, 72, 126, "#e8f2f8", 8), flat("M94 0 V112 Q94 118 88 118 H76 Q84 60 80 -4 Q94 -6 94 0Z", "#b9cddb"), p("M24 44 H96", "none", 'stroke-width="4"'), r(30, 12, 7, 24, acoEsc, 3), r(30, 54, 7, 34, acoEsc, 3), r(44, 6, 44, 32, "#1d2230", 5), eyes(e(56, 20, 7, 7, "#59f0a0", NSo) + e(76, 20, 7, 7, "#59f0a0", NSo) + dot(57, 21, 3) + dot(75, 21, 3)), risco("M58 32 H74", "#59f0a0", 3), g("rotate(-6 70 68)", r(52, 52, 34, 30, "#ffe46b", 1) + text(69, 65, 9, "FOI VOCÊ", INK, "", 26) + text(69, 76, 9, "02:14", rubro, "", 22)), e(50, 100, 6, 6, rubro, 'stroke-width="2.4"'), e(84, 98, 6, 6, "#59c9b0", 'stroke-width="2.4"'), linha("M22 78 Q4 82 8 102", "#b9cddb", 6), p("M0 100 H18 L15 120 H3Z", "#fff"), linha("M98 74 Q114 66 110 48", "#b9cddb", 6)])),
+    torradeira: () => idPhoto("#8a2f2f", "#ffb06a", J([g("rotate(-12 40 22)", p("M24 34 V10 Q20 -4 40 -4 Q60 -4 56 10 V34Z", "#d9984a") + r(30, 6, 20, 22, "#f5d49a", 4, 'stroke-width="2.4"')), g("rotate(12 82 18)", p("M66 30 V6 Q62 -8 82 -8 Q102 -8 98 6 V30Z", "#d9984a") + r(72, 2, 20, 22, "#f5d49a", 4, 'stroke-width="2.4"')), p("M14 58 Q14 38 36 38 H84 Q106 38 106 58 V104 Q106 112 98 112 H22 Q14 112 14 104Z", "#c8d0dd"), flat("M104 58 V104 Q104 110 98 110 H78 Q92 80 84 40 Q104 42 104 58Z", "#949eb5"), p("M28 46 H92", "none", 'stroke-width="7"'), eyes(e(44, 68, 9, 9, "#ffe46b") + e(76, 68, 9, 9, "#ffe46b") + dot(46, 69, 4) + dot(74, 69, 4)), bravas(44, 76, 57), p("M40 88 H80 L74 98 H46Z", "#1d2230"), risco("M46 92 H74", "#ff8a3a", 3), p("M20 74 L32 82 M100 74 L88 82", "none", `stroke="${rubro}" stroke-width="5"`), r(104, 62, 14, 9, INK, 3), r(20, 110, 16, 9, INK, 2), r(84, 110, 16, 9, INK, 2), risco("M8 30 L16 38 M112 26 L104 34", ouro, 5)])),
+    termos: () => prop("#4a2438", "#5f3049", J([p("M22 8 H90 Q104 8 104 20 Q104 28 94 28 H84 V104 Q84 116 72 116 H14 Q2 116 2 104 H22Z", "#fff3d8"), p("M22 104 H72", "none", 'stroke-width="3"'), text(53, 26, 11, "TERMOS DE USO", INK, "", 50), risco("M32 36 H76 M32 43 H72 M32 50 H76 M32 57 H68 M32 64 H76 M32 71 H74 M32 78 H76 M32 85 H64", "#a89a88", 2.4), g("rotate(-8 74 92)", r(44, 82, 62, 22, "#fff", 4) + r(50, 86, 14, 14, "#4a9f5a", 3, 'stroke-width="2.6"') + risco("M53 93 L57 97 L62 89", "#fff", 3) + text(85, 97, 11, "EU LI TUDO", INK, "", 34)), linha("M84 40 Q106 44 100 60 Q96 72 112 70", "#8f98a8", 4), e(112, 72, 6, 6, rubro, 'stroke-width="2.6"')])),
+    antivirus: () => estudio([risco("M8 20 L16 26 L8 32 M20 32 H30 M94 14 L102 20 L94 26 M106 26 H116 M6 52 H18 M102 50 H114", "#59f0a0", 3), p("M10 124 Q12 98 40 92 H80 Q108 98 110 124Z", "#2f2440"), p("M40 92 L60 124 L80 92", "#e23b4e"), p("M30 42 L22 4 L52 22Z M90 42 L98 4 L68 22Z", "#e8a04a"), flat("M31 32 L28 14 L42 24Z M89 32 L92 14 L78 24Z", "#ffb0a8"), p("M24 54 Q24 20 60 20 Q96 20 96 54 Q98 92 60 94 Q22 92 24 54Z", "#f2b45f"), flat("M94 54 Q95 90 64 92 Q86 74 76 24 Q94 32 94 54Z", "#d18a35"), p("M52 21 L55 34 M60 20 V36 M68 21 L65 34", "none", 'stroke-width="4"'), p("M28 46 H92 L88 62 Q74 70 63 58 H57 Q46 70 32 62Z", "#1d2230"), risco("M36 52 L41 56 L36 60 M45 60 H51 M70 52 L75 56 L70 60 M79 60 H84", "#59f0a0", 2.8), p("M55 68 H65 L60 74Z", "#ff8a9a", 'stroke-width="2.6"'), p("M60 74 V78 M48 78 Q54 86 60 78 Q66 86 74 76", "none", 'stroke-width="3.2"'), p("M66 80 L69 87 L72 78Z", ouro, 'stroke-width="2"'), p("M18 66 L38 70 M16 78 L38 77 M102 66 L82 70 M104 78 L82 77", "none", 'stroke-width="2.6"'), p("M36 94 Q60 118 84 94", "none", 'stroke-width="9"'), risco("M36 94 Q60 118 84 94", ouro, 4.5), e(60, 111, 10, 9, ouro), text(60, 115, 10, "&lt;/&gt;", INK, "", 13)]),
+    acesso_remoto: () => prop("#3a2468", "#4a3080", [linha("M60 16 L26 58 M60 16 L94 58 M60 16 V34", "#fff3d8", 2), g("translate(60 74)", p("M-34 48 Q-34 20 -18 14 H18 Q34 20 34 48Z", "#4f7a45") + linha("M-24 26 L-34 -14", "#7bbf5f", 9) + linha("M24 26 L34 -14", "#7bbf5f", 9) + p("M-22 -12 L-32 -30 L-10 -24Z M22 -12 L32 -30 L10 -24Z", "#f3ead3") + p("M-26 -4 Q-26 -32 0 -32 Q26 -32 26 -4 Q24 22 0 22 Q-24 22 -26 -4Z", "#7bbf5f") + olhos(-10, 10, -8, 8, 0) + p("M-20 -20 L-6 -17 M20 -20 L6 -17", "none", 'stroke-width="4"') + p("M-12 9 Q0 2 12 9", "none", 'stroke-width="3.6"') + p("M-8 7 L-5 0 L-2 6Z M8 7 L5 0 L2 6Z", "#fff", 'stroke-width="2"')), p("M46 -6 L52 32 L61 24 L71 38 L78 33 L69 19 L80 15Z", "#fff"), g("rotate(-5 60 106)", r(14, 96, 92, 22, "#2f2a40", 4) + r(18, 100, 84, 14, "#59f0a0", 2, 'stroke-width="2.2"') + text(60, 111, 11, "CONECTADO", INK, "", 58))].join("")),
+    restaurar: () => prop("#1f4a7a", "#2a5c94", J([linha("M96 34 A46 46 0 1 0 106 66", "#59d8ff", 9), p("M76 34 H104 V6Z", "#59d8ff"), r(32, 36, 56, 52, "#ece8f5", 5), r(32, 36, 56, 15, rubro, 4), p("M44 30 V42 M76 30 V42", "none", 'stroke-width="5"'), text(60, 67, 12, "TERÇA", INK, "", 38), text(60, 82, 12, "PASSADA", INK, "", 44), g("rotate(14 96 100)", r(80, 90, 34, 24, "#c6f27a", 2) + risco("M86 98 H106 M86 105 H100", INK, 2.6)), g("rotate(-14 20 104)", r(4, 92, 34, 24, "#c6f27a", 2) + risco("M10 100 H30 M10 107 H24", INK, 2.6))])),
+    ovelha: () => idPhoto("#2a3f6a", "#8fb8e8", J([risco("M8 90 L16 78 L10 76 L20 60 M112 90 L104 78 L110 76 L100 60", ouro, 4), [[30, 100], [90, 100], [16, 114], [104, 114], [60, 108], [28, 34], [92, 34], [44, 18], [76, 18], [20, 58], [100, 58], [60, 12]].map(([x, y]) => e(x, y, 19, 17, "#fff")).join(""), e(60, 60, 40, 44, "#fff", NSo), p("M22 58 Q2 52 2 66 Q12 80 28 70Z M98 58 Q118 52 118 66 Q108 80 92 70Z", "#7d86a3"), p("M34 48 Q36 34 60 34 Q84 34 86 48 L82 82 Q74 98 60 98 Q46 98 38 82Z", "#aeb7cc"), flat("M84 48 L80 82 Q74 96 62 96 Q78 70 72 36 Q82 39 84 48Z", "#848da6"), eyes(r(42, 54, 14, 12, "#1d2230", 3) + r(64, 54, 14, 12, "#1d2230", 3) + r(46, 57, 6, 6, "#59f0d0", 1, NSo) + r(68, 57, 6, 6, "#59f0d0", 1, NSo)), p("M54 80 H66 M60 80 V86", "none", 'stroke-width="3.4"'), dot(40, 42, 2), dot(80, 42, 2), linha("M100 116 Q116 116 116 102", "#3e4452", 3), p("M110 92 H122 V102 H110Z", "#3e4452", 'stroke-width="2.6"'), p("M113 92 V84 M119 92 V84", "none", 'stroke-width="3"')]))
+  };
+  var novosArte = { ...cacador4, ...shinobi4, ...hacker4 };
+  var pecas = { aco, acoEsc, rubro, ouro, madeira, madEsc, verde, verdeEsc, linha, risco, placa, olhos, bolha, corpo, caveirinha, J, mato, mesa, campoVerde, cozinha, rede, peixe, abelha };
+
+  // src/ui/art/characters/descobertas.js
+  var J2 = (b2) => b2.join("");
+  var aco2 = "#dfe5ee";
+  var acoEsc2 = "#a3adc0";
+  var rubro2 = "#e23b4e";
+  var ouro2 = "#ffd34d";
+  var verde2 = "#7bd15a";
+  var madeira2 = "#b9793f";
+  var linha2 = (d, c, w) => p(d, "none", `stroke-width="${w + 6}"`) + p(d, "none", `stroke="${c}" stroke-width="${w}"`);
+  var risco2 = (d, c, w = 4) => p(d, "none", `stroke="${c}" stroke-width="${w}"`);
+  var olhos2 = (x1, x2, y, R3 = 7, dx = 0) => eyes(e(x1, y, R3, R3 + 1, "#fff") + e(x2, y, R3, R3 + 1, "#fff") + dot(x1 + dx, y + 1, R3 * 0.45) + dot(x2 + dx, y + 1, R3 * 0.45));
+  var placa2 = (x, y, w, h, t2, s, rot = 0, cor2 = "#fff", tinta = INK) => g(`rotate(${rot} ${x + w / 2} ${y + h / 2})`, r(x, y, w, h, cor2, 3) + text(x + w / 2, y + h / 2 + s * 0.36, s, t2, tinta, "", w - 10));
+  var corpo2 = (cor2, y = 92) => p(`M12 124 Q16 ${y + 8} 44 ${y} H76 Q104 ${y + 8} 108 124Z`, cor2);
+  var kunai2 = (x, y, rot, s = 1, lam = aco2, cor2 = rubro2) => g(`translate(${x} ${y}) rotate(${rot}) scale(${s})`, p("M0 -34 L11 -8 L0 8 L-11 -8Z", lam) + r(-4, 6, 8, 16, cor2, 1) + e(0, 27, 5, 5, "none", 'stroke-width="7"') + e(0, 27, 5, 5, "none", `stroke="${acoEsc2}" stroke-width="2.4"`));
+  var verdeC = (b2) => idPhoto("#4c8a4f", "#8fc46a", J2(b2));
+  var brasa = (b2) => idPhoto("#7a3f1f", "#d9843c", J2(b2));
+  var roxo = (b2) => idPhoto("#3a2468", "#8a4fc4", J2(b2));
+  var ciano = (b2) => idPhoto("#1f5f6b", "#4fb0bd", J2(b2));
+  var noite2 = (b2) => prop("#2a2f5a", "#363d70", J2(b2));
+  var quente = (b2) => prop("#8f2436", "#a93347", J2(b2));
+  var azul = (b2) => prop("#2c4b9c", "#3a60bd", J2(b2));
+  var descobertasArte = {
+    // ---------- Caçador ----------
+    motoboy: () => brasa([p("M-4 40 H26 M-6 58 H20 M-4 76 H16", "none", `stroke="${ouro2}" stroke-width="5"`), e(34, 100, 16, 16, "#3b3560"), e(92, 100, 16, 16, "#3b3560"), e(34, 100, 6, 6, acoEsc2), e(92, 100, 6, 6, acoEsc2), p("M22 88 Q30 70 52 74 L62 86 L80 64 L96 62 L98 82 L84 98 H48Z", rubro2), r(14, 48, 34, 28, "#2f8f6b", 3), text(31, 67, 13, "24H", "#fff", "", 24), p("M50 78 Q50 52 66 50 L84 70 L72 86Z", "#3b5aa8"), linha2("M72 58 L94 60", "#3b5aa8", 7), e(68, 32, 22, 21, "#ff8a2f"), p("M66 24 H92 Q94 42 80 44 H66Z", "#8fe3ff"), risco2("M72 29 L82 29", "#fff"), p("M48 24 L40 16 M54 14 L50 4", "none", `stroke="${ouro2}" stroke-width="4"`)]),
+    plano_carreira: () => azul([p("M10 108 V88 H34 V68 H58 V48 H82 V28 H110 V108Z", "#7fc46b"), flat("M84 30 H108 V106 H88Z", "#5a9a4c"), risco2("M10 88 H34 V68 H58 V48 H82 V28 H110", "#fff", 3), g("translate(22 74)", e(0, -8, 9, 9, "#8fd05a") + dot(-3, -8, 1.8) + dot(4, -8, 1.8) + p("M-8 14 Q0 -4 8 14Z", rubro2)), g("translate(96 12)", p("M-14 -6 L-9 6 H9 L14 -6 L6 0 L0 -9 L-6 0Z", ouro2)), risco2("M30 58 Q42 30 70 22 M60 16 L72 21 L64 31", ouro2, 5), placa2(14, 94, 60, 18, "PLENO?", 13, -3)]),
+    // ---------- Shinobi ----------
+    sombra_aluguel: () => roxo([p("M14 124 Q6 70 30 44 Q24 8 60 8 Q96 8 90 44 Q114 70 106 124 Q94 112 84 124 Q72 112 60 124 Q48 112 36 124 Q26 112 14 124Z", "#241b46"), flat("M90 46 Q112 72 104 120 Q96 112 86 120 Q94 60 70 12 Q92 14 90 46Z", "#17102f"), eyes(p("M36 48 Q46 36 56 50 Q46 56 36 48Z M84 48 Q74 36 64 50 Q74 56 84 48Z", "#d9c2ff") + dot(47, 48, 2.6) + dot(73, 48, 2.6)), risco2("M46 68 Q60 78 74 68", "#d9c2ff", 4), g("rotate(-10 60 98)", r(32, 86, 56, 24, ouro2, 3) + text(60, 103, 14, "ALUGA-SE", INK, "", 48)), e(104, 20, 11, 11, "#ffe46b")]),
+    dardos_bar: () => brasa([g("translate(94 28)", e(0, 0, 24, 24, "#3b3560") + e(0, 0, 17, 17, "#fff") + e(0, 0, 10, 10, rubro2) + dot(0, 0, 3) + risco2("M0 0 L-16 -12", ouro2, 4)), corpo2("#3b8f69"), p("M44 92 L60 108 L76 92", "#eab690"), p("M30 62 Q26 26 56 24 Q86 26 82 62 L76 80 Q56 96 36 80Z", "#eab690"), flat("M82 60 L75 80 Q66 90 58 90 Q78 72 72 28 Q84 40 82 60Z", "#cb9069"), p("M24 70 Q14 18 56 14 Q98 18 88 70 Q84 40 66 38 Q46 48 32 44 Q26 54 24 70Z", "#d9592f"), olhos2(44, 68, 60, 7, -1), p("M35 50 L52 53 M78 50 L62 54", "none", 'stroke-width="4.5"'), p("M46 78 Q58 84 68 74", "none", 'stroke-width="4"'), g("translate(18 96)", r(-12, -14, 24, 30, "#ffb347", 3) + p("M12 -8 H20 V10 H12", "none") + p("M-14 -14 Q-10 -24 0 -20 Q10 -26 14 -14Z", "#fff"))]),
+    sensei: () => azul([r(8, 8, 104, 86, "#2c2440", 6), r(15, 15, 90, 66, "#d9843c", 2), p("M34 81 Q36 66 50 62 H72 Q86 66 88 81Z", "#3b3560"), e(61, 46, 19, 20, "#f0c39a"), p("M42 40 Q40 22 61 22 Q82 22 80 40 Q61 30 42 40Z", "#e8e6f0"), p("M46 54 Q61 48 76 54 Q74 80 61 82 Q48 80 46 54Z", "#e8e6f0"), eyes(p("M48 44 H57 M65 44 H74", "none", 'stroke-width="4"')), p("M55 57 Q61 60 67 57", "none", 'stroke-width="3"'), r(18, 18, 26, 11, rubro2, 3, 'stroke-width="2.4"'), text(31, 26.5, 8, "MUDO", "#fff", "", 20), g("translate(96 72)", e(0, 0, 8, 8, rubro2, 'stroke-width="2.6"') + risco2("M-4 -4 L4 4", "#fff", 3)), p("M44 94 H76 L82 110 H38Z", acoEsc2), r(26, 108, 68, 8, aco2, 3)]),
+    kunai_dourada: () => quente([p("M60 60 L4 16 L16 4Z M60 60 L116 16 L104 4Z M60 60 L4 104 L16 116Z M60 60 L116 104 L104 116Z", "#c9485a", 'stroke="none"'), g("rotate(18 60 60) translate(60 56) scale(1.55)", p("M0 -34 L11 -8 L0 8 L-11 -8Z", ouro2) + flat("M1 -30 L9 -8 L1 5Z", "#d99a2b") + r(-4, 6, 8, 16, "#8a2f55", 1) + e(0, 28, 5.5, 5.5, "none", 'stroke-width="6.5"') + e(0, 28, 5.5, 5.5, "none", `stroke="${ouro2}" stroke-width="2.6"`)), p("M26 30 L30 40 L40 44 L30 48 L26 58 L22 48 L12 44 L22 40Z M98 66 L101 74 L109 77 L101 80 L98 88 L95 80 L87 77 L95 74Z", "#fffbe6", 'stroke-width="2.6"')]),
+    // ---------- Hacker ----------
+    encaminhado: () => prop("#1f7a55", "#2c9268", J2([g("rotate(-5 56 34)", p("M8 12 H96 Q102 12 102 18 V46 Q102 52 96 52 H28 L14 64 V52 H8 Q2 52 2 46 V18 Q2 12 8 12Z", "#e9ffe0") + text(52, 27, 9, "ENCAMINHADO", "#6a8a7a", "", 66) + risco2("M14 36 H86 M14 44 H62", INK, 3)), g("rotate(4 66 84)", p("M22 66 H110 Q116 66 116 72 V98 Q116 104 110 104 V116 L96 104 H22 Q16 104 16 98 V72 Q16 66 22 66Z", "#fff") + p("M30 74 L46 85 L30 96Z M48 74 L64 85 L48 96Z", "#3fb6c9") + text(88, 92, 20, "×99", rubro2, "", 36))])),
+    assembleia: () => ciano([corpo2("#8d95a8", 94), r(40, 100, 40, 16, "#2c2440", 3), risco2("M46 108 H52 M58 108 H64 M70 108 H76", verde2, 4), linha2("M60 24 V8", acoEsc2, 4), e(60, 6, 6, 6, rubro2), r(28, 24, 64, 60, "#c8d0dd", 12), flat("M80 25 Q91 26 91 36 V72 Q91 83 78 83 Q86 60 80 25Z", "#9aa5ba"), eyes(r(38, 42, 17, 13, "#2c2440", 3) + r(65, 42, 17, 13, "#2c2440", 3) + dot(47, 48, 4, rubro2) + dot(73, 48, 4, rubro2)), p("M36 34 L56 40 M84 34 L64 40", "none", 'stroke-width="5"'), r(44, 66, 32, 10, "#2c2440", 2), risco2("M50 66 V76 M57 66 V76 M64 66 V76 M71 66 V76", "#c8d0dd", 2.4), r(18, 44, 10, 20, acoEsc2, 3), r(92, 44, 10, 20, acoEsc2, 3), g("translate(106 84)", linha2("M0 38 V10", acoEsc2, 8) + r(-11, -10, 22, 22, "#c8d0dd", 6) + risco2("M-5 -10 V0 M1 -10 V0 M7 -10 V0", INK, 2.6))]),
+    virus_estimacao: () => verdeC([risco2("M60 20 V4 M24 40 L10 30 M96 40 L110 30 M18 72 H2 M102 72 H118 M32 100 L22 114 M88 100 L98 114", INK, 11), risco2("M60 20 V4 M24 40 L10 30 M96 40 L110 30 M18 72 H2 M102 72 H118 M32 100 L22 114 M88 100 L98 114", "#b25ad6", 5), e(60, 66, 42, 42, "#c77be6"), flat("M100 60 Q104 104 62 107 Q96 88 82 32 Q98 42 100 60Z", "#9a4fbe"), dot(30, 58, 4, "#9a4fbe"), dot(40, 94, 5, "#9a4fbe"), olhos2(46, 74, 58, 11, 1), dot(50, 54, 2, "#fff"), dot(78, 54, 2, "#fff"), p("M42 78 Q60 92 78 78 Q74 98 60 98 Q46 98 42 78Z", "#4a1f4a"), p("M54 90 Q60 84 68 90 Q66 104 60 104 Q54 102 54 90Z", "#ff8fae", 'stroke-width="2.6"'), linha2("M32 98 Q60 118 88 98", rubro2, 6), e(60, 110, 7, 7, ouro2)]),
+    nuvem_particular: () => azul([p("M24 78 Q2 76 6 56 Q8 40 26 42 Q30 14 58 16 Q84 14 88 38 Q112 36 112 58 Q112 78 90 78Z", "#e9f3ff"), flat("M88 40 Q110 38 109 58 Q109 76 90 76 H62 Q96 68 82 34Z", "#b9cdea"), g("translate(58 50)", r(-14, -4, 28, 22, ouro2, 3) + p("M-8 -4 V-12 Q-8 -20 0 -20 Q8 -20 8 -12 V-4", "none", 'stroke-width="5"') + dot(0, 5, 3.4) + r(-1.6, 6, 3.2, 7, INK, 0, 'stroke="none"')), ...[[26, 98, -10], [60, 104, 4], [94, 96, 12]].map(([x, y, a]) => g(`translate(${x} ${y}) rotate(${a})`, r(-11, -13, 22, 27, "#fdf3d8", 2) + risco2("M-6 -5 l4 3 l-4 3 M1 1 h5", "#1f9d57", 2.6)))]),
+    editor: () => roxo([p("M14 60 Q10 20 60 18 Q110 20 106 60", "none", 'stroke-width="13"'), risco2("M14 60 Q10 20 60 18 Q110 20 106 60", "#4a4560", 7), corpo2("#2f8f6b"), p("M34 60 Q30 26 60 24 Q90 26 86 60 L80 80 Q60 96 40 80Z", "#f0c39a"), flat("M86 58 L79 80 Q70 90 62 90 Q82 74 77 30 Q88 40 86 58Z", "#d49e74"), p("M30 54 Q28 20 60 18 Q94 20 90 54 L80 38 L70 44 L60 34 L48 44 L40 38Z", "#3b2a2a"), eyes(e(47, 58, 9, 9, "#fff") + e(73, 58, 9, 9, "#fff") + dot(47, 59, 3) + dot(73, 59, 3)), risco2("M39 69 Q47 75 55 69 M65 69 Q73 75 81 69", "#7a4a9a", 4), p("M50 82 H70", "none", 'stroke-width="4"'), r(4, 50, 16, 24, rubro2, 6), r(100, 50, 16, 24, rubro2, 6), g("rotate(-6 60 108)", r(14, 100, 92, 18, "#2c2440", 3) + r(20, 104, 24, 10, "#3fb6c9", 1, 'stroke-width="2"') + r(48, 104, 16, 10, ouro2, 1, 'stroke-width="2"') + r(68, 104, 32, 10, rubro2, 1, 'stroke-width="2"') + risco2("M57 98 V120", "#fff", 2.6))]),
+    sysadmin: () => ciano([r(4, 10, 24, 106, "#2c2440", 3), r(92, 10, 24, 106, "#2c2440", 3), ...[20, 34, 48, 62, 76].flatMap((y, i) => [dot(12, y, 2.6, i % 2 ? verde2 : rubro2), dot(108, y, 2.6, i % 2 ? ouro2 : verde2)]), corpo2("#5b3a8a"), text(60, 116, 13, ">_", verde2), p("M34 60 Q30 28 60 26 Q90 28 86 60 L80 80 Q60 96 40 80Z", "#8a5a3c"), flat("M86 58 L79 80 Q70 90 62 90 Q82 74 77 32 Q88 42 86 58Z", "#6a4028"), p("M26 66 Q18 14 60 12 Q102 14 94 66 Q92 42 78 34 Q60 44 42 34 Q28 42 26 66Z", "#241a2e"), e(60, 10, 13, 10, "#241a2e"), eyes(e(46, 58, 11, 10, "#c6f27a") + e(74, 58, 11, 10, "#c6f27a") + p("M57 57 H63", "none") + dot(46, 59, 3.6) + dot(74, 59, 3.6)), p("M50 78 Q62 84 72 74", "none", 'stroke-width="4"')]),
+    relatorio_erros: () => quente([g("rotate(-6 56 58)", r(16, 8, 76, 100, "#fff", 3) + r(16, 8, 76, 18, rubro2, 3) + text(54, 22, 13, "ERRO 0x7E", "#fff", "", 58) + risco2("M24 38 H78 M24 48 H70 M24 58 H80 M24 68 H60", "#a3adc0", 4)), g("translate(82 80) rotate(20)", risco2("M-20 -14 L-10 -6 M-24 2 H-12 M-20 18 L-10 10 M20 -14 L10 -6 M24 2 H12 M20 18 L10 10", INK, 5) + e(0, 4, 15, 20, "#7fc46b") + p("M0 -14 V24", "none", 'stroke-width="3"') + e(0, -16, 9, 8, "#4b8a52") + dot(-6, 2, 3) + dot(6, 8, 3) + dot(-5, 13, 2.4) + dot(-3.5, -18, 2, "#fff") + dot(3.5, -18, 2, "#fff")), p("M22 82 L30 90 M30 82 L22 90 M40 82 L48 90 M48 82 L40 90", "none", `stroke="${rubro2}" stroke-width="4"`)]),
+    // ---------- Especiais ----------
+    hidra: () => verdeC([
+      linha2("M44 122 Q20 92 26 56", "#4fa06a", 15),
+      linha2("M76 122 Q100 92 94 56", "#4fa06a", 15),
+      linha2("M60 124 V44", "#6cc487", 20),
+      flat("M64 124 V50 H72 V124Z", "#4fa06a"),
+      risco2("M53 74 H62 M53 88 H62 M53 102 H62", "#d9f2b8", 4),
+      ...[[24, 44, -14, 0.72], [96, 44, 14, 0.72], [60, 32, 0, 1]].map(([x, y, rot, k]) => g(`translate(${x} ${y}) rotate(${rot}) scale(${k})`, p("M-24 -4 Q-24 -26 0 -26 Q24 -26 24 -4 Q24 16 0 20 Q-24 16 -24 -4Z", "#6cc487") + flat("M22 -4 Q22 14 2 18 Q18 0 12 -22 Q22 -18 22 -4Z", "#4fa06a") + p("M-16 -22 L-12 -34 L-4 -25 M16 -22 L12 -34 L4 -25", ouro2) + olhos2(-9, 9, -7, 6.5) + p("M-13 8 Q0 2 13 8 L9 13 L5 9 L0 14 L-5 9 L-9 13Z", "#fff", 'stroke-width="2.4"'))),
+      r(44, 62, 32, 9, rubro2, 3),
+      e(60, 76, 7, 7, ouro2)
+    ]),
+    churrasco: () => brasa([
+      p("M22 66 H98 Q94 100 60 100 Q26 100 22 66Z", "#4a4560"),
+      flat("M80 68 H95 Q91 97 62 97 Q80 90 80 68Z", "#332f47"),
+      linha2("M40 98 L30 122 M80 98 L90 122", "#8d95a8", 5),
+      p("M34 62 Q30 48 40 40 Q40 50 48 48 Q46 32 60 22 Q60 40 72 42 Q74 36 72 30 Q90 44 86 62Z", "#ff8a2f"),
+      flat("M46 62 Q44 52 54 50 Q56 42 62 38 Q62 50 72 52 Q76 56 74 62Z", ouro2),
+      r(16, 60, 88, 8, aco2, 3),
+      g("rotate(-24 60 44)", linha2("M14 44 H108", madeira2, 4) + r(26, 34, 18, 20, "#c9583a", 5) + r(47, 34, 15, 20, "#7fc46b", 5) + r(65, 34, 18, 20, "#c9583a", 5) + r(86, 36, 12, 16, "#f0c39a", 4) + risco2("M31 39 V49 M37 39 V49 M70 39 V49 M76 39 V49", "#8f3423", 3)),
+      risco2("M20 24 Q26 16 20 8 M100 26 Q106 18 100 10", "#fff", 4)
+    ]),
+    duble: () => quente([
+      p("M8 124 Q12 96 44 90 H76 Q108 96 112 124Z", "#2c2440"),
+      p("M46 92 L60 110 L74 92", rubro2),
+      p("M30 58 Q28 22 60 20 Q92 22 90 58 L82 80 Q60 96 38 80Z", "#fff"),
+      flat("M88 58 L81 79 Q72 89 63 90 Q82 72 76 26 Q90 38 88 58Z", "#d3cfe2"),
+      p("M57 20 H64 L63 46 H57Z", rubro2),
+      p("M34 48 H86 Q86 68 60 68 Q34 68 34 48Z", "#f0c39a"),
+      olhos2(48, 72, 56, 6.5, 1),
+      p("M38 49 L55 52 M82 49 L65 52", "none", 'stroke-width="4"'),
+      g("rotate(16 40 78)", r(30, 73, 20, 8, "#f3d9a8", 3) + risco2("M37 77 H43", INK, 2)),
+      g("rotate(-10 92 96)", r(68, 84, 48, 32, "#3b3560", 3) + p("M66 72 H114 V84 H66Z", "#fff") + flat("M74 74 H84 L78 82 H68Z M94 74 H104 L98 82 H88Z", INK) + text(92, 105, 12, "TOMADA 47", "#fff", "", 40))
+    ]),
+    motosserra: () => noite2([g("rotate(-32 60 62)", r(46, 50, 76, 20, aco2, 8) + flat("M50 61 H118 V66 Q112 68 108 68 H50Z", acoEsc2) + p("M52 50 l5 -8 l5 8 M66 50 l5 -8 l5 8 M80 50 l5 -8 l5 8 M94 50 l5 -8 l5 8 M52 70 l5 8 l5 -8 M66 70 l5 8 l5 -8 M80 70 l5 8 l5 -8 M94 70 l5 8 l5 -8", acoEsc2, 'stroke-width="2.6"') + risco2("M56 60 H106", "#fff", 3) + r(4, 38, 46, 44, rubro2, 7) + flat("M36 41 H46 V79 H30 Q38 60 36 41Z", "#a31f33") + p("M10 38 Q12 20 34 24 L40 38", "none", 'stroke-width="12"') + risco2("M10 38 Q12 20 34 24 L40 38", "#4a4560", 6) + r(12, 50, 20, 14, ouro2, 3)), g("translate(26 96)", p("M0 0 L-16 -9 V9Z M0 0 L16 -9 V9Z", "#fff") + e(0, 0, 5, 5, ouro2)), p("M94 18 L98 6 M106 28 L117 22 M84 12 L80 2", "none", `stroke="${ouro2}" stroke-width="4"`)]),
+    formatar: () => azul([g("rotate(-7 60 60)", r(14, 12, 92, 96, "#3b3560", 6) + flat("M92 15 H103 V105 H88Z", "#2a2547") + r(34, 12, 52, 32, aco2, 2) + r(66, 17, 12, 22, INK, 2) + r(24, 56, 72, 46, "#fff", 3) + text(60, 73, 13, "REINO.BKP", INK, "", 58) + r(31, 82, 58, 12, "#d9d4e6", 3, 'stroke-width="2.6"') + flat("M33 84 H72 V92 H33Z", rubro2)), g("translate(96 26)", e(0, 0, 17, 17, rubro2) + risco2("M-7 -7 L7 7 M7 -7 L-7 7", "#fff", 5))]),
+    // ---------- Neutras ----------
+    coveiro: () => verdeC([corpo2("#4a4560"), p("M44 92 L60 108 L76 92", "#8fc46a"), p("M34 60 Q32 32 60 30 Q88 32 86 60 L80 82 Q60 98 40 82Z", "#d9c2a8"), flat("M86 58 L79 81 Q70 91 62 92 Q82 74 77 36 Q87 44 86 58Z", "#b89c80"), p("M16 38 Q60 26 104 38 Q96 46 60 42 Q24 46 16 38Z M34 36 V8 Q60 2 86 8 V36 Q60 28 34 36Z", "#2c2440"), risco2("M36 27 Q60 20 84 27", "#8fc46a", 6), olhos2(48, 72, 56, 7), p("M42 72 Q60 68 78 72 Q74 88 60 88 Q46 88 42 72Z", "#4b1c22"), flat("M46 73 Q60 70 74 73 L72 78 Q60 76 48 78Z", "#fff"), linha2("M102 122 V56", madeira2, 5), p("M90 30 H114 V52 Q102 66 90 52Z", aco2), g("translate(16 104)", risco2("M0 18 V0", "#4c8a4f", 4) + e(0, -4, 9, 9, "#ff8ab8") + dot(0, -4, 3, ouro2))]),
+    cobrador: () => brasa([corpo2("#3b3560"), p("M44 92 L60 114 L76 92", "#fff"), p("M56 102 h8 l3 22 h-14Z", rubro2), p("M30 60 Q26 24 60 22 Q94 24 90 60 L84 80 Q60 98 36 80Z", "#c98a5c"), flat("M90 58 L83 80 Q72 91 62 92 Q84 72 78 28 Q92 40 90 58Z", "#a86c42"), p("M30 46 Q28 18 60 16 Q92 18 90 46 Q80 30 60 32 Q40 30 30 46Z", "#2a1d28"), olhos2(46, 74, 56, 7), p("M35 44 L55 51 M85 44 L65 51", "none", 'stroke-width="6"'), p("M46 78 Q60 72 74 78", "none", 'stroke-width="4.5"'), p("M44 70 Q52 64 60 69 Q68 64 76 70 Q68 76 60 73 Q52 76 44 70Z", "#2a1d28"), g("rotate(9 92 92)", p("M74 66 H112 V118 L106 113 L100 118 L93 113 L87 118 L80 113 L74 118Z", "#fff") + text(93, 80, 11, "ALUGUEL", rubro2, "", 32) + risco2("M80 87 H106 M80 94 H100", INK, 2.4) + text(93, 108, 10, "VENCIDO", INK, "", 30))]),
+    plastico_bolha: () => quente([g("rotate(-6 60 60)", p("M18 14 H102 Q108 60 100 108 H20 Q12 60 18 14Z", "#bfe9f5") + flat("M90 16 H100 Q105 60 98 106 H84 Q94 60 90 16Z", "#93cfe0") + [28, 50, 72, 94].flatMap((y, j) => [32, 52, 72, 92].map((x, i) => i === 1 && j === 1 ? p(`M${x - 7} ${y} L${x - 2} ${y - 3} L${x} ${y - 8} L${x + 3} ${y - 2} L${x + 8} ${y} L${x + 2} ${y + 3} L${x} ${y + 8} L${x - 3} ${y + 2}Z`, "#fff", 'stroke-width="2.2"') : e(x - 2, y, 8, 8, "#e6f8fd", 'stroke-width="2.4"') + risco2(`M${x - 6} ${y - 2} Q${x - 5} ${y - 5} ${x - 2} ${y - 5}`, "#fff", 2.4))).join("")), text(84, 32, 15, "PLOC!", ouro2, `stroke="${INK}" stroke-width="4" paint-order="stroke"`)])
+  };
+  var pecas2 = { J: J2, aco: aco2, acoEsc: acoEsc2, rubro: rubro2, ouro: ouro2, verde: verde2, madeira: madeira2, linha: linha2, risco: risco2, olhos: olhos2, placa: placa2, corpo: corpo2, kunai: kunai2, verdeC, roxo, ciano, noite: noite2, quente };
+
+  // src/ui/art/characters/shinobi.js
+  var steel = "#dfe5ee";
+  var steelDark = "#a3adc0";
+  var night = "#3b3560";
+  var nightDark = "#28223f";
+  var red = "#e23b4e";
+  var forge = (b2) => prop("#8a3f1f", "#a9522b", b2);
+  var smokeBg = (b2) => prop("#3b3560", "#4b4478", b2);
+  var blow = (b2) => prop("#a8233f", "#c43550", b2);
+  var puff = (x, y, k = 1, c = "#cfc8e6") => g(`translate(${x} ${y}) scale(${k})`, p("M-26 12 Q-40 8 -34 -6 Q-32 -20 -16 -16 Q-8 -30 6 -22 Q22 -28 26 -12 Q40 -8 34 6 Q32 16 18 14 Q4 22 -8 14 Q-18 20 -26 12Z", c));
+  var kunaiShape = p("M60 6 L78 46 L60 74 L42 46Z", steel) + flat("M61 12 L75 46 L61 69Z", steelDark) + r(54, 72, 12, 26, red, 2) + p("M54 80 H66 M54 88 H66", "none", 'stroke-width="2.4"') + e(60, 106, 9, 9, "none", 'stroke-width="9"') + e(60, 106, 9, 9, "none", `stroke="${steelDark}" stroke-width="3.5"`);
+  var blade = (d, hi) => p(d, steel) + flat(hi, steelDark);
+  var ninja = ({ cloth = night, dark = nightDark, skin = "#eab690", band = red, mood = "M36 48 L55 53 M84 48 L65 53" }) => [
+    p("M30 54 Q28 18 60 18 Q92 18 90 54 Q92 92 60 94 Q28 92 30 54Z", cloth),
+    flat("M88 54 Q90 90 62 92 Q80 70 74 22 Q90 30 88 54Z", dark),
+    p("M33 47 Q60 40 87 47 L86 65 Q60 71 34 65Z", skin),
+    eyes(e(47, 57, 7, 6, "#fff") + e(73, 57, 7, 6, "#fff") + dot(49, 57, 3) + dot(71, 57, 3)),
+    p(mood, "none", 'stroke-width="4.5"'),
+    p("M30 41 Q60 28 90 41 L90 31 Q60 18 31 31Z", band)
+  ].join("");
+  var robe = (c, dark) => p("M14 124 Q16 98 42 90 H78 Q104 98 106 124Z", c) + p("M42 90 L64 124 M78 90 L56 116", "none", `stroke="${dark}" stroke-width="6"`);
+  var shinobi5 = {
+    heroi_shinobi: () => idPhoto("#27204a", "#5b4a9c", [
+      p("M100 20 L62 100", "none", 'stroke-width="11"'),
+      p("M100 20 L62 100", "none", `stroke="${red}" stroke-width="5"`),
+      p("M88 30 L108 38", "none", 'stroke-width="8"'),
+      p("M88 34 Q112 26 119 40 Q108 40 106 50 Q98 42 88 44Z", red),
+      p("M6 124 Q10 94 40 88 H80 Q110 94 114 124Z", nightDark),
+      p("M40 88 L62 124 M80 88 L58 118", "none", 'stroke="#6b5fa5" stroke-width="7"'),
+      p("M28 96 Q60 114 92 96 L88 80 Q60 94 32 80Z", red),
+      ninja({ skin: "#dba57c" }),
+      r(46, 25, 28, 14, steel, 3),
+      p("M53 32 H67 M60 27.500 V36.500", "none", 'stroke-width="2.4"'),
+      p("M26 22 Q30 8 44 8 L52 16 L60 2 L68 16 L80 8 Q92 10 94 24 Q60 10 26 22Z", "#1b1630"),
+      g("rotate(-9 24 104)", r(6, 92, 40, 20, "#ffe46b", 1) + text(26, 106, 10, "ALUGA-SE", INK, "", 34))
+    ].join("")),
+    kunai: () => blow(g("rotate(38 60 60)", kunaiShape)),
+    clone_ficha: () => idPhoto("#4a4580", "#7a72b8", [g("translate(6 0)", robe("#6b63a0", nightDark) + ninja({ cloth: "#6b63a0", dark: "#4f487d", band: "#59c9b0" })), p("M20 22 L34 10 M100 24 L88 10 M12 60 H24", "none", 'stroke="#fff"'), g("rotate(-8 60 106)", r(28, 96, 66, 19, "#fff", 2) + text(61, 110, 12, "AMOSTRA", red, "", 50))].join("")),
+    aprendiz: () => idPhoto("#4f8a6b", "#86c79f", [
+      robe("#f7f3ea", "#cfc8b8"),
+      p("M22 112 H98", "none", `stroke="#fff" stroke-width="8"`),
+      p("M22 108 H98 M22 116 H98 M60 112 L52 124 M60 112 L70 124", "none", 'stroke-width="2.6"'),
+      human({ skin: "#f0c49c", dark: "#d19f74", mood: "medo", mouth: "M50 80 Q60 88 70 80 Q66 76 60 78 Q54 76 50 80Z" }),
+      p("M33 46 Q28 16 60 14 Q92 16 87 46 L78 32 L68 40 L60 28 L50 40 L42 32Z", "#2c1d3a"),
+      e(60, 12, 11, 8, "#2c1d3a"),
+      p("M33 42 Q60 30 87 42 L87 34 Q60 21 34 34Z", "#fff"),
+      dot(60, 32, 3.5, red),
+      p("M74 66 L86 72 M75 73 L85 65", "none", 'stroke="#f7d9b8" stroke-width="5"'),
+      dot(80, 69, 1.5)
+    ].join("")),
+    ferreira: () => idPhoto("#8a3f1f", "#f08a3c", [
+      p("M12 124 Q16 96 42 90 H78 Q104 96 108 124Z", "#c2314f"),
+      p("M40 92 V124 H80 V92 Q60 104 40 92Z", "#7a5038"),
+      human({ skin: "#e6b48f", dark: "#c48c66", mood: "calmo", look: false, mouth: "M48 78 Q60 88 72 78" }),
+      p("M32 50 Q26 18 60 16 Q94 18 88 50 Q82 34 60 34 Q38 34 32 50Z", "#e9e4f5"),
+      e(60, 10, 14, 11, "#e9e4f5"),
+      p("M46 6 L74 14", "none", `stroke="${red}" stroke-width="4"`),
+      p("M36 46 Q60 38 84 46", "none", 'stroke-width="6"'),
+      r(35, 48, 23, 19, "#ffb340", 7),
+      r(62, 48, 23, 19, "#ffb340", 7),
+      eyes(dot(47, 58, 3.5) + dot(73, 58, 3.5)),
+      p("M40 54 L46 51 M67 54 L73 51", "none", 'stroke="#fff"'),
+      p("M40 72 L46 74 M80 72 L74 74", "none", 'stroke="#b5795a" stroke-width="2"'),
+      p("M100 124 V74", "none", 'stroke-width="10"'),
+      p("M100 124 V76", "none", 'stroke="#c98a4b" stroke-width="4"'),
+      r(84, 58, 34, 20, "#8d95a8", 3),
+      p("M88 48 L84 40 M100 46 V36 M112 48 L117 40", "none", 'stroke="#ffd34d"')
+    ].join("")),
+    clone_malfeito: () => idPhoto("#5a4a8a", "#9484cc", [
+      puff(20, 100, 0.8),
+      puff(102, 96, 0.7),
+      robe(night, "#6b5fa5"),
+      p("M30 58 Q22 22 56 18 Q96 14 92 50 Q98 88 64 95 Q26 96 30 58Z", "#59508c"),
+      flat("M90 50 Q96 86 66 93 Q86 70 76 20 Q92 28 90 50Z", "#423a6d"),
+      p("M34 50 Q58 38 90 50 L86 72 Q58 74 36 66Z", "#eab690"),
+      eyes(e(46, 58, 10, 10, "#fff") + e(76, 62, 5.5, 5.5, "#fff") + dot(43, 60, 3) + dot(78, 61, 2.5)),
+      p("M36 43 L54 42 M68 53 L84 50", "none", 'stroke-width="4.5"'),
+      p("M32 38 Q58 20 92 42 L93 33 Q60 10 34 29Z", red),
+      p("M50 82 Q60 76 70 84", "none", 'stroke-width="3"'),
+      p("M88 84 Q104 80 108 62", "none", 'stroke-width="14"'),
+      p("M88 84 Q104 80 108 62", "none", 'stroke="#59508c" stroke-width="7"'),
+      p("M104 58 V44 M109 58 L112 46 M100 60 L95 50 M113 62 L120 54 M99 66 L91 63 M112 68 L120 68", "none", 'stroke-width="7"'),
+      p("M104 58 V45 M109 58 L112 47 M100 60 L95 51 M113 62 L119 55 M99 66 L92 63 M112 68 L119 68", "none", 'stroke="#eab690" stroke-width="3"')
+    ].join("")),
+    sapo_burocrata: () => idPhoto("#4a6a8a", "#84a9cc", [
+      p("M10 124 Q14 100 40 94 H80 Q106 100 110 124Z", "#6b6480"),
+      p("M44 95 L60 112 L76 95 L72 124 H48Z", "#fff"),
+      p("M56 106 H64 L68 124 H52Z", "#2f6fe0"),
+      e(38, 36, 17, 17, "#8fae4a"),
+      e(82, 36, 17, 17, "#8fae4a"),
+      p("M16 66 Q18 40 60 40 Q102 40 104 66 Q102 100 60 100 Q18 100 16 66Z", "#8fae4a"),
+      flat("M102 66 Q100 98 62 98 Q94 82 82 44 Q102 50 102 66Z", "#6a8530"),
+      eyes(e(38, 36, 11, 11, "#fff") + e(82, 36, 11, 11, "#fff") + dot(40, 39, 4) + dot(80, 39, 4) + flat("M27 25 H49 V33 H27Z M71 25 H93 V33 H71Z", "#8fae4a") + p("M27 33 H49 M71 33 H93")),
+      e(38, 38, 15, 14, "none"),
+      e(82, 38, 15, 14, "none"),
+      p("M53 38 H67"),
+      p("M30 78 Q60 72 90 78"),
+      dot(55, 60, 1.8),
+      dot(65, 60, 1.8),
+      g("rotate(12 98 96)", r(84, 98, 28, 12, red, 2) + p("M92 98 Q90 82 98 80 Q106 82 104 98Z", "#c98a4b")),
+      g("rotate(-10 22 104)", r(6, 88, 34, 32, "#fdf6e3", 2) + p("M11 96 H34 M11 103 H30", "none", 'stroke="#9a8f86" stroke-width="2.4"') + text(23, 116, 9, "VIA 3", red, "", 20))
+    ].join("")),
+    espada_usada: () => forge(g("rotate(40 60 60)", blade("M50 78 V12 L60 -4 L70 12 V78Z", "M61 0 L68 12 V77 H61Z") + p("M70 28 L64 32 L70 36", "#a9522b") + p("M52 52 h10 M52 44 h6", "none", 'stroke="#a5703f"') + r(38, 77, 44, 10, "#c9973c", 3) + r(54, 87, 12, 24, "#6b3f27", 3) + e(60, 115, 7, 7, "#c9973c")) + g("rotate(-10 34 88)", p("M8 76 H50 L60 88 L50 100 H8Z", "#ffe46b") + dot(50, 88, 3) + text(29, 93, 12, "USADA", INK, "", 32))),
+    katana: () => forge(g("rotate(42 60 60)", blade("M54 80 Q48 30 62 -8 L70 -2 Q60 34 66 80Z", "M62 80 Q58 34 67 -3 L70 -2 Q60 34 66 80Z") + e(60, 82, 15, 6, "#ffd34d") + r(53, 87, 14, 36, red, 4) + p("M53 94 L67 102 M67 94 L53 102 M53 107 L67 115 M67 107 L53 115", "none", 'stroke="#fff" stroke-width="2.6"')) + g("rotate(8 84 92)", r(58, 80, 54, 26, "#fdf6e3", 3) + text(85, 91, 9, "PARCELA", INK, "", 36) + text(85, 102, 11, "3 de 12", red, "", 32))),
+    bomba_fumaca: () => smokeBg(puff(28, 34, 0.9) + puff(94, 40, 0.8) + puff(24, 98, 0.8) + puff(98, 100, 0.9) + e(60, 68, 32, 32, "#4a4560") + flat("M86 56 Q96 88 64 98 Q82 80 76 44Z", "#312a4a") + r(52, 28, 16, 14, "#8d95a8", 3) + p("M60 28 Q62 14 76 14", "none", 'stroke="#f3e2bd" stroke-width="4"') + p("M78 14 L74 5 L82 9 L88 2 L88 11 L96 14 L87 18 L84 25Z", "#ffd34d", 'class="spark"') + p("M40 58 Q44 50 52 48", "none", 'stroke="#fff" stroke-width="4"') + eyes(dot(50, 68, 4, "#fff") + dot(70, 68, 4, "#fff")) + p("M50 80 Q60 86 70 80", "none", 'stroke="#fff"')),
+    shuriken: () => blow(g("rotate(18 60 60)", p("M60 2 L74 44 L118 60 L76 74 L60 118 L46 74 L2 60 L44 46Z", steel) + flat("M60 2 L74 44 L60 60Z M118 60 L76 74 L60 60Z M60 118 L46 74 L60 60Z M2 60 L44 46 L60 60Z", steelDark) + e(60, 60, 11, 11, INK) + e(60, 60, 6, 6, "#c43550")) + p("M10 20 Q20 10 32 10 M110 100 Q100 110 88 110", "none", 'stroke="#fff" stroke-width="4"')),
+    discipulo: () => idPhoto("#c2452f", "#ffab4a", [
+      p("M18 112 Q4 86 20 66 Q18 82 30 84 Q26 58 42 46 Q40 60 50 62 L78 62 Q82 44 78 34 Q98 48 92 78 Q104 74 102 60 Q118 88 102 114Z", "#ffd34d"),
+      robe("#ff7a2f", "#a93f12"),
+      human({ skin: "#c98a5c", dark: "#a56a40", mood: "bravo", mouth: "M44 74 Q60 70 76 74 Q74 92 60 92 Q46 92 44 74Z" }),
+      flat("M48 76 H72 L71 81 H49Z", "#fff"),
+      p("M32 46 L22 26 L38 28 L38 8 L52 20 L62 2 L70 20 L86 8 L84 28 L98 28 L88 46 Q60 32 32 46Z", "#7a2414"),
+      p("M33 46 Q60 33 87 46 L87 38 Q60 25 34 38Z", "#2f6fe0"),
+      text(60, 41, 9, "Nº 1", "#fff", "", 15)
+    ].join("")),
+    raposa: () => idPhoto("#3f7a6b", "#7ac2ab", [
+      p("M18 124 Q22 98 44 92 H76 Q98 98 102 124Z", "#e8762c"),
+      p("M46 94 L60 122 L74 94Z", "#fff"),
+      p("M28 54 L22 6 L54 32Z", "#e8762c"),
+      flat("M31 42 L28 20 L45 34Z", INK),
+      p("M92 54 L98 6 L66 32Z", "#e8762c"),
+      flat("M89 42 L92 20 L75 34Z", INK),
+      p("M24 50 Q34 26 60 28 Q86 26 96 50 L108 66 L86 74 L60 98 L34 74 L12 66Z", "#f28a3c"),
+      flat("M96 52 L106 65 L85 72 L62 94 Q80 66 74 31 Q90 36 96 52Z", "#c9601c"),
+      p("M12 66 L38 62 L60 78 L82 62 L108 66 L86 74 L60 98 L34 74Z", "#fff"),
+      e(60, 92, 6, 5, INK),
+      p("M38 54 Q45 48 51 56 M82 54 Q75 48 69 56", "none", 'stroke-width="4.5"'),
+      p("M34 40 Q60 26 86 40 L84 24 Q60 10 36 24Z", "#2f5fc0"),
+      p("M30 38 Q60 26 92 40", "none", 'stroke-width="6"'),
+      r(50, 17, 20, 13, "#fff", 1),
+      p("M50 17 L60 25 L70 17", "none", 'stroke-width="2.4"'),
+      g("rotate(9 92 104)", r(74, 90, 40, 27, "#fdf6e3", 2) + p("M74 90 L94 106 L114 90") + dot(94, 106, 4, red))
+    ].join("")),
+    tutorial: () => blow(g("rotate(-7 60 60)", r(30, 4, 60, 110, INK, 9) + r(36, 14, 48, 88, "#8fdcff", 2) + p("M44 102 Q46 78 60 76 Q74 78 76 102Z", night) + e(60, 62, 14, 15, night) + r(49, 57, 22, 9, "#eab690", 3) + dot(55, 62, 2) + dot(65, 62, 2) + p("M74 84 L82 62", "none", 'stroke="#fff" stroke-width="4"') + p("M52 36 L52 20 L68 28Z", "#fff") + r(36, 95, 48, 7, "#fff", 0, 'stroke-width="2"') + flat("M37 96 H62 V101 H37Z", red)) + g("rotate(8 96 28)", p("M86 38 V22 L94 22 L98 10 Q104 10 103 20 H113 L110 38Z", "#ffd34d") + r(78, 21, 8, 18, "#2f6fe0", 1))),
+    grito: () => blow(p("M52 6 L62 16 L74 2 L80 16 L96 8 L96 22 L114 22 L106 36 L118 48 L104 54 L110 70 L92 66 L84 78 L74 66 L58 70 L58 56 L44 50 L54 40 L44 24 L58 24Z", "#fff") + text(82, 36, 13, "GOLPE", red, "", 40) + text(82, 51, 13, "FINAAAL!", red, "", 46) + g("translate(-14 40) scale(.74)", p("M24 122 Q26 100 44 94 H76 Q94 100 96 122Z", night) + p("M30 54 Q28 18 60 18 Q92 18 90 54 Q92 94 60 96 Q28 94 30 54Z", "#59508c") + p("M34 42 Q60 34 86 42 L87 84 Q60 98 33 84Z", "#eab690") + p("M40 54 L52 59 L40 64 M80 54 L68 59 L80 64", "none", 'stroke-width="4.5"') + p("M42 70 Q60 62 78 70 Q78 92 60 92 Q42 92 42 70Z", "#4b1c22") + flat("M50 86 Q60 78 70 86 Q66 91 60 91 Q54 91 50 86Z", "#ff6f91"))),
+    clones_oferta: () => blow([[-10, 30, "#6b63a0", "#4f487d", "#59c9b0"], [58, 30, "#59508c", "#423a6d", "#ffcb45"], [24, 40, "#7a6fb5", "#5a5090", "#ff8ab8"]].map(([x, y, c, d, k]) => g(`translate(${x} ${y}) scale(.6)`, robe(c, d) + ninja({ cloth: c, dark: d, band: k }))).join("") + g("rotate(-5 60 20)", p("M10 6 H110 L104 20 L110 34 H10 L16 20Z", "#ffd34d") + text(60, 27, 19, "LEVE 3!", red, "", 62)) + r(26, 100, 68, 18, "#fff", 2) + text(60, 114, 13, "PAGUE 2", INK, "", 46)),
+    martelo: () => forge(g("rotate(-28 60 60)", r(54, 40, 13, 84, "#c98a4b", 4) + p("M54 96 H67 M54 104 H67", "none", 'stroke-width="2.4"') + r(18, 8, 84, 38, "#8d95a8", 5) + flat("M80 10 H99 V44 H80Z", "#6b748a") + r(10, 12, 14, 30, "#c8d0dd", 3) + r(96, 12, 14, 30, "#c8d0dd", 3)) + g("rotate(-28 60 60)", text(60, 34, 16, "OBRA", "#fff", "", 36)) + p("M10 92 L20 86 M14 108 L26 102 M4 76 L14 74", "none", 'stroke="#ffd34d" stroke-width="4"')),
+    fita: () => forge(g("rotate(40 70 40)", blade("M62 78 V-8 L70 -20 L78 -8 V78Z", "M71 -16 L77 -8 V77 H71Z") + r(56, 16, 28, 16, "#4a4560", 2) + p("M56 22 L84 18 M56 28 L84 25", "none", 'stroke="#7d75a0" stroke-width="2"')) + e(42, 78, 34, 34, "#4a4560") + e(42, 78, 24, 24, "#332d4a") + e(42, 78, 15, 15, "#e9dcc0") + e(42, 78, 11, 11, "#8a3f1f") + p("M42 112 H92 L96 118 L88 124 H40", "#4a4560") + p("M22 60 Q30 50 42 50", "none", 'stroke="#8d86b0" stroke-width="4"')),
+    bigorna: () => forge(p("M18 46 H92 Q106 46 116 36 V54 Q104 66 82 68 V84 H96 V100 H24 V84 H42 V68 Q24 64 18 46Z", "#5c6478") + flat("M80 68 V84 H94 V98 H70 V68Z", "#444b5e") + p("M46 46 Q46 20 60 20 Q74 20 74 46", "none", 'stroke-width="13"') + p("M46 46 Q46 20 60 20 Q74 20 74 46", "none", 'stroke="#c98a4b" stroke-width="6"') + dot(34, 106, 10, INK) + dot(34, 106, 5, "#c8d0dd") + dot(86, 106, 10, INK) + dot(86, 106, 5, "#c8d0dd") + text(60, 63, 13, "180 KG", "#ffd34d", "", 36) + p("M14 22 L22 30 M104 14 L98 24 M22 10 L26 20", "none", 'stroke="#ffd34d" stroke-width="4"')),
+    afiador: () => {
+      const asa = p("M36 92 Q2 80 2 28 L13 42 Q12 24 20 12 L27 32 Q32 20 40 18 L48 66Z", "#2f2948");
+      return idPhoto("#3f6b8a", "#7fb4d6", g("translate(4.8 11) scale(.92)", [
+        asa,
+        g("translate(120 0) scale(-1 1)", asa),
+        p("M14 124 Q18 98 42 92 H78 Q102 98 106 124Z", "#f3ead2"),
+        p("M44 92 L60 112 L76 92", "none", 'stroke-width="3"'),
+        dot(84, 106, 6.5, "#ffa53a"),
+        e(84, 106, 6.5, 6.5, "#ffa53a", 'stroke-width="2.6"'),
+        p("M30 46 Q30 22 60 20 Q90 22 90 46 L98 66 L88 66 L90 80 H30 L32 66 L22 66Z", "#f7f3ea"),
+        p("M34 54 Q34 28 60 28 Q86 28 86 54 Q86 90 60 92 Q34 90 34 54Z", "#dd3b30"),
+        flat("M84 54 Q84 86 62 90 Q78 74 76 66 L84 62Z", "#a92820"),
+        p("M42 82 Q60 74 78 82 L70 96 L64 90 L60 108 L54 91 L48 96Z", "#f7f3ea"),
+        p("M50 81 Q58 77 67 81", "none", 'stroke-width="3"'),
+        eyes(e(46, 54, 7, 6.5, "#ffe46b") + e(72, 54, 7, 6.5, "#ffe46b") + dot(48, 55, 2.9) + dot(74, 55, 2.9)),
+        p("M34 44 Q44 36 56 49 Q44 48 36 52Z M84 42 Q74 36 63 49 Q74 47 84 51Z", "#f7f3ea", 'stroke-width="2.6"'),
+        p("M54 62 Q58 55 68 57 L106 50 Q116 50 116 58 Q115 65 106 66 L70 74 Q55 75 54 62Z", "#ee5a48"),
+        p("M96 56 L107 54", "none", 'stroke="#ffb3a0" stroke-width="3"'),
+        p("M47 25 L51 10 H69 L73 25 Q60 19 47 25Z", "#2c1d3a"),
+        e(24, 100, 20, 20, "#a9b0c0"),
+        e(24, 100, 11, 11, "#c8d0dd"),
+        dot(24, 100, 3.5),
+        g("rotate(-14 60 108)", p("M40 101 H84 V112 H40 L33 106Z", steel) + r(84, 100, 20, 13, "#6b3f27", 3)),
+        p("M36 84 L44 72 M42 90 L54 82 M28 76 L30 66", "none", 'stroke="#ffd34d" stroke-width="4"')
+      ].join("")));
+    },
+    cosplay: () => idPhoto("#8a2f4a", "#e07a94", [
+      p("M4 124 Q6 92 38 88 H82 Q114 92 116 124Z", "#c9955b"),
+      p("M12 106 H42 M10 116 H42 M78 106 H108 M78 116 H110", "none", 'stroke="#8f5a2b" stroke-width="3"'),
+      p("M44 90 H76 V124 H44Z", "#d9a96c"),
+      p("M44 102 L76 98", "none", 'stroke="#cfd6e2" stroke-width="7"'),
+      human({ skin: "#f0c49c", dark: "#d19f74", mood: "bravo", mouth: "M48 80 H72" }),
+      r(37, 51, 21, 16, "none", 4),
+      r(62, 51, 21, 16, "none", 4),
+      p("M58 58 H62"),
+      p("M28 48 Q26 14 60 14 Q94 14 92 48 L104 62 L90 60 L86 44 Q60 34 34 44 L30 60 L16 62Z", "#c9955b"),
+      flat("M90 46 Q92 20 68 16 Q82 28 80 40Z", "#a5733f"),
+      p("M60 22 Q36 18 30 -4 Q44 10 60 10 Q76 10 90 -4 Q84 18 60 22Z", "#ffd34d"),
+      p("M44 30 L52 24 M70 32 L80 28", "none", 'stroke="#cfd6e2" stroke-width="6"'),
+      g("rotate(-6 60 112)", r(40, 107, 40, 13, "#fff", 1) + text(60, 117, 10, "FRÁGIL ↑", INK, "", 32))
+    ].join("")),
+    gato_sombra: () => idPhoto("#3a4a7a", "#7f92cc", [
+      puff(16, 104, 0.8, "#aab4dc"),
+      puff(104, 104, 0.8, "#aab4dc"),
+      p("M24 124 Q26 98 44 92 H76 Q94 98 96 124Z", "#2f2948"),
+      p("M28 54 L22 12 L52 32Z", "#3b3458"),
+      flat("M32 42 L29 24 L43 34Z", "#e79a9a"),
+      p("M92 54 L98 12 L68 32Z", "#3b3458"),
+      flat("M88 42 L91 24 L77 34Z", "#e79a9a"),
+      p("M22 60 Q24 28 60 28 Q96 28 98 60 Q96 96 60 96 Q24 96 22 60Z", "#3b3458"),
+      flat("M96 60 Q94 94 62 94 Q86 72 76 31 Q94 38 96 60Z", "#28223f"),
+      eyes(e(44, 58, 11, 12, "#c8ff5c") + e(76, 58, 11, 12, "#c8ff5c") + e(45, 58, 3, 9, INK) + e(75, 58, 3, 9, INK)),
+      p("M55 74 H65 L60 79Z", "#ff8fa3"),
+      p("M60 79 V83 M50 85 Q55 89 60 83 Q65 89 70 85"),
+      p("M36 76 L12 72 M36 81 L12 86 M84 76 L108 72 M84 81 L108 86", "none", 'stroke-width="2.2"'),
+      p("M34 98 Q60 112 86 98", "none", `stroke="${red}" stroke-width="7"`),
+      e(60, 107, 6, 6, "#ffd34d")
+    ].join("")),
+    assassina: () => {
+      const nota4 = (x, y, a, c) => g(`rotate(${a} ${x} ${y})`, r(x - 11, y - 10, 22, 20, c, 1.5, 'stroke-width="2.6"') + p(`M${x - 6} ${y - 3} H${x + 6} M${x - 6} ${y + 3} H${x + 2}`, "none", 'stroke-width="2"'));
+      return idPhoto("#17384a", "#2f7f88", g("translate(4.8 11) scale(.92)", [
+        p("M6 124 Q10 94 36 86 H84 Q110 94 114 124Z", "#3b2d5c"),
+        p("M60 8 Q100 16 99 62 Q98 86 84 98 Q60 106 36 98 Q22 86 21 62 Q20 16 60 8Z", "#54408a"),
+        flat("M97 62 Q96 86 83 96 Q74 100 66 101 Q92 76 86 26 Q98 40 97 62Z", "#3f2f6b"),
+        p("M60 22 Q86 28 85 60 Q84 84 60 92 Q36 84 35 60 Q34 28 60 22Z", "#1f1733"),
+        p("M41 56 Q41 38 60 36 Q79 38 79 56 Q79 80 60 86 Q41 80 41 56Z", "#f3d3b8", 'stroke-width="2.6"'),
+        eyes(e(51, 60, 6.5, 6, "#fff", 'stroke-width="2.4"') + e(70, 60, 6.5, 6, "#fff", 'stroke-width="2.4"') + dot(54, 61, 3) + dot(73, 61, 3)),
+        flat("M43 59 Q44 52 51 52 Q58 52 59 59Z M62 59 Q63 52 70 52 Q77 52 78 59Z", "#d3a98a"),
+        p("M44 59 H56 M66 59 H77", "none", 'stroke-width="2.6"'),
+        p("M41 69 Q60 64 79 69 Q77 82 60 88 Q43 82 41 69Z", red, 'stroke-width="2.6"'),
+        p("M40 58 Q36 34 60 31 Q83 34 80 54 Q74 44 66 41 Q56 53 40 58Z", "#e8e2f5", 'stroke-width="2.6"'),
+        nota4(24, 104, -12, "#ffe46b"),
+        nota4(48, 108, 7, "#8fe3ff"),
+        g("rotate(16 94 74)", p("M88 84 V24 L94 10 L100 24 V84Z", steel) + nota4(94, 34, -9, "#ff8ab8") + nota4(94, 50, 8, "#ffe46b") + nota4(94, 66, -5, "#a9f0c8") + p("M95 14 V24", "none", 'stroke="#fff" stroke-width="2.4"') + r(80, 82, 28, 7, "#ffd34d", 3) + r(89, 89, 10, 24, "#6b3f27", 3)),
+        e(88, 102, 9, 8, "#f3d3b8")
+      ].join("")));
+    },
+    sumico: () => smokeBg(puff(60, 66, 1.5) + puff(28, 88, 0.9, "#e6e0f7") + puff(92, 90, 0.9, "#e6e0f7") + puff(62, 34, 0.9, "#e6e0f7") + p("M60 50 L60 82 M48 58 L72 58", "none", 'stroke-dasharray="4 7" stroke-width="3"') + p("M38 116 L34 104 L46 104 L48 116Z M74 116 L72 104 L84 104 L86 116Z", night) + p("M33 116 H52 M72 116 H91", "none", 'stroke-width="6"') + g("rotate(-9 88 56)", r(68, 42, 42, 30, "#fff", 2) + text(89, 56, 11, "CONTA", INK, "", 30) + text(89, 67, 10, "R$ 87,40", red, "", 32))),
+    maquina_fumaca: () => prop("#1d6b41", "#2a8453", puff(92, 26, 0.9, "#fff") + puff(62, 16, 0.7, "#e6f2ea") + puff(104, 52, 0.6, "#e6f2ea") + p("M56 56 L84 34 L98 50 L74 72Z", "#8d95a8") + r(12, 54, 74, 46, "#4a4560", 6) + flat("M70 56 H84 V98 H70Z", "#332d4a") + r(20, 62, 40, 16, "#ff4f8b", 3) + text(40, 74.5, 11, "BAILE", "#fff", "", 28) + dot(28, 89, 4, "#59f0a0") + dot(42, 89, 4, "#ffd34d") + dot(56, 89, 4, red) + p("M20 100 V112 M78 100 V112", "none", 'stroke-width="7"') + p("M12 90 Q0 96 4 116", "none", 'stroke-width="5"')),
+    adaga: () => smokeBg(g("rotate(38 60 60)", blade("M60 -8 Q76 22 68 66 H52 Q44 22 60 -8Z", "M61 -4 Q74 24 67 65 H61Z") + p("M36 66 Q60 78 84 66 L82 76 Q60 86 38 76Z", "#59f0d0") + r(53, 78, 14, 30, "#4a4560", 4) + p("M60 108 Q60 122 72 118 Q78 114 74 108", "none", 'stroke-width="9"') + p("M60 108 Q60 122 72 118 Q78 114 74 108", "none", 'stroke="#c98a4b" stroke-width="4"')) + p("M14 34 Q20 22 32 26 M88 96 Q100 100 106 88", "none", 'stroke="#cfc8e6" stroke-width="4"') + g("rotate(-8 30 94)", r(8, 84, 48, 18, "#fff", 2) + text(32, 97, 10, "GUARDA-CHUVA", INK, "", 42))),
+    p_kunai_inata: () => prop("#a8742c", "#c08a3c", g("translate(-22 6) rotate(-24 60 60) scale(.9)", kunaiShape) + g("translate(28 6) rotate(24 60 60) scale(.9)", kunaiShape) + g("translate(6 4) scale(.98)", kunaiShape)),
+    p_bainha: () => prop("#a8742c", "#c08a3c", g("rotate(40 60 60)", r(48, 26, 24, 92, "#7a2036", 8) + flat("M62 28 H70 V114 H62Z", "#581527") + p("M48 44 H72 M48 58 H72", "none", 'stroke="#ffd34d" stroke-width="5"') + e(60, 24, 18, 6, "#ffd34d") + r(53, -8, 14, 28, INK, 4)) + g("rotate(-8 32 92)", r(10, 82, 46, 20, "#fff", 2) + text(33, 97, 14, "+1 USO", INK, "", 36))),
+    p_kunai_premium: () => prop("#a8742c", "#c08a3c", g("rotate(20 60 60)", p("M60 6 L78 46 L60 74 L42 46Z", "#ffd34d") + flat("M61 12 L75 46 L61 69Z", "#d99a1c") + r(54, 72, 12, 26, "#7443b5", 2) + e(60, 106, 9, 9, "none", 'stroke-width="9"') + e(60, 106, 9, 9, "none", 'stroke="#ffd34d" stroke-width="3.5"')) + [[24, 28, 1], [98, 34, 0.8], [26, 88, 0.7], [96, 92, 1]].map(([x, y, k]) => g(`translate(${x} ${y}) scale(${k})`, p("M0 -13 L4 -4 L13 0 L4 4 L0 13 L-4 4 L-13 0 L-4 -4Z", "#fff"))).join("")),
+    p_cortina: () => prop("#a8742c", "#c08a3c", puff(30, 92, 1) + puff(92, 92, 1) + p("M10 8 H110 V20 H10Z", "#ffd34d") + p("M12 20 Q40 50 16 108 H6 V20Z M108 20 Q80 50 104 108 H114 V20Z", red) + g("translate(27 30) scale(.55)", robe(night, "#6b5fa5") + ninja({})) + puff(60, 104, 0.9, "#fff")),
+    p_juramento: () => prop("#a8742c", "#c08a3c", r(26, 16, 68, 88, "#fdf3d8", 2) + r(16, 8, 88, 14, "#c98a4b", 6) + r(16, 98, 88, 14, "#c98a4b", 6) + text(60, 42, 15, "JURO", INK, "", 34) + p("M38 52 H82 M38 62 H74", "none", 'stroke="#9a8f86" stroke-width="3"') + e(70, 82, 12, 12, red) + p("M70 75 V89 M63 82 H77", "none", 'stroke="#fff" stroke-width="3"'))
+  };
+  var pecas3 = { red, forge, blade };
+
+  // src/ui/art/characters/antigas.js
+  var deNovos = (({ aco: aco6, acoEsc: acoEsc6, rubro: rubro6, ouro: ouro6, madeira: madeira6, madEsc: madEsc4, verde: verde5, verdeEsc: verdeEsc3, linha: linha7, risco: risco9, placa: placa3, olhos: olhos5, bolha: bolha3, corpo: corpo5, caveirinha: caveirinha2, J: J5, mato: mato2, mesa: mesa2, campoVerde: campoVerde2, cozinha: cozinha2, rede: rede2, peixe: peixe3, abelha: abelha2 }) => ({
+    antiga_minhoca: () => campoVerde2([p("M0 98 Q30 88 60 96 Q92 104 120 92 V124 H0Z", "#8a5a34"), linha7("M84 -6 V22 Q84 40 70 38 Q60 36 62 27", aco6, 4), p("M34 104 Q20 78 40 66 Q58 56 52 40 Q48 18 68 16 Q90 16 88 38 Q86 56 72 66 Q56 78 66 104Z", "#f08fa0"), flat("M86 38 Q84 55 70 65 Q56 76 64 102 L56 102 Q48 76 64 62 Q78 50 74 20 Q86 24 86 38Z", "#d06a80"), p("M41 68 Q52 74 60 74 M34 84 Q46 90 60 88 M50 52 Q60 58 74 60", "none", 'stroke-width="2.6"'), olhos5(61, 78, 34, 6.5), p("M62 47 Q70 53 78 46", "none", 'stroke-width="3"'), p("M50 22 Q52 2 70 4 Q88 4 88 22Z", "#c9a24a"), r(44, 18, 50, 8, "#c9a24a", 4), p("M54 15 H84", "none", `stroke="${rubro6}" stroke-width="4"`)]),
+    antiga_perdigueiro: () => campoVerde2([p("M24 34 Q4 40 8 82 Q24 92 34 66Z", "#8a5a34"), p("M96 34 Q116 40 112 82 Q96 92 86 66Z", "#8a5a34"), corpo5("#c98a52", 96), p("M28 52 Q30 20 60 20 Q90 20 92 52 L88 78 Q76 96 60 96 Q44 96 32 78Z", "#d9a068"), flat("M90 52 L86 77 Q76 93 62 94 Q84 72 74 24 Q90 32 90 52Z", "#b87c45"), p("M40 70 Q60 52 80 70 Q82 90 60 92 Q38 90 40 70Z", "#f3dfc0"), e(60, 68, 13, 10, "#e8505f"), dot(55, 65, 2.6, "#fff"), eyes(e(44, 50, 8, 8, "#fff") + e(76, 50, 8, 8, "#fff") + dot(46, 53, 3.4) + dot(74, 53, 3.4) + p("M35 47 Q44 43 53 49 M85 47 Q76 43 67 49", "#b87c45", 'stroke-width="3"')), p("M50 84 Q60 79 70 84", "none", 'stroke-width="3.4"'), p("M70 76 Q74 86 70 92 Q64 88 70 76Z", "#8fd6ff", 'stroke-width="2.4"'), linha7("M28 100 Q60 114 92 100", rubro6, 9), risco9("M94 14 L104 6 M100 24 L114 20 M26 14 L16 6", "#fff")]),
+    antiga_rede_borboleta: () => mato2([linha7("M112 114 L66 52", madeira6, 7), g("translate(48 34) rotate(-38)", rede2(1.05)), g("translate(48 62) scale(.52)", p("M-14 -10 Q-40 -26 -46 -6 Q-30 6 -14 4Z M14 -10 Q40 -26 46 -6 Q30 6 14 4Z", "#7cc24a") + e(0, 0, 22, 20, "#7cc24a") + eyes(e(-9, -4, 8, 8, "#ffe98a") + e(9, -4, 8, 8, "#ffe98a") + dot(-8, -3, 3.4) + dot(8, -3, 3.4)) + p("M-9 11 Q0 5 9 11", "none", 'stroke-width="4"')), g("translate(94 28) rotate(16)", p("M0 0 Q-20 -22 -22 -2 Q-18 12 0 4 Q18 12 22 -2 Q20 -22 0 0Z", "#ff9f43") + p("M0 -6 V10", "none", 'stroke-width="5"'))]),
+    antiga_estilingue: () => mato2([p("M54 118 V74 Q34 66 28 30 L42 26 Q48 52 60 54 Q72 52 78 26 L92 30 Q86 66 66 74 V118Z", madeira6), flat("M90 32 Q84 64 64 73 V116 H60 V70 Q78 58 80 30Z", madEsc4), linha7("M34 32 Q52 62 70 40", rubro6, 5), linha7("M86 32 Q80 48 70 40", rubro6, 5), p("M58 34 L72 28 L84 38 L76 50 L62 48Z", "#9aa3b5"), flat("M82 38 L75 48 L68 48 L76 34Z", "#6f788c"), p("M54 86 H66 M54 94 H66 M54 102 H66", "none", 'stroke-width="4"'), risco9("M88 16 L104 4 M96 24 L114 16 M80 12 L88 -2", ouro6, 5)]),
+    antiga_avestruz: () => campoVerde2([p("M8 124 Q6 92 40 88 Q78 82 104 100 L112 124Z", "#3d3a4c"), p("M14 98 Q0 84 6 72 Q18 80 26 92 M6 110 Q-6 104 -4 92", "#fff"), linha7("M66 94 Q50 74 62 48", "#e8a98f", 13), p("M44 34 Q46 14 68 14 Q88 16 86 36 Q84 52 64 52 Q46 50 44 34Z", "#e8a98f"), p("M78 28 L112 34 Q112 44 80 46Z", "#f2a53a"), p("M82 38 L110 38", "none", 'stroke-width="2.6"'), olhos5(58, 74, 28, 8, 2), p("M56 14 L50 0 M64 13 L64 -4 M72 14 L80 0", "none", 'stroke-width="4"'), p("M40 92 Q66 78 92 92 L88 108 Q64 98 44 108Z", rubro6), p("M50 90 Q66 82 82 90", "none", `stroke="${ouro6}" stroke-width="4"`), risco9("M2 20 H26 M-4 36 H20 M4 52 H28", "#fff"), linha7("M80 42 Q74 66 82 88", madEsc4, 3)]),
+    antiga_mamute: () => idPhoto("#6a4f7f", "#c9a2b8", J5([r(4, 8, 26, 30, "#8fd6ff", 2), p("M17 8 V38 M4 22 H30", "none", 'stroke-width="3"'), r(92, 6, 26, 20, ouro6, 2), p("M20 60 Q4 56 6 84 Q14 96 28 88Z M100 60 Q116 56 114 84 Q106 96 92 88Z", "#8a5230"), p("M22 72 Q16 18 60 14 Q104 18 98 72 Q100 124 60 124 Q20 124 22 72Z", "#a8653c"), flat("M96 72 Q98 122 66 122 Q88 90 78 20 Q100 34 96 72Z", "#84492a"), p("M28 40 Q34 8 50 16 Q60 0 70 16 Q88 8 92 40 Q80 32 74 42 Q66 32 60 42 Q52 32 46 42 Q40 32 28 40Z", "#6b3a20"), p("M48 66 H72 L70 98 Q70 116 84 112 M72 66 Q74 90 76 98 M48 66 Q48 104 58 118 Q74 128 88 116 L84 108 Q72 114 70 98", "#a8653c"), p("M50 80 H72 M50 92 H70", "none", 'stroke-width="2.6"'), p("M42 82 Q22 92 22 112 Q34 114 46 94Z M78 82 Q98 92 98 112 Q86 114 76 94Z", "#fff3d8"), olhos5(44, 76, 58, 7), p("M36 48 Q44 44 52 50 M84 48 Q76 44 68 50", "none", 'stroke-width="4"'), placa3(82, 34, 34, 18, "302", 14, 8, "#ffe46b")])),
+    antiga_caixote: () => mato2([p("M10 104 Q60 92 112 104 V122 H10Z", "#c9a24a"), linha7("M78 104 L70 62", "#8a5a34", 6), risco9("M78 96 Q96 116 122 108", "#fff", 3), g("rotate(-24 54 52)", p("M14 22 H92 V74 H14Z", madeira6) + flat("M80 24 H90 V72 H80Z", madEsc4) + p("M14 40 H92 M14 58 H92 M34 22 V74 M72 22 V74", "none", 'stroke-width="3"') + r(36, 40, 34, 18, "#fff", 2, 'stroke-width="2.6"') + text(53, 54, 12, "GRÁTIS", rubro6, "", 26)), p("M44 104 L56 92 L70 104 Q58 112 44 104Z", ouro6), dot(54, 102, 2.2), dot(60, 98, 1.8), risco9("M100 22 L110 12 M106 36 L120 34", ouro6, 5)]),
+    antiga_safari: () => campoVerde2([corpo5("#c9a86a"), p("M44 92 L60 112 L76 92", "#fff3d8"), r(26, 102, 18, 16, "#b08f52", 2), r(78, 102, 18, 16, "#b08f52", 2), human({ skin: "#8f5a3c", dark: "#6e412a", look: false, mouth: "M48 80 Q60 86 72 80" }), p("M40 74 Q50 66 60 72 Q70 66 80 74 Q70 80 60 76 Q50 80 40 74Z", "#3a2418"), p("M30 46 Q30 16 60 14 Q90 16 90 46Z", "#e6cf9a"), flat("M88 45 Q88 20 68 16 Q80 30 78 45Z", "#c2a766"), p("M18 46 Q60 32 102 46 Q100 56 60 50 Q20 56 18 46Z", "#e6cf9a"), p("M32 40 Q60 30 88 40", "none", `stroke="${rubro6}" stroke-width="6"`), g("translate(0 2)", r(34, 50, 22, 20, "#3e4452", 8) + r(64, 50, 22, 20, "#3e4452", 8) + r(54, 54, 12, 8, "#3e4452", 2) + eyes(e(45, 60, 7, 7, "#8fe3ff") + e(75, 60, 7, 7, "#8fe3ff") + p("M41 57 L45 55 M71 57 L75 55", "none", 'stroke="#fff" stroke-width="3"'))), p("M96 124 V70 L118 62 V90 L98 96", "#ffe46b"), text(108, 84, 14, "?!", INK)]),
+    antiga_domadora: () => idPhoto("#8f1f3a", "#e8564f", J5([p("M0 0 L30 0 L0 40Z M120 0 L90 0 L120 40Z", ouro6), corpo5("#2f2a55"), p("M44 92 L60 116 L76 92", "#fff"), r(26, 100, 12, 6, ouro6, 1), r(82, 100, 12, 6, ouro6, 1), p("M32 46 Q18 74 30 94 Q42 88 40 60Z M88 46 Q102 74 90 94 Q78 88 80 60Z", "#c9502a"), human({ skin: "#f0c09a", dark: "#d59a72", look: false, mouth: "M48 78 Q62 88 74 74 Q72 88 60 88 Q52 88 48 78Z" }), olhos5(48, 72, 58, 6.5, 0), p("M38 50 L54 47 M66 45 L82 50", "none", 'stroke-width="4.5"'), p("M66 62 L80 72 M71 70 L77 63", "none", 'stroke="#d0507a" stroke-width="3"'), p("M32 40 H88 L84 6 H36Z", "#2f2a55"), p("M22 40 Q60 30 98 40 Q98 48 60 45 Q22 48 22 40Z", "#2f2a55"), p("M35 32 H85", "none", `stroke="${rubro6}" stroke-width="7"`), linha7("M106 122 Q122 86 104 74 Q90 66 100 54 Q112 46 116 30", madEsc4, 4), g("translate(18 106)", e(0, 0, 9, 9, "#f0c09a") + p("M-8 -6 L-10 -18 M-2 -9 L-2 -22 M6 -8 L10 -19", "none", 'stroke-width="9"') + p("M-8 -6 L-10 -18 M-2 -9 L-2 -22 M6 -8 L10 -19", "none", 'stroke="#f0c09a" stroke-width="4"') + r(-7, -24, 9, 8, "#fff", 2, 'stroke-width="2"'))])),
+    antiga_arrastao: () => prop("#1f5f86", "#2c78a4", J5([p("M10 10 Q60 -8 110 10 L118 74 Q60 124 2 74Z", "#e9f3f6", 'fill-opacity=".35"'), g("translate(40 44)", e(0, 0, 20, 19, "#6f93b8") + p("M-16 -10 L-12 -24 L-4 -14 L2 -26 L8 -14 L16 -22 L15 -8Z", "#d8542e") + olhos5(-7, 8, -2, 5.5) + p("M-8 10 Q0 6 8 10", "none", 'stroke-width="3"')), g("translate(82 44) rotate(12)", p("M-14 -18 H6 V6 Q22 6 22 18 H-14Z", madEsc4) + p("M-14 12 H22", "none", 'stroke-width="3"')), g("translate(60 80)", p("M-26 -12 H14 L10 10 H-20Z", "#c8d0dd") + p("M-18 -12 L-15 10 M-6 -12 V10 M5 -12 L3 10 M14 -12 L20 -20 H28", "none", 'stroke-width="3"') + dot(-14, 17, 4) + dot(6, 17, 4)), peixe3(94, 74, 0.5, ouro6, 24), p("M10 10 Q60 -8 110 10 M8 30 Q60 14 112 30 M6 52 Q60 40 115 52 M10 80 Q60 74 110 80 M26 4 Q22 60 40 100 M60 0 V108 M94 4 Q98 60 80 100", "none", 'stroke="#fff" stroke-width="2.6"'), p("M10 10 Q60 -8 110 10", "none", `stroke="${ouro6}" stroke-width="6"`), [10, 35, 60, 85, 110].map((x) => e(x, 10 - 7 * Math.sin((x - 10) / 100 * 3.14), 6, 6, rubro6, 'stroke-width="2.6"')).join("")])),
+    antiga_toto: () => mato2([g("rotate(-30 60 46)", p("M28 38 Q14 40 14 28 Q16 18 27 22 Q28 10 39 14 Q48 20 42 30 L78 34 Q76 22 88 22 Q98 26 93 35 Q104 38 100 48 Q92 56 84 48 L38 44Z".replace("M28 38", "M30 40"), "#fff3d8")), g("translate(60 86)", p("M-34 28 Q-40 -8 -22 -14 L-16 -34 L-4 -18 H8 L20 -34 L24 -12 Q40 -6 34 28Z", "#6fbf5a") + olhos5(-10, 12, -2, 7) + p("M-16 14 Q0 26 18 14", "none", 'stroke-width="3.4"') + p("M4 20 Q14 36 18 18", "#ff7a8f", 'stroke-width="2.6"') + p("M-10 17 L-7 23 L-4 19 M10 18 L13 22 L15 16", "#fff", 'stroke-width="2"')), placa3(4, 6, 40, 18, "TOTÓ", 13, -8, ouro6), risco9("M102 78 Q112 72 108 62 M110 88 Q122 80 118 66", "#fff")]),
+    antiga_balao: () => campoVerde2([corpo5("#f3f0e6"), p("M60 96 V124 M44 92 L60 104 L76 92", "none", 'stroke-width="3"'), human({ skin: "#eab690", dark: "#cb9069", look: false, mouth: "M46 80 Q53 73 60 79 Q67 73 74 80" }), olhos5(48, 72, 58, 7, 2), p("M38 48 L54 43 M82 48 L66 43", "none", 'stroke-width="4"'), e(78, 70, 7, 6, "#f08a7a", 'stroke-width="2.4"'), e(42, 72, 5, 5, "#f08a7a", 'stroke-width="2.4"'), p("M26 42 Q22 80 34 100 Q60 110 86 100 Q98 80 94 42Z", "#d9e6d0", 'fill-opacity=".32"'), p("M40 44 L38 100 M60 44 V104 M80 44 L82 100 M27 60 H93 M29 78 H91", "none", 'stroke-width="1.4" stroke-opacity=".55"'), p("M32 40 Q34 10 60 10 Q86 10 88 40Z", "#e6cf9a"), p("M12 42 Q60 26 108 42 Q106 52 60 47 Q14 52 12 42Z", "#e6cf9a"), p("M34 35 Q60 26 86 35", "none", `stroke="${rubro6}" stroke-width="5"`), g("translate(20 104)", p("M-18 14 Q-22 -4 -12 -8 Q-10 -20 0 -20 Q10 -20 12 -8 Q22 -4 18 14Z", "#e0a63a") + p("M-15 -4 H15 M-18 5 H18", "none", 'stroke-width="2.6"') + dot(0, 1, 4.5)), abelha2(20, 66, 18), abelha2(104, 72, -16), abelha2(100, 20, 10, 0.85), abelha2(20, 18, -14, 0.8), abelha2(98, 108, 12)]),
+    antiga_reprise: () => mato2([p("M60 4 Q108 10 106 58 Q104 100 60 118 Q16 100 14 58 Q12 10 60 4Z", madeira6), flat("M104 58 Q102 98 62 115 Q92 84 82 14 Q104 26 104 58Z", madEsc4), p("M60 14 Q98 20 96 58 Q94 90 60 106 Q26 90 24 58 Q22 20 60 14Z", "none", 'stroke-width="2.6"'), p("M34 46 Q14 24 4 32 Q8 58 34 64Z M86 46 Q106 24 116 32 Q112 58 86 64Z", "#8fbf6a"), p("M30 54 Q30 26 60 26 Q90 26 90 54 Q90 84 60 88 Q30 84 30 54Z", "#8fbf6a"), flat("M88 54 Q88 82 62 86 Q80 66 74 30 Q88 38 88 54Z", "#6b9a4a"), e(46, 50, 10, 11, "#fff"), dot(49, 53, 4), r(65, 42, 17, 17, "#6fb7e8", 9), p("M69 46 L78 55 M78 46 L69 55", "none", 'stroke-width="3"'), p("M44 72 Q60 80 78 68", "none", 'stroke-width="3.6"'), p("M50 70 V79 M58 72 V81 M66 70 V79 M73 66 V75", "none", 'stroke-width="2.4"'), p("M54 26 L58 38 M50 33 H62 M50 39 H63", "none", 'stroke-width="2.6"'), p("M88 62 L104 60 L98 68 L110 72 L96 74 L98 84 L86 76Z", "#fff3d8", 'stroke-width="2.6"'), p("M22 58 L8 62 L16 66 L8 74 L22 72 L28 80 L32 68Z", "#fff3d8", 'stroke-width="2.6"'), placa3(32, 92, 56, 18, "QUASE NOVO", 12, -3, ouro6)]),
+    antiga_elefante: () => idPhoto("#2f6f86", "#a8e0e8", J5([p("M0 30 H28 M92 26 H120 M0 72 H20", "none", 'stroke-width="6"'), p("M6 28 L10 12 H18 L22 28Z M100 24 Q98 10 108 6 Q118 10 116 24Z", "#d9fbff"), p("M30 50 Q-2 30 2 70 Q8 100 34 88Z M90 50 Q122 30 118 70 Q112 100 86 88Z", "#a9b3c8"), flat("M26 54 Q8 44 10 68 Q14 86 30 80Z M94 54 Q112 44 110 68 Q106 86 90 80Z", "#e8a9b8"), p("M28 66 Q26 24 60 24 Q94 24 92 66 Q96 124 60 124 Q24 124 28 66Z", "#b8c2d6"), flat("M90 66 Q93 122 66 122 Q86 90 76 28 Q92 38 90 66Z", "#8f9ab2"), p("M46 72 Q48 100 40 108 Q32 114 30 106 L20 108 Q22 124 42 122 Q62 116 66 72Z", "#b8c2d6"), p("M46 84 H64 M46 96 H60", "none", 'stroke-width="2.6"'), olhos5(46, 74, 56, 8), p("M36 44 Q46 38 54 46 M84 44 Q74 38 66 46", "none", 'stroke-width="4"'), p("M16 104 L8 92 L24 92Z", "#d9fbff"), p("M96 96 L112 84 L108 104 L118 112 L100 110Z M80 112 L90 104 L92 120Z", "#d9fbff"), risco9("M20 88 L14 80 M10 86 L2 84", "#fff")])),
+    antiga_campeao: () => idPhoto("#1f4f8a", "#ffb84d", J5([p("M0 96 H120 M0 110 H120", "none", `stroke="${rubro6}" stroke-width="5"`), p("M4 124 Q0 92 34 86 H86 Q120 92 116 124Z", "#d99a6c"), p("M34 88 Q60 108 86 88 M60 100 V122", "none", 'stroke-width="3"'), p("M30 58 Q28 14 60 12 Q92 14 90 58 Q88 92 60 94 Q32 92 30 58Z", "#2fae7a"), flat("M88 58 Q86 90 62 92 Q82 70 74 16 Q90 26 88 58Z", "#1f8a5c"), p("M60 12 L50 30 L60 46 L70 30Z", ouro6), p("M34 50 Q46 40 56 54 Q50 68 38 64Z M86 50 Q74 40 64 54 Q70 68 82 64Z", "#fff"), eyes(dot(47, 56, 4.5) + dot(73, 56, 4.5)), p("M46 74 Q60 68 74 74 Q72 86 60 86 Q48 86 46 74Z", "#d99a6c"), p("M49 78 H71", "#fff", 'stroke-width="6"'), risco9("M50 78 H70", "#fff", 3), p("M12 122 Q8 104 24 96 M108 122 Q112 104 96 96", "none", 'stroke-width="3"'), g("translate(60 116)", p("M-30 -8 H30 V10 H-30Z", ouro6) + e(0, 1, 12, 12, ouro6) + text(0, 6, 13, "1º", INK))])),
+    antiga_skatista: () => campoVerde2([risco9("M0 40 H18 M-4 58 H14 M0 76 H20", "#fff"), p("M22 108 Q60 86 104 100 Q112 106 102 112 Q60 122 26 120 Q14 116 22 108Z", "#c8d0dd"), p("M30 112 Q60 100 96 105", "none", `stroke="${rubro6}" stroke-width="5"`), dot(38, 121, 5), dot(88, 117, 5), corpo5("#7bd15a", 88), human({ skin: "#f0c09a", dark: "#d59a72", look: false, mouth: "M46 76 Q60 90 76 74 Q72 88 60 88 Q50 88 46 76Z" }), p("M34 62 L16 52 L32 74Z M86 62 L104 52 L88 74Z", "#f0c09a"), olhos5(48, 73, 58, 6.5, 2), p("M39 49 L55 50 M66 49 L82 45", "none", 'stroke-width="4"'), p("M30 52 Q20 90 32 96 L38 66 L38 44Z M90 52 Q102 86 90 96 L82 66 L82 44Z", "#ffe08a"), p("M30 48 Q30 14 60 14 Q90 14 90 48 Q78 32 62 36 Q44 32 30 48Z", "#ffe08a"), p("M32 40 Q60 30 88 40", "none", `stroke="${rubro6}" stroke-width="7"`)]),
+    antiga_costureira: () => idPhoto("#4f6f3a", "#d9c06a", J5([p("M0 0 H26 V40 Q14 50 0 42Z", rubro6), p("M120 0 H94 V40 Q106 50 120 42Z", "#4a6fd0"), corpo5("#8a5aa8"), risco9("M34 96 Q60 122 88 96", "#ffe46b", 7), p("M36 100 L39 106 M46 107 L47 113 M58 111 V117 M70 109 L73 115 M80 103 L84 108", "none", 'stroke-width="2"'), human({ skin: "#d9a07a", dark: "#b87c58", look: false, mouth: "M52 80 H72" }), risco9("M66 80 L92 84", aco6, 3), risco9("M92 84 Q112 90 104 110 Q100 120 112 124", rubro6, 2.6), eyes(e(48, 58, 11, 11, "#d9f3ff") + e(72, 58, 11, 11, "#d9f3ff") + dot(48, 60, 4) + dot(72, 60, 4)), p("M59 57 H61", "none", 'stroke-width="4"'), p("M32 48 Q30 18 60 18 Q90 18 88 48 Q76 34 60 36 Q44 34 32 48Z", "#b9b4c8"), e(60, 12, 15, 12, "#b9b4c8"), p("M44 4 L78 20", "none", 'stroke-width="7"'), risco9("M44 4 L78 20", rubro6, 3)])),
+    antiga_baiacu: () => cozinha2([p("M12 104 Q60 92 108 104 L104 122 H16Z", "#fff"), p("M18 110 Q60 100 102 110", "none", 'stroke="#8fb8d6" stroke-width="3"'), [[-60, 0], [-30, 1], [0, 2], [30, 3], [60, 4], [100, 5], [-100, 6]].map(([a]) => g(`rotate(${a} 60 60)`, p("M54 16 L60 0 L66 16Z", "#ffe08a"))).join(""), e(60, 62, 44, 42, "#f2b84d"), flat("M102 62 Q100 100 62 103 Q92 84 80 26 Q102 40 102 62Z", "#d1902a"), p("M20 72 Q60 104 100 72 Q96 104 60 104 Q24 104 20 72Z", "#fff3d8"), p("M16 60 L0 50 V74Z M104 60 L120 50 V74Z", "#f2b84d"), eyes(e(42, 52, 11, 12, "#fff") + e(78, 52, 11, 12, "#fff") + dot(46, 54, 5) + dot(74, 54, 5)), p("M50 76 Q60 68 70 76 Q68 86 60 86 Q52 86 50 76Z", "#c94f5f"), p("M88 28 L102 18 M92 36 L108 32", "none", 'stroke-width="3"'), g("rotate(20 34 30)", r(20, 24, 28, 11, "#f5d0a8", 5, 'stroke-width="2.6"') + r(29, 24.5, 9, 10, "#fff", 1, 'stroke-width="1.6"')), bolha3(100, 92, 5), bolha3(14, 90, 4)]),
+    antiga_garcom: () => cozinha2([corpo5("#2f2a40"), p("M44 92 L60 122 L76 92", "#fff"), p("M50 96 L60 101 L70 96 V107 L60 102 L50 107Z", rubro6, 'stroke-width="2.6"'), human({ skin: "#eab690", dark: "#cb9069", look: false, mouth: "M48 78 Q60 83 72 78" }), olhos5(48, 72, 58, 6.5, -2), p("M38 47 Q48 43 54 49 M66 49 Q72 43 82 47", "none", 'stroke-width="4"'), p("M46 73 Q54 68 60 72 Q66 68 74 73", "none", 'stroke-width="3.6"'), p("M32 48 Q28 20 60 18 Q92 20 88 48 Q82 34 60 34 Q38 34 32 48Z", "#241c33"), linha7("M12 118 L16 92 Q16 74 24 58", "#eab690", 8), g("translate(26 42)", p("M-26 6 H30 L24 16 H-20Z", aco6) + r(-20, -6, 20, 12, "#fff", 4, 'stroke-width="2.6"') + p("M-22 -6 Q-10 -18 2 -6Z", "#ff8a5c", 'stroke-width="2.6"') + r(6, -6, 18, 12, "#fff", 4, 'stroke-width="2.6"') + p("M4 -6 Q14 -17 26 -6Z", verde5, 'stroke-width="2.6"')), risco9("M34 20 Q28 12 34 6 Q40 0 34 -6 M46 18 Q42 10 48 4", verde5, 3)]),
+    antiga_sushiman: () => cozinha2([corpo5("#f3f0e6"), p("M44 92 L58 124 M76 92 L58 124", "none", 'stroke-width="3"'), human({ skin: "#d9a07a", dark: "#b87c58", look: false, mouth: "M48 80 Q60 75 72 80" }), eyes(e(48, 58, 7, 6, "#fff") + e(72, 58, 7, 6, "#fff") + dot(49, 60, 2.8) + dot(71, 60, 2.8) + p("M39 56 H57 M63 56 H81", "none", 'stroke-width="4"')), p("M40 68 Q48 72 55 68 M65 68 Q72 72 80 68", "none", 'stroke="#9a6a58" stroke-width="3"'), p("M36 74 Q40 92 60 93 Q80 92 84 74 Q74 84 60 84 Q46 84 36 74Z", "#3a2a30"), p("M32 44 Q32 20 60 18 Q88 20 88 44 Q60 30 32 44Z", "#fff"), p("M31 46 Q60 32 89 46 L88 36 Q60 22 32 36Z", "#fff"), e(60, 32, 7, 7, rubro6, 'stroke-width="2"'), p("M88 40 L106 32 L102 44 L110 52 L90 46Z", "#fff"), g("rotate(-14 98 90)", p("M92 98 V52 Q108 56 108 98Z", aco6) + r(94, 98, 11, 22, madEsc4, 2)), caveirinha2(22, 104, 0.8)]),
+    antiga_espeto: () => mesa2([g("rotate(-40 60 60)", linha7("M60 -14 V122", aco6, 4), "") + g("rotate(-40 60 60)", p("M54 -12 L60 -26 L66 -12Z", aco6) + linha7("M60 -14 V122", aco6, 4) + r(38, 2, 44, 24, "#b5583a", 8) + r(40, 30, 40, 16, "#e8505f", 8) + r(38, 50, 44, 24, "#9a4530", 8) + r(41, 78, 38, 15, "#7bd15a", 8) + p("M46 8 L56 20 M58 8 L68 20 M70 8 L76 16 M46 56 L56 68 M58 56 L68 68", "none", 'stroke-width="3"') + r(52, 100, 16, 26, madEsc4, 4)), risco9("M88 20 Q82 10 90 2 M102 28 Q96 18 104 10", "#fff"), risco9("M16 40 Q10 30 18 22", "#fff")]),
+    antiga_molho_vencido: () => mesa2([p("M46 6 H74 V26 Q92 34 92 56 V108 Q92 116 84 116 H36 Q28 116 28 108 V56 Q28 34 46 26Z", "#5a2a22"), flat("M90 56 V108 Q90 114 84 114 H72 Q80 70 72 28 Q90 36 90 56Z", "#3f1b16"), r(43, 0, 34, 14, rubro6, 4), r(28, 56, 64, 42, "#fff3d8", 2), caveirinha2(60, 72, 0.95, "#fff"), text(60, 94, 10, "VAL. 1603", rubro6, "", 48), p("M36 48 Q38 38 48 34", "none", 'stroke="#fff" stroke-width="4"'), p("M86 22 Q100 26 98 44 Q96 54 104 58 Q112 50 108 38 Q104 16 84 14Z", verde5), bolha3(16, 32, 5), bolha3(12, 52, 3.5), bolha3(108, 80, 5)]),
+    antiga_vapor: () => prop("#5f4a78", "#74598f", J5([p("M14 70 H106 L98 112 Q60 122 22 112Z", "#7d86a3"), flat("M104 72 L96 111 Q86 114 76 115 L84 72Z", "#5a6280"), r(8, 62, 104, 12, "#a3adc0", 5), p("M4 84 H16 M104 84 H116", "none", 'stroke-width="8"'), p("M24 62 Q4 58 12 40 Q8 20 30 22 Q38 0 60 8 Q82 -4 90 20 Q114 20 108 42 Q116 58 96 62Z", "#e3f3d6"), flat("M94 60 Q112 56 105 42 Q110 24 90 23 Q100 48 76 60Z", "#b9d9a0"), caveirinha2(60, 38, 1.5, "#fff"), risco9("M28 84 L32 104 M88 84 L84 104", "#c8d0dd", 3), bolha3(40, 66, 5), bolha3(78, 66, 6)])),
+    antiga_rodizio: () => mesa2([e(60, 74, 58, 40, "#c98a4b"), flat("M116 78 Q110 112 62 113 Q100 96 104 52 Q118 62 116 78Z", "#9c6530"), e(60, 68, 50, 31, "#dba466"), [[30, 58, "#ff8a5c"], [58, 50, verde5], [86, 58, "#ff8a5c"], [40, 82, verde5], [76, 82, "#ffd34d"]].map(([x, y, c]) => r(x - 13, y - 6, 26, 14, "#fff", 5, 'stroke-width="2.8"') + p(`M${x - 15} ${y - 5} Q${x} ${y - 20} ${x + 15} ${y - 5}Z`, c, 'stroke-width="2.8"')).join(""), risco9("M34 30 Q28 22 34 14 Q40 6 34 -2 M60 24 Q54 16 60 8 M86 30 Q80 22 86 14 Q92 6 86 -2", verde5, 4), placa3(28, 98, 64, 18, "À VONTADE", 13, 0, ouro6)]),
+    antiga_critica: () => cozinha2([corpo5("#24203a"), human({ skin: "#f3cba8", dark: "#d8a57e", look: false, mouth: "M50 82 Q60 76 72 80" }), p("M30 58 Q24 14 60 14 Q96 14 90 58 L92 84 Q82 86 80 60 Q80 38 60 38 Q40 38 40 60 Q38 86 28 84Z", "#d8d3e3"), eyes(p("M36 50 L56 52 Q54 66 45 66 Q36 64 36 50Z M84 50 L64 52 Q66 66 75 66 Q84 64 84 50Z", "#fff") + dot(47, 57, 3) + dot(73, 57, 3)), p("M56 54 H64", "none", 'stroke-width="4"'), p("M38 43 L54 46 M66 46 L82 40", "none", 'stroke-width="4"'), risco9("M48 96 Q60 104 72 96", "#fff", 5), g("rotate(-8 28 104)", r(8, 86, 42, 36, "#fff", 2) + p("M28 91 L31 98 L38 99 L32 104 L34 111 L28 107Z", ouro6, 'stroke-width="2"') + p("M28 91 L25 98 L18 99 L24 104 L22 111 L28 107Z", "#c8c3d3", 'stroke-width="2"')), g("rotate(24 96 100)", r(92, 78, 7, 40, aco6, 2) + p("M88 60 V76 Q95 84 103 76 V60 M95.500 60 V78", "none", 'stroke-width="7"') + risco9("M88 60 V76 Q95 84 103 76 V60 M95.500 60 V78", aco6, 3))]),
+    antiga_vigilancia: () => cozinha2([corpo5("#e8ecf5"), p("M44 92 L60 112 L76 92", "#4a6fd0"), human({ skin: "#c98a5c", dark: "#a86c42", look: false, mouth: "M50 82 Q60 78 70 82" }), p("M36 66 H84 V80 Q78 92 60 94 Q42 92 36 80Z", "#d9f3ff"), p("M42 76 H78 M44 84 H76", "none", 'stroke-width="2.4"'), olhos5(48, 72, 56, 6.5, 0), p("M38 46 L55 50 M82 46 L65 50", "none", 'stroke-width="4.5"'), p("M30 46 Q30 14 60 14 Q90 14 90 46 Q60 36 30 46Z", "#d9f3ff"), risco9("M34 42 Q60 32 86 42", "#8fb8d6", 3), g("rotate(10 94 94)", e(96, 76, 17, 17, "#d9fbff", 'fill-opacity=".75"') + linha7("M94 95 L90 118", madEsc4, 6) + caveirinha2(96, 77, 0.7)), placa3(4, 94, 40, 24, "MULTA", 14, -8, ouro6, rubro6)]),
+    antiga_esteira_sushi: () => mesa2([p("M-4 40 Q60 14 124 40 V62 Q60 36 -4 62Z", "#4a4f6b"), p("M-4 82 Q60 108 124 82 V104 Q60 130 -4 104Z", "#4a4f6b"), risco9("M4 50 L10 58 M28 40 L32 50 M56 34 V46 M84 38 L82 48 M110 46 L106 56 M8 92 L12 102 M36 102 L38 112 M64 106 V116 M92 100 L90 110", "#8b91b0", 3), g("translate(34 38)", e(0, 6, 25, 9, "#fff") + r(-14, -8, 28, 13, "#fff", 5, 'stroke-width="2.8"') + p("M-16 -7 Q0 -22 16 -7Z", "#ff8a5c", 'stroke-width="2.8"')), g("translate(88 38)", e(0, 6, 25, 9, "#ffd34d") + r(-14, -8, 28, 13, "#fff", 5, 'stroke-width="2.8"') + p("M-16 -7 Q0 -22 16 -7Z", verde5, 'stroke-width="2.8"') + risco9("M0 -20 Q-5 -26 0 -32", verde5, 3)), g("translate(60 88)", e(0, 6, 27, 10, "#8fd6ff") + e(0, -4, 15, 11, INK) + e(0, -7, 14, 9, "#fff") + dot(0, -7, 4, rubro6) + caveirinha2(26, -14, 0.6))]),
+    antiga_espada_marinada: () => mesa2([p("M14 64 H106 L100 112 Q60 122 20 112Z", "#d9a24d"), g("rotate(14 60 40)", p("M52 78 V-4 L60 -16 L68 -4 V78Z", aco6) + flat("M61 -13 L67 -3 V78 H61Z", acoEsc6)), g("rotate(14 60 40)", r(40, -2, 0, 0, aco6)), p("M14 64 Q28 54 42 64 Q56 74 70 64 Q88 54 106 64 L102 96 Q60 106 18 96Z", verde5), flat("M104 65 L100 95 Q90 98 78 99 L84 60 Q96 58 104 65Z", verdeEsc3), r(8, 58, 104, 9, "#f0c06a", 4), e(34, 80, 7, 6, "#fff", 'stroke-width="2.6"'), p("M80 76 L92 72 L90 84Z", rubro6, 'stroke-width="2.6"'), bolha3(52, 82, 5, "#c9f7a8"), bolha3(66, 90, 4, "#c9f7a8"), risco9("M22 40 Q16 30 22 22 M98 38 Q92 28 98 20", verde5, 4), placa3(36, 100, 48, 17, "12 HORAS", 12, 0)])
+  }))(pecas);
+  var deDescobertas = (({ J: J5, aco: aco6, acoEsc: acoEsc6, rubro: rubro6, ouro: ouro6, verde: verde5, madeira: madeira6, linha: linha7, risco: risco9, olhos: olhos5, placa: placa3, corpo: corpo5, kunai: kunai4, verdeC: verdeC2, roxo: roxo3, ciano: ciano2, noite: noite4, quente: quente2 }) => ({
+    antiga_sindicalista: () => verdeC2([corpo5("#c43550"), p("M44 92 L60 116 L76 92", "#fff"), p("M16 58 L2 44 Q10 38 26 46Z M104 58 L118 44 Q110 38 94 46Z", "#7dbb4c"), e(60, 60, 38, 34, "#8fd05a"), flat("M96 56 Q96 92 62 94 Q86 78 82 34 Q96 42 96 56Z", "#6aa53f"), olhos5(46, 74, 56, 9), p("M35 42 L54 48 M85 42 L66 48", "none", 'stroke-width="6"'), p("M42 74 Q60 68 78 74 L74 86 Q60 80 46 86Z", "#4a1f2a"), p("M50 73 L53 79 L57 72 M66 72 L68 79 L72 73", "#fff", 'stroke-width="2"'), p("M28 34 Q34 12 60 12 Q88 12 94 34 L88 38 Q60 26 32 38Z", "#c43550"), r(50, 14, 20, 12, ouro6, 2), linha7("M100 122 V34", madeira6, 6), placa3(74, 4, 44, 30, "GREVE", 14, 6, "#fff", rubro6)]),
+    antiga_hipopotamo: () => ciano2([corpo5("#3b5aa8", 96), p("M50 96 L60 110 L70 96", "#fff"), p("M57 106 h6 l4 18 h-14Z", rubro6), e(30, 24, 10, 11, "#8a86a8"), e(90, 24, 10, 11, "#8a86a8"), p("M26 44 Q28 16 60 16 Q92 16 94 44 Q112 58 106 80 Q98 102 60 102 Q22 102 14 80 Q8 58 26 44Z", "#a09cc0"), flat("M94 46 Q112 60 104 80 Q96 100 64 101 Q98 88 90 50Z", "#807ca2"), olhos5(44, 76, 38, 7.5), p("M34 32 H54 M66 32 H86", "none", 'stroke-width="6"'), dot(38, 62, 4), dot(82, 62, 4), p("M26 80 Q60 94 94 80", "none", 'stroke-width="4.5"'), r(38, 82, 9, 11, "#fff", 2), r(73, 82, 9, 11, "#fff", 2), placa3(4, 100, 46, 18, "SENHA 3", 11, -5, ouro6)]),
+    antiga_estilista: () => roxo3([corpo5("#2c2440"), linha7("M34 98 Q60 112 86 98", ouro6, 4), p("M34 60 Q28 22 60 20 Q92 22 86 60 L80 78 Q60 96 40 78Z", "#eab690"), flat("M86 58 L79 78 Q70 88 62 89 Q80 70 76 26 Q88 36 86 58Z", "#cb9069"), p("M30 56 Q24 8 62 8 Q100 10 90 54 Q86 30 60 32 Q40 30 30 56Z", "#e8e6f0"), eyes(r(34, 48, 22, 15, "#fff", 6) + r(64, 48, 22, 15, "#fff", 6) + p("M56 54 H64", "none") + dot(47, 57, 3.6) + dot(73, 57, 3.6)), p("M52 78 Q60 74 70 78", "none", 'stroke-width="4"'), g("rotate(-14 96 86)", p("M80 72 H112 L110 98 Q96 108 82 98Z", aco6) + flat("M110 74 L108 97 Q102 102 97 103 V74Z", acoEsc6) + p("M96 72 V104", "none", 'stroke-width="2.6"')), risco9("M8 74 L30 96", aco6, 3), e(8, 74, 5, 5, rubro6)]),
+    antiga_caminhao_zoo: () => prop("#3f7a4a", "#4f9259", J5([r(4, 34, 74, 56, "#c98a4b", 4), r(10, 40, 62, 44, "#3b2a4a", 2), e(40, 66, 20, 18, "#8d95a8"), olhos5(34, 47, 60, 5), e(41, 70, 5, 4, INK), risco9("M28 72 H18 M54 72 H64", "#fff", 2), risco9("M22 40 V84 M35 40 V84 M48 40 V84 M61 40 V84", ouro6, 4), p("M78 50 H100 L114 68 V90 H78Z", rubro6), p("M84 56 H98 L107 69 H84Z", "#8fe3ff"), e(26, 96, 13, 13, "#3b3560"), e(94, 96, 13, 13, "#3b3560"), e(26, 96, 5, 5, acoEsc6), e(94, 96, 5, 5, acoEsc6), placa3(14, 14, 54, 18, "ZOO", 14, -3, ouro6), p("M106 40 L114 32 M112 48 L120 44", "none", 'stroke="#fff" stroke-width="4"')])),
+    antiga_gerente: () => ciano2([corpo5("#59617a"), p("M44 92 L60 112 L76 92", "#fff"), p("M56 104 h8 l4 20 h-16Z", "#3b8f69"), p("M34 58 Q30 24 60 22 Q90 24 86 58 L80 80 Q60 96 40 80Z", "#f0c39a"), flat("M86 56 L79 80 Q70 90 62 90 Q82 72 77 28 Q88 38 86 56Z", "#d49e74"), p("M32 48 Q34 30 44 28 L42 46Z M88 48 Q86 30 76 28 L78 46Z", "#5b3a2a"), eyes(e(47, 56, 8, 5, "#fff") + e(73, 56, 8, 5, "#fff") + dot(47, 57, 3) + dot(73, 57, 3)), p("M37 50 H57 M63 50 H83", "none", 'stroke-width="5"'), p("M44 72 Q60 62 76 72 Q60 80 44 72Z", "#5b3a2a"), g("rotate(10 94 92)", r(76, 72, 36, 46, madeira6, 3) + r(80, 80, 28, 34, "#fff", 1) + r(86, 68, 16, 9, aco6, 2) + risco9("M84 88 H104 M84 96 H100 M84 104 H104", INK, 2.4) + risco9("M84 88 L87 91 L92 84", rubro6, 3)), p("M14 100 Q4 92 12 84 Q20 80 22 92", "none", `stroke="${aco6}" stroke-width="4"`)]),
+    antiga_ultimo_capitulo: () => quente2([g("rotate(-8 60 62)", r(20, 14, 78, 98, "#fdf3d8", 3) + r(14, 10, 78, 98, "#c43550", 4) + flat("M80 12 H90 V106 H80Z", "#96233b") + r(22, 20, 54, 46, "#fff", 2) + p("M26 62 L48 26 L72 62Z", INK) + risco9("M40 60 L66 24", "#fff", 5) + text(49, 88, 17, "FIM", "#fff", "", 40) + text(49, 101, 9, "vol. 72", ouro6, "", 30)), p("M92 20 L104 8 M100 34 L116 28", "none", `stroke="${ouro6}" stroke-width="5"`), kunai4(100, 88, 24, 0.7)]),
+    antiga_espada_reforma: () => noite4([g("rotate(28 60 60)", p("M52 -4 L60 -14 L68 -4 V74 H52Z", aco6) + flat("M62 -10 L67 -4 V74 H61Z", acoEsc6) + r(36, 74, 48, 9, ouro6, 3) + r(54, 83, 12, 26, "#8a2f55", 2) + p("M52 20 L60 26 L55 34 L64 40", "none", 'stroke-width="3"')), p("M16 22 H60 M12 44 H56 M22 14 V96 M50 12 V70", "none", 'stroke-width="9"'), risco9("M16 22 H60 M12 44 H56 M22 14 V96 M50 12 V70", madeira6, 4), g("rotate(-8 88 92)", p("M66 80 H112 V104 H66Z", "#ffb347") + flat("M70 80 H80 L72 104 H66 V92Z M92 80 H102 L94 104 H84Z", INK)), p("M88 26 L104 60 H72Z", "#ffb347"), text(88, 55, 24, "!")]),
+    antiga_chef_madrugada: () => roxo3([corpo5("#fff"), dot(52, 108, 3), dot(68, 108, 3), p("M34 62 Q32 34 60 32 Q88 34 86 62 L80 82 Q60 98 40 82Z", "#c98a5c"), flat("M86 60 L79 82 Q70 92 62 92 Q82 76 78 38 Q87 46 86 60Z", "#a86c42"), p("M34 42 Q14 36 24 18 Q32 4 48 12 Q60 -2 74 12 Q92 4 98 20 Q104 36 86 42 V50 H34Z", "#fff"), flat("M86 40 Q102 34 96 20 Q92 10 82 12 Q92 26 78 48 H86Z", "#d3cfe2"), olhos5(48, 72, 62, 7), risco9("M41 71 Q48 76 55 71 M65 71 Q72 76 79 71", "#7a4a9a", 3.5), p("M46 82 Q53 76 60 82 Q67 76 74 82 Q60 90 46 82Z", "#3b2a2a"), g("translate(96 92)", p("M-20 0 H20 Q18 20 0 20 Q-18 20 -20 0Z", "#4a4560") + p("M-14 -6 Q-10 -14 -14 -20 M0 -6 Q4 -16 0 -24 M12 -6 Q16 -14 12 -20", "none", `stroke="${verde5}" stroke-width="5"`) + e(0, 0, 18, 5, verde5))]),
+    antiga_robo_sucata: () => ciano2([r(14, 88, 92, 40, "#c9583a", 6), flat("M88 91 H103 V124 H84Z", "#a04029"), e(60, 106, 13, 13, ouro6), text(60, 111, 14, "5"), r(2, 82, 22, 30, "#8d95a8", 6), r(96, 82, 22, 30, "#8d95a8", 6), r(28, 28, 64, 54, aco6, 7), flat("M78 31 H89 V79 H74Z", acoEsc6), p("M36 28 L20 6 L48 22Z M84 28 L100 6 L72 22Z", ouro6), p("M60 28 L52 12 H68Z", rubro6), eyes(r(35, 42, 21, 15, "#ffe46b", 3) + r(64, 42, 21, 15, "#ffe46b", 3) + dot(47, 50, 3.6) + dot(73, 50, 3.6)), r(42, 65, 36, 11, INK, 2), risco9("M48 70.500 H72", verde5, 4), dot(34, 34, 2), dot(86, 34, 2), g("rotate(-14 28 98)", r(18, 92, 24, 11, "#f3d9a8", 2, 'stroke-width="2.4"')), risco9("M84 90 L90 98 L82 104", INK, 2.6)]),
+    antiga_mapa: () => noite4([g("rotate(-9 60 60)", p("M12 20 H108 L104 102 H16Z", "#fdf3d8") + flat("M96 22 H106 L102 100 H88Z", "#dccfa8") + p("M14 30 H106 M15 92 H104", "none", 'stroke="#ffb0a0" stroke-width="3"') + p("M26 82 Q30 60 46 66 Q62 72 60 52 Q62 38 80 44", "none", 'stroke-width="4" stroke-dasharray="7 7"') + risco9("M80 38 L94 52 M94 38 L80 52", rubro6, 7) + p("M30 52 L38 36 L46 52Z", "#7fc46b", 'stroke-width="2.8"') + p("M70 84 q6 -9 12 0 q6 -9 12 0", "none", 'stroke="#3a60bd" stroke-width="4"')), e(92, 92, 15, 13, "#b9442f", 'stroke="none" opacity=".75"'), e(105, 74, 5, 4, "#b9442f", 'stroke="none" opacity=".75"'), g("translate(24 100) rotate(18)", r(-5, -22, 10, 30, "#3a60bd", 2) + p("M-5 8 H5 L0 18Z", "#f3d9a8"))])
+  }))(pecas2);
+  var deBrejo = {
+    antiga_pessoa_amada: () => prop("#5a4a6a", "#70608a", [p("M54 -4 H66 V124 H54Z", "#7a5a44"), g("rotate(-5 60 60)", r(18, 14, 84, 92, "#fff3b8", 2) + text(60, 33, 17, "TRAGO A", "#a8243a", "", 62) + text(60, 49, 17, "PESSOA AMADA", "#a8243a", "", 74) + p("M60 88 Q34 72 40 60 Q48 52 60 64 Q72 52 80 60 Q86 72 60 88Z", "#ff4f6b") + p("M36 82 L88 58", "none", 'stroke-width="8"') + p("M36 82 L88 58", "none", 'stroke="#ffd34d" stroke-width="4"') + p("M84 52 L96 54 L88 64Z", "#ffd34d", 'stroke-width="2.600"') + [18, 32, 46, 60, 74, 88].map((x) => p(`M${x} 92 V106`, "none", 'stroke-width="2.200"')).join("")), dot(58, 17, 4, "#e23b4e"), p("M100 30 Q112 24 110 38 M8 50 Q0 44 6 36", "none", 'stroke="#8dffb8" stroke-width="4"')].join(""))
+  };
+  var deShinobi = (({ red: red2, forge: forge2, blade: blade2 }) => ({
+    antiga_espada_longa: () => forge2(g("rotate(45 60 60)", blade2("M54 84 V-26 L60 -40 L66 -26 V84Z", "M61 -36 L65 -26 V83 H61Z") + p("M54 62 H60 M54 48 H58 M54 34 H60 M54 20 H58 M54 6 H60", "none", 'stroke-width="2.2"') + r(44, 83, 32, 8, "#ffd34d", 3) + r(55, 90, 10, 22, red2, 3) + p("M55 96 L65 102 M65 96 L55 102 M55 104 L65 110", "none", 'stroke="#fff" stroke-width="2.2"')) + p("M104 74 L94 84 M112 58 L106 64 M84 100 L78 106", "none", 'stroke="#ffd34d" stroke-width="4"') + g("rotate(-6 34 34)", r(6, 20, 58, 26, "#fdf6e3", 3) + text(35, 39, 16, "2,40 m", INK, "", 46)))
+  }))(pecas3);
+  var antigas = { ...deNovos, ...deDescobertas, ...deBrejo, ...deShinobi };
+
   // src/ui/art/characters/arqueira.js
   var flecha = (x, y, rot, s = 1, pena = "#ff7a6b") => g(`translate(${x} ${y}) rotate(${rot}) scale(${s})`, p("M-46 0 H-6", "none", 'stroke-width="7.500"') + p("M-46 0 H-6", "none", 'stroke="#c98a4a" stroke-width="3"') + p("M-10 -7 L6 0 L-10 7 L-6 0Z", "#e6ecf7", 'stroke-width="2.600"') + p("M-40 0 L-48 -8 H-56 L-49 0 L-56 8 H-48Z", pena, 'stroke-width="2.600"'));
   var cravada = (x, y, rot, s = 1, pena = "#ff7a6b") => g(`translate(${x} ${y}) rotate(${rot}) scale(${s})`, p("M0 0 H-26", "none", 'stroke-width="7.500"') + p("M0 0 H-26", "none", 'stroke="#c98a4a" stroke-width="3"') + p("M-20 0 L-28 -8 H-36 L-29 0 L-36 8 H-28Z", pena, 'stroke-width="2.600"'));
@@ -9124,11 +10058,11 @@ ${caixas}<path d="M88 288q14-26 24-6t24-4 26 0 30-4" fill="none" stroke="#3d4aa8
   // src/ui/art/characters/blabla.js
   var L = "none";
   var fio = (d, c, w = 5) => p(d, L, `stroke-width="${w + 6}"`) + p(d, L, `stroke="${c}" stroke-width="${w}"`);
-  var risco = (d, w = 3) => p(d, L, `stroke-width="${w}"`);
+  var risco3 = (d, w = 3) => p(d, L, `stroke-width="${w}"`);
   var luz = (d, c = "#fff3c8", w = 4) => p(d, L, `stroke="${c}" stroke-width="${w}"`);
   var letra = (x, y, s, t2, c = "#fff") => text(x, y, s, t2, c, `style="paint-order:stroke;stroke:${INK};stroke-width:5px"`);
   var balao = (x, y, s, c, dentro = "") => g(`translate(${x} ${y}) scale(${s})`, p("M-26 -18 H26 Q32 -18 32 -10 V10 Q32 18 26 18 H4 L-8 32 L-8 18 H-26 Q-32 18 -32 10 V-10 Q-32 -18 -26 -18Z", c) + dentro);
-  var linhas = risco("M-20 -8 H20 M-20 0 H20 M-20 8 H8", 3.4);
+  var linhas = risco3("M-20 -8 H20 M-20 0 H20 M-20 8 H8", 3.4);
   var tesoura = (x, y, a, s = 1) => g(`translate(${x} ${y}) rotate(${a}) scale(${s})`, p("M-4 4 L10 -52 L16 -48 L6 6Z M4 4 L-10 -52 L-16 -48 L-6 6Z", "#dfe5ee", 'stroke-width="3"') + e(-13, 18, 10, 12, L, 'stroke-width="11"') + e(13, 18, 10, 12, L, 'stroke-width="11"') + e(-13, 18, 10, 12, L, 'stroke="#e23b4e" stroke-width="5"') + e(13, 18, 10, 12, L, 'stroke="#e23b4e" stroke-width="5"'));
   var rolo = (x, y, a, s = 1, lacre = "#e23b4e") => g(`translate(${x} ${y}) rotate(${a}) scale(${s})`, r(-9, -24, 18, 48, "#fff0cc", 4) + r(-12, -28, 24, 8, "#e0c08a", 3) + r(-12, 20, 24, 8, "#e0c08a", 3) + e(0, 0, 6.5, 6.5, lacre));
   var blablaArte = {
@@ -9158,21 +10092,21 @@ ${caixas}<path d="M88 288q14-26 24-6t24-4 26 0 30-4" fill="none" stroke="#3d4aa8
       p("M4 44 L42 6", L, 'stroke-width="12"'),
       luz("M4 44 L42 6", "#e23b4e", 6)
     ].join("")),
-    pergaminho: () => mugshot("#6a5a3a", "#7c6c4a", [fio("M36 92 L30 112 M84 92 L90 112 M22 58 L8 68 M98 58 L112 48", "#e0c08a", 5), p("M26 22 H94 V94 H26Z", "#fff0cc"), flat("M92 24 V92 H74 Q86 60 78 24Z", "#e8d0a0"), p("M18 12 H102 V28 H18Z M18 88 H102 V104 H18Z", "#e0c08a"), p("M26 58 H94", L, 'stroke-width="11"'), luz("M26 58 H94", "#e23b4e", 5), eyes(e(46, 44, 7, 7.5, "#fff") + e(74, 44, 7, 7.5, "#fff") + dot(46, 46, 3) + dot(74, 46, 3)), risco("M36 37 L54 34 M84 37 L66 34", 4), p("M60 46 Q76 44 78 60 Q78 76 60 76 Q42 76 42 60 Q44 48 60 46Z", "#e23b4e"), risco("M52 64 Q60 56 68 64", 4)].join("")),
-    seta: () => mugshot("#4a5ab0", "#5a6cc0", [luz("M60 0 V12 M30 6 L36 18 M90 6 L84 18", "#fff", 5), fio("M28 48 L10 40 M92 48 L110 40", "#ffd34d", 6), p("M42 12 H78 V56 H102 L60 108 L18 56 H42Z", "#ffd34d"), flat("M76 14 V58 H98 L62 103 Q76 66 66 14Z", "#e0a02c"), eyes(e(50, 42, 7.5, 8.5, "#fff") + e(70, 42, 7.5, 8.5, "#fff") + dot(50, 46, 3.4) + dot(70, 46, 3.4)), risco("M42 30 L56 34 M78 30 L64 34", 4.4), p("M50 60 Q60 70 70 60 Q68 72 60 72 Q52 72 50 60Z", "#4b1c22"), e(60, 118, 26, 5, "#2a3570", 'stroke="none"')].join("")),
-    resumo: () => prop("#5b7fe0", "#6f90ea", [p("M14 10 H64 L72 20 V104 H14Z", "#fffaf0"), risco("M22 24 H60 M22 36 H64 M22 48 H64 M22 60 H56 M22 72 H64 M22 84 H60 M22 94 H46", 3), p("M64 52 L92 62 L64 74Z", "#ffd34d"), g("translate(94 66) rotate(8)", r(-18, -22, 38, 44, "#ffe46b", 3) + letra(1, 9, 26, "OK", "#fff")), p("M8 112 L78 4", L, 'stroke-width="12"'), luz("M8 112 L78 4", "#e23b4e", 6)].join("")),
-    lootinho: () => mugshot("#5a7a5a", "#6a8c6a", [p("M10 40 Q4 6 44 6 H82 Q116 10 110 50 L104 116 H16Z", "#a8673c"), flat("M108 50 L102 114 H78 Q98 70 84 9 Q112 14 108 50Z", "#7e4828"), risco("M14 34 Q60 22 108 34", 3), g("translate(20 14) rotate(-24)", p("M-4 18 V-22 L0 -30 L4 -22 V18Z", "#e6ecf7") + r(-10, 14, 20, 6, "#ffd34d", 2)), e(94, 8, 11, 11, "#ff5f7a"), r(88, -10, 12, 12, "#e8d8b0", 2), g("translate(60 4)", p("M-12 8 Q-14 -8 0 -10 Q14 -8 12 8Z", "#8f98a8")), p("M24 124 Q28 100 46 96 H74 Q92 100 96 124Z", "#4f8f7c"), p("M36 66 Q36 40 60 40 Q84 40 84 66 Q84 96 60 98 Q36 96 36 66Z", "#f0b890"), p("M32 64 Q30 34 60 34 Q90 34 88 64 Q76 50 60 52 Q44 50 32 64Z", "#6b4038"), eyes(e(48, 68, 9, 9, "#fff") + e(72, 68, 9, 9, "#fff") + dot(46, 71, 4, "#e0a02c") + dot(70, 71, 4, "#e0a02c") + dot(46, 71, 1.8) + dot(70, 71, 1.8)), p("M46 82 Q60 92 74 82 Q70 94 60 94 Q50 94 46 82Z", "#fff"), e(20, 112, 7, 7, "#ffd34d"), e(102, 108, 8, 8, "#ffd34d"), e(92, 118, 6, 6, "#ffd34d")].join("")),
-    papagaio: () => mugshot("#3a7a9a", "#4a8cac", [p("M28 122 Q22 80 44 66 H76 Q98 80 92 122Z", "#3faa5a"), p("M26 118 Q14 92 34 76 Q46 96 40 122Z M94 118 Q106 92 86 76 Q74 96 80 122Z", "#5b7fe0"), p("M26 46 Q26 12 60 12 Q94 12 94 46 Q94 80 60 82 Q26 80 26 46Z", "#4fc06a"), flat("M92 46 Q92 76 64 80 Q86 56 76 16 Q92 26 92 46Z", "#35924c"), p("M52 14 Q44 -4 56 -8 Q58 2 62 -8 Q74 -4 66 14Z", "#ffd34d"), eyes(e(44, 40, 11, 11, "#fff") + e(76, 40, 11, 11, "#fff") + dot(46, 40, 4) + dot(74, 40, 4)), p("M46 50 Q60 40 74 50 Q74 68 60 78 Q46 68 46 50Z", "#ffb340"), risco("M48 60 Q60 66 72 60", 3), balao(98, 84, 0.62, "#fff", letra(0, 9, 22, "FIM", "#e23b4e"))].join("")),
+    pergaminho: () => mugshot("#6a5a3a", "#7c6c4a", [fio("M36 92 L30 112 M84 92 L90 112 M22 58 L8 68 M98 58 L112 48", "#e0c08a", 5), p("M26 22 H94 V94 H26Z", "#fff0cc"), flat("M92 24 V92 H74 Q86 60 78 24Z", "#e8d0a0"), p("M18 12 H102 V28 H18Z M18 88 H102 V104 H18Z", "#e0c08a"), p("M26 58 H94", L, 'stroke-width="11"'), luz("M26 58 H94", "#e23b4e", 5), eyes(e(46, 44, 7, 7.5, "#fff") + e(74, 44, 7, 7.5, "#fff") + dot(46, 46, 3) + dot(74, 46, 3)), risco3("M36 37 L54 34 M84 37 L66 34", 4), p("M60 46 Q76 44 78 60 Q78 76 60 76 Q42 76 42 60 Q44 48 60 46Z", "#e23b4e"), risco3("M52 64 Q60 56 68 64", 4)].join("")),
+    seta: () => mugshot("#4a5ab0", "#5a6cc0", [luz("M60 0 V12 M30 6 L36 18 M90 6 L84 18", "#fff", 5), fio("M28 48 L10 40 M92 48 L110 40", "#ffd34d", 6), p("M42 12 H78 V56 H102 L60 108 L18 56 H42Z", "#ffd34d"), flat("M76 14 V58 H98 L62 103 Q76 66 66 14Z", "#e0a02c"), eyes(e(50, 42, 7.5, 8.5, "#fff") + e(70, 42, 7.5, 8.5, "#fff") + dot(50, 46, 3.4) + dot(70, 46, 3.4)), risco3("M42 30 L56 34 M78 30 L64 34", 4.4), p("M50 60 Q60 70 70 60 Q68 72 60 72 Q52 72 50 60Z", "#4b1c22"), e(60, 118, 26, 5, "#2a3570", 'stroke="none"')].join("")),
+    resumo: () => prop("#5b7fe0", "#6f90ea", [p("M14 10 H64 L72 20 V104 H14Z", "#fffaf0"), risco3("M22 24 H60 M22 36 H64 M22 48 H64 M22 60 H56 M22 72 H64 M22 84 H60 M22 94 H46", 3), p("M64 52 L92 62 L64 74Z", "#ffd34d"), g("translate(94 66) rotate(8)", r(-18, -22, 38, 44, "#ffe46b", 3) + letra(1, 9, 26, "OK", "#fff")), p("M8 112 L78 4", L, 'stroke-width="12"'), luz("M8 112 L78 4", "#e23b4e", 6)].join("")),
+    lootinho: () => mugshot("#5a7a5a", "#6a8c6a", [p("M10 40 Q4 6 44 6 H82 Q116 10 110 50 L104 116 H16Z", "#a8673c"), flat("M108 50 L102 114 H78 Q98 70 84 9 Q112 14 108 50Z", "#7e4828"), risco3("M14 34 Q60 22 108 34", 3), g("translate(20 14) rotate(-24)", p("M-4 18 V-22 L0 -30 L4 -22 V18Z", "#e6ecf7") + r(-10, 14, 20, 6, "#ffd34d", 2)), e(94, 8, 11, 11, "#ff5f7a"), r(88, -10, 12, 12, "#e8d8b0", 2), g("translate(60 4)", p("M-12 8 Q-14 -8 0 -10 Q14 -8 12 8Z", "#8f98a8")), p("M24 124 Q28 100 46 96 H74 Q92 100 96 124Z", "#4f8f7c"), p("M36 66 Q36 40 60 40 Q84 40 84 66 Q84 96 60 98 Q36 96 36 66Z", "#f0b890"), p("M32 64 Q30 34 60 34 Q90 34 88 64 Q76 50 60 52 Q44 50 32 64Z", "#6b4038"), eyes(e(48, 68, 9, 9, "#fff") + e(72, 68, 9, 9, "#fff") + dot(46, 71, 4, "#e0a02c") + dot(70, 71, 4, "#e0a02c") + dot(46, 71, 1.8) + dot(70, 71, 1.8)), p("M46 82 Q60 92 74 82 Q70 94 60 94 Q50 94 46 82Z", "#fff"), e(20, 112, 7, 7, "#ffd34d"), e(102, 108, 8, 8, "#ffd34d"), e(92, 118, 6, 6, "#ffd34d")].join("")),
+    papagaio: () => mugshot("#3a7a9a", "#4a8cac", [p("M28 122 Q22 80 44 66 H76 Q98 80 92 122Z", "#3faa5a"), p("M26 118 Q14 92 34 76 Q46 96 40 122Z M94 118 Q106 92 86 76 Q74 96 80 122Z", "#5b7fe0"), p("M26 46 Q26 12 60 12 Q94 12 94 46 Q94 80 60 82 Q26 80 26 46Z", "#4fc06a"), flat("M92 46 Q92 76 64 80 Q86 56 76 16 Q92 26 92 46Z", "#35924c"), p("M52 14 Q44 -4 56 -8 Q58 2 62 -8 Q74 -4 66 14Z", "#ffd34d"), eyes(e(44, 40, 11, 11, "#fff") + e(76, 40, 11, 11, "#fff") + dot(46, 40, 4) + dot(74, 40, 4)), p("M46 50 Q60 40 74 50 Q74 68 60 78 Q46 68 46 50Z", "#ffb340"), risco3("M48 60 Q60 66 72 60", 3), balao(98, 84, 0.62, "#fff", letra(0, 9, 22, "FIM", "#e23b4e"))].join("")),
     corta_essa: () => prop("#e0604a", "#ec7460", [balao(46, 44, 1.2, "#fff", linhas), p("M88 6 L4 92", L, 'stroke-width="5" stroke-dasharray="9 9"'), tesoura(78, 78, -42, 1.15)].join("")),
     contexto: () => prop("#8a5fc4", "#9b72d2", [...[["#c25a5a", 0], ["#5aa89a", -5], ["#d9a441", 4], ["#5b7fe0", -3], ["#c76a92", 5]].map(([c, dx], i) => r(20 + dx, 6 + i * 15, 80, 15, c, 3) + luz(`M${30 + dx} ${13 + i * 15}H${50 + dx}`, "#fff3dc", 3)), p("M36 124 Q36 98 60 96 Q84 98 84 124Z", "#f0b890"), p("M34 120 Q34 90 60 88 Q86 90 86 120 Q72 102 60 106 Q48 102 34 120Z", "#5a3424"), eyes(p("M46 114 l8 6 M54 114 l-8 6 M66 114 l8 6 M74 114 l-8 6", L, 'stroke-width="3"')), luz("M10 82 L4 74 M110 82 L116 74 M12 98 H2 M108 98 H118", "#fff", 5)].join("")),
     missao_sec: () => mugshot("#b08a3a", "#c09c4c", [p("M20 30 H100 V104 H20Z", "#a8673c"), p("M30 40 H90 V96 H30Z", "#fff0cc"), flat("M88 42 V94 H72 Q82 70 76 42Z", "#e8d0a0"), p("M26 108 V122 M94 108 V122", L, 'stroke-width="8"'), p("M44 -6 H76 L70 40 H50Z", "#ffd34d"), e(60, 50, 9, 8.5, "#ffd34d"), g("translate(60 78) scale(.8)", p("M-18 8 Q-22 -10 -4 -10 Q-4 -22 8 -22 Q18 -20 16 -8 Q22 8 4 14 H-8 Q-16 14 -18 8Z", "#fff") + p("M16 -14 L26 -10 L16 -6Z", "#ffb340", 'stroke-width="2.4"') + p("M2 -22 Q4 -30 8 -24 Q14 -30 14 -20Z", "#e23b4e", 'stroke-width="2.4"') + dot(8, -13, 2.4)), e(28, 38, 3.4, 3.4, "#e23b4e"), e(92, 38, 3.4, 3.4, "#e23b4e")].join("")),
-    missao_prin: () => mugshot("#5a2a6a", "#6e3a80", [luz("M60 60 L0 10 M60 60 L120 10 M60 60 L30 -6 M60 60 L90 -6", "#ffe46b", 7), p("M4 124 Q-2 84 32 76 H88 Q122 84 116 124Z", "#fff"), flat("M114 124 Q118 88 90 80 Q98 100 90 124Z", "#d8cce4"), p("M28 60 Q26 24 60 22 Q94 24 92 60 Q92 92 60 94 Q28 92 28 60Z", "#fff"), flat("M90 60 Q90 88 64 92 Q84 66 74 26 Q90 36 90 60Z", "#d8cce4"), p("M34 30 L28 2 L46 14 L60 -6 L74 14 L92 2 L86 30 Q60 20 34 30Z", "#ffd34d"), e(60, 14, 5, 5, "#e23b4e"), eyes(e(45, 52, 10, 8, "#ff4f5f") + e(75, 52, 10, 8, "#ff4f5f") + dot(45, 52, 3.4, "#ffe46b") + dot(75, 52, 3.4, "#ffe46b")), risco("M30 38 L56 47 M90 38 L64 47", 6), p("M46 62 Q60 54 74 62 L60 82Z", "#ffb340"), p("M52 78 Q48 94 56 98 Q62 92 60 80 Q62 94 70 96 Q74 88 68 76Z", "#e23b4e"), p("M4 96 Q-6 70 14 58 Q24 74 24 98Z M116 96 Q126 70 106 58 Q96 74 96 98Z", "#fff")].join("")),
-    pula_parte: () => prop("#d9a02c", "#e6b244", [r(8, 26, 104, 68, "#3a3050", 8), p("M22 40 L56 60 L22 80Z", "#fff"), p("M54 40 L88 60 L54 80Z", "#fff"), r(88, 40, 10, 40, "#fff", 2), luz("M16 104 H72", "#e23b4e", 7), risco("M78 104 H104", 6), e(74, 104, 7, 7, "#fff"), luz("M4 14 H36 M10 4 H24", "#fff", 5)].join("")),
+    missao_prin: () => mugshot("#5a2a6a", "#6e3a80", [luz("M60 60 L0 10 M60 60 L120 10 M60 60 L30 -6 M60 60 L90 -6", "#ffe46b", 7), p("M4 124 Q-2 84 32 76 H88 Q122 84 116 124Z", "#fff"), flat("M114 124 Q118 88 90 80 Q98 100 90 124Z", "#d8cce4"), p("M28 60 Q26 24 60 22 Q94 24 92 60 Q92 92 60 94 Q28 92 28 60Z", "#fff"), flat("M90 60 Q90 88 64 92 Q84 66 74 26 Q90 36 90 60Z", "#d8cce4"), p("M34 30 L28 2 L46 14 L60 -6 L74 14 L92 2 L86 30 Q60 20 34 30Z", "#ffd34d"), e(60, 14, 5, 5, "#e23b4e"), eyes(e(45, 52, 10, 8, "#ff4f5f") + e(75, 52, 10, 8, "#ff4f5f") + dot(45, 52, 3.4, "#ffe46b") + dot(75, 52, 3.4, "#ffe46b")), risco3("M30 38 L56 47 M90 38 L64 47", 6), p("M46 62 Q60 54 74 62 L60 82Z", "#ffb340"), p("M52 78 Q48 94 56 98 Q62 92 60 80 Q62 94 70 96 Q74 88 68 76Z", "#e23b4e"), p("M4 96 Q-6 70 14 58 Q24 74 24 98Z M116 96 Q126 70 106 58 Q96 74 96 98Z", "#fff")].join("")),
+    pula_parte: () => prop("#d9a02c", "#e6b244", [r(8, 26, 104, 68, "#3a3050", 8), p("M22 40 L56 60 L22 80Z", "#fff"), p("M54 40 L88 60 L54 80Z", "#fff"), r(88, 40, 10, 40, "#fff", 2), luz("M16 104 H72", "#e23b4e", 7), risco3("M78 104 H104", 6), e(74, 104, 7, 7, "#fff"), luz("M4 14 H36 M10 4 H24", "#fff", 5)].join("")),
     final_visto: () => prop("#7a3a5a", "#8e4a6c", [p("M26 48 H94 L84 116 H36Z", "#fff"), flat("M38 50 H52 L54 114 H46Z M68 50 H82 L74 114 H66Z", "#e23b4e"), p("M26 48 H94 L84 116 H36Z", L), ...[[34, 40], [50, 34], [66, 38], [82, 36], [42, 24], [60, 18], [76, 24], [92, 44]].map(([x, y]) => e(x, y, 11, 10, "#fff3c8") + dot(x - 3, y + 2, 2, "#e0b45a")), letra(60, 94, 24, "ZZZ", "#ffd34d")].join("")),
     sabio: () => mugshot("#3a4a7a", "#4a5a8c", [p("M10 124 Q14 96 40 88 H80 Q106 96 110 124Z", "#5b5fb0"), p("M26 42 L58 -20 L96 42Z", "#5b5fb0"), p("M54 4 l3 7 7 1 -5 5 1 7 -6 -4 -6 4 1 -7 -5 -5 7 -1Z", "#ffe46b", 'stroke-width="2.4"'), p("M16 44 Q60 28 104 44 L100 52 Q60 38 20 52Z", "#7a7ed0"), p("M34 48 Q34 84 60 86 Q86 84 86 48 Q60 40 34 48Z", "#f0b890"), eyes(p("M40 58 Q47 50 54 58 M66 58 Q73 50 80 58", L, 'stroke-width="4"')), p("M30 58 Q28 122 60 122 Q92 122 90 58 Q80 72 60 68 Q40 72 30 58Z", "#eef0f6"), flat("M88 62 Q88 116 64 120 Q82 100 78 72Z", "#c8cede"), e(60, 82, 11, 10, "#4b1c22"), flat("M52 86 Q60 80 68 86 Q60 92 52 86Z", "#ff8ab8"), balao(18, 20, 0.5, "#fff", linhas), balao(104, 24, 0.56, "#fff", linhas), balao(106, 72, 0.46, "#fff", linhas), balao(14, 70, 0.42, "#fff", linhas)].join("")),
-    spoiler: () => mugshot("#2f7a6a", "#408c7c", [p("M12 124 Q16 96 42 90 H78 Q104 96 108 124Z", "#c8508a"), flat("M106 124 Q102 98 80 92 L76 124Z", "#983a6a"), e(60, 16, 20, 16, "#b9b2c8"), p("M30 54 Q28 22 60 22 Q92 22 90 54 Q90 90 60 92 Q30 90 30 54Z", "#e8b48a"), p("M26 54 Q22 16 60 16 Q98 16 94 54 Q88 32 60 34 Q32 32 26 54Z", "#b9b2c8"), p("M28 46 H56 V64 Q42 70 30 64Z M64 46 H92 V64 Q78 70 64 64Z", "#fff"), risco("M56 52 H64", 4), eyes(dot(46, 55, 4) + dot(74, 55, 4)), risco("M34 40 Q42 34 52 40 M86 40 Q78 34 68 40", 4), p("M50 76 Q60 72 70 76 Q70 86 60 86 Q50 86 50 76Z", "#e23b4e"), p("M74 100 Q66 84 74 78 Q84 72 92 80 L104 104 L92 112Z", "#e8b48a"), risco("M76 88 L88 82 M80 95 L92 89", 2.6), balao(20, 24, 0.62, "#ffe46b", letra(0, 12, 30, "!!", "#e23b4e"))].join("")),
+    spoiler: () => mugshot("#2f7a6a", "#408c7c", [p("M12 124 Q16 96 42 90 H78 Q104 96 108 124Z", "#c8508a"), flat("M106 124 Q102 98 80 92 L76 124Z", "#983a6a"), e(60, 16, 20, 16, "#b9b2c8"), p("M30 54 Q28 22 60 22 Q92 22 90 54 Q90 90 60 92 Q30 90 30 54Z", "#e8b48a"), p("M26 54 Q22 16 60 16 Q98 16 94 54 Q88 32 60 34 Q32 32 26 54Z", "#b9b2c8"), p("M28 46 H56 V64 Q42 70 30 64Z M64 46 H92 V64 Q78 70 64 64Z", "#fff"), risco3("M56 52 H64", 4), eyes(dot(46, 55, 4) + dot(74, 55, 4)), risco3("M34 40 Q42 34 52 40 M86 40 Q78 34 68 40", 4), p("M50 76 Q60 72 70 76 Q70 86 60 86 Q50 86 50 76Z", "#e23b4e"), p("M74 100 Q66 84 74 78 Q84 72 92 80 L104 104 L92 112Z", "#e8b48a"), risco3("M76 88 L88 82 M80 95 L92 89", 2.6), balao(20, 24, 0.62, "#ffe46b", letra(0, 12, 30, "!!", "#e23b4e"))].join("")),
     legenda: () => prop("#ee7a9b", "#f38fad", [r(6, 10, 108, 70, "#3a3050", 6), e(60, 40, 18, 18, "#ffe46b"), p("M6 66 Q30 48 60 62 Q90 50 114 64 V74 Q114 80 108 80 H12 Q6 80 6 74Z", "#7a6fb0"), r(2, 86, 116, 28, "#1a1028", 5), luz("M12 96 H44 M50 96 H70 M76 96 H106 M12 105 H30 M36 105 H78 M84 105 H100", "#fff", 5), p("M88 14 L112 28 L88 42Z M70 14 L94 28 L70 42Z", "#ffd34d")].join("")),
-    dragao_frase: () => mugshot("#a8324a", "#bc465e", [p("M16 124 Q14 92 38 84 H82 Q106 92 104 124Z", "#5a9a5a"), p("M44 96 H76 L80 124 H40Z", "#ffe0a0"), p("M34 30 Q18 14 26 -4 Q38 6 48 20Z M86 30 Q102 14 94 -4 Q82 6 72 20Z", "#fff0cc"), p("M28 46 Q28 16 60 16 Q92 16 92 46 L96 66 Q96 92 60 94 Q24 92 24 66Z", "#6fb86a"), flat("M90 47 L94 66 Q94 88 66 92 Q88 66 76 20 Q90 28 90 47Z", "#4f8f4e"), eyes(e(44, 42, 9, 10, "#fff") + e(76, 42, 9, 10, "#fff") + dot(44, 38, 3.6) + dot(76, 38, 3.6)), risco("M34 28 Q44 24 52 30 M86 28 Q76 24 68 30", 4.4), dot(50, 62, 2.6), dot(70, 62, 2.6), p("M36 72 Q60 64 84 72 Q82 90 60 90 Q38 90 36 72Z", "#4b1c22"), p("M42 71 L46 79 L50 69Z M70 69 L74 79 L78 71Z", "#fff", 'stroke-width="2"'), balao(94, 98, 0.72, "#fff", letra(-4, 8, 22, "dra", "#a8324a")), p("M118 78 V118", L, 'stroke-width="9"'), luz("M118 80 V116", "#e23b4e", 4)].join("")),
+    dragao_frase: () => mugshot("#a8324a", "#bc465e", [p("M16 124 Q14 92 38 84 H82 Q106 92 104 124Z", "#5a9a5a"), p("M44 96 H76 L80 124 H40Z", "#ffe0a0"), p("M34 30 Q18 14 26 -4 Q38 6 48 20Z M86 30 Q102 14 94 -4 Q82 6 72 20Z", "#fff0cc"), p("M28 46 Q28 16 60 16 Q92 16 92 46 L96 66 Q96 92 60 94 Q24 92 24 66Z", "#6fb86a"), flat("M90 47 L94 66 Q94 88 66 92 Q88 66 76 20 Q90 28 90 47Z", "#4f8f4e"), eyes(e(44, 42, 9, 10, "#fff") + e(76, 42, 9, 10, "#fff") + dot(44, 38, 3.6) + dot(76, 38, 3.6)), risco3("M34 28 Q44 24 52 30 M86 28 Q76 24 68 30", 4.4), dot(50, 62, 2.6), dot(70, 62, 2.6), p("M36 72 Q60 64 84 72 Q82 90 60 90 Q38 90 36 72Z", "#4b1c22"), p("M42 71 L46 79 L50 69Z M70 69 L74 79 L78 71Z", "#fff", 'stroke-width="2"'), balao(94, 98, 0.72, "#fff", letra(-4, 8, 22, "dra", "#a8324a")), p("M118 78 V118", L, 'stroke-width="9"'), luz("M118 80 V116", "#e23b4e", 4)].join("")),
     p_cala: () => prop("#7a4a9a", "#8c5aac", [balao(60, 52, 1.5, "#fff", linhas), p("M20 100 L100 14", L, 'stroke-width="17"'), luz("M20 100 L100 14", "#e23b4e", 10)].join("")),
     p_tatata: () => prop("#d9a02c", "#e6b244", [p("M10 24 L52 60 L10 96Z", "#fff"), p("M50 24 L92 60 L50 96Z", "#fff"), r(92, 24, 14, 72, "#e23b4e", 3)].join(""))
   };
@@ -9210,9 +10144,9 @@ ${caixas}<path d="M88 288q14-26 24-6t24-4 26 0 30-4" fill="none" stroke="#3d4aa8
   };
 
   // src/ui/art/characters/cacador.js
-  var goblin = "#7cc24a";
+  var goblin2 = "#7cc24a";
   var goblinDark = "#579a35";
-  var cacador4 = {
+  var cacador5 = {
     heroi_cacador: () => idPhoto("#7a2f4f", "#c4486b", [
       p("M8 122 Q12 94 40 86 L80 86 Q108 94 112 122Z", "#5b3a29"),
       p("M40 86 L52 122 L34 122 L26 92Z", "#7a5038"),
@@ -9239,14 +10173,14 @@ ${caixas}<path d="M88 288q14-26 24-6t24-4 26 0 30-4" fill="none" stroke="#3d4aa8
       p("M46 90 L60 104 L74 90 L70 86 L50 86Z", "#dcd6c8"),
       p("M56 102 L64 102 L69 122 L51 122Z", "#e23b66"),
       r(76, 100, 18, 15, "#fff", 2),
-      dot(82, 107, 3, goblin),
+      dot(82, 107, 3, goblin2),
       p("M87 105 H91 M87 109 H91", "none", 'stroke-width="1.6"'),
-      p("M36 50 Q16 26 1 32 Q6 62 36 70Z", goblin),
+      p("M36 50 Q16 26 1 32 Q6 62 36 70Z", goblin2),
       flat("M30 54 Q18 40 9 39 Q14 56 31 63Z", "#ee9a86"),
-      p("M84 50 Q104 26 119 32 Q114 62 84 70Z", goblin),
+      p("M84 50 Q104 26 119 32 Q114 62 84 70Z", goblin2),
       flat("M90 54 Q102 40 111 39 Q106 56 89 63Z", "#ee9a86"),
       p("M54 32 Q46 18 58 9 Q57 18 67 14 Q63 22 68 32Z", "#3b2a20"),
-      p("M30 56 Q30 28 60 28 Q90 28 90 56 Q90 76 74 85 Q60 92 46 85 Q30 76 30 56Z", goblin),
+      p("M30 56 Q30 28 60 28 Q90 28 90 56 Q90 76 74 85 Q60 92 46 85 Q30 76 30 56Z", goblin2),
       flat("M47 84 Q60 90 73 84 Q88 76 88 58 Q82 76 60 79 Q50 80 47 84Z", goblinDark),
       eyes(e(47, 54, 11, 12, "#fff") + e(74, 54, 12, 13, "#fff") + dot(50, 57, 3.4) + dot(71, 57, 3.4)),
       p("M33 40 L50 34 M70 33 L88 39", "none", 'stroke-width="4.5"'),
@@ -9360,91 +10294,6 @@ ${caixas}<path d="M88 288q14-26 24-6t24-4 26 0 30-4" fill="none" stroke="#3d4aa8
     ].join(""))
   };
 
-  // src/ui/art/characters/bases.js
-  var brows = { bravo: ["M34 44 L53 51 M86 44 L67 51", 5], medo: ["M35 47 L50 41 M85 47 L70 41", 4.5], calmo: ["", 1] };
-  var brow = (mood, dy = 0) => `<g transform="translate(0 ${dy})">${p(brows[mood][0], "none", `stroke-width="${brows[mood][1]}"`)}</g>`;
-  var wolf = ({ fur, dark, muzzle, iris = "#ffd34d", mood = "bravo", fangs = true }) => [
-    p("M30 52 L20 8 L54 30Z", fur),
-    flat("M31 42 L26 20 L44 32Z", "#e79a9a"),
-    p("M90 52 L100 8 L66 30Z", fur),
-    flat("M89 42 L94 20 L76 32Z", "#e79a9a"),
-    p("M26 48 Q34 24 60 26 Q86 24 94 48 L106 66 L92 68 L90 82 L75 83 Q60 100 45 83 L30 82 L28 68 L14 66Z", fur),
-    flat("M92 48 L102 64 L90 66 L88 80 L74 81 Q66 92 60 93 Q78 74 74 28 Q88 32 92 48Z", dark),
-    p("M43 66 Q60 50 77 66 L73 85 Q60 96 47 85Z", muzzle),
-    p("M51 62 Q60 56 69 62 Q67 71 60 72 Q53 71 51 62Z", INK),
-    dot(57, 62, 2, "#fff"),
-    p("M60 72 V79 M48 79 Q54 86 60 79 Q66 86 72 79"),
-    fangs ? flat("M50 82 L54 91 L58 83Z M70 82 L66 91 L62 83Z", "#fff") : "",
-    eyes(e(42, 54, 7.5, 7, iris) + e(78, 54, 7.5, 7, iris) + dot(44, 55, 3) + dot(76, 55, 3)),
-    brow(mood)
-  ].join("");
-  var goblin2 = ({ skin = "#7cc24a", dark = "#579a35", mood = "bravo", mouth = "M44 76 Q60 90 78 74 Q70 82 60 82 Q50 82 44 76Z", look = true }) => [
-    p("M36 50 Q16 26 1 32 Q6 62 36 70Z", skin),
-    flat("M30 54 Q18 40 9 39 Q14 56 31 63Z", "#ee9a86"),
-    p("M84 50 Q104 26 119 32 Q114 62 84 70Z", skin),
-    flat("M90 54 Q102 40 111 39 Q106 56 89 63Z", "#ee9a86"),
-    p("M30 56 Q30 28 60 28 Q90 28 90 56 Q90 76 74 85 Q60 92 46 85 Q30 76 30 56Z", skin),
-    flat("M47 84 Q60 90 73 84 Q88 76 88 58 Q82 76 60 79 Q50 80 47 84Z", dark),
-    look ? eyes(e(47, 55, 9, 9, "#ffe98a") + e(73, 55, 9, 9, "#ffe98a") + dot(49, 56, 3.4) + dot(71, 56, 3.4)) + brow(mood) : "",
-    p("M58 60 Q48 74 60 75 Q72 74 63 60", skin),
-    p(mouth, "#4b1c22"),
-    flat("M50 79 L54 86 L58 81Z M66 81 L70 84 L72 78Z", "#fff")
-  ].join("");
-  var skull = ({ bone = "#f3ead3", dark = "#cdbf9f", glow = "#ffb340", sockets = true } = {}) => [
-    p("M52 84 L52 104 H68 L68 84", dark),
-    p("M27 52 Q25 17 60 17 Q95 17 93 52 Q93 66 82 70 L80 87 Q60 95 40 87 L38 70 Q27 66 27 52Z", bone),
-    flat("M91 52 Q91 64 80 69 L78 86 Q72 89 66 90 Q78 60 74 19 Q93 26 91 52Z", dark),
-    sockets ? p("M35 52 Q36 40 47 41 Q57 43 55 55 Q52 65 43 64 Q35 62 35 52Z M85 52 Q84 40 73 41 Q63 43 65 55 Q68 65 77 64 Q85 62 85 52Z", INK) + eyes(dot(46, 53, 4, glow) + dot(74, 53, 4, glow)) : "",
-    p("M60 60 L55 70 H65Z", INK),
-    p("M43 77 Q60 82 77 77 M50 74 V84 M60 75 V86 M70 74 V84", "none", 'stroke-width="2.6"')
-  ].join("");
-  var ribs = p("M60 96 V124 M36 102 Q60 94 84 102 M34 114 Q60 106 86 114", "none", `stroke="${INK}" stroke-width="12"`) + p("M60 96 V124 M36 102 Q60 94 84 102 M34 114 Q60 106 86 114", "none", 'stroke="#f3ead3" stroke-width="6"');
-  var human = ({ skin = "#eab690", dark = "#cb9069", mood = "calmo", look = true, mouth = "M50 80 Q60 86 70 80" } = {}) => [
-    p("M36 44 L34 66 Q36 90 60 94 Q84 90 86 66 L84 44 Q82 24 60 24 Q38 24 36 44Z", skin),
-    flat("M84 48 L84 66 Q82 87 62 92 Q76 74 74 32 Q82 38 84 48Z", dark),
-    look ? eyes(e(48, 58, 6.5, 7, "#fff") + e(72, 58, 6.5, 7, "#fff") + dot(49, 59, 3) + dot(71, 59, 3)) + brow(mood) : "",
-    p("M60 62 L57 71 L62 72"),
-    p(mouth)
-  ].join("");
-  var slime = ({ c, dark, light, mood = "calmo", w = 1, inside = "", mouth = "M46 86 Q60 96 74 86" }) => `<g transform="translate(60 0) scale(${w} 1) translate(-60 0)">` + [
-    p("M8 122 Q4 100 18 92 Q22 44 60 38 Q98 44 102 92 Q116 100 112 122Z", c),
-    flat("M101 92 Q114 100 110 122 L84 122 Q96 84 78 46 Q98 58 101 92Z", dark),
-    inside,
-    flat("M34 66 Q38 52 50 48 Q54 52 46 56 Q38 62 38 70Z", light),
-    dot(34, 78, 3, light),
-    eyes(e(46, 72, 8, 9.5, "#fff") + e(74, 72, 8, 9.5, "#fff") + dot(48, 74, 3.6) + dot(72, 74, 3.6)),
-    brow(mood, 15),
-    p(mouth)
-  ].join("") + "</g>";
-  var mushroom = ({ cap, capDark, spot = "#fff", mood = "bravo", stem = "#f3e6cd", iris = "#fff" }) => [
-    p("M38 56 Q34 100 26 124 H94 Q86 100 82 56Z", stem),
-    flat("M80 56 Q84 100 92 124 H74 Q78 90 70 56Z", "#d3c0a0"),
-    eyes(e(48, 78, 6.5, 7.5, iris) + e(72, 78, 6.5, 7.5, iris) + dot(49, 79, 3) + dot(71, 79, 3)),
-    brow(mood, 23),
-    p("M50 95 Q60 89 70 95"),
-    p("M6 60 Q10 12 60 10 Q110 12 114 60 Q86 70 60 68 Q34 70 6 60Z", cap),
-    flat("M112 59 Q88 68 66 66 Q92 48 78 14 Q108 22 112 59Z", capDark),
-    e(36, 34, 10, 8, spot),
-    e(70, 24, 9, 6.5, spot),
-    e(64, 50, 8, 6, spot),
-    e(95, 46, 7, 8, spot),
-    e(20, 52, 5, 5, spot)
-  ].join("");
-  var troll = ({ skin = "#6f93b8", dark = "#4d6f94", hair = "#d8542e", mood = "bravo" }) => [
-    p("M30 52 L10 46 Q10 64 30 68Z", skin),
-    p("M90 52 L110 46 Q110 64 90 68Z", skin),
-    p("M28 50 Q28 22 60 22 Q92 22 92 50 L97 72 Q92 98 60 98 Q28 98 23 72Z", skin),
-    flat("M90 50 L95 72 Q90 96 62 96 Q82 78 76 26 Q90 32 90 50Z", dark),
-    p("M30 36 L20 16 L36 22 L40 4 L52 17 L62 0 L70 17 L84 5 L84 23 L101 17 L90 36 Q60 22 30 36Z", hair),
-    eyes(e(44, 52, 6.5, 6, "#ffe98a") + e(76, 52, 6.5, 6, "#ffe98a") + dot(45, 53, 2.8) + dot(75, 53, 2.8)),
-    brow(mood, -3),
-    p("M50 54 Q38 78 60 80 Q82 78 70 54 Q60 50 50 54Z", skin),
-    dot(54, 74, 2.2),
-    dot(66, 74, 2.2),
-    p("M38 86 Q60 82 82 86"),
-    p("M42 87 L45 74 L51 85Z M78 87 L75 74 L69 85Z", "#fff7dc")
-  ].join("");
-
   // src/ui/art/characters/cacador_recompensas.js
   var bag = (c = "#cfa36c") => p("M32 22 L42 17 L50 21 L60 16 L70 21 L79 17 L88 23 L90 94 Q60 100 30 94Z", c) + flat("M88 24 L89 92 Q80 96 74 96 L76 20Z", "#a97e4c") + e(47, 52, 6, 7.5, INK) + e(72, 52, 6, 7.5, INK) + p("M42 70 Q60 86 78 68", "none", 'stroke="#d8344a" stroke-width="5"');
   var cacadorRecompensas = {
@@ -9552,7 +10401,7 @@ ${caixas}<path d="M88 288q14-26 24-6t24-4 26 0 30-4" fill="none" stroke="#3d4aa8
     patinete: () => idPhoto("#c2452f", "#ff8a5c", [
       p("M0 40 H16 M2 86 H20 M0 104 H14", "none", 'stroke="#fff" stroke-width="4"'),
       p("M22 124 Q24 98 44 92 H76 Q96 98 98 124Z", "#59c9b0"),
-      goblin2({ mouth: "M42 74 Q60 78 80 72 Q76 90 60 90 Q46 90 42 74Z" }),
+      goblin({ mouth: "M42 74 Q60 78 80 72 Q76 90 60 90 Q46 90 42 74Z" }),
       p("M27 46 Q26 12 60 12 Q94 12 93 46 Q60 34 27 46Z", "#ffd34d"),
       p("M48 14 Q44 26 45 38 M72 14 Q76 26 75 38", "none"),
       r(33, 45, 25, 20, "#8fdcff", 8),
@@ -9639,12 +10488,12 @@ ${caixas}<path d="M88 288q14-26 24-6t24-4 26 0 30-4" fill="none" stroke="#3d4aa8
   // src/ui/art/characters/goblins.js
   var shirt = (c) => p("M16 124 Q20 98 42 91 H78 Q100 98 104 124Z", c);
   var goblins = {
-    heroi_goblins: () => mugshot("#4a3a1f", "#65512d", [shirt("#c2314f"), p("M44 92 L60 116 L76 92", "#fff27a"), p("M40 96 Q60 124 80 96", "none", 'stroke-width="9"'), p("M40 96 Q60 124 80 96", "none", 'stroke="#ffd34d" stroke-width="4.500"'), e(60, 113, 9, 9, "#ffd34d"), text(60, 118, 13, "$"), goblin2({ look: false, mouth: "M40 74 Q60 80 82 72 Q76 92 60 92 Q46 91 40 74Z" }), r(50, 77, 9, 8, "#ffd34d", 1, 'stroke-width="2"'), p("M30 46 H57 L55 60 Q46 66 34 60Z M63 46 H90 L86 60 Q74 66 65 60Z", INK), p("M57 49 H63"), text(44, 60, 14, "$", "#ffd34d"), text(76, 60, 14, "$", "#ffd34d"), p("M30 36 Q34 8 60 8 Q88 8 90 36 Q60 26 30 36Z", "#7443b5"), p("M20 40 Q60 22 100 40 L96 32 Q60 16 24 32Z", "#5b2f94"), p("M84 22 Q104 0 110 14 Q104 30 88 28Z", "#59f0d0")].join("")),
-    batedor: () => mugshot("#5a7a4a", "#73965f", [shirt("#7a5a35"), goblin2({ look: false, mouth: "M50 82 Q60 78 70 82" }), p("M32 34 Q40 14 60 14 Q80 14 88 34 Q60 24 32 34Z", "#4f7a35"), r(29, 44, 28, 24, INK, 6), r(63, 44, 28, 24, INK, 6), r(54, 48, 12, 10, "#55506b", 2), e(43, 56, 10, 9, "#8fdcff"), e(77, 56, 10, 9, "#8fdcff"), dot(43, 57, 4), dot(77, 57, 4), p("M12 88 Q18 72 30 66 M108 88 Q102 72 90 66", "none", 'stroke="#241a2e" stroke-width="12"'), p("M12 88 Q18 72 30 66 M108 88 Q102 72 90 66", "none", 'stroke="#7cc24a" stroke-width="6"')].join("")),
+    heroi_goblins: () => mugshot("#4a3a1f", "#65512d", [shirt("#c2314f"), p("M44 92 L60 116 L76 92", "#fff27a"), p("M40 96 Q60 124 80 96", "none", 'stroke-width="9"'), p("M40 96 Q60 124 80 96", "none", 'stroke="#ffd34d" stroke-width="4.500"'), e(60, 113, 9, 9, "#ffd34d"), text(60, 118, 13, "$"), goblin({ look: false, mouth: "M40 74 Q60 80 82 72 Q76 92 60 92 Q46 91 40 74Z" }), r(50, 77, 9, 8, "#ffd34d", 1, 'stroke-width="2"'), p("M30 46 H57 L55 60 Q46 66 34 60Z M63 46 H90 L86 60 Q74 66 65 60Z", INK), p("M57 49 H63"), text(44, 60, 14, "$", "#ffd34d"), text(76, 60, 14, "$", "#ffd34d"), p("M30 36 Q34 8 60 8 Q88 8 90 36 Q60 26 30 36Z", "#7443b5"), p("M20 40 Q60 22 100 40 L96 32 Q60 16 24 32Z", "#5b2f94"), p("M84 22 Q104 0 110 14 Q104 30 88 28Z", "#59f0d0")].join("")),
+    batedor: () => mugshot("#5a7a4a", "#73965f", [shirt("#7a5a35"), goblin({ look: false, mouth: "M50 82 Q60 78 70 82" }), p("M32 34 Q40 14 60 14 Q80 14 88 34 Q60 24 32 34Z", "#4f7a35"), r(29, 44, 28, 24, INK, 6), r(63, 44, 28, 24, INK, 6), r(54, 48, 12, 10, "#55506b", 2), e(43, 56, 10, 9, "#8fdcff"), e(77, 56, 10, 9, "#8fdcff"), dot(43, 57, 4), dot(77, 57, 4), p("M12 88 Q18 72 30 66 M108 88 Q102 72 90 66", "none", 'stroke="#241a2e" stroke-width="12"'), p("M12 88 Q18 72 30 66 M108 88 Q102 72 90 66", "none", 'stroke="#7cc24a" stroke-width="6"')].join("")),
     goblin_ko: () => mugshot("#7a2a35", "#983d49", [
       p("M16 124 Q20 98 42 91 H78 Q100 98 104 124Z", "#7cc24a"),
       p("M44 92 L48 124 H72 L76 92 L68 88 H52Z", "#27304f"),
-      goblin2({ look: false, mouth: "M44 74 Q60 82 78 72 Q74 88 60 88 Q48 88 44 74Z" }),
+      goblin({ look: false, mouth: "M44 74 Q60 82 78 72 Q74 88 60 88 Q48 88 44 74Z" }),
       r(53, 77, 7, 7, "#fff", 1, 'stroke-width="2"'),
       e(47, 55, 9, 9, "#ffe98a"),
       dot(49, 56, 3.4),
@@ -9661,20 +10510,20 @@ ${caixas}<path d="M88 288q14-26 24-6t24-4 26 0 30-4" fill="none" stroke="#3d4aa8
       r(88, 112, 22, 10, "#fff", 3),
       p("M12 90 Q16 84 24 86 M92 88 Q96 83 104 86", "none", 'stroke="#ff9aa5" stroke-width="3.4"')
     ].join("")),
-    goblin_ficha: () => mugshot("#8a6a35", "#a5834a", [p("M2 60 H16 M-2 78 H14 M2 96 H16", "none", 'stroke="#fff" stroke-width="4"'), g("translate(10 14) scale(.86)", [shirt("#c98a4b"), p("M42 91 L60 106 L78 91", "none"), goblin2({ skin: "#8fd45c", dark: "#6bab3f", mouth: "M42 72 Q60 78 80 70 Q78 92 60 92 Q44 92 42 72Z" }), flat("M48 75 H74 L72 80 H50Z", "#fff"), p("M31 44 Q60 32 89 44 L88 35 Q60 22 32 35Z", "#59c9f0"), p("M96 20 Q108 30 100 34 Q92 34 96 20Z", "#8fdcff", 'stroke-width="2.6"')].join(""))].join("")),
+    goblin_ficha: () => mugshot("#8a6a35", "#a5834a", [p("M2 60 H16 M-2 78 H14 M2 96 H16", "none", 'stroke="#fff" stroke-width="4"'), g("translate(10 14) scale(.86)", [shirt("#c98a4b"), p("M42 91 L60 106 L78 91", "none"), goblin({ skin: "#8fd45c", dark: "#6bab3f", mouth: "M42 72 Q60 78 80 70 Q78 92 60 92 Q44 92 42 72Z" }), flat("M48 75 H74 L72 80 H50Z", "#fff"), p("M31 44 Q60 32 89 44 L88 35 Q60 22 32 35Z", "#59c9f0"), p("M96 20 Q108 30 100 34 Q92 34 96 20Z", "#8fdcff", 'stroke-width="2.6"')].join(""))].join("")),
     caixa: () => mugshot("#5a5a6e", "#737388", [p("M16 58 L60 46 L104 58 V112 L60 122 L16 112Z", "#d39a5a"), p("M16 58 L60 70 L104 58 M60 70 V122", "none"), flat("M62 72 L102 61 V110 L62 119Z", "#b57c40"), p("M16 58 L4 44 L46 34 L60 46Z M104 58 L116 44 L74 34 L60 46Z", "#e4b073"), p("M36 63 V84 L44 87 V65", "#f3e2bd", 'stroke-width="2.6"'), g("rotate(-9 82 94)", r(67, 82, 32, 17, "#fff", 1, 'stroke-width="2.6"') + text(83, 95, 11, "FRÁGIL", "#e23b4e", "", 27)), e(30, 98, 4.5, 6, "#ffe98a", 'stroke-width="2.4"'), e(44, 101, 4.5, 6, "#ffe98a", 'stroke-width="2.4"'), dot(31, 99, 2), dot(45, 102, 2)].join("")),
-    ladrao: () => mugshot("#3f3a5e", "#575180", [p("M74 62 Q118 60 116 96 Q114 122 84 122 Q60 110 74 62Z", "#c9a06a"), text(96, 104, 26, "$"), p("M72 66 Q84 56 98 62", "none", 'stroke-width="6"'), shirt("#e9e4f5"), p("M22 106 H98 M19 117 H101", "none", 'stroke-width="6"'), goblin2({ mood: "calmo" }), p("M28 50 Q46 42 60 50 Q74 42 92 50 L88 64 Q74 68 60 60 Q46 68 32 64Z", INK), e(46, 56, 6, 5, "#ffe98a"), e(74, 56, 6, 5, "#ffe98a"), dot(49, 56, 2.6), dot(77, 56, 2.6), p("M30 40 Q32 12 60 12 Q88 12 90 40 Q60 30 30 40Z", "#4a4560"), p("M30 40 Q60 30 90 40", "none", 'stroke-width="7"')].join("")),
-    dinamite: () => mugshot("#8a3a24", "#ab5034", [shirt("#4a4560"), [30, 48, 66].map((x) => r(x, 92, 16, 34, "#e23b4e", 4)).join(""), p("M28 106 H84", "none", 'stroke="#ffd34d" stroke-width="6"'), goblin2({ mood: "medo", mouth: "M38 72 Q60 78 84 70 Q80 94 60 94 Q42 92 38 72Z" }), flat("M44 75 H76 L74 81 H46Z", "#fff"), r(50, 4, 20, 32, "#e23b4e", 4), p("M50 14 H70 M50 26 H70", "none", 'stroke="#ffd34d" stroke-width="4"'), p("M60 4 Q64 -8 78 0", "none", 'stroke="#f3e2bd"'), p("M80 0 L76 -8 L83 -4 L90 -8 L87 0 L92 7 L84 6 L78 10Z", "#ffd34d", 'class="spark"')].join("")),
-    chefegoblin: () => mugshot("#5a2a4a", "#793d65", [p("M4 124 Q8 94 40 88 H80 Q112 94 116 124Z", "#27304f"), p("M46 90 L60 106 L74 90 L70 124 H50Z", "#fff"), p("M56 102 H64 L68 124 H52Z", "#e23b4e"), goblin2({ skin: "#5fa53f", dark: "#40782a" }), p("M32 38 L24 10 L30 10 L36 20 L38 4 H44 L47 20 L56 2 H64 L73 20 L76 4 H82 L84 20 L90 10 L96 10 L88 38 Q60 28 32 38Z", "#ffd34d"), dot(60, 24, 5, "#e23b4e"), p("M74 78 L98 84", "none", 'stroke="#fff8e6" stroke-width="7"'), p("M96 83 L102 85", "none", 'stroke="#ff7a2f" stroke-width="7"')].join("")),
+    ladrao: () => mugshot("#3f3a5e", "#575180", [p("M74 62 Q118 60 116 96 Q114 122 84 122 Q60 110 74 62Z", "#c9a06a"), text(96, 104, 26, "$"), p("M72 66 Q84 56 98 62", "none", 'stroke-width="6"'), shirt("#e9e4f5"), p("M22 106 H98 M19 117 H101", "none", 'stroke-width="6"'), goblin({ mood: "calmo" }), p("M28 50 Q46 42 60 50 Q74 42 92 50 L88 64 Q74 68 60 60 Q46 68 32 64Z", INK), e(46, 56, 6, 5, "#ffe98a"), e(74, 56, 6, 5, "#ffe98a"), dot(49, 56, 2.6), dot(77, 56, 2.6), p("M30 40 Q32 12 60 12 Q88 12 90 40 Q60 30 30 40Z", "#4a4560"), p("M30 40 Q60 30 90 40", "none", 'stroke-width="7"')].join("")),
+    dinamite: () => mugshot("#8a3a24", "#ab5034", [shirt("#4a4560"), [30, 48, 66].map((x) => r(x, 92, 16, 34, "#e23b4e", 4)).join(""), p("M28 106 H84", "none", 'stroke="#ffd34d" stroke-width="6"'), goblin({ mood: "medo", mouth: "M38 72 Q60 78 84 70 Q80 94 60 94 Q42 92 38 72Z" }), flat("M44 75 H76 L74 81 H46Z", "#fff"), r(50, 4, 20, 32, "#e23b4e", 4), p("M50 14 H70 M50 26 H70", "none", 'stroke="#ffd34d" stroke-width="4"'), p("M60 4 Q64 -8 78 0", "none", 'stroke="#f3e2bd"'), p("M80 0 L76 -8 L83 -4 L90 -8 L87 0 L92 7 L84 6 L78 10Z", "#ffd34d", 'class="spark"')].join("")),
+    chefegoblin: () => mugshot("#5a2a4a", "#793d65", [p("M4 124 Q8 94 40 88 H80 Q112 94 116 124Z", "#27304f"), p("M46 90 L60 106 L74 90 L70 124 H50Z", "#fff"), p("M56 102 H64 L68 124 H52Z", "#e23b4e"), goblin({ skin: "#5fa53f", dark: "#40782a" }), p("M32 38 L24 10 L30 10 L36 20 L38 4 H44 L47 20 L56 2 H64 L73 20 L76 4 H82 L84 20 L90 10 L96 10 L88 38 Q60 28 32 38Z", "#ffd34d"), dot(60, 24, 5, "#e23b4e"), p("M74 78 L98 84", "none", 'stroke="#fff8e6" stroke-width="7"'), p("M96 83 L102 85", "none", 'stroke="#ff7a2f" stroke-width="7"')].join("")),
     faca: () => prop("#6b3fa8", "#8352c4", g("rotate(38 60 60)", [p("M48 74 V14 Q50 2 72 -4 V74Z", "#b9a99c"), flat("M65 2 L70 0 V72 H65Z", "#e8dcd0"), dot(56, 30, 5, "#b5622e"), dot(62, 48, 4, "#b5622e"), dot(54, 58, 3, "#8f4a20"), dot(58, 16, 3, "#8f4a20"), p("M49 40 L53 43 L49 46", "#8352c4"), r(42, 74, 36, 9, "#6b4630", 3), r(50, 83, 20, 36, "#a5653c", 5), p("M50 94 H70 M50 104 H70", "none")].join("")))
   };
 
   // src/ui/art/characters/grupos.js
-  var aco = "#dfe5ee";
-  var acoEsc = "#a3adc0";
-  var rubro = "#e23b4e";
-  var linha = (d, c, w) => p(d, "none", `stroke-width="${w + 6}"`) + p(d, "none", `stroke="${c}" stroke-width="${w}"`);
-  var kunai = (x, y, rot, s = 1, cor2 = rubro) => g(`translate(${x} ${y}) rotate(${rot}) scale(${s})`, p("M0 -34 L11 -8 L0 8 L-11 -8Z", aco) + flat("M1 -29 L9 -8 L1 5Z", acoEsc) + r(-4, 6, 8, 16, cor2, 1) + e(0, 27, 5, 5, "none", 'stroke-width="7"') + e(0, 27, 5, 5, "none", `stroke="${acoEsc}" stroke-width="2.4"`));
+  var aco3 = "#dfe5ee";
+  var acoEsc3 = "#a3adc0";
+  var rubro3 = "#e23b4e";
+  var linha3 = (d, c, w) => p(d, "none", `stroke-width="${w + 6}"`) + p(d, "none", `stroke="${c}" stroke-width="${w}"`);
+  var kunai3 = (x, y, rot, s = 1, cor2 = rubro3) => g(`translate(${x} ${y}) rotate(${rot}) scale(${s})`, p("M0 -34 L11 -8 L0 8 L-11 -8Z", aco3) + flat("M1 -29 L9 -8 L1 5Z", acoEsc3) + r(-4, 6, 8, 16, cor2, 1) + e(0, 27, 5, 5, "none", 'stroke-width="7"') + e(0, 27, 5, 5, "none", `stroke="${acoEsc3}" stroke-width="2.4"`));
   var panela = (cor2 = "#8d95a8", esc = "#69718a") => p("M22 44 Q18 8 60 6 Q102 8 98 44 Q60 54 22 44Z", cor2) + flat("M96 43 Q99 14 72 9 Q84 26 80 47Z", esc) + p("M16 42 Q60 58 104 42", "none", 'stroke-width="9"') + p("M16 42 Q60 58 104 42", "none", 'stroke="#c8d0dd" stroke-width="3.6"') + p("M34 32 Q36 18 50 14", "none", 'stroke="#fff" stroke-width="4.5"');
   var nuvem = (cor2, esc) => p("M28 92 Q4 90 8 68 Q8 50 28 50 Q30 22 58 22 Q84 20 90 46 Q114 46 112 70 Q112 92 90 92Z", cor2) + flat("M90 48 Q111 48 109 70 Q109 90 90 90 H62 Q98 80 84 40Z", esc);
   var pagina = (x, y, rot, s = 1) => g(`translate(${x} ${y}) rotate(${rot}) scale(${s})`, r(-13, -17, 26, 34, "#fdf3d8", 2) + p("M-7 -7 l5 4 l-5 4 M1 2 h6", "none", 'stroke="#1f9d57" stroke-width="3"') + p("M-7 9 H7", "none", 'stroke="#9a8f86" stroke-width="2.4"'));
@@ -9684,13 +10533,13 @@ ${caixas}<path d="M88 288q14-26 24-6t24-4 26 0 30-4" fill="none" stroke="#3d4aa8
   var grupos = {
     // Arremesso
     bumerangue: () => brisa([p("M10 74 Q4 24 52 10 M112 50 Q116 100 66 112", "none", 'stroke="#cfc8e6" stroke-width="4" stroke-dasharray="10 8"'), g("rotate(8 60 60)", p("M20 30 Q12 22 20 16 Q28 12 36 18 L64 38 L92 18 Q102 12 108 18 Q114 26 106 34 L74 74 Q64 84 54 74Z", "#d9843c") + flat("M107 22 Q110 27 104 33 L73 72 Q66 80 60 77 L64 52Z", "#b0622a") + p("M36 18 L26 38 M92 18 L100 41", "none", 'stroke="#fff3d8" stroke-width="6"') + p("M58 56 L64 62 L71 56", "none", 'stroke="#fff3d8" stroke-width="5"')), g("rotate(-6 40 98)", r(8, 88, 66, 20, "#fff", 2) + text(41, 103, 13, "VOLTA SEMPRE", INK, "", 56)), text(100, 100, 28, "?", "#ffd34d")].join("")),
-    acertou: () => prop("#a8233f", "#c43550", [e(56, 64, 48, 48, "#fff"), e(56, 64, 34, 34, rubro), e(56, 64, 20, 20, "#fff"), e(56, 64, 8, 8, rubro), kunai(76, 44, 222, 0.95, "#3b3560"), p("M36 24 L30 12 M18 42 L6 36", "none", 'stroke="#ffd34d" stroke-width="5"'), g("translate(96 92)", e(-11, -17, 6, 6, "#c98a4b") + e(11, -17, 6, 6, "#c98a4b") + e(0, -8, 15, 14, "#c98a4b") + e(0, 15, 14, 14, "#c98a4b") + e(0, -3, 6, 5, "#f3dcb4", 'stroke-width="2"') + dot(-6, -11, 2.2) + dot(6, -11, 2.2) + dot(0, -5, 2) + p("M-10 6 L0 10 L10 6 V14 L0 10 L-10 14Z", "#ffd34d", 'stroke-width="2.2"'))].join("")),
-    jogar_fora: () => brisa([p("M24 48 H96 L88 114 H32Z", "#4f9a6a"), flat("M94 50 L86 112 H70 L74 50Z", "#37764e"), p("M42 58 L46 104 M60 58 V104 M78 58 L74 104", "none", 'stroke-width="4"'), g("rotate(32 66 40)", p("M60 -14 L70 -4 V40 H54 V-4Z", aco) + flat("M63 -8 L68 -3 V39 H62Z", acoEsc) + r(42, 38, 40, 9, "#ffd34d", 3) + r(56, 46, 12, 18, rubro, 2)), p("M18 48 H102", "none", 'stroke-width="12"'), p("M18 48 H102", "none", 'stroke="#6fbf8a" stroke-width="5.5"'), p("M14 30 L24 34 M18 14 L28 24 M34 6 L38 18", "none", 'stroke="#ffd34d" stroke-width="4.5"'), g("rotate(-5 60 84)", r(36, 74, 48, 19, "#fff", 2) + text(60, 88, 12, "SEM GARANTIA", INK, "", 42))].join("")),
+    acertou: () => prop("#a8233f", "#c43550", [e(56, 64, 48, 48, "#fff"), e(56, 64, 34, 34, rubro3), e(56, 64, 20, 20, "#fff"), e(56, 64, 8, 8, rubro3), kunai3(76, 44, 222, 0.95, "#3b3560"), p("M36 24 L30 12 M18 42 L6 36", "none", 'stroke="#ffd34d" stroke-width="5"'), g("translate(96 92)", e(-11, -17, 6, 6, "#c98a4b") + e(11, -17, 6, 6, "#c98a4b") + e(0, -8, 15, 14, "#c98a4b") + e(0, 15, 14, 14, "#c98a4b") + e(0, -3, 6, 5, "#f3dcb4", 'stroke-width="2"') + dot(-6, -11, 2.2) + dot(6, -11, 2.2) + dot(0, -5, 2) + p("M-10 6 L0 10 L10 6 V14 L0 10 L-10 14Z", "#ffd34d", 'stroke-width="2.2"'))].join("")),
+    jogar_fora: () => brisa([p("M24 48 H96 L88 114 H32Z", "#4f9a6a"), flat("M94 50 L86 112 H70 L74 50Z", "#37764e"), p("M42 58 L46 104 M60 58 V104 M78 58 L74 104", "none", 'stroke-width="4"'), g("rotate(32 66 40)", p("M60 -14 L70 -4 V40 H54 V-4Z", aco3) + flat("M63 -8 L68 -3 V39 H62Z", acoEsc3) + r(42, 38, 40, 9, "#ffd34d", 3) + r(56, 46, 12, 18, rubro3, 2)), p("M18 48 H102", "none", 'stroke-width="12"'), p("M18 48 H102", "none", 'stroke="#6fbf8a" stroke-width="5.5"'), p("M14 30 L24 34 M18 14 L28 24 M34 6 L38 18", "none", 'stroke="#ffd34d" stroke-width="4.5"'), g("rotate(-5 60 84)", r(36, 74, 48, 19, "#fff", 2) + text(60, 88, 12, "SEM GARANTIA", INK, "", 42))].join("")),
     colecionadora: () => idPhoto("#5a2f4a", "#a05a80", [
-      kunai(16, 40, -18, 0.8, "#59c9b0"),
-      kunai(104, 40, 18, 0.8, "#ffd34d"),
-      kunai(12, 92, -30, 0.7, "#ff8a2f"),
-      kunai(108, 92, 30, 0.7, "#6fb7e8"),
+      kunai3(16, 40, -18, 0.8, "#59c9b0"),
+      kunai3(104, 40, 18, 0.8, "#ffd34d"),
+      kunai3(12, 92, -30, 0.7, "#ff8a2f"),
+      kunai3(108, 92, 30, 0.7, "#6fb7e8"),
       p("M16 124 Q18 98 44 91 H76 Q102 98 104 124Z", "#8a2f55"),
       p("M30 98 L82 124 M90 98 L38 124", "none", 'stroke-width="11"'),
       p("M30 98 L82 124 M90 98 L38 124", "none", 'stroke="#ffd34d" stroke-width="5"'),
@@ -9698,47 +10547,47 @@ ${caixas}<path d="M88 288q14-26 24-6t24-4 26 0 30-4" fill="none" stroke="#3d4aa8
       human({ skin: "#eab690", dark: "#cb9069", look: false, mouth: "M48 77 Q60 82 72 77 Q70 90 60 90 Q50 90 48 77Z" }),
       eyes(e(47, 59, 9, 10, "#fff") + e(73, 59, 9, 10, "#fff") + dot(47, 60, 5.5) + dot(73, 60, 5.5) + dot(49, 57, 2, "#fff") + dot(75, 57, 2, "#fff")),
       p("M32 48 Q30 16 60 14 Q90 16 88 48 Q76 34 62 34 Q46 34 32 48Z", "#2c2440"),
-      p("M32 40 Q60 26 88 40 L88 31 Q60 17 33 31Z", rubro),
-      r(50, 19, 20, 12, aco, 3),
+      p("M32 40 Q60 26 88 40 L88 31 Q60 17 33 31Z", rubro3),
+      r(50, 19, 20, 12, aco3, 3),
       p("M60 21 V29", "none", 'stroke-width="2.4"')
     ].join("")),
     malabarista: () => idPhoto("#7a3f1f", "#d9843c", [
       p("M18 46 Q60 -26 102 46", "none", 'stroke="#fff3d8" stroke-width="3" stroke-dasharray="6 7"'),
-      kunai(16, 42, -40, 0.72, "#59c9b0"),
-      kunai(36, 14, -10, 0.66, "#ffd34d"),
-      kunai(84, 14, 14, 0.66, "#ff7a9a"),
-      kunai(104, 42, 40, 0.72, "#6fb7e8"),
+      kunai3(16, 42, -40, 0.72, "#59c9b0"),
+      kunai3(36, 14, -10, 0.66, "#ffd34d"),
+      kunai3(84, 14, 14, 0.66, "#ff7a9a"),
+      kunai3(104, 42, 40, 0.72, "#6fb7e8"),
       p("M14 124 Q18 100 44 94 H76 Q102 100 106 124Z", "#3b3560"),
       p("M44 94 L60 124 L76 94", "#ffd34d"),
       dot(60, 108, 3),
       p("M10 118 L22 92 M110 118 L98 92", "none", 'stroke-width="13"'),
       p("M10 118 L22 92 M110 118 L98 92", "none", 'stroke="#c98a5c" stroke-width="6"'),
-      g("translate(0 8)", human({ skin: "#c98a5c", dark: "#a86c42", look: false, mouth: "M46 78 Q60 84 74 78 Q70 90 60 90 Q50 90 46 78Z" }) + eyes(e(48, 56, 7, 8, "#fff") + e(72, 56, 7, 8, "#fff") + dot(45, 51, 3) + dot(75, 51, 3)) + p("M34 50 Q28 26 60 26 Q92 26 86 50 Q60 36 34 50Z", "#3b3560") + p("M34 47 Q60 34 86 47 L86 39 Q60 27 34 39Z", rubro)) + g("rotate(-24 76 82)", r(68, 78, 17, 8, "#f5d0a8", 4, 'stroke-width="2.4"') + r(73, 78.5, 6, 7, "#fff", 1, 'stroke-width="1.4"'))
+      g("translate(0 8)", human({ skin: "#c98a5c", dark: "#a86c42", look: false, mouth: "M46 78 Q60 84 74 78 Q70 90 60 90 Q50 90 46 78Z" }) + eyes(e(48, 56, 7, 8, "#fff") + e(72, 56, 7, 8, "#fff") + dot(45, 51, 3) + dot(75, 51, 3)) + p("M34 50 Q28 26 60 26 Q92 26 86 50 Q60 36 34 50Z", "#3b3560") + p("M34 47 Q60 34 86 47 L86 39 Q60 27 34 39Z", rubro3)) + g("rotate(-24 76 82)", r(68, 78, 17, 8, "#f5d0a8", 4, 'stroke-width="2.4"') + r(73, 78.5, 6, 7, "#fff", 1, 'stroke-width="1.4"'))
     ].join("")),
-    caixa_kunais: () => brisa([kunai(34, 34, -14, 0.95), kunai(60, 26, 2, 0.95, "#ffd34d"), kunai(86, 34, 16, 0.95, "#59c9b0"), p("M10 56 H110 L102 112 H18Z", "#c98a4b"), flat("M108 58 L100 110 H82 L88 58Z", "#a5703f"), p("M14 76 H106 M16 94 H104", "none", 'stroke-width="2.6"'), r(6, 50, 108, 12, "#dba466", 3), g("rotate(-4 60 88)", r(28, 78, 64, 22, "#fff", 2) + text(60, 94, 14, "12 UNIDADES", INK, "", 56))].join("")),
+    caixa_kunais: () => brisa([kunai3(34, 34, -14, 0.95), kunai3(60, 26, 2, 0.95, "#ffd34d"), kunai3(86, 34, 16, 0.95, "#59c9b0"), p("M10 56 H110 L102 112 H18Z", "#c98a4b"), flat("M108 58 L100 110 H82 L88 58Z", "#a5703f"), p("M14 76 H106 M16 94 H104", "none", 'stroke-width="2.6"'), r(6, 50, 108, 12, "#dba466", 3), g("rotate(-4 60 88)", r(28, 78, 64, 22, "#fff", 2) + text(60, 94, 14, "12 UNIDADES", INK, "", 56))].join("")),
     // Equipados
     colecionador: () => idPhoto("#7a2f3a", "#c4616e", [
       p("M4 30 H34 M86 30 H116 M4 74 H26 M94 74 H116", "none", 'stroke-width="7"'),
       r(8, 10, 14, 18, "#ffd34d", 3),
-      p("M98 28 V8 L104 2 L110 8 V28Z", aco),
+      p("M98 28 V8 L104 2 L110 8 V28Z", aco3),
       e(13, 62, 9, 10, "#59c9b0"),
       r(100, 56, 14, 16, "#6fb7e8", 2),
       p("M12 124 Q14 96 42 90 H78 Q106 96 108 124Z", "#aeb7c9"),
       flat("M106 122 Q104 98 78 92 L74 124Z", "#828ca3"),
       p("M28 104 H44 M76 104 H92", "none", 'stroke-width="3"'),
-      [[42, "#ffd34d"], [54, "#e6ecf7"], [66, "#e0883c"], [78, "#ffd34d"]].map(([x, c]) => p(`M${x - 5} 100 H${x + 5} L${x} 110Z`, rubro, 'stroke-width="2"') + e(x, 115, 5, 5, c, 'stroke-width="2.2"')).join(""),
+      [[42, "#ffd34d"], [54, "#e6ecf7"], [66, "#e0883c"], [78, "#ffd34d"]].map(([x, c]) => p(`M${x - 5} 100 H${x + 5} L${x} 110Z`, rubro3, 'stroke-width="2"') + e(x, 115, 5, 5, c, 'stroke-width="2.2"')).join(""),
       p("M32 60 Q28 16 60 14 Q92 16 88 60 L86 82 Q60 96 34 82Z", "#c8d0dd"),
       flat("M86 60 Q90 24 70 17 Q80 44 76 86 L84 81Z", "#949eb5"),
       p("M37 48 H83 V74 Q60 84 37 74Z", "#eab690"),
       eyes(p("M42 58 Q48 51 55 58 M65 58 Q72 51 78 58", "none", 'stroke-width="4"')),
       p("M44 70 Q52 62 60 68 Q68 62 76 70 Q68 76 60 72 Q52 76 44 70Z", "#8a5a34"),
       p("M34 46 H86", "none", 'stroke-width="6"'),
-      p("M60 14 Q54 -4 78 2 Q92 6 90 22 Q78 10 62 16Z", rubro)
+      p("M60 14 Q54 -4 78 2 Q92 6 90 22 Q78 10 62 16Z", rubro3)
     ].join("")),
-    panela: () => feira([g("translate(0 22)", panela()), linha("M96 58 L118 50", "#c98a4b", 6), linha("M24 58 L2 50", "#c98a4b", 6), p("M44 80 Q50 88 44 96 M60 82 Q66 91 60 100 M76 80 Q82 88 76 96", "none", 'stroke="#fff3d8" stroke-width="5"'), g("rotate(18 90 24)", p("M84 6 L94 14 L88 20 L100 32", "none", 'stroke="#ffe46b" stroke-width="6"')), p("M26 14 L32 24 M12 26 L22 32", "none", 'stroke="#ffe46b" stroke-width="5"')].join("")),
-    asa: () => ceu([p("M60 92 Q56 40 6 16 Q0 40 14 52 Q8 66 24 74 Q26 90 60 98Z", "#d9ac74"), flat("M58 92 Q52 60 16 30 Q28 62 34 84 Q44 92 58 95Z", "#b98a52"), p("M60 92 Q64 40 114 16 Q120 40 106 52 Q112 66 96 74 Q94 90 60 98Z", "#d9ac74"), flat("M112 20 Q117 40 103 52 Q108 66 94 73 Q92 88 64 95 Q92 74 112 20Z", "#b98a52"), p("M18 52 L44 66 M26 74 L48 80 M102 52 L76 66 M94 74 L72 80", "none", 'stroke-width="2.8"'), g("rotate(-30 30 42)", r(16, 36, 30, 11, "#fff3b8", 1, 'stroke-width="2.4"')), g("rotate(28 92 44)", text(92, 48, 11, "FRÁGIL", rubro, "", 30)), p("M50 84 H70 V108 H50Z", "#8a5a34"), r(54, 90, 12, 8, "#ffd34d", 1, 'stroke-width="2.2"')].join("")),
+    panela: () => feira([g("translate(0 22)", panela()), linha3("M96 58 L118 50", "#c98a4b", 6), linha3("M24 58 L2 50", "#c98a4b", 6), p("M44 80 Q50 88 44 96 M60 82 Q66 91 60 100 M76 80 Q82 88 76 96", "none", 'stroke="#fff3d8" stroke-width="5"'), g("rotate(18 90 24)", p("M84 6 L94 14 L88 20 L100 32", "none", 'stroke="#ffe46b" stroke-width="6"')), p("M26 14 L32 24 M12 26 L22 32", "none", 'stroke="#ffe46b" stroke-width="5"')].join("")),
+    asa: () => ceu([p("M60 92 Q56 40 6 16 Q0 40 14 52 Q8 66 24 74 Q26 90 60 98Z", "#d9ac74"), flat("M58 92 Q52 60 16 30 Q28 62 34 84 Q44 92 58 95Z", "#b98a52"), p("M60 92 Q64 40 114 16 Q120 40 106 52 Q112 66 96 74 Q94 90 60 98Z", "#d9ac74"), flat("M112 20 Q117 40 103 52 Q108 66 94 73 Q92 88 64 95 Q92 74 112 20Z", "#b98a52"), p("M18 52 L44 66 M26 74 L48 80 M102 52 L76 66 M94 74 L72 80", "none", 'stroke-width="2.8"'), g("rotate(-30 30 42)", r(16, 36, 30, 11, "#fff3b8", 1, 'stroke-width="2.4"')), g("rotate(28 92 44)", text(92, 48, 11, "FRÁGIL", rubro3, "", 30)), p("M50 84 H70 V108 H50Z", "#8a5a34"), r(54, 90, 12, 8, "#ffd34d", 1, 'stroke-width="2.2"')].join("")),
     anao: () => idPhoto("#2f6b57", "#5fa98c", [
-      [0, 24, 48, 72, 96].map((x, i) => p(`M${x} 0 H${x + 24} V16 Q${x + 12} 28 ${x} 16Z`, i % 2 ? "#fff" : rubro)).join(""),
+      [0, 24, 48, 72, 96].map((x, i) => p(`M${x} 0 H${x + 24} V16 Q${x + 12} 28 ${x} 16Z`, i % 2 ? "#fff" : rubro3)).join(""),
       p("M12 124 Q14 104 36 98 H84 Q106 104 108 124Z", "#6b4fa0"),
       p("M36 62 Q34 38 60 38 Q86 38 84 62 Q84 82 60 84 Q36 82 36 62Z", "#e8ab84"),
       flat("M82 62 Q82 80 64 83 Q78 64 74 42 Q84 48 82 62Z", "#c98a62"),
@@ -9752,14 +10601,14 @@ ${caixas}<path d="M88 288q14-26 24-6t24-4 26 0 30-4" fill="none" stroke="#3d4aa8
       g("translate(24 14) scale(.6)", panela("#e0a03c", "#b67a22")),
       g("rotate(12 100 92)", r(84, 80, 34, 26, "#ffe46b", 2) + text(101, 98, 15, "R$ 5", INK, "", 26))
     ].join("")),
-    emprestada: () => idPhoto("#3f4f7a", "#7f93c9", [p("M4 124 Q2 86 36 82 H84 Q118 86 116 124Z", "#c8d0dd"), flat("M114 122 Q114 90 84 84 L78 124Z", "#949eb5"), p("M36 82 Q22 90 22 108 M84 82 Q98 90 98 108", "none", 'stroke-width="3"'), p("M26 62 Q20 10 60 8 Q100 10 94 62 L92 88 Q60 102 28 88Z", "#c8d0dd"), flat("M92 62 Q98 18 72 11 Q86 40 80 92 L90 87Z", "#949eb5"), p("M34 48 H86 V74 H34Z", "#1d2230"), eyes(e(50, 66, 6, 6.5, "#fff") + e(70, 66, 6, 6.5, "#fff") + dot(51, 65, 2.8) + dot(69, 65, 2.8)), p("M46 57 L54 59 M74 57 L66 59", "none", 'stroke="#eab690" stroke-width="3"'), p("M44 82 V92 M60 84 V95 M76 82 V92", "none", 'stroke-width="3"'), p("M60 8 V46", "none", 'stroke-width="3"'), linha("M92 40 Q104 44 102 60", "#fff", 2), g("rotate(10 100 78)", r(82, 62, 36, 32, "#ffe46b", 3) + text(100, 76, 10, "DEVOLVER", INK, "", 30) + text(100, 88, 11, "SEGUNDA", rubro, "", 30))].join("")),
-    achados: () => feira([g("rotate(-22 40 40)", p("M34 -4 L44 -4 L42 60 H36Z", aco) + r(24, 48, 30, 7, "#ffd34d", 2)), g("rotate(20 84 36)", p("M84 62 V10", "none", 'stroke-width="6"') + p("M58 28 Q62 0 84 0 Q106 0 110 28 Q100 20 92 28 Q84 20 76 28 Q68 20 58 28Z", "#6b4fa0")), e(60, 44, 11, 14, "#59c9b0"), p("M10 54 H110 L104 112 H16Z", "#cfa36c"), flat("M108 56 L102 110 H84 L90 56Z", "#a97e4c"), p("M10 54 L-2 40 M110 54 L122 40", "none", 'stroke-width="7"'), r(24, 68, 72, 32, "#fff", 3), text(60, 82, 13, "ACHADOS E", INK, "", 58), text(60, 95, 13, "PERDIDOS", rubro, "", 54)].join("")),
+    emprestada: () => idPhoto("#3f4f7a", "#7f93c9", [p("M4 124 Q2 86 36 82 H84 Q118 86 116 124Z", "#c8d0dd"), flat("M114 122 Q114 90 84 84 L78 124Z", "#949eb5"), p("M36 82 Q22 90 22 108 M84 82 Q98 90 98 108", "none", 'stroke-width="3"'), p("M26 62 Q20 10 60 8 Q100 10 94 62 L92 88 Q60 102 28 88Z", "#c8d0dd"), flat("M92 62 Q98 18 72 11 Q86 40 80 92 L90 87Z", "#949eb5"), p("M34 48 H86 V74 H34Z", "#1d2230"), eyes(e(50, 66, 6, 6.5, "#fff") + e(70, 66, 6, 6.5, "#fff") + dot(51, 65, 2.8) + dot(69, 65, 2.8)), p("M46 57 L54 59 M74 57 L66 59", "none", 'stroke="#eab690" stroke-width="3"'), p("M44 82 V92 M60 84 V95 M76 82 V92", "none", 'stroke-width="3"'), p("M60 8 V46", "none", 'stroke-width="3"'), linha3("M92 40 Q104 44 102 60", "#fff", 2), g("rotate(10 100 78)", r(82, 62, 36, 32, "#ffe46b", 3) + text(100, 76, 10, "DEVOLVER", INK, "", 30) + text(100, 88, 11, "SEGUNDA", rubro3, "", 30))].join("")),
+    achados: () => feira([g("rotate(-22 40 40)", p("M34 -4 L44 -4 L42 60 H36Z", aco3) + r(24, 48, 30, 7, "#ffd34d", 2)), g("rotate(20 84 36)", p("M84 62 V10", "none", 'stroke-width="6"') + p("M58 28 Q62 0 84 0 Q106 0 110 28 Q100 20 92 28 Q84 20 76 28 Q68 20 58 28Z", "#6b4fa0")), e(60, 44, 11, 14, "#59c9b0"), p("M10 54 H110 L104 112 H16Z", "#cfa36c"), flat("M108 56 L102 110 H84 L90 56Z", "#a97e4c"), p("M10 54 L-2 40 M110 54 L122 40", "none", 'stroke-width="7"'), r(24, 68, 72, 32, "#fff", 3), text(60, 82, 13, "ACHADOS E", INK, "", 58), text(60, 95, 13, "PERDIDOS", rubro3, "", 54)].join("")),
     // Nuvem
-    torrent: () => ceu([p("M20 26 V70 Q20 108 60 108 Q100 108 100 70 V26 H76 V70 Q76 84 60 84 Q44 84 44 70 V26Z", rubro), flat("M98 48 V70 Q98 106 62 106 Q84 92 78 70 V48Z", "#b0283a"), r(20, 12, 24, 22, aco, 2), r(76, 12, 24, 22, aco, 2), pagina(60, 24, -10, 0.85), pagina(56, 60, 12, 0.7), p("M8 20 L0 12 M8 32 H-2 M112 20 L120 12 M112 32 H122", "none", 'stroke="#ffe46b" stroke-width="4.5"'), text(60, 101, 11, "CONFIÁVEL", "#fff", "", 40)].join("")),
-    sincronizar: () => ceu([linha("M26 62 A34 34 0 0 1 84 36", "#59f0a0", 9), linha("M94 58 A34 34 0 0 1 36 84", "#59f0a0", 9), p("M78 20 L98 44 L70 48Z", "#59f0a0"), p("M42 100 L22 76 L50 72Z", "#59f0a0"), pagina(60, 60, 0, 0.95), r(12, 98, 96, 18, "#fff", 8), flat("M15 101 H97 V113 H15Z", "#59c97a"), text(60, 112, 13, "99%", INK)].join("")),
+    torrent: () => ceu([p("M20 26 V70 Q20 108 60 108 Q100 108 100 70 V26 H76 V70 Q76 84 60 84 Q44 84 44 70 V26Z", rubro3), flat("M98 48 V70 Q98 106 62 106 Q84 92 78 70 V48Z", "#b0283a"), r(20, 12, 24, 22, aco3, 2), r(76, 12, 24, 22, aco3, 2), pagina(60, 24, -10, 0.85), pagina(56, 60, 12, 0.7), p("M8 20 L0 12 M8 32 H-2 M112 20 L120 12 M112 32 H122", "none", 'stroke="#ffe46b" stroke-width="4.5"'), text(60, 101, 11, "CONFIÁVEL", "#fff", "", 40)].join("")),
+    sincronizar: () => ceu([linha3("M26 62 A34 34 0 0 1 84 36", "#59f0a0", 9), linha3("M94 58 A34 34 0 0 1 36 84", "#59f0a0", 9), p("M78 20 L98 44 L70 48Z", "#59f0a0"), p("M42 100 L22 76 L50 72Z", "#59f0a0"), pagina(60, 60, 0, 0.95), r(12, 98, 96, 18, "#fff", 8), flat("M15 101 H97 V113 H15Z", "#59c97a"), text(60, 112, 13, "99%", INK)].join("")),
     sonambula: () => idPhoto("#2a2f5a", "#5560a8", [e(98, 18, 13, 13, "#fff3c8"), text(20, 34, 26, "Z", "#8fe3ff"), text(34, 18, 17, "Z", "#8fe3ff"), p("M14 124 Q18 98 44 92 H76 Q102 98 106 124Z", "#8a7fd0"), dot(36, 112, 3.5, "#ffd34d"), dot(84, 112, 3.5, "#ffd34d"), p("M32 44 Q16 72 26 98 Q42 94 40 60Z M88 44 Q104 72 94 98 Q78 94 80 60Z", "#c9762e"), human({ skin: "#8f5a3c", dark: "#6e412a", look: false, mouth: "M54 80 Q60 76 66 80 Q66 88 60 88 Q54 88 54 80Z" }), p("M32 46 Q30 14 60 14 Q90 14 88 46 Q60 32 32 46Z", "#c9762e"), g("rotate(-5 60 56)", p("M32 48 H88 V64 Q74 72 60 62 Q46 72 32 64Z", "#ff8ab8") + p("M40 57 Q46 62 52 57 M68 57 Q74 62 80 57", "none", 'stroke-width="3.2"')), g("translate(60 112)", p("M-34 12 L-28 -8 H28 L34 12Z", "#3e4452") + p("M-22 -2 H22 M-24 5 H24", "none", 'stroke="#59f0d0" stroke-width="3" stroke-dasharray="5 3"')), p("M12 110 L28 104 M108 110 L92 104", "none", 'stroke-width="12"'), p("M12 110 L28 104 M108 110 L92 104", "none", 'stroke="#8f5a3c" stroke-width="6"')].join("")),
     nuvenzinha: () => idPhoto("#34406b", "#6c7fb8", [p("M46 88 L34 106 H46 L38 122 L62 102 H50 L58 88Z M82 88 L74 102 H84 L78 116 L98 98 H88 L94 88Z", "#ffe46b"), nuvem("#c9d3ea", "#93a2c8"), eyes(e(46, 62, 8, 9, "#fff") + e(74, 62, 8, 9, "#fff") + dot(48, 64, 4) + dot(72, 64, 4)), p("M36 50 L54 56 M84 50 L66 56", "none", 'stroke-width="5"'), p("M48 80 Q60 72 72 80", "none", 'stroke-width="4"'), e(34, 74, 5, 3.5, "#f0a0b8", 'stroke="none"'), e(86, 74, 5, 3.5, "#f0a0b8", 'stroke="none"'), pagina(16, 28, -16, 0.62), pagina(104, 26, 16, 0.62)].join("")),
-    zip: () => prop("#2c2440", "#3d3357", [e(56, 70, 42, 42, "#4a4f6b"), flat("M96 70 Q96 110 58 110 Q90 88 76 34 Q96 46 96 70Z", "#343850"), r(44, 16, 24, 18, "#7d86a3", 3), linha("M60 16 Q64 2 82 8 Q92 12 98 4", "#c98a4b", 3.5), p("M100 -4 L104 6 L114 4 L107 12 L114 20 L103 17 L98 26 L96 15 L86 12 L96 8Z", "#ffd34d"), p("M56 34 V108", "none", 'stroke-width="17"'), p("M56 34 V108", "none", 'stroke="#ffe46b" stroke-width="11" stroke-dasharray="4 3.4"'), r(47, 58, 18, 20, aco, 4), r(52, 74, 8, 18, aco, 3), p("M30 52 Q34 42 42 38", "none", 'stroke="#fff" stroke-width="5"'), g("rotate(-10 92 98)", r(74, 88, 40, 20, "#fff", 2) + text(94, 103, 14, ".ZIP", rubro, "", 28))].join("")),
+    zip: () => prop("#2c2440", "#3d3357", [e(56, 70, 42, 42, "#4a4f6b"), flat("M96 70 Q96 110 58 110 Q90 88 76 34 Q96 46 96 70Z", "#343850"), r(44, 16, 24, 18, "#7d86a3", 3), linha3("M60 16 Q64 2 82 8 Q92 12 98 4", "#c98a4b", 3.5), p("M100 -4 L104 6 L114 4 L107 12 L114 20 L103 17 L98 26 L96 15 L86 12 L96 8Z", "#ffd34d"), p("M56 34 V108", "none", 'stroke-width="17"'), p("M56 34 V108", "none", 'stroke="#ffe46b" stroke-width="11" stroke-dasharray="4 3.4"'), r(47, 58, 18, 20, aco3, 4), r(52, 74, 8, 18, aco3, 3), p("M30 52 Q34 42 42 38", "none", 'stroke="#fff" stroke-width="5"'), g("rotate(-10 92 98)", r(74, 88, 40, 20, "#fff", 2) + text(94, 103, 14, ".ZIP", rubro3, "", 28))].join("")),
     dragao_dados: () => idPhoto("#123a3f", "#1f7a78", [[14, 32, 88, 106].map((x, i) => text(x, 20 + i % 2 * 12, 12, i % 2 ? "01" : "10", "#59f0d0")).join(""), p("M12 124 Q14 96 40 88 H80 Q106 96 108 124Z", "#2f9a8a"), p("M44 94 Q60 104 76 94 L80 124 H40Z", "#d9fff0"), p("M46 106 H74 M44 116 H76", "none", 'stroke-width="2.6"'), p("M34 40 L16 6 L48 26Z M86 40 L104 6 L72 26Z", "#ffd34d"), p("M30 54 Q28 22 60 22 Q92 22 90 54 L98 72 Q100 96 60 96 Q20 96 22 72Z", "#3fb8a4"), flat("M88 54 L96 72 Q97 93 64 94 Q88 78 76 26 Q90 34 88 54Z", "#24857a"), eyes(p("M36 46 L56 54 L54 64 Q42 66 36 58Z M84 46 L64 54 L66 64 Q78 66 84 58Z", "#ffe46b") + p("M47 52 V63 M73 52 V63", "none", 'stroke-width="4"')), dot(50, 76, 3), dot(70, 76, 3), p("M32 84 Q60 92 88 84", "none", 'stroke-width="3.4"'), p("M40 86 L44 95 L48 87Z M80 86 L76 95 L72 87Z", "#fff", 'stroke-width="2.4"'), [[60, 34], [52, 28], [68, 28]].map(([x, y]) => r(x - 3, y - 3, 6, 6, "#59f0d0", 1, 'stroke-width="2"')).join("")].join(""))
   };
 
@@ -9771,7 +10620,7 @@ ${caixas}<path d="M88 288q14-26 24-6t24-4 26 0 30-4" fill="none" stroke="#3d4aa8
   var cable = (d, c, w = 5) => p(d, "none", `stroke-width="${w + 6}"`) + p(d, "none", `stroke="${c}" stroke-width="${w}"`);
   var win = (x, y, w, h, bar, body3 = "", fill = "#f3f0fa") => r(x, y, w, h, fill, 3) + p(`M${x} ${y + 13} H${x + w}`) + flat(`M${x + 2} ${y + 2} h${w - 4} v9.500 h${4 - w}z`, bar) + p(`M${x + w - 10} ${y + 4} l5 5 m0-5 l-5 5`, "none", 'stroke="#fff" stroke-width="2"') + body3;
   var antenna = (x, y, c) => p(`M${x} ${y} V${y - 14}`) + dot(x, y - 16, 4.5, INK) + dot(x, y - 16, 3, c);
-  var hacker4 = {
+  var hacker5 = {
     heroi_hacker: () => idPhoto("#2b2350", "#5b46a8", [
       p("M10 124 Q14 96 42 90 H78 Q106 96 110 124Z", "#6fb7e8"),
       p("M44 90 L60 106 L76 90 L84 96 L64 118 H56 L36 96Z", "#a9dbf7"),
@@ -9808,7 +10657,7 @@ ${caixas}<path d="M88 288q14-26 24-6t24-4 26 0 30-4" fill="none" stroke="#3d4aa8
     popup: () => blue([win(6, 8, 66, 50, "#e23b4e", text(39, 45, 24, "OI!", "#e23b4e"), "#fff"), win(42, 28, 70, 50, "#2f9a5a", text(77, 64, 20, "GRÁTIS", "#2f9a5a", "", 54), "#e9ffd8"), win(16, 58, 82, 56, "#2f6fe0", text(57, 88, 13, "VOCÊ GANHOU", INK, "", 68) + r(34, 94, 46, 15, "#ff4f8b", 7) + text(57, 105.5, 11, "RESGATAR", "#fff", "", 34), "#ffe46b")].join("")),
     responder: () => blue([[[-34, 32], [-12, 14], [12, 14], [34, 32]].map(([x, y]) => p(`M60 66 L${60 + x} ${y + 8}`, "none", 'stroke="#ffd34d" stroke-width="5" stroke-dasharray="6 7"') + g(`translate(${60 + x * 1.25 - 13} ${y - 10})`, r(0, 0, 26, 18, "#fff", 2) + p("M0 1 L13 11 L26 1", "none", 'stroke-width="2.400"'))).join(""), r(16, 58, 88, 56, "#fdf6e3", 4), p("M16 60 L60 92 L104 60 M16 112 L46 84 M104 112 L74 84"), dot(60, 88, 15, INK), dot(60, 88, 12, "#e23b4e"), text(60, 93.5, 15, "999", "#fff", "", 19)].join("")),
     newsletter: () => green([p("M18 22 H88 V104 Q88 114 98 114 H28 Q18 114 18 104Z", "#fffaf0"), p("M88 48 H106 V104 Q106 114 97 114 Q88 114 88 104Z", "#d6cdb8"), text(53, 40, 15, "NOTÍCIAS!", INK, "", 58), p("M26 46 H80", "none"), r(26, 52, 26, 24, "#8fdcff", 1), p("M28 74 L36 62 L42 69 L46 64 L51 74", "#2f9a5a", 'stroke-width="2"'), p("M58 55 H80 M58 63 H80 M58 71 H76 M26 84 H80 M26 92 H80", "none", 'stroke="#9a8f86" stroke-width="3"'), text(50, 107, 9, "cancelar (não clique)", "#9a8f86", "", 54), p("M98 4 Q86 6 84 20 L78 28 H116 L110 20 Q110 6 98 4Z", "#ffd34d"), dot(97, 31, 4)].join("")),
-    marketing: () => idPhoto("#b8433a", "#ff8f6b", [p("M14 124 Q18 98 42 91 H78 Q102 98 106 124Z", "#7443b5"), p("M46 91 L60 108 L74 91", "#fff"), goblin2({ look: false, mouth: "M42 73 Q60 80 80 71 Q78 92 60 92 Q46 91 42 73Z" }), flat("M47 76 Q60 82 76 75 L74 82 Q60 87 49 82Z", "#fff"), p("M36 40 Q40 14 66 14 Q90 16 88 42 Q74 26 58 34 Q46 38 36 40Z", "#ffb52e"), r(31, 46, 26, 19, "#ffe98a", 4), r(63, 46, 26, 19, "#ffe98a", 4), p("M57 53 H63"), eyes(dot(47, 56, 4.5) + dot(73, 56, 4.5)), p("M96 78 L78 88 L82 102 L102 100Z M96 78 L118 64 L120 116 L102 100Z", "#ffd34d"), p("M96 78 L102 100", "none"), p("M10 88 L20 108 M22 82 L14 108", "none", 'stroke="#fff"')].join("")),
+    marketing: () => idPhoto("#b8433a", "#ff8f6b", [p("M14 124 Q18 98 42 91 H78 Q102 98 106 124Z", "#7443b5"), p("M46 91 L60 108 L74 91", "#fff"), goblin({ look: false, mouth: "M42 73 Q60 80 80 71 Q78 92 60 92 Q46 91 42 73Z" }), flat("M47 76 Q60 82 76 75 L74 82 Q60 87 49 82Z", "#fff"), p("M36 40 Q40 14 66 14 Q90 16 88 42 Q74 26 58 34 Q46 38 36 40Z", "#ffb52e"), r(31, 46, 26, 19, "#ffe98a", 4), r(63, 46, 26, 19, "#ffe98a", 4), p("M57 53 H63"), eyes(dot(47, 56, 4.5) + dot(73, 56, 4.5)), p("M96 78 L78 88 L82 102 L102 100Z M96 78 L118 64 L120 116 L102 100Z", "#ffd34d"), p("M96 78 L102 100", "none"), p("M10 88 L20 108 M22 82 L14 108", "none", 'stroke="#fff"')].join("")),
     // Bots
     chatbot: () => idPhoto("#4b3a8a", "#8f7ad8", [p("M30 124 Q32 102 50 98 H70 Q88 102 90 124Z", "#8d95a8"), dot(60, 112, 5, "#ff4f8b"), antenna(60, 24, "#ff4f8b"), p("M20 24 H100 Q110 24 110 34 V78 Q110 88 100 88 H58 L38 106 L40 88 H20 Q10 88 10 78 V34 Q10 24 20 24Z", "#fff"), flat("M100 27 Q107 27 107 34 V78 Q107 85 100 85 H80 Q96 60 88 27Z", "#d5cfe8"), eyes(dot(42, 52, 5) + dot(76, 52, 5) + flat("M34 44 H50 V50 H34Z M68 44 H84 V50 H68Z", "#fff") + p("M34 49 H50 M68 45 L84 41", "none", 'stroke-width="4.500"')), p("M44 70 Q62 72 76 62", "none", 'stroke-width="4.500"')].join("")),
     entregador: () => idPhoto("#2f5a8a", "#6fb0e0", [p("M28 38 L6 40 M92 26 L112 12", "none", 'stroke-width="8"'), g("rotate(-14 8 36)", e(8, 34, 22, 6, "#c8f0ff")), g("rotate(24 110 10)", e(110, 10, 20, 6, "#c8f0ff")), g("rotate(-10 60 44)", p("M24 46 Q26 20 60 20 Q94 20 96 46 Q94 70 60 70 Q26 70 24 46Z", "#e23b4e") + flat("M94 46 Q92 68 62 69 Q84 54 78 24 Q94 30 94 46Z", "#ac2236") + eyes(e(46, 44, 11, 12, "#fff") + e(74, 44, 11, 12, "#fff") + dot(43, 40, 4) + dot(79, 49, 4)) + p("M50 62 Q60 56 70 62")), p("M44 68 L48 82 M78 60 L80 76", "none", 'stroke-width="5"'), g("rotate(14 66 96)", r(40, 78, 52, 38, "#c98a4b", 3) + p("M40 90 H92 M66 78 V90") + text(66, 108, 13, "FRÁGIL", "#e23b4e", "", 38)), p("M20 74 L10 84 L20 86 L12 98", "none", 'stroke="#ffd34d" stroke-width="4"')].join("")),
@@ -9845,10 +10694,10 @@ ${caixas}<path d="M88 288q14-26 24-6t24-4 26 0 30-4" fill="none" stroke="#3d4aa8
   // src/ui/art/characters/cobra.js
   var L2 = "none";
   var fio2 = (d, c, w = 5) => p(d, L2, `stroke-width="${w + 6}"`) + p(d, L2, `stroke="${c}" stroke-width="${w}"`);
-  var risco2 = (d, w = 3) => p(d, L2, `stroke-width="${w}"`);
+  var risco4 = (d, w = 3) => p(d, L2, `stroke-width="${w}"`);
   var luz2 = (d, c = "#fff3c8", w = 4) => p(d, L2, `stroke="${c}" stroke-width="${w}"`);
   var BA = { c: "#a8673c", s: "#7e4828", aro: "#8f98a8" };
-  var barrilDe = () => p("M26 18 H94 Q110 62 94 110 H26 Q10 62 26 18Z", BA.c) + flat("M92 20 Q107 62 92 108 H70 Q86 62 72 20Z", BA.s) + risco2("M44 20 Q36 62 44 108 M60 20 V108 M76 20 Q84 62 76 108", 2.6) + p("M21 32 H99 L101 42 H19Z M19 86 H101 L98 96 H22Z", BA.aro);
+  var barrilDe = () => p("M26 18 H94 Q110 62 94 110 H26 Q10 62 26 18Z", BA.c) + flat("M92 20 Q107 62 92 108 H70 Q86 62 72 20Z", BA.s) + risco4("M44 20 Q36 62 44 108 M60 20 V108 M76 20 Q84 62 76 108", 2.6) + p("M21 32 H99 L101 42 H19Z M19 86 H101 L98 96 H22Z", BA.aro);
   var fresta = (y = 58) => p(`M34 ${y - 9} H86 V${y + 9} H34Z`, "#241a2e") + eyes(dot(47, y, 7, "#ffe46b") + dot(73, y, 7, "#ffe46b") + dot(49, y, 3) + dot(75, y, 3));
   var exclama = (x, y, s = 1) => g(`translate(${x} ${y}) scale(${s})`, p("M-6 -26 H6 L4 -4 H-4Z", "#ff4f5f") + e(0, 5, 5, 5, "#ff4f5f"));
   var guarda = ({ pele: pele2 = "#e8b48a", dark = "#c58c62", roupa = "#4a6a9a", roupaS = "#365080", elmo = "#a9b2c2", olhos: olhos5, boca = "M50 82 Q60 78 70 82", extra = "", baixo = "" }) => [
@@ -9859,32 +10708,32 @@ ${caixas}<path d="M88 288q14-26 24-6t24-4 26 0 30-4" fill="none" stroke="#3d4aa8
     flat("M84 50 Q84 88 62 92 Q78 74 74 48Z", dark),
     olhos5,
     p("M60 62 L56 72 L62 73", L2, 'stroke-width="2.8"'),
-    risco2(boca, 3.2),
+    risco4(boca, 3.2),
     p("M30 46 Q28 14 60 12 Q92 14 90 46Z", elmo),
     flat("M88 44 Q88 20 68 15 Q80 28 76 44Z", "#7f8899"),
     p("M18 50 Q60 34 102 50 L98 56 Q60 42 22 56Z", "#c8d0dd"),
     extra
   ].join("");
   var olhar = (dx = 0, dy = 0) => eyes(e(48, 60, 7, 7.5, "#fff") + e(72, 60, 7, 7.5, "#fff") + dot(48 + dx, 60 + dy, 3) + dot(72 + dx, 60 + dy, 3));
-  var folha = (x, y, rot, s = 1, c = "#4f9a4a") => g(`translate(${x} ${y}) rotate(${rot}) scale(${s})`, p("M0 0 Q-14 -14 0 -30 Q14 -14 0 0Z", c, 'stroke-width="2.8"') + risco2("M0 -2 V-20", 2));
+  var folha = (x, y, rot, s = 1, c = "#4f9a4a") => g(`translate(${x} ${y}) rotate(${rot}) scale(${s})`, p("M0 0 Q-14 -14 0 -30 Q14 -14 0 0Z", c, 'stroke-width="2.8"') + risco4("M0 -2 V-20", 2));
   var minibarril = (x, y, s, olho = false) => g(`translate(${x} ${y}) scale(${s}) translate(-60 -62)`, barrilDe() + (olho ? fresta() : ""));
   var cabecaCobra = (c = "#5a9a7a", s = "#3f7a5e") => p("M34 62 Q14 34 34 18 Q60 2 86 18 Q106 34 86 62 Q80 84 60 86 Q40 84 34 62Z", c) + flat("M86 20 Q102 34 84 61 Q78 80 64 84 Q86 50 74 13Z", s) + flat("M44 64 Q60 54 76 64 Q74 82 60 83 Q46 82 44 64Z", "#e8e0a8");
   var cobraArte = {
     heroi_cobra: () => mugshot("#4a5a7a", "#5a6c8e", [
       p("M22 74 H98 Q108 100 100 126 H20 Q12 100 22 74Z", BA.c),
       flat("M96 76 Q105 100 98 126 H74 Q88 100 76 76Z", BA.s),
-      risco2("M42 76 Q36 100 40 124 M60 76 V124 M78 76 Q84 100 80 124", 2.6),
+      risco4("M42 76 Q36 100 40 124 M60 76 V124 M78 76 Q84 100 80 124", 2.6),
       p("M15 96 H105 L106 107 H14Z", BA.aro),
       p("M20 72 H100 V82 H20Z", "#8a4f2f"),
       p("M60 84 Q14 78 8 44 Q10 20 34 24 H86 Q110 20 112 44 Q106 78 60 84Z", "#3f7a5e"),
       flat("M18 44 Q22 32 32 34 L38 68 Q22 62 18 44Z M102 44 Q98 32 88 34 L82 68 Q98 62 102 44Z", "#e8c84a"),
-      g("translate(0 -4)", cabecaCobra() + eyes(e(46, 44, 9, 7, "#ffe46b") + e(74, 44, 9, 7, "#ffe46b") + e(48, 44, 2, 6, INK) + e(76, 44, 2, 6, INK)) + risco2("M34 34 L56 41 M86 34 L64 41", 5) + dot(55, 66, 1.8) + dot(65, 66, 1.8) + risco2("M46 74 Q60 78 74 72", 3) + p("M60 76 V92 M60 92 L54 100 M60 92 L66 100", L2, 'stroke="#e23b4e" stroke-width="4"')),
+      g("translate(0 -4)", cabecaCobra() + eyes(e(46, 44, 9, 7, "#ffe46b") + e(74, 44, 9, 7, "#ffe46b") + e(48, 44, 2, 6, INK) + e(76, 44, 2, 6, INK)) + risco4("M34 34 L56 41 M86 34 L64 41", 5) + dot(55, 66, 1.8) + dot(65, 66, 1.8) + risco4("M46 74 Q60 78 74 72", 3) + p("M60 76 V92 M60 92 L54 100 M60 92 L66 100", L2, 'stroke="#e23b4e" stroke-width="4"')),
       // tampa do barril virou chapéu
       p("M24 12 Q60 -2 96 12 L94 22 Q60 8 26 22Z", "#a8673c"),
       p("M50 6 Q60 0 70 6 L69 -4 H51Z", "#8f98a8"),
       folha(30, 14, -40, 0.8),
       folha(92, 14, 44, 0.9, "#69b85a"),
-      g("translate(100 90) rotate(-20)", r(-6, -16, 12, 26, "#e8d8b0", 3) + risco2("M-3 -10 H3 M-3 -4 H3 M-3 2 H3", 2))
+      g("translate(100 90) rotate(-20)", r(-6, -16, 12, 26, "#e8d8b0", 3) + risco4("M-3 -10 H3 M-3 -4 H3 M-3 2 H3", 2))
     ].join("")),
     heroi_cobra_oculta: () => mugshot("#4a5a7a", "#5a6c8e", g("translate(60 66) scale(1.08) translate(-60 -62)", barrilDe() + fresta()) + folha(34, 14, -40, 0.8) + folha(88, 13, 44, 0.9, "#69b85a")),
     barril: () => prop("#5a6a4a", "#6c7e5a", g("translate(0 2)", barrilDe() + fresta())),
@@ -9893,18 +10742,18 @@ ${caixas}<path d="M88 288q14-26 24-6t24-4 26 0 30-4" fill="none" stroke="#3d4aa8
     reforco: () => mugshot("#c8903a", "#d8a450", guarda({ pele: "#c98f64", dark: "#a56e46", roupa: "#8a4a5a", roupaS: "#6a3444", olhos: eyes(p("M40 62 Q47 54 55 62 M65 62 Q73 54 80 62", L2, 'stroke-width="4"')), boca: "M48 80 Q60 90 72 80", extra: p("M98 58 Q92 70 98 74 Q106 70 98 58Z M18 62 Q12 74 18 78 Q26 74 18 62Z", "#8fe3ff", 'stroke-width="2.6"') + luz2("M104 98 H118 M106 108 H120 M2 98 H14") })),
     arbusto: () => mugshot("#6a8ab0", "#7c9cc2", [p("M34 100 L30 122 H44 L48 102 M86 100 L90 122 H76 L72 102", "#5a4632"), p("M14 100 Q0 88 10 72 Q2 52 22 46 Q24 22 48 24 Q62 8 80 24 Q104 24 100 48 Q120 58 110 76 Q118 96 100 102 Q60 112 14 100Z", "#4f9a4a"), flat("M98 49 Q116 60 107 76 Q114 94 98 100 Q84 104 70 104 Q100 76 82 28 Q100 28 98 49Z", "#38783a"), luz2("M28 62 Q34 50 46 50 M52 36 Q60 30 68 34", "#8fd06a", 5), p("M32 60 Q60 50 88 60 V78 Q60 86 32 78Z", "#241a2e"), eyes(dot(48, 68, 7, "#ffe46b") + dot(72, 68, 7, "#ffe46b") + dot(51, 68, 3) + dot(75, 68, 3)), e(26, 82, 5, 5, "#ff5f7a"), e(92, 40, 5, 5, "#ff5f7a"), e(84, 92, 5, 5, "#ff5f7a")].join("")),
     guarda_distraido: () => mugshot("#5a7a9a", "#6c8eae", guarda({ olhos: olhar(3, -3), boca: "M56 82 Q60 78 64 82 Q60 87 56 82Z", extra: p("M40 72 Q50 66 60 74 Q70 66 80 72 Q72 82 60 77 Q48 82 40 72Z", "#8a5a34") + luz2("M92 20 L100 12 M98 30 H108", "#fff", 4) + text(104, 36, 26, "?", "#ffe46b", `style="paint-order:stroke;stroke:${INK};stroke-width:5px"`) + g("translate(20 104)", p("M-14 -6 H14 L10 12 H-10Z", "#fff3dc") + p("M-6 -14 Q-2 -20 -6 -26 M4 -14 Q8 -20 4 -26", L2, 'stroke="#fff" stroke-width="3.4"')) })),
-    guarda_noite: () => mugshot("#2c2a5a", "#3a3870", [p("M120 40 L60 96 L120 130Z", "#ffe46b", 'stroke="none" opacity=".55"'), guarda({ pele: "#b88a6a", dark: "#946a4c", roupa: "#3a3a5a", roupaS: "#28284a", elmo: "#5a5a7e", olhos: eyes(e(48, 61, 7, 5, "#fff") + e(72, 61, 7, 5, "#fff") + dot(49, 62, 2.8) + dot(73, 62, 2.8)) + risco2("M38 52 L56 57 M82 52 L64 57", 4.6), boca: "M50 84 Q60 78 70 84", extra: p("M41 68 H55 M65 68 H79", L2, 'stroke="#946a4c" stroke-width="3"') + g("translate(98 98)", risco2("M0 -22 V-34 M-8 -34 H8", 4) + p("M-12 -22 H12 L16 14 H-16Z", "#8f98a8") + p("M-8 -16 H8 L10 8 H-10Z", "#ffe46b") + p("M0 -12 Q6 -4 0 4 Q-6 -4 0 -12Z", "#ff8a2f", 'stroke-width="2"')) })].join("")),
+    guarda_noite: () => mugshot("#2c2a5a", "#3a3870", [p("M120 40 L60 96 L120 130Z", "#ffe46b", 'stroke="none" opacity=".55"'), guarda({ pele: "#b88a6a", dark: "#946a4c", roupa: "#3a3a5a", roupaS: "#28284a", elmo: "#5a5a7e", olhos: eyes(e(48, 61, 7, 5, "#fff") + e(72, 61, 7, 5, "#fff") + dot(49, 62, 2.8) + dot(73, 62, 2.8)) + risco4("M38 52 L56 57 M82 52 L64 57", 4.6), boca: "M50 84 Q60 78 70 84", extra: p("M41 68 H55 M65 68 H79", L2, 'stroke="#946a4c" stroke-width="3"') + g("translate(98 98)", risco4("M0 -22 V-34 M-8 -34 H8", 4) + p("M-12 -22 H12 L16 14 H-16Z", "#8f98a8") + p("M-8 -16 H8 L10 8 H-10Z", "#ffe46b") + p("M0 -12 Q6 -4 0 4 Q-6 -4 0 -12Z", "#ff8a2f", 'stroke-width="2"')) })].join("")),
     dardo: () => prop("#5a4a8a", "#6c5a9e", [g("translate(52 72) rotate(-32)", p("M46 0 H74", L2, 'stroke-width="7"') + luz2("M46 0 H73", "#e6ecf7", 2.6) + p("M-24 -12 H44 L50 0 L44 12 H-24Z", "#c8f0ff") + flat("M-4 -9 H42 L46 0 L42 9 H-4Z", "#7ad05a") + dot(10, -2, 2.4, "#d8ffc0") + dot(28, 3, 2, "#d8ffc0") + p("M-24 0 L-42 -18 L-52 -14 L-42 0 L-52 14 L-42 18Z", "#ff5f7a")), text(88, 34, 26, "Z", "#fff", `style="paint-order:stroke;stroke:${INK};stroke-width:5px"`), text(104, 18, 18, "Z", "#fff", `style="paint-order:stroke;stroke:${INK};stroke-width:4px"`), text(28, 30, 20, "Z", "#c8b8ff", `style="paint-order:stroke;stroke:${INK};stroke-width:4px"`)].join("")),
-    concha: () => prop("#2f8a9a", "#409eae", [g("rotate(-14 60 60)", p("M60 108 Q14 96 10 56 Q8 30 28 22 Q34 10 50 14 Q60 4 72 14 Q88 10 94 24 Q112 34 108 58 Q104 96 60 108Z", "#ffb8a0") + flat("M106 58 Q102 93 64 105 Q90 74 80 16 Q90 14 92 26 Q109 35 106 58Z", "#e08a70") + risco2("M60 104 L28 26 M60 104 L46 18 M60 104 V14 M60 104 L76 18 M60 104 L94 28", 3) + p("M44 100 Q60 92 76 100 L80 116 H40Z", "#ff8a70") + eyes(e(46, 52, 7, 8, "#fff") + e(74, 52, 7, 8, "#fff") + dot(47, 54, 3) + dot(75, 54, 3)) + e(60, 72, 10, 8, "#4b1c22") + flat("M53 75 Q60 70 67 75 Q60 81 53 75Z", "#ff8ab8")), luz2("M108 88 Q116 82 118 74 M100 104 Q116 100 122 88 M8 88 Q2 82 0 74", "#fff", 5)].join("")),
-    vibora: () => mugshot("#7a3a5a", "#90486c", [p("M36 124 Q30 98 46 84 H74 Q90 98 84 124Z", "#c8506a"), risco2("M42 104 Q60 112 78 104 M40 116 Q60 124 82 116", 2.8), g("translate(0 2)", cabecaCobra("#d8607a", "#a83f5c")), p("M28 34 Q60 16 92 34 L94 46 Q60 30 26 46Z", "#3a3a5a"), eyes(p("M38 48 L56 54 Q50 62 42 58Z M82 48 L64 54 Q70 62 78 58Z", "#ffe46b", 'stroke-width="2.8"') + dot(48, 55, 2.2) + dot(72, 55, 2.2)), p("M48 76 L52 88 L56 77Z M64 77 L68 88 L72 76Z", "#fff", 'stroke-width="2.2"'), p("M60 82 V98 M60 98 L54 106 M60 98 L66 106", L2, 'stroke="#8f2a4a" stroke-width="4"'), luz2("M4 40 L18 46 M2 58 H16 M4 76 L18 70 M116 40 L102 46 M118 58 H104 M116 76 L102 70")].join("")),
+    concha: () => prop("#2f8a9a", "#409eae", [g("rotate(-14 60 60)", p("M60 108 Q14 96 10 56 Q8 30 28 22 Q34 10 50 14 Q60 4 72 14 Q88 10 94 24 Q112 34 108 58 Q104 96 60 108Z", "#ffb8a0") + flat("M106 58 Q102 93 64 105 Q90 74 80 16 Q90 14 92 26 Q109 35 106 58Z", "#e08a70") + risco4("M60 104 L28 26 M60 104 L46 18 M60 104 V14 M60 104 L76 18 M60 104 L94 28", 3) + p("M44 100 Q60 92 76 100 L80 116 H40Z", "#ff8a70") + eyes(e(46, 52, 7, 8, "#fff") + e(74, 52, 7, 8, "#fff") + dot(47, 54, 3) + dot(75, 54, 3)) + e(60, 72, 10, 8, "#4b1c22") + flat("M53 75 Q60 70 67 75 Q60 81 53 75Z", "#ff8ab8")), luz2("M108 88 Q116 82 118 74 M100 104 Q116 100 122 88 M8 88 Q2 82 0 74", "#fff", 5)].join("")),
+    vibora: () => mugshot("#7a3a5a", "#90486c", [p("M36 124 Q30 98 46 84 H74 Q90 98 84 124Z", "#c8506a"), risco4("M42 104 Q60 112 78 104 M40 116 Q60 124 82 116", 2.8), g("translate(0 2)", cabecaCobra("#d8607a", "#a83f5c")), p("M28 34 Q60 16 92 34 L94 46 Q60 30 26 46Z", "#3a3a5a"), eyes(p("M38 48 L56 54 Q50 62 42 58Z M82 48 L64 54 Q70 62 78 58Z", "#ffe46b", 'stroke-width="2.8"') + dot(48, 55, 2.2) + dot(72, 55, 2.2)), p("M48 76 L52 88 L56 77Z M64 77 L68 88 L72 76Z", "#fff", 'stroke-width="2.2"'), p("M60 82 V98 M60 98 L54 106 M60 98 L66 106", L2, 'stroke="#8f2a4a" stroke-width="4"'), luz2("M4 40 L18 46 M2 58 H16 M4 76 L18 70 M116 40 L102 46 M118 58 H104 M116 76 L102 70")].join("")),
     mina: () => prop("#9a7a4a", "#ac8c5c", [p("M-4 92 Q30 80 60 84 Q96 80 124 92 V124 H-4Z", "#7a5a3a"), p("M18 88 Q18 58 60 56 Q102 58 102 88 Q60 102 18 88Z", "#5a6a5a"), flat("M100 87 Q100 64 74 59 Q92 74 84 92 Q94 91 100 87Z", "#425042"), ...[[30, 62, -40], [60, 52, 0], [90, 62, 40]].map(([x, y, a]) => g(`translate(${x} ${y}) rotate(${a})`, r(-5, -12, 10, 16, "#c8d0dd", 3))), e(60, 74, 10, 8, "#ff4f5f"), dot(57, 71, 2.6, "#ffd0d0"), g("translate(98 34) rotate(12)", r(-3, 0, 6, 48, "#a8673c", 1) + r(-20, -22, 40, 26, "#fff3dc", 3) + text(0, -4, 17, "OPS", "#e23b4e", "", 28)), luz2("M60 34 V22 M38 40 L30 30")].join("")),
     costas: () => prop("#3a3a5a", "#4a4a70", [p("M34 124 Q30 78 60 74 Q90 78 86 124Z", "#6a86b8"), e(60, 52, 22, 24, "#5a3424"), p("M38 46 Q36 20 60 20 Q84 20 82 46 Q60 36 38 46Z", "#a9b2c2"), g("translate(18 98) rotate(42)", p("M-7 0 V-46 L0 -60 L7 -46 V0Z", "#e6ecf7") + p("M-14 0 H14 V8 H-14Z", "#ffd34d") + r(-5, 8, 10, 18, "#5a9a7a", 2)), text(92, 40, 30, "?", "#ffe46b", `style="paint-order:stroke;stroke:${INK};stroke-width:5px"`), luz2("M44 80 L36 72 M50 90 H40", "#ff4f5f", 5)].join("")),
-    alarme: () => prop("#c23a4a", "#d6505e", [risco2("M60 14 V4", 6), p("M60 14 Q92 16 92 56 L102 86 H18 L28 56 Q28 16 60 14Z", "#ffd34d"), flat("M90 57 L99 84 H74 Q86 50 72 18 Q90 26 90 57Z", "#d8a02c"), r(14, 84, 92, 11, "#e0a63a", 4), e(60, 102, 11, 9, "#a8673c"), luz2("M42 50 Q42 32 54 28", "#fff6d0", 6), luz2("M10 34 Q0 50 8 66 M110 34 Q120 50 112 66 M24 22 Q14 30 14 34 M96 22 Q106 30 106 34", "#fff", 5), exclama(60, 62, 0.9)].join("")),
-    soldado47: () => mugshot("#7a8a5a", "#8c9c6a", guarda({ roupa: "#6a7a4a", roupaS: "#525f38", elmo: "#6f8052", olhos: olhar(0, 0) + risco2("M40 51 L55 54 M80 51 L65 54", 4), boca: "M50 83 H70", baixo: r(34, 100, 52, 20, "#fff3dc", 3) + text(60, 117, 19, "47", INK) })),
-    soldado48: () => mugshot("#9a8a6a", "#ac9c7a", guarda({ roupa: "#6a7a4a", roupaS: "#525f38", elmo: "#6f8052", olhos: olhar(0, 2) + risco2("M40 52 L54 48 M80 52 L66 48", 4), boca: "M50 84 Q60 78 70 84", baixo: r(34, 100, 52, 20, "#fff3dc", 3) + text(60, 117, 19, "48", INK), extra: e(76, 26, 6, 6, INK) + risco2("M82 22 L90 16 M84 30 L92 32", 2.6) + p("M94 62 Q88 74 94 78 Q102 74 94 62Z", "#8fe3ff", 'stroke-width="2.6"') })),
-    torre_vigia: () => prop("#4a6a8a", "#5a7c9e", [p("M34 124 L42 58 H78 L86 124Z", "#a8b0c0"), flat("M84 124 L76 60 H62 L68 124Z", "#7f889c"), risco2("M40 80 H56 M62 92 H80 M38 104 H54", 2.8), p("M26 34 H94 V60 H26Z", "#c8d0dd"), p("M26 34 V22 H40 V30 H53 V22 H67 V30 H80 V22 H94 V34Z", "#c8d0dd"), p("M36 42 H84 V54 H36Z", "#241a2e"), eyes(dot(48, 48, 5.5, "#ffe46b") + dot(72, 48, 5.5, "#ffe46b") + dot(48, 49, 2.4) + dot(72, 49, 2.4)), p("M58 22 V2 L82 8 L58 15", "#ff5f7a"), p("M52 124 V104 Q60 96 68 104 V124Z", "#5a4632"), p("M94 46 L124 34 V66Z", "#ffe46b", 'stroke="none" opacity=".6"')].join("")),
-    carroca_barris: () => mugshot("#6a5a7a", "#7c6c8e", [minibarril(36, 40, 0.5), minibarril(84, 40, 0.5), minibarril(60, 30, 0.56, true), p("M6 62 H114 L106 94 H14Z", BA.c), flat("M112 64 L104 92 H80 L90 64Z", BA.s), risco2("M12 78 H108", 2.8), ...[32, 88].map((x) => e(x, 100, 19, 19, "#8a4f2f") + e(x, 100, 11, 11, "#c98a4a") + dot(x, 100, 4) + risco2(`M${x} 82 V118 M${x - 18} 100 H${x + 18}`, 2.8))].join("")),
-    engenhoca: () => mugshot("#8a6a4a", "#9e7c5a", [p("M34 78 L22 98 L32 122 H12 M86 78 L98 98 L88 122 H108", L2, 'stroke-width="17"'), luz2("M34 78 L22 98 L32 121 H14 M86 78 L98 98 L88 121 H106", "#c98a4a", 9), e(22, 98, 6, 6, "#8f98a8"), e(98, 98, 6, 6, "#8f98a8"), p("M22 30 L34 16 H86 L98 30 V70 L84 84 H36 L22 70Z", "#a8673c"), flat("M96 31 V69 L83 82 H66 Q86 54 78 18 H85Z", "#7e4828"), risco2("M24 44 H96 M24 60 H96", 2.6), e(60, 44, 18, 16, "#c8d0dd"), e(60, 44, 11, 10, "#ff4f5f"), dot(56, 41, 3, "#ffd0d0"), p("M40 68 H80 V78 H40Z", "#241a2e"), flat("M42 69 L47 77 L52 69Z M54 69 L59 77 L64 69Z M66 69 L71 77 L76 69Z", "#fff3dc"), p("M98 40 H116 V52 H98Z M22 40 H4 V52 H22Z", "#8f98a8"), dot(116, 46, 4), dot(4, 46, 4), p("M44 16 V4 M76 16 V4", L2, 'stroke-width="7"'), e(44, 3, 5, 5, "#ffd34d"), e(76, 3, 5, 5, "#ffd34d")].join("")),
+    alarme: () => prop("#c23a4a", "#d6505e", [risco4("M60 14 V4", 6), p("M60 14 Q92 16 92 56 L102 86 H18 L28 56 Q28 16 60 14Z", "#ffd34d"), flat("M90 57 L99 84 H74 Q86 50 72 18 Q90 26 90 57Z", "#d8a02c"), r(14, 84, 92, 11, "#e0a63a", 4), e(60, 102, 11, 9, "#a8673c"), luz2("M42 50 Q42 32 54 28", "#fff6d0", 6), luz2("M10 34 Q0 50 8 66 M110 34 Q120 50 112 66 M24 22 Q14 30 14 34 M96 22 Q106 30 106 34", "#fff", 5), exclama(60, 62, 0.9)].join("")),
+    soldado47: () => mugshot("#7a8a5a", "#8c9c6a", guarda({ roupa: "#6a7a4a", roupaS: "#525f38", elmo: "#6f8052", olhos: olhar(0, 0) + risco4("M40 51 L55 54 M80 51 L65 54", 4), boca: "M50 83 H70", baixo: r(34, 100, 52, 20, "#fff3dc", 3) + text(60, 117, 19, "47", INK) })),
+    soldado48: () => mugshot("#9a8a6a", "#ac9c7a", guarda({ roupa: "#6a7a4a", roupaS: "#525f38", elmo: "#6f8052", olhos: olhar(0, 2) + risco4("M40 52 L54 48 M80 52 L66 48", 4), boca: "M50 84 Q60 78 70 84", baixo: r(34, 100, 52, 20, "#fff3dc", 3) + text(60, 117, 19, "48", INK), extra: e(76, 26, 6, 6, INK) + risco4("M82 22 L90 16 M84 30 L92 32", 2.6) + p("M94 62 Q88 74 94 78 Q102 74 94 62Z", "#8fe3ff", 'stroke-width="2.6"') })),
+    torre_vigia: () => prop("#4a6a8a", "#5a7c9e", [p("M34 124 L42 58 H78 L86 124Z", "#a8b0c0"), flat("M84 124 L76 60 H62 L68 124Z", "#7f889c"), risco4("M40 80 H56 M62 92 H80 M38 104 H54", 2.8), p("M26 34 H94 V60 H26Z", "#c8d0dd"), p("M26 34 V22 H40 V30 H53 V22 H67 V30 H80 V22 H94 V34Z", "#c8d0dd"), p("M36 42 H84 V54 H36Z", "#241a2e"), eyes(dot(48, 48, 5.5, "#ffe46b") + dot(72, 48, 5.5, "#ffe46b") + dot(48, 49, 2.4) + dot(72, 49, 2.4)), p("M58 22 V2 L82 8 L58 15", "#ff5f7a"), p("M52 124 V104 Q60 96 68 104 V124Z", "#5a4632"), p("M94 46 L124 34 V66Z", "#ffe46b", 'stroke="none" opacity=".6"')].join("")),
+    carroca_barris: () => mugshot("#6a5a7a", "#7c6c8e", [minibarril(36, 40, 0.5), minibarril(84, 40, 0.5), minibarril(60, 30, 0.56, true), p("M6 62 H114 L106 94 H14Z", BA.c), flat("M112 64 L104 92 H80 L90 64Z", BA.s), risco4("M12 78 H108", 2.8), ...[32, 88].map((x) => e(x, 100, 19, 19, "#8a4f2f") + e(x, 100, 11, 11, "#c98a4a") + dot(x, 100, 4) + risco4(`M${x} 82 V118 M${x - 18} 100 H${x + 18}`, 2.8))].join("")),
+    engenhoca: () => mugshot("#8a6a4a", "#9e7c5a", [p("M34 78 L22 98 L32 122 H12 M86 78 L98 98 L88 122 H108", L2, 'stroke-width="17"'), luz2("M34 78 L22 98 L32 121 H14 M86 78 L98 98 L88 121 H106", "#c98a4a", 9), e(22, 98, 6, 6, "#8f98a8"), e(98, 98, 6, 6, "#8f98a8"), p("M22 30 L34 16 H86 L98 30 V70 L84 84 H36 L22 70Z", "#a8673c"), flat("M96 31 V69 L83 82 H66 Q86 54 78 18 H85Z", "#7e4828"), risco4("M24 44 H96 M24 60 H96", 2.6), e(60, 44, 18, 16, "#c8d0dd"), e(60, 44, 11, 10, "#ff4f5f"), dot(56, 41, 3, "#ffd0d0"), p("M40 68 H80 V78 H40Z", "#241a2e"), flat("M42 69 L47 77 L52 69Z M54 69 L59 77 L64 69Z M66 69 L71 77 L76 69Z", "#fff3dc"), p("M98 40 H116 V52 H98Z M22 40 H4 V52 H22Z", "#8f98a8"), dot(116, 46, 4), dot(4, 46, 4), p("M44 16 V4 M76 16 V4", L2, 'stroke-width="7"'), e(44, 3, 5, 5, "#ffd34d"), e(76, 3, 5, 5, "#ffd34d")].join("")),
     // Passivas
     esconderijo: () => prop("#4a5a7a", "#5a6c8e", g("translate(0 2)", barrilDe() + fresta())),
     bote_cobra: () => prop("#8a3a6a", "#a04a80", [g("translate(0 2) scale(1)", cabecaCobra()), eyes(p("M36 38 L56 46 Q48 56 40 50Z M84 38 L64 46 Q72 56 80 50Z", "#ffe46b", 'stroke-width="2.8"') + dot(47, 47, 2.2) + dot(73, 47, 2.2)), p("M40 66 Q60 54 80 66 Q80 106 60 108 Q40 106 40 66Z", "#4b1c22"), p("M46 65 L51 84 L57 63Z M63 63 L69 84 L74 65Z", "#fff", 'stroke-width="2.6"'), p("M60 92 V112 M60 112 L52 122 M60 112 L68 122", L2, 'stroke="#ff5f7a" stroke-width="5"')].join(""))
@@ -9913,7 +10762,7 @@ ${caixas}<path d="M88 288q14-26 24-6t24-4 26 0 30-4" fill="none" stroke="#3d4aa8
   // src/ui/art/characters/contrario.js
   var L3 = "none";
   var fio3 = (d, c, w = 5) => p(d, L3, `stroke-width="${w + 6}"`) + p(d, L3, `stroke="${c}" stroke-width="${w}"`);
-  var risco3 = (d, w = 3) => p(d, L3, `stroke-width="${w}"`);
+  var risco5 = (d, w = 3) => p(d, L3, `stroke-width="${w}"`);
   var luz3 = (d, c = "#fff3c8", w = 4) => p(d, L3, `stroke="${c}" stroke-width="${w}"`);
   var letra2 = (x, y, s, t2, c = "#fff") => text(x, y, s, t2, c, `style="paint-order:stroke;stroke:${INK};stroke-width:5px"`);
   var cavalo = ({ pelo = "#a8653c", sombra = "#7e4828", focinho = "#e8c49c", crina = "#3a2a3e", olhos: olhos5 } = {}) => [
@@ -9924,13 +10773,13 @@ ${caixas}<path d="M88 288q14-26 24-6t24-4 26 0 30-4" fill="none" stroke="#3d4aa8
     p("M41 72 Q60 60 79 72 Q86 86 79 95 Q60 108 41 95 Q34 86 41 72Z", focinho),
     e(50, 80, 3.4, 4.4, INK, 'stroke="none"'),
     e(70, 80, 3.4, 4.4, INK, 'stroke="none"'),
-    risco3("M48 93 Q60 88 72 93", 3.2),
+    risco5("M48 93 Q60 88 72 93", 3.2),
     olhos5 ?? eyes(e(45, 46, 8, 8.5, "#fff") + e(75, 46, 8, 8.5, "#fff") + dot(47, 48, 3.4) + dot(73, 48, 3.4)) + p("M35 40 Q45 36 54 43 M85 40 Q75 36 66 43", L3, 'stroke-width="5"'),
     p("M46 20 Q44 2 60 -2 Q78 2 76 20 Q70 34 62 46 Q62 30 56 24 Q52 30 46 20Z", crina)
   ].join("");
   var ferro = (c = "#c8d0dd") => p("M-20 -18 Q-26 18 0 22 Q26 18 20 -18 L9 -18 Q14 8 0 10 Q-14 8 -9 -18Z", c, 'stroke-width="3"') + dot(-15, -4, 1.8) + dot(15, -4, 1.8) + dot(-9, 12, 1.8) + dot(9, 12, 1.8);
   var troca = (x, y, s = 1) => g(`translate(${x} ${y}) scale(${s})`, p("M-24 -6 Q-20 -28 4 -26 L4 -36 L24 -20 L4 -4 L4 -14 Q-10 -16 -12 -4Z", "#ffd34d") + p("M24 6 Q20 28 -4 26 L-4 36 L-24 20 L-4 4 L-4 14 Q10 16 12 4Z", "#8fe3ff"));
-  var perna = (x, v2 = 1) => p(`M${x - 5} 82 L${x - 4} 111 H${x + 4} L${x + 5} 82Z`, "#f3bd94") + p(`M${x - 5 * v2} 109 H${x + 4 * v2} Q${x + 17 * v2} 110 ${x + 17 * v2} 118 H${x - 6 * v2} Q${x - 8 * v2} 113 ${x - 5 * v2} 109Z`, "#f3bd94") + risco3(`M${x + 12 * v2} 113 v4 M${x + 8 * v2} 113.5 v3.5`, 1.6) + risco3(`M${x - 3} 99 q3 -2.4 6 0`, 1.8) + risco3(`M${x - 6} 97 l-4 1.6 M${x + 6} 98 l4 1.6 M${x - 5} 105 l-4 1.6 M${x + 5} 106 l4 1.6`, 1.5);
+  var perna = (x, v2 = 1) => p(`M${x - 5} 82 L${x - 4} 111 H${x + 4} L${x + 5} 82Z`, "#f3bd94") + p(`M${x - 5 * v2} 109 H${x + 4 * v2} Q${x + 17 * v2} 110 ${x + 17 * v2} 118 H${x - 6 * v2} Q${x - 8 * v2} 113 ${x - 5 * v2} 109Z`, "#f3bd94") + risco5(`M${x + 12 * v2} 113 v4 M${x + 8 * v2} 113.5 v3.5`, 1.6) + risco5(`M${x - 3} 99 q3 -2.4 6 0`, 1.8) + risco5(`M${x - 6} 97 l-4 1.6 M${x + 6} 98 l4 1.6 M${x - 5} 105 l-4 1.6 M${x + 5} 106 l4 1.6`, 1.5);
   var casco = (x, y, a) => g(`translate(${x} ${y}) rotate(${a})`, p("M-7 -7 H7 L9 5 Q0 10 -9 5Z", "#4a3a48", 'stroke-width="3"') + p("M-9 4 Q0 9 9 4 L9.5 9 Q0 15 -9.5 9Z", "#dfe5ee", 'stroke-width="2.4"'));
   var contrarioArte = {
     heroi_contrario: () => mugshot("#4a7a8a", "#5a8c9c", [
@@ -9946,7 +10795,7 @@ ${caixas}<path d="M88 288q14-26 24-6t24-4 26 0 30-4" fill="none" stroke="#3d4aa8
         p("M30 62 Q34 50 60 50 Q86 50 90 62 Q94 76 82 92 H38 Q26 76 30 62Z", "#a8653c"),
         flat("M88 62 Q91 76 80 90 H66 Q80 74 76 53 Q86 55 88 62Z", "#7e4828"),
         flat("M46 66 Q60 60 74 66 Q74 82 60 88 Q46 82 46 66Z", "#c98a5a"),
-        risco3("M60 72 V84 M52 76 Q56 79 60 76 Q64 79 68 76", 2.2),
+        risco5("M60 72 V84 M52 76 Q56 79 60 76 Q64 79 68 76", 2.2),
         p("M36 86 H84 L87 100 H65 L60 95 L55 100 H33Z", "#d9505a"),
         flat("M82 88 L85 98 H72 L70 88Z", "#a83a48"),
         luz3("M37 89.5 H83", "#ffd34d", 4.4),
@@ -9956,12 +10805,12 @@ ${caixas}<path d="M88 288q14-26 24-6t24-4 26 0 30-4" fill="none" stroke="#3d4aa8
         g("translate(15 -1) scale(.75)", cavalo())
       ].join(""))
     ].join("")),
-    peixe_pernas: () => mugshot("#3a8a9a", "#4a9cac", [fio3("M46 88 V108 M72 88 V108", "#f0b890", 7), p("M34 118 Q36 106 50 108 V118Z M66 118 V108 Q80 106 84 118Z", "#e23b4e"), p("M92 58 L116 34 Q110 58 116 84Z", "#ff8a2f"), p("M44 28 Q58 4 76 28Z", "#ff8a2f"), p("M8 58 Q20 24 58 24 Q90 26 100 58 Q90 92 58 94 Q20 92 8 58Z", "#ffb347"), flat("M98 58 Q88 90 58 92 Q50 92 44 90 Q84 78 80 32 Q92 40 98 58Z", "#e08a2f"), risco3("M56 40 Q66 48 56 58 Q66 66 56 76 M72 46 Q80 54 72 62 Q80 70 72 76", 2.6), eyes(e(32, 48, 12, 12, "#fff") + dot(29, 49, 4.6)), risco3("M22 34 L42 36", 4.4), risco3("M10 68 Q20 62 28 70", 3.4)].join("")),
+    peixe_pernas: () => mugshot("#3a8a9a", "#4a9cac", [fio3("M46 88 V108 M72 88 V108", "#f0b890", 7), p("M34 118 Q36 106 50 108 V118Z M66 118 V108 Q80 106 84 118Z", "#e23b4e"), p("M92 58 L116 34 Q110 58 116 84Z", "#ff8a2f"), p("M44 28 Q58 4 76 28Z", "#ff8a2f"), p("M8 58 Q20 24 58 24 Q90 26 100 58 Q90 92 58 94 Q20 92 8 58Z", "#ffb347"), flat("M98 58 Q88 90 58 92 Q50 92 44 90 Q84 78 80 32 Q92 40 98 58Z", "#e08a2f"), risco5("M56 40 Q66 48 56 58 Q66 66 56 76 M72 46 Q80 54 72 62 Q80 70 72 76", 2.6), eyes(e(32, 48, 12, 12, "#fff") + dot(29, 49, 4.6)), risco5("M22 34 L42 36", 4.4), risco5("M10 68 Q20 62 28 70", 3.4)].join("")),
     potro: () => mugshot("#8a7a4a", "#9c8c5a", [p("M36 124 Q34 96 48 88 H74 Q88 96 86 124Z", "#d8a870"), g("rotate(-14 60 60) translate(3 6) scale(.95)", cavalo({ pelo: "#d8a870", sombra: "#b8864e", focinho: "#fff0d6", crina: "#e8743a", olhos: eyes(e(44, 46, 11, 12, "#fff") + e(76, 46, 11, 12, "#fff") + dot(49, 42, 3.6) + dot(72, 51, 3.6)) })), letra2(100, 34, 30, "?", "#ffe46b"), letra2(20, 48, 22, "?", "#fff")].join("")),
     cambalhota: () => prop("#5b7fe0", "#6f90ea", [p("M10 104 Q14 26 62 24 Q104 26 108 84", L3, 'stroke="#fff" stroke-width="6" stroke-dasharray="3 14"'), g("rotate(180 60 62)", fio3("M46 78 L34 104 M74 78 L88 104", "#f0b890", 7) + p("M36 60 H84 L80 84 H40Z", "#d9505a") + g("translate(24 0) scale(.6)", cavalo())), p("M98 78 L118 76 L108 98Z", "#fff"), luz3("M24 118 H96", "#c8d8ff", 6)].join("")),
-    morcego_pe: () => mugshot("#4a3a6a", "#5a4a7c", [p("M36 58 Q18 34 2 46 Q10 58 6 74 Q18 70 22 82 Q32 76 38 84Z M84 58 Q102 34 118 46 Q110 58 114 74 Q102 70 98 82 Q88 76 82 84Z", "#6a4a8a"), fio3("M50 92 V110 M70 92 V110", "#4a3a5e", 5), p("M42 118 Q44 108 54 110 V118Z M66 118 V110 Q76 108 80 118Z", "#ffb340"), p("M38 34 L34 6 L52 24Z M82 34 L86 6 L68 24Z", "#8a68b0"), p("M34 54 Q34 24 60 24 Q86 24 86 54 Q88 96 60 98 Q32 96 34 54Z", "#8a68b0"), flat("M84 54 Q86 92 62 96 Q80 72 72 28 Q84 36 84 54Z", "#6a4a8a"), eyes(e(48, 50, 8, 8, "#fff") + e(72, 50, 8, 8, "#fff") + dot(49, 51, 3.2) + dot(71, 51, 3.2)), risco3("M38 42 H56 M64 42 H82", 4), p("M54 66 L57 74 L60 66 L63 74 L66 66Z", "#fff", 'stroke-width="2.4"'), p("M52 80 H68 L60 88Z M60 80 L50 74 V86Z M60 80 L70 74 V86Z", "#e23b4e", 'stroke-width="2.4"')].join("")),
-    tartaruga_barriga: () => mugshot("#6a9a5a", "#7cac6a", [p("M6 104 Q10 124 60 122 Q110 124 114 104 Q90 116 60 114 Q30 116 6 104Z", "#5a7a3a"), fio3("M30 66 Q16 48 22 34 M90 66 Q104 48 98 34", "#a8d07a", 10), fio3("M40 58 Q34 40 42 28 M80 58 Q86 40 78 28", "#a8d07a", 10), p("M12 84 Q14 62 60 60 Q106 62 108 84 Q104 114 60 114 Q16 114 12 84Z", "#a8673c"), flat("M106 84 Q102 112 64 112 Q94 98 92 68 Q106 74 106 84Z", "#7e4828"), p("M20 78 Q24 64 60 62 Q96 64 100 78 Q84 90 60 90 Q36 90 20 78Z", "#ffe9b0"), risco3("M46 63 L44 89 M74 63 L76 89 M21 76 H99", 2.6), g("translate(60 104) rotate(180) scale(.8)", e(0, 0, 18, 16, "#a8d07a") + eyes(e(-7, 0, 5, 5.5, "#fff") + e(7, 0, 5, 5.5, "#fff") + dot(-7, -1, 2.2) + dot(7, -1, 2.2)) + risco3("M-6 9 Q0 12 6 9", 2.6)), fio3("M74 48 L96 18", "#e23b4e", 3), p("M84 24 H108 L102 42 H90Z", "#fff3c8")].join("")),
-    do_avesso: () => prop("#8a5fc4", "#9b72d2", [p("M38 14 L10 34 L20 58 L34 50 V108 H86 V50 L100 58 L110 34 L82 14 Q60 30 38 14Z", "#c8a0a8"), flat("M108 34 L99 55 L84 47 V106 H66 Q80 60 74 20 L82 17Z", "#a07a86"), p("M40 54 V104 M80 54 V104 M42 18 Q60 36 78 18", L3, 'stroke="#fff" stroke-width="3" stroke-dasharray="5 7"'), r(52, 24, 16, 14, "#fff", 2), risco3("M55 29 H65 M55 33 H62", 1.8), ...[[34, 66, -90], [34, 90, -90], [86, 66, 90], [86, 90, 90], [48, 108, 180], [72, 108, 180]].map(([x, y, a]) => g(`translate(${x} ${y}) rotate(${a})`, p("M-7 0 L0 -17 L7 0Z", "#e6ecf7", 'stroke-width="2.8"')))].join("")),
+    morcego_pe: () => mugshot("#4a3a6a", "#5a4a7c", [p("M36 58 Q18 34 2 46 Q10 58 6 74 Q18 70 22 82 Q32 76 38 84Z M84 58 Q102 34 118 46 Q110 58 114 74 Q102 70 98 82 Q88 76 82 84Z", "#6a4a8a"), fio3("M50 92 V110 M70 92 V110", "#4a3a5e", 5), p("M42 118 Q44 108 54 110 V118Z M66 118 V110 Q76 108 80 118Z", "#ffb340"), p("M38 34 L34 6 L52 24Z M82 34 L86 6 L68 24Z", "#8a68b0"), p("M34 54 Q34 24 60 24 Q86 24 86 54 Q88 96 60 98 Q32 96 34 54Z", "#8a68b0"), flat("M84 54 Q86 92 62 96 Q80 72 72 28 Q84 36 84 54Z", "#6a4a8a"), eyes(e(48, 50, 8, 8, "#fff") + e(72, 50, 8, 8, "#fff") + dot(49, 51, 3.2) + dot(71, 51, 3.2)), risco5("M38 42 H56 M64 42 H82", 4), p("M54 66 L57 74 L60 66 L63 74 L66 66Z", "#fff", 'stroke-width="2.4"'), p("M52 80 H68 L60 88Z M60 80 L50 74 V86Z M60 80 L70 74 V86Z", "#e23b4e", 'stroke-width="2.4"')].join("")),
+    tartaruga_barriga: () => mugshot("#6a9a5a", "#7cac6a", [p("M6 104 Q10 124 60 122 Q110 124 114 104 Q90 116 60 114 Q30 116 6 104Z", "#5a7a3a"), fio3("M30 66 Q16 48 22 34 M90 66 Q104 48 98 34", "#a8d07a", 10), fio3("M40 58 Q34 40 42 28 M80 58 Q86 40 78 28", "#a8d07a", 10), p("M12 84 Q14 62 60 60 Q106 62 108 84 Q104 114 60 114 Q16 114 12 84Z", "#a8673c"), flat("M106 84 Q102 112 64 112 Q94 98 92 68 Q106 74 106 84Z", "#7e4828"), p("M20 78 Q24 64 60 62 Q96 64 100 78 Q84 90 60 90 Q36 90 20 78Z", "#ffe9b0"), risco5("M46 63 L44 89 M74 63 L76 89 M21 76 H99", 2.6), g("translate(60 104) rotate(180) scale(.8)", e(0, 0, 18, 16, "#a8d07a") + eyes(e(-7, 0, 5, 5.5, "#fff") + e(7, 0, 5, 5.5, "#fff") + dot(-7, -1, 2.2) + dot(7, -1, 2.2)) + risco5("M-6 9 Q0 12 6 9", 2.6)), fio3("M74 48 L96 18", "#e23b4e", 3), p("M84 24 H108 L102 42 H90Z", "#fff3c8")].join("")),
+    do_avesso: () => prop("#8a5fc4", "#9b72d2", [p("M38 14 L10 34 L20 58 L34 50 V108 H86 V50 L100 58 L110 34 L82 14 Q60 30 38 14Z", "#c8a0a8"), flat("M108 34 L99 55 L84 47 V106 H66 Q80 60 74 20 L82 17Z", "#a07a86"), p("M40 54 V104 M80 54 V104 M42 18 Q60 36 78 18", L3, 'stroke="#fff" stroke-width="3" stroke-dasharray="5 7"'), r(52, 24, 16, 14, "#fff", 2), risco5("M55 29 H65 M55 33 H62", 1.8), ...[[34, 66, -90], [34, 90, -90], [86, 66, 90], [86, 90, 90], [48, 108, 180], [72, 108, 180]].map(([x, y, a]) => g(`translate(${x} ${y}) rotate(${a})`, p("M-7 0 L0 -17 L7 0Z", "#e6ecf7", 'stroke-width="2.8"')))].join("")),
     cavalo_gente: () => mugshot("#a85a4a", "#ba6c5a", [
       p("M84 40 Q112 44 108 78 Q100 72 96 62Z", "#ffd34d"),
       p("M32 44 Q60 32 88 44 Q96 66 86 84 H34 Q24 66 32 44Z", "#8a68b0"),
@@ -9972,7 +10821,7 @@ ${caixas}<path d="M88 288q14-26 24-6t24-4 26 0 30-4" fill="none" stroke="#3d4aa8
       flat("M79 86 Q78 103 62 105 Q76 92 72 70 Q79 76 79 86Z", "#c98a62"),
       p("M39 84 Q38 64 60 64 Q82 64 81 84 Q74 74 60 75 Q46 74 39 84Z", "#5a3424"),
       eyes(e(51, 87, 6, 6.5, "#fff") + e(69, 87, 6, 6.5, "#fff") + dot(51, 84, 2.6) + dot(69, 84, 2.6)),
-      risco3("M43 79 L55 81 M77 79 L65 81", 3.4),
+      risco5("M43 79 L55 81 M77 79 L65 81", 3.4),
       p("M52 98 Q60 92 68 98 Q60 101 52 98Z", "#fff", 'stroke-width="2.6"'),
       p("M88 70 Q96 78 92 84 Q84 82 88 70Z", "#8fe3ff", 'stroke-width="2.4"'),
       // pernas do cavalo por cima dos ombros
@@ -9985,12 +10834,12 @@ ${caixas}<path d="M88 288q14-26 24-6t24-4 26 0 30-4" fill="none" stroke="#3d4aa8
       luz3("M2 100 H12 M0 112 H10 M108 100 H118 M110 112 H120", "#ffe0c0", 4)
     ].join("")),
     ferradura: () => prop("#d8803a", "#e6944e", [e(48, 74, 34, 34, "#f0b890"), flat("M80 74 Q80 104 50 106 Q74 86 66 46 Q80 56 80 74Z", "#c98a62"), p("M14 70 Q12 34 50 38 Q40 50 14 70Z", "#5a3424"), eyes(p("M28 72 L40 80 M40 72 L28 80 M58 72 L70 80 M70 72 L58 80", L3, 'stroke-width="4"')), e(49, 95, 8, 6, "#4b1c22"), g("translate(74 34) rotate(38) scale(1.35)", ferro("#dfe5ee")), p("M44 28 L52 42 L36 40 L40 54 L28 42 L20 50 L24 34 L10 28 L26 24 L26 8 L36 20Z", "#ffe46b"), luz3("M104 58 L116 66 M92 72 L100 84 M106 8 L116 2", "#fff", 5)].join("")),
-    tras_frente: () => prop("#3f6ab0", "#517cc0", [g("rotate(180 60 62)", p("M60 38 Q36 22 10 32 V94 Q36 84 60 100 Q84 84 110 94 V32 Q84 22 60 38Z", "#fffaf0") + flat("M108 35 V91 Q84 82 62 97 V40 Q84 26 108 35Z", "#e8dcc0") + risco3("M60 38 V100 M20 46 Q36 40 50 48 M20 58 Q36 52 50 60 M20 70 Q36 64 50 72 M70 48 Q84 40 100 46 M70 60 Q84 52 100 58", 3)), p("M54 24 V-2 H70 V20 L62 14Z", "#e23b4e"), p("M34 116 H82 V108 L104 120 L82 132 V124 H34Z", "#ffd34d", 'transform="translate(136 -8) scale(-1 1)"')].join("")),
-    lobisomem: () => mugshot("#e0a84a", "#ecba62", [e(98, 22, 15, 15, "#fff0a0"), luz3("M98 0 V-6 M76 22 H70 M82 6 L76 0", "#fff0a0", 5), p("M10 124 Q14 96 42 90 H78 Q106 96 110 124Z", "#59a0c8"), flat("M50 92 L60 112 L70 92Z", "#f0b890"), p("M50 92 L60 112 L70 92", L3), p("M30 40 L22 8 L50 26Z M90 40 L98 8 L70 26Z", "#8f7a8a"), p("M26 54 Q26 24 60 24 Q94 24 94 54 L104 74 L90 76 Q80 94 60 94 Q40 94 30 76 L16 74Z", "#a08a9a"), flat("M92 55 L100 72 L88 74 Q78 90 62 92 Q84 68 76 30 Q92 38 92 55Z", "#7a6676"), p("M42 70 Q60 58 78 70 Q80 90 60 92 Q40 90 42 70Z", "#e8dce4"), p("M53 66 Q60 62 67 66 L60 74Z", "#3a2a3e"), risco3("M60 74 V80 M50 84 Q60 78 70 84", 3), p("M28 44 H56 V58 Q42 64 30 58Z M64 44 H92 V58 Q78 64 64 58Z", "#3a3050"), risco3("M56 48 H64", 5), luz3("M34 48 L40 54 M70 48 L76 54", "#8f86b8", 3)].join("")),
-    valdir: () => mugshot("#4a6a5a", "#5a7c6a", [p("M14 124 Q18 98 44 92 H76 Q102 98 106 124Z", "#f0b890"), flat("M104 124 Q100 100 78 94 Q88 108 84 124Z", "#c98a62"), risco3("M46 106 q4 4 8 0 M66 106 q4 4 8 0 M56 114 q4 4 8 0", 2), p("M32 54 Q30 22 60 22 Q90 22 88 54 Q88 92 60 94 Q32 92 32 54Z", "#f0b890"), flat("M86 54 Q86 88 62 92 Q80 66 74 28 Q86 38 86 54Z", "#c98a62"), p("M28 50 Q24 14 60 14 Q96 14 92 50 Q86 34 74 38 Q60 28 46 38 Q34 34 28 50Z", "#4a3424"), p("M34 62 Q38 98 60 98 Q82 98 86 62 Q78 74 60 72 Q42 74 34 62Z", "#4a3424"), e(60, 82, 9, 5, "#d8808a"), eyes(e(47, 54, 7.5, 7.5, "#fff") + e(73, 54, 7.5, 7.5, "#fff") + dot(47, 57, 3) + dot(73, 57, 3)), p("M38 50 Q47 46 56 50 M64 50 Q73 46 82 50", L3, 'stroke-width="5"'), ...[[26, 30, 20], [92, 26, -30], [60, 10, 0]].map(([x, y, a]) => g(`translate(${x} ${y}) rotate(${a})`, p("M0 8 Q-12 -4 0 -16 Q12 -4 0 8Z", "#6fae5a", 'stroke-width="2.6"')))].join("")),
-    espelho_torto: () => mugshot("#8a4a7a", "#9c5a8c", g("rotate(12 60 60)", [p("M26 16 Q60 -4 94 16 L100 90 Q60 118 20 90Z", "#ffd34d"), flat("M92 18 L98 88 Q80 100 64 103 Q90 70 78 9Z", "#d8a02c"), p("M36 24 Q60 10 84 24 L88 82 Q60 102 32 82Z", "#a9d8f0"), luz3("M42 34 L58 22 M42 48 L70 26", "#fff", 5), g("rotate(180 60 56)", eyes(e(48, 60, 8, 8, "#fff") + e(72, 60, 8, 8, "#fff") + dot(49, 58, 3.4) + dot(71, 58, 3.4)) + risco3("M38 50 Q48 46 56 52 M82 50 Q72 46 64 52", 4) + p("M46 76 Q60 88 74 76 Q60 80 46 76Z", "#e23b4e")), p("M30 98 L18 122 M90 98 L102 122", L3, 'stroke-width="9"'), e(60, 6, 8, 7, "#e23b4e")].join(""))),
-    mundo_avesso: () => prop("#ee7a9b", "#f38fad", [e(60, 60, 48, 48, "#8fd6f0"), flat("M13 52 Q30 66 60 56 Q90 46 107 52 Q100 12 60 13 Q20 14 13 52Z", "#7fb85a"), risco3("M13 52 Q30 66 60 56 Q90 46 107 52", 3.2), g("translate(44 58) rotate(180) scale(.9)", p("M-14 0 V-18 H14 V0Z", "#f3e0c0") + p("M-20 -16 L0 -34 L20 -16Z", "#d9505a") + r(-4, -12, 8, 12, "#6b4038", 1)), g("translate(78 52) rotate(180) scale(.9)", p("M-4 0 V-14 H4 V0Z", "#8a5a3c") + e(0, -24, 14, 14, "#4f9a4a")), e(56, 90, 9, 9, "#ffe46b"), p("M76 84 q8 -10 16 0 q8 2 4 8 H72 q-6 -4 4 -8Z", "#fff"), e(60, 60, 48, 48, L3)].join("")),
-    centauro_normal: () => mugshot("#5a7a4a", "#6a8c5a", [p("M44 84 Q86 74 104 88 Q112 98 108 124 H92 L90 108 H58 L56 124 H40 Q38 96 44 84Z", "#a8653c"), p("M104 88 Q120 90 116 116 Q108 104 102 98Z", "#3a2a3e"), p("M24 92 Q24 60 46 58 Q68 60 68 92 Q46 104 24 92Z", "#f0b890"), flat("M66 92 Q58 98 50 98 Q62 82 56 62 Q66 70 66 92Z", "#c98a62"), risco3("M46 72 V88 M36 78 q5 4 10 0 q5 4 10 0", 2.4), fio3("M26 74 Q12 86 26 96 M66 74 Q80 84 64 94", "#f0b890", 8), e(46, 38, 20, 22, "#f0b890"), p("M24 40 Q20 10 48 10 Q74 12 70 42 Q74 58 78 62 Q64 60 64 34 Q44 34 30 26 Q26 32 24 40Z", "#ffd34d"), eyes(e(39, 40, 5.5, 6, "#fff") + e(55, 40, 5.5, 6, "#fff") + dot(37, 40, 2.6) + dot(53, 40, 2.6)), risco3("M31 31 L44 34 M62 32 L51 34", 4), risco3("M40 53 Q46 49 54 53", 3), letra2(96, 44, 22, "...", "#fff")].join("")),
+    tras_frente: () => prop("#3f6ab0", "#517cc0", [g("rotate(180 60 62)", p("M60 38 Q36 22 10 32 V94 Q36 84 60 100 Q84 84 110 94 V32 Q84 22 60 38Z", "#fffaf0") + flat("M108 35 V91 Q84 82 62 97 V40 Q84 26 108 35Z", "#e8dcc0") + risco5("M60 38 V100 M20 46 Q36 40 50 48 M20 58 Q36 52 50 60 M20 70 Q36 64 50 72 M70 48 Q84 40 100 46 M70 60 Q84 52 100 58", 3)), p("M54 24 V-2 H70 V20 L62 14Z", "#e23b4e"), p("M34 116 H82 V108 L104 120 L82 132 V124 H34Z", "#ffd34d", 'transform="translate(136 -8) scale(-1 1)"')].join("")),
+    lobisomem: () => mugshot("#e0a84a", "#ecba62", [e(98, 22, 15, 15, "#fff0a0"), luz3("M98 0 V-6 M76 22 H70 M82 6 L76 0", "#fff0a0", 5), p("M10 124 Q14 96 42 90 H78 Q106 96 110 124Z", "#59a0c8"), flat("M50 92 L60 112 L70 92Z", "#f0b890"), p("M50 92 L60 112 L70 92", L3), p("M30 40 L22 8 L50 26Z M90 40 L98 8 L70 26Z", "#8f7a8a"), p("M26 54 Q26 24 60 24 Q94 24 94 54 L104 74 L90 76 Q80 94 60 94 Q40 94 30 76 L16 74Z", "#a08a9a"), flat("M92 55 L100 72 L88 74 Q78 90 62 92 Q84 68 76 30 Q92 38 92 55Z", "#7a6676"), p("M42 70 Q60 58 78 70 Q80 90 60 92 Q40 90 42 70Z", "#e8dce4"), p("M53 66 Q60 62 67 66 L60 74Z", "#3a2a3e"), risco5("M60 74 V80 M50 84 Q60 78 70 84", 3), p("M28 44 H56 V58 Q42 64 30 58Z M64 44 H92 V58 Q78 64 64 58Z", "#3a3050"), risco5("M56 48 H64", 5), luz3("M34 48 L40 54 M70 48 L76 54", "#8f86b8", 3)].join("")),
+    valdir: () => mugshot("#4a6a5a", "#5a7c6a", [p("M14 124 Q18 98 44 92 H76 Q102 98 106 124Z", "#f0b890"), flat("M104 124 Q100 100 78 94 Q88 108 84 124Z", "#c98a62"), risco5("M46 106 q4 4 8 0 M66 106 q4 4 8 0 M56 114 q4 4 8 0", 2), p("M32 54 Q30 22 60 22 Q90 22 88 54 Q88 92 60 94 Q32 92 32 54Z", "#f0b890"), flat("M86 54 Q86 88 62 92 Q80 66 74 28 Q86 38 86 54Z", "#c98a62"), p("M28 50 Q24 14 60 14 Q96 14 92 50 Q86 34 74 38 Q60 28 46 38 Q34 34 28 50Z", "#4a3424"), p("M34 62 Q38 98 60 98 Q82 98 86 62 Q78 74 60 72 Q42 74 34 62Z", "#4a3424"), e(60, 82, 9, 5, "#d8808a"), eyes(e(47, 54, 7.5, 7.5, "#fff") + e(73, 54, 7.5, 7.5, "#fff") + dot(47, 57, 3) + dot(73, 57, 3)), p("M38 50 Q47 46 56 50 M64 50 Q73 46 82 50", L3, 'stroke-width="5"'), ...[[26, 30, 20], [92, 26, -30], [60, 10, 0]].map(([x, y, a]) => g(`translate(${x} ${y}) rotate(${a})`, p("M0 8 Q-12 -4 0 -16 Q12 -4 0 8Z", "#6fae5a", 'stroke-width="2.6"')))].join("")),
+    espelho_torto: () => mugshot("#8a4a7a", "#9c5a8c", g("rotate(12 60 60)", [p("M26 16 Q60 -4 94 16 L100 90 Q60 118 20 90Z", "#ffd34d"), flat("M92 18 L98 88 Q80 100 64 103 Q90 70 78 9Z", "#d8a02c"), p("M36 24 Q60 10 84 24 L88 82 Q60 102 32 82Z", "#a9d8f0"), luz3("M42 34 L58 22 M42 48 L70 26", "#fff", 5), g("rotate(180 60 56)", eyes(e(48, 60, 8, 8, "#fff") + e(72, 60, 8, 8, "#fff") + dot(49, 58, 3.4) + dot(71, 58, 3.4)) + risco5("M38 50 Q48 46 56 52 M82 50 Q72 46 64 52", 4) + p("M46 76 Q60 88 74 76 Q60 80 46 76Z", "#e23b4e")), p("M30 98 L18 122 M90 98 L102 122", L3, 'stroke-width="9"'), e(60, 6, 8, 7, "#e23b4e")].join(""))),
+    mundo_avesso: () => prop("#ee7a9b", "#f38fad", [e(60, 60, 48, 48, "#8fd6f0"), flat("M13 52 Q30 66 60 56 Q90 46 107 52 Q100 12 60 13 Q20 14 13 52Z", "#7fb85a"), risco5("M13 52 Q30 66 60 56 Q90 46 107 52", 3.2), g("translate(44 58) rotate(180) scale(.9)", p("M-14 0 V-18 H14 V0Z", "#f3e0c0") + p("M-20 -16 L0 -34 L20 -16Z", "#d9505a") + r(-4, -12, 8, 12, "#6b4038", 1)), g("translate(78 52) rotate(180) scale(.9)", p("M-4 0 V-14 H4 V0Z", "#8a5a3c") + e(0, -24, 14, 14, "#4f9a4a")), e(56, 90, 9, 9, "#ffe46b"), p("M76 84 q8 -10 16 0 q8 2 4 8 H72 q-6 -4 4 -8Z", "#fff"), e(60, 60, 48, 48, L3)].join("")),
+    centauro_normal: () => mugshot("#5a7a4a", "#6a8c5a", [p("M44 84 Q86 74 104 88 Q112 98 108 124 H92 L90 108 H58 L56 124 H40 Q38 96 44 84Z", "#a8653c"), p("M104 88 Q120 90 116 116 Q108 104 102 98Z", "#3a2a3e"), p("M24 92 Q24 60 46 58 Q68 60 68 92 Q46 104 24 92Z", "#f0b890"), flat("M66 92 Q58 98 50 98 Q62 82 56 62 Q66 70 66 92Z", "#c98a62"), risco5("M46 72 V88 M36 78 q5 4 10 0 q5 4 10 0", 2.4), fio3("M26 74 Q12 86 26 96 M66 74 Q80 84 64 94", "#f0b890", 8), e(46, 38, 20, 22, "#f0b890"), p("M24 40 Q20 10 48 10 Q74 12 70 42 Q74 58 78 62 Q64 60 64 34 Q44 34 30 26 Q26 32 24 40Z", "#ffd34d"), eyes(e(39, 40, 5.5, 6, "#fff") + e(55, 40, 5.5, 6, "#fff") + dot(37, 40, 2.6) + dot(53, 40, 2.6)), risco5("M31 31 L44 34 M62 32 L51 34", 4), risco5("M40 53 Q46 49 54 53", 3), letra2(96, 44, 22, "...", "#fff")].join("")),
     duas_frentes: () => mugshot("#7a3a4a", "#8e4a5c", [p("M24 76 Q60 58 96 76 L100 100 Q60 114 20 100Z", "#5b7fe0"), p("M46 66 H74 L78 104 Q60 110 42 104Z", "#ffd34d"), fio3("M34 102 V122 M50 106 V122 M70 106 V122 M86 102 V122", "#8fa8ee", 7), g("translate(-8 6) rotate(-20 36 50) scale(.62)", cavalo({ pelo: "#8fa8ee", sombra: "#5b7fe0", crina: "#ff7a9b" })), g("translate(128 6) scale(-1 1) rotate(-20 36 50) scale(.62)", cavalo({ pelo: "#8fa8ee", sombra: "#5b7fe0", crina: "#ffd34d" })), letra2(60, 34, 26, "!?", "#fff")].join("")),
     p_inverte: () => prop("#4a7a8a", "#5a8c9c", troca(60, 60, 1.6)),
     p_coice: () => prop("#a83a3a", "#be4e4e", [fio3("M4 104 Q34 100 58 72", "#a8653c", 20), g("translate(74 50) rotate(52) scale(1.25)", ferro("#dfe5ee")), p("M96 14 L100 28 L114 30 L103 40 L108 54 L95 46 L84 54 L87 40 L76 31 L90 28Z", "#ffe46b")].join(""))
@@ -9999,7 +10848,7 @@ ${caixas}<path d="M88 288q14-26 24-6t24-4 26 0 30-4" fill="none" stroke="#3d4aa8
   // src/ui/art/characters/lince.js
   var L4 = "none";
   var fio4 = (d, c, w = 5) => p(d, L4, `stroke-width="${w + 6}"`) + p(d, L4, `stroke="${c}" stroke-width="${w}"`);
-  var risco4 = (d, w = 3) => p(d, L4, `stroke-width="${w}"`);
+  var risco6 = (d, w = 3) => p(d, L4, `stroke-width="${w}"`);
   var luz4 = (d, c = "#fff3c8", w = 4) => p(d, L4, `stroke="${c}" stroke-width="${w}"`);
   var brilho = (x, y, s = 1, c = "#fff3c8") => g(`translate(${x} ${y}) scale(${s})`, p("M0 -12 L3 -3 L12 0 L3 3 L0 12 L-3 3 L-12 0 L-3 -3Z", c, 'stroke-width="2.6"'));
   var lince = ({ pelo = "#e0a35c", claro = "#fff0d6", olho = "#7fd08a", bravo = false } = {}) => [
@@ -10014,18 +10863,18 @@ ${caixas}<path d="M88 288q14-26 24-6t24-4 26 0 30-4" fill="none" stroke="#3d4aa8
     flat("M46 70 Q60 60 74 70 Q76 90 60 92 Q44 90 46 70Z", claro),
     flat("M50 28 L54 42 L57 28Z M63 28 L66 42 L70 28Z M36 40 L46 44 L38 47Z M84 40 L74 44 L82 47Z", "#a8652c"),
     p("M53 66 Q60 62 67 66 L60 74Z", "#c25a5a", 'stroke-width="2.8"'),
-    risco4("M60 74 V80 M50 82 H70", 2.8),
+    risco6("M60 74 V80 M50 82 H70", 2.8),
     dot(48, 78, 1.6),
     dot(72, 78, 1.6),
     dot(44, 74, 1.6),
     dot(76, 74, 1.6),
     eyes(e(45, 55, 8.5, 8.5, olho) + e(75, 55, 8.5, 8.5, olho) + e(45, 55, 2.4, 6, INK) + e(75, 55, 2.4, 6, INK)),
-    bravo ? risco4("M34 44 L54 49 M86 44 L66 49", 4.5) : risco4("M35 45 H54 M66 45 H85", 4.2)
+    bravo ? risco6("M34 44 L54 49 M86 44 L66 49", 4.5) : risco6("M35 45 H54 M66 45 H85", 4.2)
   ].join("");
   var vasoBase = (c = "#c8683c", s = "#9c4a28") => p("M40 34 H80 L76 46 Q104 60 98 92 Q94 116 78 118 H42 Q26 116 22 92 Q16 60 44 46Z", c) + flat("M96 92 Q92 114 78 116 H64 Q88 92 78 48 Q102 62 96 92Z", s) + p("M36 26 H84 V37 H36Z", c);
   var caco = (x, y, rot, s = 1, c = "#c8683c") => g(`translate(${x} ${y}) rotate(${rot}) scale(${s})`, p("M-10 -8 L6 -11 L12 4 L-2 11Z", c, 'stroke-width="2.8"'));
   var bau = (aberto = false) => aberto ? p("M18 60 Q14 22 30 18 H90 Q106 22 102 60Z", "#8a4f2f") + flat("M24 56 Q22 28 34 25 H86 Q98 28 96 56Z", "#5a2f22") + p("M14 60 H106 V108 H14Z", "#a8673c") + flat("M104 60 V106 H84 Q98 84 92 62Z", "#7e4828") + r(14, 58, 92, 9, "#ffd34d", 2) + p("M28 60 V108 M92 60 V108", L4, 'stroke-width="13"') + luz4("M28 66 V107 M92 66 V107", "#ffd34d", 7) + p("M50 62 H70 V80 Q60 88 50 80Z", "#ffd34d") + dot(60, 71, 4) : p("M14 62 Q14 30 34 28 H86 Q106 30 106 62Z", "#a8673c") + p("M14 60 H106 V108 H14Z", "#8a4f2f") + p("M28 32 V108 M92 32 V108", L4, 'stroke-width="13"') + luz4("M28 34 V107 M92 34 V107", "#ffd34d", 7) + r(12, 56, 96, 9, "#ffd34d", 2) + p("M50 54 H70 V76 Q60 84 50 76Z", "#ffe89a") + dot(60, 66, 4);
-  var madeira = p("M52 82 V22 Q60 4 68 22 V82Z", "#c98a4a") + flat("M66 24 V80 H61 V12 Q65 14 66 24Z", "#a0682f") + risco4("M57 34 V48 M60 58 V70", 2.4) + p("M34 80 H86 V92 H34Z", "#8a4f2f") + r(54, 92, 12, 22, "#6f3c24", 3) + fio4("M52 98 H68 M52 106 H68", "#e8d8b0", 2);
+  var madeira3 = p("M52 82 V22 Q60 4 68 22 V82Z", "#c98a4a") + flat("M66 24 V80 H61 V12 Q65 14 66 24Z", "#a0682f") + risco6("M57 34 V48 M60 58 V70", 2.4) + p("M34 80 H86 V92 H34Z", "#8a4f2f") + r(54, 92, 12, 22, "#6f3c24", 3) + fio4("M52 98 H68 M52 106 H68", "#e8d8b0", 2);
   var montanha = p("M46 80 L42 28 L60 -2 L78 28 L74 80Z", "#a9d0e0") + flat("M76 28 L72 78 H62 L61 3Z", "#6d9db8") + p("M60 18 V72", L4, 'stroke="#e8743a" stroke-width="7"') + luz4("M60 20 V70", "#ffd34d", 3) + p("M24 84 L30 72 H90 L96 84 L88 92 H32Z", "#e8743a") + r(53, 92, 14, 22, "#5a3a4a", 3) + e(60, 117, 9, 7, "#ffd34d");
   var lendaria = p("M50 80 V18 L60 0 L70 18 V80Z", "#f0f4fc") + flat("M68 19 V79 H61 V4Z", "#b8c4dc") + luz4("M55 24 V66", "#fff", 3) + p("M16 70 Q34 90 50 78 H70 Q86 90 104 70 Q104 96 74 94 H46 Q16 96 16 70Z", "#e8b83a") + e(60, 86, 7, 7, "#e23b4e") + r(54, 94, 12, 20, "#8a3f5a", 3) + p("M52 116 L60 108 L68 116 L60 124Z", "#e8b83a");
   var bomba = p("M60 30 Q96 32 98 70 Q96 106 60 108 Q24 106 22 70 Q24 32 60 30Z", "#4b4a6e") + flat("M96 70 Q94 104 62 106 Q88 84 78 38 Q94 48 96 70Z", "#35345a") + luz4("M36 60 Q38 46 50 42", "#a9a7d8", 6) + r(48, 20, 24, 14, "#8f8db8", 3) + fio4("M60 20 Q62 4 80 8", "#e8d8b0", 3) + brilho(88, 8, 1.1, "#ffb347");
@@ -10037,35 +10886,35 @@ ${caixas}<path d="M88 288q14-26 24-6t24-4 26 0 30-4" fill="none" stroke="#3d4aa8
       p("M8 124 Q12 98 42 90 H78 Q108 98 112 124Z", "#2f8f9a"),
       flat("M110 124 Q106 100 80 92 L72 124Z", "#1f6a78"),
       p("M34 88 Q60 108 86 88 L90 100 Q60 122 30 100Z", "#ffd34d"),
-      risco4("M44 101 L48 110 M60 106 V115 M76 101 L72 110", 2.6),
+      risco6("M44 101 L48 110 M60 106 V115 M76 101 L72 110", 2.6),
       fio4("M28 96 L58 124", "#a8673c", 6),
       g("translate(0 -4)", lince()),
       p("M72 34 L86 40", L4, 'stroke-width="12"'),
       luz4("M72 34 L86 40", "#ffe0c0", 7),
-      risco4("M77 33 L80 40", 2),
-      g("translate(16 74) rotate(-14) scale(.62) translate(-60 -60)", madeira),
+      risco6("M77 33 L80 40", 2),
+      g("translate(16 74) rotate(-14) scale(.62) translate(-60 -60)", madeira3),
       e(18, 104, 9, 9, "#e0a35c")
     ].join("")),
-    vaso: () => prop("#6a5a9a", "#7c6cb0", [g("translate(0 -4)", vasoBase()), flat("M30 66 Q60 78 92 64 L94 74 Q60 88 28 76Z", "#ffd9a0"), eyes(e(46, 66, 9, 10, "#fff") + e(74, 66, 9, 10, "#fff") + dot(49, 68, 4) + dot(77, 68, 4)), risco4("M38 52 L54 56 M82 52 L66 56", 4), e(60, 92, 11, 9, "#4b1c22"), flat("M52 96 Q60 90 68 96 Q60 102 52 96Z", "#e8708a"), p("M96 58 L88 66 L94 74", L4, 'stroke-width="2.6"'), luz4("M104 30 L112 22 M108 42 H118 M16 30 L8 22 M12 42 H2")].join("")),
-    grama: () => prop("#e0b84a", "#ecca66", [...[[14, -18], [30, -8], [46, 4], [62, -4], [78, 8], [94, 16], [106, 20]].map(([x, a], i) => g(`translate(${x} 118) rotate(${a})`, p(`M-10 6 Q-8 -30 0 ${-54 - i % 3 * 8} Q8 -30 10 6Z`, i % 2 ? "#4f9a4a" : "#69b85a"))), g("translate(66 40) rotate(62) scale(.72) translate(-60 -56)", madeira), luz4("M10 60 Q50 34 104 66", "#fff", 6), e(30, 44, 9, 9, "#ff5f7a"), dot(27, 41, 2.4, "#fff"), p("M94 86 L102 76 L110 86 L102 96Z", "#59e0c0"), p("M20 78 L26 70 L32 78 L26 86Z", "#ffe46b")].join("")),
-    fadinha: () => mugshot("#5a4a8a", "#6c5a9e", [p("M44 72 Q6 62 6 24 Q34 26 52 60Z M76 72 Q114 62 114 24 Q86 26 68 60Z", "#c8f0ff"), luz4("M16 34 L42 60 M104 34 L78 60", "#fff", 3), p("M36 122 Q38 92 60 90 Q82 92 84 122Z", "#ff8ab8"), p("M36 58 Q36 34 60 34 Q84 34 84 58 Q84 84 60 88 Q36 84 36 58Z", "#ffe0b8"), p("M34 56 Q30 22 60 24 Q90 22 86 56 Q78 38 60 40 Q42 38 34 56Z", "#d8d3e3"), e(60, 18, 11, 9, "#d8d3e3"), eyes(e(50, 60, 6, 6.5, "#fff") + e(70, 60, 6, 6.5, "#fff") + dot(51, 61, 2.8) + dot(69, 61, 2.8)), risco4("M42 50 L56 54 M78 50 L64 54", 4), e(60, 76, 8, 7, "#4b1c22"), p("M72 86 L104 72 V108 L72 96Z", "#ffd34d"), e(74, 91, 6, 7, "#ffe0b8"), luz4("M110 78 L118 74 M112 90 H120 M110 102 L118 106")].join("")),
+    vaso: () => prop("#6a5a9a", "#7c6cb0", [g("translate(0 -4)", vasoBase()), flat("M30 66 Q60 78 92 64 L94 74 Q60 88 28 76Z", "#ffd9a0"), eyes(e(46, 66, 9, 10, "#fff") + e(74, 66, 9, 10, "#fff") + dot(49, 68, 4) + dot(77, 68, 4)), risco6("M38 52 L54 56 M82 52 L66 56", 4), e(60, 92, 11, 9, "#4b1c22"), flat("M52 96 Q60 90 68 96 Q60 102 52 96Z", "#e8708a"), p("M96 58 L88 66 L94 74", L4, 'stroke-width="2.6"'), luz4("M104 30 L112 22 M108 42 H118 M16 30 L8 22 M12 42 H2")].join("")),
+    grama: () => prop("#e0b84a", "#ecca66", [...[[14, -18], [30, -8], [46, 4], [62, -4], [78, 8], [94, 16], [106, 20]].map(([x, a], i) => g(`translate(${x} 118) rotate(${a})`, p(`M-10 6 Q-8 -30 0 ${-54 - i % 3 * 8} Q8 -30 10 6Z`, i % 2 ? "#4f9a4a" : "#69b85a"))), g("translate(66 40) rotate(62) scale(.72) translate(-60 -56)", madeira3), luz4("M10 60 Q50 34 104 66", "#fff", 6), e(30, 44, 9, 9, "#ff5f7a"), dot(27, 41, 2.4, "#fff"), p("M94 86 L102 76 L110 86 L102 96Z", "#59e0c0"), p("M20 78 L26 70 L32 78 L26 86Z", "#ffe46b")].join("")),
+    fadinha: () => mugshot("#5a4a8a", "#6c5a9e", [p("M44 72 Q6 62 6 24 Q34 26 52 60Z M76 72 Q114 62 114 24 Q86 26 68 60Z", "#c8f0ff"), luz4("M16 34 L42 60 M104 34 L78 60", "#fff", 3), p("M36 122 Q38 92 60 90 Q82 92 84 122Z", "#ff8ab8"), p("M36 58 Q36 34 60 34 Q84 34 84 58 Q84 84 60 88 Q36 84 36 58Z", "#ffe0b8"), p("M34 56 Q30 22 60 24 Q90 22 86 56 Q78 38 60 40 Q42 38 34 56Z", "#d8d3e3"), e(60, 18, 11, 9, "#d8d3e3"), eyes(e(50, 60, 6, 6.5, "#fff") + e(70, 60, 6, 6.5, "#fff") + dot(51, 61, 2.8) + dot(69, 61, 2.8)), risco6("M42 50 L56 54 M78 50 L64 54", 4), e(60, 76, 8, 7, "#4b1c22"), p("M72 86 L104 72 V108 L72 96Z", "#ffd34d"), e(74, 91, 6, 7, "#ffe0b8"), luz4("M110 78 L118 74 M112 90 H120 M110 102 L118 106")].join("")),
     osso: () => prop("#c25a7a", "#d06e8c", [g("rotate(8 60 60)", p("M18 22 Q22 8 34 16 Q46 10 44 24 L78 44 Q92 52 88 68 L80 98 Q94 100 88 110 Q82 122 72 112 Q60 118 58 104 Q60 96 66 94 L70 66 L34 42 Q24 46 18 36 Q10 28 18 22Z", "#fff3dc") + flat("M86 66 L78 98 L88 104 Q80 114 74 108 L78 70 Q80 58 62 48 L78 46 Q90 54 86 66Z", "#dcc8a0")), luz4("M26 74 Q34 100 58 116 M14 82 Q20 98 32 110 M66 14 Q92 18 106 42", "#ffe0ea", 5)].join("")),
-    lince_jovem: () => mugshot("#c8783a", "#d68c50", [p("M22 124 Q26 98 46 92 H74 Q94 98 98 124Z", "#59a0c8"), g("translate(60 62) scale(.94) translate(-60 -60)", lince({ pelo: "#f0bc74", olho: "#ffd34d", bravo: true })), p("M38 34 Q60 22 82 34 L80 44 Q60 32 40 44Z", "#c8683c"), risco4("M52 30 L56 40 M70 30 L66 39", 2.6), p("M52 82 L56 90 L60 82Z M60 82 L64 90 L68 82Z", "#fff", 'stroke-width="2"'), g("translate(102 88) rotate(24) scale(.55) translate(-60 -60)", madeira), caco(14, 106, 14), caco(24, 116, -40, 0.8)].join("")),
-    escudo_madeira: () => prop("#4a7a5a", "#5c906c", [p("M20 20 Q60 4 100 20 Q104 80 60 114 Q16 80 20 20Z", "#a8673c"), flat("M98 22 Q100 78 62 111 Q84 70 78 14Z", "#7e4828"), risco4("M46 14 V104 M74 14 V104", 2.6), p("M20 20 Q60 4 100 20 Q104 80 60 114 Q16 80 20 20Z", L4, 'stroke="#ffd34d" stroke-width="4"'), e(60, 52, 15, 14, "#fff0d6"), ...[[40, 34], [54, 26], [68, 27], [81, 35]].map(([x, y]) => e(x, y, 6.5, 8, "#fff0d6")), p("M88 72 Q82 86 92 96 Q104 88 98 74 Q94 80 92 66Z", "#ff8a2f", 'stroke-width="2.8"'), flat("M91 82 Q90 90 93 92 Q98 88 95 82Z", "#ffe46b")].join("")),
-    cavalo_emburrado: () => mugshot("#7a8a4a", "#8e9e5c", [p("M46 124 Q42 96 50 84 L88 70 Q104 92 102 124Z", "#9a5a3a"), p("M56 26 L52 4 L70 20Z M80 22 L90 2 L92 28Z", "#9a5a3a"), p("M54 26 Q74 12 92 28 Q100 52 90 78 Q82 92 62 90 L36 100 Q14 102 14 84 Q14 72 30 66 L48 50Z", "#9a5a3a"), flat("M90 30 Q98 52 88 76 Q82 88 66 88 Q84 62 78 24Z", "#74402a"), p("M36 100 Q14 102 14 84 Q14 72 30 66 Q44 74 42 98Z", "#f0d8b8"), p("M82 14 Q108 18 108 50 Q116 74 106 98 Q98 82 96 66 Q92 40 76 26Z", "#ffe9c0"), eyes(e(62, 48, 8.5, 8, "#fff") + dot(60, 51, 3.8)), p("M50 40 L74 47", L4, 'stroke-width="7"'), dot(22, 80, 2.6), dot(31, 77, 2.6), risco4("M18 94 Q28 86 38 93", 3.4), p("M20 -6 Q6 6 14 14", L4), g("translate(16 34) rotate(8)", luz4("M-6 -16 L-3 -4 M0 -20 V-4 M7 -16 L3 -4", "#69b85a", 6) + p("M-9 -6 Q0 -12 9 -6 L1 26Z", "#ff8a2f") + risco4("M-5 2 H2 M-1 10 H4", 2))].join("")),
-    bau_grande: () => prop("#3f4a8a", "#5260a4", [g("translate(0 8)", bau(true)), g("translate(60 34) rotate(-6)", r(-17, -26, 34, 46, "#fffaf0", 4) + r(-11, -20, 22, 20, "#59a0c8", 2) + risco4("M-10 8 H10 M-10 14 H6", 2.6)), luz4("M24 20 L14 8 M96 20 L106 8 M60 -2 V-8 M12 40 H2 M108 40 H118"), brilho(28, 46, 0.7), brilho(94, 44, 0.8)].join("")),
-    coruja_tagarela: () => mugshot("#6a4a7a", "#7e5c90", [p("M22 124 Q18 78 40 70 H80 Q102 78 98 124Z", "#7a5f8f"), p("M40 124 Q38 92 60 88 Q82 92 80 124Z", "#e8d8f0"), p("M30 34 L20 8 L48 22Z M90 34 L100 8 L72 22Z", "#7a5f8f"), p("M26 52 Q26 20 60 20 Q94 20 94 52 Q92 82 60 86 Q28 82 26 52Z", "#9a7ab0"), eyes(e(44, 50, 15, 15, "#fff") + e(76, 50, 15, 15, "#fff") + dot(46, 50, 5) + dot(74, 50, 5)), p("M50 66 L60 62 L70 66 L60 74Z M52 76 L60 73 L68 76 L60 86Z", "#ffb340"), p("M64 96 H118 V116 H84 L74 124 L76 116 H64Z", "#fffaf0"), risco4("M72 103 H110 M72 110 H98", 2.8), p("M2 88 H36 V106 H28 L30 114 L18 106 H2Z", "#ffe46b"), risco4("M8 97 H30", 2.8)].join("")),
-    golpe_giratorio: () => prop("#d8603a", "#e6784e", [e(60, 72, 54, 30, L4, 'stroke="#fff3c8" stroke-width="11"'), e(60, 72, 54, 30, L4, 'stroke-width="3" stroke-dasharray="60 22"'), e(60, 72, 38, 19, L4, 'stroke="#ffd34d" stroke-width="6" stroke-dasharray="70 20"'), g("translate(60 50) scale(.62) translate(-60 -60)", lince({ olho: "#fff" }) + e(45, 55, 9, 9, "#fff") + e(75, 55, 9, 9, "#fff") + risco4("M45 55 m-5 0 a5 5 0 1 1 5 5 a3 3 0 1 1 0 -4 M75 55 m-5 0 a5 5 0 1 1 5 5 a3 3 0 1 1 0 -4", 2.2)), g("translate(100 84) rotate(108) scale(.6) translate(-60 -90)", madeira), caco(16, 32, 20, 0.9), caco(104, 26, -24, 0.9, "#5b8fd0")].join("")),
+    lince_jovem: () => mugshot("#c8783a", "#d68c50", [p("M22 124 Q26 98 46 92 H74 Q94 98 98 124Z", "#59a0c8"), g("translate(60 62) scale(.94) translate(-60 -60)", lince({ pelo: "#f0bc74", olho: "#ffd34d", bravo: true })), p("M38 34 Q60 22 82 34 L80 44 Q60 32 40 44Z", "#c8683c"), risco6("M52 30 L56 40 M70 30 L66 39", 2.6), p("M52 82 L56 90 L60 82Z M60 82 L64 90 L68 82Z", "#fff", 'stroke-width="2"'), g("translate(102 88) rotate(24) scale(.55) translate(-60 -60)", madeira3), caco(14, 106, 14), caco(24, 116, -40, 0.8)].join("")),
+    escudo_madeira: () => prop("#4a7a5a", "#5c906c", [p("M20 20 Q60 4 100 20 Q104 80 60 114 Q16 80 20 20Z", "#a8673c"), flat("M98 22 Q100 78 62 111 Q84 70 78 14Z", "#7e4828"), risco6("M46 14 V104 M74 14 V104", 2.6), p("M20 20 Q60 4 100 20 Q104 80 60 114 Q16 80 20 20Z", L4, 'stroke="#ffd34d" stroke-width="4"'), e(60, 52, 15, 14, "#fff0d6"), ...[[40, 34], [54, 26], [68, 27], [81, 35]].map(([x, y]) => e(x, y, 6.5, 8, "#fff0d6")), p("M88 72 Q82 86 92 96 Q104 88 98 74 Q94 80 92 66Z", "#ff8a2f", 'stroke-width="2.8"'), flat("M91 82 Q90 90 93 92 Q98 88 95 82Z", "#ffe46b")].join("")),
+    cavalo_emburrado: () => mugshot("#7a8a4a", "#8e9e5c", [p("M46 124 Q42 96 50 84 L88 70 Q104 92 102 124Z", "#9a5a3a"), p("M56 26 L52 4 L70 20Z M80 22 L90 2 L92 28Z", "#9a5a3a"), p("M54 26 Q74 12 92 28 Q100 52 90 78 Q82 92 62 90 L36 100 Q14 102 14 84 Q14 72 30 66 L48 50Z", "#9a5a3a"), flat("M90 30 Q98 52 88 76 Q82 88 66 88 Q84 62 78 24Z", "#74402a"), p("M36 100 Q14 102 14 84 Q14 72 30 66 Q44 74 42 98Z", "#f0d8b8"), p("M82 14 Q108 18 108 50 Q116 74 106 98 Q98 82 96 66 Q92 40 76 26Z", "#ffe9c0"), eyes(e(62, 48, 8.5, 8, "#fff") + dot(60, 51, 3.8)), p("M50 40 L74 47", L4, 'stroke-width="7"'), dot(22, 80, 2.6), dot(31, 77, 2.6), risco6("M18 94 Q28 86 38 93", 3.4), p("M20 -6 Q6 6 14 14", L4), g("translate(16 34) rotate(8)", luz4("M-6 -16 L-3 -4 M0 -20 V-4 M7 -16 L3 -4", "#69b85a", 6) + p("M-9 -6 Q0 -12 9 -6 L1 26Z", "#ff8a2f") + risco6("M-5 2 H2 M-1 10 H4", 2))].join("")),
+    bau_grande: () => prop("#3f4a8a", "#5260a4", [g("translate(0 8)", bau(true)), g("translate(60 34) rotate(-6)", r(-17, -26, 34, 46, "#fffaf0", 4) + r(-11, -20, 22, 20, "#59a0c8", 2) + risco6("M-10 8 H10 M-10 14 H6", 2.6)), luz4("M24 20 L14 8 M96 20 L106 8 M60 -2 V-8 M12 40 H2 M108 40 H118"), brilho(28, 46, 0.7), brilho(94, 44, 0.8)].join("")),
+    coruja_tagarela: () => mugshot("#6a4a7a", "#7e5c90", [p("M22 124 Q18 78 40 70 H80 Q102 78 98 124Z", "#7a5f8f"), p("M40 124 Q38 92 60 88 Q82 92 80 124Z", "#e8d8f0"), p("M30 34 L20 8 L48 22Z M90 34 L100 8 L72 22Z", "#7a5f8f"), p("M26 52 Q26 20 60 20 Q94 20 94 52 Q92 82 60 86 Q28 82 26 52Z", "#9a7ab0"), eyes(e(44, 50, 15, 15, "#fff") + e(76, 50, 15, 15, "#fff") + dot(46, 50, 5) + dot(74, 50, 5)), p("M50 66 L60 62 L70 66 L60 74Z M52 76 L60 73 L68 76 L60 86Z", "#ffb340"), p("M64 96 H118 V116 H84 L74 124 L76 116 H64Z", "#fffaf0"), risco6("M72 103 H110 M72 110 H98", 2.8), p("M2 88 H36 V106 H28 L30 114 L18 106 H2Z", "#ffe46b"), risco6("M8 97 H30", 2.8)].join("")),
+    golpe_giratorio: () => prop("#d8603a", "#e6784e", [e(60, 72, 54, 30, L4, 'stroke="#fff3c8" stroke-width="11"'), e(60, 72, 54, 30, L4, 'stroke-width="3" stroke-dasharray="60 22"'), e(60, 72, 38, 19, L4, 'stroke="#ffd34d" stroke-width="6" stroke-dasharray="70 20"'), g("translate(60 50) scale(.62) translate(-60 -60)", lince({ olho: "#fff" }) + e(45, 55, 9, 9, "#fff") + e(75, 55, 9, 9, "#fff") + risco6("M45 55 m-5 0 a5 5 0 1 1 5 5 a3 3 0 1 1 0 -4 M75 55 m-5 0 a5 5 0 1 1 5 5 a3 3 0 1 1 0 -4", 2.2)), g("translate(100 84) rotate(108) scale(.6) translate(-60 -90)", madeira3), caco(16, 32, 20, 0.9), caco(104, 26, -24, 0.9, "#5b8fd0")].join("")),
     templo_agua: () => prop("#2f6a9a", "#3f7eb0", [p("M12 48 L60 10 L108 48Z", "#d8e4e8"), p("M22 48 H98 V104 H22Z", "#b8ccd4"), ...[30, 48, 72, 90].map((x) => r(x - 6, 50, 12, 54, "#f0f6f8", 2)), p("M52 104 V76 Q60 66 68 76 V104Z", "#2a3f5a"), e(60, 34, 8, 8, "#59c9ff"), p("M0 88 Q15 76 30 88 T60 88 T90 88 T120 88 V122 H0Z", "#3fa8e0"), luz4("M4 100 Q18 92 32 100 T62 100 M66 110 Q80 102 94 110 T118 108", "#c8f0ff", 4), g("translate(98 78) rotate(28)", e(0, 0, 7, 7, "#ffd34d") + dot(0, 0, 2.4) + p("M0 7 V24 M0 18 H7 M0 24 H7", L4, 'stroke-width="7"') + luz4("M0 8 V24 M0 18 H6 M0 24 H6", "#ffd34d", 3))].join("")),
     ferreiro: () => mugshot("#8a4a3a", "#a05a46", [p("M4 124 Q4 88 34 78 H86 Q116 88 116 124Z", "#b07850"), p("M30 80 H90 L94 124 H26Z", "#6a4a3a"), p("M22 54 Q20 22 60 20 Q100 22 98 54 Q98 88 60 92 Q22 88 22 54Z", "#c08a5e"), flat("M96 54 Q96 84 64 90 Q88 62 78 26 Q96 34 96 54Z", "#97673e"), p("M26 44 Q26 12 60 12 Q94 12 94 44 Q60 32 26 44Z", "#e8743a"), r(24, 36, 72, 11, "#8f98a8", 5), e(43, 41, 11, 9, "#8fd6ff"), e(77, 41, 11, 9, "#8fd6ff"), eyes(dot(47, 62, 3.6) + dot(73, 62, 3.6)), p("M46 64 Q60 54 74 64 Q76 76 60 77 Q44 76 46 64Z", "#d89a6a"), p("M30 76 Q36 110 60 112 Q84 110 90 76 Q76 90 60 82 Q44 90 30 76Z", "#e8743a"), p("M50 90 Q60 96 70 90", L4), g("translate(100 84) rotate(18)", r(-5, -4, 10, 44, "#a8673c", 3) + r(-20, -26, 40, 24, "#8f98a8", 4) + flat("M18 -24 V-4 H4 V-24Z", "#6c7588")), brilho(82, 48, 0.8, "#ffb347")].join("")),
-    guardiao_pedra: () => mugshot("#4a6a7a", "#5c7e90", [p("M2 124 L8 86 L34 74 H86 L112 86 L118 124Z", "#8d9a94"), flat("M116 124 L110 88 L88 76 L82 124Z", "#6a7874"), p("M28 76 L20 34 L38 14 H82 L100 34 L92 76 L78 88 H42Z", "#a9b8b0"), flat("M98 35 L90 75 L77 86 H64 Q86 56 78 16 H81Z", "#7f8f88"), p("M34 46 H86 V60 H34Z", "#2c3a42"), eyes(dot(48, 53, 5, "#8dffb8") + dot(72, 53, 5, "#8dffb8")), risco4("M46 74 H74 M53 70 V78 M67 70 V78", 3), risco4("M36 22 L46 30 L42 38 M88 96 L78 104 L84 114", 3), p("M18 40 Q30 28 40 34 L38 14 L24 28Z", "#6fae5a"), p("M46 14 Q48 2 62 2 Q78 2 80 14 Q62 20 46 14Z", "#a8673c"), e(62, 4, 9, 8, "#59c9ff"), dot(65, 2, 1.8), p("M71 4 L78 6 L70 8Z", "#ffb340", 'stroke-width="2"'), e(60, 104, 13, 11, "#6a7874"), luz4("M60 97 V111 M53 104 H67", "#8dffb8", 4)].join("")),
+    guardiao_pedra: () => mugshot("#4a6a7a", "#5c7e90", [p("M2 124 L8 86 L34 74 H86 L112 86 L118 124Z", "#8d9a94"), flat("M116 124 L110 88 L88 76 L82 124Z", "#6a7874"), p("M28 76 L20 34 L38 14 H82 L100 34 L92 76 L78 88 H42Z", "#a9b8b0"), flat("M98 35 L90 75 L77 86 H64 Q86 56 78 16 H81Z", "#7f8f88"), p("M34 46 H86 V60 H34Z", "#2c3a42"), eyes(dot(48, 53, 5, "#8dffb8") + dot(72, 53, 5, "#8dffb8")), risco6("M46 74 H74 M53 70 V78 M67 70 V78", 3), risco6("M36 22 L46 30 L42 38 M88 96 L78 104 L84 114", 3), p("M18 40 Q30 28 40 34 L38 14 L24 28Z", "#6fae5a"), p("M46 14 Q48 2 62 2 Q78 2 80 14 Q62 20 46 14Z", "#a8673c"), e(62, 4, 9, 8, "#59c9ff"), dot(65, 2, 1.8), p("M71 4 L78 6 L70 8Z", "#ffb340", 'stroke-width="2"'), e(60, 104, 13, 11, "#6a7874"), luz4("M60 97 V111 M53 104 H67", "#8dffb8", 4)].join("")),
     espada_lendaria: () => prop("#7a4aa0", "#8f5eb6", [luz4("M60 60 L-6 20 M60 60 L126 20 M60 60 L30 -8 M60 60 L90 -8", "#ffe46b", 9), g("rotate(10 60 60) translate(0 -2)", lendaria), brilho(24, 40, 1), brilho(98, 52, 0.8), brilho(34, 98, 0.7)].join("")),
-    espada_madeira: () => prop("#5a8a4a", "#6c9e5a", g("rotate(24 60 60)", madeira) + brilho(94, 26, 0.8) + risco4("M30 30 L22 24 M36 22 L32 12", 3)),
+    espada_madeira: () => prop("#5a8a4a", "#6c9e5a", g("rotate(24 60 60)", madeira3) + brilho(94, 26, 0.8) + risco6("M30 30 L22 24 M36 22 L32 12", 3)),
     espada_montanha: () => prop("#3a4a6a", "#4a5c80", g("rotate(18 60 60) translate(0 2)", montanha) + brilho(24, 32, 0.9, "#ffb347") + brilho(100, 86, 0.8, "#ffb347") + brilho(20, 82, 0.6, "#ffb347")),
     // Passivas: o ícone do baú mostra o próximo item.
     bau_bomba: () => prop("#a83a3a", "#be4e4e", bomba),
     bau_gancho: () => prop("#3a6aa8", "#4c7ebe", [p("M14 104 Q40 100 62 66", L4, 'stroke-width="12" stroke-dasharray="1 15"'), luz4("M14 104 Q40 100 62 66", "#ffd34d", 6), fio4("M60 70 L78 46", "#c8d0dd", 8), p("M74 52 Q56 20 88 12 Q116 12 110 44 L116 42 L106 60 L92 48 L99 47 Q102 24 88 25 Q74 30 86 46Z", "#e6ecf7")].join("")),
-    bau_espada: () => prop("#4a8a5a", "#5ca06e", g("rotate(24 60 60)", madeira)),
+    bau_espada: () => prop("#4a8a5a", "#5ca06e", g("rotate(24 60 60)", madeira3)),
     quebra_tudo: () => prop("#8a5a2a", "#a06e3a", [caco(30, 34, 10, 1.7), caco(90, 30, 60, 1.6), caco(24, 86, -30, 1.7), caco(96, 88, 120, 1.7), caco(60, 104, 40, 1.4, "#5b8fd0"), caco(60, 16, 80, 1.3, "#5b8fd0"), p("M60 34 L68 50 L86 48 L74 62 L84 78 L66 74 L58 90 L52 74 L34 78 L44 62 L34 46 L52 50Z", "#ffe46b")].join(""))
   };
 
@@ -10200,84 +11049,6 @@ ${caixas}<path d="M88 288q14-26 24-6t24-4 26 0 30-4" fill="none" stroke="#3d4aa8
     // Shinobi
     espia: () => idPhoto("#2a2f5a", "#46508a", [e(98, 20, 14, 14, "#fff3c8"), p("M-4 108 Q30 92 60 98 Q90 92 124 108 V126 H-4Z", "#c2314f"), p("M10 108 V124 M30 102 V124 M50 100 V124 M70 100 V124 M90 102 V124 M110 108 V124", "none", 'stroke-width="3"'), p("M22 104 Q24 80 46 76 L74 76 Q96 80 98 104 Q60 92 22 104Z", "#3a3f7a"), p("M30 52 Q30 20 60 20 Q90 20 90 52 Q90 78 60 84 Q30 78 30 52Z", "#3a3f7a"), flat("M88 52 Q88 76 62 82 Q84 58 76 24 Q88 34 88 52Z", "#282c5c"), p("M34 44 Q60 36 86 44 L84 60 Q60 54 36 60Z", "#ffd2a6"), eyes(e(48, 51, 7, 7, "#fff") + e(72, 51, 7, 7, "#fff") + dot(51, 52, 3.2) + dot(75, 52, 3.2)), p("M39 42 L55 44 M81 42 L65 44", "none", 'stroke-width="3.400"'), p("M86 34 Q106 28 116 40 M88 40 Q106 42 112 54", "none", 'stroke-width="10"'), p("M86 34 Q106 28 116 40 M88 40 Q106 42 112 54", "none", 'stroke="#ff5f7a" stroke-width="5"'), p("M44 66 H76", "none", 'stroke-width="2.400"'), g("translate(20 84) rotate(-18)", r(-13, -9, 13, 18, "#e0a63a", 2) + r(0, -12, 15, 24, "#ffd34d", 2) + p("M15 -9 V9", "none", 'stroke="#bfe9ff" stroke-width="4"'))].join("")),
     manual: () => prop("#8a5fc4", "#9e76d4", [g("rotate(-7 60 60)", p("M12 16 H58 Q60 16 60 22 Q60 16 62 16 H108 V106 H62 Q60 106 60 110 Q60 106 58 106 H12Z", "#fffaf0") + p("M60 20 V108", "none", 'stroke-width="3"') + g("translate(36 46) rotate(40)", p("M-3 10 V-22 L0 -28 L3 -22 V10Z", "#e6ecf7", 'stroke-width="2.600"') + p("M-9 10 H9 M0 10 V20", "none", 'stroke-width="5"')) + p("M22 82 H50 M22 92 H44", "none", 'stroke-width="3"') + g("translate(84 44) rotate(220)", p("M-3 10 V-22 L0 -28 L3 -22 V10Z", "#e6ecf7", 'stroke-width="2.600"') + p("M-9 10 H9 M0 10 V20", "none", 'stroke-width="5"')) + p("M68 26 L102 66 M102 26 L68 66", "none", 'stroke="#ff4f6b" stroke-width="5"') + p("M70 82 H100 M70 92 H92", "none", 'stroke-width="3"') + text(20, 32, 15, "1") + text(70, 32, 15, "2"))].join(""))
-  };
-
-  // src/ui/art/characters/descobertas.js
-  var J = (b2) => b2.join("");
-  var aco2 = "#dfe5ee";
-  var acoEsc2 = "#a3adc0";
-  var rubro2 = "#e23b4e";
-  var ouro = "#ffd34d";
-  var verde = "#7bd15a";
-  var madeira2 = "#b9793f";
-  var linha2 = (d, c, w) => p(d, "none", `stroke-width="${w + 6}"`) + p(d, "none", `stroke="${c}" stroke-width="${w}"`);
-  var risco5 = (d, c, w = 4) => p(d, "none", `stroke="${c}" stroke-width="${w}"`);
-  var olhos = (x1, x2, y, R3 = 7, dx = 0) => eyes(e(x1, y, R3, R3 + 1, "#fff") + e(x2, y, R3, R3 + 1, "#fff") + dot(x1 + dx, y + 1, R3 * 0.45) + dot(x2 + dx, y + 1, R3 * 0.45));
-  var placa = (x, y, w, h, t2, s, rot = 0, cor2 = "#fff", tinta = INK) => g(`rotate(${rot} ${x + w / 2} ${y + h / 2})`, r(x, y, w, h, cor2, 3) + text(x + w / 2, y + h / 2 + s * 0.36, s, t2, tinta, "", w - 10));
-  var corpo = (cor2, y = 92) => p(`M12 124 Q16 ${y + 8} 44 ${y} H76 Q104 ${y + 8} 108 124Z`, cor2);
-  var verdeC = (b2) => idPhoto("#4c8a4f", "#8fc46a", J(b2));
-  var brasa = (b2) => idPhoto("#7a3f1f", "#d9843c", J(b2));
-  var roxo = (b2) => idPhoto("#3a2468", "#8a4fc4", J(b2));
-  var ciano = (b2) => idPhoto("#1f5f6b", "#4fb0bd", J(b2));
-  var noite = (b2) => prop("#2a2f5a", "#363d70", J(b2));
-  var quente = (b2) => prop("#8f2436", "#a93347", J(b2));
-  var azul = (b2) => prop("#2c4b9c", "#3a60bd", J(b2));
-  var descobertasArte = {
-    // ---------- Caçador ----------
-    motoboy: () => brasa([p("M-4 40 H26 M-6 58 H20 M-4 76 H16", "none", `stroke="${ouro}" stroke-width="5"`), e(34, 100, 16, 16, "#3b3560"), e(92, 100, 16, 16, "#3b3560"), e(34, 100, 6, 6, acoEsc2), e(92, 100, 6, 6, acoEsc2), p("M22 88 Q30 70 52 74 L62 86 L80 64 L96 62 L98 82 L84 98 H48Z", rubro2), r(14, 48, 34, 28, "#2f8f6b", 3), text(31, 67, 13, "24H", "#fff", "", 24), p("M50 78 Q50 52 66 50 L84 70 L72 86Z", "#3b5aa8"), linha2("M72 58 L94 60", "#3b5aa8", 7), e(68, 32, 22, 21, "#ff8a2f"), p("M66 24 H92 Q94 42 80 44 H66Z", "#8fe3ff"), risco5("M72 29 L82 29", "#fff"), p("M48 24 L40 16 M54 14 L50 4", "none", `stroke="${ouro}" stroke-width="4"`)]),
-    plano_carreira: () => azul([p("M10 108 V88 H34 V68 H58 V48 H82 V28 H110 V108Z", "#7fc46b"), flat("M84 30 H108 V106 H88Z", "#5a9a4c"), risco5("M10 88 H34 V68 H58 V48 H82 V28 H110", "#fff", 3), g("translate(22 74)", e(0, -8, 9, 9, "#8fd05a") + dot(-3, -8, 1.8) + dot(4, -8, 1.8) + p("M-8 14 Q0 -4 8 14Z", rubro2)), g("translate(96 12)", p("M-14 -6 L-9 6 H9 L14 -6 L6 0 L0 -9 L-6 0Z", ouro)), risco5("M30 58 Q42 30 70 22 M60 16 L72 21 L64 31", ouro, 5), placa(14, 94, 60, 18, "PLENO?", 13, -3)]),
-    // ---------- Shinobi ----------
-    sombra_aluguel: () => roxo([p("M14 124 Q6 70 30 44 Q24 8 60 8 Q96 8 90 44 Q114 70 106 124 Q94 112 84 124 Q72 112 60 124 Q48 112 36 124 Q26 112 14 124Z", "#241b46"), flat("M90 46 Q112 72 104 120 Q96 112 86 120 Q94 60 70 12 Q92 14 90 46Z", "#17102f"), eyes(p("M36 48 Q46 36 56 50 Q46 56 36 48Z M84 48 Q74 36 64 50 Q74 56 84 48Z", "#d9c2ff") + dot(47, 48, 2.6) + dot(73, 48, 2.6)), risco5("M46 68 Q60 78 74 68", "#d9c2ff", 4), g("rotate(-10 60 98)", r(32, 86, 56, 24, ouro, 3) + text(60, 103, 14, "ALUGA-SE", INK, "", 48)), e(104, 20, 11, 11, "#ffe46b")]),
-    dardos_bar: () => brasa([g("translate(94 28)", e(0, 0, 24, 24, "#3b3560") + e(0, 0, 17, 17, "#fff") + e(0, 0, 10, 10, rubro2) + dot(0, 0, 3) + risco5("M0 0 L-16 -12", ouro, 4)), corpo("#3b8f69"), p("M44 92 L60 108 L76 92", "#eab690"), p("M30 62 Q26 26 56 24 Q86 26 82 62 L76 80 Q56 96 36 80Z", "#eab690"), flat("M82 60 L75 80 Q66 90 58 90 Q78 72 72 28 Q84 40 82 60Z", "#cb9069"), p("M24 70 Q14 18 56 14 Q98 18 88 70 Q84 40 66 38 Q46 48 32 44 Q26 54 24 70Z", "#d9592f"), olhos(44, 68, 60, 7, -1), p("M35 50 L52 53 M78 50 L62 54", "none", 'stroke-width="4.5"'), p("M46 78 Q58 84 68 74", "none", 'stroke-width="4"'), g("translate(18 96)", r(-12, -14, 24, 30, "#ffb347", 3) + p("M12 -8 H20 V10 H12", "none") + p("M-14 -14 Q-10 -24 0 -20 Q10 -26 14 -14Z", "#fff"))]),
-    sensei: () => azul([r(8, 8, 104, 86, "#2c2440", 6), r(15, 15, 90, 66, "#d9843c", 2), p("M34 81 Q36 66 50 62 H72 Q86 66 88 81Z", "#3b3560"), e(61, 46, 19, 20, "#f0c39a"), p("M42 40 Q40 22 61 22 Q82 22 80 40 Q61 30 42 40Z", "#e8e6f0"), p("M46 54 Q61 48 76 54 Q74 80 61 82 Q48 80 46 54Z", "#e8e6f0"), eyes(p("M48 44 H57 M65 44 H74", "none", 'stroke-width="4"')), p("M55 57 Q61 60 67 57", "none", 'stroke-width="3"'), r(18, 18, 26, 11, rubro2, 3, 'stroke-width="2.4"'), text(31, 26.5, 8, "MUDO", "#fff", "", 20), g("translate(96 72)", e(0, 0, 8, 8, rubro2, 'stroke-width="2.6"') + risco5("M-4 -4 L4 4", "#fff", 3)), p("M44 94 H76 L82 110 H38Z", acoEsc2), r(26, 108, 68, 8, aco2, 3)]),
-    kunai_dourada: () => quente([p("M60 60 L4 16 L16 4Z M60 60 L116 16 L104 4Z M60 60 L4 104 L16 116Z M60 60 L116 104 L104 116Z", "#c9485a", 'stroke="none"'), g("rotate(18 60 60) translate(60 56) scale(1.55)", p("M0 -34 L11 -8 L0 8 L-11 -8Z", ouro) + flat("M1 -30 L9 -8 L1 5Z", "#d99a2b") + r(-4, 6, 8, 16, "#8a2f55", 1) + e(0, 28, 5.5, 5.5, "none", 'stroke-width="6.5"') + e(0, 28, 5.5, 5.5, "none", `stroke="${ouro}" stroke-width="2.6"`)), p("M26 30 L30 40 L40 44 L30 48 L26 58 L22 48 L12 44 L22 40Z M98 66 L101 74 L109 77 L101 80 L98 88 L95 80 L87 77 L95 74Z", "#fffbe6", 'stroke-width="2.6"')]),
-    // ---------- Hacker ----------
-    encaminhado: () => prop("#1f7a55", "#2c9268", J([g("rotate(-5 56 34)", p("M8 12 H96 Q102 12 102 18 V46 Q102 52 96 52 H28 L14 64 V52 H8 Q2 52 2 46 V18 Q2 12 8 12Z", "#e9ffe0") + text(52, 27, 9, "ENCAMINHADO", "#6a8a7a", "", 66) + risco5("M14 36 H86 M14 44 H62", INK, 3)), g("rotate(4 66 84)", p("M22 66 H110 Q116 66 116 72 V98 Q116 104 110 104 V116 L96 104 H22 Q16 104 16 98 V72 Q16 66 22 66Z", "#fff") + p("M30 74 L46 85 L30 96Z M48 74 L64 85 L48 96Z", "#3fb6c9") + text(88, 92, 20, "×99", rubro2, "", 36))])),
-    assembleia: () => ciano([corpo("#8d95a8", 94), r(40, 100, 40, 16, "#2c2440", 3), risco5("M46 108 H52 M58 108 H64 M70 108 H76", verde, 4), linha2("M60 24 V8", acoEsc2, 4), e(60, 6, 6, 6, rubro2), r(28, 24, 64, 60, "#c8d0dd", 12), flat("M80 25 Q91 26 91 36 V72 Q91 83 78 83 Q86 60 80 25Z", "#9aa5ba"), eyes(r(38, 42, 17, 13, "#2c2440", 3) + r(65, 42, 17, 13, "#2c2440", 3) + dot(47, 48, 4, rubro2) + dot(73, 48, 4, rubro2)), p("M36 34 L56 40 M84 34 L64 40", "none", 'stroke-width="5"'), r(44, 66, 32, 10, "#2c2440", 2), risco5("M50 66 V76 M57 66 V76 M64 66 V76 M71 66 V76", "#c8d0dd", 2.4), r(18, 44, 10, 20, acoEsc2, 3), r(92, 44, 10, 20, acoEsc2, 3), g("translate(106 84)", linha2("M0 38 V10", acoEsc2, 8) + r(-11, -10, 22, 22, "#c8d0dd", 6) + risco5("M-5 -10 V0 M1 -10 V0 M7 -10 V0", INK, 2.6))]),
-    virus_estimacao: () => verdeC([risco5("M60 20 V4 M24 40 L10 30 M96 40 L110 30 M18 72 H2 M102 72 H118 M32 100 L22 114 M88 100 L98 114", INK, 11), risco5("M60 20 V4 M24 40 L10 30 M96 40 L110 30 M18 72 H2 M102 72 H118 M32 100 L22 114 M88 100 L98 114", "#b25ad6", 5), e(60, 66, 42, 42, "#c77be6"), flat("M100 60 Q104 104 62 107 Q96 88 82 32 Q98 42 100 60Z", "#9a4fbe"), dot(30, 58, 4, "#9a4fbe"), dot(40, 94, 5, "#9a4fbe"), olhos(46, 74, 58, 11, 1), dot(50, 54, 2, "#fff"), dot(78, 54, 2, "#fff"), p("M42 78 Q60 92 78 78 Q74 98 60 98 Q46 98 42 78Z", "#4a1f4a"), p("M54 90 Q60 84 68 90 Q66 104 60 104 Q54 102 54 90Z", "#ff8fae", 'stroke-width="2.6"'), linha2("M32 98 Q60 118 88 98", rubro2, 6), e(60, 110, 7, 7, ouro)]),
-    nuvem_particular: () => azul([p("M24 78 Q2 76 6 56 Q8 40 26 42 Q30 14 58 16 Q84 14 88 38 Q112 36 112 58 Q112 78 90 78Z", "#e9f3ff"), flat("M88 40 Q110 38 109 58 Q109 76 90 76 H62 Q96 68 82 34Z", "#b9cdea"), g("translate(58 50)", r(-14, -4, 28, 22, ouro, 3) + p("M-8 -4 V-12 Q-8 -20 0 -20 Q8 -20 8 -12 V-4", "none", 'stroke-width="5"') + dot(0, 5, 3.4) + r(-1.6, 6, 3.2, 7, INK, 0, 'stroke="none"')), ...[[26, 98, -10], [60, 104, 4], [94, 96, 12]].map(([x, y, a]) => g(`translate(${x} ${y}) rotate(${a})`, r(-11, -13, 22, 27, "#fdf3d8", 2) + risco5("M-6 -5 l4 3 l-4 3 M1 1 h5", "#1f9d57", 2.6)))]),
-    editor: () => roxo([p("M14 60 Q10 20 60 18 Q110 20 106 60", "none", 'stroke-width="13"'), risco5("M14 60 Q10 20 60 18 Q110 20 106 60", "#4a4560", 7), corpo("#2f8f6b"), p("M34 60 Q30 26 60 24 Q90 26 86 60 L80 80 Q60 96 40 80Z", "#f0c39a"), flat("M86 58 L79 80 Q70 90 62 90 Q82 74 77 30 Q88 40 86 58Z", "#d49e74"), p("M30 54 Q28 20 60 18 Q94 20 90 54 L80 38 L70 44 L60 34 L48 44 L40 38Z", "#3b2a2a"), eyes(e(47, 58, 9, 9, "#fff") + e(73, 58, 9, 9, "#fff") + dot(47, 59, 3) + dot(73, 59, 3)), risco5("M39 69 Q47 75 55 69 M65 69 Q73 75 81 69", "#7a4a9a", 4), p("M50 82 H70", "none", 'stroke-width="4"'), r(4, 50, 16, 24, rubro2, 6), r(100, 50, 16, 24, rubro2, 6), g("rotate(-6 60 108)", r(14, 100, 92, 18, "#2c2440", 3) + r(20, 104, 24, 10, "#3fb6c9", 1, 'stroke-width="2"') + r(48, 104, 16, 10, ouro, 1, 'stroke-width="2"') + r(68, 104, 32, 10, rubro2, 1, 'stroke-width="2"') + risco5("M57 98 V120", "#fff", 2.6))]),
-    sysadmin: () => ciano([r(4, 10, 24, 106, "#2c2440", 3), r(92, 10, 24, 106, "#2c2440", 3), ...[20, 34, 48, 62, 76].flatMap((y, i) => [dot(12, y, 2.6, i % 2 ? verde : rubro2), dot(108, y, 2.6, i % 2 ? ouro : verde)]), corpo("#5b3a8a"), text(60, 116, 13, ">_", verde), p("M34 60 Q30 28 60 26 Q90 28 86 60 L80 80 Q60 96 40 80Z", "#8a5a3c"), flat("M86 58 L79 80 Q70 90 62 90 Q82 74 77 32 Q88 42 86 58Z", "#6a4028"), p("M26 66 Q18 14 60 12 Q102 14 94 66 Q92 42 78 34 Q60 44 42 34 Q28 42 26 66Z", "#241a2e"), e(60, 10, 13, 10, "#241a2e"), eyes(e(46, 58, 11, 10, "#c6f27a") + e(74, 58, 11, 10, "#c6f27a") + p("M57 57 H63", "none") + dot(46, 59, 3.6) + dot(74, 59, 3.6)), p("M50 78 Q62 84 72 74", "none", 'stroke-width="4"')]),
-    relatorio_erros: () => quente([g("rotate(-6 56 58)", r(16, 8, 76, 100, "#fff", 3) + r(16, 8, 76, 18, rubro2, 3) + text(54, 22, 13, "ERRO 0x7E", "#fff", "", 58) + risco5("M24 38 H78 M24 48 H70 M24 58 H80 M24 68 H60", "#a3adc0", 4)), g("translate(82 80) rotate(20)", risco5("M-20 -14 L-10 -6 M-24 2 H-12 M-20 18 L-10 10 M20 -14 L10 -6 M24 2 H12 M20 18 L10 10", INK, 5) + e(0, 4, 15, 20, "#7fc46b") + p("M0 -14 V24", "none", 'stroke-width="3"') + e(0, -16, 9, 8, "#4b8a52") + dot(-6, 2, 3) + dot(6, 8, 3) + dot(-5, 13, 2.4) + dot(-3.5, -18, 2, "#fff") + dot(3.5, -18, 2, "#fff")), p("M22 82 L30 90 M30 82 L22 90 M40 82 L48 90 M48 82 L40 90", "none", `stroke="${rubro2}" stroke-width="4"`)]),
-    // ---------- Especiais ----------
-    hidra: () => verdeC([
-      linha2("M44 122 Q20 92 26 56", "#4fa06a", 15),
-      linha2("M76 122 Q100 92 94 56", "#4fa06a", 15),
-      linha2("M60 124 V44", "#6cc487", 20),
-      flat("M64 124 V50 H72 V124Z", "#4fa06a"),
-      risco5("M53 74 H62 M53 88 H62 M53 102 H62", "#d9f2b8", 4),
-      ...[[24, 44, -14, 0.72], [96, 44, 14, 0.72], [60, 32, 0, 1]].map(([x, y, rot, k]) => g(`translate(${x} ${y}) rotate(${rot}) scale(${k})`, p("M-24 -4 Q-24 -26 0 -26 Q24 -26 24 -4 Q24 16 0 20 Q-24 16 -24 -4Z", "#6cc487") + flat("M22 -4 Q22 14 2 18 Q18 0 12 -22 Q22 -18 22 -4Z", "#4fa06a") + p("M-16 -22 L-12 -34 L-4 -25 M16 -22 L12 -34 L4 -25", ouro) + olhos(-9, 9, -7, 6.5) + p("M-13 8 Q0 2 13 8 L9 13 L5 9 L0 14 L-5 9 L-9 13Z", "#fff", 'stroke-width="2.4"'))),
-      r(44, 62, 32, 9, rubro2, 3),
-      e(60, 76, 7, 7, ouro)
-    ]),
-    churrasco: () => brasa([
-      p("M22 66 H98 Q94 100 60 100 Q26 100 22 66Z", "#4a4560"),
-      flat("M80 68 H95 Q91 97 62 97 Q80 90 80 68Z", "#332f47"),
-      linha2("M40 98 L30 122 M80 98 L90 122", "#8d95a8", 5),
-      p("M34 62 Q30 48 40 40 Q40 50 48 48 Q46 32 60 22 Q60 40 72 42 Q74 36 72 30 Q90 44 86 62Z", "#ff8a2f"),
-      flat("M46 62 Q44 52 54 50 Q56 42 62 38 Q62 50 72 52 Q76 56 74 62Z", ouro),
-      r(16, 60, 88, 8, aco2, 3),
-      g("rotate(-24 60 44)", linha2("M14 44 H108", madeira2, 4) + r(26, 34, 18, 20, "#c9583a", 5) + r(47, 34, 15, 20, "#7fc46b", 5) + r(65, 34, 18, 20, "#c9583a", 5) + r(86, 36, 12, 16, "#f0c39a", 4) + risco5("M31 39 V49 M37 39 V49 M70 39 V49 M76 39 V49", "#8f3423", 3)),
-      risco5("M20 24 Q26 16 20 8 M100 26 Q106 18 100 10", "#fff", 4)
-    ]),
-    duble: () => quente([
-      p("M8 124 Q12 96 44 90 H76 Q108 96 112 124Z", "#2c2440"),
-      p("M46 92 L60 110 L74 92", rubro2),
-      p("M30 58 Q28 22 60 20 Q92 22 90 58 L82 80 Q60 96 38 80Z", "#fff"),
-      flat("M88 58 L81 79 Q72 89 63 90 Q82 72 76 26 Q90 38 88 58Z", "#d3cfe2"),
-      p("M57 20 H64 L63 46 H57Z", rubro2),
-      p("M34 48 H86 Q86 68 60 68 Q34 68 34 48Z", "#f0c39a"),
-      olhos(48, 72, 56, 6.5, 1),
-      p("M38 49 L55 52 M82 49 L65 52", "none", 'stroke-width="4"'),
-      g("rotate(16 40 78)", r(30, 73, 20, 8, "#f3d9a8", 3) + risco5("M37 77 H43", INK, 2)),
-      g("rotate(-10 92 96)", r(68, 84, 48, 32, "#3b3560", 3) + p("M66 72 H114 V84 H66Z", "#fff") + flat("M74 74 H84 L78 82 H68Z M94 74 H104 L98 82 H88Z", INK) + text(92, 105, 12, "TOMADA 47", "#fff", "", 40))
-    ]),
-    motosserra: () => noite([g("rotate(-32 60 62)", r(46, 50, 76, 20, aco2, 8) + flat("M50 61 H118 V66 Q112 68 108 68 H50Z", acoEsc2) + p("M52 50 l5 -8 l5 8 M66 50 l5 -8 l5 8 M80 50 l5 -8 l5 8 M94 50 l5 -8 l5 8 M52 70 l5 8 l5 -8 M66 70 l5 8 l5 -8 M80 70 l5 8 l5 -8 M94 70 l5 8 l5 -8", acoEsc2, 'stroke-width="2.6"') + risco5("M56 60 H106", "#fff", 3) + r(4, 38, 46, 44, rubro2, 7) + flat("M36 41 H46 V79 H30 Q38 60 36 41Z", "#a31f33") + p("M10 38 Q12 20 34 24 L40 38", "none", 'stroke-width="12"') + risco5("M10 38 Q12 20 34 24 L40 38", "#4a4560", 6) + r(12, 50, 20, 14, ouro, 3)), g("translate(26 96)", p("M0 0 L-16 -9 V9Z M0 0 L16 -9 V9Z", "#fff") + e(0, 0, 5, 5, ouro)), p("M94 18 L98 6 M106 28 L117 22 M84 12 L80 2", "none", `stroke="${ouro}" stroke-width="4"`)]),
-    formatar: () => azul([g("rotate(-7 60 60)", r(14, 12, 92, 96, "#3b3560", 6) + flat("M92 15 H103 V105 H88Z", "#2a2547") + r(34, 12, 52, 32, aco2, 2) + r(66, 17, 12, 22, INK, 2) + r(24, 56, 72, 46, "#fff", 3) + text(60, 73, 13, "REINO.BKP", INK, "", 58) + r(31, 82, 58, 12, "#d9d4e6", 3, 'stroke-width="2.6"') + flat("M33 84 H72 V92 H33Z", rubro2)), g("translate(96 26)", e(0, 0, 17, 17, rubro2) + risco5("M-7 -7 L7 7 M7 -7 L-7 7", "#fff", 5))]),
-    // ---------- Neutras ----------
-    coveiro: () => verdeC([corpo("#4a4560"), p("M44 92 L60 108 L76 92", "#8fc46a"), p("M34 60 Q32 32 60 30 Q88 32 86 60 L80 82 Q60 98 40 82Z", "#d9c2a8"), flat("M86 58 L79 81 Q70 91 62 92 Q82 74 77 36 Q87 44 86 58Z", "#b89c80"), p("M16 38 Q60 26 104 38 Q96 46 60 42 Q24 46 16 38Z M34 36 V8 Q60 2 86 8 V36 Q60 28 34 36Z", "#2c2440"), risco5("M36 27 Q60 20 84 27", "#8fc46a", 6), olhos(48, 72, 56, 7), p("M42 72 Q60 68 78 72 Q74 88 60 88 Q46 88 42 72Z", "#4b1c22"), flat("M46 73 Q60 70 74 73 L72 78 Q60 76 48 78Z", "#fff"), linha2("M102 122 V56", madeira2, 5), p("M90 30 H114 V52 Q102 66 90 52Z", aco2), g("translate(16 104)", risco5("M0 18 V0", "#4c8a4f", 4) + e(0, -4, 9, 9, "#ff8ab8") + dot(0, -4, 3, ouro))]),
-    cobrador: () => brasa([corpo("#3b3560"), p("M44 92 L60 114 L76 92", "#fff"), p("M56 102 h8 l3 22 h-14Z", rubro2), p("M30 60 Q26 24 60 22 Q94 24 90 60 L84 80 Q60 98 36 80Z", "#c98a5c"), flat("M90 58 L83 80 Q72 91 62 92 Q84 72 78 28 Q92 40 90 58Z", "#a86c42"), p("M30 46 Q28 18 60 16 Q92 18 90 46 Q80 30 60 32 Q40 30 30 46Z", "#2a1d28"), olhos(46, 74, 56, 7), p("M35 44 L55 51 M85 44 L65 51", "none", 'stroke-width="6"'), p("M46 78 Q60 72 74 78", "none", 'stroke-width="4.5"'), p("M44 70 Q52 64 60 69 Q68 64 76 70 Q68 76 60 73 Q52 76 44 70Z", "#2a1d28"), g("rotate(9 92 92)", p("M74 66 H112 V118 L106 113 L100 118 L93 113 L87 118 L80 113 L74 118Z", "#fff") + text(93, 80, 11, "ALUGUEL", rubro2, "", 32) + risco5("M80 87 H106 M80 94 H100", INK, 2.4) + text(93, 108, 10, "VENCIDO", INK, "", 30))]),
-    plastico_bolha: () => quente([g("rotate(-6 60 60)", p("M18 14 H102 Q108 60 100 108 H20 Q12 60 18 14Z", "#bfe9f5") + flat("M90 16 H100 Q105 60 98 106 H84 Q94 60 90 16Z", "#93cfe0") + [28, 50, 72, 94].flatMap((y, j) => [32, 52, 72, 92].map((x, i) => i === 1 && j === 1 ? p(`M${x - 7} ${y} L${x - 2} ${y - 3} L${x} ${y - 8} L${x + 3} ${y - 2} L${x + 8} ${y} L${x + 2} ${y + 3} L${x} ${y + 8} L${x - 3} ${y + 2}Z`, "#fff", 'stroke-width="2.2"') : e(x - 2, y, 8, 8, "#e6f8fd", 'stroke-width="2.4"') + risco5(`M${x - 6} ${y - 2} Q${x - 5} ${y - 5} ${x - 2} ${y - 5}`, "#fff", 2.4))).join("")), text(84, 32, 15, "PLOC!", ouro, `stroke="${INK}" stroke-width="4" paint-order="stroke"`)])
   };
 
   // src/ui/art/characters/disco.js
@@ -11042,80 +11813,6 @@ ${caixas}<path d="M88 288q14-26 24-6t24-4 26 0 30-4" fill="none" stroke="#3d4aa8
     espelho: () => prop("#c2314f", "#d64a66", [espelho(60, 46, 10, 1.9), eyes(e(50, 44, 5, 6, "#fff", 'stroke-width="2.6"') + e(68, 47, 5, 6, "#fff", 'stroke-width="2.6"') + dot(51, 45, 2.4) + dot(69, 48, 2.4)), p("M42 34 L56 38 M76 40 L64 40", "none", 'stroke-width="3.6"'), p("M50 62 Q58 56 66 64", "none", 'stroke-width="3.4"')].join(""))
   };
 
-  // src/ui/art/characters/novos.js
-  var aco3 = "#dfe5ee";
-  var acoEsc3 = "#a3adc0";
-  var rubro3 = "#e23b4e";
-  var ouro2 = "#ffd34d";
-  var madeira3 = "#b9793f";
-  var madEsc = "#8f5a2c";
-  var verde2 = "#7bd15a";
-  var NSo = 'stroke="none"';
-  var linha3 = (d, c, w) => p(d, "none", `stroke-width="${w + 6}"`) + p(d, "none", `stroke="${c}" stroke-width="${w}"`);
-  var risco6 = (d, c, w = 4) => p(d, "none", `stroke="${c}" stroke-width="${w}"`);
-  var placa2 = (x, y, w, h, t2, s, rot = 0, cor2 = "#fff", tinta = INK) => g(`rotate(${rot} ${x + w / 2} ${y + h / 2})`, r(x, y, w, h, cor2, 3) + text(x + w / 2, y + h / 2 + s * 0.36, s, t2, tinta, "", w - 10));
-  var olhos2 = (x1, x2, y, R3 = 7, dx = 1) => eyes(e(x1, y, R3, R3 + 1, "#fff") + e(x2, y, R3, R3 + 1, "#fff") + dot(x1 + dx, y + 1, R3 * 0.45) + dot(x2 + dx, y + 1, R3 * 0.45));
-  var bravas = (x1, x2, y) => p(`M${x1 - 9} ${y - 4} L${x1 + 8} ${y + 3} M${x2 + 9} ${y - 4} L${x2 - 8} ${y + 3}`, "none", 'stroke-width="5"');
-  var bolha = (x, y, R3 = 5, c = verde2) => e(x, y, R3, R3, c, 'stroke-width="2.6"');
-  var corpo2 = (cor2, y = 92) => p(`M12 124 Q16 ${y + 8} 44 ${y} H76 Q104 ${y + 8} 108 124Z`, cor2);
-  var caveirinha = (x, y, s = 1, c = verde2) => g(`translate(${x} ${y}) scale(${s})`, p("M-11 -2 Q-11 -14 0 -14 Q11 -14 11 -2 L6 4 V10 H-6 V4Z", c, 'stroke-width="2.8"') + dot(-4.5, -3, 3) + dot(4.5, -3, 3) + p("M0 5 V10", "none", 'stroke-width="2"'));
-  var coracao = (x, y, s = 1, c = "#ff5f8f") => g(`translate(${x} ${y}) scale(${s})`, p("M0 11 Q-16 0 -11 -9 Q-5 -14 0 -6 Q5 -14 11 -9 Q16 0 0 11Z", c, 'stroke-width="3"'));
-  var J2 = (b2) => b2.join("");
-  var mato = (b2) => prop("#3f7a4a", "#4f9259", J2(b2));
-  var mesa = (b2) => prop("#8f2436", "#a93347", J2(b2));
-  var palco = (b2) => prop("#4a2a7a", "#5e3a96", J2(b2));
-  var noite2 = (b2) => prop("#2a2f5a", "#363d70", J2(b2));
-  var campoVerde = (b2) => idPhoto("#4c8a4f", "#8fc46a", J2(b2));
-  var estudio = (b2) => idPhoto("#3a2468", "#8a4fc4", J2(b2));
-  var aoVivo = (x, y) => r(x, y, 34, 14, rubro3, 3, 'stroke-width="2.6"') + dot(x + 7, y + 7, 2.6, "#fff") + text(x + 21, y + 11, 9.5, "VIVO", "#fff", "", 20);
-  var peixe = (x, y, s, c, rot = 0) => g(`translate(${x} ${y}) rotate(${rot}) scale(${s})`, p("M-24 0 Q-6 -18 18 0 Q-6 18 -24 0Z M16 0 L32 -12 V12Z", c) + dot(-12, -3, 2.8));
-  var cacador5 = {
-    pescador: () => campoVerde([linha3("M104 122 Q112 50 70 2", madeira3, 4), risco6("M70 2 V36", "#fff", 2.4), corpo2("#e0a63a"), p("M44 92 L60 110 L76 92", "#5f7fc4"), human({ skin: "#e8ab84", dark: "#c98a62", look: false, mouth: "M44 76 Q60 92 78 74 Q74 88 60 88 Q48 88 44 76Z" }), olhos2(48, 72, 57, 6.5, 2), p("M38 48 Q47 42 55 48 M65 44 Q74 38 83 46", "none", 'stroke-width="4"'), p("M34 68 Q34 98 60 100 Q86 98 86 68 Q80 90 60 91 Q40 90 34 68Z", "#fff"), p("M32 42 Q34 14 60 14 Q86 14 88 42Z", "#c9a24a"), p("M22 42 Q60 28 98 42 Q96 52 60 45 Q24 52 22 42Z", "#c9a24a"), g("translate(20 104)", p("M-22 4 H-6 M6 4 H22", "none", 'stroke-width="3"') + placa2(-19, -30, 54, 18, "DESSE TAMANHO", 11, -5)), peixe(34, 112, 0.55, "#8fd6ff")]),
-    figurinhas: () => campoVerde([corpo2("#e23b4e"), human({ skin: "#c98a5c", dark: "#a86c42", look: false, mouth: "M46 76 Q60 88 74 76 Q70 90 60 90 Q50 90 46 76Z" }), eyes(e(48, 57, 9, 10, "#fff") + e(72, 57, 9, 10, "#fff") + p("M48 49 L50 55 L56 56 L51 60 L52 66 L48 62 L43 66 L45 60 L40 56 L46 55Z M72 49 L74 55 L80 56 L75 60 L76 66 L72 62 L67 66 L69 60 L64 56 L70 55Z", ouro2, 'stroke-width="2"')), p("M32 46 Q32 18 60 18 Q88 18 88 46 Q74 34 60 36 Q46 34 32 46Z", "#2f6b57"), p("M56 32 Q84 26 106 40 Q92 48 60 42Z", "#2f6b57"), [[4, 92, -22, "#8fd6ff"], [22, 84, -8, "#ffe46b"], [72, 84, 8, "#9be37a"], [90, 92, 22, "#ffb0c8"]].map(([x, y, a, c]) => g(`rotate(${a} ${x + 13} ${y + 17})`, r(x, y, 26, 34, "#fff", 2) + r(x + 4, y + 4, 18, 20, c, 1, 'stroke-width="2"') + dot(x + 10, y + 13, 2) + dot(x + 16, y + 13, 2) + p(`M${x + 9} ${y + 18} H${x + 17}`, "none", 'stroke-width="2"')))]),
-    atalho: () => mato([g("rotate(-7 60 60)", p("M12 22 L40 12 L72 24 L108 14 V96 L72 108 L40 96 L12 106Z", "#f3dfb6") + flat("M72 25 L106 16 V94 L72 106Z", "#dcc18c") + p("M40 12 V96 M72 24 V108", "none", 'stroke-width="2.6"') + p("M22 88 Q30 60 52 68 Q74 78 66 50 Q62 32 92 36", "none", `stroke="${rubro3}" stroke-width="5" stroke-dasharray="8 7"`) + p("M86 28 L98 42 M98 28 L86 42", "none", `stroke="${rubro3}" stroke-width="6"`) + caveirinha(54, 44, 0.8, "#fff") + p("M20 44 L28 30 L36 44Z M82 74 L90 60 L98 74Z", "#7bbf5f", 'stroke-width="2.6"')), placa2(58, 92, 56, 18, "CONFIA", 13, 6, ouro2)]),
-    espada_espuma: () => prop("#7a3f8f", "#9152a8", J2([g("rotate(34 60 60)", p("M48 76 V8 Q60 -10 72 8 V76Z", "#ff8ab8") + flat("M64 0 Q70 4 70 9 V74 H62Z", "#d95f94") + p("M53 14 V66", "none", 'stroke="#fff" stroke-width="4"') + r(34, 74, 52, 13, "#59c9b0", 6) + r(52, 86, 16, 28, "#4a6fd0", 6) + e(60, 34, 3, 3, "#d95f94", NSo) + e(56, 52, 2.4, 2.4, "#d95f94", NSo)), g("translate(22 30)", text(12, 0, 17, "BOING", "#fff", `stroke="${INK}" stroke-width="4" paint-order="stroke"`)), risco6("M92 84 Q102 88 100 98 M100 74 Q114 80 112 96", "#fff")]))
-  };
-  var kunai2 = (x, y, rot, s = 1, cor2 = rubro3) => g(`translate(${x} ${y}) rotate(${rot}) scale(${s})`, p("M0 -34 L11 -8 L0 8 L-11 -8Z", aco3) + flat("M1 -29 L9 -8 L1 5Z", acoEsc3) + r(-4, 6, 8, 16, cor2, 1) + e(0, 27, 5, 5, "none", 'stroke-width="7"') + e(0, 27, 5, 5, "none", `stroke="${acoEsc3}" stroke-width="2.4"`));
-  var mascara = (cor2, esc) => p("M33 58 Q60 70 87 58 L84 82 Q74 96 60 96 Q46 96 36 82Z", cor2) + flat("M85 60 L82 81 Q74 94 62 94 Q74 80 76 64Z", esc);
-  var shinobi4 = {
-    faca_sashimi: () => mesa([g("rotate(38 60 58)", p("M50 82 V4 Q74 14 74 82Z", aco3) + flat("M66 14 Q72 30 72 80 H64Z", acoEsc3) + r(46, 80, 32, 7, ouro2, 2) + r(52, 86, 20, 34, madEsc, 4) + dot(62, 96, 2.4, ouro2) + dot(62, 108, 2.4, ouro2) + p("M50 26 Q58 32 58 40 Q58 48 64 50 Q74 50 73 64 V82 H50Z", verde2, 'stroke-width="2.6"')), p("M26 92 Q22 104 28 108 Q36 104 30 92Z", verde2, 'stroke-width="2.6"'), bolha(18, 30, 6), bolha(34, 18, 4), caveirinha(98, 26, 1)]),
-    wasabi: () => mesa([p("M8 86 Q60 70 112 86 Q108 114 60 114 Q12 114 8 86Z", "#2f3b52"), p("M16 86 Q60 74 104 86 Q60 98 16 86Z", "#4a5a78"), p("M28 88 Q26 58 44 52 Q46 32 62 34 Q66 22 74 30 Q86 38 80 54 Q96 62 92 88 Q60 98 28 88Z", "#9be36a"), flat("M90 87 Q94 64 78 55 Q84 38 73 31 Q80 60 66 92 Q82 92 90 87Z", "#6fb545"), olhos2(50, 70, 66, 7), bravas(50, 70, 56), p("M46 80 Q60 74 76 80", "none", 'stroke-width="3.6"'), risco6("M34 34 Q28 24 36 16 Q42 8 36 0 M92 36 Q86 26 94 18 Q100 10 94 2", "#ff8a5c", 5)]),
-    intoxicacao: () => idPhoto("#24452f", "#7bbf5a", J2([corpo2("#2f3f5a"), p("M44 92 L60 112 L76 92", "#1d2230"), human({ skin: "#e8ab84", dark: "#c98a62", look: false, mouth: "" }), mascara("#2f3f5a", "#1f2b40"), olhos2(48, 72, 50, 6.5, 0), bravas(48, 72, 42), p("M30 46 Q28 16 60 14 Q92 16 90 46 Q60 30 30 46Z", "#2f3f5a"), p("M32 42 Q60 28 88 42 L88 34 Q60 20 32 34Z", verde2), linha3("M22 124 L48 104", "#2f3f5a", 11), linha3("M98 124 L72 104", "#2f3f5a", 11), p("M50 114 Q46 98 54 96 L55 78 Q58 73 61 78 L61 94 L63 78 Q66 73 69 78 L67 97 Q75 100 70 114Z", "#e8ab84"), g("translate(18 52)", p("M0 20 Q-16 10 -6 -2 Q6 -12 -4 -22", "none", 'stroke-width="13"') + p("M0 20 Q-16 10 -6 -2 Q6 -12 -4 -22", "none", `stroke="${verde2}" stroke-width="7"`) + e(-4, -26, 8, 7, verde2) + dot(-7, -28, 1.8) + dot(0, -28, 1.8) + risco6("M-4 -33 V-41", rubro3, 3)), g("translate(102 52) scale(-1 1)", p("M0 20 Q-16 10 -6 -2 Q6 -12 -4 -22", "none", 'stroke-width="13"') + p("M0 20 Q-16 10 -6 -2 Q6 -12 -4 -22", "none", `stroke="${verde2}" stroke-width="7"`) + e(-4, -26, 8, 7, verde2) + dot(-7, -28, 1.8) + dot(0, -28, 1.8) + risco6("M-4 -33 V-41", rubro3, 3)), text(100, 112, 24, "x2", ouro2, `stroke="${INK}" stroke-width="5" paint-order="stroke"`)])),
-    tres_episodios: () => idPhoto("#2f5f7a", "#a8dcf0", J2([p("M0 0 H34 L26 124 H0Z M120 0 H86 L94 124 H120Z", "#6a7a6f"), p("M4 30 L24 38 M2 70 L22 64 M116 26 L96 36 M118 74 L98 68", "none", 'stroke-width="3"'), p("M34 -4 H86 L90 40 Q60 24 30 40Z", "#d9f3ff"), risco6("M44 0 V26 M60 -2 V20 M76 0 V26", "#8fd0ea", 4), p("M16 124 Q18 98 44 92 H76 Q102 98 104 124Z", "#e8ab84"), p("M44 104 Q60 112 76 104 M60 108 V124", "none", 'stroke-width="3"'), human({ skin: "#e8ab84", dark: "#c98a62", look: false, mouth: "M44 76 H76 V86 H44Z" }), p("M44 81 H76 M52 76 V86 M60 76 V86 M68 76 V86", "#fff", 'stroke-width="2.2"'), eyes(p("M40 56 L54 61 L40 66 M80 56 L66 61 L80 66", "none", 'stroke-width="4.5"')), p("M30 52 Q30 18 60 18 Q90 18 90 52 L82 42 L74 54 L66 40 L58 54 L50 40 L40 54Z", "#2c2440"), p("M32 38 Q60 24 88 38 L88 30 Q60 16 32 30Z", rubro3), p("M34 40 Q8 32 14 60 Q22 52 30 58 M86 40 Q112 32 106 60 Q98 52 90 58", "#d9f3ff"), bolha(22, 18, 4, "#d9f3ff"), bolha(98, 14, 5, "#d9f3ff"), bolha(20, 84, 5, "#d9f3ff"), bolha(102, 88, 4, "#d9f3ff"), p("M0 124 V112 Q15 104 30 112 Q45 120 60 112 Q75 104 90 112 Q105 120 120 112 V124Z", "#8fd0ea")])),
-    rival: () => idPhoto("#24355f", "#5f8fd0", J2([corpo2("#2f3f7a"), p("M44 92 L60 104 L76 92 L80 86 H40Z", "#fff"), human({ skin: "#f3cba8", dark: "#d8a57e", look: false, mouth: "M50 80 Q58 76 72 77" }), eyes(p("M38 54 L56 56 Q54 66 46 66 Q39 64 38 54Z M82 54 L64 56 Q66 66 74 66 Q81 64 82 54Z", "#fff") + dot(49, 60, 3) + dot(71, 60, 3)), bravas(47, 73, 49), p("M30 62 Q20 22 44 16 L40 2 L58 12 L70 -2 L74 14 L94 8 L88 26 Q98 40 90 62 L82 44 L74 54 L70 38 L58 52 L52 38 L40 56 L38 44Z", "#1f2440"), g("rotate(-18 76 72)", r(66, 68, 18, 8, "#f5d0a8", 4, 'stroke-width="2.4"') + r(72, 68.5, 6, 7, "#fff", 1, 'stroke-width="1.4"')), linha3("M14 122 L30 104 L88 104 L106 122", "#f3cba8", 7), placa2(6, 82, 26, 18, "Nº 2", 11, -10)])),
-    bigorna_estima: () => idPhoto("#8a5a2f", "#e8b86a", J2([p("M10 44 H88 Q100 44 114 36 Q112 62 84 66 L78 84 H92 V104 H28 V84 H42 L36 66 Q14 64 10 44Z", "#7d86a3"), flat("M112 39 Q109 60 83 65 L76 85 H90 V102 H76 L70 84 L76 62 Q92 56 94 45Z", "#555d78"), p("M16 49 H84", "none", 'stroke="#c8d0dd" stroke-width="4"'), eyes(e(46, 58, 8, 9, "#fff") + e(68, 58, 8, 9, "#fff") + dot(48, 60, 4) + dot(66, 60, 4) + dot(49, 58, 1.4, "#fff") + dot(67, 58, 1.4, "#fff")), p("M52 73 Q57 78 62 73", "none", 'stroke-width="3"'), p("M57 76 Q55 88 61 88 Q66 86 62 75", "#ff7a8f", 'stroke-width="2.4"'), linha3("M40 84 Q58 94 78 84", rubro3, 6), e(59, 95, 6, 6, ouro2, 'stroke-width="2.6"'), risco6("M104 78 Q114 74 110 64 M112 88 Q122 82 118 70", "#fff"), p("M24 112 Q30 104 36 112 Q42 104 48 112 L44 122 H28Z", "#fff3d8", 'stroke-width="2.6"')])),
-    garantia: () => prop("#2f6b8a", "#3f82a4", J2([g("rotate(-5 60 60)", p("M22 4 H98 V108 L90 114 L82 108 L74 114 L66 108 L58 114 L50 108 L42 114 L34 108 L26 114 L22 108Z", "#fff") + text(60, 24, 15, "GARANTIA", INK, "", 60) + p("M32 34 H88 M32 44 H78 M32 54 H84", "none", 'stroke="#a8a3b8" stroke-width="3.6"') + text(60, 100, 7, "*não cobre nada", "#8a8598", "", 56) + e(74, 76, 19, 19, "none", `stroke="${rubro3}" stroke-width="4"`) + g("rotate(-16 74 76)", text(74, 80, 11, "ETERNA", rubro3, "", 30))), g("rotate(40 30 78)", p("M24 84 V44 L31 34 L38 44 V84Z", aco3) + r(18, 82, 26, 6, ouro2, 2) + r(26, 88, 10, 16, madEsc, 2) + p("M24 62 L30 66 L28 70 L38 74", "none", 'stroke-width="2.6"'))])),
-    primo: () => idPhoto("#1f1c34", "#4a4478", J2([e(96, 20, 13, 13, "#fff3c8"), p("M0 70 H26 V124 H0Z M94 78 H120 V124 H94Z", "#2c2748"), r(6, 80, 12, 14, ouro2, 1), p("M12 124 Q16 98 44 92 H76 Q104 98 108 124Z", "#2f2a45"), p("M30 60 Q24 14 60 12 Q96 14 90 60 L87 84 Q60 104 33 84Z", "#2f2a45"), flat("M88 60 Q92 24 72 15 Q84 44 78 92 L85 83Z", "#211d33"), p("M36 46 Q60 38 84 46 L82 64 Q60 70 38 64Z", "#c98a5c"), olhos2(49, 71, 54, 6.5, 3), p("M39 47 L54 48 M66 48 L81 47", "none", 'stroke-width="4"'), p("M88 38 L112 30 L106 42 L116 50 L90 46Z", rubro3), p("M31 36 Q60 24 89 36 L88 28 Q60 14 32 28Z", rubro3), p("M54 74 L60 78 L66 74", "none", 'stroke-width="2.6"'), linha3("M34 124 L56 98", "#2f2a45", 11), p("M52 102 Q50 92 58 90 L58 74 Q61 69 65 74 L65 92 Q72 96 66 106Z", "#c98a5c"), p("M2 116 Q14 100 30 110 Q44 100 52 114 Q62 124 40 126 H4Z", "#d8d3e3"), p("M74 118 Q84 104 98 112 Q114 104 118 118 V126 H76Z", "#d8d3e3")])),
-    alibi: () => noite2([p("M4 124 V60 L30 40 L56 60 V124Z", "#6d4a80"), r(16, 72, 26, 26, ouro2, 2), p("M29 72 V98 M16 85 H42", "none", 'stroke-width="3"'), g("translate(78 66)", p("M-30 58 Q-26 26 0 26 Q26 26 30 58Z", "#2f2a40") + e(0, 4, 25, 26, "#2f2a40") + p("M-21 -4 H21 V10 Q0 18 -21 10Z", "#eab690") + eyes(dot(-9, 3, 3.4) + dot(9, 3, 3.4)) + p("M-15 -5 L-5 -3 M15 -7 L5 -4", "none", 'stroke-width="3.4"') + p("M-22 -10 Q0 -20 22 -10", "none", `stroke="${rubro3}" stroke-width="6"`) + linha3("M-28 52 Q-34 26 -16 14", "#eab690", 6) + linha3("M28 52 Q34 26 16 14", "#eab690", 6)), placa2(58, 4, 58, 20, "EU TAVA EM CASA", 12, 5), e(100, 112, 14, 8, "#d8d3e3"), e(84, 116, 12, 7, "#d8d3e3")]),
-    disco_praia: () => prop("#2f3560", "#3d4478", J2([p("M4 26 Q-2 6 24 8 Q36 -10 58 2 Q80 -12 94 8 Q120 4 116 26 Q110 38 92 32 Q60 42 28 32 Q10 38 4 26Z", "#8d95b5"), flat("M114 26 Q109 36 92 30 Q76 35 60 36 Q92 24 92 9 Q117 7 114 26Z", "#6a7292"), kunai2(22, 66, 172, 0.82), kunai2(48, 58, 184, 0.9, "#59c9b0"), kunai2(76, 68, 176, 0.86, ouro2), kunai2(102, 56, 188, 0.8), risco6("M22 38 V42 M50 36 V32 M78 38 V42 M34 92 V102 M62 88 V98 M90 92 V102", "#cfd6f0", 4), p("M36 118 Q38 100 60 98 Q82 100 84 118Z", rubro3), p("M60 98 V122", "none", 'stroke-width="3"'), p("M42 117 Q48 111 54 117 Q60 111 66 117 Q72 111 78 117", "none", 'stroke-width="3"'), risco6("M50 94 L46 88 M72 94 L77 88", ouro2, 4)])),
-    cao_busca: () => idPhoto("#2f6b8a", "#8fd6e8", J2([p("M26 44 L16 8 L46 26Z M94 44 L104 8 L74 26Z", "#e8a04a"), corpo2("#e8a04a", 98), p("M26 54 Q26 20 60 20 Q94 20 94 54 L98 72 Q92 98 60 98 Q28 98 22 72Z", "#f2b45f"), flat("M92 54 L96 72 Q90 96 64 96 Q86 74 76 24 Q92 32 92 54Z", "#d18a35"), p("M34 60 Q60 48 86 60 Q92 94 60 96 Q28 94 34 60Z", "#fff3d8"), e(60, 63, 9, 7, INK), dot(57, 61, 2, "#fff"), eyes(e(43, 48, 7, 8, "#fff") + e(77, 48, 7, 8, "#fff") + dot(45, 49, 3.8) + dot(75, 49, 3.8)), p("M36 37 Q43 32 50 37 M84 37 Q77 32 70 37", "none", 'stroke-width="3.4"'), p("M60 70 V76", "none", 'stroke-width="3"'), p("M27 40 Q60 24 93 40 L92 28 Q60 12 29 28Z", "#2f2a45"), r(47, 19, 26, 12, aco3, 3, 'stroke-width="2.8"'), p("M60 21.500 L63 25 L60 28.500 L57 25Z", rubro3, 'stroke-width="1.6"'), p("M92 32 L114 24 L108 35 L117 43 L92 39Z", "#2f2a45"), g("rotate(-8 60 82)", p("M34 76 L2 82 L34 90Z", aco3) + r(34, 77, 56, 11, rubro3, 3) + e(98, 83, 8, 8, "none", 'stroke-width="8"') + e(98, 83, 8, 8, "none", `stroke="${acoEsc3}" stroke-width="3"`)), p("M46 78 Q60 72 74 78 L72 84 H48Z", "#fff3d8"), p("M72 90 Q76 100 72 106 Q66 102 72 90Z", "#8fd6ff", 'stroke-width="2.4"')]))
-  };
-  var hacker5 = {
-    encerrar: () => palco([r(8, 14, 104, 70, "#2f2a40", 6), r(14, 20, 92, 58, "#14101c", 4), g("translate(60 44) scale(.5)", p("M-30 30 Q-26 6 0 6 Q26 6 30 30Z", "#e23b4e") + e(0, -14, 22, 24, "#f0c09a") + olhos2(-9, 9, -16, 7) + p("M-8 0 Q0 6 8 0", "none") + p("M-26 -14 Q-26 -44 0 -44 Q26 -44 26 -14 Q0 -30 -26 -14Z", "#3a2418")), placa2(8, 66, 60, 15, "só mais uma!", 10, 0, "#ffe46b"), p("M44 84 V94 H30 M76 84 V94 H90", "none", 'stroke-width="5"'), e(92, 79, 19, 15, "#8a1f33"), e(92, 74, 19, 15, "#ff3b55"), r(85, 67, 14, 14, "#fff", 3)]),
-    boa_noite: () => palco([r(6, 16, 80, 62, "#2f2a40", 6), r(12, 22, 68, 50, "#ffd98a", 4), e(66, 36, 9, 9, "#ffb03a", 'stroke-width="2.6"'), g("translate(42 58) scale(.52)", p("M-34 28 Q-28 4 0 4 Q28 4 34 28Z", "#e23b4e") + e(0, -18, 24, 26, "#f0c09a") + olhos2(-9, 9, -20, 7) + p("M-10 -4 Q0 8 10 -4Z", "#7a1f33", 'stroke-width="4"') + p("M-26 -20 Q-26 -50 0 -50 Q26 -50 26 -20 Q0 -36 -26 -20Z", "#3a2418") + p("M-30 -18 Q-32 -54 0 -54 Q32 -54 30 -18", "none", 'stroke-width="7"') + e(-29, -14, 7, 10, "#59d8ff") + e(29, -14, 7, 10, "#59d8ff")), aoVivo(14, 24), p("M36 78 V90 H20 M56 78 V90 H72", "none", 'stroke-width="5"'), [[72, 60, "boa noite!", "#fff"], [66, 78, "são 10h", "#ffe46b"], [76, 96, "BOM DIA", "#8fe3ff"]].map(([x, y, t2, c]) => placa2(x, y, 46, 15, t2, 10, 0, c)).join("")]),
-    fa_um: () => estudio([corpo2("#ff5f8f"), g("translate(0 26)", coracao(60, 84, 1.1, "#fff")), human({ skin: "#8f5a3c", dark: "#6e412a", look: false, mouth: "M42 72 Q60 96 78 72 Q74 90 60 90 Q46 90 42 72Z" }), eyes(coracao(47, 57, 0.85) + coracao(73, 57, 0.85)), p("M30 50 Q26 12 60 14 Q94 12 90 50 Q84 34 60 34 Q36 34 30 50Z", "#2c1a14"), e(26, 34, 13, 14, "#2c1a14"), e(94, 34, 13, 14, "#2c1a14"), linha3("M12 124 L18 86", "#8f5a3c", 7), linha3("M108 124 L102 86", "#8f5a3c", 7), placa2(2, 62, 40, 24, "Nº 1", 17, -10, ouro2), p("M96 86 Q92 64 98 58 L104 60 L103 72 H112 Q116 74 112 88Z", ouro2)]),
-    camera_capacete: () => estudio([p("M20 124 V60 Q20 14 60 14 Q100 14 100 60 V124 L88 112 L76 124 L64 112 L52 124 L40 112 L30 124Z", "#f3f0ff"), flat("M98 60 V120 L88 110 L78 120 Q90 70 74 18 Q98 28 98 60Z", "#cfc8ec"), eyes(e(46, 56, 9, 12, INK) + e(74, 56, 9, 12, INK) + dot(49, 52, 3.4, "#fff") + dot(77, 52, 3.4, "#fff")), p("M52 78 H68", "none", 'stroke-width="4"'), e(34, 72, 6, 4, "#ff9fc0", NSo), e(86, 72, 6, 4, "#ff9fc0", NSo), p("M24 50 Q20 10 60 10 Q100 10 96 50", "none", 'stroke-width="9"'), risco6("M24 50 Q20 10 60 10 Q100 10 96 50", "#59d8ff", 4), r(16, 42, 13, 24, "#4a6fd0", 6), r(91, 42, 13, 24, "#4a6fd0", 6), g("translate(60 100)", p("M-24 -12 H24 V10 H-24Z", "#2f2a40") + r(-20, -8, 40, 14, "#ffd98a", 2, 'stroke-width="2.4"') + text(0, 4, 11, "0 msgs", INK, "", 32)), aoVivo(2, 4)]),
-    doacao: () => palco([g("translate(60 74)", p("M-48 -22 L-34 -40 H34 L48 -22 V38 H-48Z", "#ff5f8f") + flat("M46 -21 V36 H26 L30 -38 H33Z", "#d13f70") + p("M-48 -22 H48", "none", 'stroke-width="4"') + r(-10, -40, 20, 78, ouro2, 0) + p("M0 -40 Q-34 -72 -30 -46 Q-24 -36 0 -40 Q34 -72 30 -46 Q24 -36 0 -40Z", ouro2)), [[16, 24, 9], [100, 20, 11], [108, 48, 8], [10, 56, 7]].map(([x, y, R3]) => e(x, y, R3, R3, "#ffc93a") + text(x, y + R3 * 0.45, R3 * 1.3, "$", "#a86a12")).join(""), placa2(18, 88, 84, 20, "ANÔNIMO DOOU 5", 12, -4)]),
-    reacao: () => estudio([p("M60 60 L-10 20 M60 60 L-10 100 M60 60 L130 20 M60 60 L130 100 M60 60 V-10", "none", 'stroke="#fff" stroke-width="5" stroke-opacity=".55"'), corpo2("#4a6fd0", 98), p("M32 46 Q30 100 60 108 Q90 100 88 46 Q86 18 60 18 Q34 18 32 46Z", "#f0c09a"), flat("M86 46 Q88 96 62 106 Q80 82 74 22 Q84 28 86 46Z", "#d59a72"), eyes(e(46, 46, 11, 13, "#fff") + e(74, 46, 11, 13, "#fff") + dot(46, 47, 3) + dot(74, 47, 3)), p("M36 28 Q46 20 54 28 M66 28 Q74 20 84 28", "none", 'stroke-width="4"'), e(60, 84, 13, 18, "#7a1f33"), p("M50 92 Q60 84 70 92 Q68 102 60 102 Q52 102 50 92Z", "#ff7a8f", 'stroke-width="2"'), p("M32 40 Q30 6 60 6 Q92 6 88 40 L80 24 L70 30 L60 20 L48 30 L40 24Z", "#c9502a"), linha3("M12 122 Q8 84 30 74", "#f0c09a", 9), linha3("M108 122 Q112 84 90 74", "#f0c09a", 9), text(16, 34, 30, "!", ouro2, `stroke="${INK}" stroke-width="5" paint-order="stroke"`), text(104, 34, 30, "?", ouro2, `stroke="${INK}" stroke-width="5" paint-order="stroke"`)]),
-    moderador: () => estudio([corpo2("#24203a"), p("M44 92 L60 120 L76 92", "#59c9b0"), human({ skin: "#e8ab84", dark: "#c98a62", look: false, mouth: "M48 82 H72" }), p("M34 50 H86 L80 66 H64 L60 58 L56 66 H40Z", "#1d2230"), risco6("M42 54 L50 60 M68 54 L76 60", "#8fe3ff", 3), p("M32 48 Q30 18 60 18 Q90 18 88 48 L84 34 H36Z", "#5a3a24"), p("M36 72 Q40 96 60 97 Q80 96 84 72 Q74 90 60 90 Q46 90 36 72Z", "#5a3a24"), g("rotate(28 92 66)", linha3("M92 66 V120", madeira3, 7) + r(68, 40, 48, 28, "#8a5fc4", 5) + r(66, 46, 8, 16, ouro2, 2) + r(110, 46, 8, 16, ouro2, 2) + text(92, 60, 16, "BAN", "#fff", "", 28))]),
-    doze_horas: () => noite2([e(60, 62, 48, 48, "#fff"), e(60, 62, 48, 48, "none", `stroke="${rubro3}" stroke-width="6"`), risco6("M60 22 V30 M60 94 V102 M20 62 H28 M92 62 H100", INK, 4), g("translate(60 66)", olhos2(-15, 15, -8, 10, 0) + p("M-24 -17 Q-15 -14 -6 -15 M24 -17 Q15 -14 6 -15", "none", 'stroke-width="5"') + p("M-24 6 Q-15 11 -7 6 M24 6 Q15 11 7 6", "none", 'stroke="#a98ad0" stroke-width="4"') + p("M-10 20 Q0 15 10 20", "none", 'stroke-width="4"')), aoVivo(2, 4), g("translate(98 100)", p("M-13 -14 H11 V12 Q-1 18 -13 12Z", "#fff") + p("M11 -8 Q24 -6 20 4 Q18 8 11 7", "none", 'stroke-width="4"') + risco6("M-6 -20 Q-11 -28 -5 -34 M4 -20 Q-1 -28 5 -34", "#fff", 3)), text(102, 20, 17, "24h", ouro2, `stroke="${INK}" stroke-width="4" paint-order="stroke"`)]),
-    enquete: () => palco([r(8, 10, 104, 100, "#fff", 8), text(60, 30, 15, "O QUE ELE FAZ?", INK, "", 80), [[40, "ATACA", 58, "#59c9b0"], [62, "CURA", 40, "#8fb8ff"], [84, "C", 88, "#ff5f8f"]].map(([y, t2, w, c]) => r(16, y, 88, 16, "#ece8f5", 4, 'stroke-width="2.6"') + flat(`M18 ${y + 2} H${18 + w * 0.95} V${y + 14} H18Z`, c) + text(20 + t2.length * 4.4, y + 12.5, 12, t2, INK)).join(""), g("translate(100 96) rotate(-24)", p("M-6 24 V4 L-14 8 Q-20 4 -14 -2 L-4 -8 V-26 Q0 -32 5 -26 V-8 L18 -4 Q22 2 18 24Z", "#f0c09a"))]),
-    raid: () => palco([[[18, 48, "#59c9b0"], [102, 48, "#ffb03a"], [60, 34, "#ff5f8f"], [36, 78, "#8fb8ff"], [84, 78, "#9be37a"]].map(([x, y, c]) => p(`M${x - 24} ${y + 50} Q${x - 22} ${y + 18} ${x} ${y + 16} Q${x + 22} ${y + 18} ${x + 24} ${y + 50}Z`, c) + e(x, y, 17, 18, c === "#ff5f8f" || c === "#8fb8ff" ? "#c98a5c" : "#f0c09a") + olhos2(x - 6, x + 6, y - 2, 4.4) + p(`M${x - 7} ${y + 7} Q${x} ${y + 15} ${x + 7} ${y + 7}Z`, "#7a1f33", 'stroke-width="2.4"')).join(""), placa2(26, -2, 68, 18, "OI OI OI OI", 13, -3, ouro2), coracao(10, 14, 0.8), coracao(110, 16, 0.8)]),
-    patrocinador: () => estudio([corpo2("#d9628f"), p("M44 92 Q60 108 76 92 L80 104 Q60 118 40 104Z", "#fff"), [[34, 108], [86, 108], [24, 118], [96, 118]].map(([x, y]) => e(x, y, 4, 4, ouro2, 'stroke-width="2"')).join(""), human({ skin: "#f3cba8", dark: "#d8a57e", look: false, mouth: "M48 78 Q60 88 72 78" }), p("M40 68 Q44 72 42 78 M80 68 Q76 72 78 78 M50 40 Q60 37 70 40", "none", 'stroke-width="2.4"'), e(40, 74, 6, 4, "#ff9fb0", NSo), e(80, 74, 6, 4, "#ff9fb0", NSo), eyes(e(47, 58, 11, 11, "#d9f3ff") + e(73, 58, 11, 11, "#d9f3ff") + dot(48, 60, 4.5) + dot(72, 60, 4.5) + dot(50, 58, 1.5, "#fff") + dot(74, 58, 1.5, "#fff")), p("M58 57 H62", "none", 'stroke-width="4"'), [[34, 40, 12], [44, 24, 13], [62, 17, 14], [80, 26, 13], [88, 42, 11]].map(([x, y, R3]) => e(x, y, R3, R3, "#d8d3e3")).join(""), flat("M40 34 Q60 22 82 34 L80 42 Q60 32 42 42Z", "#d8d3e3"), linha3("M24 124 L36 108", "#f3cba8", 8), g("rotate(-12 40 96)", r(28, 78, 24, 38, "#2f2a40", 4) + r(31, 82, 18, 26, "#59d8ff", 1, 'stroke-width="2.2"') + coracao(40, 95, 0.55)), placa2(74, 78, 44, 18, "OI NETO", 12, 6), coracao(102, 18, 0.8), coracao(14, 26, 0.65)]),
-    avatar_dragao: () => estudio([p("M34 34 L18 -4 L52 20Z M86 34 L102 -4 L68 20Z", ouro2), corpo2("#7a4fd0"), p("M28 44 Q10 80 26 112 Q42 104 38 64Z M92 44 Q110 80 94 112 Q78 104 82 64Z", "#59d8c4"), human({ skin: "#ffe0cc", dark: "#f0bfa8", look: false, mouth: "M50 80 Q60 90 70 80Z" }), p("M62 82 L65 87 L68 81Z", "#fff", 'stroke-width="1.6"'), eyes(e(46, 60, 10, 13, "#fff") + e(74, 60, 10, 13, "#fff") + e(46, 62, 7, 10, "#b34fd8", 'stroke-width="2"') + e(74, 62, 7, 10, "#b34fd8", 'stroke-width="2"') + dot(48, 57, 3.4, "#fff") + dot(76, 57, 3.4, "#fff") + dot(43, 67, 1.8, "#fff") + dot(71, 67, 1.8, "#fff")), e(34, 75, 5, 3, "#ff9fb0", 'stroke="none"'), e(86, 75, 5, 3, "#ff9fb0", 'stroke="none"'), p("M28 54 Q24 16 60 16 Q96 16 92 54 L82 38 L72 50 L64 34 L52 50 L44 36Z", "#59d8c4"), flat("M90 50 Q92 22 70 18 Q82 28 82 38Z", "#34ab98"), p("M100 122 Q122 110 114 88 L122 78 L104 82 Q110 102 92 112Z", "#7bd15a"), aoVivo(2, 104)]),
-    clipe: () => palco([r(6, 22, 84, 72, "#2f2a40", 6), r(12, 28, 72, 52, "#8fd6ff", 3), p("M12 74 H84 V80 H12Z", "#7bbf5f", 'stroke-width="2.6"'), g("translate(48 56) rotate(62) scale(.62)", p("M-8 8 L-16 34 M8 8 L22 26 M-14 -4 L-32 6 M14 -4 L30 -14", "none", 'stroke-width="8"') + r(-14, -10, 28, 24, rubro3, 6) + e(0, -26, 15, 16, "#f0c09a") + p("M-8 -30 L-2 -26 M8 -30 L2 -26 M-5 -18 Q0 -24 5 -18", "none", 'stroke-width="3"')), risco6("M18 86 H50", rubro3, 5), risco6("M54 86 H82", "#7d86a3", 5), e(50, 86, 4.5, 4.5, "#fff", 'stroke-width="2.4"'), linha3("M60 112 L82 90 L94 100 L112 66", "#59f0a0", 7), p("M100 62 L118 52 L118 74Z", "#59f0a0"), placa2(56, 4, 60, 20, "9 MILHÕES", 13, 6, ouro2)]),
-    cookies: () => prop("#6a4a2f", "#7f5b3b", J2([e(56, 60, 46, 46, "#d9a05a"), flat("M100 60 Q98 102 58 104 Q92 84 78 22 Q100 34 100 60Z", "#b57a36"), p("M92 14 Q78 20 84 32 Q74 40 90 48 Q88 58 106 58 L118 40 L108 14Z", "#6a4a2f", 'stroke-width="3.4"'), [[36, 40], [58, 30], [30, 66], [80, 72], [60, 90], [42, 88]].map(([x, y]) => e(x, y, 6.5, 5.5, "#4b2a1c", 'stroke-width="2"')).join(""), olhos2(46, 68, 56, 8), p("M44 74 Q57 82 70 74", "none", 'stroke-width="3.6"'), g("rotate(-5 60 104)", r(12, 92, 96, 24, "#fff", 6) + r(18, 97, 58, 14, "#4a9f5a", 4, 'stroke-width="2.4"') + text(47, 108, 11, "ACEITAR TUDO", "#fff", "", 50) + text(91, 107, 7, "recusar", "#a8a3b8", "", 22))])),
-    telemarketing: () => idPhoto("#7a4a1f", "#ffc46a", J2([corpo2("#8b93ad"), r(48, 100, 24, 14, "#59c9b0", 2), p("M60 14 V-2", "none", 'stroke-width="5"'), e(60, -2, 6, 6, rubro3), r(28, 16, 64, 72, "#aeb7cc", 12), flat("M90 26 V78 Q90 86 80 86 H70 Q84 60 78 18 Q90 18 90 26Z", "#848da6"), r(35, 32, 50, 26, "#1d2230", 6), eyes(p("M42 47 Q48 38 54 47 M66 47 Q72 38 78 47", "none", 'stroke="#59f0a0" stroke-width="5"')), p("M42 68 H78 V78 H42Z", "#fff"), p("M51 68 V78 M60 68 V78 M69 68 V78", "none", 'stroke-width="2.4"'), p("M24 50 Q18 6 60 6 Q102 6 96 50", "none", 'stroke-width="9"'), risco6("M24 50 Q18 6 60 6 Q102 6 96 50", "#59d8ff", 4), r(16, 42, 15, 26, "#4a6fd0", 6), r(89, 42, 15, 26, "#4a6fd0", 6), linha3("M22 68 Q24 88 46 84", "#4a6fd0", 3), placa2(66, 94, 52, 22, "SENHOR?", 13, 6)])),
-    geladeira: () => idPhoto("#2f5a7a", "#a8dcf0", J2([r(24, -6, 72, 126, "#e8f2f8", 8), flat("M94 0 V112 Q94 118 88 118 H76 Q84 60 80 -4 Q94 -6 94 0Z", "#b9cddb"), p("M24 44 H96", "none", 'stroke-width="4"'), r(30, 12, 7, 24, acoEsc3, 3), r(30, 54, 7, 34, acoEsc3, 3), r(44, 6, 44, 32, "#1d2230", 5), eyes(e(56, 20, 7, 7, "#59f0a0", NSo) + e(76, 20, 7, 7, "#59f0a0", NSo) + dot(57, 21, 3) + dot(75, 21, 3)), risco6("M58 32 H74", "#59f0a0", 3), g("rotate(-6 70 68)", r(52, 52, 34, 30, "#ffe46b", 1) + text(69, 65, 9, "FOI VOCÊ", INK, "", 26) + text(69, 76, 9, "02:14", rubro3, "", 22)), e(50, 100, 6, 6, rubro3, 'stroke-width="2.4"'), e(84, 98, 6, 6, "#59c9b0", 'stroke-width="2.4"'), linha3("M22 78 Q4 82 8 102", "#b9cddb", 6), p("M0 100 H18 L15 120 H3Z", "#fff"), linha3("M98 74 Q114 66 110 48", "#b9cddb", 6)])),
-    torradeira: () => idPhoto("#8a2f2f", "#ffb06a", J2([g("rotate(-12 40 22)", p("M24 34 V10 Q20 -4 40 -4 Q60 -4 56 10 V34Z", "#d9984a") + r(30, 6, 20, 22, "#f5d49a", 4, 'stroke-width="2.4"')), g("rotate(12 82 18)", p("M66 30 V6 Q62 -8 82 -8 Q102 -8 98 6 V30Z", "#d9984a") + r(72, 2, 20, 22, "#f5d49a", 4, 'stroke-width="2.4"')), p("M14 58 Q14 38 36 38 H84 Q106 38 106 58 V104 Q106 112 98 112 H22 Q14 112 14 104Z", "#c8d0dd"), flat("M104 58 V104 Q104 110 98 110 H78 Q92 80 84 40 Q104 42 104 58Z", "#949eb5"), p("M28 46 H92", "none", 'stroke-width="7"'), eyes(e(44, 68, 9, 9, "#ffe46b") + e(76, 68, 9, 9, "#ffe46b") + dot(46, 69, 4) + dot(74, 69, 4)), bravas(44, 76, 57), p("M40 88 H80 L74 98 H46Z", "#1d2230"), risco6("M46 92 H74", "#ff8a3a", 3), p("M20 74 L32 82 M100 74 L88 82", "none", `stroke="${rubro3}" stroke-width="5"`), r(104, 62, 14, 9, INK, 3), r(20, 110, 16, 9, INK, 2), r(84, 110, 16, 9, INK, 2), risco6("M8 30 L16 38 M112 26 L104 34", ouro2, 5)])),
-    termos: () => prop("#4a2438", "#5f3049", J2([p("M22 8 H90 Q104 8 104 20 Q104 28 94 28 H84 V104 Q84 116 72 116 H14 Q2 116 2 104 H22Z", "#fff3d8"), p("M22 104 H72", "none", 'stroke-width="3"'), text(53, 26, 11, "TERMOS DE USO", INK, "", 50), risco6("M32 36 H76 M32 43 H72 M32 50 H76 M32 57 H68 M32 64 H76 M32 71 H74 M32 78 H76 M32 85 H64", "#a89a88", 2.4), g("rotate(-8 74 92)", r(44, 82, 62, 22, "#fff", 4) + r(50, 86, 14, 14, "#4a9f5a", 3, 'stroke-width="2.6"') + risco6("M53 93 L57 97 L62 89", "#fff", 3) + text(85, 97, 11, "EU LI TUDO", INK, "", 34)), linha3("M84 40 Q106 44 100 60 Q96 72 112 70", "#8f98a8", 4), e(112, 72, 6, 6, rubro3, 'stroke-width="2.6"')])),
-    antivirus: () => estudio([risco6("M8 20 L16 26 L8 32 M20 32 H30 M94 14 L102 20 L94 26 M106 26 H116 M6 52 H18 M102 50 H114", "#59f0a0", 3), p("M10 124 Q12 98 40 92 H80 Q108 98 110 124Z", "#2f2440"), p("M40 92 L60 124 L80 92", "#e23b4e"), p("M30 42 L22 4 L52 22Z M90 42 L98 4 L68 22Z", "#e8a04a"), flat("M31 32 L28 14 L42 24Z M89 32 L92 14 L78 24Z", "#ffb0a8"), p("M24 54 Q24 20 60 20 Q96 20 96 54 Q98 92 60 94 Q22 92 24 54Z", "#f2b45f"), flat("M94 54 Q95 90 64 92 Q86 74 76 24 Q94 32 94 54Z", "#d18a35"), p("M52 21 L55 34 M60 20 V36 M68 21 L65 34", "none", 'stroke-width="4"'), p("M28 46 H92 L88 62 Q74 70 63 58 H57 Q46 70 32 62Z", "#1d2230"), risco6("M36 52 L41 56 L36 60 M45 60 H51 M70 52 L75 56 L70 60 M79 60 H84", "#59f0a0", 2.8), p("M55 68 H65 L60 74Z", "#ff8a9a", 'stroke-width="2.6"'), p("M60 74 V78 M48 78 Q54 86 60 78 Q66 86 74 76", "none", 'stroke-width="3.2"'), p("M66 80 L69 87 L72 78Z", ouro2, 'stroke-width="2"'), p("M18 66 L38 70 M16 78 L38 77 M102 66 L82 70 M104 78 L82 77", "none", 'stroke-width="2.6"'), p("M36 94 Q60 118 84 94", "none", 'stroke-width="9"'), risco6("M36 94 Q60 118 84 94", ouro2, 4.5), e(60, 111, 10, 9, ouro2), text(60, 115, 10, "&lt;/&gt;", INK, "", 13)]),
-    acesso_remoto: () => prop("#3a2468", "#4a3080", [linha3("M60 16 L26 58 M60 16 L94 58 M60 16 V34", "#fff3d8", 2), g("translate(60 74)", p("M-34 48 Q-34 20 -18 14 H18 Q34 20 34 48Z", "#4f7a45") + linha3("M-24 26 L-34 -14", "#7bbf5f", 9) + linha3("M24 26 L34 -14", "#7bbf5f", 9) + p("M-22 -12 L-32 -30 L-10 -24Z M22 -12 L32 -30 L10 -24Z", "#f3ead3") + p("M-26 -4 Q-26 -32 0 -32 Q26 -32 26 -4 Q24 22 0 22 Q-24 22 -26 -4Z", "#7bbf5f") + olhos2(-10, 10, -8, 8, 0) + p("M-20 -20 L-6 -17 M20 -20 L6 -17", "none", 'stroke-width="4"') + p("M-12 9 Q0 2 12 9", "none", 'stroke-width="3.6"') + p("M-8 7 L-5 0 L-2 6Z M8 7 L5 0 L2 6Z", "#fff", 'stroke-width="2"')), p("M46 -6 L52 32 L61 24 L71 38 L78 33 L69 19 L80 15Z", "#fff"), g("rotate(-5 60 106)", r(14, 96, 92, 22, "#2f2a40", 4) + r(18, 100, 84, 14, "#59f0a0", 2, 'stroke-width="2.2"') + text(60, 111, 11, "CONECTADO", INK, "", 58))].join("")),
-    restaurar: () => prop("#1f4a7a", "#2a5c94", J2([linha3("M96 34 A46 46 0 1 0 106 66", "#59d8ff", 9), p("M76 34 H104 V6Z", "#59d8ff"), r(32, 36, 56, 52, "#ece8f5", 5), r(32, 36, 56, 15, rubro3, 4), p("M44 30 V42 M76 30 V42", "none", 'stroke-width="5"'), text(60, 67, 12, "TERÇA", INK, "", 38), text(60, 82, 12, "PASSADA", INK, "", 44), g("rotate(14 96 100)", r(80, 90, 34, 24, "#c6f27a", 2) + risco6("M86 98 H106 M86 105 H100", INK, 2.6)), g("rotate(-14 20 104)", r(4, 92, 34, 24, "#c6f27a", 2) + risco6("M10 100 H30 M10 107 H24", INK, 2.6))])),
-    ovelha: () => idPhoto("#2a3f6a", "#8fb8e8", J2([risco6("M8 90 L16 78 L10 76 L20 60 M112 90 L104 78 L110 76 L100 60", ouro2, 4), [[30, 100], [90, 100], [16, 114], [104, 114], [60, 108], [28, 34], [92, 34], [44, 18], [76, 18], [20, 58], [100, 58], [60, 12]].map(([x, y]) => e(x, y, 19, 17, "#fff")).join(""), e(60, 60, 40, 44, "#fff", NSo), p("M22 58 Q2 52 2 66 Q12 80 28 70Z M98 58 Q118 52 118 66 Q108 80 92 70Z", "#7d86a3"), p("M34 48 Q36 34 60 34 Q84 34 86 48 L82 82 Q74 98 60 98 Q46 98 38 82Z", "#aeb7cc"), flat("M84 48 L80 82 Q74 96 62 96 Q78 70 72 36 Q82 39 84 48Z", "#848da6"), eyes(r(42, 54, 14, 12, "#1d2230", 3) + r(64, 54, 14, 12, "#1d2230", 3) + r(46, 57, 6, 6, "#59f0d0", 1, NSo) + r(68, 57, 6, 6, "#59f0d0", 1, NSo)), p("M54 80 H66 M60 80 V86", "none", 'stroke-width="3.4"'), dot(40, 42, 2), dot(80, 42, 2), linha3("M100 116 Q116 116 116 102", "#3e4452", 3), p("M110 92 H122 V102 H110Z", "#3e4452", 'stroke-width="2.6"'), p("M113 92 V84 M119 92 V84", "none", 'stroke-width="3"')]))
-  };
-  var novosArte = { ...cacador5, ...shinobi4, ...hacker5 };
-
   // src/ui/art/characters/passivas.js
   var gold = (b2) => prop("#a8742c", "#c08a3c", b2);
   var teal2 = (b2) => prop("#1f5f63", "#2c777b", b2);
@@ -11304,7 +12001,7 @@ ${caixas}<path d="M88 288q14-26 24-6t24-4 26 0 30-4" fill="none" stroke="#3d4aa8
   var madeira4 = "#b9793f";
   var madEsc2 = "#8f5a2c";
   var verde3 = "#7bd15a";
-  var verdeEsc = "#4f9a3a";
+  var verdeEsc2 = "#4f9a3a";
   var noiteC = "#2f2a45";
   var noiteE = "#211d33";
   var linha4 = (d, c, w) => p(d, "none", `stroke-width="${w + 6}"`) + p(d, "none", `stroke="${c}" stroke-width="${w}"`);
@@ -11354,12 +12051,12 @@ ${caixas}<path d="M88 288q14-26 24-6t24-4 26 0 30-4" fill="none" stroke="#3d4aa8
     gerente: () => idPhoto("#2f4a5a", "#ffcf7a", J3([p("M84 0 H120 V46 H84Z", "#2a2f5a"), e(101, 18, 9, 9, "#fff3c8", 'stroke-width="2.6"'), p("M84 46 H120", "none", 'stroke-width="5"'), corpo3("#e8ecf5"), p("M46 92 L60 106 L74 92", "#d99a70"), p("M56 100 h8 l5 24 h-18Z", "#3b5aa8"), p("M30 60 Q28 26 60 26 Q92 26 90 60 L84 80 Q60 98 36 80Z", "#d99a70"), flat("M89 60 L83 80 Q74 91 62 92 Q84 74 76 30 Q91 40 89 60Z", "#b87850"), p("M26 62 Q18 14 60 14 Q102 14 94 62 L86 42 Q74 34 60 40 Q44 34 34 44Z", "#2c1a14"), eyes(e(46, 60, 8, 7, "#fff") + e(74, 60, 8, 7, "#fff") + dot(46, 62, 3) + dot(74, 62, 3) + p("M37 57 H55 M65 57 H83", "none", 'stroke-width="3.4"')), risco7("M39 71 Q46 75 53 71 M67 71 Q74 75 81 71", "#8a5a7a", 3), p("M52 83 Q60 80 68 83", "none", 'stroke-width="3.4"'), risco7("M24 60 Q18 18 60 12 Q102 18 96 60", "#59617a", 5), r(17, 54, 13, 20, "#3b3560", 5), risco7("M23 74 Q26 90 44 88", "#59617a", 3.4), dot(46, 88, 3.4), p("M82 98 H108 V118 Q95 126 82 118Z", "#fff"), p("M108 102 Q118 104 108 114", "none", 'stroke-width="4"'), risco7("M89 92 Q86 86 90 80 M100 92 Q97 86 101 80", "#fff", 3)])),
     hidra_ficha: () => margem([cabecaH(56, 74, -6, 1.55), risco7("M20 34 L10 26 M98 30 L108 22", "#d8ffb8", 4)])
   };
-  var shinobi5 = {
+  var shinobi6 = {
     baiacu: () => dojo([p("M88 30 Q112 34 108 62 Q100 56 94 58 Q98 44 86 40Z", "#241a2e"), troncoN("#c4456a", "#7a2445"), p("M32 58 Q28 24 60 22 Q92 24 88 58 L82 80 Q60 96 38 80Z", "#f0c39a"), flat("M87 58 L81 80 Q72 90 62 90 Q82 72 77 28 Q89 38 87 58Z", "#d49e74"), p("M35 66 Q60 76 85 66 L81 82 Q60 97 39 82Z", "#c4456a"), p("M28 60 Q20 14 60 12 Q100 14 92 60 L84 44 Q70 30 58 42 Q44 34 36 46Z", "#2c1a2e"), p("M28 40 Q60 26 92 40 L91 49 Q60 35 29 49Z", "#7bd15a"), r(50, 32, 20, 12, aco4, 2), olhos3(47, 73, 57, 7.6), p("M37 52 L34 47 M84 52 L87 47", "none", 'stroke-width="3"'), linha4("M98 122 L108 94", "#7a2445", 5), p("M108 96 L104 82 L114 66 L118 84Z", aco4), flat("M112 74 L117 84 L110 95Z", verde3)]),
     garcom: () => dojo([p("M-2 -2 H40 Q36 60 44 126 H-2Z", "#1c1730"), risco7("M12 -2 Q8 60 14 126 M27 -2 Q22 60 30 126", "#352c58", 3.4), g("translate(10 2)", p("M34 124 Q34 96 58 92 H78 Q104 98 108 124Z", noiteC) + capuz(noiteC, noiteE, "#c98a5c")), eyes(e(62, 56, 8, 8, "#d8ffb8") + e(84, 56, 8, 8, "#d8ffb8") + dot(58, 57, 3.4) + dot(80, 57, 3.4)), p("M52 48 L70 50 M94 46 L78 50", "none", 'stroke-width="4"'), p("M-2 -2 H40 Q38 28 39 60 Q41 96 44 126 H-2Z", "#1c1730", 'fill-opacity=".001"'), J3([72, 82, 92, 102].map((y) => linha4(`M30 ${y} H46`, noiteC, 6))), caveira(100, 106, 0.9)]),
     sushiman: () => dojo([troncoN("#3f5a4a", "#24382e"), p("M32 58 Q28 24 60 22 Q92 24 88 58 L82 80 Q60 96 38 80Z", "#d9a07a"), flat("M87 58 L81 80 Q72 90 62 90 Q82 72 77 28 Q89 38 87 58Z", "#b87c58"), p("M30 54 Q20 12 60 10 Q100 12 90 54 L80 38 L68 44 L56 34 L44 44 L38 40Z", "#4a4058"), p("M60 12 Q58 -4 74 0 Q70 6 68 13Z", "#4a4058"), olhos3(48, 72, 57, 7, 3), p("M38 48 L56 50 M66 44 Q74 40 82 45", "none", 'stroke-width="4.4"'), p("M46 78 Q62 84 76 70", "none", 'stroke-width="3.8"'), risco7("M76 60 L84 74 M72 68 L84 64", "#a8505a", 2.8), g("translate(20 86) rotate(-28)", p("M-6 0 L0 -50 L8 -40 L6 0Z", aco4) + flat("M1 -44 L7 -38 L5 0 H1Z", verde3) + r(-10, 0, 20, 6, ouro4, 1) + r(-5, 6, 11, 24, "#24382e", 2)), p("M10 -2 Q16 8 10 16", "none", `stroke="${verde3}" stroke-width="3.6"`)]),
     espeto: () => sangue([e(60, 60, 40, 40, "#4a1226", 'stroke="none"'), g("rotate(40 60 60)", p("M53 78 Q46 24 60 -12 Q70 26 67 78Z", aco4) + flat("M61 -4 Q69 28 66 78 H60 Q64 30 61 -4Z", "#b48ad8") + p("M57 60 L63 52 L57 42 L63 32 L58 20", "none", 'stroke="#7a2fb8" stroke-width="3.4"') + e(60, 80, 18, 6, INK) + r(54, 85, 12, 34, "#5a2a7a", 2) + p("M54 92 L66 100 M54 102 L66 110 M66 90 L54 98 M66 102 L54 110", "none", 'stroke="#e8ecf5" stroke-width="2.2"')), risco7("M20 40 Q10 28 20 18 Q28 10 22 0 M100 96 Q112 86 104 74 Q98 64 106 56 M38 20 Q32 14 38 6", "#b06ae0", 5), eyes(p("M14 82 Q24 70 34 82 Q24 92 14 82Z", "#fff") + dot(24, 82, 3.6, "#7a2fb8"))]),
-    molho_vencido: () => peconha([p("M46 14 H74 V34 Q96 48 96 76 Q96 110 60 110 Q24 110 24 76 Q24 48 46 34Z", "#d9f0e4", 'fill-opacity=".85"'), p("M27 66 Q44 58 60 66 T93 64 Q98 106 60 107 Q22 106 27 66Z", verde3), flat("M92 66 Q97 104 62 106 Q84 92 80 68Z", verdeEsc), r(44, 6, 32, 14, madeira4, 3), r(40, 68, 40, 32, "#fff6dc", 2), caveira(60, 81, 0.8, "#fff"), text(60, 98, 8, "VENCIDO", rubro4, "", 34), risco7("M34 56 Q38 46 46 42", "#fff", 4.4), p("M6 108 Q14 92 8 80 M110 104 Q104 92 112 82", "none", `stroke="${verde3}" stroke-width="4.4"`), bolha2(14, 40, 5, verde3), bolha2(106, 34, 4, verde3), bolha2(100, 20, 3, verde3)]),
+    molho_vencido: () => peconha([p("M46 14 H74 V34 Q96 48 96 76 Q96 110 60 110 Q24 110 24 76 Q24 48 46 34Z", "#d9f0e4", 'fill-opacity=".85"'), p("M27 66 Q44 58 60 66 T93 64 Q98 106 60 107 Q22 106 27 66Z", verde3), flat("M92 66 Q97 104 62 106 Q84 92 80 68Z", verdeEsc2), r(44, 6, 32, 14, madeira4, 3), r(40, 68, 40, 32, "#fff6dc", 2), caveira(60, 81, 0.8, "#fff"), text(60, 98, 8, "VENCIDO", rubro4, "", 34), risco7("M34 56 Q38 46 46 42", "#fff", 4.4), p("M6 108 Q14 92 8 80 M110 104 Q104 92 112 82", "none", `stroke="${verde3}" stroke-width="4.4"`), bolha2(14, 40, 5, verde3), bolha2(106, 34, 4, verde3), bolha2(100, 20, 3, verde3)]),
     vapor: () => lua([linha4("M30 122 V22", madeira4, 4), p("M32 20 H62 L54 34 L62 48 H32Z", rubro4), linha4("M92 122 V34", madeira4, 4), p("M90 32 H66 L72 44 L66 56 H90Z", "#4a6fd0"), g("translate(60 82)", p("M-52 26 Q-66 6 -46 -4 Q-46 -28 -22 -24 Q-8 -46 14 -30 Q38 -38 42 -14 Q64 -8 56 14 Q58 34 36 34 Q18 46 0 36 Q-24 46 -52 26Z", "#c9d8c0") + flat("M56 14 Q56 32 36 33 Q18 44 2 35 Q36 24 40 -14 Q62 -8 56 14Z", "#93b884") + eyes(p("M-26 -2 L-8 6 L-24 12Z M24 -2 L6 6 L22 12Z", INK)) + p("M-16 22 Q0 14 16 22", "none", 'stroke-width="4"')), risco7("M8 34 L16 26 M106 24 L114 32", "#fff", 3.6), bolha2(14, 60, 4, verde3), bolha2(108, 58, 4, verde3)]),
     rodizio: () => peconha([e(60, 78, 56, 32, madEsc2), e(60, 72, 56, 32, madeira4), e(60, 72, 45, 24, "#d9a45c", 'stroke-width="2.6"'), J3([[26, 62, "#b06ae0", 0.72], [60, 48, "#7bd15a", 0.8], [94, 62, "#ff8a4a", 0.72], [80, 88, "#5fbfdc", 0.86], [40, 88, "#e23b4e", 0.86]].map(([x, y, c, s]) => g(`translate(${x} ${y}) scale(${s})`, p("M-7 -24 H7 V-10 Q18 -4 18 8 Q18 20 0 20 Q-18 20 -18 8 Q-18 -4 -7 -10Z", "#e4f2ee") + p("M-17 4 Q0 -2 17 4 Q19 19 0 19 Q-19 19 -17 4Z", c) + r(-9, -31, 18, 9, madEsc2, 2)))), risco7("M14 26 Q6 40 12 52 M106 26 Q114 40 108 52", "#fff", 4), p("M6 42 L12 54 L20 44 M100 44 L108 54 L115 42", "none", 'stroke="#fff" stroke-width="4"'), caveira(60, 16, 0.95)]),
     critica: () => dojo([g("rotate(9 98 40)", r(80, 8, 36, 50, "#f3dfae", 2) + text(98, 20, 9, "VIVO?", rubro4, "", 30) + e(98, 34, 9, 9, "#8fd05a", 'stroke-width="2.4"') + dot(95, 33, 1.6) + dot(101, 33, 1.6) + text(98, 54, 9.5, "$ 50")), troncoN("#7a4a2c", "#4f2c18"), p("M30 58 Q26 24 58 22 Q90 24 86 58 L80 80 Q58 96 36 80Z", "#c98a5c"), flat("M85 58 L79 80 Q70 90 60 90 Q80 72 75 28 Q87 38 85 58Z", "#a86c42"), p("M26 72 Q14 16 58 14 Q100 16 90 72 L82 48 Q64 36 34 48Z", "#2c1a14"), olhos3(46, 70, 58, 6.8), p("M37 49 L54 51 M80 47 L64 51", "none", 'stroke-width="4"'), p("M48 79 Q58 83 70 76", "none", 'stroke-width="3.6"'), risco7("M34 64 L42 76", "#8a4a3a", 3), p("M2 40 Q58 -26 112 40 Q58 22 2 40Z", "#d9b45c"), risco7("M58 2 L40 30 M58 2 L76 30 M58 2 L20 34 M58 2 L96 34", "#b08a34", 2.4), p("M2 40 Q58 22 112 40", "none"), risco7("M40 100 L76 122", ouro4, 5)]),
@@ -11376,7 +12073,7 @@ ${caixas}<path d="M88 288q14-26 24-6t24-4 26 0 30-4" fill="none" stroke="#3d4aa8
     mapa: () => lua([g("rotate(-5 60 60)", r(6, 22, 108, 76, "#8fd0e8", 3) + flat("M7 23 H113 V30 H7Z", "#a9dff2") + p("M16 34 Q30 28 42 34 Q46 42 38 46 Q34 54 28 50 Q18 46 16 34Z M32 56 Q44 56 46 66 Q42 78 36 88 Q30 76 32 56Z", "#8fc46a", 'stroke-width="2.6"') + p("M56 36 Q64 28 72 34 L70 42 Q60 46 56 36Z M58 48 Q72 46 74 56 Q72 72 64 80 Q58 66 58 48Z", "#ffcf6a", 'stroke-width="2.6"') + p("M76 34 Q92 26 106 34 Q106 48 94 54 Q82 54 76 34Z M92 70 Q102 64 107 72 Q104 82 94 80Z", "#f0a08a", 'stroke-width="2.6"') + p("M44 72 Q56 88 74 84 T96 62", "none", 'stroke="#241a2e" stroke-width="3" stroke-dasharray="3 7"') + r(1, 16, 9, 88, madeira4, 4) + r(110, 16, 9, 88, madeira4, 4) + p("M92 56 L102 66 M102 56 L92 66", "none", `stroke="${rubro4}" stroke-width="5"`))]),
     pessoa_amada: () => prop("#7a2a5e", "#94386f", J3([p("M46 24 H74 V42 Q100 52 96 78 Q92 108 60 108 Q28 108 24 78 Q20 52 46 42Z", "#f7e4f0", 'fill-opacity=".85"'), p("M26 70 Q44 60 60 70 T95 68 Q96 105 60 105 Q24 105 26 70Z", "#ff5f8f"), flat("M94 70 Q95 102 62 104 Q84 90 82 68Z", "#d93a70"), r(43, 14, 34, 13, madeira4, 3), p("M60 98 Q34 82 44 70 Q53 64 60 76 Q67 64 76 70 Q86 82 60 98Z", "#fff"), risco7("M34 60 Q36 50 46 47", "#fff", 4.4), J3([[18, 28, 0.7], [100, 24, 0.9], [108, 50, 0.55], [12, 56, 0.5]].map(([x, y, s]) => g(`translate(${x} ${y}) scale(${s})`, p("M0 11 Q-16 0 -11 -9 Q-5 -14 0 -6 Q5 -14 11 -9 Q16 0 0 11Z", "#ff8ab0", 'stroke-width="3"')))), risco7("M44 38 L36 32 M76 38 L86 34", ouro4, 4)]))
   };
-  var planilha = { ...cacador6, ...shinobi5, ...outros };
+  var planilha = { ...cacador6, ...shinobi6, ...outros };
 
   // src/ui/art/characters/ratos.js
   function head({ fur, dark, mood = "bravo", iris = "#fff", tooth = "#fffbe8", ears = true }) {
@@ -11571,232 +12268,6 @@ ${caixas}<path d="M88 288q14-26 24-6t24-4 26 0 30-4" fill="none" stroke="#3d4aa8
       p_segredo: () => prop("#1c1626", "#2a2038", p("M36 40 Q36 14 62 14 Q90 16 88 42 Q86 58 70 66 V78 H52 V60 Q70 52 70 42 Q70 32 61 32 Q53 32 53 42Z", "#8a8fa8") + e(61, 96, 10, 10, "#8a8fa8"))
     };
   })();
-
-  // src/ui/art/characters/shinobi.js
-  var steel = "#dfe5ee";
-  var steelDark = "#a3adc0";
-  var night = "#3b3560";
-  var nightDark = "#28223f";
-  var red = "#e23b4e";
-  var forge = (b2) => prop("#8a3f1f", "#a9522b", b2);
-  var smokeBg = (b2) => prop("#3b3560", "#4b4478", b2);
-  var blow = (b2) => prop("#a8233f", "#c43550", b2);
-  var puff = (x, y, k = 1, c = "#cfc8e6") => g(`translate(${x} ${y}) scale(${k})`, p("M-26 12 Q-40 8 -34 -6 Q-32 -20 -16 -16 Q-8 -30 6 -22 Q22 -28 26 -12 Q40 -8 34 6 Q32 16 18 14 Q4 22 -8 14 Q-18 20 -26 12Z", c));
-  var kunaiShape = p("M60 6 L78 46 L60 74 L42 46Z", steel) + flat("M61 12 L75 46 L61 69Z", steelDark) + r(54, 72, 12, 26, red, 2) + p("M54 80 H66 M54 88 H66", "none", 'stroke-width="2.4"') + e(60, 106, 9, 9, "none", 'stroke-width="9"') + e(60, 106, 9, 9, "none", `stroke="${steelDark}" stroke-width="3.5"`);
-  var blade = (d, hi) => p(d, steel) + flat(hi, steelDark);
-  var ninja = ({ cloth = night, dark = nightDark, skin = "#eab690", band = red, mood = "M36 48 L55 53 M84 48 L65 53" }) => [
-    p("M30 54 Q28 18 60 18 Q92 18 90 54 Q92 92 60 94 Q28 92 30 54Z", cloth),
-    flat("M88 54 Q90 90 62 92 Q80 70 74 22 Q90 30 88 54Z", dark),
-    p("M33 47 Q60 40 87 47 L86 65 Q60 71 34 65Z", skin),
-    eyes(e(47, 57, 7, 6, "#fff") + e(73, 57, 7, 6, "#fff") + dot(49, 57, 3) + dot(71, 57, 3)),
-    p(mood, "none", 'stroke-width="4.5"'),
-    p("M30 41 Q60 28 90 41 L90 31 Q60 18 31 31Z", band)
-  ].join("");
-  var robe = (c, dark) => p("M14 124 Q16 98 42 90 H78 Q104 98 106 124Z", c) + p("M42 90 L64 124 M78 90 L56 116", "none", `stroke="${dark}" stroke-width="6"`);
-  var shinobi6 = {
-    heroi_shinobi: () => idPhoto("#27204a", "#5b4a9c", [
-      p("M100 20 L62 100", "none", 'stroke-width="11"'),
-      p("M100 20 L62 100", "none", `stroke="${red}" stroke-width="5"`),
-      p("M88 30 L108 38", "none", 'stroke-width="8"'),
-      p("M88 34 Q112 26 119 40 Q108 40 106 50 Q98 42 88 44Z", red),
-      p("M6 124 Q10 94 40 88 H80 Q110 94 114 124Z", nightDark),
-      p("M40 88 L62 124 M80 88 L58 118", "none", 'stroke="#6b5fa5" stroke-width="7"'),
-      p("M28 96 Q60 114 92 96 L88 80 Q60 94 32 80Z", red),
-      ninja({ skin: "#dba57c" }),
-      r(46, 25, 28, 14, steel, 3),
-      p("M53 32 H67 M60 27.500 V36.500", "none", 'stroke-width="2.4"'),
-      p("M26 22 Q30 8 44 8 L52 16 L60 2 L68 16 L80 8 Q92 10 94 24 Q60 10 26 22Z", "#1b1630"),
-      g("rotate(-9 24 104)", r(6, 92, 40, 20, "#ffe46b", 1) + text(26, 106, 10, "ALUGA-SE", INK, "", 34))
-    ].join("")),
-    kunai: () => blow(g("rotate(38 60 60)", kunaiShape)),
-    clone_ficha: () => idPhoto("#4a4580", "#7a72b8", [g("translate(6 0)", robe("#6b63a0", nightDark) + ninja({ cloth: "#6b63a0", dark: "#4f487d", band: "#59c9b0" })), p("M20 22 L34 10 M100 24 L88 10 M12 60 H24", "none", 'stroke="#fff"'), g("rotate(-8 60 106)", r(28, 96, 66, 19, "#fff", 2) + text(61, 110, 12, "AMOSTRA", red, "", 50))].join("")),
-    aprendiz: () => idPhoto("#4f8a6b", "#86c79f", [
-      robe("#f7f3ea", "#cfc8b8"),
-      p("M22 112 H98", "none", `stroke="#fff" stroke-width="8"`),
-      p("M22 108 H98 M22 116 H98 M60 112 L52 124 M60 112 L70 124", "none", 'stroke-width="2.6"'),
-      human({ skin: "#f0c49c", dark: "#d19f74", mood: "medo", mouth: "M50 80 Q60 88 70 80 Q66 76 60 78 Q54 76 50 80Z" }),
-      p("M33 46 Q28 16 60 14 Q92 16 87 46 L78 32 L68 40 L60 28 L50 40 L42 32Z", "#2c1d3a"),
-      e(60, 12, 11, 8, "#2c1d3a"),
-      p("M33 42 Q60 30 87 42 L87 34 Q60 21 34 34Z", "#fff"),
-      dot(60, 32, 3.5, red),
-      p("M74 66 L86 72 M75 73 L85 65", "none", 'stroke="#f7d9b8" stroke-width="5"'),
-      dot(80, 69, 1.5)
-    ].join("")),
-    ferreira: () => idPhoto("#8a3f1f", "#f08a3c", [
-      p("M12 124 Q16 96 42 90 H78 Q104 96 108 124Z", "#c2314f"),
-      p("M40 92 V124 H80 V92 Q60 104 40 92Z", "#7a5038"),
-      human({ skin: "#e6b48f", dark: "#c48c66", mood: "calmo", look: false, mouth: "M48 78 Q60 88 72 78" }),
-      p("M32 50 Q26 18 60 16 Q94 18 88 50 Q82 34 60 34 Q38 34 32 50Z", "#e9e4f5"),
-      e(60, 10, 14, 11, "#e9e4f5"),
-      p("M46 6 L74 14", "none", `stroke="${red}" stroke-width="4"`),
-      p("M36 46 Q60 38 84 46", "none", 'stroke-width="6"'),
-      r(35, 48, 23, 19, "#ffb340", 7),
-      r(62, 48, 23, 19, "#ffb340", 7),
-      eyes(dot(47, 58, 3.5) + dot(73, 58, 3.5)),
-      p("M40 54 L46 51 M67 54 L73 51", "none", 'stroke="#fff"'),
-      p("M40 72 L46 74 M80 72 L74 74", "none", 'stroke="#b5795a" stroke-width="2"'),
-      p("M100 124 V74", "none", 'stroke-width="10"'),
-      p("M100 124 V76", "none", 'stroke="#c98a4b" stroke-width="4"'),
-      r(84, 58, 34, 20, "#8d95a8", 3),
-      p("M88 48 L84 40 M100 46 V36 M112 48 L117 40", "none", 'stroke="#ffd34d"')
-    ].join("")),
-    clone_malfeito: () => idPhoto("#5a4a8a", "#9484cc", [
-      puff(20, 100, 0.8),
-      puff(102, 96, 0.7),
-      robe(night, "#6b5fa5"),
-      p("M30 58 Q22 22 56 18 Q96 14 92 50 Q98 88 64 95 Q26 96 30 58Z", "#59508c"),
-      flat("M90 50 Q96 86 66 93 Q86 70 76 20 Q92 28 90 50Z", "#423a6d"),
-      p("M34 50 Q58 38 90 50 L86 72 Q58 74 36 66Z", "#eab690"),
-      eyes(e(46, 58, 10, 10, "#fff") + e(76, 62, 5.5, 5.5, "#fff") + dot(43, 60, 3) + dot(78, 61, 2.5)),
-      p("M36 43 L54 42 M68 53 L84 50", "none", 'stroke-width="4.5"'),
-      p("M32 38 Q58 20 92 42 L93 33 Q60 10 34 29Z", red),
-      p("M50 82 Q60 76 70 84", "none", 'stroke-width="3"'),
-      p("M88 84 Q104 80 108 62", "none", 'stroke-width="14"'),
-      p("M88 84 Q104 80 108 62", "none", 'stroke="#59508c" stroke-width="7"'),
-      p("M104 58 V44 M109 58 L112 46 M100 60 L95 50 M113 62 L120 54 M99 66 L91 63 M112 68 L120 68", "none", 'stroke-width="7"'),
-      p("M104 58 V45 M109 58 L112 47 M100 60 L95 51 M113 62 L119 55 M99 66 L92 63 M112 68 L119 68", "none", 'stroke="#eab690" stroke-width="3"')
-    ].join("")),
-    sapo_burocrata: () => idPhoto("#4a6a8a", "#84a9cc", [
-      p("M10 124 Q14 100 40 94 H80 Q106 100 110 124Z", "#6b6480"),
-      p("M44 95 L60 112 L76 95 L72 124 H48Z", "#fff"),
-      p("M56 106 H64 L68 124 H52Z", "#2f6fe0"),
-      e(38, 36, 17, 17, "#8fae4a"),
-      e(82, 36, 17, 17, "#8fae4a"),
-      p("M16 66 Q18 40 60 40 Q102 40 104 66 Q102 100 60 100 Q18 100 16 66Z", "#8fae4a"),
-      flat("M102 66 Q100 98 62 98 Q94 82 82 44 Q102 50 102 66Z", "#6a8530"),
-      eyes(e(38, 36, 11, 11, "#fff") + e(82, 36, 11, 11, "#fff") + dot(40, 39, 4) + dot(80, 39, 4) + flat("M27 25 H49 V33 H27Z M71 25 H93 V33 H71Z", "#8fae4a") + p("M27 33 H49 M71 33 H93")),
-      e(38, 38, 15, 14, "none"),
-      e(82, 38, 15, 14, "none"),
-      p("M53 38 H67"),
-      p("M30 78 Q60 72 90 78"),
-      dot(55, 60, 1.8),
-      dot(65, 60, 1.8),
-      g("rotate(12 98 96)", r(84, 98, 28, 12, red, 2) + p("M92 98 Q90 82 98 80 Q106 82 104 98Z", "#c98a4b")),
-      g("rotate(-10 22 104)", r(6, 88, 34, 32, "#fdf6e3", 2) + p("M11 96 H34 M11 103 H30", "none", 'stroke="#9a8f86" stroke-width="2.4"') + text(23, 116, 9, "VIA 3", red, "", 20))
-    ].join("")),
-    espada_usada: () => forge(g("rotate(40 60 60)", blade("M50 78 V12 L60 -4 L70 12 V78Z", "M61 0 L68 12 V77 H61Z") + p("M70 28 L64 32 L70 36", "#a9522b") + p("M52 52 h10 M52 44 h6", "none", 'stroke="#a5703f"') + r(38, 77, 44, 10, "#c9973c", 3) + r(54, 87, 12, 24, "#6b3f27", 3) + e(60, 115, 7, 7, "#c9973c")) + g("rotate(-10 34 88)", p("M8 76 H50 L60 88 L50 100 H8Z", "#ffe46b") + dot(50, 88, 3) + text(29, 93, 12, "USADA", INK, "", 32))),
-    katana: () => forge(g("rotate(42 60 60)", blade("M54 80 Q48 30 62 -8 L70 -2 Q60 34 66 80Z", "M62 80 Q58 34 67 -3 L70 -2 Q60 34 66 80Z") + e(60, 82, 15, 6, "#ffd34d") + r(53, 87, 14, 36, red, 4) + p("M53 94 L67 102 M67 94 L53 102 M53 107 L67 115 M67 107 L53 115", "none", 'stroke="#fff" stroke-width="2.6"')) + g("rotate(8 84 92)", r(58, 80, 54, 26, "#fdf6e3", 3) + text(85, 91, 9, "PARCELA", INK, "", 36) + text(85, 102, 11, "3 de 12", red, "", 32))),
-    bomba_fumaca: () => smokeBg(puff(28, 34, 0.9) + puff(94, 40, 0.8) + puff(24, 98, 0.8) + puff(98, 100, 0.9) + e(60, 68, 32, 32, "#4a4560") + flat("M86 56 Q96 88 64 98 Q82 80 76 44Z", "#312a4a") + r(52, 28, 16, 14, "#8d95a8", 3) + p("M60 28 Q62 14 76 14", "none", 'stroke="#f3e2bd" stroke-width="4"') + p("M78 14 L74 5 L82 9 L88 2 L88 11 L96 14 L87 18 L84 25Z", "#ffd34d", 'class="spark"') + p("M40 58 Q44 50 52 48", "none", 'stroke="#fff" stroke-width="4"') + eyes(dot(50, 68, 4, "#fff") + dot(70, 68, 4, "#fff")) + p("M50 80 Q60 86 70 80", "none", 'stroke="#fff"')),
-    shuriken: () => blow(g("rotate(18 60 60)", p("M60 2 L74 44 L118 60 L76 74 L60 118 L46 74 L2 60 L44 46Z", steel) + flat("M60 2 L74 44 L60 60Z M118 60 L76 74 L60 60Z M60 118 L46 74 L60 60Z M2 60 L44 46 L60 60Z", steelDark) + e(60, 60, 11, 11, INK) + e(60, 60, 6, 6, "#c43550")) + p("M10 20 Q20 10 32 10 M110 100 Q100 110 88 110", "none", 'stroke="#fff" stroke-width="4"')),
-    discipulo: () => idPhoto("#c2452f", "#ffab4a", [
-      p("M18 112 Q4 86 20 66 Q18 82 30 84 Q26 58 42 46 Q40 60 50 62 L78 62 Q82 44 78 34 Q98 48 92 78 Q104 74 102 60 Q118 88 102 114Z", "#ffd34d"),
-      robe("#ff7a2f", "#a93f12"),
-      human({ skin: "#c98a5c", dark: "#a56a40", mood: "bravo", mouth: "M44 74 Q60 70 76 74 Q74 92 60 92 Q46 92 44 74Z" }),
-      flat("M48 76 H72 L71 81 H49Z", "#fff"),
-      p("M32 46 L22 26 L38 28 L38 8 L52 20 L62 2 L70 20 L86 8 L84 28 L98 28 L88 46 Q60 32 32 46Z", "#7a2414"),
-      p("M33 46 Q60 33 87 46 L87 38 Q60 25 34 38Z", "#2f6fe0"),
-      text(60, 41, 9, "Nº 1", "#fff", "", 15)
-    ].join("")),
-    raposa: () => idPhoto("#3f7a6b", "#7ac2ab", [
-      p("M18 124 Q22 98 44 92 H76 Q98 98 102 124Z", "#e8762c"),
-      p("M46 94 L60 122 L74 94Z", "#fff"),
-      p("M28 54 L22 6 L54 32Z", "#e8762c"),
-      flat("M31 42 L28 20 L45 34Z", INK),
-      p("M92 54 L98 6 L66 32Z", "#e8762c"),
-      flat("M89 42 L92 20 L75 34Z", INK),
-      p("M24 50 Q34 26 60 28 Q86 26 96 50 L108 66 L86 74 L60 98 L34 74 L12 66Z", "#f28a3c"),
-      flat("M96 52 L106 65 L85 72 L62 94 Q80 66 74 31 Q90 36 96 52Z", "#c9601c"),
-      p("M12 66 L38 62 L60 78 L82 62 L108 66 L86 74 L60 98 L34 74Z", "#fff"),
-      e(60, 92, 6, 5, INK),
-      p("M38 54 Q45 48 51 56 M82 54 Q75 48 69 56", "none", 'stroke-width="4.5"'),
-      p("M34 40 Q60 26 86 40 L84 24 Q60 10 36 24Z", "#2f5fc0"),
-      p("M30 38 Q60 26 92 40", "none", 'stroke-width="6"'),
-      r(50, 17, 20, 13, "#fff", 1),
-      p("M50 17 L60 25 L70 17", "none", 'stroke-width="2.4"'),
-      g("rotate(9 92 104)", r(74, 90, 40, 27, "#fdf6e3", 2) + p("M74 90 L94 106 L114 90") + dot(94, 106, 4, red))
-    ].join("")),
-    tutorial: () => blow(g("rotate(-7 60 60)", r(30, 4, 60, 110, INK, 9) + r(36, 14, 48, 88, "#8fdcff", 2) + p("M44 102 Q46 78 60 76 Q74 78 76 102Z", night) + e(60, 62, 14, 15, night) + r(49, 57, 22, 9, "#eab690", 3) + dot(55, 62, 2) + dot(65, 62, 2) + p("M74 84 L82 62", "none", 'stroke="#fff" stroke-width="4"') + p("M52 36 L52 20 L68 28Z", "#fff") + r(36, 95, 48, 7, "#fff", 0, 'stroke-width="2"') + flat("M37 96 H62 V101 H37Z", red)) + g("rotate(8 96 28)", p("M86 38 V22 L94 22 L98 10 Q104 10 103 20 H113 L110 38Z", "#ffd34d") + r(78, 21, 8, 18, "#2f6fe0", 1))),
-    grito: () => blow(p("M52 6 L62 16 L74 2 L80 16 L96 8 L96 22 L114 22 L106 36 L118 48 L104 54 L110 70 L92 66 L84 78 L74 66 L58 70 L58 56 L44 50 L54 40 L44 24 L58 24Z", "#fff") + text(82, 36, 13, "GOLPE", red, "", 40) + text(82, 51, 13, "FINAAAL!", red, "", 46) + g("translate(-14 40) scale(.74)", p("M24 122 Q26 100 44 94 H76 Q94 100 96 122Z", night) + p("M30 54 Q28 18 60 18 Q92 18 90 54 Q92 94 60 96 Q28 94 30 54Z", "#59508c") + p("M34 42 Q60 34 86 42 L87 84 Q60 98 33 84Z", "#eab690") + p("M40 54 L52 59 L40 64 M80 54 L68 59 L80 64", "none", 'stroke-width="4.5"') + p("M42 70 Q60 62 78 70 Q78 92 60 92 Q42 92 42 70Z", "#4b1c22") + flat("M50 86 Q60 78 70 86 Q66 91 60 91 Q54 91 50 86Z", "#ff6f91"))),
-    clones_oferta: () => blow([[-10, 30, "#6b63a0", "#4f487d", "#59c9b0"], [58, 30, "#59508c", "#423a6d", "#ffcb45"], [24, 40, "#7a6fb5", "#5a5090", "#ff8ab8"]].map(([x, y, c, d, k]) => g(`translate(${x} ${y}) scale(.6)`, robe(c, d) + ninja({ cloth: c, dark: d, band: k }))).join("") + g("rotate(-5 60 20)", p("M10 6 H110 L104 20 L110 34 H10 L16 20Z", "#ffd34d") + text(60, 27, 19, "LEVE 3!", red, "", 62)) + r(26, 100, 68, 18, "#fff", 2) + text(60, 114, 13, "PAGUE 2", INK, "", 46)),
-    martelo: () => forge(g("rotate(-28 60 60)", r(54, 40, 13, 84, "#c98a4b", 4) + p("M54 96 H67 M54 104 H67", "none", 'stroke-width="2.4"') + r(18, 8, 84, 38, "#8d95a8", 5) + flat("M80 10 H99 V44 H80Z", "#6b748a") + r(10, 12, 14, 30, "#c8d0dd", 3) + r(96, 12, 14, 30, "#c8d0dd", 3)) + g("rotate(-28 60 60)", text(60, 34, 16, "OBRA", "#fff", "", 36)) + p("M10 92 L20 86 M14 108 L26 102 M4 76 L14 74", "none", 'stroke="#ffd34d" stroke-width="4"')),
-    fita: () => forge(g("rotate(40 70 40)", blade("M62 78 V-8 L70 -20 L78 -8 V78Z", "M71 -16 L77 -8 V77 H71Z") + r(56, 16, 28, 16, "#4a4560", 2) + p("M56 22 L84 18 M56 28 L84 25", "none", 'stroke="#7d75a0" stroke-width="2"')) + e(42, 78, 34, 34, "#4a4560") + e(42, 78, 24, 24, "#332d4a") + e(42, 78, 15, 15, "#e9dcc0") + e(42, 78, 11, 11, "#8a3f1f") + p("M42 112 H92 L96 118 L88 124 H40", "#4a4560") + p("M22 60 Q30 50 42 50", "none", 'stroke="#8d86b0" stroke-width="4"')),
-    bigorna: () => forge(p("M18 46 H92 Q106 46 116 36 V54 Q104 66 82 68 V84 H96 V100 H24 V84 H42 V68 Q24 64 18 46Z", "#5c6478") + flat("M80 68 V84 H94 V98 H70 V68Z", "#444b5e") + p("M46 46 Q46 20 60 20 Q74 20 74 46", "none", 'stroke-width="13"') + p("M46 46 Q46 20 60 20 Q74 20 74 46", "none", 'stroke="#c98a4b" stroke-width="6"') + dot(34, 106, 10, INK) + dot(34, 106, 5, "#c8d0dd") + dot(86, 106, 10, INK) + dot(86, 106, 5, "#c8d0dd") + text(60, 63, 13, "180 KG", "#ffd34d", "", 36) + p("M14 22 L22 30 M104 14 L98 24 M22 10 L26 20", "none", 'stroke="#ffd34d" stroke-width="4"')),
-    afiador: () => {
-      const asa = p("M36 92 Q2 80 2 28 L13 42 Q12 24 20 12 L27 32 Q32 20 40 18 L48 66Z", "#2f2948");
-      return idPhoto("#3f6b8a", "#7fb4d6", g("translate(4.8 11) scale(.92)", [
-        asa,
-        g("translate(120 0) scale(-1 1)", asa),
-        p("M14 124 Q18 98 42 92 H78 Q102 98 106 124Z", "#f3ead2"),
-        p("M44 92 L60 112 L76 92", "none", 'stroke-width="3"'),
-        dot(84, 106, 6.5, "#ffa53a"),
-        e(84, 106, 6.5, 6.5, "#ffa53a", 'stroke-width="2.6"'),
-        p("M30 46 Q30 22 60 20 Q90 22 90 46 L98 66 L88 66 L90 80 H30 L32 66 L22 66Z", "#f7f3ea"),
-        p("M34 54 Q34 28 60 28 Q86 28 86 54 Q86 90 60 92 Q34 90 34 54Z", "#dd3b30"),
-        flat("M84 54 Q84 86 62 90 Q78 74 76 66 L84 62Z", "#a92820"),
-        p("M42 82 Q60 74 78 82 L70 96 L64 90 L60 108 L54 91 L48 96Z", "#f7f3ea"),
-        p("M50 81 Q58 77 67 81", "none", 'stroke-width="3"'),
-        eyes(e(46, 54, 7, 6.5, "#ffe46b") + e(72, 54, 7, 6.5, "#ffe46b") + dot(48, 55, 2.9) + dot(74, 55, 2.9)),
-        p("M34 44 Q44 36 56 49 Q44 48 36 52Z M84 42 Q74 36 63 49 Q74 47 84 51Z", "#f7f3ea", 'stroke-width="2.6"'),
-        p("M54 62 Q58 55 68 57 L106 50 Q116 50 116 58 Q115 65 106 66 L70 74 Q55 75 54 62Z", "#ee5a48"),
-        p("M96 56 L107 54", "none", 'stroke="#ffb3a0" stroke-width="3"'),
-        p("M47 25 L51 10 H69 L73 25 Q60 19 47 25Z", "#2c1d3a"),
-        e(24, 100, 20, 20, "#a9b0c0"),
-        e(24, 100, 11, 11, "#c8d0dd"),
-        dot(24, 100, 3.5),
-        g("rotate(-14 60 108)", p("M40 101 H84 V112 H40 L33 106Z", steel) + r(84, 100, 20, 13, "#6b3f27", 3)),
-        p("M36 84 L44 72 M42 90 L54 82 M28 76 L30 66", "none", 'stroke="#ffd34d" stroke-width="4"')
-      ].join("")));
-    },
-    cosplay: () => idPhoto("#8a2f4a", "#e07a94", [
-      p("M4 124 Q6 92 38 88 H82 Q114 92 116 124Z", "#c9955b"),
-      p("M12 106 H42 M10 116 H42 M78 106 H108 M78 116 H110", "none", 'stroke="#8f5a2b" stroke-width="3"'),
-      p("M44 90 H76 V124 H44Z", "#d9a96c"),
-      p("M44 102 L76 98", "none", 'stroke="#cfd6e2" stroke-width="7"'),
-      human({ skin: "#f0c49c", dark: "#d19f74", mood: "bravo", mouth: "M48 80 H72" }),
-      r(37, 51, 21, 16, "none", 4),
-      r(62, 51, 21, 16, "none", 4),
-      p("M58 58 H62"),
-      p("M28 48 Q26 14 60 14 Q94 14 92 48 L104 62 L90 60 L86 44 Q60 34 34 44 L30 60 L16 62Z", "#c9955b"),
-      flat("M90 46 Q92 20 68 16 Q82 28 80 40Z", "#a5733f"),
-      p("M60 22 Q36 18 30 -4 Q44 10 60 10 Q76 10 90 -4 Q84 18 60 22Z", "#ffd34d"),
-      p("M44 30 L52 24 M70 32 L80 28", "none", 'stroke="#cfd6e2" stroke-width="6"'),
-      g("rotate(-6 60 112)", r(40, 107, 40, 13, "#fff", 1) + text(60, 117, 10, "FRÁGIL ↑", INK, "", 32))
-    ].join("")),
-    gato_sombra: () => idPhoto("#3a4a7a", "#7f92cc", [
-      puff(16, 104, 0.8, "#aab4dc"),
-      puff(104, 104, 0.8, "#aab4dc"),
-      p("M24 124 Q26 98 44 92 H76 Q94 98 96 124Z", "#2f2948"),
-      p("M28 54 L22 12 L52 32Z", "#3b3458"),
-      flat("M32 42 L29 24 L43 34Z", "#e79a9a"),
-      p("M92 54 L98 12 L68 32Z", "#3b3458"),
-      flat("M88 42 L91 24 L77 34Z", "#e79a9a"),
-      p("M22 60 Q24 28 60 28 Q96 28 98 60 Q96 96 60 96 Q24 96 22 60Z", "#3b3458"),
-      flat("M96 60 Q94 94 62 94 Q86 72 76 31 Q94 38 96 60Z", "#28223f"),
-      eyes(e(44, 58, 11, 12, "#c8ff5c") + e(76, 58, 11, 12, "#c8ff5c") + e(45, 58, 3, 9, INK) + e(75, 58, 3, 9, INK)),
-      p("M55 74 H65 L60 79Z", "#ff8fa3"),
-      p("M60 79 V83 M50 85 Q55 89 60 83 Q65 89 70 85"),
-      p("M36 76 L12 72 M36 81 L12 86 M84 76 L108 72 M84 81 L108 86", "none", 'stroke-width="2.2"'),
-      p("M34 98 Q60 112 86 98", "none", `stroke="${red}" stroke-width="7"`),
-      e(60, 107, 6, 6, "#ffd34d")
-    ].join("")),
-    assassina: () => {
-      const nota4 = (x, y, a, c) => g(`rotate(${a} ${x} ${y})`, r(x - 11, y - 10, 22, 20, c, 1.5, 'stroke-width="2.6"') + p(`M${x - 6} ${y - 3} H${x + 6} M${x - 6} ${y + 3} H${x + 2}`, "none", 'stroke-width="2"'));
-      return idPhoto("#17384a", "#2f7f88", g("translate(4.8 11) scale(.92)", [
-        p("M6 124 Q10 94 36 86 H84 Q110 94 114 124Z", "#3b2d5c"),
-        p("M60 8 Q100 16 99 62 Q98 86 84 98 Q60 106 36 98 Q22 86 21 62 Q20 16 60 8Z", "#54408a"),
-        flat("M97 62 Q96 86 83 96 Q74 100 66 101 Q92 76 86 26 Q98 40 97 62Z", "#3f2f6b"),
-        p("M60 22 Q86 28 85 60 Q84 84 60 92 Q36 84 35 60 Q34 28 60 22Z", "#1f1733"),
-        p("M41 56 Q41 38 60 36 Q79 38 79 56 Q79 80 60 86 Q41 80 41 56Z", "#f3d3b8", 'stroke-width="2.6"'),
-        eyes(e(51, 60, 6.5, 6, "#fff", 'stroke-width="2.4"') + e(70, 60, 6.5, 6, "#fff", 'stroke-width="2.4"') + dot(54, 61, 3) + dot(73, 61, 3)),
-        flat("M43 59 Q44 52 51 52 Q58 52 59 59Z M62 59 Q63 52 70 52 Q77 52 78 59Z", "#d3a98a"),
-        p("M44 59 H56 M66 59 H77", "none", 'stroke-width="2.6"'),
-        p("M41 69 Q60 64 79 69 Q77 82 60 88 Q43 82 41 69Z", red, 'stroke-width="2.6"'),
-        p("M40 58 Q36 34 60 31 Q83 34 80 54 Q74 44 66 41 Q56 53 40 58Z", "#e8e2f5", 'stroke-width="2.6"'),
-        nota4(24, 104, -12, "#ffe46b"),
-        nota4(48, 108, 7, "#8fe3ff"),
-        g("rotate(16 94 74)", p("M88 84 V24 L94 10 L100 24 V84Z", steel) + nota4(94, 34, -9, "#ff8ab8") + nota4(94, 50, 8, "#ffe46b") + nota4(94, 66, -5, "#a9f0c8") + p("M95 14 V24", "none", 'stroke="#fff" stroke-width="2.4"') + r(80, 82, 28, 7, "#ffd34d", 3) + r(89, 89, 10, 24, "#6b3f27", 3)),
-        e(88, 102, 9, 8, "#f3d3b8")
-      ].join("")));
-    },
-    sumico: () => smokeBg(puff(60, 66, 1.5) + puff(28, 88, 0.9, "#e6e0f7") + puff(92, 90, 0.9, "#e6e0f7") + puff(62, 34, 0.9, "#e6e0f7") + p("M60 50 L60 82 M48 58 L72 58", "none", 'stroke-dasharray="4 7" stroke-width="3"') + p("M38 116 L34 104 L46 104 L48 116Z M74 116 L72 104 L84 104 L86 116Z", night) + p("M33 116 H52 M72 116 H91", "none", 'stroke-width="6"') + g("rotate(-9 88 56)", r(68, 42, 42, 30, "#fff", 2) + text(89, 56, 11, "CONTA", INK, "", 30) + text(89, 67, 10, "R$ 87,40", red, "", 32))),
-    maquina_fumaca: () => prop("#1d6b41", "#2a8453", puff(92, 26, 0.9, "#fff") + puff(62, 16, 0.7, "#e6f2ea") + puff(104, 52, 0.6, "#e6f2ea") + p("M56 56 L84 34 L98 50 L74 72Z", "#8d95a8") + r(12, 54, 74, 46, "#4a4560", 6) + flat("M70 56 H84 V98 H70Z", "#332d4a") + r(20, 62, 40, 16, "#ff4f8b", 3) + text(40, 74.5, 11, "BAILE", "#fff", "", 28) + dot(28, 89, 4, "#59f0a0") + dot(42, 89, 4, "#ffd34d") + dot(56, 89, 4, red) + p("M20 100 V112 M78 100 V112", "none", 'stroke-width="7"') + p("M12 90 Q0 96 4 116", "none", 'stroke-width="5"')),
-    adaga: () => smokeBg(g("rotate(38 60 60)", blade("M60 -8 Q76 22 68 66 H52 Q44 22 60 -8Z", "M61 -4 Q74 24 67 65 H61Z") + p("M36 66 Q60 78 84 66 L82 76 Q60 86 38 76Z", "#59f0d0") + r(53, 78, 14, 30, "#4a4560", 4) + p("M60 108 Q60 122 72 118 Q78 114 74 108", "none", 'stroke-width="9"') + p("M60 108 Q60 122 72 118 Q78 114 74 108", "none", 'stroke="#c98a4b" stroke-width="4"')) + p("M14 34 Q20 22 32 26 M88 96 Q100 100 106 88", "none", 'stroke="#cfc8e6" stroke-width="4"') + g("rotate(-8 30 94)", r(8, 84, 48, 18, "#fff", 2) + text(32, 97, 10, "GUARDA-CHUVA", INK, "", 42))),
-    p_kunai_inata: () => prop("#a8742c", "#c08a3c", g("translate(-22 6) rotate(-24 60 60) scale(.9)", kunaiShape) + g("translate(28 6) rotate(24 60 60) scale(.9)", kunaiShape) + g("translate(6 4) scale(.98)", kunaiShape)),
-    p_bainha: () => prop("#a8742c", "#c08a3c", g("rotate(40 60 60)", r(48, 26, 24, 92, "#7a2036", 8) + flat("M62 28 H70 V114 H62Z", "#581527") + p("M48 44 H72 M48 58 H72", "none", 'stroke="#ffd34d" stroke-width="5"') + e(60, 24, 18, 6, "#ffd34d") + r(53, -8, 14, 28, INK, 4)) + g("rotate(-8 32 92)", r(10, 82, 46, 20, "#fff", 2) + text(33, 97, 14, "+1 USO", INK, "", 36))),
-    p_kunai_premium: () => prop("#a8742c", "#c08a3c", g("rotate(20 60 60)", p("M60 6 L78 46 L60 74 L42 46Z", "#ffd34d") + flat("M61 12 L75 46 L61 69Z", "#d99a1c") + r(54, 72, 12, 26, "#7443b5", 2) + e(60, 106, 9, 9, "none", 'stroke-width="9"') + e(60, 106, 9, 9, "none", 'stroke="#ffd34d" stroke-width="3.5"')) + [[24, 28, 1], [98, 34, 0.8], [26, 88, 0.7], [96, 92, 1]].map(([x, y, k]) => g(`translate(${x} ${y}) scale(${k})`, p("M0 -13 L4 -4 L13 0 L4 4 L0 13 L-4 4 L-13 0 L-4 -4Z", "#fff"))).join("")),
-    p_cortina: () => prop("#a8742c", "#c08a3c", puff(30, 92, 1) + puff(92, 92, 1) + p("M10 8 H110 V20 H10Z", "#ffd34d") + p("M12 20 Q40 50 16 108 H6 V20Z M108 20 Q80 50 104 108 H114 V20Z", red) + g("translate(27 30) scale(.55)", robe(night, "#6b5fa5") + ninja({})) + puff(60, 104, 0.9, "#fff")),
-    p_juramento: () => prop("#a8742c", "#c08a3c", r(26, 16, 68, 88, "#fdf3d8", 2) + r(16, 8, 88, 14, "#c98a4b", 6) + r(16, 98, 88, 14, "#c98a4b", 6) + text(60, 42, 15, "JURO", INK, "", 34) + p("M38 52 H82 M38 62 H74", "none", 'stroke="#9a8f86" stroke-width="3"') + e(70, 82, 12, 12, red) + p("M70 75 V89 M63 82 H77", "none", 'stroke="#fff" stroke-width="3"'))
-  };
 
   // src/ui/art/characters/silverpawn.js
   var bear = ({ fur = "#8a5a3a", dark = "#653d24", muzzle = "#d9b07c", look = true, mouth = "M46 82 Q60 90 74 82" } = {}) => [
@@ -12091,7 +12562,7 @@ ${caixas}<path d="M88 288q14-26 24-6t24-4 26 0 30-4" fill="none" stroke="#3d4aa8
   };
 
   // src/ui/art/index.js
-  var ART = { ...terceirosArte, ...cacador4, ...cacadorRecompensas, ...neutras2, ...ratos, ...lobos, ...gosmas, ...goblins, ...esqueletos, ...cogumelos, ...brejo, ...trolls, ...passivas, ...shinobi6, ...hacker4, ...mimico, ...disco, ...vampiro, ...silverpawn, ...especiais4, ...medusa, ...flautista, ...abobora, ...passivasBoss, ...compra, ...paladino, ...feiticeira, ...arqueira, ...loja, ...grupos, ...linceArte, ...cobraArte, ...contrarioArte, ...blablaArte, ...novosArte, ...descobertasArte, ...rodolfArte, ...planilha };
+  var ART = { ...antigas, ...terceirosArte, ...cacador5, ...cacadorRecompensas, ...neutras2, ...ratos, ...lobos, ...gosmas, ...goblins, ...esqueletos, ...cogumelos, ...brejo, ...trolls, ...passivas, ...shinobi5, ...hacker5, ...mimico, ...disco, ...vampiro, ...silverpawn, ...especiais4, ...medusa, ...flautista, ...abobora, ...passivasBoss, ...compra, ...paladino, ...feiticeira, ...arqueira, ...loja, ...grupos, ...linceArte, ...cobraArte, ...contrarioArte, ...blablaArte, ...novosArte, ...descobertasArte, ...rodolfArte, ...planilha };
   var portrait = (id, icon) => ART[id]?.() ?? `<span class="emoji">${icon}</span>`;
   var drawn = () => Object.keys(ART);
 
@@ -12430,6 +12901,76 @@ ${caixas}<path d="M88 288q14-26 24-6t24-4 26 0 30-4" fill="none" stroke="#3d4aa8
     } finally {
       vendo = false;
     }
+  }
+
+  // src/ui/notas.js
+  var DESENHOS = new Set(drawn());
+  var M = null;
+  var preparaNotas = (o4) => {
+    M = o4;
+  };
+  var vendo2 = { nota: 0, aba: "novidades", grupo: "cacador" };
+  var mudaNota = (o4) => Object.assign(vendo2, o4);
+  var TABELA = { cartas: CARDS, passivas: PASSIVES, contrato: CARACTERISTICAS };
+  var depois = (i, tipo, id) => NOTAS.slice(0, i).reduce((d, n) => ({ ...d, ...n[tipo][id] }), { ...TABELA[tipo][id] });
+  var antes = (i, tipo, id) => ({ ...depois(i, tipo, id), ...NOTAS[i][tipo][id] });
+  var daNota = (el) => {
+    const [q, i, id] = (el.dataset.nota || "").split(" ");
+    return q ? (q === "antes" ? antes : depois)(+i, "cartas", id) : void 0;
+  };
+  var NUMEROS = { cost: () => t("Custo"), atk: () => t("Ataque"), hp: () => t("Vida"), dur: () => t("Durabilidade") };
+  var naLuta = (x) => ["cost", "atk", "hp", "dur", "kw", "text"].some((k) => k in x);
+  var palavras = (l2) => (l2 || []).map(nomePalavra).join(", ") || "—";
+  var troca2 = (nome, a, d) => `<li><b>${nome}</b> ${a} → ${d}</li>`;
+  function resumo(i, id) {
+    const x = NOTAS[i].cartas[id], a = antes(i, "cartas", id), d = depois(i, "cartas", id), l2 = Object.keys(NUMEROS).filter((k) => k in x).map((k) => troca2(NUMEROS[k](), a[k], d[k]));
+    if (x.kw) l2.push(`<li>${palavras(a.kw)} → ${palavras(d.kw)}</li>`);
+    if ("text" in x) l2.push(`<li>${t("Efeito")}</li>`);
+    if (x.name) l2.push(`<li>${t("Nome")}</li>`);
+    if (x.arte) l2.push(`<li>${t("Desenho")}</li>`);
+    return `<ul>${l2.join("")}</ul>${x.pede ? `<p>${t("Para liberar")}: <s>${x.pede}</s> ${d.cond.texto}</p>` : ""}`;
+  }
+  var lado = (i, q, id) => `<div><small>${q === "antes" ? t("Antes") : t("Agora")}</small>${M.mini(id, 0.62, `data-nota="${q} ${i} ${id}"`, 0, (q === "antes" ? antes : depois)(i, "cartas", id))}</div>`;
+  var par = (i, id) => `<div class="par"><div class="lados">${lado(i, "antes", id)}<i>→</i>${lado(i, "agora", id)}</div>${resumo(i, id)}</div>`;
+  var pares = (i, l2) => l2.length ? `<div class="pares">${l2.map((id) => par(i, id)).join("")}</div>` : "";
+  var texto = (nome, a, d, medalha = "") => `<div class="era">${medalha}<div><b>${nome}</b><p><small>${t("Antes")}</small><span>${a}</span></p><p class="ficou"><small>${t("Agora")}</small><span>${d}</span></p></div></div>`;
+  var passivas3 = (i, l2, chefe2) => l2.map((k) => texto(PASSIVES[k].name, marca3(antes(i, "passivas", k).text), marca3(depois(i, "passivas", k).text), `<div class="obj">${M.quadro(chefe2 && !DESENHOS.has("p_" + k) ? "heroi_" + chefe2 : "p_" + k)}</div>`)).join("");
+  function separa(i) {
+    const N = NOTAS[i], grupos2 = Object.fromEntries([...Object.keys(CLASSES), "neutras"].map((k) => [k, { cartas: [], passivas: [] }])), chefes2 = {};
+    const chefe2 = (id) => chefes2[id] ??= { cartas: [], passivas: [] }, acha = (f) => Object.keys(ENEMIES).find(f);
+    for (const id in N.cartas) {
+      const c = M.dono(id);
+      if (c) {
+        grupos2[c].cartas.push(id);
+        continue;
+      }
+      const e2 = CARDS[id].arch !== "neutra" && acha((k) => ENEMIES[k].deck[id] || M.invocadas(k).includes(id));
+      (e2 ? chefe2(e2) : grupos2.neutras).cartas.push(id);
+    }
+    for (const id in N.passivas) {
+      const e2 = acha((k) => (ENEMIES[k].passives || [ENEMIES[k].passive]).includes(id));
+      (e2 ? chefe2(e2) : grupos2[PASSIVES[id].cls] || grupos2.neutras).passivas.push(id);
+    }
+    return { grupos: grupos2, chefes: Object.keys(ENEMIES).filter((k) => chefes2[k]).map((k) => [k, chefes2[k]]) };
+  }
+  var CORPO = {
+    novidades: (i) => `<div class="novid">${NOTAS[i].novidades.map(([tit, l2]) => `<section><h3>${tit}</h3><ul>${l2.map((x) => `<li>${x}</li>`).join("")}</ul></section>`).join("")}</div>`,
+    cartas: (i) => {
+      const { cartas, passivas: ps } = separa(i).grupos[vendo2.grupo], x = NOTAS[i].cartas, so = Object.fromEntries(cartas.map((id) => [id, Object.keys(x[id]).join() === "kw"]));
+      const luta = cartas.filter((id) => naLuta(x[id])).sort((a, b2) => so[a] - so[b2]), resto = cartas.filter((id) => !naLuta(x[id]));
+      return `${luta.length || ps.length ? `<h3>${t("Mudou na luta")}</h3>${passivas3(i, ps)}${pares(i, luta)}` : ""}${resto.length ? `<h3>${t("Só o nome ou o desenho")}</h3>${pares(i, resto)}` : ""}`;
+    },
+    chefes: (i) => separa(i).chefes.map(([k, g2]) => `<h3>${ENEMIES[k].name} <small>${t("Rodada {0}", ENEMIES[k].round)}</small></h3>${passivas3(i, g2.passivas, k)}${pares(i, g2.cartas)}`).join(""),
+    contrato: (i) => Object.keys(NOTAS[i].contrato).map((k) => texto(`${CLASSES_CONTRATO[ORDEM.indexOf(k) + 1]} · ${CARACTERISTICAS[k].nome}`, antes(i, "contrato", k).texto, depois(i, "contrato", k).texto)).join("")
+  };
+  var data = (dia) => (/* @__PURE__ */ new Date(dia + "T12:00")).toLocaleDateString(local);
+  function telaNotas() {
+    const i = vendo2.nota, N = NOTAS[i], s = separa(i), cheios = Object.keys(s.grupos).filter((k) => s.grupos[k].cartas.length || s.grupos[k].passivas.length);
+    const abas = [["novidades", t("Novidades"), N.novidades.length], ["cartas", t("Cartas"), cheios.length], ["chefes", t("Chefes"), s.chefes.length], ["contrato", t("Contrato"), Object.keys(N.contrato).length]].filter((a) => a[2]);
+    if (!abas.some(([k]) => k === vendo2.aba)) vendo2.aba = abas[0][0];
+    if (!cheios.includes(vendo2.grupo)) vendo2.grupo = cheios[0];
+    const linha7 = (l2) => `<div>${l2.join("")}</div>`;
+    return [t("Patch notes"), NOTAS.length > 1 ? "" : data(N.dia), `<div class="livro"><div class="abas">${abas.map(([k, n]) => M.botao("ntaba", k, n, k === vendo2.aba)).join("")}</div>${NOTAS.length > 1 ? linha7(NOTAS.map((n, j) => M.botao("ntdia", j, data(n.dia), j === i))) : ""}${vendo2.aba === "cartas" ? linha7(cheios.map((k) => M.botao("ntgrupo", k, CLASSES[k]?.name || t("Neutras"), k === vendo2.grupo))) : ""}</div><div class="ficha notas ${vendo2.aba === "cartas" || NOTAS.length > 1 ? "menor" : ""}">${CORPO[vendo2.aba](i)}</div>`];
   }
 
   // src/ui/arte/spr_estagiario.webp
@@ -13701,8 +14242,8 @@ ${moeda(796, 922)}${moeda(768, 934)}${moeda(806, 942)}</g>`);
   var num = (n) => n.toLocaleString(local);
   function item(id) {
     const c = CONQUISTAS[id], dono2 = ultimo(id), feita = c.grupo ? feito(id) : tem(id), pode = tem(dono2), oculta = c.secreta && !feita, p2 = CONQUISTAS[dono2].premio, usa = ficha.uso[p2.tipo] === dono2, n = c.meta && Math.min(c.meta, c.valor(ficha));
-    const antes = c.grau > 1 && !feita ? CONQUISTAS[c.grupo + (c.grau - 1)].texto : "", pinos = c.grupo ? `<small class="pinos" aria-label="${t("{0} de {1} graus", feita ? c.de : c.grau - 1, c.de)}">${Array.from({ length: c.de }, (_, i) => `<i class="${feito(c.grupo + (i + 1)) ? "on" : ""}"></i>`).join("")}</small>` : "";
-    return `<div class="cq ${feita ? "feita" : c.grau > 1 ? "meia" : ""}" style="--cor:${COR[c.cat]}"><i class="med">${feita || c.grau > 1 ? MEDALHA : '<svg viewBox="0 0 100 100"><use href="#s-cadeado"/></svg>'}${pinos}</i><div class="qual"><b>${oculta ? "???" : c.nome}</b><span>${oculta ? t("Conquista secreta.") : c.req}</span>${feita ? `<em>${c.texto}</em>` : c.meta ? `${antes ? `<em>${antes}</em>` : ""}<u role="img" aria-label="${t("{0} de {1}", num(n), num(c.meta))}"><i style="width:${100 * n / c.meta}%"></i><small>${t("{0} de {1}", num(n), num(c.meta))}</small></u>` : ""}</div>
+    const antes2 = c.grau > 1 && !feita ? CONQUISTAS[c.grupo + (c.grau - 1)].texto : "", pinos = c.grupo ? `<small class="pinos" aria-label="${t("{0} de {1} graus", feita ? c.de : c.grau - 1, c.de)}">${Array.from({ length: c.de }, (_, i) => `<i class="${feito(c.grupo + (i + 1)) ? "on" : ""}"></i>`).join("")}</small>` : "";
+    return `<div class="cq ${feita ? "feita" : c.grau > 1 ? "meia" : ""}" style="--cor:${COR[c.cat]}"><i class="med">${feita || c.grau > 1 ? MEDALHA : '<svg viewBox="0 0 100 100"><use href="#s-cadeado"/></svg>'}${pinos}</i><div class="qual"><b>${oculta ? "???" : c.nome}</b><span>${oculta ? t("Conquista secreta.") : c.req}</span>${feita ? `<em>${c.texto}</em>` : c.meta ? `${antes2 ? `<em>${antes2}</em>` : ""}<u role="img" aria-label="${t("{0} de {1}", num(n), num(c.meta))}"><i style="width:${100 * n / c.meta}%"></i><small>${t("{0} de {1}", num(n), num(c.meta))}</small></u>` : ""}</div>
 <div class="premio">${oculta ? '<i class="am tit">?</i>' : amostra(p2)}<span>${oculta ? t("Prêmio secreto") : `${TIPOS[p2.tipo]}<br><b>${p2.nome}</b>`}</span>${pode ? `<button class="btn men ${usa ? "" : "sec"}" data-a="cqusa" data-v="${dono2}" aria-pressed="${usa}">${usa ? t("Em uso") : t("Usar")}</button>` : ""}</div></div>`;
   }
   function telaConquistas(teste2, partes = "") {
@@ -13893,7 +14434,7 @@ ${pronto ? `<textarea readonly rows="3" aria-label="${t("Resultado para copiar")
     const c = ficha.chefes[id], v2 = c?.v || 0;
     return `<div class="${v2 ? "" : "falta"}"><i>${quadro("heroi_" + id)}</i><b>${c ? ENEMIES[id].name : "???"}</b><span>${c ? t("{0} V · {1} D", num2(v2), num2(c.d)) : t("Rodada {0}", ENEMIES[id].round)}</span></div>`;
   }).join("")}</div>`;
-  var CORPO = {
+  var CORPO2 = {
     resumo: () => {
       const T5 = Object.keys(CLASSES).map((c) => perfilDe(ficha, c)), runs = T5.reduce((n, p2) => n + p2.runs, 0);
       return `<div class="tresfichas">${Object.keys(CLASSES).map((c) => {
@@ -13914,7 +14455,7 @@ ${runs ? "" : `<p>${t("Sua ficha está em branco. Termine uma run e ela começa 
       }).join("")}</div>`;
     }).join("")}</div>`
   };
-  var telaFicha = () => [t("Guilda"), "", `<div class="livro">${partesGuilda(aba2 === "balcao" ? "balcao" : "ficha")}${aba2 === "balcao" ? "" : `<div>${Object.entries(ABAS).map(([k, n]) => botao("fichaaba", k, n, k === aba2)).join("")}</div>`}</div><div class="ficha">${CORPO[aba2]()}</div>`];
+  var telaFicha = () => [t("Guilda"), "", `<div class="livro">${partesGuilda(aba2 === "balcao" ? "balcao" : "ficha")}${aba2 === "balcao" ? "" : `<div>${Object.entries(ABAS).map(([k, n]) => botao("fichaaba", k, n, k === aba2)).join("")}</div>`}</div><div class="ficha">${CORPO2[aba2]()}</div>`];
 
   // src/ui/especiais.js
   var st;
@@ -14410,11 +14951,11 @@ ${runs ? "" : `<p>${t("Sua ficha está em branco. Termine uma run e ela começa 
   var ger = 0;
   var vagaJogada = null;
   var U = /* @__PURE__ */ new Map();
-  var M = /* @__PURE__ */ new Map();
+  var M2 = /* @__PURE__ */ new Map();
   var VIA = { criatura: "--manila", magia: "--azul", equipamento: "--verde", campo: "--rosa", arma: "--lilas" };
   var ABRE = new RegExp(`(${["Ao entrar", "Ao morrer", "Maldição", t("Oferenda"), "Em campo"].map(nomePalavra).join("|")}):`, "g");
   var negrito = (x) => x.replace(ABRE, "<b>$1:</b>");
-  var texto = (d) => {
+  var texto2 = (d) => {
     const k = [...d.tribute ? [`${nomePalavra("Tributo")} ${d.tribute}`] : [], ...(d.kw || []).map(nomePalavra)];
     return marca3((k.length ? `<b>${k.join(". ")}.</b> ` : "") + negrito(d.text || ""));
   };
@@ -14431,26 +14972,26 @@ ${runs ? "" : `<p>${t("Sua ficha está em branco. Termine uma run e ela começa 
     hacker: '<path d="M10 20h17v12h13v12h13v13H40v12H27v12H10V67h13V55h13V46H23V34H10zM55 67h35v14H55z"/>'
   };
   var selo = (id) => dono(id) ? `<div class="brasao ${dono(id)}" title="${CLASSES[dono(id)].name}"><svg viewBox="0 0 100 100">${SELO[dono(id)]}</svg></div>` : "";
-  function carta(id) {
-    const d = CARDS[id], x = texto(d), n = x.replace(/<[^>]+>/g, "").length;
+  function carta(id, d = CARDS[id]) {
+    const x = texto2(d), n = x.replace(/<[^>]+>/g, "").length;
     const base2 = d.type === "criatura" ? ["losango", d.atk, "cera", d.hp] : d.type === "arma" ? ["losango", d.atk, "escudo", d.dur] : null;
     return `<div class="aba"></div><div class="corpo"></div>${selo(id)}<div class="nome ${d.name.length > 17 ? "longo" : ""}">${d.name}</div>
-<div class="jan">${quadro2(id)}</div>
+<div class="jan">${quadro2(d.arte || id)}</div>
 <div class="tipo">${nomeTipo(d)}${d.special ? " ★" : ""}</div><div class="texto ${x ? "" : "so"} ${n > 92 ? "mini" : n > 66 ? "med" : ""}">${x ? `<span>${x}</span>` : ""}<em>${frase2(id)}</em></div>
 <div class="custo">${us("tinteiro")}<div class="num">${d.cost}</div></div>${base2 ? `<div class="base"><div class="at">${us(base2[0])}<div class="num">${base2[1]}</div></div><div class="vi">${us(base2[2])}<div class="num">${base2[3]}</div></div></div>` : ""}`;
   }
-  function mk(id, cl = "") {
-    const e2 = document.createElement("div"), d = CARDS[id];
+  function mk(id, cl = "", d = CARDS[id]) {
+    const e2 = document.createElement("div");
     e2.className = `carta ${d.type} ${d.type === "criatura" && (dono(id) || d.arch === "neutra") ? "minha" : ""} ${cl}`;
     if (dono(id)) e2.dataset.dono = dono(id);
     e2.style.setProperty("--via", `var(${VIA[d.type]})`);
-    e2.innerHTML = carta(id);
+    e2.innerHTML = carta(id, d);
     return e2;
   }
-  var mini = (id, s, at = "", q = 0) => {
-    const e2 = mk(id);
+  var mini = (id, s, at = "", q = 0, d = CARDS[id]) => {
+    const e2 = mk(id, "", d);
     e2.style.transform = `scale(${s})`;
-    return `<button class="mc" ${at} data-c="${id}" aria-label="${CARDS[id].name}" style="width:${300 * s}px;height:${450 * s}px">${e2.outerHTML}${q > 1 ? `<div class="num qt">×${q}</div>` : ""}</button>`;
+    return `<button class="mc" ${at} data-c="${id}" aria-label="${d.name}" style="width:${300 * s}px;height:${450 * s}px">${e2.outerHTML}${q > 1 ? `<div class="num qt">×${q}</div>` : ""}</button>`;
   };
   var fk = "";
   function foco(id, c) {
@@ -14471,7 +15012,7 @@ ${runs ? "" : `<p>${t("Sua ficha está em branco. Termine uma run e ela começa 
       n[0].className = "num" + cor(a, d.atk);
       n[1].className = "num" + (c.hp < c.maxHp ? " ferida" : cor(c.maxHp, d.hp));
       const ex = [.../* @__PURE__ */ new Set([...c.kw, ...c.tempKw])].filter((x) => !d.kw?.includes(x)), qs = c.equips.map((q) => CARDS[q.id]);
-      e2.querySelector(".texto").insertAdjacentHTML("afterbegin", (c.mute ? `<span class="cal"><b>${t("Calada:")}</b> ${t("perdeu os efeitos.")}</span>` : "") + (ex.length ? `<span><b>+ ${ex.map(nomePalavra).join(". ")}.</b></span>` : "") + (qs.length > 2 ? `<span class="eqt"><b>${t("{0} equipamentos:", qs.length)}</b> ${qs.map((q) => q.name).join(", ")}.</span>` : qs.map((q) => `<span class="eqt"><b>${q.name}.</b> ${texto(q)}</span>`).join("")));
+      e2.querySelector(".texto").insertAdjacentHTML("afterbegin", (c.mute ? `<span class="cal"><b>${t("Calada:")}</b> ${t("perdeu os efeitos.")}</span>` : "") + (ex.length ? `<span><b>+ ${ex.map(nomePalavra).join(". ")}.</b></span>` : "") + (qs.length > 2 ? `<span class="eqt"><b>${t("{0} equipamentos:", qs.length)}</b> ${qs.map((q) => q.name).join(", ")}.</span>` : qs.map((q) => `<span class="eqt"><b>${q.name}.</b> ${texto2(q)}</span>`).join("")));
       if (qs.length > 1) e2.querySelector(".texto").classList.add("mini");
       if (qs.length) e2.querySelector(".texto em")?.remove();
     }
@@ -14480,11 +15021,11 @@ ${runs ? "" : `<p>${t("Sua ficha está em branco. Termine uma run e ela começa 
     an2(e2, [{ transform: "scale(1.04) translateX(-24px) rotate(-2deg)" }, { transform: "scale(1.14)" }], { duration: 150, easing: SAI });
   }
   var cor = (v2, base2) => v2 > base2 ? " mais" : v2 < base2 ? " menosn" : "";
-  function insp(id, c) {
+  function insp(id, c, d = CARDS[id]) {
     if (sel) cancela();
-    const d = CARDS[id], B = $2("#insp"), ks = palavrasDe(texto(d));
-    B.innerHTML = `<div class="cx"><div class="mold"></div><dl>${(c?.equips || []).map((q) => `<dt class="${q.by !== (c.home || c.owner) ? "mald" : "eq"}">${CARDS[q.id].name}</dt><dd>${texto(CARDS[q.id])}</dd>`).join("")}${ks.map((k) => `<dt>${nomePalavra(k)}</dt><dd>${PALAVRAS[k].texto}</dd>`).join("") || `<dt>${nomeTipo(d)}</dt><dd>${{ criatura: t("Ocupa uma das suas três colunas."), magia: t("Faz efeito e vai para o descarte."), equipamento: t("Fica preso a uma criatura. Cada uma pode levar vários, e todos somam."), campo: t("Fica ativa pelo tempo escrito. Diferentes ficam juntas, e a repetida soma os turnos."), arma: t("Seu herói ataca uma vez por turno e gasta 1 de durabilidade.") }[d.type]}</dd>`}</dl></div>`;
-    B.querySelector(".mold").append(mk(id));
+    const B = $2("#insp"), ks = palavrasDe(texto2(d));
+    B.innerHTML = `<div class="cx"><div class="mold"></div><dl>${(c?.equips || []).map((q) => `<dt class="${q.by !== (c.home || c.owner) ? "mald" : "eq"}">${CARDS[q.id].name}</dt><dd>${texto2(CARDS[q.id])}</dd>`).join("")}${ks.map((k) => `<dt>${nomePalavra(k)}</dt><dd>${PALAVRAS[k].texto}</dd>`).join("") || `<dt>${nomeTipo(d)}</dt><dd>${{ criatura: t("Ocupa uma das suas três colunas."), magia: t("Faz efeito e vai para o descarte."), equipamento: t("Fica preso a uma criatura. Cada uma pode levar vários, e todos somam."), campo: t("Fica ativa pelo tempo escrito. Diferentes ficam juntas, e a repetida soma os turnos."), arma: t("Seu herói ataca uma vez por turno e gasta 1 de durabilidade.") }[d.type]}</dd>`}</dl></div>`;
+    B.querySelector(".mold").append(mk(id, "", d));
     B.className = $2("#cartas").className && $2("#cartas .livro") ? "on livrao" : "on";
     an2(B.querySelector(".mold"), [{ transform: "scale(.7) rotate(-6deg)" }, { transform: "none" }], { duration: 260, easing: QUICA });
   }
@@ -14655,12 +15196,12 @@ ${runs ? "" : `<p>${t("Sua ficha está em branco. Termine uma run e ela começa 
     }
     for (const k of [...U.keys()]) if (!vistos.has(k)) tiraU(k);
     const naMao = new Set(p2.hand.map((c) => c.uid)), mostra = s.phase !== "mulligan";
-    for (const [k, c] of [...M]) if (!naMao.has(k)) {
+    for (const [k, c] of [...M2]) if (!naMao.has(k)) {
       c.el.remove();
-      M.delete(k);
+      M2.delete(k);
     }
     if (mostra) p2.hand.forEach((c) => {
-      if (!M.has(c.uid)) criaC(c);
+      if (!M2.has(c.uid)) criaC(c);
     });
     const R3 = $2("#rival-mao");
     while (R3.children.length > e2.hand.length) R3.lastChild.remove();
@@ -14781,7 +15322,7 @@ ${runs ? "" : `<p>${t("Sua ficha está em branco. Termine uma run e ela começa 
       k.toggle("escol", !!step && esc.has(uid));
       if (of) of.hidden = !(on && !sel && (canOffer(b, c) || canRetreat(b, c)));
     }
-    for (const [uid, c] of M) {
+    for (const [uid, c] of M2) {
       const h = V.sides.player.hand.find((x) => x.uid === uid);
       if (!h) continue;
       const cu = getCost(V, "player", h), d = CARDS[h.id], ok = on && !whyNotPlay(b, "player", uid);
@@ -14802,7 +15343,7 @@ ${runs ? "" : `<p>${t("Sua ficha está em branco. Termine uma run e ela começa 
     tchan(pw);
     $2("#rival").classList.toggle("valida", alvos.has("hero:enemy"));
     $2("#eu").classList.toggle("valida", alvos.has("hero:player"));
-    document.querySelectorAll(".vaga").forEach((v2, i) => v2.classList.toggle("on", !!step && (step.kind === "slot" ? step.valid.includes(i) : step.kind === "confirm" && sel.kind === "card" && !!CARDS[M.get(sel.uid)?.id]?.needsSpace && openSlots(b, "player").includes(i))));
+    document.querySelectorAll(".vaga").forEach((v2, i) => v2.classList.toggle("on", !!step && (step.kind === "slot" ? step.valid.includes(i) : step.kind === "confirm" && sel.kind === "card" && !!CARDS[M2.get(sel.uid)?.id]?.needsSpace && openSlots(b, "player").includes(i))));
     const S = $2("#sineta");
     S.disabled = !on;
     S.classList.toggle("fim", on && !algo);
@@ -14813,7 +15354,7 @@ ${runs ? "" : `<p>${t("Sua ficha está em branco. Termine uma run e ela começa 
     const el = mk(c.id, c.cap ? "presa-rede" : c.rast ? "presa-rede no-rastro" : ""), o4 = { uid: c.uid, id: c.id, el, novo: true };
     el.tabIndex = 0;
     el.setAttribute("role", "button");
-    M.set(c.uid, o4);
+    M2.set(c.uid, o4);
     $2("#mao").append(el);
     el.addEventListener("focus", () => {
       if (el.matches(":focus-visible")) {
@@ -14849,12 +15390,12 @@ ${runs ? "" : `<p>${t("Sua ficha está em branco. Termine uma run e ela começa 
           }
         }
       }
-      const l2 = [...M.values()], i = l2.indexOf(o4), v2 = e2.key === "ArrowRight" ? 1 : e2.key === "ArrowLeft" ? -1 : 0;
+      const l2 = [...M2.values()], i = l2.indexOf(o4), v2 = e2.key === "ArrowRight" ? 1 : e2.key === "ArrowLeft" ? -1 : 0;
       if (v2) l2[(i + v2 + l2.length) % l2.length].el.focus();
     });
   }
   function mao() {
-    const l2 = [...M.values()], n = l2.length, s = sel?.kind === "card" ? M.get(sel.uid) : null;
+    const l2 = [...M2.values()], n = l2.length, s = sel?.kind === "card" ? M2.get(sel.uid) : null;
     if (!sel || s) foco((s || hov || {}).id);
     const base2 = Math.max(0.587, Math.min(0.66, 0.587 * (0.8 + 0.21 * Math.max(1, Math.min(1.4, 0.68 / ESC))))), w = 300 * base2, pa = Math.min(w * 0.76, (970 - w) / Math.max(1, n - 1)), hi = l2.indexOf(hov);
     l2.forEach((c, i) => {
@@ -14884,12 +15425,12 @@ ${runs ? "" : `<p>${t("Sua ficha está em branco. Termine uma run e ela começa 
     });
   }
   function cartaSob(p2) {
-    for (const c of [...M.values()].reverse()) {
+    for (const c of [...M2.values()].reverse()) {
       if (!c.rep) continue;
       const { x, y, r: r2, s } = c.rep, dx = p2.x - x, dy = p2.y - y, lx = dx * Math.cos(r2) + dy * Math.sin(r2), ly = dy * Math.cos(r2) - dx * Math.sin(r2);
       if (Math.abs(lx) <= 150 * s && ly >= -225 * s) return c;
     }
-    if (hov?.rep && M.get(hov.uid) === hov) {
+    if (hov?.rep && M2.get(hov.uid) === hov) {
       const s = hov.rep.s * 1.06;
       if (Math.abs(p2.x - hov.rep.x) <= 150 * s && p2.y >= 1066 - 450 * s) return hov;
     }
@@ -14954,7 +15495,7 @@ ${runs ? "" : `<p>${t("Sua ficha está em branco. Termine uma run e ela começa 
     return false;
   }
   function cancela() {
-    const c = sel && M.get(sel.uid);
+    const c = sel && M2.get(sel.uid);
     if (c) c.el.classList.remove("arr");
     sel = null;
     hov = null;
@@ -14976,7 +15517,7 @@ ${runs ? "" : `<p>${t("Sua ficha está em branco. Termine uma run e ela começa 
       s = nextStep(b, sel);
     }
     if (s.kind !== "confirm") {
-      const c = M.get(sel.uid);
+      const c = M2.get(sel.uid);
       if (c) c.el.classList.remove("arr");
       sel.arr = false;
       sel.fixo = true;
@@ -15016,7 +15557,7 @@ ${runs ? "" : `<p>${t("Sua ficha está em branco. Termine uma run e ela começa 
     volta();
   }
   function escolhe(i) {
-    const o4 = [...M.values()][i];
+    const o4 = [...M2.values()][i];
     if (!o4 || !T_.hidden || !vivo2() || document.querySelector("#cartas.on,#insp.on")) return;
     const mesma = sel?.uid === o4.uid;
     if (sel) cancela();
@@ -15028,7 +15569,7 @@ ${runs ? "" : `<p>${t("Sua ficha está em branco. Termine uma run e ela começa 
     }
   }
   function volta(txt) {
-    const c = M.get(sel.uid);
+    const c = M2.get(sel.uid);
     cancela();
     if (txt) dica(txt);
     if (c) an2(c.el, [{ scale: "1.05" }, { scale: ".97" }, { scale: "1" }], { duration: 320 });
@@ -15037,7 +15578,7 @@ ${runs ? "" : `<p>${t("Sua ficha está em branco. Termine uma run e ela começa 
     if (!sel || !vivo2()) return;
     const p2 = xy(e2);
     if (sel.kind === "card") {
-      const c = M.get(sel.uid);
+      const c = M2.get(sel.uid);
       if (!sel.fixo) {
         if (!sel.arr && Math.hypot(p2.x - sel.ini.x, p2.y - sel.ini.y) > 9) {
           sel.arr = true;
@@ -15390,9 +15931,9 @@ ${runs ? "" : `<p>${t("Sua ficha está em branco. Termine uma run e ela começa 
       som(CARDS[ev.id].type === "magia" ? somMagia(ev) : "pasta");
       const d = CARDS[ev.id], x = XS.player[vagaJogada ?? 1];
       if (ev.side === "player") {
-        const uid = [...M.keys()].find((k) => !ev.snap.sides.player.hand.some((c2) => c2.uid === k)), c = M.get(uid);
+        const uid = [...M2.keys()].find((k) => !ev.snap.sides.player.hand.some((c2) => c2.uid === k)), c = M2.get(uid);
         if (c) {
-          M.delete(uid);
+          M2.delete(uid);
           c.el.classList.remove("arr", "ok", "hov");
           c.el.style.zIndex = 70;
           let de = c.el.style.transform;
@@ -15544,7 +16085,7 @@ ${runs ? "" : `<p>${t("Sua ficha está em branco. Termine uma run e ela começa 
       desenha(ev.snap);
       if (ev.side === "player") {
         som("papel");
-        const c = M.get(ev.uid), id = ev.snap.sides.player.hand.find((x) => x.uid === ev.uid)?.id, L7 = ev.snap.sides.player.board.find((x) => x.uid === ev.fonte);
+        const c = M2.get(ev.uid), id = ev.snap.sides.player.hand.find((x) => x.uid === ev.uid)?.id, L7 = ev.snap.sides.player.board.find((x) => x.uid === ev.fonte);
         if (ev.fonte && campoDe("player", ev.fonte)) pulo(campoDe("player", ev.fonte));
         if (c && !seco() && L7?.id === "lich") {
           c.el.style.opacity = 0;
@@ -15972,7 +16513,7 @@ ${runs ? "" : `<p>${t("Sua ficha está em branco. Termine uma run e ela começa 
       const o4 = U.get(ev.uid), p2 = lugar2(ev.uid), meu = ev.side === "player", F2 = o4?.el.querySelector(".fig"), P = ev.para === "baralho" ? PILHA[ev.side] : null;
       if (F2) await an2(F2, ev.para === "mao" && meu ? [{ transform: "none", opacity: 1 }, { transform: "translateY(-30px) scale(1.08)", opacity: 1, offset: 0.4 }, { transform: "translateY(-60px) scale(.5)", opacity: 0 }] : P ? [{ transform: "none", opacity: 1 }, { transform: "translateY(-50px) scale(.9)", opacity: 1, offset: 0.35 }, { transform: `translate(${P.x - p2.x}px,${P.y - p2.y - 100}px) rotate(20deg) scale(.15)`, opacity: 0.4 }] : [{ transform: "none", opacity: 1 }, { transform: "translateY(-60px) rotate(8deg) scale(.9)", opacity: 1, offset: 0.45 }, { transform: "translateY(-260px) rotate(-14deg) scale(.2)", opacity: 0 }], { duration: ev.para === "mao" && meu ? 260 : 420, easing: SAI });
       desenha(ev.snap);
-      const c = ev.para === "mao" && meu && M.get(ev.uid);
+      const c = ev.para === "mao" && meu && M2.get(ev.uid);
       if (c) await chega(c, { de: "campo", p: p2 });
       else if (P) await pulo($2(meu ? "#deck" : "#rivaldeck"));
     },
@@ -15997,7 +16538,7 @@ ${runs ? "" : `<p>${t("Sua ficha está em branco. Termine uma run e ela começa 
     async deal(ev) {
       const g2 = ger;
       desenha(ev.snap);
-      const l2 = [...M.values()], fins = [];
+      const l2 = [...M2.values()], fins = [];
       l2.forEach((c) => {
         c.el.style.opacity = 0;
       });
@@ -16140,8 +16681,8 @@ ${runs ? "" : `<p>${t("Sua ficha está em branco. Termine uma run e ela começa 
   var chefe = (id, at = "") => id === "ratos" ? `<img class="novo" src="${che_ratos_default}" alt="" draggable="false" ${at}>` : img("heroi_" + id, 1, at);
   var segredo = (i) => PASSIVES[i].secret && !b?.sides.enemy.once.rise;
   var musicaDaLuta = () => {
-    const M2 = "musica_" + enemyOf(run);
-    return temMusica(M2) ? M2 : run.round === LAST_ROUND && temMusica("musica_final") ? "musica_final" : "musica_luta";
+    const M3 = "musica_" + enemyOf(run);
+    return temMusica(M3) ? M3 : run.round === LAST_ROUND && temMusica("musica_final") ? "musica_final" : "musica_luta";
   };
   var cartasDaLuta = () => {
     const id = enemyOf(run);
@@ -16212,8 +16753,8 @@ ${runs ? "" : `<p>${t("Sua ficha está em branco. Termine uma run e ela começa 
     foco(null);
     dica("");
     for (const k of [...U.keys()]) tiraU(k);
-    for (const c of M.values()) c.el.remove();
-    M.clear();
+    for (const c of M2.values()) c.el.remove();
+    M2.clear();
     document.querySelectorAll(".salto,.pap,.vaga,.faixa,.corte-golpe,.pata-golpe,.holofotes,.notinha,.clarao,.mostra,.voa,.aponta,.falsa,.raios,.fxe").forEach((e2) => e2.remove());
     $2("#cena").innerHTML = paisagem(CH[id][3]);
     $2("#prog h1").textContent = TITULOS[id];
@@ -16265,12 +16806,12 @@ ${runs ? "" : `<p>${t("Sua ficha está em branco. Termine uma run e ela começa 
       st2.append(v2);
     }
     desenha(foto());
-    const troca2 = /* @__PURE__ */ new Set(), H = b.sides.player.hand, T5 = $2("#troca");
+    const troca3 = /* @__PURE__ */ new Set(), H = b.sides.player.hand, T5 = $2("#troca");
     preparaVozes(vozesDaLuta(H.map((c) => c.id)));
     if (volta2) {
       T5.className = "";
       T5.onclick = null;
-      for (const c of M.values()) c.novo = false;
+      for (const c of M2.values()) c.novo = false;
       setTimeout(() => g2 === ger && faz(() => {
       }), 500);
       return;
@@ -16282,16 +16823,16 @@ ${runs ? "" : `<p>${t("Sua ficha está em branco. Termine uma run e ela começa 
       const c = e2.target.closest(".mc");
       if (c) {
         const u = +c.dataset.u;
-        troca2.has(u) ? troca2.delete(u) : troca2.add(u);
+        troca3.has(u) ? troca3.delete(u) : troca3.add(u);
         c.classList.toggle("vai");
-        c.setAttribute("aria-pressed", troca2.has(u));
-        T5.querySelector(".btn").textContent = troca2.size ? t("Trocar {0} e começar", troca2.size) : t("Começar a luta");
+        c.setAttribute("aria-pressed", troca3.has(u));
+        T5.querySelector(".btn").textContent = troca3.size ? t("Trocar {0} e começar", troca3.size) : t("Começar a luta");
         return;
       }
       if (!e2.target.closest(".btn")) return;
       T5.className = "";
       T5.onclick = null;
-      if (g2 === ger) faz(() => mulligan(b, [...troca2]));
+      if (g2 === ger) faz(() => mulligan(b, [...troca3]));
     };
   }
   var liberou = false;
@@ -16353,7 +16894,7 @@ ${runs ? "" : `<p>${t("Sua ficha está em branco. Termine uma run e ela começa 
   var noJogar = false;
   var botoesMenu = (s) => {
     const bt = (a, x, cl = "sec") => `<button class="btn ${cl}" data-a="${a}">${x}</button>`, dia = bt("dia", t("Serviço do Dia") + (ficha.dias[hoje()] ? " ✓" : ""));
-    return `<div class="pend" style="top:560px">${noJogar ? bt("nova", t("Nova run"), "gr") + dia + bt("voltamenu", t("Voltar")) : `${s ? bt("continua", t("Continuar"), "gr") + bt("jogar", t("Jogar")) : bt("jogar", t("Jogar"), "gr")}${bt("guilda", t("Guilda"))}${bt("livro", t("Compêndio"))}`}</div>`;
+    return `<div class="pend" style="top:560px">${noJogar ? bt("nova", t("Nova run"), "gr") + dia + bt("voltamenu", t("Voltar")) : `${s ? bt("continua", t("Continuar"), "gr") + bt("jogar", t("Jogar")) : bt("jogar", t("Jogar"), "gr")}${bt("guilda", t("Guilda"))}${bt("livro", t("Compêndio"))}${bt("notas", t("Patch notes"))}`}</div>`;
   };
   var TELA = {
     menu: () => {
@@ -16553,6 +17094,7 @@ ${liberou3 ? `<div class="liberou fim"><b>${t("Baralho liberado: {0}", CLASSES[r
     falaLoja = "";
   };
   var botao2 = (a, v2, x, on) => `<button class="btn men ${on ? "" : "sec"}" data-a="${a}" data-v="${v2}" aria-pressed="${on}">${x}</button>`;
+  preparaNotas({ mini, quadro: quadro2, dono, invocadas, botao: botao2 });
   var ACT = {
     jogar() {
       noJogar = true;
@@ -16913,6 +17455,24 @@ ${liberou3 ? `<div class="liberou fim"><b>${t("Baralho liberado: {0}", CLASSES[r
       const sub = mau ? t("{0} de vida, {1} cartas. {2}", E.hp, Object.values(E.deck).reduce((a, n) => a + n, 0), (E.passives || (E.passive ? [E.passive] : [])).filter((p2) => !PASSIVES[p2].secret).map((p2) => `<b>${PASSIVES[p2].name}:</b> ${PASSIVES[p2].text}`).join(" ")) : cartas.some(descobertaPresa) ? t("Cumpra a condição da carta trancada, e ela passa a poder sair nas suas próximas recompensas.") : t("Toque em uma carta para ver de perto.");
       abre2(t("Compêndio"), "", `<div class="livro">${partes}<div>${abas.map(([k, n]) => bt("laba", k, n, k === livro.aba)).join("")}</div>${G.length > 1 ? `<div>${G.map(([n], i) => bt("lsub", i, n, i === livro.sub)).join("")}</div>` : ""}${mau ? `<div>${lista.map((k, i) => bt("lini", i, ENEMIES[k].name, i === livro.ini)).join("")}</div>` : ""}</div><p class="${mau ? "miudo" : ""}">${sub}</p><div class="grade livreto">${cartas.map((c) => CARDS[c].descoberta ? celaDescoberta(c, mini(c, s)) : mini(c, s, "", mau ? E.deck[c] : 0)).join("")}</div>`);
     },
+    notas() {
+      abre2(...telaNotas());
+    },
+    ntaba(v2) {
+      mudaNota({ aba: v2 });
+      ACT.notas();
+      foca("ntaba", v2);
+    },
+    ntgrupo(v2) {
+      mudaNota({ grupo: v2 });
+      ACT.notas();
+      foca("ntgrupo", v2);
+    },
+    ntdia(v2) {
+      mudaNota({ nota: +v2 });
+      ACT.notas();
+      foca("ntdia", v2);
+    },
     lparte(v2) {
       livro.parte = v2;
       ACT.livro();
@@ -16967,14 +17527,14 @@ ${liberou3 ? `<div class="liberou fim"><b>${t("Baralho liberado: {0}", CLASSES[r
       if (!indo) ACT[x.dataset.a](x.dataset.v);
     } else {
       const c = e2.target.closest(".mc");
-      if (c) insp(c.dataset.c);
+      if (c) insp(c.dataset.c, null, daNota(c));
     }
   });
   for (const q of ["#tela", "#cartas", "#troca"]) $2(q).addEventListener("contextmenu", (e2) => {
     const c = e2.target.closest(".mc");
     if (c) {
       e2.preventDefault();
-      insp(c.dataset.c);
+      insp(c.dataset.c, null, daNota(c));
     }
   });
   dicaObj($2("#poder"), () => {

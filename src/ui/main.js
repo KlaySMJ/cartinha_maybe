@@ -24,6 +24,7 @@ import { drawn, portrait } from './art/index.js';
 import { desenhaDiario, novoDiario } from './diario.js';
 import { apagaLuta, carregaDiario, carregaLuta, salvaDiario, lembraPassivas, libera, libera3, liberado, liberado3, loadRun, passivasVistas, salvaLuta, saveRun } from './lib/storage.js';
 import { atualiza } from './lib/versao.js';
+import { daNota, mudaNota, preparaNotas, telaNotas } from './notas.js';
 import { FRASES, PIADAS, TITULOS } from './textos.js';
 import GOB from './arte/spr_estagiario.webp';
 import FANTASMA from './arte/spr_entregadora.webp';
@@ -94,16 +95,17 @@ const SELO = {
   hacker: '<path d="M10 20h17v12h13v12h13v13H40v12H27v12H10V67h13V55h13V46H23V34H10zM55 67h35v14H55z"/>',
 };
 const selo = id => dono(id) ? `<div class="brasao ${dono(id)}" title="${CLASSES[dono(id)].name}"><svg viewBox="0 0 100 100">${SELO[dono(id)]}</svg></div>` : '';
-function carta(id) {
-  const d = CARDS[id], x = texto(d), n = x.replace(/<[^>]+>/g, '').length;
+// d: a carta como está no jogo ou, nas notas da atualização, como ela era.
+function carta(id, d = CARDS[id]) {
+  const x = texto(d), n = x.replace(/<[^>]+>/g, '').length;
   const base = d.type === 'criatura' ? ['losango', d.atk, 'cera', d.hp] : d.type === 'arma' ? ['losango', d.atk, 'escudo', d.dur] : null;
   return `<div class="aba"></div><div class="corpo"></div>${selo(id)}<div class="nome ${d.name.length > 17 ? 'longo' : ''}">${d.name}</div>
-<div class="jan">${quadro(id)}</div>
+<div class="jan">${quadro(d.arte || id)}</div>
 <div class="tipo">${nomeTipo(d)}${d.special ? ' ★' : ''}</div><div class="texto ${x ? '' : 'so'} ${n > 92 ? 'mini' : n > 66 ? 'med' : ''}">${x ? `<span>${x}</span>` : ''}<em>${frase(id)}</em></div>
 <div class="custo">${us('tinteiro')}<div class="num">${d.cost}</div></div>${base ? `<div class="base"><div class="at">${us(base[0])}<div class="num">${base[1]}</div></div><div class="vi">${us(base[2])}<div class="num">${base[3]}</div></div></div>` : ''}`;
 }
-function mk(id, cl = '') { const e = document.createElement('div'), d = CARDS[id]; e.className = `carta ${d.type} ${d.type === 'criatura' && (dono(id) || d.arch === 'neutra') ? 'minha' : ''} ${cl}`; if (dono(id)) e.dataset.dono = dono(id); e.style.setProperty('--via', `var(${VIA[d.type]})`); e.innerHTML = carta(id); return e; }
-const mini = (id, s, at = '', q = 0) => { const e = mk(id); e.style.transform = `scale(${s})`; return `<button class="mc" ${at} data-c="${id}" aria-label="${CARDS[id].name}" style="width:${300 * s}px;height:${450 * s}px">${e.outerHTML}${q > 1 ? `<div class="num qt">×${q}</div>` : ''}</button>`; };
+function mk(id, cl = '', d = CARDS[id]) { const e = document.createElement('div'); e.className = `carta ${d.type} ${d.type === 'criatura' && (dono(id) || d.arch === 'neutra') ? 'minha' : ''} ${cl}`; if (dono(id)) e.dataset.dono = dono(id); e.style.setProperty('--via', `var(${VIA[d.type]})`); e.innerHTML = carta(id, d); return e; }
+const mini = (id, s, at = '', q = 0, d = CARDS[id]) => { const e = mk(id, '', d); e.style.transform = `scale(${s})`; return `<button class="mc" ${at} data-c="${id}" aria-label="${d.name}" style="width:${300 * s}px;height:${450 * s}px">${e.outerHTML}${q > 1 ? `<div class="num qt">×${q}</div>` : ''}</button>`; };
 
 /* ---------- carta em foco, grande na esquerda ---------- */
 let fk = '';
@@ -123,10 +125,10 @@ function foco(id, c) {
 }
 const cor = (v, base) => v > base ? ' mais' : v < base ? ' menosn' : '';
 // c: a criatura em campo, para listar cada equipamento dela com o efeito.
-function insp(id, c) {
-  if (sel) cancela(); const d = CARDS[id], B = $('#insp'), ks = palavrasDe(texto(d));
+function insp(id, c, d = CARDS[id]) {
+  if (sel) cancela(); const B = $('#insp'), ks = palavrasDe(texto(d));
   B.innerHTML = `<div class="cx"><div class="mold"></div><dl>${(c?.equips || []).map(q => `<dt class="${q.by !== (c.home || c.owner) ? 'mald' : 'eq'}">${CARDS[q.id].name}</dt><dd>${texto(CARDS[q.id])}</dd>`).join('')}${ks.map(k => `<dt>${nomePalavra(k)}</dt><dd>${PALAVRAS[k].texto}</dd>`).join('') || `<dt>${nomeTipo(d)}</dt><dd>${{ criatura: t('Ocupa uma das suas três colunas.'), magia: t('Faz efeito e vai para o descarte.'), equipamento: t('Fica preso a uma criatura. Cada uma pode levar vários, e todos somam.'), campo: t('Fica ativa pelo tempo escrito. Diferentes ficam juntas, e a repetida soma os turnos.'), arma: t('Seu herói ataca uma vez por turno e gasta 1 de durabilidade.') }[d.type]}</dd>`}</dl></div>`;
-  B.querySelector('.mold').append(mk(id)); B.className = $('#cartas').className && $('#cartas .livro') ? 'on livrao' : 'on'; an(B.querySelector('.mold'), [{ transform: 'scale(.7) rotate(-6deg)' }, { transform: 'none' }], { duration: 260, easing: QUICA });
+  B.querySelector('.mold').append(mk(id, '', d)); B.className = $('#cartas').className && $('#cartas .livro') ? 'on livrao' : 'on'; an(B.querySelector('.mold'), [{ transform: 'scale(.7) rotate(-6deg)' }, { transform: 'none' }], { duration: 260, easing: QUICA });
 }
 $('#insp').onclick = () => { $('#insp').className = ''; };
 function dicaObj(e, f) { const D = $('#tip'), m = () => { const r = f(); if (!r) return; const [a, c, x, y] = r; D.innerHTML = `<b>${a}</b>${c}`; D.style.left = x + 'px'; D.style.top = y + 'px'; D.style.opacity = 1; }; e.addEventListener('pointerenter', m); e.addEventListener('focus', () => e.matches(':focus-visible') && m()); for (const v of ['pointerleave', 'blur']) e.addEventListener(v, () => { D.style.opacity = 0; }); }
@@ -703,7 +705,7 @@ let liberou3 = false;
 const trancado = k => k === 'novo' ? !liberado(cls) : k === 'terceiro' && !tem3(cls);
 // Jogar troca os botões do menu pelos dois modos, no mesmo lugar.
 let noJogar = false;
-const botoesMenu = s => { const bt = (a, x, cl = 'sec') => `<button class="btn ${cl}" data-a="${a}">${x}</button>`, dia = bt('dia', t('Serviço do Dia') + (ficha.dias[hoje()] ? ' ✓' : '')); return `<div class="pend" style="top:560px">${noJogar ? bt('nova', t('Nova run'), 'gr') + dia + bt('voltamenu', t('Voltar')) : `${s ? bt('continua', t('Continuar'), 'gr') + bt('jogar', t('Jogar')) : bt('jogar', t('Jogar'), 'gr')}${bt('guilda', t('Guilda'))}${bt('livro', t('Compêndio'))}`}</div>`; };
+const botoesMenu = s => { const bt = (a, x, cl = 'sec') => `<button class="btn ${cl}" data-a="${a}">${x}</button>`, dia = bt('dia', t('Serviço do Dia') + (ficha.dias[hoje()] ? ' ✓' : '')); return `<div class="pend" style="top:560px">${noJogar ? bt('nova', t('Nova run'), 'gr') + dia + bt('voltamenu', t('Voltar')) : `${s ? bt('continua', t('Continuar'), 'gr') + bt('jogar', t('Jogar')) : bt('jogar', t('Jogar'), 'gr')}${bt('guilda', t('Guilda'))}${bt('livro', t('Compêndio'))}${bt('notas', t('Patch notes'))}`}</div>`; };
 const TELA = {
   menu: () => { const s = salvaRun(); return `${fundo('guilda')}<img class="menu-fundo" src="${MENU}" alt="">${MENU_TRAS}<img class="heroi" src="${FANTASMA}" alt="" style="animation-delay:-.7s;left:745px;top:170px;width:290px"><img class="menu-balcao" src="${MENU_ATENDENTE}" alt="">${MENU_FRENTE}<div class="chao" style="left:1190px;top:905px;width:330px;height:66px"></div><img class="heroi" src="${HER.cacador}" alt="" style="left:1070px;top:130px;height:840px"><div class="chao" style="left:1540px;top:930px;width:300px;height:58px"></div><img class="heroi" src="${GOB}" alt="" style="animation-delay:-1.4s;left:1500px;top:575px;width:360px">
 <div class="logo">Guild<br><span>for</span> Hire</div>${botoesMenu(s)}${TESTE ? '<button class="btn sec men" data-a="debug" style="left:1500px;top:24px">Testar luta (D)</button><button class="btn sec men" data-a="testaLoja" style="left:1500px;top:104px">Testar loja (L)</button><button class="btn men" data-a="testaCartas" style="left:1500px;top:184px">Testar cartas novas (C)</button>' : ''}`; },
@@ -789,6 +791,7 @@ const teste = { mao: [], ultimo: 'dvai', cls: 'cacador', bar: 'base', ini: 'silv
 const outroBar = () => { teste.bar = BARALHOS[(BARALHOS.indexOf(teste.bar) + 1) % 3]; }, opTeste = () => ({ baralho: teste.bar, novas: teste.bar !== 'base' || liberado(teste.cls), terceiras: teste.bar === 'terceiro' || tem3(teste.cls) }), todos3 = () => Object.keys(CLASSES).every(k => liberado(k) && tem3(k));
 const rodaLoja = () => { debugShop(run, teste.ops, teste.cheio ? 7 : undefined); falaLoja = ''; };
 const botao = (a, v, x, on) => `<button class="btn men ${on ? '' : 'sec'}" data-a="${a}" data-v="${v}" aria-pressed="${on}">${x}</button>`;
+preparaNotas({ mini, quadro, dono, invocadas, botao });
 const ACT = {
   jogar() { noJogar = true; ACT.trocamenu('nova'); }, voltamenu() { noJogar = false; ACT.trocamenu('jogar'); },
   trocamenu(foco) { T_.querySelector('.pend').outerHTML = botoesMenu(salvaRun()); T_.querySelector(`.pend [data-a=${foco}]`).focus({ preventScroll: true }); T_.querySelectorAll('.pend .btn').forEach((e, i) => an(e, [{ transform: 'translateX(-40px)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 200 + i * 60, easing: QUICA })); },
@@ -839,13 +842,14 @@ const ACT = {
     const sub = mau ? t('{0} de vida, {1} cartas. {2}', E.hp, Object.values(E.deck).reduce((a, n) => a + n, 0), (E.passives || (E.passive ? [E.passive] : [])).filter(p => !PASSIVES[p].secret).map(p => `<b>${PASSIVES[p].name}:</b> ${PASSIVES[p].text}`).join(' ')) : cartas.some(descobertaPresa) ? t('Cumpra a condição da carta trancada, e ela passa a poder sair nas suas próximas recompensas.') : t('Toque em uma carta para ver de perto.');
     abre(t('Compêndio'), '', `<div class="livro">${partes}<div>${abas.map(([k, n]) => bt('laba', k, n, k === livro.aba)).join('')}</div>${G.length > 1 ? `<div>${G.map(([n], i) => bt('lsub', i, n, i === livro.sub)).join('')}</div>` : ''}${mau ? `<div>${lista.map((k, i) => bt('lini', i, ENEMIES[k].name, i === livro.ini)).join('')}</div>` : ''}</div><p class="${mau ? 'miudo' : ''}">${sub}</p><div class="grade livreto">${cartas.map(c => CARDS[c].descoberta ? celaDescoberta(c, mini(c, s)) : mini(c, s, '', mau ? E.deck[c] : 0)).join('')}</div>`);
   },
+  notas() { abre(...telaNotas()); }, ntaba(v) { mudaNota({ aba: v }); ACT.notas(); foca('ntaba', v); }, ntgrupo(v) { mudaNota({ grupo: v }); ACT.notas(); foca('ntgrupo', v); }, ntdia(v) { mudaNota({ nota: +v }); ACT.notas(); foca('ntdia', v); },
   lparte(v) { livro.parte = v; ACT.livro(); foca('lparte', v); }, lpas(v) { livro.pas = v; ACT.livro(); foca('lpas', v); },
   laba(v) { Object.assign(livro, { aba: v, sub: 0, ini: 0 }); ACT.livro(); foca('laba', v); }, lsub(v) { Object.assign(livro, { sub: +v, ini: 0 }); ACT.livro(); }, lini(v) { livro.ini = +v; ACT.livro(); },
   conquistas() { abre(...telaConquistas(TESTE, partesGuilda('conquistas'))); }, cqaba(v) { trocaAba(v); ACT.conquistas(); foca('cqaba', v); }, cqtudo() { mostraTudo(); ACT.conquistas(); foca('cqtudo', ''); }, cqusa(v) { usaPremio(v); ACT.conquistas(); foca('cqusa', v); },
   sair() { fechaCartas(); if (sel) cancela(); noJogar = false; vai('menu'); },
 };
-for (const q of ['#tela', '#cartas']) $(q).addEventListener('click', e => { const x = e.target.closest('[data-a]'); if (x) { if (!indo) ACT[x.dataset.a](x.dataset.v); } else { const c = e.target.closest('.mc'); if (c) insp(c.dataset.c); } });
-for (const q of ['#tela', '#cartas', '#troca']) $(q).addEventListener('contextmenu', e => { const c = e.target.closest('.mc'); if (c) { e.preventDefault(); insp(c.dataset.c); } });
+for (const q of ['#tela', '#cartas']) $(q).addEventListener('click', e => { const x = e.target.closest('[data-a]'); if (x) { if (!indo) ACT[x.dataset.a](x.dataset.v); } else { const c = e.target.closest('.mc'); if (c) insp(c.dataset.c, null, daNota(c)); } });
+for (const q of ['#tela', '#cartas', '#troca']) $(q).addEventListener('contextmenu', e => { const c = e.target.closest('.mc'); if (c) { e.preventDefault(); insp(c.dataset.c, null, daNota(c)); } });
 dicaObj($('#poder'), () => { const p = poderDe(b.cls, b.poder), s = V.sides.player.power; return [p.name, p.text + explica(p.text) + ' ' + (s.progress < p.req ? t('Faltam: {0} de {1} {2}.', s.progress, p.req, p.reqText) : s.cooldown ? t('Volta em {0} {0|turno|turnos}.', s.cooldown) : t('Pronto para usar.')), 490, 560]; });
 dicaObj($('#deck'), () => { const p = V.sides.player; return [t('Seu baralho'), t('{0} {0|carta restante|cartas restantes}.', p.deck.length) + ' ' + t('Clique para ver a ordem.') + (p.fatigue ? ' ' + t('Quebra-Galho {0} de {1}', p.fatigue, FATIGUE_LIMIT) + '.' : ''), 1440, 800]; });
 dicaObj($('#descarte'), () => [t('Descarte'), t('{0} {0|carta|cartas}.', V.sides.player.discard.length) + ' ' + t('Clique para ver.'), 1560, 800]); dicaObj($('#rivaldeck'), () => { const e = V.sides.enemy; return [t('Baralho do chefe'), t('{0} {0|carta|cartas} no baralho e {1} na mão.', e.deck.length, e.hand.length) + ' ' + t('Clique para ver o descarte dele.') + (e.fatigue ? ' ' + t('Quebra-Galho {0} de {1}', e.fatigue, FATIGUE_LIMIT) + '.' : ''), 470, 110]; });
