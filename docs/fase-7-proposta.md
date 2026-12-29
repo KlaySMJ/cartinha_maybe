@@ -218,7 +218,7 @@ Pedido de K em 29/12: uma classe que mexa com o descarte (ao descartar, invocar 
 |---|---|---|
 | 1 | Baralho 1, com passiva e poder | Revisto por K em 29/12, com a passiva nova |
 | 2 | Baralho 2 | Revisto por K em 29/12 |
-| 3 | Baralho 3 | Proposto, à espera da revisão de K |
+| 3 | Baralho 3 | Tema escolhido por K em 29/12. Falta ele revisar as cartas |
 | 4 | Recompensas de cada tipo | Guardada para cá, por K: Indireta |
 | 5 | Passivas da classe | |
 | 6 | Cartas especiais | |
@@ -258,7 +258,7 @@ Pedido de K em 29/12: uma classe que mexa com o descarte (ao descartar, invocar 
 |---|---|---|
 | Visualizou e Sumiu | Cartas que você quer descartar | Ghosting e fantasmas |
 | Recaída | Descarta criaturas grandes e traz de volta | Ex-namorados mortos-vivos |
-| Mapa Astral | Enche o descarte e remove tudo em um efeito grande | Signos, tarô e a certeza de que a culpa é dos astros |
+| Cemitério de Pets | Enche o descarte e remove tudo em um efeito grande | Bichinhos ressuscitados que voltam com fome |
 
 - **Passiva:** Contatos Antigos (na primeira vez em cada turno que você descartar uma carta, Revirar).
 - **Poder:** Oi, Sumido (invoque do seu descarte uma criatura de custo 3 ou menos).
@@ -346,35 +346,35 @@ Cartas revistas por K em 29/12. A Indireta (magia de custo 1: cause 2 de dano a 
 - **Risco novo:** sem a Indireta, o baralho não tem magia de dano. Quem limpa a mesa é o Ex Tóxico e o que vier do Ex Nerd.
 - **Risco 2, repetição:** Revirar pode devolver a própria Saudade. O custo de 3 segura, mas é o segundo número a conferir.
 
-### Etapa 3: Mapa Astral (tipo Astral)
+### Etapa 3: Cemitério de Pets (tipo Pets)
 
-**Ideia:** encher o descarte e gastá-lo em efeitos grandes. É ela lendo tarô e culpando o signo dos outros por tudo. K pediu outro tema em 29/12 (era Quarto Trancado, com rituais e pelúcias); os efeitos não mudaram.
+**Ideia:** encher o descarte e gastá-lo em efeitos grandes. Ela ressuscita bichinhos de estimação, e eles voltam com fome: remover cartas do descarte é dar comida para eles. **Tema escolhido por K em 29/12**, depois de ver rituais no quarto, signos e evento de anime (recusado porque anime já é do Shinobi).
 
 **Remover** não é palavra-chave: a carta sai do descarte até o fim da luta, e você escolhe quais. No próximo combate, ela está de volta no baralho.
 
 | Qtd. | Carta | Tipo | Custo | Texto |
 |---|---|---|---|---|
-| 2 | Tirar Tarô | Magia | 1 | Descarte até 2 cartas. Compre a mesma quantidade. |
-| 1 | Banho de Sal Grosso | Magia | 1 | Descarte 1 carta. Restaure 4 de vida. |
-| 1 | Gata de Escorpião | Criatura | 2 | 1/4. Uma vez por turno, quando uma carta sai do seu descarte, recebe +1 de ataque. |
-| 2 | Geminiano | Criatura | 2 | 2/3. Ao entrar: remova até 2 cartas do seu descarte. Recebe +1/+1 para cada uma. |
-| 1 | Mercúrio Retrógrado | Campo | 2 | Por 3 turnos: no fim do seu turno, remova 1 carta do seu descarte e cause 2 de dano a um inimigo aleatório. |
-| 1 | Taróloga de Shopping | Criatura | 3 | 3/3. Ao entrar: descarte 1 carta. Se for uma magia, cause 2 de dano a uma criatura inimiga aleatória. |
-| 1 | Leonina Ofendida | Criatura | 4 | 3/4. Ao entrar: remova até 3 cartas do seu descarte. Cause 1 de dano a todas as criaturas inimigas para cada uma. |
-| 1 | A Culpa É dos Astros | Magia | 4 | Remova todas as cartas do seu descarte. Cause 1 de dano a um inimigo aleatório para cada uma, até 10. |
+| 2 | Enterrar no Quintal | Magia | 1 | Descarte até 2 cartas. Compre a mesma quantidade. |
+| 1 | Carinho na Barriga | Magia | 1 | Descarte 1 carta. Restaure 4 de vida. |
+| 1 | Gato de Sete Mortes | Criatura | 2 | 1/4. Uma vez por turno, quando uma carta sai do seu descarte, recebe +1 de ataque. |
+| 2 | Hamster Imortal | Criatura | 2 | 2/3. Ao entrar: remova até 2 cartas do seu descarte. Recebe +1/+1 para cada uma. |
+| 1 | Latidos de Madrugada | Campo | 2 | Por 3 turnos: no fim do seu turno, remova 1 carta do seu descarte e cause 2 de dano a um inimigo aleatório. |
+| 1 | Vira-Lata Desenterrado | Criatura | 3 | 3/3. Ao entrar: descarte 1 carta. Se for uma magia, cause 2 de dano a uma criatura inimiga aleatória. |
+| 1 | Poodle do Inferno | Criatura | 4 | 3/4. Ao entrar: remova até 3 cartas do seu descarte. Cause 1 de dano a todas as criaturas inimigas para cada uma. |
+| 1 | Hora da Ração | Magia | 4 | Remova todas as cartas do seu descarte. Cause 1 de dano a um inimigo aleatório para cada uma, até 10. |
 
 **Curva:** três de custo 1, quatro de 2, uma de 3, duas de 4. Quatro cartas descartam.
 
-**A decisão do baralho:** cada carta removida é uma a menos para Revirar. Gastar agora ou juntar para A Culpa É dos Astros?
+**A decisão do baralho:** cada carta removida é uma a menos para Revirar. Dar comida agora ou juntar para a Hora da Ração?
 
-**A Gata** conta qualquer saída: Revirar, invocar ou remover. Por isso serve aos três baralhos.
+**O Gato** conta qualquer saída: Revirar, invocar ou remover. Por isso serve aos três baralhos.
 
-**Exemplo, turno 4:** com 3 cartas no descarte, a Leonina remove as 3 e causa 3 de dano a todas as criaturas inimigas. A Gata, em campo, recebe +1 de ataque.
+**Exemplo, turno 4:** com 3 cartas no descarte, o Poodle remove as 3 e causa 3 de dano a todas as criaturas inimigas. O Gato, em campo, recebe +1 de ataque.
 
 - **Forte em:** limpar mesas cheias e fechar a luta sem precisar atacar.
 - **Fraco em:** primeiros turnos, com o descarte vazio, e lutas longas depois de gastar tudo.
-- **Risco 1, fim de baralho:** Tirar Tarô compra até 2 cartas, e há duas cópias.
-- **Risco 2, Leonina:** 3 de dano em todas no turno 4 pode ser demais. O primeiro corte seria remover até 2.
+- **Risco 1, fim de baralho:** Enterrar no Quintal compra até 2 cartas, e há duas cópias.
+- **Risco 2, Poodle:** 3 de dano em todas no turno 4 pode ser demais. O primeiro corte seria remover até 2.
 
 ### Opções que K viu antes
 
