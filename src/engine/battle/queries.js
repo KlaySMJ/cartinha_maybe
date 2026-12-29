@@ -21,12 +21,13 @@ export function openSlots(b, s, tributes = []) {
   return Array.from({ length: SLOTS }, (_, i) => i).filter(i => i !== side.reserved && !taken.includes(i));
 }
 
-// Rei dos Porcos: enquanto o Rodolf estiver armado, o grupo dele tem a palavra-chave.
 // As presas do javali não contam como arma.
 export const armed = side => !!side.weapon && !def(side.weapon).forever;
-const auraKw = (b, c, kw) => armed(b.sides[c.owner]) && !!def(c).tribe && b.sides[c.owner].passives.some(id => PASSIVES[id].armedKw?.kw === kw && PASSIVES[id].armedKw.tribe === def(c).tribe);
-// Vilão Principal: magias, comuns ou de campo, não afetam o herói desse lado.
-export const spellProof = (b, s) => b.sides[s].passives.some(id => PASSIVES[id].spellProof);
+// Rei dos Porcos: a partir da fase marcada, e até o fim, o grupo do Rodolf tem a palavra-chave enquanto ele estiver armado.
+export const hordeKw = (side, d, kw) => !!d.tribe && armed(side) && side.passives.some(id => { const h = PASSIVES[id].hordeKw; return h?.kw === kw && h.tribe === d.tribe && (side.fase || 0) >= h.fase; });
+const auraKw = (b, c, kw) => hordeKw(b.sides[c.owner], def(c), kw);
+// Vilão Principal: a partir da fase marcada, magias, comuns ou de campo, não afetam o herói desse lado.
+export const spellProof = (b, s) => b.sides[s].passives.some(id => PASSIVES[id].spellProof <= (b.sides[s].fase || 0));
 export function hasKw(b, c, kw) {
   return !!(auraKw(b, c, kw) || def(c).kw?.includes(kw) || c.kw.includes(kw) || c.tempKw.includes(kw) || c.equips.some(q => def(q).kw?.includes(kw)));
 }

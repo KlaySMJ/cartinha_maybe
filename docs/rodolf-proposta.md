@@ -1,6 +1,12 @@
 # Proposta: identidade do Rodolf
 
-**Não aprovado. Nada disto está no jogo.** 29/12/2026.
+29/12/2026. **K escolheu "A coroa se parte", e ela está no jogo.** O Tesouro, o Tributo e as três cartas não foram aprovados.
+
+- **Mudança de K:** a Investida começa com 26 de vida, vale até o fim e depende da arma.
+- **Medição da versão no jogo** (192 lutas): Caçador 58%, Shinobi 55%, Hacker 70%, média 61%. Antes, a média era 29%.
+- **Medida e não aplicada:** a mesma troca na Investida, mas com o roubo e a imunidade a magias valendo a luta toda: 38%, 30% e 50%, média 39%.
+
+O texto abaixo é a proposta original.
 
 ## O problema
 

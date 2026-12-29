@@ -1848,7 +1848,7 @@
       icon: "👑",
       hp: 40,
       mission: "Derrotar Rodolf.",
-      tip: "Ele rouba a cada 3 turnos. Magias não o ferem.",
+      tip: "Ele muda quando perde um terço da vida, e muda de novo no último terço.",
       passives: ["meu", "vilao", "reiporcos", "javali"],
       deck: { armeiro: 3, guarda_espinhos: 3, arsenal: 1, arqueiro_horda: 3, cavaleiro_javali: 3, irmao1: 3, tridente: 3, conselho: 3, reliquia: 3, convocar: 2, carrasco: 3, condenado: 3, requiem: 2, capita: 3, lamina_ruina: 1, campeao_rei: 1 }
     }
@@ -2052,6 +2052,7 @@
 
   // src/data/passives/inimigos.js
   var furioso = (side) => side.encore || side.hp <= side.maxHp / 2;
+  var limite = (side, fase) => Math.floor(side.maxHp * (3 - fase) / 3);
   var ITENS = ["bomba", "gancho", "espada"];
   var inimigos = {
     ninhada_furia: {
@@ -2293,14 +2294,15 @@
     meu: {
       name: "É Meu!",
       icon: "✊",
-      text: "A cada 3 turnos dele, rouba algo seu para sempre, ao acaso, e leva para a mão dele: a arma, uma criatura ou uma carta da mão.",
-      conta: (side) => side.once.rise ? "" : 3 - side.turns % 3,
+      text: "A cada 3 turnos dele, rouba algo seu para sempre, ao acaso, e leva para a mão dele: a arma, uma criatura ou uma carta da mão. Para de roubar com dois terços da vida ou menos.",
+      conta: (side) => side.fase || side.once.rise ? "" : 3 - side.turns % 3,
+      dorme: (side) => !!side.fase,
       onTurnStart: (g2) => {
-        if (!g2.side.once.rise && g2.side.turns % 3 === 0) g2.steal();
+        if (!g2.side.fase && !g2.side.once.rise && g2.side.turns % 3 === 0) g2.steal();
       }
     },
-    vilao: { name: "Vilão Principal", icon: "🛡️", text: "Magias não podem afetar o Rodolf.", spellProof: true },
-    reiporcos: { name: "Rei dos Porcos", icon: "👑", text: "Enquanto o Rodolf tiver uma arma equipada, todos os orcs dele têm Investida.", armedKw: { tribe: "orc", kw: "Investida" } },
+    vilao: { name: "Vilão Principal", icon: "🛡️", text: "Depois de chegar a um terço da vida, magias não podem mais afetar o Rodolf.", spellProof: 2, conta: (side) => side.fase >= 2 ? "!" : limite(side, 2), dorme: (side) => side.fase < 2 },
+    reiporcos: { name: "Rei dos Porcos", icon: "👑", text: "Depois que o Rodolf chega a dois terços da vida, os orcs dele têm Investida enquanto ele tiver uma arma equipada. Vale até o fim da luta.", crown: ["A coroa se parte!", "O rei está acuado!"], hordeKw: { tribe: "orc", kw: "Investida", fase: 1 }, conta: (side) => side.fase ? "!" : limite(side, 1), dorme: (side) => !side.fase || !side.weapon || !!CARDS[side.weapon.id].forever },
     javali: { name: "O Rei Não Cai", icon: "🐗", text: "Quando a vida dele chega a 0, ele se levanta como um javali, com 15 de vida, e você compra 2 cartas. As presas dele não quebram, mas não contam como arma para os orcs.", secret: true, rise: 15 }
   };
 
@@ -2370,8 +2372,12 @@
     return Array.from({ length: SLOTS }, (_, i) => i).filter((i) => i !== side.reserved && !taken.includes(i));
   }
   var armed = (side) => !!side.weapon && !def(side.weapon).forever;
-  var auraKw = (b2, c, kw) => armed(b2.sides[c.owner]) && !!def(c).tribe && b2.sides[c.owner].passives.some((id) => PASSIVES[id].armedKw?.kw === kw && PASSIVES[id].armedKw.tribe === def(c).tribe);
-  var spellProof = (b2, s) => b2.sides[s].passives.some((id) => PASSIVES[id].spellProof);
+  var hordeKw = (side, d, kw) => !!d.tribe && armed(side) && side.passives.some((id) => {
+    const h = PASSIVES[id].hordeKw;
+    return h?.kw === kw && h.tribe === d.tribe && (side.fase || 0) >= h.fase;
+  });
+  var auraKw = (b2, c, kw) => hordeKw(b2.sides[c.owner], def(c), kw);
+  var spellProof = (b2, s) => b2.sides[s].passives.some((id) => PASSIVES[id].spellProof <= (b2.sides[s].fase || 0));
   function hasKw(b2, c, kw) {
     return !!(auraKw(b2, c, kw) || def(c).kw?.includes(kw) || c.kw.includes(kw) || c.tempKw.includes(kw) || c.equips.some((q) => def(q).kw?.includes(kw)));
   }
@@ -2653,11 +2659,11 @@
     afterCard(b2, s);
   }
   function afterCard(b2, s) {
-    const foe = b2.sides[other(s)], n = b2.sides[s].cardsPlayed, limite = cardLimit(b2, s);
+    const foe = b2.sides[other(s)], n = b2.sides[s].cardsPlayed, limite2 = cardLimit(b2, s);
     for (const c of [...foe.board]) if (!b2.winner && c.hp > 0 && foe.board.includes(c)) def(c).onFoeCard?.(ctx(b2, other(s), { self: c.uid }), n);
     resolveDeaths(b2);
     if (b2.cut) return cutTurn(b2);
-    if (b2.winner || !limite || n < limite || b2.active !== s) return;
+    if (b2.winner || !limite2 || n < limite2 || b2.active !== s) return;
     emit(b2, "skip", {}, `${foe.name} pulou o resto do turno.`);
     endTurn(b2);
   }
@@ -3038,6 +3044,15 @@
     if (b2.sides.player.hp <= 0) finish(b2, "enemy", "vida");
     else if (b2.sides.enemy.hp <= 0 && rise(b2)) return;
     else if (b2.sides.enemy.hp <= 0) finish(b2, "player", "vida");
+    else partem(b2);
+  }
+  function partem(b2) {
+    const e2 = b2.sides.enemy, aviso = e2.passives.map((id) => PASSIVES[id].crown).find(Boolean);
+    if (!aviso || e2.once.rise) return;
+    const fase = e2.hp <= Math.floor(e2.maxHp / 3) ? 2 : e2.hp <= Math.floor(e2.maxHp * 2 / 3) ? 1 : 0;
+    if (fase <= (e2.fase || 0)) return;
+    e2.fase = fase;
+    emit(b2, "crown", { fase, texto: aviso[fase - 1] }, `${e2.name}: ${aviso[fase - 1]}`);
   }
   function rise(b2) {
     const e2 = b2.sides.enemy, vida = e2.passives.map((id) => PASSIVES[id].rise).find(Boolean);
@@ -3046,6 +3061,7 @@
     sweepBoards(b2);
     growTusks(b2, "enemy");
     e2.once.rise = true;
+    e2.fase = 2;
     e2.hp = e2.maxHp = vida;
     e2.heroStone = 0;
     if (b2.active === "player") b2.cut = true;
@@ -3859,6 +3875,7 @@
       copyNext: false,
       immune: false,
       encore: false,
+      fase: 0,
       once: {},
       turn: {},
       glare: false,
@@ -4181,7 +4198,7 @@
     if (feitico) return feitico;
     const vira = flipAction(b2, s, playable);
     if (vira) return vira;
-    const rush = side.passives.some((id) => PASSIVES[id].rushFirst?.(side)) && side.creaturesPlayed === 0 ? creatures : creatures.filter((c) => def(c).kw.includes("Investida") || armed(side) && side.passives.some((id) => PASSIVES[id].armedKw?.tribe && PASSIVES[id].armedKw.tribe === def(c).tribe));
+    const rush = side.passives.some((id) => PASSIVES[id].rushFirst?.(side)) && side.creaturesPlayed === 0 ? creatures : creatures.filter((c) => def(c).kw.includes("Investida") || hordeKw(side, def(c), "Investida"));
     const rushed = creatureAction(b2, s, rush);
     if (rushed) return rushed;
     if (by("grito") && ready.length) return { t: "play", uid: by("grito").uid };
@@ -4244,7 +4261,7 @@
     cobra: { cacador: 97, shinobi: 88, hacker: 88 },
     contrario: { cacador: 95, shinobi: 98, hacker: 98 },
     blabla: { cacador: 99, shinobi: 97, hacker: 99 },
-    rodolf: { cacador: 29, shinobi: 22, hacker: 37 }
+    rodolf: { cacador: 58, shinobi: 55, hacker: 70 }
   };
 
   // src/data/contratos.js
@@ -7232,21 +7249,25 @@
       risco7("M70 34 L80 46 L76 54 M44 36 L38 44", 2.6)
     ].join("");
     const irmao = (faixa2, extra) => fundo2([corpo3("#5a4a3a", "#40342a"), orc({ pele: "#7f8c62", escura: "#5c6a46", presa: 0.8 }), p("M26 38 Q60 22 94 38 L93 48 Q60 32 27 48Z", faixa2), p("M92 40 L112 34 L106 46 L114 56 L92 48Z", faixa2), extra].join(""));
+    const rachada = risco7("M66 24 L58 14 L66 6 L58 -4", 3.4);
+    const rei = (topo) => mugshot("#2a1a2a", "#3a2436", [
+      p("M-8 124 Q-4 78 30 74 H90 Q124 78 128 124Z", SANGUE),
+      flat("M126 124 Q122 82 92 77 L98 124Z", SANGUE2),
+      p("M20 124 Q22 92 42 88 H78 Q98 92 100 124Z", FERRO2),
+      p("M46 92 L60 108 L74 92 L70 124 H50Z", FERRO),
+      espelha(p("M4 106 Q4 78 30 76 Q46 82 42 102 Q22 114 4 106Z", FERRO) + luz5("M10 100 Q12 86 28 83", OURO, 4)),
+      p("M60 98 L68 108 L60 118 L52 108Z", "#c8283c", 'stroke-width="2.8"'),
+      crina(),
+      g("translate(0 4)", orc({ pele: "#66734e", escura: "#465238", focinho: "#8f7a5a", olho: "#ff8a1e", presa: 1.2, cicatriz: risco7("M72 32 L80 50 M84 60 L88 70", 2.8) })),
+      p("M34 90 Q36 116 60 122 Q84 116 86 90 Q74 102 60 102 Q46 102 34 90Z", "#a8321f"),
+      flat("M84 94 Q82 114 62 120 Q74 108 74 98Z", "#7a2118"),
+      espelha(p("M34 96 Q26 80 32 64 Q42 76 47 95Z", PRESA)),
+      topo
+    ].join(""));
     return {
-      heroi_rodolf: () => mugshot("#2a1a2a", "#3a2436", [
-        p("M-8 124 Q-4 78 30 74 H90 Q124 78 128 124Z", SANGUE),
-        flat("M126 124 Q122 82 92 77 L98 124Z", SANGUE2),
-        p("M20 124 Q22 92 42 88 H78 Q98 92 100 124Z", FERRO2),
-        p("M46 92 L60 108 L74 92 L70 124 H50Z", FERRO),
-        espelha(p("M4 106 Q4 78 30 76 Q46 82 42 102 Q22 114 4 106Z", FERRO) + luz5("M10 100 Q12 86 28 83", OURO, 4)),
-        p("M60 98 L68 108 L60 118 L52 108Z", "#c8283c", 'stroke-width="2.8"'),
-        crina(),
-        g("translate(0 4)", orc({ pele: "#66734e", escura: "#465238", focinho: "#8f7a5a", olho: "#ff8a1e", presa: 1.2, cicatriz: risco7("M72 32 L80 50 M84 60 L88 70", 2.8) })),
-        p("M34 90 Q36 116 60 122 Q84 116 86 90 Q74 102 60 102 Q46 102 34 90Z", "#a8321f"),
-        flat("M84 94 Q82 114 62 120 Q74 108 74 98Z", "#7a2118"),
-        espelha(p("M34 96 Q26 80 32 64 Q42 76 47 95Z", PRESA)),
-        coroa()
-      ].join("")),
+      heroi_rodolf: () => rei(coroa()),
+      heroi_rodolf_1: () => rei(coroa(rachada)),
+      heroi_rodolf_2: () => rei(g("translate(66 8) rotate(16) scale(.86) translate(-60 -16)", coroa(rachada)) + risco7("M38 34 L46 46 M88 40 L82 54", 2.8)),
       heroi_rodolf_javali: () => mugshot("#3a1218", "#4e1a22", javali),
       presas: () => prop("#4a1820", "#5e222a", espelha(p("M50 112 Q8 100 10 18 Q26 62 60 74 V104Z", PRESA) + luz5("M18 48 Q26 84 48 98", "#cdb98c", 5)) + p("M40 96 Q60 84 80 96 L76 118 H44Z", "#66564a")),
       armeiro: () => fundo2([corpo3("#6a4a3a", "#4c342a"), orc({ pele: "#808a68", escura: "#5c6648", presa: 0.8 }), r(26, 30, 68, 9, "#4a342a", 3), espelha(e(42, 26, 11, 9, "#8a7a5a") + e(42, 26, 6, 5, "#ffb35a")), g("translate(100 78) rotate(16)", r(-4, 0, 9, 46, "#6a4a3a", 3) + r(-18, -18, 36, 22, "#8a8fa8", 3)), luz5("M78 68 L86 58 M86 80 L74 74", "#ffb35a", 3)].join("")),
@@ -9710,7 +9731,7 @@ ${runs ? "" : "<p>Sua ficha está em branco. Termine uma run e ela começa a con
     $2("#estado").innerHTML = [p2.copyNext && "Próxima magia em dobro", p2.stepped && "Arma alcança o chefe", p2.charge && `Próximo turno: arma +${p2.charge}, só contra criaturas`, p2.noFace && "Arma só ataca criaturas neste turno", p2.weapon?.garantia && "Arma na garantia", p2.immune && "Imune a dano", p2.heroStone && "Seu herói virou pedra", e2.glare && "Sem óculos: quem atacar vira pedra", hidden(s, "enemy") && "A Cobra se escondeu: quebre o barril dela ou sofra 4", e2.mines && `Mina no chão: sua próxima criatura sofre 3${e2.mines > 1 ? ` (${e2.mines} minas)` : ""}`, p2.mines && "Mina no chão: a próxima criatura dele sofre 3", s.active === "player" && mostra && e2.turns > 0 && !e2.turn.hurt && e2.passives.includes("olhempramim") && "Ele quer atenção: cause dano a ele ou sofra 3", s.active === "player" && mostra && cardLimit(s, "player") && `Ela vai pular seu turno: ${cardLimit(s, "player") - p2.cardsPlayed > 1 ? `mais ${cardLimit(s, "player") - p2.cardsPlayed} cartas` : "só mais 1 carta"}`, s.active === "player" && mostra && e2.passives.some((i) => PASSIVES[i].mutes?.(e2, p2)) && "Sua próxima criatura entra calada", e2.nextOf.rato && `Próximo rato dele: +${e2.nextOf.rato} de ataque`, e2.shield && `Escudo dele: anula ${e2.shield > 1 ? `os próximos ${e2.shield} danos` : "o próximo dano"}`, p2.shield && "Seu escudo anula o próximo dano", p2.spellNull && `Sua${p2.spellNull > 1 ? `s próximas ${p2.spellNull} magias serão anuladas` : " próxima magia será anulada"}`, ...e2.agenda.map((x) => `${CARDS[x.id].name} dele chega em ${x.turns || 1} ${x.turns > 1 ? "turnos" : "turno"}`), ...p2.agenda.map((x) => `Sua ${CARDS[x.id].name} chega em ${x.turns || 1} ${x.turns > 1 ? "turnos" : "turno"}`), p2.nextBuff && `Próxima criatura +${p2.nextBuff.atk}/+${p2.nextBuff.hp}`, p2.fatigue && `Quebra-Galho ${p2.fatigue} de ${FATIGUE_LIMIT}`].filter(Boolean).map((t) => `<span>${t}</span>`).join("");
     $2("#rbarril").hidden = !e2.barrel;
     $2("#rbarril .num").textContent = e2.barrel;
-    const jeito = e2.once.rise && figura !== "_caido" ? "_javali" : hidden(s, "enemy") ? "_oculta" : e2.glare ? "_olhar" : e2.stress ? "_" + e2.stress : "";
+    const jeito = e2.once.rise && figura !== "_caido" ? "_javali" : hidden(s, "enemy") ? "_oculta" : e2.fase ? "_" + e2.fase : e2.glare ? "_olhar" : e2.stress ? "_" + e2.stress : "";
     if (jeito !== figura) {
       figura = jeito;
       $2("#rival .figc").innerHTML = chefe(s.enemyId + jeito);
@@ -9727,6 +9748,7 @@ ${runs ? "" : "<p>Sua ficha está em branco. Termine uma run e ela começa a con
         B.dataset.face = f;
         B.icone.innerHTML = quadro2(f);
       }
+      B.icone.classList.toggle("dorme", !!PASSIVES[i].dorme?.(e2));
     }
     st.classList.toggle("vez-rival", s.active === "enemy" && mostra);
     marcas();
@@ -10668,6 +10690,16 @@ ${runs ? "" : "<p>Sua ficha está em branco. Termine uma run e ela começa a con
       f.remove();
       desenha(ev.snap);
     },
+    // Rodolf muda de fase: a coroa racha, pedaços de ouro voam e as passivas trocam de estado.
+    async crown(ev) {
+      som("chefe_semcabeca");
+      treme(ev.fase > 1 ? 12 : 8);
+      desenha(ev.snap);
+      papeis(960, 60, ["#d9a53a", "#a8752a", "#ffe08a", "#c8283c"], 16);
+      usaHab();
+      an($2("#rival .figc"), [{ transform: "none" }, { transform: "translateY(18px) scale(1.14)", offset: 0.35 }, { transform: "translateY(6px) scale(1.04)", offset: 0.6 }, { transform: "none" }], { duration: 760 });
+      await faixa(ev.texto, 1100);
+    },
     // A falsa vitória: ele cai, tudo para, o "Quitado" começa a descer e o javali quebra a tela.
     async fall(ev) {
       desenha(ev.snap);
@@ -10957,7 +10989,7 @@ ${runs ? "" : "<p>Sua ficha está em branco. Termine uma run e ela começa a con
     cobra: ["esconderijo", "É Só um Barril", "A cada 2 turnos, se esconde no próprio barril. Quebre-o: ou ela sofre 4 de dano, ou vem um guarda.", "quartel", "bote_cobra", "Bote", "Se você não quebrar o barril a tempo, ela causa 4 de dano a você."],
     contrario: ["p_inverte", "Ao Contrário", "A cada 2 turnos dele, sua criatura com mais vida troca o ataque pela vida.", "avesso", "p_coice", "Tá Olhando o Quê?", "Se ele sofrer dano no seu turno, causa 3 de dano à sua criatura com mais ataque."],
     blabla: ["p_cala", "Nem Se Apresentou", "A cada 2 turnos dela, sua primeira criatura do turno seguinte entra calada, sem os efeitos da carta.", "mural", "p_tatata", "Tá, Tá, Tá", "A cada 2 turnos dela, seu turno seguinte acaba na terceira carta."],
-    rodolf: ["p_meu", "É Meu!", "A cada 3 turnos, rouba para a mão dele, ao acaso: a sua arma, uma criatura ou uma carta.", "trono", "p_vilao", "Vilão Principal", "Magias não podem afetar o Rodolf.", 0, "p_reiporcos", "Rei dos Porcos", "Enquanto ele tiver uma arma, todos os orcs dele têm Investida."]
+    rodolf: ["p_meu", "É Meu!", "A cada 3 turnos, rouba sua arma, uma criatura ou uma carta. Para com dois terços da vida.", "trono", "p_vilao", "Vilão Principal", "Com um terço da vida, magias não o afetam mais.", 0, "p_reiporcos", "Rei dos Porcos", "Com dois terços da vida ou menos, os orcs dele têm Investida enquanto ele tiver uma arma."]
   };
   var iconeChefe = (id, k, i) => PASSIVES[i].secret ? "p_segredo" : CH[id][k * 4];
   var chefe = (id, at = "") => id === "ratos" ? `<img class="novo" src="${che_ratos_default}" alt="" draggable="false" ${at}>` : img("heroi_" + id, 1, at);

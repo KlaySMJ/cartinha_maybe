@@ -830,17 +830,28 @@ Dois inimigos por enquanto, como a 8. No máximo 3 cópias de cada carta.
 
 ## Rodada 10: Rodolf, deck de 40 cartas
 
-Boss final, com quatro passivas. As cartas dele não têm piada, nem no nome nem na frase.
+Boss final, com quatro passivas, que mudam em fases conforme ele perde vida. Cada fase, depois que começa, não volta atrás, mesmo que ele se cure.
+
+| Fase | Vida | O que vale |
+|---|---|---|
+| Rei | de 40 a 27 | Rouba a cada 3 turnos |
+| General | de 26 a 14 | Para de roubar. Os orcs têm Investida enquanto ele tiver uma arma |
+| Acuado | de 13 a 1 | Como o General, e magias não o afetam |
+| Javali | 15 | Magias não o afetam. As Presas não contam como arma, então os orcs ficam sem Investida |
+
+Os limites são dois terços e um terço da vida máxima, e sobem quando o contrato dá mais vida a ele.
+
+As cartas dele não têm piada, nem no nome nem na frase.
 
 **Rodolf (40 de vida).**
-- *É Meu!:* a cada 3 turnos dele, rouba algo seu para sempre, ao acaso, e leva para a mão dele: a arma, uma criatura ou uma carta da mão. Ele paga o custo para usar. Com a mão cheia, vai para o descarte dele. Só entra no sorteio o que você tiver.
-- *Vilão Principal:* magias, comuns ou de campo, não afetam o Rodolf. Criaturas, armas, poder heroico e efeitos de criaturas funcionam. Magias ainda valem contra os orcs.
-- *Rei dos Porcos:* enquanto ele tiver uma arma equipada, todos os orcs dele têm Investida.
+- *É Meu!:* só na fase Rei. A cada 3 turnos dele, rouba algo seu para sempre, ao acaso, e leva para a mão dele: a arma, uma criatura ou uma carta da mão. Ele paga o custo para usar. Com a mão cheia, vai para o descarte dele. Só entra no sorteio o que você tiver.
+- *Vilão Principal:* a partir da fase Acuado, magias, comuns ou de campo, não afetam o Rodolf. Criaturas, armas, poder heroico e efeitos de criaturas funcionam. Magias ainda valem contra os orcs.
+- *Rei dos Porcos:* a partir da fase General e até o fim da luta, enquanto ele tiver uma arma equipada, todos os orcs dele têm Investida.
 - *Secreta, O Rei Não Cai:* na primeira vez que a vida dele chega a 0, ele se levanta como um javali, com 15 de vida. A tela de missão não fala dela, e na luta o ícone é um "?" até acontecer.
 
 **O roubo:** vale só naquela luta; o baralho da run não perde a carta. A arma vem com a durabilidade e os bônus que tinha, e ele fica com a melhor das duas. A criatura roubada só ataca no turno seguinte dele. Com a mesa dele cheia, ela vai para a mão dele.
 
-**O javali:** quando ele levanta, a mesa dos dois lados some, sem ativar Ao morrer, o seu turno acaba e você compra 2 cartas (só as que houver no baralho). Ele para de roubar e ataca com as Presas 3/∞, que têm Atropelar e não contam como arma para os orcs: eles perdem a Investida do Rei dos Porcos. As Presas não podem ser trocadas.
+**O javali:** quando ele levanta, a mesa dos dois lados some, sem ativar Ao morrer, o seu turno acaba e você compra 2 cartas (só as que houver no baralho). Ele ataca com as Presas 3/∞, que têm Atropelar e não contam como arma para os orcs: eles perdem a Investida do Rei dos Porcos. As Presas não podem ser trocadas.
 
 | Qtd. | Carta | Custo | Texto |
 |---|---|---|---|

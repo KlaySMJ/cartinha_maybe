@@ -294,11 +294,19 @@ K mandou um PRD com 8 fases. A 0 e a 1 estão prontas no ramo `prd-fases-0-1`. R
 - **`npm run validar`:** confere os dados e para a montagem se faltar algo. **`npm run referencia`:** retrato do balanceamento.
 - **Salvamento:** texto quebrado fica guardado em `<chave>.copia`; `consertaRun` tira da run o que saiu do jogo.
 - **Falta:** `npm run treinar` e `npm run classificar`, e testar em Linux, Firefox e celular de verdade.
-- **Rodolf:** proposta de identidade em `docs/rodolf-proposta.md`, medida e **não aprovada**. Recomendado: O Tesouro do Rei.
+
+## Rodolf em fases (29/12)
+
+K escolheu "A coroa se parte", de `docs/rodolf-proposta.md`; cartas, vida e javali ficam como estavam. Tabela das fases em `docs/regras.md`.
+
+- **Decisão de K:** a Investida dos orcs começa com 26 de vida, vale até o fim e depende de ele ter arma. As Presas não contam.
+- **Código:** `side.fase` (0 a 2), que só sobe, em `partem` (`deaths.js`); evento `crown`. Nas passivas: `crown` (avisos), `hordeKw` (era `armedKw`), `spellProof` agora é o número da fase, e `dorme` apaga o ícone. A coroa racha e depois entorta (`heroi_rodolf_1` e `_2`).
+- **Medição (192 lutas, nível rápido):** Caçador 58%, Shinobi 55%, Hacker 70% (era 27/22/39 no mesmo teste). Com o roubo e a imunidade valendo a luta toda: 38/30/50, **não aplicado**. Em `vitorias.js`, só a linha do Rodolf mudou.
+- **Escolhas nossas, a confirmar:** os avisos "A coroa se parte!" e "O rei está acuado!" e o desenho da coroa rachada.
 
 ## Depois
 
-- K decidir a proposta do Rodolf e por qual fase do PRD seguir.
+- K dizer se 61% contra o Rodolf está fácil demais e por qual fase do PRD seguir.
 
 - Ajustar os números do Rodolf com K e dar a ele vozes e imagens próprias (falta no brief).
 - Terceiro inimigo das rodadas 8 e 9.

@@ -35,12 +35,17 @@ const javali = [
   g('translate(66 6) rotate(16) scale(.62) translate(-60 -16)', coroa(risco('M48 22 L56 10 L52 2', 3))), risco('M70 34 L80 46 L76 54 M44 36 L38 44', 2.6),
 ].join('');
 const irmao = (faixa, extra) => fundo([corpo('#5a4a3a', '#40342a'), orc({ pele: '#7f8c62', escura: '#5c6a46', presa: .8 }), p('M26 38 Q60 22 94 38 L93 48 Q60 32 27 48Z', faixa), p('M92 40 L112 34 L106 46 L114 56 L92 48Z', faixa), extra].join(''));
+// Rodolf muda só a coroa: inteira, rachada e, acuado, rachada e torta.
+const rachada = risco('M66 24 L58 14 L66 6 L58 -4', 3.4);
+const rei = topo => mugshot('#2a1a2a', '#3a2436', [
+    p('M-8 124 Q-4 78 30 74 H90 Q124 78 128 124Z', SANGUE), flat('M126 124 Q122 82 92 77 L98 124Z', SANGUE2), p('M20 124 Q22 92 42 88 H78 Q98 92 100 124Z', FERRO2), p('M46 92 L60 108 L74 92 L70 124 H50Z', FERRO), espelha(p('M4 106 Q4 78 30 76 Q46 82 42 102 Q22 114 4 106Z', FERRO) + luz('M10 100 Q12 86 28 83', OURO, 4)), p('M60 98 L68 108 L60 118 L52 108Z', '#c8283c', 'stroke-width="2.8"'),
+    crina(), g('translate(0 4)', orc({ pele: '#66734e', escura: '#465238', focinho: '#8f7a5a', olho: '#ff8a1e', presa: 1.2, cicatriz: risco('M72 32 L80 50 M84 60 L88 70', 2.8) })), p('M34 90 Q36 116 60 122 Q84 116 86 90 Q74 102 60 102 Q46 102 34 90Z', '#a8321f'), flat('M84 94 Q82 114 62 120 Q74 108 74 98Z', '#7a2118'), espelha(p('M34 96 Q26 80 32 64 Q42 76 47 95Z', PRESA)), topo,
+  ].join(''));
 
 return {
-  heroi_rodolf: () => mugshot('#2a1a2a', '#3a2436', [
-    p('M-8 124 Q-4 78 30 74 H90 Q124 78 128 124Z', SANGUE), flat('M126 124 Q122 82 92 77 L98 124Z', SANGUE2), p('M20 124 Q22 92 42 88 H78 Q98 92 100 124Z', FERRO2), p('M46 92 L60 108 L74 92 L70 124 H50Z', FERRO), espelha(p('M4 106 Q4 78 30 76 Q46 82 42 102 Q22 114 4 106Z', FERRO) + luz('M10 100 Q12 86 28 83', OURO, 4)), p('M60 98 L68 108 L60 118 L52 108Z', '#c8283c', 'stroke-width="2.8"'),
-    crina(), g('translate(0 4)', orc({ pele: '#66734e', escura: '#465238', focinho: '#8f7a5a', olho: '#ff8a1e', presa: 1.2, cicatriz: risco('M72 32 L80 50 M84 60 L88 70', 2.8) })), p('M34 90 Q36 116 60 122 Q84 116 86 90 Q74 102 60 102 Q46 102 34 90Z', '#a8321f'), flat('M84 94 Q82 114 62 120 Q74 108 74 98Z', '#7a2118'), espelha(p('M34 96 Q26 80 32 64 Q42 76 47 95Z', PRESA)), coroa(),
-  ].join('')),
+  heroi_rodolf: () => rei(coroa()),
+  heroi_rodolf_1: () => rei(coroa(rachada)),
+  heroi_rodolf_2: () => rei(g('translate(66 8) rotate(16) scale(.86) translate(-60 -16)', coroa(rachada)) + risco('M38 34 L46 46 M88 40 L82 54', 2.8)),
   heroi_rodolf_javali: () => mugshot('#3a1218', '#4e1a22', javali),
   presas: () => prop('#4a1820', '#5e222a', espelha(p('M50 112 Q8 100 10 18 Q26 62 60 74 V104Z', PRESA) + luz('M18 48 Q26 84 48 98', '#cdb98c', 5)) + p('M40 96 Q60 84 80 96 L76 118 H44Z', '#66564a')),
   armeiro: () => fundo([corpo('#6a4a3a', '#4c342a'), orc({ pele: '#808a68', escura: '#5c6648', presa: .8 }), r(26, 30, 68, 9, '#4a342a', 3), espelha(e(42, 26, 11, 9, '#8a7a5a') + e(42, 26, 6, 5, '#ffb35a')), g('translate(100 78) rotate(16)', r(-4, 0, 9, 46, '#6a4a3a', 3) + r(-18, -18, 36, 22, '#8a8fa8', 3)), luz('M78 68 L86 58 M86 80 L74 74', '#ffb35a', 3)].join('')),

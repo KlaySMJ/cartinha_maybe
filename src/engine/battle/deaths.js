@@ -56,13 +56,22 @@ export function checkEnd(b) {
   if (b.sides.player.hp <= 0) finish(b, 'enemy', 'vida'); // empate também é derrota
   else if (b.sides.enemy.hp <= 0 && rise(b)) return;
   else if (b.sides.enemy.hp <= 0) finish(b, 'player', 'vida');
+  else partem(b);
+}
+// Rodolf: a coroa se parte com dois terços e com um terço da vida. A fase não volta, mesmo que ele se cure.
+function partem(b) {
+  const e = b.sides.enemy, aviso = e.passives.map(id => PASSIVES[id].crown).find(Boolean);
+  if (!aviso || e.once.rise) return;
+  const fase = e.hp <= Math.floor(e.maxHp / 3) ? 2 : e.hp <= Math.floor(e.maxHp * 2 / 3) ? 1 : 0;
+  if (fase <= (e.fase || 0)) return;
+  e.fase = fase; emit(b, 'crown', { fase, texto: aviso[fase - 1] }, `${e.name}: ${aviso[fase - 1]}`);
 }
 // Passiva secreta do Rodolf: levanta como javali, limpa a mesa sem ativar Ao morrer e encerra o turno do jogador.
 function rise(b) {
   const e = b.sides.enemy, vida = e.passives.map(id => PASSIVES[id].rise).find(Boolean);
   if (!vida || e.once.rise) return false;
   emit(b, 'fall', {}, `${e.name} caiu.`);
-  sweepBoards(b); growTusks(b, 'enemy'); e.once.rise = true;
+  sweepBoards(b); growTusks(b, 'enemy'); e.once.rise = true; e.fase = 2;
   e.hp = e.maxHp = vida; e.heroStone = 0;
   if (b.active === 'player') b.cut = true;
   emit(b, 'rise', {}, `${e.name} se levantou como um javali, com ${vida} de vida.`);

@@ -2011,6 +2011,10 @@ svg .f {
 #passivas .extra {
   position: absolute;
 }
+#passivas .dorme .quadro {
+  opacity: .4;
+  filter: grayscale(1);
+}
 .extra .quadro {
   border-radius: 50%;
 }

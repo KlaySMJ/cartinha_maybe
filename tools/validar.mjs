@@ -72,7 +72,7 @@ export function validaDados({ cartas = CARDS, classes = CLASSES, inimigos = ENEM
   for (const [id, p] of Object.entries(passivas)) {
     const q = `Passiva "${id}"`; texto(p, q, ['name', 'icon', 'text']);
     if (p.cls && p.cls !== 'geral' && !classes[p.cls]) err(q, `a classe "${p.cls}" não existe`);
-    if (p.armedKw && !KEYWORDS[p.armedKw.kw]) err(q, `a palavra-chave "${p.armedKw.kw}" não existe`);
+    if (p.hordeKw && !KEYWORDS[p.hordeKw.kw]) err(q, `a palavra-chave "${p.hordeKw.kw}" não existe`);
     efeitos(p, q);
   }
   for (const [id, c] of Object.entries(classes)) {

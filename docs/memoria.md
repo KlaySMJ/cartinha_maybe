@@ -93,7 +93,7 @@ JavaScript puro em módulos, sem framework. O esbuild junta `src` em `dist`. Ima
 |---|---|
 | `npm install` | Só na primeira vez (Node 20 ou mais novo) |
 | `npm run montar` | Gera `dist`. Obrigatório depois de editar `src` |
-| `npm test` | Confere os dados, monta e testa. Em 29/12: 236 testes, todos passam |
+| `npm test` | Confere os dados, monta e testa. Em 29/12: 240 testes, todos passam |
 | `npm run validar` | Confere os dados: ids repetidos ou inexistentes, efeitos sem registro, arquivos que faltam, cartas inacessíveis. Também roda dentro do `montar`, que para se houver problema |
 | `npm run referencia -- 40` | Retrato do balanceamento, com sementes fixas, para comparar antes e depois de uma mudança (cerca de 4 min) |
 | `npm run simular -- 100 shinobi normal arqueira` | Mede uma luta. Classe pode ser `todas`; nível, `rapido`, `normal` ou `forte` |

@@ -10,14 +10,14 @@ import { debugRun } from '../src/engine/run/debug.js';
 import { drawEnemies, winBattle } from '../src/engine/run/index.js';
 import { drawn } from '../src/ui/art/index.js';
 
-function setup({ hand = [], mine = [], foes = [], foeHand = [], cls = 'cacador', seed = 7, arma, armaDele } = {}) {
+function setup({ hand = [], mine = [], foes = [], foeHand = [], cls = 'cacador', seed = 7, arma, armaDele, fase = 0 } = {}) {
   const b = B.createBattle({ deck: Array(20).fill('cavaleiro'), enemyId: 'rodolf', cls, seed, record: true });
   B.mulligan(b, []);
   const put = (s, id) => { const d = CARDS[id], c = { uid: b.nextUid++, id, owner: s, slot: b.sides[s].board.length, atk: d.atk, hp: d.hp, maxHp: d.hp, tempAtk: 0, kw: [], tempKw: [], equips: [], sick: false, attacks: 1 }; b.sides[s].board.push(c); return c; };
   const p = b.sides.player, e = b.sides.enemy, por = l => l.map(id => ({ uid: b.nextUid++, id })), pega = (s, id) => { b.sides[s].weapon = { uid: b.nextUid++, id, atk: CARDS[id].atk, dur: CARDS[id].dur, kw: [], attacks: 1 }; };
   p.mana = p.maxMana = 7; p.hand = por(hand); e.hand = por(foeHand);
   if (arma) pega('player', arma); if (armaDele) pega('enemy', armaDele);
-  b.events = [];
+  e.fase = fase; b.events = [];
   return { b, p, e, h: p.hand.map(c => c.uid), m: mine.map(id => put('player', id)), f: foes.map(id => put('enemy', id)) };
 }
 const ids = side => side.board.map(c => c.id);
@@ -28,7 +28,7 @@ test('Rodolf: 40 de vida, 40 cartas, até 3 cópias, tudo desenhado e sem carta 
   const E = ENEMIES.rodolf, d = drawn();
   assert.equal(E.hp, 40); assert.equal(Object.values(E.deck).reduce((a, n) => a + n), 40); assert.ok(Object.values(E.deck).every(n => n <= 3));
   for (const id of [...Object.keys(E.deck), 'irmao2', 'irmao3', 'recruta_orc', 'presas']) { assert.ok(CARDS[id].fine, id); assert.ok(d.includes(id), 'sem desenho: ' + id); }
-  for (const id of ['heroi_rodolf', 'heroi_rodolf_javali', 'p_meu', 'p_vilao', 'p_reiporcos', 'p_javali', 'p_segredo']) assert.ok(d.includes(id), id);
+  for (const id of ['heroi_rodolf', 'heroi_rodolf_1', 'heroi_rodolf_2', 'heroi_rodolf_javali', 'p_meu', 'p_vilao', 'p_reiporcos', 'p_javali', 'p_segredo']) assert.ok(d.includes(id), id);
   assert.ok(PASSIVES.javali.secret);
 });
 test('run salva com o boss provisório passa a ter o Rodolf', () => {
@@ -61,13 +61,13 @@ test('É Meu!: com a mão dele cheia, a criatura vai para o descarte dele', () =
   const x = setup({ mine: ['cavaleiro'], foeHand: Array(HAND_LIMIT).fill('campeao_rei') }); vez(x, 3);
   assert.equal(x.p.board.length, 0); assert.ok(x.e.discard.some(c => c.uid === x.m[0].uid));
 });
-test('Vilão Principal: magia não mira nem fere o Rodolf, mas fere os orcs', () => {
-  const x = setup({ hand: ['sobrecarga'], cls: 'hacker' });
+test('Vilão Principal, com um terço da vida: magia não mira nem fere o Rodolf, mas fere os orcs', () => {
+  const x = setup({ hand: ['sobrecarga'], cls: 'hacker', fase: 2 });
   assert.notEqual(B.whyNotPlay(x.b, 'player', x.h[0]), '');
-  const y = setup({ hand: ['sobrecarga'], foes: ['carrasco'], cls: 'hacker' });
+  const y = setup({ hand: ['sobrecarga'], foes: ['carrasco'], cls: 'hacker', fase: 2 });
   assert.deepEqual(B.validTargets(y.b, 'player', 'inimigo', CARDS.sobrecarga), [y.f[0].uid]);
   B.playCard(y.b, 'player', y.h[0], { targets: [y.f[0].uid] }); assert.equal(y.e.board.length, 0); assert.equal(y.e.hp, 40);
-  const z = setup({ hand: ['chuva'], foes: ['carrasco'], cls: 'shinobi' });
+  const z = setup({ hand: ['chuva'], foes: ['carrasco'], cls: 'shinobi', fase: 2 });
   B.playCard(z.b, 'player', z.h[0]); assert.equal(z.e.hp, 40); assert.equal(z.f[0].hp, 3); assert.ok(z.b.events.some(ev => ev.t === 'immune'));
 });
 test('Vilão Principal: nos outros chefes a magia continua acertando', () => {
@@ -78,10 +78,27 @@ test('Vilão Principal: criatura e arma ferem o Rodolf', () => {
   const x = setup({ mine: ['cavaleiro'], arma: 'katana', cls: 'shinobi' });
   B.attack(x.b, x.m[0].uid, 'hero:enemy'); const n = x.e.hp; assert.ok(n < 40); B.heroAttack(x.b, 'hero:enemy'); assert.ok(x.e.hp < n);
 });
-test('Rei dos Porcos: orcs têm Investida só com ele armado, e criatura roubada não', () => {
-  const x = setup({ foes: ['carrasco', 'cavaleiro'] }), [o, c] = x.f;
-  assert.ok(!B.hasKw(x.b, o, 'Investida')); x.e.weapon = { uid: 999, id: 'tridente', atk: 3, dur: 3, kw: [], attacks: 1 };
-  assert.ok(B.hasKw(x.b, o, 'Investida')); assert.ok(!B.hasKw(x.b, c, 'Investida'));
+test('Rei dos Porcos: orcs têm Investida só depois da primeira fase e com ele armado, e criatura roubada não', () => {
+  const x = setup({ foes: ['carrasco', 'cavaleiro'], armaDele: 'tridente' }), [o, c] = x.f;
+  assert.ok(!B.hasKw(x.b, o, 'Investida'), 'a arma sozinha não basta');
+  for (const fase of [1, 2]) { x.e.fase = fase; assert.ok(B.hasKw(x.b, o, 'Investida')); assert.ok(!B.hasKw(x.b, c, 'Investida')); }
+  x.e.weapon = null; assert.ok(!B.hasKw(x.b, o, 'Investida'), 'sem arma, perde');
+});
+test('A coroa se parte: muda com 26 e com 13 de vida, avisa e não volta atrás com cura', () => {
+  const golpe = hp => { const x = setup({ mine: ['cavaleiro'] }), d = CARDS.cavaleiro.atk; x.e.hp = hp + d; B.attack(x.b, x.m[0].uid, 'hero:enemy'); assert.equal(x.e.hp, hp); return x; };
+  for (const [hp, fase] of [[27, 0], [26, 1], [14, 1], [13, 2]]) { const x = golpe(hp); assert.equal(x.e.fase, fase, hp + ' de vida'); assert.equal(x.b.events.filter(v => v.t === 'crown').length, fase ? 1 : 0); }
+  const x = golpe(26); x.e.hp = 40; B.endTurn(x.b); assert.equal(x.e.fase, 1); assert.ok(!x.b.events.slice().some(v => v.t === 'crown' && v.fase === 2));
+});
+test('A coroa se parte: com mais vida, os limites sobem junto', () => {
+  const x = setup({ mine: ['cavaleiro'] }); x.e.maxHp = 53; x.e.hp = 35 + CARDS.cavaleiro.atk; B.attack(x.b, x.m[0].uid, 'hero:enemy'); assert.equal(x.e.fase, 1);
+});
+test('Fases: a magia fere o Rei e o General, e ele só rouba enquanto é Rei', () => {
+  for (const fase of [0, 1]) { const x = setup({ hand: ['sobrecarga'], cls: 'hacker', fase }); B.playCard(x.b, 'player', x.h[0], { targets: ['hero:enemy'] }); assert.ok(x.e.hp < 40); }
+  for (const [fase, rouba] of [[0, true], [1, false], [2, false]]) { const x = setup({ mine: ['cavaleiro'], fase }); vez(x, 3); assert.equal(x.b.events.some(v => v.t === 'steal'), rouba, 'fase ' + fase); }
+});
+test('A IA joga primeiro os orcs que já entram atacando', () => {
+  const x = setup({ foeHand: ['carrasco'], fase: 1, armaDele: 'tridente' }); B.endTurn(x.b); x.e.hand = x.e.hand.filter(c => c.id === 'carrasco').slice(0, 1); x.e.mana = 4; const v = x.p.hp;
+  x.e.weapon.attacks = 0; B.act(x.b, enemyAction(x.b)); B.act(x.b, enemyAction(x.b)); assert.equal(x.p.hp, v - CARDS.carrasco.atk);
 });
 test('Orcs: espinhos, irmãos, carrasco, condenado, capitã e campeão', () => {
   const a = setup({ mine: ['cavaleiro'], foes: ['guarda_espinhos'], arma: 'katana', cls: 'shinobi' }), v = a.p.hp; a.p.passives = []; // sem a passiva do Shinobi, que tira 1 do dano devolvido
@@ -112,10 +129,11 @@ test('Secreta: comprar 2 não causa fim de baralho', () => {
   const x = setup({ mine: ['cavaleiro'] }); x.e.hp = 1; x.p.deck = x.p.deck.slice(0, 1); B.attack(x.b, x.m[0].uid, 'hero:enemy');
   assert.equal(x.b.winner, null); assert.equal(x.p.hand.length, 1);
 });
-test('Javali: com as presas, os orcs não têm Investida nem o bônus do Cavaleiro', () => {
-  const x = setup({ foes: ['carrasco', 'cavaleiro_javali'] }); x.e.weapon = { uid: 997, id: 'presas', atk: 3, dur: 1, kw: [], attacks: 1 };
-  assert.ok(!B.hasKw(x.b, x.f[0], 'Investida')); assert.equal(B.getAtk(x.b, x.f[1]), 3);
-  x.e.weapon.id = 'tridente'; assert.ok(B.hasKw(x.b, x.f[0], 'Investida')); assert.equal(B.getAtk(x.b, x.f[1]), 5);
+test('Javali: as presas não contam como arma, então os orcs ficam sem Investida; magias não o afetam e o Cavaleiro perde o bônus da arma', () => {
+  const x = setup({ mine: ['cavaleiro'] }); x.e.hp = 1; B.attack(x.b, x.m[0].uid, 'hero:enemy');
+  assert.equal(x.e.hp, 15); assert.equal(x.e.fase, 2); assert.ok(B.spellProof(x.b, 'enemy'));
+  const y = setup({ foes: ['carrasco', 'cavaleiro_javali'], fase: 2 }); y.e.weapon = { uid: 997, id: 'presas', atk: 3, dur: 1, kw: [], attacks: 1 };
+  assert.ok(!B.hasKw(y.b, y.f[0], 'Investida')); assert.equal(B.getAtk(y.b, y.f[1]), 3); y.e.weapon.id = 'tridente'; assert.equal(B.getAtk(y.b, y.f[1]), 5);
 });
 test('Secreta: orcs que deixariam outro ao morrer somem da mesa', () => {
   const x = setup({ foes: ['irmao1', 'condenado'], mine: ['cavaleiro'] }); x.e.hp = 0; B.endTurn(x.b);

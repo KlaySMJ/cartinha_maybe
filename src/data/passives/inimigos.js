@@ -1,6 +1,8 @@
 import { CARDS } from '../cards/index.js';
 // Silverpawn: depois de chegar à metade da vida, a pata bate em todo turno, mesmo que ele se cure.
 const furioso = side => side.encore || side.hp <= side.maxHp / 2;
+// Rodolf: a coroa se parte com dois terços e com um terço da vida (side.fase, em deaths.js).
+const limite = (side, fase) => Math.floor(side.maxHp * (3 - fase) / 3);
 const ITENS = ['bomba', 'gancho', 'espada'];
 
 export const inimigos = {
@@ -92,9 +94,9 @@ export const inimigos = {
     cardLimit: side => (side.turns > 0 && side.turns % 2 === 0 ? 3 : 0) },
   pavio: { name: 'Pavio Curto', icon: '😤', text: 'Cada criatura dele que morre dá 1 de estresse. Com 4, ele perde a cabeça: causa 2 de dano a todas as suas criaturas e volta a zero.', stressMax: 4, onDeath: g => g.stress(1) },
   // Rodada 10: Rodolf. A última é secreta: na luta aparece como "?", e a tela de missão não fala dela.
-  meu: { name: 'É Meu!', icon: '✊', text: 'A cada 3 turnos dele, rouba algo seu para sempre, ao acaso, e leva para a mão dele: a arma, uma criatura ou uma carta da mão.', conta: side => (side.once.rise ? '' : 3 - side.turns % 3),
-    onTurnStart: g => { if (!g.side.once.rise && g.side.turns % 3 === 0) g.steal(); } },
-  vilao: { name: 'Vilão Principal', icon: '🛡️', text: 'Magias não podem afetar o Rodolf.', spellProof: true },
-  reiporcos: { name: 'Rei dos Porcos', icon: '👑', text: 'Enquanto o Rodolf tiver uma arma equipada, todos os orcs dele têm Investida.', armedKw: { tribe: 'orc', kw: 'Investida' } },
+  meu: { name: 'É Meu!', icon: '✊', text: 'A cada 3 turnos dele, rouba algo seu para sempre, ao acaso, e leva para a mão dele: a arma, uma criatura ou uma carta da mão. Para de roubar com dois terços da vida ou menos.', conta: side => (side.fase || side.once.rise ? '' : 3 - side.turns % 3), dorme: side => !!side.fase,
+    onTurnStart: g => { if (!g.side.fase && !g.side.once.rise && g.side.turns % 3 === 0) g.steal(); } },
+  vilao: { name: 'Vilão Principal', icon: '🛡️', text: 'Depois de chegar a um terço da vida, magias não podem mais afetar o Rodolf.', spellProof: 2, conta: side => (side.fase >= 2 ? '!' : limite(side, 2)), dorme: side => side.fase < 2 },
+  reiporcos: { name: 'Rei dos Porcos', icon: '👑', text: 'Depois que o Rodolf chega a dois terços da vida, os orcs dele têm Investida enquanto ele tiver uma arma equipada. Vale até o fim da luta.', crown: ['A coroa se parte!', 'O rei está acuado!'], hordeKw: { tribe: 'orc', kw: 'Investida', fase: 1 }, conta: side => (side.fase ? '!' : limite(side, 1)), dorme: side => !side.fase || !side.weapon || !!CARDS[side.weapon.id].forever },
   javali: { name: 'O Rei Não Cai', icon: '🐗', text: 'Quando a vida dele chega a 0, ele se levanta como um javali, com 15 de vida, e você compra 2 cartas. As presas dele não quebram, mas não contam como arma para os orcs.', secret: true, rise: 15 },
 };

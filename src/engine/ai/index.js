@@ -1,5 +1,5 @@
 // Decisão do inimigo: uma ação por vez, na ordem descrita em docs/regras.md (1.10).
-import { act, armed, attackTargets, canAttack, canHeroAttack, combatDamage, def, find, getAtk, getCost, getWeaponAtk, hasKw, heroAttackTargets, other, validTargets, whyNotPlay } from '../battle/index.js';
+import { act, attackTargets, canAttack, canHeroAttack, combatDamage, def, find, getAtk, getCost, getWeaponAtk, hasKw, hordeKw, heroAttackTargets, other, validTargets, whyNotPlay } from '../battle/index.js';
 import { PASSIVES } from '../../data/passives/index.js';
 import { SLOTS } from '../../data/config.js';
 
@@ -169,7 +169,7 @@ export function enemyAction(b) {
   const vira = flipAction(b, s, playable);
   if (vira) return vira;
 
-  const rush = side.passives.some(id => PASSIVES[id].rushFirst?.(side)) && side.creaturesPlayed === 0 ? creatures : creatures.filter(c => def(c).kw.includes('Investida') || (armed(side) && side.passives.some(id => PASSIVES[id].armedKw?.tribe && PASSIVES[id].armedKw.tribe === def(c).tribe)));
+  const rush = side.passives.some(id => PASSIVES[id].rushFirst?.(side)) && side.creaturesPlayed === 0 ? creatures : creatures.filter(c => def(c).kw.includes('Investida') || hordeKw(side, def(c), 'Investida'));
   const rushed = creatureAction(b, s, rush);
   if (rushed) return rushed;
 
