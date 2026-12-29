@@ -307,7 +307,7 @@ K escolheu "A coroa se parte", de `docs/rodolf-proposta.md`; cartas, vida e java
 
 ## Depois
 
-- K dizer por qual fase do PRD seguir.
+- **Fase 2 do PRD:** proposta em `docs/fase-2-proposta.md`, esperando K decidir fontes, histórico e nomes das palavras-chave. Nada implementado.
 
 - Ajustar os números do Rodolf com K e dar a ele vozes e imagens próprias (falta no brief).
 - Terceiro inimigo das rodadas 8 e 9.
