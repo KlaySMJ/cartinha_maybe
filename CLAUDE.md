@@ -313,7 +313,7 @@ Proposta aprovada por K (`docs/fase-2-proposta.md`), com as mudanças que ele pe
 - **Título do jogador:** embaixo do nome da classe, menor.
 - **Menu:** Continuar, Jogar, Guilda e Compêndio. **Jogar** troca os botões, no mesmo lugar, por Nova run, Serviço do Dia e Voltar, sem abrir janela. Sem run salva, Continuar não aparece.
 - **Guilda e Compêndio:** janelas com abas. Chefes aparece nas duas, com o mesmo código (`listaChefes`).
-- **Palavras-chave:** `src/data/keywords.js` (`PALAVRAS`) e `src/ui/palavras.js`. Termo novo em carta precisa entrar no catálogo; o teste cobra.
+- **Palavras-chave:** só em negrito, sem sublinhado (pedido de K). `src/data/keywords.js` (`PALAVRAS`) e `src/ui/palavras.js`. Termo novo em carta precisa entrar no catálogo; o teste cobra.
 - **Histórico da luta:** `src/ui/diario.js`, botão no topo e tecla H. Uma jogada por linha, com o desenho de quem fez e de quem sofreu; parar o mouse mostra a frase. Salvo em `<luta>.historico`, fora do estado da luta. Evento novo do motor precisa de uma entrada em `FAZ`, ou aparece só com o texto dele.
 - **Conclusão:** o selo "Quitado" é o contrato com os dez serviços marcados e a palavra carimbada (`quitado.js`; K recusou o carimbo simples e o lacre de cera). As passivas são só as medalhas. K ainda não viu este selo.
 - **Baralhos:** tipo e uma frase de estratégia (`PLANO`, em `src/ui/classes.js`; textos nossos, a confirmar).

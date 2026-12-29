@@ -4545,8 +4545,6 @@ dfn {
 }
 .pc {
   font-weight: 700;
-  text-decoration: underline dotted .09em;
-  text-underline-offset: .16em;
   cursor: help;
 }
 .pcond {
