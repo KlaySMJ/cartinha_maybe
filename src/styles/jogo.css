@@ -164,7 +164,7 @@ svg .f{stroke:var(--ink);stroke-width:3;stroke-linejoin:round;stroke-linecap:rou
 .nicho.sim .plaq{background:var(--manila)}
 .info{width:470px}.info b{display:block;font:700 calc(25px*var(--t))/1.15 Gra;color:var(--manila);margin-bottom:5px}.info{font-size:calc(20px*var(--t));line-height:1.32}
 .veu{left:-960px;top:-540px;width:3840px;height:2160px;background:radial-gradient(1100px 800px at 52% 50%,#1a102033,#1a1020b8)}
-.pedido{left:790px;top:205px;width:930px;background:var(--papel);color:var(--ink);border:7px solid var(--ink);border-radius:10px 16px 12px 20px;transform:rotate(-1.2deg);box-shadow:14px 18px 0 #1a102088;padding:74px 76px 0 90px}
+.pedido{left:790px;top:205px;width:930px;background:var(--papel);color:var(--ink);border:7px solid var(--ink);border-radius:10px 16px 12px 20px;transform:rotate(-1.2deg);box-shadow:14px 18px 0 #1a102088;padding:50px 76px 0 90px}
 .pedido::before{content:"";position:absolute;left:50%;top:-26px;width:46px;height:46px;border-radius:50%;background:radial-gradient(circle at 38% 34%,#ffb3a0 0 16%,var(--coral) 17%);border:6px solid var(--ink)}
 #tela .pedido h1{-webkit-text-stroke:0;font-size:92px;line-height:.98;text-wrap:balance}
 .pedido .car{display:inline-block;margin:26px 0 0;border:5px solid var(--carim);color:#a81f4c;border-radius:9px;padding:8px 18px;font:700 calc(29px*var(--t))/1.12 Gra;transform:rotate(-1.5deg)}
@@ -415,7 +415,7 @@ svg .f{stroke:var(--ink);stroke-width:3;stroke-linejoin:round;stroke-linecap:rou
 .cel #foco{width:450px;height:675px;top:60px}.cel #foco .carta{transform:scale(1.5)}
 .cel #tela .deck b{font-size:34px}.cel #tela .deck span{font-size:25px;line-height:1.15}
 .cel .info{font-size:28px;line-height:1.22}.cel .contrato{top:930px}.cel .contrato .diz{font-size:24px;line-height:1.12}.cel .contrato .diz b{font-size:29px}
-.cel .pedido{top:172px;padding-top:52px}.cel #tela .pedido h1{font-size:80px}.cel .pedido .car{margin-top:16px;font-size:35px}.cel .acoes{margin-top:28px}.cel .hab{margin-top:26px;padding-top:26px}
+.cel .pedido{top:160px;padding-top:44px}.cel #tela .pedido h1{font-size:80px}.cel .pedido .car{margin-top:16px;font-size:35px}.cel .acoes{margin-top:28px}.cel .hab{margin-top:26px;padding-top:26px}
 /* Carta em viagem (embaralhar, cópia) e verso padrão do jogador. */
 .voa{left:-150px;top:-225px;pointer-events:none}.costas.azul{background:var(--carb);box-shadow:inset 0 -10px 0 #1a102040,inset 0 0 0 12px #3b3f9a,inset 0 0 0 15px #1a102055}
 #eu.valida .figh{filter:drop-shadow(4px 0 0 var(--ceu)) drop-shadow(-4px 0 0 var(--ceu)) drop-shadow(0 -4px 0 var(--ceu)) drop-shadow(0 0 9px #8fe3ff)}#eu.valida{cursor:pointer}

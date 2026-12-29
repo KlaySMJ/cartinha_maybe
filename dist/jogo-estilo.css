@@ -1247,7 +1247,7 @@ svg .f {
   border-radius: 10px 16px 12px 20px;
   transform: rotate(-1.2deg);
   box-shadow: 14px 18px 0 #1a102088;
-  padding: 74px 76px 0 90px;
+  padding: 50px 76px 0 90px;
 }
 .pedido::before {
   content: "";
@@ -4512,8 +4512,8 @@ svg .f {
   font-size: 29px;
 }
 .cel .pedido {
-  top: 172px;
-  padding-top: 52px;
+  top: 160px;
+  padding-top: 44px;
 }
 .cel #tela .pedido h1 {
   font-size: 80px;
