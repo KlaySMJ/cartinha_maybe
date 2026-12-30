@@ -454,7 +454,7 @@ Nerf de K no terceiro baralho do Shinobi, que dominava a mesa desde o começo: N
 Números de K, depois da listagem de cartas, passivas e chefes.
 
 - **Cartas:** Especialista em Cofres sem a cura; Caçadora de Lendas desconta 2 (era 3); Cerberuszinho causa 2 de dano duas vezes (era 3); Casa Assombrada não tira mais opção; Pacote de Petisco também compra 1 carta; Confra custa 3 (era 4).
-- **Passivas:** Segunda Chance volta com 10 (era 1); Capacete de Obra anula 2 danos; Cupom vale para custo 3 ou mais; Café da Guilda dá 1 de mana em todos os turnos (passa do limite de 7: chega a 8); Mira de Fliperama também dá +1 de durabilidade no primeiro arremesso do turno, antes do desgaste; Lista de Contatos faz Contatos Antigos devolver 2 cartas; Treinamento Pesado +2/+2.
+- **Passivas:** Segunda Chance volta com 10 (era 1); Capacete de Obra anula 2 danos; Cupom vale para custo 3 ou mais; Café da Guilda começa a luta com 1 de mana máxima a mais, como os chefes, sem passar do limite de 7; Relógio Adiantado dá 1 de mana a mais em todos os turnos (era nos 2 primeiros) e chega a 8; Mira de Fliperama também dá +1 de durabilidade no primeiro arremesso do turno, antes do desgaste; Lista de Contatos faz Contatos Antigos devolver 2 cartas; Treinamento Pesado +2/+2.
 - **Chefes:** Slime 18 de vida, Gosminha a 1, Médio 2/3 a 2 e Gordo 4/4 a 4. Esqueletos 24 de vida, Esqueleto 2/2. Cogumelo 22 de vida, Esporo 2/3, Cogumelão 4/5. K aceitou mexer na vida destes três.
 - **Luta arrastada:** do turno 30 em diante, os dois heróis sofrem 1 de dano por turno (`LONG_FIGHT` e `arrasta`, em `turns.js`). O Cemitério de Pets podia ficar sem baralho e sem descarte e a luta não acabava.
 

@@ -1239,7 +1239,7 @@ Para as recompensas funcionarem, foi preciso criar cartas e passivas que não es
 | Kit de Boas-Vindas | Caçador | A primeira criatura que você equipar em cada luta recebe +1/+1 a mais. |
 | Colete Reforçado | Geral | Comece cada luta com 5 de vida a mais. |
 | Mochila Grande | Geral | Comece cada luta com 1 carta a mais. |
-| Café da Guilda | Geral | Tenha 1 de mana a mais em todos os seus turnos. |
+| Café da Guilda | Geral | Comece cada luta com 1 de mana máxima a mais. O limite continua 7. |
 | Capacete de Obra | Geral | Os 2 primeiros danos que seu herói sofrer em cada luta são anulados. |
 | Kit de Emergência | Geral | Uma vez por luta, ao ficar com 8 de vida ou menos, restaure 4. |
 | Cupom de Primeira Compra | Geral | Sua primeira carta de custo 3 ou mais em cada luta custa 1 a menos. |
@@ -1340,7 +1340,7 @@ Depois do Silverpawn, a oferta mistura estas com as passivas normais que você a
 |---|---|---|
 | Pata Reserva | Geral | A cada 2 turnos seus, no fim do turno, cause 1 de dano à criatura inimiga com mais vida, ou ao chefe se a mesa dele estiver vazia. |
 | Segunda Chance | Geral | Uma vez por luta, ao chegar a 0 de vida, volte com 10. |
-| Relógio Adiantado | Geral | Tenha 1 de mana a mais nos seus 2 primeiros turnos de cada luta. |
+| Relógio Adiantado | Geral | Tenha 1 de mana a mais em todos os seus turnos, mesmo acima do limite de 7. |
 | Leve Dois | Caçador | A primeira criatura que você joga em cada luta entra com uma cópia 1/1. |
 | Sem Descanso | Caçador | A primeira criatura de custo até 2 que você joga em cada turno tem Investida. |
 | Volta Amanhã | Caçador | A primeira criatura sua que morre em cada luta volta para a mão. Fichas não contam. |

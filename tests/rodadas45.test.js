@@ -249,7 +249,7 @@ test('passivas de boss do Caçador e gerais', () => {
   x = com('volta_amanha', { hand: ['rescisao', 'rescisao'], mine: ['cavaleiro', 'orc'], foes: ['ciclope'] }); play(x, 0, { targets: [x.m[0].uid, x.f[0].uid] }); play(x, 1, { targets: [x.m[1].uid, x.f[0].uid] }); assert.deepEqual(x.p.hand.map(c => c.id), ['cavaleiro']);
   x = com('segunda_chance', { foes: ['ciclope'] }); x.p.hp = 3; B.endTurn(x.b); B.attack(x.b, x.f[0].uid, 'hero:player'); assert.equal(x.p.hp, 10); assert.equal(x.b.winner, null);
   x.p.hp = 1; x.f[0].attacks = 1; B.attack(x.b, x.f[0].uid, 'hero:player'); assert.equal(x.b.winner, 'enemy');
-  const b = B.createBattle({ deck: Array(20).fill('cavaleiro'), enemyId: 'slime', passives: ['relogio'] }); B.mulligan(b, []); const m = []; for (let i = 0; i < 3; i++) { m.push(b.sides.player.mana); B.endTurn(b); B.endTurn(b); } assert.deepEqual(m, [2, 3, 3]);
+  const b = B.createBattle({ deck: Array(20).fill('cavaleiro'), enemyId: 'slime', passives: ['relogio'] }); B.mulligan(b, []); const m = []; for (let i = 0; i < 3; i++) { m.push(b.sides.player.mana); B.endTurn(b); B.endTurn(b); } assert.deepEqual(m, [2, 3, 4]);
   x = com('pata_reserva', { foes: ['ciclope'] }); B.endTurn(x.b); assert.equal(x.f[0].hp, 6); B.endTurn(x.b); B.endTurn(x.b); assert.equal(x.f[0].hp, 5);
 });
 test('passivas de boss do Shinobi e do Hacker', () => {
@@ -334,9 +334,10 @@ test('Alfa: Instinto só nos turnos pares dele, e só na primeira criatura', () 
   const x = setup({ enemy: 'alfa' }); x.p.hp = 60;
   for (let t = 1; t <= 4; t++) { x.e.board = []; x.e.hand = []; B.endTurn(x.b); x.e.mana = 9; x.e.hand = [0, 1].map(i => ({ uid: 900 + t * 10 + i, id: 'rastreador' })); for (const c of [...x.e.hand]) B.playCard(x.b, 'enemy', c.uid); assert.equal(x.e.board.filter(c => B.canAttack(x.b, c)).length, t % 2 ? 0 : 1); B.endTurn(x.b); }
 });
-test('Café da Guilda em todos os turnos, e a luta arrastada fere os dois heróis do turno 30 em diante', () => {
+test('Café da Guilda: 1 de mana máxima a mais, até o limite de 7, e a luta arrastada fere os dois heróis do turno 30 em diante', () => {
   const x = com('cafeguilda', {}), vira = () => { x.e.hand = []; x.e.board = []; x.e.passives = []; B.endTurn(x.b); x.e.hand = []; B.endTurn(x.b); };
-  vira(); assert.equal(x.p.mana, x.p.maxMana + 1); vira(); assert.equal(x.p.mana, x.p.maxMana + 1); x.p.maxMana = 7; vira(); assert.equal(x.p.mana, 8);
+  const nova = B.createBattle({ cls: 'cacador', deck: Array(9).fill('orc'), enemyId: 'ratos', passives: ['cafeguilda'], seed: 1 }); B.mulligan(nova, []); assert.deepEqual([nova.sides.player.mana, nova.sides.player.maxMana], [2, 2]); x.p.maxMana = 7; vira(); assert.equal(x.p.mana, 7);
+  const r = com('relogio', {}); r.p.maxMana = 7; for (let i = 0; i < 3; i++) { r.e.hand = []; r.e.board = []; r.e.passives = []; B.endTurn(r.b); r.e.hand = []; B.endTurn(r.b); assert.equal(r.p.mana, 8); }
   x.p.turns = 28; x.p.hp = x.e.hp = 5; vira(); assert.deepEqual([x.p.hp, x.e.hp], [5, 5], 'turno 29'); vira(); assert.deepEqual([x.p.hp, x.e.hp], [4, 4], 'turno 30'); vira(); assert.deepEqual([x.p.hp, x.e.hp], [3, 3]);
   x.p.hp = x.e.hp = 1; vira(); assert.equal(x.b.winner, 'enemy', 'empate é derrota');
 });

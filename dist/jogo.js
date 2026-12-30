@@ -2074,13 +2074,13 @@
       ilimitada: ["Unlimited Cloud", "Start each battle with 3 extra Canned Scripts in your deck."],
       colete: ["Reinforced Vest", "Start each battle with 5 extra health."],
       mochila: ["Big Backpack", "Start each battle with 1 extra card."],
-      cafeguilda: ["Guild Coffee", "Have 1 extra mana on every one of your turns."],
+      cafeguilda: ["Guild Coffee", "Start each battle with 1 extra maximum mana."],
       capacete: ["Hard Hat", "The first 2 times your hero would take damage each battle, it is negated."],
       kit: ["Emergency Kit", "Once per battle, when you drop to 8 health or less, restore 4."],
       cupom: ["First Purchase Coupon", "Your first card that costs 3 or more each battle costs 1 less."],
       pata_reserva: ["Spare Paw", "Every 2 of your turns, at the end of the turn, deal 1 damage to the enemy creature with the highest health, or to the boss if their board is empty."],
       segunda_chance: ["Second Chance", "Once per battle, when you reach 0 health, come back with 10."],
-      relogio: ["Fast Clock", "Have 1 extra mana on your first 2 turns of each battle."],
+      relogio: ["Fast Clock", "Have 1 extra mana on every one of your turns, even above the limit of 7."],
       leve_dois: ["Buy One, Get One", "The first creature you play each battle enters with a 1/1 copy."],
       sem_descanso: ["No Rest", "The first creature that costs 2 or less you play each turn has Charge."],
       volta_amanha: ["Come Back Tomorrow", "The first of your creatures to die each battle returns to your hand. Tokens don't count."],
@@ -3450,6 +3450,7 @@
       "Seus arremessos causam +1 de dano.": "Your Throws deal +1 damage.",
       "Revirar mostra 4 cartas em vez de 3.": "Rummage shows 4 cards instead of 3.",
       "Criaturas com Tributo entram com +1/+1.": "Creatures with Tribute enter with +1/+1.",
+      "Tenha 1 de mana a mais nos seus 2 primeiros turnos de cada luta.": "Have 1 extra mana on your first 2 turns of each battle.",
       "Cause 1 de dano a um inimigo aleatório, duas vezes.": "Deal 1 damage to a random enemy, twice.",
       "Overclock também ativa na sua quarta magia do turno.": "Overclock also activates on your fourth spell each turn.",
       "A cada 3 turnos dele, rouba algo seu para sempre, ao acaso, e leva para a mão dele: a arma, uma criatura ou uma carta da mão.": "Every 3 of his turns, steals something of yours for good, at random, and takes it to his hand: your weapon, a creature or a card from your hand.",
@@ -4193,13 +4194,13 @@
       ilimitada: ["Nube Ilimitada", "Empieza cada combate con 3 Scripts Listos más en el mazo."],
       colete: ["Chaleco Reforzado", "Empieza cada combate con 5 de vida más."],
       mochila: ["Mochila Grande", "Empieza cada combate con 1 carta más."],
-      cafeguilda: ["Café del Gremio", "Ten 1 de maná más en todos tus turnos."],
+      cafeguilda: ["Café del Gremio", "Empieza cada combate con 1 de maná máximo más."],
       capacete: ["Casco de Obra", "Los 2 primeros daños que sufra tu héroe en cada combate se anulan."],
       kit: ["Kit de Emergencia", "Una vez por combate, al quedar con 8 de vida o menos, restaura 4."],
       cupom: ["Cupón de Primera Compra", "Tu primera carta de costo 3 o más en cada combate cuesta 1 menos."],
       pata_reserva: ["Pata de Repuesto", "Cada 2 turnos tuyos, al final del turno, inflige 1 de daño a la criatura enemiga con más vida, o al jefe si su mesa está vacía."],
       segunda_chance: ["Segunda Oportunidad", "Una vez por combate, al llegar a 0 de vida, vuelve con 10."],
-      relogio: ["Reloj Adelantado", "Ten 1 de maná más en tus 2 primeros turnos de cada combate."],
+      relogio: ["Reloj Adelantado", "Ten 1 de maná más en todos tus turnos, incluso por encima del límite de 7."],
       leve_dois: ["Lleva Dos", "La primera criatura que juegas en cada combate entra con una copia 1/1."],
       sem_descanso: ["Sin Descanso", "La primera criatura de costo hasta 2 que juegas en cada turno tiene Embestida."],
       volta_amanha: ["Vuelva Mañana", "La primera criatura tuya que muere en cada combate vuelve a la mano. Las fichas no cuentan."],
@@ -5569,6 +5570,7 @@
       "Seus arremessos causam +1 de dano.": "Tus Lanzamientos infligen +1 de daño.",
       "Revirar mostra 4 cartas em vez de 3.": "Rebuscar muestra 4 cartas en vez de 3.",
       "Criaturas com Tributo entram com +1/+1.": "Las criaturas con Tributo entran con +1/+1.",
+      "Tenha 1 de mana a mais nos seus 2 primeiros turnos de cada luta.": "Ten 1 de maná más en tus 2 primeros turnos de cada combate.",
       "Cause 1 de dano a um inimigo aleatório, duas vezes.": "Inflige 1 de daño a un enemigo aleatorio, dos veces.",
       "Overclock também ativa na sua quarta magia do turno.": "Overclock también se activa con tu cuarto hechizo del turno.",
       "A cada 3 turnos dele, rouba algo seu para sempre, ao acaso, e leva para a mão dele: a arma, uma criatura ou uma carta da mão.": "Cada 3 turnos suyos, roba algo tuyo para siempre, al azar, y lo lleva a su mano: el arma, una criatura o una carta de la mano.",
@@ -6718,6 +6720,7 @@
       mira: { text: "Seus arremessos causam +1 de dano." },
       lista_contatos: { text: "Revirar mostra 4 cartas em vez de 3." },
       treinamento: { text: "Criaturas com Tributo entram com +1/+1." },
+      relogio: { text: "Tenha 1 de mana a mais nos seus 2 primeiros turnos de cada luta." },
       overclock: { text: "Ao jogar sua segunda magia no mesmo turno, cause 1 de dano a um inimigo aleatório." },
       superaquecimento: { text: "Overclock também ativa na sua quarta magia do turno." }
     }
@@ -7062,7 +7065,9 @@
   var gerais = {
     colete: { name: "Colete Reforçado", icon: "🦺", cls: "geral", text: "Comece cada luta com 5 de vida a mais.", extraHp: 5 },
     mochila: { name: "Mochila Grande", icon: "🎒", cls: "geral", text: "Comece cada luta com 1 carta a mais.", extraCards: 1 },
-    cafeguilda: { name: "Café da Guilda", icon: "☕", cls: "geral", text: "Tenha 1 de mana a mais em todos os seus turnos.", extraMana: 1 },
+    cafeguilda: { name: "Café da Guilda", icon: "☕", cls: "geral", text: "Comece cada luta com 1 de mana máxima a mais.", onBattleStart: (g2) => {
+      g2.side.maxMana++;
+    } },
     capacete: { name: "Capacete de Obra", icon: "⛑️", cls: "geral", text: "Os 2 primeiros danos que seu herói sofrer em cada luta são anulados.", onBattleStart: (g2) => {
       g2.side.shield += 2;
       g2.ativa("capacete");
@@ -7082,7 +7087,7 @@
       g2.ativa("pata_reserva");
     } },
     segunda_chance: { name: "Segunda Chance", icon: "💗", boss: true, cls: "geral", text: "Uma vez por luta, ao chegar a 0 de vida, volte com 10.", secondLife: 10 },
-    relogio: { name: "Relógio Adiantado", icon: "⏰", boss: true, cls: "geral", text: "Tenha 1 de mana a mais nos seus 2 primeiros turnos de cada luta.", earlyMana: 2 },
+    relogio: { name: "Relógio Adiantado", icon: "⏰", boss: true, cls: "geral", text: "Tenha 1 de mana a mais em todos os seus turnos, mesmo acima do limite de 7.", extraMana: 1 },
     leve_dois: { name: "Leve Dois", icon: "👯", boss: true, cls: "cacador", text: "A primeira criatura que você joga em cada luta entra com uma cópia 1/1.", onCreatureIn: (g2, c) => {
       if (once(g2.side.once, "leve_dois")) {
         g2.copy(c);
@@ -7715,7 +7720,7 @@
     side.immune = false;
     side.turns++;
     side.maxMana = Math.min(MAX_MANA, side.maxMana + 1);
-    side.mana = side.maxMana + side.passives.reduce((n, id) => n + (PASSIVES[id].extraMana || 0), 0) + side.passives.filter((id) => side.turns <= (PASSIVES[id].earlyMana || 0)).length;
+    side.mana = side.maxMana + side.passives.reduce((n, id) => n + (PASSIVES[id].extraMana || 0), 0);
     side.mana = Math.max(0, side.mana - side.manaDebt);
     side.manaDebt = 0;
     for (const x of ["player", "enemy"]) {

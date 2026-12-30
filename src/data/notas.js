@@ -50,6 +50,7 @@ export const NOTAS = [{
     mira: { text: 'Seus arremessos causam +1 de dano.' },
     lista_contatos: { text: 'Revirar mostra 4 cartas em vez de 3.' },
     treinamento: { text: 'Criaturas com Tributo entram com +1/+1.' },
+    relogio: { text: 'Tenha 1 de mana a mais nos seus 2 primeiros turnos de cada luta.' },
     overclock: { text: 'Ao jogar sua segunda magia no mesmo turno, cause 1 de dano a um inimigo aleatório.' },
     superaquecimento: { text: 'Overclock também ativa na sua quarta magia do turno.' },
   },

@@ -14,7 +14,7 @@ export function startTurn(b, s) {
   side.immune = false;
   side.turns++;
   side.maxMana = Math.min(MAX_MANA, side.maxMana + 1);
-  side.mana = side.maxMana + side.passives.reduce((n, id) => n + (PASSIVES[id].extraMana || 0), 0) + side.passives.filter(id => side.turns <= (PASSIVES[id].earlyMana || 0)).length;
+  side.mana = side.maxMana + side.passives.reduce((n, id) => n + (PASSIVES[id].extraMana || 0), 0);
   side.mana = Math.max(0, side.mana - side.manaDebt); side.manaDebt = 0; // Cheat de Mana
   for (const x of ['player', 'enemy']) { b.sides[x].lastHurt = !!b.sides[x].turn.hurt; b.sides[x].turn = {}; }
   side.cardsPlayed = side.creaturesPlayed = side.spellsPlayed = 0;
