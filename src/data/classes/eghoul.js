@@ -13,7 +13,7 @@ export const eghoul = {
   passive: 'contatos_antigos',
   archetypes: { ghosting: 'Ghosting', exposed: 'Exposed', redflag: 'Red Flag', recaida: 'Recaída', pets: 'Pets' },
   power: {
-    name: 'Oi, Sumido', icon: '📱', text: 'Escolha uma criatura de custo 3 ou menos no seu descarte e invoque-a.',
+    name: 'Oi, Sumido', icon: '📱', text: 'Invoque do seu descarte uma criatura de custo 3 ou menos, entre 3 sorteadas.',
     req: 3, reqEvent: 'descarte', reqText: 'cartas descartadas', cooldown: 5,
     whyNot: g => (!g.livres() ? t('Sua mesa está cheia.') : g.side.discard.some(c => voltavel(c, VOLTA)) ? '' : t('Nenhuma criatura de custo {0} ou menos no seu descarte.', VOLTA)),
     use: g => g.callBack({ max: VOLTA }),

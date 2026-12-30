@@ -59,15 +59,24 @@ test('Três da Manhã: a carta volta do descarte e custa 1 a menos só neste tur
   x.pega('bff'); const c = x.p.hand[0]; assert.equal(B.getCost(x.b, 'player', c), 2); assert.deepEqual(x.pilha().sort(), ['textao', 'tres_manha']);
   B.endTurn(x.b); assert.equal(B.getCost(x.b, 'player', c), 3);
 });
-test('Contatos Antigos: uma vez por turno, sem a recém-descartada, e depois do Ao descartar', () => {
-  const x = setup({ hand: ['contatinho', 'contatinho', 'bloqueado', 'pocao'], pile: ['ex_ghost'], foes: ['ogro'] }); x.f[0].hp = 9;
-  x.usa('contatinho'); x.pega('bloqueado'); assert.equal(x.b.escolha.tipo, 'alvo'); B.choose(x.b, x.f[0].uid);
-  assert.equal(x.b.escolha.tipo, 'revirar'); assert.deepEqual(x.b.escolha.cartas.map(c => c.id), ['ex_ghost']); x.pega('ex_ghost'); assert.ok(x.mao().includes('ex_ghost'));
-  x.usa('contatinho'); x.pega('pocao'); assert.equal(x.b.escolha, null, 'segunda vez no turno');
-  const y = setup({ hand: ['contatinho', 'pocao'] }); y.usa('contatinho'); y.pega('pocao'); assert.equal(y.b.escolha, null, 'descarte vazio');
+test('Contatos Antigos: a cada 2 turnos, no início, uma carta do descarte ao acaso volta para a mão', () => {
+  const volta = (o, n = 1) => { const x = setup(o), antes = x.p.discard.length; for (let i = 0; i < n; i++) { B.endTurn(x.b); x.e.hand = []; B.endTurn(x.b); } return [x, antes - x.p.discard.length]; };
+  let [x, n] = volta({ pile: ['ex_ghost', 'orc'] }); assert.equal(x.p.turns, 2); assert.equal(n, 1); assert.equal(x.p.hand.length, 2, 'ela e a compra do turno'); assert.equal(x.b.escolha, null, 'sem escolher');
+  [x, n] = volta({ pile: ['ex_ghost', 'orc', 'bff'] }, 2); assert.equal(n, 1, 'no turno 3, não'); [x, n] = volta({ pile: ['ex_ghost', 'orc', 'bff'] }, 3); assert.equal(n, 2);
+  [x, n] = volta({}); assert.equal(x.p.hand.length, 1, 'descarte vazio');
+  const y = setup({ hand: ['contatinho', 'pocao'], pile: ['ex_ghost'] }); y.usa('contatinho'); y.pega('pocao'); assert.equal(y.b.escolha, null, 'descartar não Revira mais'); assert.equal(y.p.hand.length, 0);
+  const saiu = new Set(Array.from({ length: 12 }, (_, i) => volta({ pile: ['ex_ghost', 'orc', 'bff'], seed: 50 + i })[0].mao()[0])); assert.equal(saiu.size, 3);
 });
-test('Mão cheia: não Revira, e nada passa do limite', () => {
-  const x = setup({ hand: ['bff', 'pocao', 'pocao', 'pocao', 'pocao', 'pocao', 'pocao'], pile: ['ex_ghost'] }); x.p.hand.push({ uid: 999, id: 'pocao' }); x.usa('bff'); x.pega('pocao'); assert.equal(x.p.hand.length, 7); assert.equal(x.b.escolha, null);
+test('Contatos Antigos: com a mão cheia, nada volta', () => {
+  const x = setup({ hand: Array(7).fill('pocao'), pile: ['ex_ghost'] }); B.endTurn(x.b); x.e.hand = []; B.endTurn(x.b); assert.equal(x.p.hand.length, 7); assert.ok(x.pilha().includes('ex_ghost'));
+});
+test('Descartar e invocar do descarte mostram 3 opções sorteadas; Revirar segue com 3', () => {
+  const mao = ['cavaleiro', 'pocao', 'orc', 'bff', 'ex_ghost'], vistas = new Set();
+  for (let seed = 1; seed < 15; seed++) { const x = setup({ hand: ['contatinho', ...mao], seed }); x.usa('contatinho'); const l = x.b.escolha.cartas.map(c => c.id); assert.equal(l.length, 3); assert.deepEqual(l, mao.filter(id => l.includes(id)), 'na ordem da mão'); l.forEach(id => vistas.add(id)); const fora = x.p.hand.find(c => !l.includes(c.id)); assert.throws(() => B.choose(x.b, fora.uid)); x.pega(l[1]); assert.equal(x.p.hand.length, 4); }
+  assert.equal(vistas.size, 5);
+  let x = setup({ hand: ['saudade'], pile: ['contatinho', 'ex_ghost', 'bff', 'ex_nerd', 'pocao'] }); x.usa('saudade'); assert.equal(x.b.escolha.cartas.length, 3); assert.ok(x.b.escolha.cartas.every(c => CARDS[c.id].type === 'criatura'));
+  x = setup({ hand: ['liga_ex'], pile: ['contatinho', 'ex_ghost', 'ex_nerd', 'ex_nerd', 'ex_ghost'] }); x.usa('liga_ex'); assert.deepEqual([x.b.escolha.n, x.b.escolha.cartas.length], [2, 3]);
+  x = setup({ pile: ['contatinho', 'ex_ghost', 'ex_nerd', 'bff'] }); x.p.power.progress = 3; B.usePower(x.b); assert.equal(x.b.escolha.cartas.length, 3);
 });
 test('Oi, Sumido: 3 descartes, só criatura de custo até 3, sem Ao entrar; recarga 5', () => {
   const x = setup({ pile: ['contatinho', 'ogro', 'pocao', 'bff'], hand: ['pocao'] }); assert.ok(B.whyNotPower(x.b)); x.p.power.progress = 3; assert.equal(B.whyNotPower(x.b), '');

@@ -1,7 +1,7 @@
 // inicial: só sai depois de liberar o segundo baralho (o da Recaída); terceiro: só com o terceiro (Cemitério de Pets). Ver src/data/liberada.js.
 export const eghoul = {
-  contatos_antigos: { name: 'Contatos Antigos', icon: '📇', innate: true, text: 'Na primeira vez em cada turno que você descartar uma carta, Revirar.',
-    onDiscard: (g, card) => { if (g.side.turn.contatos) return; g.side.turn.contatos = true; if (g.rummage({ fora: card.uid })) g.ativa('contatos_antigos'); } },
+  contatos_antigos: { name: 'Contatos Antigos', icon: '📇', innate: true, text: 'A cada 2 turnos seus, no início do turno, uma carta aleatória do seu descarte volta para a mão.',
+    onTurnStart: g => { if (g.side.turns % 2 === 0 && g.pileToHand()) g.ativa('contatos_antigos'); } },
   lista_contatos: { name: 'Lista de Contatos', icon: '📒', cls: 'eghoul', text: 'Revirar mostra 4 cartas em vez de 3.', rummageMore: 1 },
   ultima_mensagem: { name: 'Última Mensagem', icon: '✉️', cls: 'eghoul', text: 'Em cada luta, o primeiro Ao descartar ativa duas vezes.', dobraPrimeiro: true },
   contato_emergencia: { name: 'Contato de Emergência', icon: '🆘', cls: 'eghoul', text: 'Em cada luta, a primeira carta que você Revirar custa 2 a menos.', rummageCoupon: 2 },

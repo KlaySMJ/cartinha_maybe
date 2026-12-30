@@ -13,6 +13,13 @@ Complementa `docs/fase-7-proposta.md`, do branch `prd-fases-0-1`, e vale no luga
 
 A passiva da classe, Contatos Antigos, vale para os três baralhos.
 
+## Nerfs pedidos por K (30/12)
+
+- **Contatos Antigos:** a cada 2 turnos, uma carta aleatória do descarte volta para a mão (era Revirar ao descartar, uma vez por turno). Leituras nossas, a confirmar: age no início dos turnos pares, sozinha, sem precisar descartar, e não conta como Revirar.
+- **Invocar do descarte:** 3 opções sorteadas. Aplicado a Saudade, Liga dos Ex, Noiva Carniçal, Agora é Meu! e ao poder Oi, Sumido.
+- **Descartar:** aparecem 3 cartas sorteadas da mão.
+- **Consequência:** a única fonte de Revirar agora é Três da Manhã. Lista de Contatos, Contato de Emergência e Casa Assombrada só servem com ela. Falta K decidir.
+
 ## Leituras nossas ao montar (30/12), a confirmar
 
 - **Petisco:** custa 1 e também pode ser jogado, se for parar na mão.
@@ -83,7 +90,7 @@ K não citou Indireta e Deixou no Vácuo, que ficaram como estavam. O "uma vez p
 |---|---|---|---|
 | Cupido Demitido | Criatura | 2 | 2/3. Ao entrar: descarte sua carta de maior custo. Recebe +1/+1. |
 | Dar um Tempo | Magia | 3 | Uma criatura sua em campo vai para o descarte e é invocada de lá na hora, com a vida cheia. |
-| Liga dos Ex | Magia | 3 | Invoque do seu descarte duas criaturas de custo 2 ou menos. |
+| Liga dos Ex | Magia | 3 | Invoque do seu descarte duas criaturas de custo 2 ou menos, entre 3 sorteadas. |
 | Ex Músico | Criatura | 4 | 4/4. Se for invocado do descarte, compre 1 carta. |
 | Ex Ciumento | Criatura | 4 | 3/5. Se for invocado do descarte, destrua a criatura inimiga com menos vida. |
 | Ex de Outra Cidade | Criatura | 2 | 2/2. Ao entrar: coloque no seu descarte duas criaturas aleatórias que tenham "Se for invocado do descarte". |
@@ -133,7 +140,7 @@ K não citou Amor à Primeira Mordida e Casamento Relâmpago, que ficaram como e
 | Detetive Particular | Criatura | 3 | 2/4. No início do seu turno, a carta do topo do baralho do inimigo vai para o descarte dele. Se for uma criatura, recebe +1/+1. |
 | Dossiê Completo | Magia | 3 | Cause a um inimigo 1 de dano para cada 2 cartas no descarte do inimigo, até 6. |
 | Apedrejamento | Campo | 3 | Por 3 turnos: no fim do turno do inimigo, ele descarta 1 carta aleatória. Se não tiver, sofre 2 de dano. |
-| Agora é Meu! | Magia | 4 | Invoque do seu lado uma criatura de custo 4 ou menos do descarte do inimigo. |
+| Agora é Meu! | Magia | 4 | Invoque do seu lado uma criatura de custo 4 ou menos do descarte do inimigo, entre 3 sorteadas. |
 
 K não citou Print Vazado e Dossiê Completo, que ficaram como estavam. **Leitura nossa, a confirmar:** na Fofoqueira, você escolhe a carta.
 
@@ -158,7 +165,7 @@ K não citou Print Vazado e Dossiê Completo, que ficaram como estavam. **Leitur
 | Mais uma Vez! | Magia | 3 | Escolha 2 cartas do seu descarte. Gere uma cópia de uma na sua mão e uma cópia da outra no descarte. |
 | Rainha do Drama | Criatura | 4 | 3/5. Uma vez por turno, um Ao descartar seu ativa duas vezes. |
 | Sumi da Sua Vida | Magia | 4 | Ao jogar ou ao ser removida do descarte: destrua uma criatura inimiga aleatória. |
-| Noiva Carniçal | Criatura | 5 | 4/4. Ao entrar: invoque do seu descarte duas criaturas de custo 3 ou menos. |
+| Noiva Carniçal | Criatura | 5 | 4/4. Ao entrar: invoque do seu descarte duas criaturas de custo 3 ou menos, entre 3 sorteadas. |
 | Cerberuszinho | Criatura | 5 | 5/5. Investida. Ao ser removido do descarte: é invocado e causa 3 de dano a um inimigo aleatório, duas vezes. Ao morrer: coloque uma cópia dele no seu descarte. A cópia não deixa outra. |
 | Baile dos Mortos | Magia | 6 | Encha a sua mesa com criaturas aleatórias do seu descarte. |
 

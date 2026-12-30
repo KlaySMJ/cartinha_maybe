@@ -306,7 +306,7 @@
         if (c && g2.def(c).type === "criatura") g2.buff(g2.self, 1, 1);
       } }),
       crush_zumbi: criatura("Crush Zumbi", "🧟", 3, 3, 3, { text: "Se for invocado do descarte, recebe +1/+2.", onRevive: (g2) => g2.buff(g2.self, 1, 2) }),
-      saudade: magia("Saudade", "💌", 3, "Invoque do seu descarte uma criatura de custo 5 ou menos.", { needsSpace: true, needsPile: { criatura: true, max: 5 }, play: (g2) => g2.callBack({ max: 5 }) }),
+      saudade: magia("Saudade", "💌", 3, "Invoque do seu descarte uma criatura de custo 5 ou menos, entre 3 sorteadas.", { needsSpace: true, needsPile: { criatura: true, max: 5 }, play: (g2) => g2.callBack({ max: 5 }) }),
       ex_academia: criatura("Ex da Academia", "🏋️", 5, 5, 6, { kw: ["Atropelar"], text: "Se for invocado do descarte, tem Investida.", onRevive: (g2) => g2.temp(g2.self, 0, "Investida") }),
       ex_toxico: criatura("Ex Tóxico", "☣️", 5, 5, 5, { text: "Se for invocado do descarte, cause 2 de dano a todas as criaturas inimigas.", onRevive: (g2) => g2.damageMany(inimigas(g2), 2) })
     }),
@@ -353,7 +353,7 @@
         if (c && g2.discardCard(c.uid)) g2.buff(g2.self, 1, 1);
       } }),
       dar_um_tempo: magia("Dar um Tempo", "⏳", 3, "Uma criatura sua em campo vai para o descarte e é invocada de lá na hora, com a vida cheia.", { target: ["aliada"], play: (g2) => g2.refresh(g2.targets[0]) }),
-      liga_ex: magia("Liga dos Ex", "🤝", 3, "Invoque do seu descarte duas criaturas de custo 2 ou menos.", { needsSpace: true, needsPile: { criatura: true, max: 2 }, play: (g2) => g2.callBack({ n: 2, max: 2 }) }),
+      liga_ex: magia("Liga dos Ex", "🤝", 3, "Invoque do seu descarte duas criaturas de custo 2 ou menos, entre 3 sorteadas.", { needsSpace: true, needsPile: { criatura: true, max: 2 }, play: (g2) => g2.callBack({ n: 2, max: 2 }) }),
       ex_musico: criatura("Ex Músico", "🎸", 4, 4, 4, { text: "Se for invocado do descarte, compre 1 carta.", onRevive: (g2) => g2.draw(1) }),
       ex_ciumento: criatura("Ex Ciumento", "😠", 4, 3, 5, { text: "Se for invocado do descarte, destrua a criatura inimiga com menos vida.", onRevive: (g2) => {
         const c = g2.theirs().filter((x) => x.hp > 0).sort((x, y) => x.hp - y.hp)[0];
@@ -415,7 +415,7 @@
       apedrejamento: campo("Apedrejamento", "🪨", 3, "Por 3 turnos: no fim do turno do inimigo, ele descarta 1 carta aleatória. Se não tiver, sofre 2 de dano.", { turns: 3, onFoeEnd: (g2) => {
         if (!g2.foeDiscard(1).length) g2.damage(g2.foeHero, 2);
       } }),
-      agora_meu: magia("Agora é Meu!", "🫳", 4, "Invoque do seu lado uma criatura de custo 4 ou menos do descarte do inimigo.", { needsSpace: true, needsPile: { criatura: true, max: 4, dele: true }, play: (g2) => g2.callBack({ max: 4, dele: true }) })
+      agora_meu: magia("Agora é Meu!", "🫳", 4, "Invoque do seu lado uma criatura de custo 4 ou menos do descarte do inimigo, entre 3 sorteadas.", { needsSpace: true, needsPile: { criatura: true, max: 4, dele: true }, play: (g2) => g2.callBack({ max: 4, dele: true }) })
     }),
     // ---------- Especiais ----------
     ...marca({ special: "eghoul" }, {
@@ -431,7 +431,7 @@
       mais_uma_vez: magia("Mais uma Vez!", "🎤", 3, "Escolha 2 cartas do seu descarte. Gere uma cópia de uma na sua mão e uma cópia da outra no descarte.", { needsPile: { n: 2 }, play: (g2) => g2.copyPile(["mao", "descarte"]) }),
       rainha_drama: criatura("Rainha do Drama", "👑", 4, 3, 5, { dobraDescarte: true, text: "Uma vez por turno, um Ao descartar seu ativa duas vezes." }),
       sumi_vida: magia("Sumi da Sua Vida", "💨", 4, "Ao jogar ou ao ser removida do descarte: destrua uma criatura inimiga aleatória.", { terceiro: true, needsFoeCreature: true, play: (g2) => g2.destroy(g2.randomFoeCreature()), onRemoved: (g2) => g2.destroy(g2.randomFoeCreature()) }),
-      noiva_carnical: criatura("Noiva Carniçal", "👰", 5, 4, 4, { text: "Ao entrar: invoque do seu descarte duas criaturas de custo 3 ou menos.", onEnter: (g2) => g2.callBack({ n: 2, max: 3 }) }),
+      noiva_carnical: criatura("Noiva Carniçal", "👰", 5, 4, 4, { text: "Ao entrar: invoque do seu descarte duas criaturas de custo 3 ou menos, entre 3 sorteadas.", onEnter: (g2) => g2.callBack({ n: 2, max: 3 }) }),
       cerberuszinho: criatura("Cerberuszinho", "🐕‍🦺", 5, 5, 5, { terceiro: true, kw: ["Investida"], text: "Ao ser removido do descarte: é invocado e causa 3 de dano a um inimigo aleatório, duas vezes. Ao morrer: coloque uma cópia dele no seu descarte. A cópia não deixa outra.", onRemoved: (g2) => {
         g2.riseRemoved();
         for (let i = 0; i < 2; i++) g2.damage(g2.randomFoe(), 3);
@@ -1434,7 +1434,7 @@
       ex_nerd: ["Nerdy Ex", "If summoned from the discard pile, add a random E-Ghoul spell to your hand."],
       amiga_falsa: ["Frenemy", "On play: discard 1 card. If it is a creature, gains +1/+1."],
       crush_zumbi: ["Zombie Crush", "If summoned from the discard pile, gains +1/+2."],
-      saudade: ["Miss You", "Summon a creature that costs 5 or less from your discard pile."],
+      saudade: ["Miss You", "Summon a creature that costs 5 or less from your discard pile, out of 3 random ones."],
       ex_academia: ["Gym Bro Ex", "If summoned from the discard pile, has Charge."],
       ex_toxico: ["Toxic Ex", "If summoned from the discard pile, deal 2 damage to all enemy creatures."],
       pega: ["Fetch!", "Discard up to 2 cards. Draw the same number."],
@@ -1453,7 +1453,7 @@
       amiga_gotica: ["Goth Friend", "On play: discard 1 card. Summon a 2/2 Apparition."],
       cupido_demitido: ["Fired Cupid", "On play: discard your highest-cost card. Gains +1/+1."],
       dar_um_tempo: ["Taking a Break", "A creature of yours in play goes to the discard pile and is summoned from there right away, at full health."],
-      liga_ex: ["League of Exes", "Summon two creatures that cost 2 or less from your discard pile."],
+      liga_ex: ["League of Exes", "Summon two creatures that cost 2 or less from your discard pile, out of 3 random ones."],
       ex_musico: ["Musician Ex", "If summoned from the discard pile, draw 1 card."],
       ex_ciumento: ["Jealous Ex", "If summoned from the discard pile, destroy the enemy creature with the least health."],
       ex_cidade: ["Long-Distance Ex", 'On play: put two random creatures with "If summoned from the discard pile" into your discard pile.'],
@@ -1474,13 +1474,13 @@
       detetive: ["Private Detective", "At the start of your turn, the top card of the enemy's deck goes to their discard pile. If it is a creature, gains +1/+1."],
       dossie: ["Full Dossier", "Deal to an enemy 1 damage for every 2 cards in the enemy's discard pile, up to 6."],
       apedrejamento: ["Public Stoning", "For 3 turns: at the end of the enemy's turn, they discard 1 random card. If they have none, they take 2 damage."],
-      agora_meu: ["Mine Now!", "Summon on your side a creature that costs 4 or less from the enemy's discard pile."],
+      agora_meu: ["Mine Now!", "Summon on your side a creature that costs 4 or less from the enemy's discard pile, out of 3 random ones."],
       casa_assombrada: ["Haunted House", "For 3 turns: the cards you Rummage cost 2 less, and Rummage shows 1 fewer option."],
       ex_vampiro: ["Vampire Ex", "Once per battle, on dying, discard 1 card to summon it again."],
       mais_uma_vez: ["One More Time!", "Choose 2 cards from your discard pile. Add a copy of one to your hand and a copy of the other to the discard pile."],
       rainha_drama: ["Drama Queen", "Once per turn, an On discard of yours activates twice."],
       sumi_vida: ["Out of Your Life", "When played or removed from the discard pile: destroy a random enemy creature."],
-      noiva_carnical: ["Ghoul Bride", "On play: summon two creatures that cost 3 or less from your discard pile."],
+      noiva_carnical: ["Ghoul Bride", "On play: summon two creatures that cost 3 or less from your discard pile, out of 3 random ones."],
       cerberuszinho: ["Lil' Cerberus", "When removed from the discard pile: it is summoned and deals 3 damage to a random enemy, twice. On death: put a copy of it into your discard pile. The copy leaves no other."],
       baile_mortos: ["Dead Man's Ball", "Fill your board with random creatures from your discard pile."],
       fantasminha: ["Lil' Ghost"],
@@ -2051,7 +2051,7 @@
       dessa_vez: ["This Time It's Different", "In each battle, the first creature summoned from your discard pile gains +2/+2."],
       osso_enterrado: ["Buried Bone", "Start each battle with a Puppy in the discard pile."],
       barriga_cheia: ["Full Belly", "Every 2 turns, on removing a card from your discard pile, restore 2 health."],
-      contatos_antigos: ["Old Contacts", "The first time you discard a card each turn, Rummage."],
+      contatos_antigos: ["Old Contacts", "Every 2 turns of yours, at the start of the turn, a random card from your discard pile returns to your hand."],
       reposicao: ["Replacement Hire", "The first time each turn one of your creatures dies, your next creature costs 1 less. Only applies to one creature per turn."],
       equipe: ["Full Team", "Start each battle with a 1/1 Substitute in play."],
       taxa: ["Severance Fee", "The first time each turn one of your creatures dies, deal 1 damage to the enemy hero."],
@@ -2140,7 +2140,7 @@
     },
     // forma: como a palavra aparece nos textos, quando não é só o próprio nome
     palavras: {
-      "Descartar": { nome: "Discard", forma: "[Dd]iscard(?:ed|ing|s)?(?! pile)", texto: "A card from your hand goes to the discard pile because of another card. You choose which. Using a spell or losing a creature does not count." },
+      "Descartar": { nome: "Discard", forma: "[Dd]iscard(?:ed|ing|s)?(?! pile)", texto: "A card from your hand goes to the discard pile because of another card. 3 random cards from your hand appear, and you choose. Using a spell or losing a creature does not count." },
       "Revirar": { nome: "Rummage", texto: "3 random cards from your discard pile appear. Choose one: it goes to your hand." },
       "Ao descartar": { nome: "On discard", texto: "Activates when the card is discarded from your hand by an effect." },
       "Investida": { nome: "Charge", texto: "Can attack on the turn it enters." },
@@ -2216,7 +2216,7 @@
       "Visualizou e Sumiu": "Left on Read",
       "Ghosting": "Ghosting",
       "Oi, Sumido": "Hey, Stranger",
-      "Escolha uma criatura de custo 3 ou menos no seu descarte e invoque-a.": "Choose a creature that costs 3 or less in your discard pile and summon it.",
+      "Invoque do seu descarte uma criatura de custo 3 ou menos, entre 3 sorteadas.": "Summon a creature that costs 3 or less from your discard pile, out of 3 random ones.",
       "cartas descartadas": "cards discarded",
       "{0}: descartou {1}.": "{0}: discarded {1}.",
       "descartada": "discarded",
@@ -3526,7 +3526,7 @@
       ex_nerd: ["Ex Nerd", "Si es invocado del descarte, genera en tu mano un hechizo aleatorio de la E-Ghoul."],
       amiga_falsa: ["Amiga Falsa", "Al entrar: descarta 1 carta. Si es una criatura, recibe +1/+1."],
       crush_zumbi: ["Crush Zombi", "Si es invocado del descarte, recibe +1/+2."],
-      saudade: ["Te Extraño", "Invoca de tu descarte una criatura de costo 5 o menos."],
+      saudade: ["Te Extraño", "Invoca de tu descarte una criatura de costo 5 o menos, entre 3 al azar."],
       ex_academia: ["Ex del Gimnasio", "Si es invocado del descarte, tiene Embestida."],
       ex_toxico: ["Ex Tóxico", "Si es invocado del descarte, inflige 2 de daño a todas las criaturas enemigas."],
       pega: ["¡Ve por Ella!", "Descarta hasta 2 cartas. Roba la misma cantidad."],
@@ -3545,7 +3545,7 @@
       amiga_gotica: ["Amiga Gótica", "Al entrar: descarta 1 carta. Invoca una Aparición 2/2."],
       cupido_demitido: ["Cupido Despedido", "Al entrar: descarta tu carta de mayor costo. Recibe +1/+1."],
       dar_um_tempo: ["Darnos un Tiempo", "Una criatura tuya en juego va al descarte y es invocada de ahí en el acto, con la vida completa."],
-      liga_ex: ["Liga de los Ex", "Invoca de tu descarte dos criaturas de costo 2 o menos."],
+      liga_ex: ["Liga de los Ex", "Invoca de tu descarte dos criaturas de costo 2 o menos, entre 3 al azar."],
       ex_musico: ["Ex Músico", "Si es invocado del descarte, roba 1 carta."],
       ex_ciumento: ["Ex Celoso", "Si es invocado del descarte, destruye la criatura enemiga con menos vida."],
       ex_cidade: ["Ex a Distancia", 'Al entrar: pon en tu descarte dos criaturas aleatorias que tengan "Si es invocado del descarte".'],
@@ -3566,13 +3566,13 @@
       detetive: ["Detective Privado", "Al inicio de tu turno, la carta de arriba del mazo del enemigo va a su descarte. Si es una criatura, recibe +1/+1."],
       dossie: ["Expediente Completo", "Inflige a un enemigo 1 de daño por cada 2 cartas en el descarte del enemigo, hasta 6."],
       apedrejamento: ["Apedreo", "Por 3 turnos: al final del turno del enemigo, este descarta 1 carta aleatoria. Si no tiene, sufre 2 de daño."],
-      agora_meu: ["¡Ahora es Mío!", "Invoca de tu lado una criatura de costo 4 o menos del descarte del enemigo."],
+      agora_meu: ["¡Ahora es Mío!", "Invoca de tu lado una criatura de costo 4 o menos del descarte del enemigo, entre 3 al azar."],
       casa_assombrada: ["Casa Embrujada", "Por 3 turnos: las cartas que elijas al Rebuscar cuestan 2 menos, y Rebuscar muestra 1 opción menos."],
       ex_vampiro: ["Ex Vampiro", "Una vez por combate, cuando muere, descarta 1 carta para invocarlo de nuevo."],
       mais_uma_vez: ["¡Una Vez Más!", "Elige 2 cartas de tu descarte. Genera una copia de una en tu mano y una copia de la otra en el descarte."],
       rainha_drama: ["Reina del Drama", "Una vez por turno, un Al descartar tuyo se activa dos veces."],
       sumi_vida: ["Fuera de tu Vida", "Al jugarla o al ser removida del descarte: destruye una criatura enemiga aleatoria."],
-      noiva_carnical: ["Novia Necrófaga", "Al entrar: invoca de tu descarte dos criaturas de costo 3 o menos."],
+      noiva_carnical: ["Novia Necrófaga", "Al entrar: invoca de tu descarte dos criaturas de costo 3 o menos, entre 3 al azar."],
       cerberuszinho: ["Cerberito", "Al ser removido del descarte: es invocado e inflige 3 de daño a un enemigo aleatorio, dos veces. Al morir: pon una copia de él en tu descarte. La copia no deja otra."],
       baile_mortos: ["Baile de los Muertos", "Llena tu mesa con criaturas aleatorias de tu descarte."],
       fantasminha: ["Fantasmita"],
@@ -4143,7 +4143,7 @@
       dessa_vez: ["Esta Vez es Diferente", "En cada combate, la primera criatura invocada de tu descarte recibe +2/+2."],
       osso_enterrado: ["Hueso Enterrado", "Empieza cada combate con un Cachorrito en el descarte."],
       barriga_cheia: ["Barriga Llena", "Cada 2 turnos, al remover una carta de tu descarte, restaura 2 de vida."],
-      contatos_antigos: ["Contactos Antiguos", "La primera vez que descartes una carta en cada turno, Rebuscar."],
+      contatos_antigos: ["Contactos Antiguos", "Cada 2 turnos tuyos, al inicio del turno, una carta aleatoria de tu descarte vuelve a tu mano."],
       reposicao: ["Reemplazo", "La primera vez en cada turno que una criatura tuya muere, tu próxima criatura cuesta 1 menos. Solo vale para una criatura por turno."],
       equipe: ["Equipo Completo", "Empieza cada combate con un Suplente 1/1 en juego."],
       taxa: ["Cargo por Rescisión", "La primera vez en cada turno que una criatura tuya muere, inflige 1 de daño al héroe enemigo."],
@@ -4232,7 +4232,7 @@
     },
     // forma: como a palavra aparece nos textos, quando não é só o próprio nome
     palavras: {
-      "Descartar": { nome: "Descartar", forma: "[Dd]escart(?:ar|arla|as?|an|es|aste|adas?)", texto: "Una carta de tu mano va al descarte por efecto de otra. Tú eliges cuál. Usar un hechizo o perder una criatura no cuenta." },
+      "Descartar": { nome: "Descartar", forma: "[Dd]escart(?:ar|arla|as?|an|es|aste|adas?)", texto: "Una carta de tu mano va al descarte por efecto de otra. Aparecen 3 cartas aleatorias de tu mano, y tú eliges. Usar un hechizo o perder una criatura no cuenta." },
       "Revirar": { nome: "Rebuscar", texto: "Aparecen 3 cartas aleatorias de tu descarte. Elige una: va a tu mano." },
       "Ao descartar": { nome: "Al descartar", texto: "Se activa cuando la carta es descartada de tu mano por un efecto." },
       "Investida": { nome: "Embestida", texto: "Puede atacar en el turno en que entra." },
@@ -4308,7 +4308,7 @@
       "Visualizou e Sumiu": "Me Dejó en Visto",
       "Ghosting": "Ghosting",
       "Oi, Sumido": "Hola, Perdido",
-      "Escolha uma criatura de custo 3 ou menos no seu descarte e invoque-a.": "Elige una criatura de coste 3 o menos de tu descarte e invócala.",
+      "Invoque do seu descarte uma criatura de custo 3 ou menos, entre 3 sorteadas.": "Invoca de tu descarte una criatura de costo 3 o menos, entre 3 al azar.",
       "cartas descartadas": "cartas descartadas",
       "{0}: descartou {1}.": "{0}: descartó {1}.",
       "descartada": "descartada",
@@ -5996,7 +5996,7 @@
     power: {
       name: "Oi, Sumido",
       icon: "📱",
-      text: "Escolha uma criatura de custo 3 ou menos no seu descarte e invoque-a.",
+      text: "Invoque do seu descarte uma criatura de custo 3 ou menos, entre 3 sorteadas.",
       req: 3,
       reqEvent: "descarte",
       reqText: "cartas descartadas",
@@ -6593,7 +6593,7 @@
     Calar: { forma: "Calar|Cale|calada", texto: "A criatura perde os efeitos escritos na carta até sair de campo. Ficam só o ataque e a vida." },
     Inverter: { forma: "Inverter|[Ii]nvert[ae]", texto: "Troca o ataque pela vida. A vida nunca fica abaixo de 1. Bônus de equipamento e de campo ficam por cima." },
     Maldição: { forma: "Maldição(?=:)", texto: "Equipamento que você prende a uma criatura inimiga. A mesma maldição não acumula: a nova toma o lugar da igual. Maldições diferentes somam." },
-    Descartar: { forma: "[Dd]escart(?:a[rm]?|ou|adas?|e(?= (?:até )?\\d| (?:a )?sua ))", texto: "Uma carta da sua mão vai para o descarte por efeito de outra. Você escolhe qual. Usar uma magia ou perder uma criatura não conta." },
+    Descartar: { forma: "[Dd]escart(?:a[rm]?|ou|adas?|e(?= (?:até )?\\d| (?:a )?sua ))", texto: "Uma carta da sua mão vai para o descarte por efeito de outra. Aparecem 3 cartas sorteadas da sua mão, e você escolhe. Usar uma magia ou perder uma criatura não conta." },
     Revirar: { texto: "Aparecem 3 cartas sorteadas do seu descarte. Escolha uma: ela vai para a sua mão." },
     "Ao entrar": { cond: true, texto: "Ativa quando a criatura é jogada da mão. Não ativa se outra carta a invocar." },
     "Ao morrer": { cond: true, texto: "Ativa quando a criatura morre, inclusive por tributo." },
@@ -6927,11 +6927,9 @@
       name: "Contatos Antigos",
       icon: "📇",
       innate: true,
-      text: "Na primeira vez em cada turno que você descartar uma carta, Revirar.",
-      onDiscard: (g2, card) => {
-        if (g2.side.turn.contatos) return;
-        g2.side.turn.contatos = true;
-        if (g2.rummage({ fora: card.uid })) g2.ativa("contatos_antigos");
+      text: "A cada 2 turnos seus, no início do turno, uma carta aleatória do seu descarte volta para a mão.",
+      onTurnStart: (g2) => {
+        if (g2.side.turns % 2 === 0 && g2.pileToHand()) g2.ativa("contatos_antigos");
       }
     },
     lista_contatos: { name: "Lista de Contatos", icon: "📒", cls: "eghoul", text: "Revirar mostra 4 cartas em vez de 3.", rummageMore: 1 },
@@ -8857,17 +8855,23 @@
   }
   var quantas = (b2, s, e2, l2) => Math.min(e2.n, l2.length, e2.tipo === "invocar" ? openSlots(b2, s).length : 99);
   var REVIRA = 3;
+  var sorteadas = (b2, l2) => {
+    if (l2.length <= REVIRA) return l2;
+    const tres = shuffle(b2, l2).slice(0, REVIRA);
+    return l2.filter((c) => tres.includes(c));
+  };
   var descontoRevirar = (b2, s) => {
     const side = b2.sides[s];
     return side.fields.reduce((n, f) => n + (def(f).rummageSaving || 0), 0) + side.passives.reduce((n, id) => n + (side.once[id] ? 0 : PASSIVES[id].rummageCoupon || 0), 0);
   };
   function opcoes(b2, s, e2) {
     const side = b2.sides[s], foe = b2.sides[other(s)];
-    if (e2.tipo === "descartar" || e2.tipo === "embaralhar") return side.hand;
+    if (e2.tipo === "descartar") return sorteadas(b2, side.hand);
+    if (e2.tipo === "embaralhar") return side.hand;
     if (e2.tipo === "remover" || e2.tipo === "copiar") return side.discard.filter((c) => c.uid !== e2.fora);
     if (e2.tipo === "fofoca") return foe.discard;
     if (e2.tipo === "revirar") return side.hand.length >= HAND_LIMIT ? [] : shuffle(b2, side.discard.filter((c) => c.uid !== e2.fora)).slice(0, Math.max(1, REVIRA + side.passives.reduce((n, id) => n + (PASSIVES[id].rummageMore || 0), 0) - side.fields.reduce((n, f) => n + (def(f).rummageLess || 0), 0)));
-    if (e2.tipo === "invocar") return openSlots(b2, s).length ? (e2.dele ? foe : side).discard.filter((c) => voltavel(c, e2.max)) : [];
+    if (e2.tipo === "invocar") return openSlots(b2, s).length ? sorteadas(b2, (e2.dele ? foe : side).discard.filter((c) => voltavel(c, e2.max))) : [];
     return foe.board.filter((c) => c.hp > 0).map((c) => ({ uid: c.uid, id: c.id }));
   }
   function fimDe(b2, s, e2, cartas) {
@@ -9324,6 +9328,15 @@
       gossip: () => pede(b2, s, { tipo: "fofoca" }),
       copyPile: (para) => pede(b2, s, { tipo: "copiar", para, n: para.length }),
       fromPile: (uid) => fromPile(b2, s, uid),
+      // uma carta aleatória do descarte volta para a mão. Não é Revirar. Devolve false com a mão cheia ou o descarte vazio.
+      pileToHand: () => {
+        const side = b2.sides[s], c = side.hand.length < HAND_LIMIT && pick(b2, side.discard);
+        if (!c) return false;
+        side.discard = side.discard.filter((x) => x !== c);
+        side.hand.push(c);
+        emit(b2, "draw", { side: s, uid: c.uid, de: "descarte" }, t("{0} voltou para a mão.", def(c).name));
+        return true;
+      },
       // a carta que acabou de ser removida do descarte é invocada. Some ao morrer: ela já saiu da luta.
       riseRemoved: () => summon(b2, s, g2.carta.id, g2.carta.copia ? { card: { uid: b2.nextUid++, id: g2.carta.id, copia: true } } : {}),
       // todos os inimigos: as criaturas e o herói

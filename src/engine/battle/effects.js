@@ -469,8 +469,8 @@ export function refresh(b, uid) {
   if (fromPile(b, s, uid, { near }) && ficha && find(b, uid)) find(b, uid).token = true;
 }
 // Pedido de escolha do jogador. O inimigo resolve na hora, ao acaso; no alvo, prefere quem morre com o dano.
-//   descartar: cartas da mão. remover: cartas do descarte. embaralhar: carta da mão para o baralho. revirar: 3 cartas do descarte, menos a de uid "fora".
-//   invocar: criaturas do descarte com custo até "max" (dele: do descarte do oponente). fofoca: carta do descarte do oponente para o seu.
+//   descartar: 3 cartas da mão. remover: cartas do descarte. embaralhar: carta da mão para o baralho. revirar: 3 cartas do descarte, menos a de uid "fora".
+//   invocar: 3 criaturas do descarte com custo até "max" (dele: do descarte do oponente). fofoca: carta do descarte do oponente para o seu.
 //   copiar: gera cópias de cartas do descarte (para: lista com 'mao' ou 'descarte', na ordem da escolha). alvo: criatura inimiga (efeito: 'dano', 'destruir' ou 'vacuo').
 // n e min: quantas cartas, no máximo e no mínimo. compra: cartas compradas depois. por: carta que pediu; o "fim" dela recebe as cartas escolhidas, mesmo que nenhuma.
 // As opções só são montadas quando a vez da escolha chega, porque a anterior pode mudar a mão e o descarte.
@@ -484,15 +484,18 @@ function pede(b, s, op) {
 }
 const quantas = (b, s, e, l) => Math.min(e.n, l.length, e.tipo === 'invocar' ? openSlots(b, s).length : 99);
 const REVIRA = 3;
+// Descartar e invocar do descarte mostram só 3 opções sorteadas, na ordem em que estavam (pedido de K, 30/12).
+const sorteadas = (b, l) => { if (l.length <= REVIRA) return l; const tres = shuffle(b, l).slice(0, REVIRA); return l.filter(c => tres.includes(c)); };
 // Desconto que fica na carta Revirada: Casa Assombrada e, na primeira da luta, Contato de Emergência.
 const descontoRevirar = (b, s) => { const side = b.sides[s]; return side.fields.reduce((n, f) => n + (def(f).rummageSaving || 0), 0) + side.passives.reduce((n, id) => n + (side.once[id] ? 0 : PASSIVES[id].rummageCoupon || 0), 0); };
 function opcoes(b, s, e) {
   const side = b.sides[s], foe = b.sides[other(s)];
-  if (e.tipo === 'descartar' || e.tipo === 'embaralhar') return side.hand;
+  if (e.tipo === 'descartar') return sorteadas(b, side.hand);
+  if (e.tipo === 'embaralhar') return side.hand;
   if (e.tipo === 'remover' || e.tipo === 'copiar') return side.discard.filter(c => c.uid !== e.fora);
   if (e.tipo === 'fofoca') return foe.discard;
   if (e.tipo === 'revirar') return side.hand.length >= HAND_LIMIT ? [] : shuffle(b, side.discard.filter(c => c.uid !== e.fora)).slice(0, Math.max(1, REVIRA + side.passives.reduce((n, id) => n + (PASSIVES[id].rummageMore || 0), 0) - side.fields.reduce((n, f) => n + (def(f).rummageLess || 0), 0)));
-  if (e.tipo === 'invocar') return openSlots(b, s).length ? (e.dele ? foe : side).discard.filter(c => voltavel(c, e.max)) : [];
+  if (e.tipo === 'invocar') return openSlots(b, s).length ? sorteadas(b, (e.dele ? foe : side).discard.filter(c => voltavel(c, e.max))) : [];
   return foe.board.filter(c => c.hp > 0).map(c => ({ uid: c.uid, id: c.id }));
 }
 // O fim do efeito da carta que pediu a escolha.
@@ -773,6 +776,8 @@ export function ctx(b, s, extra = {}) {
     gossip: () => pede(b, s, { tipo: 'fofoca' }),
     copyPile: para => pede(b, s, { tipo: 'copiar', para, n: para.length }),
     fromPile: uid => fromPile(b, s, uid),
+    // uma carta aleatória do descarte volta para a mão. Não é Revirar. Devolve false com a mão cheia ou o descarte vazio.
+    pileToHand: () => { const side = b.sides[s], c = side.hand.length < HAND_LIMIT && pick(b, side.discard); if (!c) return false; side.discard = side.discard.filter(x => x !== c); side.hand.push(c); emit(b, 'draw', { side: s, uid: c.uid, de: 'descarte' }, t('{0} voltou para a mão.', def(c).name)); return true; },
     // a carta que acabou de ser removida do descarte é invocada. Some ao morrer: ela já saiu da luta.
     riseRemoved: () => summon(b, s, g.carta.id, g.carta.copia ? { card: { uid: b.nextUid++, id: g.carta.id, copia: true } } : {}),
     // todos os inimigos: as criaturas e o herói

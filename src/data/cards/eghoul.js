@@ -29,7 +29,7 @@ export const eghoul = {
     ex_nerd: criatura('Ex Nerd', '🤓', 1, 1, 2, { text: 'Se for invocado do descarte, gere na sua mão uma magia aleatória da E-Ghoul.', onRevive: g => g.giveSpell(['eghoul']) }),
     amiga_falsa: criatura('Amiga Falsa', '🐍', 2, 2, 3, { text: 'Ao entrar: descarte 1 carta. Se for uma criatura, recebe +1/+1.', onEnter: g => g.discard({ por: 'amiga_falsa' }), fim: (g, [c]) => { if (c && g.def(c).type === 'criatura') g.buff(g.self, 1, 1); } }),
     crush_zumbi: criatura('Crush Zumbi', '🧟', 3, 3, 3, { text: 'Se for invocado do descarte, recebe +1/+2.', onRevive: g => g.buff(g.self, 1, 2) }),
-    saudade: magia('Saudade', '💌', 3, 'Invoque do seu descarte uma criatura de custo 5 ou menos.', { needsSpace: true, needsPile: { criatura: true, max: 5 }, play: g => g.callBack({ max: 5 }) }),
+    saudade: magia('Saudade', '💌', 3, 'Invoque do seu descarte uma criatura de custo 5 ou menos, entre 3 sorteadas.', { needsSpace: true, needsPile: { criatura: true, max: 5 }, play: g => g.callBack({ max: 5 }) }),
     ex_academia: criatura('Ex da Academia', '🏋️', 5, 5, 6, { kw: ['Atropelar'], text: 'Se for invocado do descarte, tem Investida.', onRevive: g => g.temp(g.self, 0, 'Investida') }),
     ex_toxico: criatura('Ex Tóxico', '☣️', 5, 5, 5, { text: 'Se for invocado do descarte, cause 2 de dano a todas as criaturas inimigas.', onRevive: g => g.damageMany(inimigas(g), 2) }),
   }),
@@ -60,7 +60,7 @@ export const eghoul = {
   ...marca({ arch: 'recaida', novo: true }, {
     cupido_demitido: criatura('Cupido Demitido', '💘', 2, 2, 3, { text: 'Ao entrar: descarte sua carta de maior custo. Recebe +1/+1.', onEnter: g => { const c = [...g.side.hand].sort((x, y) => g.def(y).cost - g.def(x).cost)[0]; if (c && g.discardCard(c.uid)) g.buff(g.self, 1, 1); } }),
     dar_um_tempo: magia('Dar um Tempo', '⏳', 3, 'Uma criatura sua em campo vai para o descarte e é invocada de lá na hora, com a vida cheia.', { target: ['aliada'], play: g => g.refresh(g.targets[0]) }),
-    liga_ex: magia('Liga dos Ex', '🤝', 3, 'Invoque do seu descarte duas criaturas de custo 2 ou menos.', { needsSpace: true, needsPile: { criatura: true, max: 2 }, play: g => g.callBack({ n: 2, max: 2 }) }),
+    liga_ex: magia('Liga dos Ex', '🤝', 3, 'Invoque do seu descarte duas criaturas de custo 2 ou menos, entre 3 sorteadas.', { needsSpace: true, needsPile: { criatura: true, max: 2 }, play: g => g.callBack({ n: 2, max: 2 }) }),
     ex_musico: criatura('Ex Músico', '🎸', 4, 4, 4, { text: 'Se for invocado do descarte, compre 1 carta.', onRevive: g => g.draw(1) }),
     ex_ciumento: criatura('Ex Ciumento', '😠', 4, 3, 5, { text: 'Se for invocado do descarte, destrua a criatura inimiga com menos vida.', onRevive: g => { const c = g.theirs().filter(x => x.hp > 0).sort((x, y) => x.hp - y.hp)[0]; if (c) g.destroy(c.uid); } }),
     ex_cidade: criatura('Ex de Outra Cidade', '🧳', 2, 2, 2, { text: 'Ao entrar: coloque no seu descarte duas criaturas aleatórias que tenham "Se for invocado do descarte".', onEnter: g => { const a = g.oneOf(QUE_VOLTAM); g.bury([a, g.oneOf(QUE_VOLTAM.filter(id => id !== a))]); } }),
@@ -93,7 +93,7 @@ export const eghoul = {
     detetive: criatura('Detetive Particular', '🔍', 3, 2, 4, { text: 'No início do seu turno, a carta do topo do baralho do inimigo vai para o descarte dele. Se for uma criatura, recebe +1/+1.', onTurnStart: g => { const c = g.millFoe(); if (c && g.def(c).type === 'criatura') g.buff(g.self, 1, 1); } }),
     dossie: magia('Dossiê Completo', '🗂️', 3, 'Cause a um inimigo 1 de dano para cada 2 cartas no descarte do inimigo, até 6.', { target: ['inimigo'], needsPile: { n: 2, dele: true }, play: g => g.damage(g.targets[0], Math.min(6, Math.floor(g.foePile() / 2))) }),
     apedrejamento: campo('Apedrejamento', '🪨', 3, 'Por 3 turnos: no fim do turno do inimigo, ele descarta 1 carta aleatória. Se não tiver, sofre 2 de dano.', { turns: 3, onFoeEnd: g => { if (!g.foeDiscard(1).length) g.damage(g.foeHero, 2); } }),
-    agora_meu: magia('Agora é Meu!', '🫳', 4, 'Invoque do seu lado uma criatura de custo 4 ou menos do descarte do inimigo.', { needsSpace: true, needsPile: { criatura: true, max: 4, dele: true }, play: g => g.callBack({ max: 4, dele: true }) }),
+    agora_meu: magia('Agora é Meu!', '🫳', 4, 'Invoque do seu lado uma criatura de custo 4 ou menos do descarte do inimigo, entre 3 sorteadas.', { needsSpace: true, needsPile: { criatura: true, max: 4, dele: true }, play: g => g.callBack({ max: 4, dele: true }) }),
   }),
 
   // ---------- Especiais ----------
@@ -103,7 +103,7 @@ export const eghoul = {
     mais_uma_vez: magia('Mais uma Vez!', '🎤', 3, 'Escolha 2 cartas do seu descarte. Gere uma cópia de uma na sua mão e uma cópia da outra no descarte.', { needsPile: { n: 2 }, play: g => g.copyPile(['mao', 'descarte']) }),
     rainha_drama: criatura('Rainha do Drama', '👑', 4, 3, 5, { dobraDescarte: true, text: 'Uma vez por turno, um Ao descartar seu ativa duas vezes.' }),
     sumi_vida: magia('Sumi da Sua Vida', '💨', 4, 'Ao jogar ou ao ser removida do descarte: destrua uma criatura inimiga aleatória.', { terceiro: true, needsFoeCreature: true, play: g => g.destroy(g.randomFoeCreature()), onRemoved: g => g.destroy(g.randomFoeCreature()) }),
-    noiva_carnical: criatura('Noiva Carniçal', '👰', 5, 4, 4, { text: 'Ao entrar: invoque do seu descarte duas criaturas de custo 3 ou menos.', onEnter: g => g.callBack({ n: 2, max: 3 }) }),
+    noiva_carnical: criatura('Noiva Carniçal', '👰', 5, 4, 4, { text: 'Ao entrar: invoque do seu descarte duas criaturas de custo 3 ou menos, entre 3 sorteadas.', onEnter: g => g.callBack({ n: 2, max: 3 }) }),
     cerberuszinho: criatura('Cerberuszinho', '🐕‍🦺', 5, 5, 5, { terceiro: true, kw: ['Investida'], text: 'Ao ser removido do descarte: é invocado e causa 3 de dano a um inimigo aleatório, duas vezes. Ao morrer: coloque uma cópia dele no seu descarte. A cópia não deixa outra.', onRemoved: g => { g.riseRemoved(); for (let i = 0; i < 2; i++) g.damage(g.randomFoe(), 3); }, onDeath: (g, c) => { if (!c.copia) g.bury(['cerberuszinho'], { copia: true }); } }),
     baile_mortos: magia('Baile dos Mortos', '🪩', 6, 'Encha a sua mesa com criaturas aleatórias do seu descarte.', { needsSpace: true, needsPile: { criatura: true }, play: g => g.fillFromPile() }),
   }),

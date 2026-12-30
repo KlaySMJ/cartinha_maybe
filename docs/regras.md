@@ -562,14 +562,14 @@ Monte seus robôs peça por peça.
 
 Quarta classe, completa: três baralhos, cinco tipos de recompensa, 8 cartas especiais, 9 passivas e 3 poderes. O segundo baralho é liberado ao vencer o Silverpawn, e o terceiro, ao vencer a última rodada, como nas outras classes. Decisões de K e leituras nossas em `docs/e-ghoul-decisoes.md`.
 
-- **Descartar:** uma carta da sua mão vai para o descarte por efeito de outra, e você escolhe qual. Magia usada, criatura morta, troca inicial e mão cheia não contam.
+- **Descartar:** uma carta da sua mão vai para o descarte por efeito de outra. Aparecem 3 cartas sorteadas da mão, e você escolhe entre elas (desde 30/12, a pedido de K; antes, a mão toda). Magia usada, criatura morta, troca inicial e mão cheia não contam.
 - **Revirar:** aparecem 3 cartas sorteadas do seu descarte, e uma vai para a sua mão. Com a mão cheia ou o descarte vazio, nada acontece.
 - **Ordem:** o Ao descartar da carta, depois as criaturas que reagem e, por último, a passiva.
 - **Remover do descarte:** a carta sai do descarte até o fim da luta. Não é descartar.
-- **Invocar do descarte:** a criatura entra em campo, não ativa Ao entrar e espera um turno para atacar.
+- **Invocar do descarte:** você escolhe entre 3 criaturas sorteadas das que servem (desde 30/12; antes, todas apareciam). Vale para as cartas e para o poder. A criatura entra em campo, não ativa Ao entrar e espera um turno para atacar.
 - As escolhas são obrigatórias, menos as que dizem "até". Se o turno acabar com uma aberta, ela sai ao acaso. No turno do inimigo, toda escolha é ao acaso. Alvo de carta descartada é escolhido na mesa, com a mira.
-- **Passiva, Contatos Antigos:** na primeira vez em cada turno que você descartar uma carta, Revirar. A carta recém-descartada não aparece.
-- **Poder, Oi, Sumido:** escolha uma criatura de custo 3 ou menos no seu descarte e invoque-a. Requisito: descartar 3 cartas. Recarga: 5. Ela não ativa Ao entrar e espera um turno. Criatura com Tributo não aparece.
+- **Passiva, Contatos Antigos:** a cada 2 turnos seus, no início do turno, uma carta aleatória do seu descarte volta para a mão. Não é Revirar e não depende de descartar. Com a mão cheia ou o descarte vazio, nada acontece. (Até 30/12: na primeira vez em cada turno que você descartasse, Revirar.)
+- **Poder, Oi, Sumido:** invoque do seu descarte uma criatura de custo 3 ou menos, entre 3 sorteadas. Requisito: descartar 3 cartas. Recarga: 5. Ela não ativa Ao entrar e espera um turno. Criatura com Tributo não aparece.
 
 ### Visualizou e Sumiu (Ghosting)
 
@@ -593,7 +593,7 @@ O Namorado Vampiro não pode ser rastreado, e o inimigo o trata como alvo prefer
 | 2 | Ex Nerd | Criatura | 1 | 1/2. Se for invocado do descarte, gere na sua mão uma magia aleatória da E-Ghoul. |
 | 2 | Amiga Falsa | Criatura | 2 | 2/3. Ao entrar: descarte 1 carta. Se for uma criatura, recebe +1/+1. |
 | 1 | Crush Zumbi | Criatura | 3 | 3/3. Se for invocado do descarte, recebe +1/+2. |
-| 2 | Saudade | Magia | 3 | Invoque do seu descarte uma criatura de custo 5 ou menos. |
+| 2 | Saudade | Magia | 3 | Invoque do seu descarte uma criatura de custo 5 ou menos, entre 3 sorteadas. |
 | 1 | Ex da Academia | Criatura | 5 | 5/6. Atropelar. Se for invocado do descarte, tem Investida. |
 | 1 | Ex Tóxico | Criatura | 5 | 5/5. Se for invocado do descarte, cause 2 de dano a todas as criaturas inimigas. |
 
@@ -632,7 +632,7 @@ O Namorado Vampiro não pode ser rastreado, e o inimigo o trata como alvo prefer
 | Detetive Particular | Criatura | 3 | 2/4. No início do seu turno, a carta do topo do baralho do inimigo vai para o descarte dele. Se for uma criatura, recebe +1/+1. |
 | Dossiê Completo | Magia | 3 | Cause a um inimigo 1 de dano para cada 2 cartas no descarte do inimigo, até 6. |
 | Apedrejamento | Magia de campo | 3 | Por 3 turnos: no fim do turno do inimigo, ele descarta 1 carta aleatória. Se não tiver, sofre 2 de dano. |
-| Agora é Meu! | Magia | 4 | Invoque do seu lado uma criatura de custo 4 ou menos do descarte do inimigo. |
+| Agora é Meu! | Magia | 4 | Invoque do seu lado uma criatura de custo 4 ou menos do descarte do inimigo, entre 3 sorteadas. |
 
 **Red Flag**
 
@@ -651,7 +651,7 @@ O Namorado Vampiro não pode ser rastreado, e o inimigo o trata como alvo prefer
 |---|---|---|---|
 | Cupido Demitido | Criatura | 2 | 2/3. Ao entrar: descarte sua carta de maior custo. Recebe +1/+1. |
 | Dar um Tempo | Magia | 3 | Uma criatura sua em campo vai para o descarte e é invocada de lá na hora, com a vida cheia. |
-| Liga dos Ex | Magia | 3 | Invoque do seu descarte duas criaturas de custo 2 ou menos. |
+| Liga dos Ex | Magia | 3 | Invoque do seu descarte duas criaturas de custo 2 ou menos, entre 3 sorteadas. |
 | Ex Músico | Criatura | 4 | 4/4. Se for invocado do descarte, compre 1 carta. |
 | Ex Ciumento | Criatura | 4 | 3/5. Se for invocado do descarte, destrua a criatura inimiga com menos vida. |
 | Ex de Outra Cidade | Criatura | 2 | 2/2. Ao entrar: coloque no seu descarte duas criaturas aleatórias que tenham "Se for invocado do descarte". |
@@ -676,7 +676,7 @@ O Namorado Vampiro não pode ser rastreado, e o inimigo o trata como alvo prefer
 | Mais uma Vez! ★ | Magia | 3 | Escolha 2 cartas do seu descarte. Gere uma cópia de uma na sua mão e uma cópia da outra no descarte. |
 | Rainha do Drama ★ | Criatura | 4 | 3/5. Uma vez por turno, um Ao descartar seu ativa duas vezes. |
 | Sumi da Sua Vida ★ | Magia | 4 | Ao jogar ou ao ser removida do descarte: destrua uma criatura inimiga aleatória. |
-| Noiva Carniçal ★ | Criatura | 5 | 4/4. Ao entrar: invoque do seu descarte duas criaturas de custo 3 ou menos. |
+| Noiva Carniçal ★ | Criatura | 5 | 4/4. Ao entrar: invoque do seu descarte duas criaturas de custo 3 ou menos, entre 3 sorteadas. |
 | Cerberuszinho ★ | Criatura | 5 | 5/5. Investida. Ao ser removido do descarte: é invocado e causa 3 de dano a um inimigo aleatório, duas vezes. Ao morrer: coloque uma cópia dele no seu descarte. A cópia não deixa outra. |
 | Baile dos Mortos ★ | Magia | 6 | Encha a sua mesa com criaturas aleatórias do seu descarte. |
 
