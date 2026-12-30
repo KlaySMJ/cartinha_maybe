@@ -9,7 +9,7 @@ Complementa `docs/fase-7-proposta.md`, do branch `prd-fases-0-1`, e vale no luga
 | Passivas liberáveis dos baralhos 2 e 3 | Aprovadas por K |
 | 4. Recompensas de cada tipo | Ghosting, Recaída e Pets revistos por K. Complementares escolhidos por K: Exposed e Red Flag. os dois revistos. Recompensas completas |
 | 5. Outras passivas da classe | Revistas por K |
-| 6. Cartas especiais | Propostas, falta K revisar |
+| 6. Cartas especiais | Revistas por K |
 
 A passiva da classe, Contatos Antigos, vale para os três baralhos.
 
@@ -133,15 +133,26 @@ K não citou Print Vazado e Dossiê Completo, que ficaram como estavam. **Leitur
 
 **Leituras nossas, a confirmar:** na Figurinha, personagem aliado é o herói ou uma criatura, e o sorteio é só entre os feridos. K não citou as outras quatro, que ficaram como estavam.
 
-## Cartas especiais (proposta, falta K revisar)
+## Cartas especiais (revistas por K)
 
 | Carta | Tipo | Custo | Texto |
 |---|---|---|---|
-| Celular Amaldiçoado | Campo | 3 | Por 3 turnos: no início do seu turno, Revirar. A carta custa 1 a menos. |
+| Casa Assombrada | Campo | 3 | Por 3 turnos: as cartas que você Revirar custam 2 a menos, e Revirar mostra 1 opção a menos. |
+| Ex Vampiro | Criatura | 3 | 4/2. Investida. Uma vez por luta, ao morrer, descarte 1 carta para invocá-lo de novo. |
+| Mais uma Vez! | Magia | 3 | Escolha 2 cartas do seu descarte. Gere uma cópia de uma na sua mão e uma cópia da outra no descarte. |
 | Rainha do Drama | Criatura | 4 | 3/5. Uma vez por turno, um Ao descartar seu ativa duas vezes. |
-| Sumi da Sua Vida | Magia | 4 | Destrua uma criatura inimiga. Ao descartar: cause 3 de dano a um inimigo aleatório. |
-| Noiva em Fuga | Criatura | 5 | 4/4. Ao entrar: invoque do seu descarte duas criaturas de custo 3 ou menos. |
-| Cão Infernal do Vizinho | Criatura | 5 | 5/5. Investida. Ao ser removido do descarte: é invocado e destrói uma criatura inimiga aleatória. Uma vez por luta. |
-| Cancelamento Geral | Magia | 5 | Você e o inimigo descartam a mão. Cause 1 de dano a todos os inimigos para cada carta descartada, até 5. |
-| Ex Imortal | Criatura | 6 | 6/6. Uma vez por luta, ao morrer, descarte 1 carta para invocá-lo de novo. |
-| Baile dos Mortos | Magia | 7 | Encha a sua mesa com criaturas aleatórias do seu descarte. |
+| Sumi da Sua Vida | Magia | 4 | Ao jogar ou descartar: destrua uma criatura inimiga aleatória. |
+| Noiva Carniçal | Criatura | 5 | 4/4. Ao entrar: invoque do seu descarte duas criaturas de custo 3 ou menos. |
+| Cerberuszinho | Criatura | 5 | 5/5. Investida. Ao ser removido do descarte: é invocado e causa 3 de dano a um inimigo aleatório, duas vezes. Ao morrer: coloque uma cópia dele no seu descarte. |
+| Baile dos Mortos | Magia | 6 | Encha a sua mesa com criaturas aleatórias do seu descarte. |
+
+**Leituras nossas, a confirmar:** a Casa Assombrada não Revira sozinha; Sumi da Sua Vida não atinge o chefe; o Cerberuszinho manteve custo, atributos e Investida; o Ex Vampiro manteve a volta. K não citou a Rainha do Drama.
+
+**Riscos:** o Cerberuszinho volta sem fim enquanto houver como remover a cópia (sugestão: a cópia não deixa outra). Mensagem Repetida com Sumi da Sua Vida destrói 2 criaturas por 3 de mana.
+
+## Falta decidir
+
+- Classe liberada desde o começo ou trancada (sugestão: vencer uma run com qualquer classe).
+- As leituras marcadas "a confirmar" neste arquivo.
+
+**Próximo passo:** montar o baralho 1 no jogo, com desenhos provisórios, a partir do `prd-fases-0-1`. Falta o ok de K.
