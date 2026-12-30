@@ -10,6 +10,9 @@ export const NOTAS = [{
     ['Telas', [
       'Conta opcional, no botão do topo do menu: entre com e-mail e senha e continue do mesmo ponto em outro aparelho.',
     ]],
+    ['Regras da luta', [
+      'O inimigo não fica mais parado diante de uma criatura grande: se puder matá-la em 2 turnos, ataca para desgastá-la.',
+    ]],
   ],
   cartas: {}, passivas: {}, contrato: {},
 }, {

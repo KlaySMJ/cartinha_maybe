@@ -433,6 +433,12 @@ K achou o jogo pesado. Medido no navegador sem placa de vídeo, com 6 criaturas 
 - **Correção:** `paraGolpe`, em `main.js`, não cancela mais a respiração do chefe que ataca com arma.
 - **Se ainda pesar:** o próximo é o efeito do T. Rex (foi de 23 para 37 quadros por segundo) e o do Satélite (de 34 para 54).
 
+## Inimigo não trava mais (30/12)
+
+Pedido de K: o inimigo ficava parado diante de uma criatura grande. Agora ele a desgasta quando ela vale mais que a atacante e pode morrer em 2 turnos, com as mais fracas primeiro; se não der, espera. Código: `cerco` e `bestAttack`, em `src/engine/ai/index.js`; regra na seção 1.10 de `docs/regras.md`.
+
+- **Medição:** a dificuldade não mudou além da margem. `npm run referencia -- 60`, lutas vencidas antes e depois: Caçador 86/86 e 89/90, Shinobi 90/90 e 91/91 (original e novo). Hacker, 130 runs por baralho em outras sementes: 89/90 e 87/88; runs vencidas 32/33 e 25/28. `vitorias.js` não foi refeito.
+
 ## Login (29/12)
 
 Pedido de K: login simples, com e-mail e senha, para levar o progresso a outro aparelho, de graça. **Ligado em 30/12** no projeto `guildforhire` do Firebase, criado por K (plano grátis). Funcionamento e código em `docs/login.md`.

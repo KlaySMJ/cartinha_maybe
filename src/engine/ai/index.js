@@ -7,6 +7,18 @@ export const value = (b, c) => getAtk(b, c) + c.hp + (def(c).kw?.length || 0) + 
 const keep = (b, c) => (c.home ? 0 : value(b, c)); // criatura do outro lado: pode ser gasta à vontade
 const cardValue = d => d.atk + d.hp + (d.kw?.length || 0);
 
+// Cerco: a mesa pronta de hoje mais a de amanhã (quem sobrevive, quem acabou de entrar e o que a mana ainda paga) matam a criatura em 2 turnos?
+// O dano não se cura, então vale gastar as pequenas em vez de ficar parado diante de uma criatura grande.
+function cerco(b, s, ready, t) {
+  const side = b.sides[s], volta = getAtk(b, t);
+  let forca = side.board.reduce((n, x) => n + combatDamage(t, getAtk(b, x)) * (ready.includes(x) && combatDamage(x, volta) < x.hp ? 2 : 1), 0), mana = side.mana, vagas = SLOTS - side.board.length + ready.length;
+  for (const c of side.hand.filter(c => def(c).type === 'criatura' && !def(c).tribute).sort((x, y) => getCost(b, s, y) - getCost(b, s, x))) {
+    const custo = getCost(b, s, c); if (custo > mana || vagas < 1) continue;
+    mana -= custo; vagas--; forca += combatDamage(t, def(c).atk);
+  }
+  return forca >= t.hp;
+}
+
 function bestAttack(b, s) {
   const ready = b.sides[s].board.filter(c => canAttack(b, c));
   const foe = b.sides[other(s)], hero = 'hero:' + other(s);
@@ -27,7 +39,9 @@ function bestAttack(b, s) {
       else if (kills) score = value(b, t) - keep(b, c) + 3;
       else if (!dies) score = 1;
       else if (c.home) score = 1;
-      else score = together && value(b, t) > value(b, c) ? 2 : -1;
+      else if (value(b, t) <= value(b, c)) score = -1;
+      else if (together) score = 2;
+      else score = a > 0 && cerco(b, s, ready, t) ? .9 - value(b, c) / 100 : -1; // as mais fracas vão primeiro
       if (hasKw(b, c, 'Atropelar')) score += Math.max(0, a - t.hp);
     }
     if (score > bestScore) { best = { t: 'attack', uid: c.uid, target }; bestScore = score; }

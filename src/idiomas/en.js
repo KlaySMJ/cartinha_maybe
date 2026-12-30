@@ -1888,6 +1888,7 @@ export const en = {
     'Selo novo na tela de conclusão e passivas atuais na hora de escolher outra.': 'New seal on the final screen, and your current passives shown when you pick another.',
     'Cada carta especial tem o próprio efeito visual.': 'Special cards have their own visual effects.',
     'Qualidade visual em Ajustes, e abertura mais leve.': 'Visual quality option in Settings, and a lighter startup.',
+    'O inimigo não fica mais parado diante de uma criatura grande: se puder matá-la em 2 turnos, ataca para desgastá-la.': 'Enemies no longer stand still in front of a big creature: if they can kill it within 2 turns, they attack to wear it down.',
     'O menu atualiza o jogo sozinho quando há versão nova.': 'The menu updates the game by itself when there is a new version.',
     'Correções': 'Fixes',
     'O Carrasco do Rei restaurava 4 de vida em vez de 2.': 'King\'s Executioner was restoring 4 health instead of 2.',

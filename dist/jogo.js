@@ -3139,6 +3139,7 @@
       "Selo novo na tela de conclusão e passivas atuais na hora de escolher outra.": "New seal on the final screen, and your current passives shown when you pick another.",
       "Cada carta especial tem o próprio efeito visual.": "Special cards have their own visual effects.",
       "Qualidade visual em Ajustes, e abertura mais leve.": "Visual quality option in Settings, and a lighter startup.",
+      "O inimigo não fica mais parado diante de uma criatura grande: se puder matá-la em 2 turnos, ataca para desgastá-la.": "Enemies no longer stand still in front of a big creature: if they can kill it within 2 turns, they attack to wear it down.",
       "O menu atualiza o jogo sozinho quando há versão nova.": "The menu updates the game by itself when there is a new version.",
       "Correções": "Fixes",
       "O Carrasco do Rei restaurava 4 de vida em vez de 2.": "King's Executioner was restoring 4 health instead of 2.",
@@ -5090,6 +5091,7 @@
       "Selo novo na tela de conclusão e passivas atuais na hora de escolher outra.": "Sello nuevo en la pantalla final y tus pasivas actuales a la vista al elegir otra.",
       "Cada carta especial tem o próprio efeito visual.": "Las cartas especiales tienen su propio efecto visual.",
       "Qualidade visual em Ajustes, e abertura mais leve.": "Calidad visual en Ajustes, y un inicio más ligero.",
+      "O inimigo não fica mais parado diante de uma criatura grande: se puder matá-la em 2 turnos, ataca para desgastá-la.": "El enemigo ya no se queda quieto ante una criatura grande: si puede matarla en 2 turnos, ataca para desgastarla.",
       "O menu atualiza o jogo sozinho quando há versão nova.": "El menú actualiza el juego solo cuando hay una versión nueva.",
       "Correções": "Correcciones",
       "O Carrasco do Rei restaurava 4 de vida em vez de 2.": "El Verdugo del Rey restauraba 4 de vida en vez de 2.",
@@ -6112,6 +6114,9 @@
     novidades: [
       ["Telas", [
         "Conta opcional, no botão do topo do menu: entre com e-mail e senha e continue do mesmo ponto em outro aparelho."
+      ]],
+      ["Regras da luta", [
+        "O inimigo não fica mais parado diante de uma criatura grande: se puder matá-la em 2 turnos, ataca para desgastá-la."
       ]]
     ],
     cartas: {},
@@ -8745,6 +8750,18 @@
   var value = (b2, c) => getAtk(b2, c) + c.hp + (def(c).kw?.length || 0) + (def(c).onDeath ? 1 : 0) + (c.block ? 2 : 0);
   var keep = (b2, c) => c.home ? 0 : value(b2, c);
   var cardValue = (d) => d.atk + d.hp + (d.kw?.length || 0);
+  function cerco(b2, s, ready, t2) {
+    const side = b2.sides[s], volta2 = getAtk(b2, t2);
+    let forca = side.board.reduce((n, x) => n + combatDamage(t2, getAtk(b2, x)) * (ready.includes(x) && combatDamage(x, volta2) < x.hp ? 2 : 1), 0), mana = side.mana, vagas = SLOTS - side.board.length + ready.length;
+    for (const c of side.hand.filter((c2) => def(c2).type === "criatura" && !def(c2).tribute).sort((x, y) => getCost(b2, s, y) - getCost(b2, s, x))) {
+      const custo = getCost(b2, s, c);
+      if (custo > mana || vagas < 1) continue;
+      mana -= custo;
+      vagas--;
+      forca += combatDamage(t2, def(c).atk);
+    }
+    return forca >= t2.hp;
+  }
   function bestAttack(b2, s) {
     const ready = b2.sides[s].board.filter((c) => canAttack(b2, c));
     const foe = b2.sides[other(s)], hero = "hero:" + other(s);
@@ -8764,7 +8781,9 @@
         else if (kills) score = value(b2, t2) - keep(b2, c) + 3;
         else if (!dies) score = 1;
         else if (c.home) score = 1;
-        else score = together && value(b2, t2) > value(b2, c) ? 2 : -1;
+        else if (value(b2, t2) <= value(b2, c)) score = -1;
+        else if (together) score = 2;
+        else score = a > 0 && cerco(b2, s, ready, t2) ? 0.9 - value(b2, c) / 100 : -1;
         if (hasKw(b2, c, "Atropelar")) score += Math.max(0, a - t2.hp);
       }
       if (score > bestScore) {

@@ -3,6 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { CARDS } from '../src/data/cards/index.js';
 import { CLASSES } from '../src/data/classes/index.js';
+import { enemyAction, value } from '../src/engine/ai/index.js';
 import * as B from '../src/engine/battle/index.js';
 
 function setup({ cls = 'shinobi', enemy = 'slime', hand = [], mine = [], foes = [], weapon, passives = [] } = {}) {
@@ -72,4 +73,16 @@ test('carta que embaralha algo no baralho embaralha o baralho inteiro', () => {
     const x = setup({ cls, hand: [id] }); x.p.discard = ['ping', 'ping'].map(k => ({ uid: x.b.nextUid++, id: k })); const antes = x.p.deck.map(c => c.uid);
     x.joga(0); const depois = x.p.deck.map(c => c.uid).filter(u => antes.includes(u)); assert.ok(x.p.deck.length > depois.length, id); assert.notDeepEqual(depois, antes.filter(u => depois.includes(u)), id);
   }
+});
+test('inimigo travado: desgasta a criatura grande se der para matá-la em 2 turnos, com a mais fraca primeiro', () => {
+  const luta = (foes, mao = [], vida) => {
+    const x = setup({ mine: ['ogro'], foes }); x.m[0].hp = vida ?? x.m[0].hp; x.b.active = 'enemy'; x.e.mana = 20;
+    x.e.hand = mao.map((id, i) => ({ uid: 900 + i, id })); return { ...x, a: enemyAction(x.b) };
+  };
+  const pequenas = luta(['esqueleto', 'esqueleto']), forca = 2 * B.getAtk(pequenas.b, pequenas.f[0]), hp = pequenas.m[0].hp;
+  assert.ok(forca < hp); assert.notEqual(pequenas.a.t, 'attack'); // nem em 2 turnos: espera
+  const reforco = luta(['esqueleto', 'esqueleto'], ['carregadores', 'carregadores']);
+  assert.equal(reforco.a.t, 'attack'); assert.equal(reforco.a.target, reforco.m[0].uid);
+  const mista = luta(['carregadores', 'esqueleto'], ['carregadores', 'carregadores'], 6), fraca = [...mista.f].sort((p, q) => value(mista.b, p) - value(mista.b, q))[0];
+  assert.equal(mista.a.t, 'attack'); assert.equal(mista.a.uid, fraca.uid);
 });

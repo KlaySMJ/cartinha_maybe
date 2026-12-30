@@ -1888,6 +1888,7 @@ export const es = {
     'Selo novo na tela de conclusão e passivas atuais na hora de escolher outra.': 'Sello nuevo en la pantalla final y tus pasivas actuales a la vista al elegir otra.',
     'Cada carta especial tem o próprio efeito visual.': 'Las cartas especiales tienen su propio efecto visual.',
     'Qualidade visual em Ajustes, e abertura mais leve.': 'Calidad visual en Ajustes, y un inicio más ligero.',
+    'O inimigo não fica mais parado diante de uma criatura grande: se puder matá-la em 2 turnos, ataca para desgastá-la.': 'El enemigo ya no se queda quieto ante una criatura grande: si puede matarla en 2 turnos, ataca para desgastarla.',
     'O menu atualiza o jogo sozinho quando há versão nova.': 'El menú actualiza el juego solo cuando hay una versión nueva.',
     'Correções': 'Correcciones',
     'O Carrasco do Rei restaurava 4 de vida em vez de 2.': 'El Verdugo del Rey restauraba 4 de vida en vez de 2.',
