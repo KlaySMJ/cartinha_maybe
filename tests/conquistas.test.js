@@ -4,6 +4,7 @@ import { CARDS } from '../src/data/cards/index.js';
 import { CATEGORIAS, CONQUISTAS, TIPOS } from '../src/data/conquistas.js';
 import { ENEMIES } from '../src/data/enemies/index.js';
 import { attack, createBattle, endTurn, heroAttack, mulligan, playCard } from '../src/engine/battle/index.js';
+import { draw } from '../src/engine/battle/effects.js';
 import { newCreature } from '../src/engine/battle/state.js';
 import { confere, contaNova, fichaNova, olha, registra } from '../src/engine/conquistas.js';
 import { newRun } from '../src/engine/run/index.js';
@@ -56,14 +57,12 @@ test('Faxina Geral e Justa Causa: três mortes no mesmo turno', () => {
   u.ve(); u.joga(0); const m = u.pega(); assert.ok(!m.includes('faxina') && !m.includes('justa'));
 });
 
-test('Golpe final: Quebra-Galho e Pombo valem só se o último dano foi do ataque deles', () => {
-  for (const [id, c] of [['quebragalho', 'galho'], ['pombo_ficha', 'pombo']]) {
-    const t = luta({ meus: [id], chefe: 1 }); t.ve(); attack(t.b, t.p.board[0].uid, 'hero:enemy');
-    assert.ok(t.pega({ venceu: true }).includes(c));
+test('Golpe final: Pombo vale só se o último dano foi do ataque dele; Quebrou o Galho conta os recomeços do baralho', () => {
+  const t = luta({ meus: ['pombo_ficha'], chefe: 1 }); t.ve(); attack(t.b, t.p.board[0].uid, 'hero:enemy'); assert.ok(t.pega({ venceu: true }).includes('pombo'));
+  for (const n of [1, 2]) {
+    const u = luta({ cls: 'hacker', mao: ['ping'], chefe: 3 }); for (let i = 0; i < n; i++) { u.p.deck = []; u.p.hand = u.p.hand.slice(0, 1); u.p.discard = [{ uid: 900 + i, id: 'cavaleiro' }]; draw(u.b, 'player'); } u.ve();
+    u.joga(0, { targets: ['hero:enemy'] }); assert.equal(u.b.winner, 'player'); assert.equal(u.pega({ venceu: true }).includes('galho'), n === 2);
   }
-  const t = luta({ cls: 'hacker', mao: ['ping'], meus: ['quebragalho'], chefe: 4 }); t.ve();
-  attack(t.b, t.p.board[0].uid, 'hero:enemy'); t.joga(0, { targets: ['hero:enemy'] });
-  assert.equal(t.b.winner, 'player'); assert.ok(!t.pega({ venceu: true }).includes('galho'));
 });
 
 test('Um Golpe, Um Monólogo conta o golpe da arma, e Troco a Mais soma o turno', () => {

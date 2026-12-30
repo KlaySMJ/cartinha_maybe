@@ -433,6 +433,15 @@ Pedido de K, no lugar de cartas novas para o No Ar: ativa a cada 2 magias, e nã
 
 - **Dragão Possessivo, nerf de K (30/12):** custa 6 e é 7/8 (era 5, 6/6). Segue com Ímpeto, Atropelar e descartando a mão. O nerf é a Saudade não invocá-lo mais, porque ela só pega custo 5 ou menos.
 
+## O baralho recomeça (30/12)
+
+Mudança de mecânica pedida por K, porque perder por fim de baralho não dava sensação de ganho. Regra na seção 1.3 de `docs/regras.md`; leia aqui qualquer "fim de baralho" mais antigo como coisa que não existe mais.
+
+- **Regra:** com o baralho vazio, comprar embaralha o descarte de volta (`recomeca`, em `effects.js`; evento `shuffle` com `reset`; conta em `side.resets`). Vale para os chefes. O Quebra-Galho saiu do jogo; luta salva que tenha um recomeça.
+- **Do Além:** palavra-chave das 12 cartas com `onRemoved` ou `onRevive`, que não voltam ao baralho. O teste cobra: carta nova com um desses ganchos precisa dela.
+- **Escolhas nossas, a confirmar:** o nome Do Além; as cartas com "Ao descartar" voltam ao baralho; cartas geradas na luta também voltam; descontos se perdem; a conquista Quebrou o Galho agora pede vencer com 2 recomeços.
+- **Falta:** treinar e medir de novo. Tudo que foi medido antes é da regra antiga.
+
 ## Junção com a main e simulador (30/12)
 
 - **Junção:** a `main` (login, patch notes, luta mais leve, inimigo que desgasta) foi juntada no ramo da E-Ghoul. A `main` ainda não tem a E-Ghoul. Em 30/12 a `main` foi juntada de novo, a pedido de K, no ramo `claude/focused-maxwell-opr5tx`, com a tela Testar cartas novas em páginas, que inclui a E-Ghoul.

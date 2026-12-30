@@ -125,9 +125,9 @@ test('Secreta: levanta javali com 15, limpa a mesa sem Ao morrer e encerra o seu
   B.heroAttack(x.b, 'hero:player'); assert.equal(x.e.weapon.id, 'presas', 'não quebra');
   x.e.hp = 0; B.endTurn(x.b); assert.equal(x.b.winner, 'player', 'só levanta uma vez');
 });
-test('Secreta: comprar 2 não causa fim de baralho', () => {
+test('Secreta: compra 2 mesmo com 1 carta no baralho, porque ele recomeça', () => {
   const x = setup({ mine: ['cavaleiro'] }); x.e.hp = 1; x.p.deck = x.p.deck.slice(0, 1); B.attack(x.b, x.m[0].uid, 'hero:enemy');
-  assert.equal(x.b.winner, null); assert.equal(x.p.hand.length, 1);
+  assert.equal(x.b.winner, null); assert.equal(x.p.hand.length, 2); assert.equal(x.p.resets, 1);
 });
 test('Javali: com as presas os orcs continuam com Investida; magias não o afetam e o Cavaleiro perde o bônus da arma', () => {
   const x = setup({ mine: ['cavaleiro'] }); x.e.hp = 1; B.attack(x.b, x.m[0].uid, 'hero:enemy');

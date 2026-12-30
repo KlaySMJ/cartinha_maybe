@@ -7,7 +7,6 @@ export const START_HAND = 3;
 export const HAND_LIMIT = 7;
 export const MAX_MANA = 7;
 export const ENEMY_EXTRA_MANA = 1; // o inimigo compensa jogar em segundo: começa com 2 e chega a 7 um turno antes
-export const FATIGUE_LIMIT = 5;
 export const UNLOCK_ENEMY = 'silverpawn'; // vencer este inimigo libera o segundo baralho da classe e o quinto tipo de carta. As recompensas novas dos tipos antigos valem desde a primeira run
 
 export const LAST_ROUND = 10;

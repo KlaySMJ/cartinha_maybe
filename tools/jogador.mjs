@@ -77,7 +77,7 @@ export function nota(b) {
   n += Math.min(p.hand.length, 6) * w.mao - Math.min(e.hand.length, 6) * w.maoDele;
   if (p.board.length) n += w.defendido; if (!e.board.length) n += w.aberto; // mesa vazia deixa o herói exposto
   if (p.weapon) n += getWeaponAtk(b, 'player') * Math.min(3, p.weapon.dur) * w.arma;
-  n += p.smoke * w.fumaca + (p.fields.length - e.fields.length) * w.campo - p.fatigue * w.fadiga;
+  n += p.smoke * w.fumaca + (p.fields.length - e.fields.length) * w.campo;
   n += (p.shield - e.shield) * 3 * w.vida; // escudo: vale mais ou menos um golpe
   // Rodolf: enquanto ele não levanta, conta a segunda vida e a mesa que vai se perder. Sem isso, o jogador evitaria derrubá-lo.
   if (e.passives.includes('javali') && !e.once.rise) n -= 15 * w.chefe + 60;
@@ -89,7 +89,7 @@ export function nota(b) {
   return n;
 }
 
-const chave = b => { const lado = s => [s.hp, s.barrel, s.mana, s.smoke, s.discount, s.spellsPlayed, s.fatigue, s.hand.map(c => c.id + (c.cap ? '*' : '') + (c.rast ? '~' : '') + ((c.menos || 0) + (c.menosTurno || 0) || '')).sort().join(), s.board.map(c => [c.id, c.atk, c.hp, c.tempAtk, c.attacks, c.sick, c.stone, c.block, c.mute, c.poison, c.wait, c.zerado, c.equips.map(q => q.id).sort().join('+')].join()).sort().join('|'), s.weapon && [s.weapon.id, s.weapon.atk, s.weapon.dur, s.weapon.attacks, s.weapon.garantia].join(), s.poison, s.fields.map(f => f.id + f.turns + (f.vezes || '')).join(), s.power?.cooldown, s.copyNext, s.offered, s.stepped, s.noFace, JSON.stringify([s.once, s.turn, s.glare, s.stress, s.heroStone, s.shield, s.spellNull, s.nextHp, s.nextOf, s.hex, s.manaDebt, s.pawBonus, s.pawKill, s.arrows, s.agenda, s.charge, s.caught, s.pecas, s.rastreadas, s.ultimaRast, s.rastNext, s.fallenIds.length, s.ativou, s.turn.mortes, s.descartadas, s.descartadas && s.discard.map(c => c.id).sort()])].join(';'); return lado(b.sides.player) + '#' + lado(b.sides.enemy) + b.winner + (b.escolha?.tipo ?? '') + (b.fila?.length || ''); };
+const chave = b => { const lado = s => [s.hp, s.barrel, s.mana, s.smoke, s.discount, s.spellsPlayed, s.resets, s.hand.map(c => c.id + (c.cap ? '*' : '') + (c.rast ? '~' : '') + ((c.menos || 0) + (c.menosTurno || 0) || '')).sort().join(), s.board.map(c => [c.id, c.atk, c.hp, c.tempAtk, c.attacks, c.sick, c.stone, c.block, c.mute, c.poison, c.wait, c.zerado, c.equips.map(q => q.id).sort().join('+')].join()).sort().join('|'), s.weapon && [s.weapon.id, s.weapon.atk, s.weapon.dur, s.weapon.attacks, s.weapon.garantia].join(), s.poison, s.fields.map(f => f.id + f.turns + (f.vezes || '')).join(), s.power?.cooldown, s.copyNext, s.offered, s.stepped, s.noFace, JSON.stringify([s.once, s.turn, s.glare, s.stress, s.heroStone, s.shield, s.spellNull, s.nextHp, s.nextOf, s.hex, s.manaDebt, s.pawBonus, s.pawKill, s.arrows, s.agenda, s.charge, s.caught, s.pecas, s.rastreadas, s.ultimaRast, s.rastNext, s.fallenIds.length, s.ativou, s.turn.mortes, s.descartadas, s.descartadas && s.discard.map(c => c.id).sort()])].join(';'); return lado(b.sides.player) + '#' + lado(b.sides.enemy) + b.winner + (b.escolha?.tipo ?? '') + (b.fila?.length || ''); };
 
 const mesas = b => ['player', 'enemy'].map(s => b.sides[s].board.map(c => c.uid + ':' + c.id + c.hp).join()).join('/') + '~' + b.sides.player.hand.map(c => c.uid + c.id).join() + (b.escolha ? '?' + b.escolha.cartas.map(c => c.uid) : ''); // para conferir se saiu como previsto
 

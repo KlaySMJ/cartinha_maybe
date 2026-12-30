@@ -77,7 +77,7 @@ function rise(b) {
   e.hp = e.maxHp = vida; e.heroStone = 0; e.poison = 0;
   if (b.active === 'player') b.cut = true;
   emit(b, 'rise', {}, t('{0} se levantou como um javali, com {1} de vida.', e.name, vida));
-  const p = b.sides.player; for (let i = Math.min(2, p.deck.length); i > 0; i--) draw(b, 'player'); // último fôlego: não causa fim de baralho
+  draw(b, 'player', 2); // último fôlego
   return true;
 }
 export function finish(b, winner, reason) {

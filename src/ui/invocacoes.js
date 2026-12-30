@@ -5,7 +5,7 @@ export const VOZES = {
   estagiario: ['goblin', 1.1], batedor: ['goblin', 1], goblin_ko: ['goblin', .9], goblin_ficha: ['goblin', 1.2], ladrao: ['goblin_ladrao', 1], dinamite: ['goblin_dinamite', 1], chefegoblin: ['goblin_chefe', 1], marketing: ['goblin_marketing', 1], patinete: ['patinete', 1],
   orc: ['ogro', 1.1], ogro: ['ogro', .9], trollzinho: ['troll', 1.35], trollpai: ['troll', .9], troll_demolidor: ['troll', .75], ciclope_confuso: ['ogro', .8], minotauro: ['minotauro', 1], golemlama: ['golem', 1],
   // Gente
-  cavaleiro: ['armadura', 1], escudeiro: ['armadura', 1.2], capanga: ['corrida', 1], figurante: ['aplauso', 1], substituto: ['pop_gente', 1], quebragalho: ['ferramentas', 1], aposentado: ['velho', 1], mochileira: ['mochila', 1], cauboi: ['cauboi', 1], golpista: ['moedas', 1], suporte: ['telefone', 1],
+  cavaleiro: ['armadura', 1], escudeiro: ['armadura', 1.2], capanga: ['corrida', 1], figurante: ['aplauso', 1], substituto: ['pop_gente', 1], aposentado: ['velho', 1], mochileira: ['mochila', 1], cauboi: ['cauboi', 1], golpista: ['moedas', 1], suporte: ['telefone', 1],
   // E-Ghoul (emprestadas)
   contatinho: ['pop_gente', .85], namorado_vampiro: ['vampiro', 1.1], ex_ghost: ['fantasma', .9], bff: ['pop_gente', 1.2], fantasminha: ['fantasma', 1.3],
   aparicao: ['fantasma', 1.1], furao: ['rato', .85], ex_nerd: ['goblin', 1.2], amiga_falsa: ['cobra', 1.1], crush_zumbi: ['troll', 1.3], ex_academia: ['ogro', 1], ex_toxico: ['gosma', .9], cachorrinho: ['cachorro', 1.3], ursinho_suspeito: ['urso', 1.35], hamster_imortal: ['rato', 1.35], caramelo: ['cachorro', 1], poodle_inferno: ['cachorro', .8],

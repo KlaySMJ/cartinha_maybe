@@ -10,7 +10,6 @@
 
   // src/data/cards/fichas.js
   var fichas = {
-    quebragalho: criatura("Quebra-Galho", "🔧", 0, 1, 1, { token: true, fine: "Veio porque o deck acabou." }),
     hidra_ficha: criatura("Hidra", "🐍", 2, 2, 2, { token: true }),
     substituto: criatura("Substituto", "🙋", 0, 1, 1, { token: true, fine: "Rosto não fornecido pela agência." }),
     // também é carta do baralho do Rei dos Ratos; a invocada pela Ninhada vira ficha sozinha (ver summon)
@@ -277,10 +276,10 @@
     // ---------- Fichas ----------
     fantasminha: criatura("Fantasminha", "👻", 0, 1, 1, { token: true }),
     aparicao: criatura("Aparição", "👻", 2, 2, 2, { token: true }),
-    petisco: magia("Petisco", "🦴", 1, "Ao jogar ou ao ser removido do descarte: uma criatura sua aleatória recebe +1/+1.", { token: true, needsAlly: 1, play: (g2) => g2.buff(g2.randomAlly(), 1, 1), onRemoved: (g2) => {
+    petisco: magia("Petisco", "🦴", 1, "Ao jogar ou ao ser removido do descarte: uma criatura sua aleatória recebe +1/+1.", { kw: ["Do Além"], token: true, needsAlly: 1, play: (g2) => g2.buff(g2.randomAlly(), 1, 1), onRemoved: (g2) => {
       if (g2.mine().length) g2.buff(g2.randomAlly(), 1, 1);
     } }),
-    furao: criatura("Furão", "🦦", 3, 3, 3, { token: true, kw: ["Investida"], text: "Ao ser removido do descarte: é invocado.", onRemoved: (g2) => g2.riseRemoved() }),
+    furao: criatura("Furão", "🦦", 3, 3, 3, { token: true, kw: ["Do Além", "Investida"], text: "Ao ser removido do descarte: é invocado.", onRemoved: (g2) => g2.riseRemoved() }),
     // ---------- Baralho 1: Visualizou e Sumiu ----------
     contatinho: criatura("Contatinho", "💬", 1, 2, 2, { arch: "ghosting", text: "Ao entrar: descarte 1 carta. Ao descartar: cause 1 de dano a um inimigo aleatório.", onEnter: (g2) => g2.discard(), onDiscard: (g2) => g2.damage(g2.randomFoe(), 1) }),
     // ameaca: quanto o inimigo simulado soma ao valor desta criatura na hora de escolher um alvo
@@ -301,14 +300,14 @@
     // ---------- Baralho 2: Recaída. onRevive: "Se for invocado do descarte" ----------
     ...marca({ inicial: "eghoul", arch: "recaida" }, {
       story_apagado: magia("Story Apagado", "🗑️", 1, "Descarte 1 carta. Compre 1 carta.", { play: (g2) => g2.discard({ compra: 1 }) }),
-      ex_nerd: criatura("Ex Nerd", "🤓", 1, 1, 2, { text: "Se for invocado do descarte, gere na sua mão uma magia aleatória da E-Ghoul.", onRevive: (g2) => g2.giveSpell(["eghoul"]) }),
+      ex_nerd: criatura("Ex Nerd", "🤓", 1, 1, 2, { kw: ["Do Além"], text: "Se for invocado do descarte, gere na sua mão uma magia aleatória da E-Ghoul.", onRevive: (g2) => g2.giveSpell(["eghoul"]) }),
       amiga_falsa: criatura("Amiga Falsa", "🐍", 2, 2, 3, { text: "Ao entrar: descarte 1 carta. Se for uma criatura, recebe +1/+1.", onEnter: (g2) => g2.discard({ por: "amiga_falsa" }), fim: (g2, [c]) => {
         if (c && g2.def(c).type === "criatura") g2.buff(g2.self, 1, 1);
       } }),
-      crush_zumbi: criatura("Crush Zumbi", "🧟", 3, 3, 3, { text: "Se for invocado do descarte, recebe +1/+2.", onRevive: (g2) => g2.buff(g2.self, 1, 2) }),
+      crush_zumbi: criatura("Crush Zumbi", "🧟", 3, 3, 3, { kw: ["Do Além"], text: "Se for invocado do descarte, recebe +1/+2.", onRevive: (g2) => g2.buff(g2.self, 1, 2) }),
       saudade: magia("Saudade", "💌", 3, "Invoque do seu descarte uma criatura de custo 5 ou menos, entre 3 sorteadas.", { needsSpace: true, needsPile: { criatura: true, max: 5 }, play: (g2) => g2.callBack({ max: 5 }) }),
-      ex_academia: criatura("Ex da Academia", "🏋️", 5, 5, 6, { kw: ["Atropelar"], text: "Se for invocado do descarte, tem Investida.", onRevive: (g2) => g2.temp(g2.self, 0, "Investida") }),
-      ex_toxico: criatura("Ex Tóxico", "☣️", 5, 5, 5, { text: "Se for invocado do descarte, cause 2 de dano a todas as criaturas inimigas.", onRevive: (g2) => g2.damageMany(inimigas(g2), 2) })
+      ex_academia: criatura("Ex da Academia", "🏋️", 5, 5, 6, { kw: ["Do Além", "Atropelar"], text: "Se for invocado do descarte, tem Investida.", onRevive: (g2) => g2.temp(g2.self, 0, "Investida") }),
+      ex_toxico: criatura("Ex Tóxico", "☣️", 5, 5, 5, { kw: ["Do Além"], text: "Se for invocado do descarte, cause 2 de dano a todas as criaturas inimigas.", onRevive: (g2) => g2.damageMany(inimigas(g2), 2) })
     }),
     // ---------- Baralho 3: Cemitério de Pets ----------
     ...marca({ inicial: "eghoul", arch: "pets", terceiro: true }, {
@@ -316,7 +315,7 @@
         g2.bury(["cachorrinho", "cachorrinho"]);
         g2.shuffleIn("cachorrinho", 1);
       } }),
-      cachorrinho: criatura("Cachorrinho", "🐶", 2, 2, 2, { text: "Ao entrar: descarte 1 carta. Ao ser removido do descarte: é invocado e causa 1 de dano a todos os inimigos. Uma vez por luta.", onEnter: (g2) => g2.discard(), onRemoved: (g2) => {
+      cachorrinho: criatura("Cachorrinho", "🐶", 2, 2, 2, { kw: ["Do Além"], text: "Ao entrar: descarte 1 carta. Ao ser removido do descarte: é invocado e causa 1 de dano a todos os inimigos. Uma vez por luta.", onEnter: (g2) => g2.discard(), onRemoved: (g2) => {
         g2.riseRemoved();
         g2.hitAll(1);
       } }),
@@ -355,8 +354,8 @@
       } }),
       dar_um_tempo: magia("Dar um Tempo", "⏳", 3, "Uma criatura sua em campo vai para o descarte e é invocada de lá na hora, com a vida cheia.", { target: ["aliada"], play: (g2) => g2.refresh(g2.targets[0]) }),
       liga_ex: magia("Liga dos Ex", "🤝", 3, "Invoque do seu descarte duas criaturas de custo 2 ou menos, entre 3 sorteadas.", { needsSpace: true, needsPile: { criatura: true, max: 2 }, play: (g2) => g2.callBack({ n: 2, max: 2 }) }),
-      ex_musico: criatura("Ex Músico", "🎸", 4, 4, 4, { text: "Se for invocado do descarte, compre 1 carta.", onRevive: (g2) => g2.draw(1) }),
-      ex_ciumento: criatura("Ex Ciumento", "😠", 4, 3, 5, { text: "Se for invocado do descarte, destrua a criatura inimiga com menos vida.", onRevive: (g2) => {
+      ex_musico: criatura("Ex Músico", "🎸", 4, 4, 4, { kw: ["Do Além"], text: "Se for invocado do descarte, compre 1 carta.", onRevive: (g2) => g2.draw(1) }),
+      ex_ciumento: criatura("Ex Ciumento", "😠", 4, 3, 5, { kw: ["Do Além"], text: "Se for invocado do descarte, destrua a criatura inimiga com menos vida.", onRevive: (g2) => {
         const c = g2.theirs().filter((x) => x.hp > 0).sort((x, y) => x.hp - y.hp)[0];
         if (c) g2.destroy(c.uid);
       } }),
@@ -367,7 +366,7 @@
     }),
     // ---------- Recompensas: Pets ----------
     ...marca({ arch: "pets", terceiro: true }, {
-      peixinho: criatura("Peixinho da Descarga", "🐟", 1, 1, 2, { text: "Ao ser removido do descarte: compre 1 carta.", onRemoved: (g2) => g2.draw(1) }),
+      peixinho: criatura("Peixinho da Descarga", "🐟", 1, 1, 2, { kw: ["Do Além"], text: "Ao ser removido do descarte: compre 1 carta.", onRemoved: (g2) => g2.draw(1) }),
       pacote_petisco: magia("Pacote de Petisco", "🦴", 1, "Coloque 2 Petiscos no seu descarte. Ao ser removido, cada um dá +1/+1 a uma criatura sua aleatória.", { play: (g2) => g2.bury(["petisco", "petisco"]) }),
       fingir_morto: magia("Fingir de Morto", "🙃", 2, "Remova 1 carta do seu descarte. Cause a uma criatura dano igual ao custo dela mais 1.", { target: ["criatura"], needsPile: { n: 1 }, play: (g2) => g2.removeCards({ n: 1, por: "fingir_morto", targets: g2.targets }), fim: (g2, [c]) => {
         if (c) g2.damage(g2.targets[0], g2.def(c).cost + 1);
@@ -431,9 +430,9 @@
       } }),
       mais_uma_vez: magia("Mais uma Vez!", "🎤", 3, "Escolha 2 cartas do seu descarte. Gere uma cópia de uma na sua mão e uma cópia da outra no descarte.", { needsPile: { n: 2 }, play: (g2) => g2.copyPile(["mao", "descarte"]) }),
       rainha_drama: criatura("Rainha do Drama", "👑", 4, 3, 5, { dobraDescarte: true, text: "Uma vez por turno, um Ao descartar seu ativa duas vezes." }),
-      sumi_vida: magia("Sumi da Sua Vida", "💨", 4, "Ao jogar ou ao ser removida do descarte: destrua uma criatura inimiga aleatória.", { terceiro: true, needsFoeCreature: true, play: (g2) => g2.destroy(g2.randomFoeCreature()), onRemoved: (g2) => g2.destroy(g2.randomFoeCreature()) }),
+      sumi_vida: magia("Sumi da Sua Vida", "💨", 4, "Ao jogar ou ao ser removida do descarte: destrua uma criatura inimiga aleatória.", { kw: ["Do Além"], terceiro: true, needsFoeCreature: true, play: (g2) => g2.destroy(g2.randomFoeCreature()), onRemoved: (g2) => g2.destroy(g2.randomFoeCreature()) }),
       noiva_carnical: criatura("Noiva Carniçal", "👰", 5, 4, 4, { text: "Ao entrar: invoque do seu descarte duas criaturas de custo 3 ou menos, entre 3 sorteadas.", onEnter: (g2) => g2.callBack({ n: 2, max: 3 }) }),
-      cerberuszinho: criatura("Cerberuszinho", "🐕‍🦺", 5, 5, 5, { terceiro: true, kw: ["Investida"], text: "Ao ser removido do descarte: é invocado e causa 3 de dano a um inimigo aleatório, duas vezes. Ao morrer: coloque uma cópia dele no seu descarte. A cópia não deixa outra.", onRemoved: (g2) => {
+      cerberuszinho: criatura("Cerberuszinho", "🐕‍🦺", 5, 5, 5, { terceiro: true, kw: ["Do Além", "Investida"], text: "Ao ser removido do descarte: é invocado e causa 3 de dano a um inimigo aleatório, duas vezes. Ao morrer: coloque uma cópia dele no seu descarte. A cópia não deixa outra.", onRemoved: (g2) => {
         g2.riseRemoved();
         for (let i = 0; i < 2; i++) g2.damage(g2.randomFoe(), 3);
       }, onDeath: (g2, c) => {
@@ -1409,7 +1408,7 @@
     machado: magia("Machado Voador", "🪓", 3, "Cause 3 de dano a uma criatura. Se ela morrer, esta carta volta para a sua mão no fim do turno.", { fine: "Ele mira pelo barulho.", target: ["inimiga"], dmg: 3, ai: "remover", play: (g2) => {
       const c = g2.theirs().find((x) => x.uid === g2.targets[0]);
       g2.damage(g2.targets[0], 3);
-      if (c?.hp <= 0) g2.side.returning.push(g2.card);
+      if (c?.hp <= 0) g2.returnLater();
     } }),
     cabeca: equipamento("Cabeça Emprestada", "💀", 1, "+2/+1.", { fine: "Um número menor. Serve por hoje.", atk: 2, hp: 1, ai: "equipar" }),
     cartaz: campo("Cartaz de Procura-se", "📜", 2, "Por 3 turnos: na primeira vez em cada turno que uma criatura sua morre, compre 1 carta.", { fine: "Cabeça perdida. Responde pelo próprio nome.", ai: "campo", turns: 3, onAllyDeath: (g2) => {
@@ -1487,7 +1486,6 @@
       ex_ghost: ["Ghosting Ex", "On discard: summon a 1/1 Lil' Ghost."],
       bff: ["BFF", "On play: discard 1 card. Draw 1 card."],
       textao: ["Wall of Text", "Deal 3 damage to a random enemy. Shuffle 5 random cards from your discard pile into your deck."],
-      quebragalho: ["Stopgap", ""],
       substituto: ["Substitute", ""],
       hidra_ficha: ["Hydra", ""],
       rato_ficha: ["Rat", "On play: gains +1 attack for each other rat on your side."],
@@ -2138,6 +2136,7 @@
     palavras: {
       "Descartar": { nome: "Discard", forma: "[Dd]iscard(?:ed|ing|s)?(?! pile)", texto: "A card from your hand goes to the discard pile because of another card. 3 random cards from your hand appear, and you choose. Using a spell or losing a creature does not count." },
       "Revirar": { nome: "Rummage", texto: "3 random cards from your discard pile appear. Choose one: it goes to your hand." },
+      "Do Além": { nome: "Restless", texto: "When the deck runs out and the discard pile returns to it, this card stays in the discard pile. Other effects cannot shuffle it back either." },
       "Ao descartar": { nome: "On discard", texto: "Activates when the card is discarded from your hand by an effect." },
       "Investida": { nome: "Charge", texto: "Can attack on the turn it enters." },
       "Ímpeto": { nome: "Momentum", texto: "Can attack the turn it enters, and can attack the hero even with enemy creatures in play." },
@@ -2497,7 +2496,6 @@
       "Lua Cheia": "Full Moon",
       "Clipe, chiclete e vitória.": "Paper clip, gum and victory.",
       "Quebrou o Galho": "Good Enough",
-      "Dê o golpe final no chefe com um Quebra-Galho.": "Land the final blow on the boss with a Stopgap.",
       "Gambiarra Certificada": "Certified Jury-Rig",
       "A atendente escondeu a sineta.": "The clerk hid the bell.",
       "Já Ouvimos": "We Heard You",
@@ -2666,6 +2664,12 @@
       "Precisa de uma criatura sua em campo.": "You need a creature of your own in play.",
       "Sua mão está cheia.": "Your hand is full.",
       "Seu baralho acabou.": "Your deck is empty.",
+      "{0}: o baralho recomeçou com {1} {1|carta|cartas} do descarte.": "{0}: the deck restarted with {1} {1|card|cards} from the discard pile.",
+      "Baralho renovado!": "Deck renewed!",
+      "Quando ele acabar, as cartas do descarte voltam.": "When it runs out, the discard pile returns to it.",
+      "As cartas do descarte voltam embaralhadas para o baralho, dos dois lados. As que têm Do Além ficam lá.": "The discard pile is shuffled back into the deck, on both sides. Restless cards stay there.",
+      "Vença uma luta em que o seu baralho recomeçou 2 vezes.": "Win a fight in which your deck restarted 2 times.",
+      "O baralho não acaba mais: quando fica vazio, as cartas do descarte voltam embaralhadas. O Quebra-Galho saiu do jogo. Vale também para os chefes.": "The deck no longer runs out: when it is empty, the discard pile is shuffled back in. The Stopgap has left the game. This applies to bosses too.",
       "A próxima magia já será copiada.": "The next spell will already be copied.",
       "Nenhuma magia comum no seu descarte.": "No common spell in your discard pile.",
       "Sua mesa está cheia.": "Your board is full.",
@@ -2748,7 +2752,6 @@
       "{0}: o escudo anulou o dano.": "{0}: the shield negated the damage.",
       "{0} bloqueou o dano.": "{0} blocked the damage.",
       "{0}: +{1} de vida.": "{0}: +{1} health.",
-      "{0}: baralho vazio, Quebra-Galho {1}/{2}.": "{0}: empty deck, Stopgap {1}/{2}.",
       "Mão cheia: {0} foi para o descarte.": "Hand full: {0} went to the discard pile.",
       "{0}: mão cheia, uma carta foi para o descarte.": "{0}: hand full, a card went to the discard pile.",
       "{0} entrou em campo ({1}).": "{0} entered play ({1}).",
@@ -3052,7 +3055,6 @@
       "Próxima capturada custa {0} a menos": "Next captured creature costs {0} less",
       "Próxima capturada +{0}/+{0}": "Next captured creature +{0}/+{0}",
       "A próxima arma que quebrar vira uma Kunai Dourada": "Your next weapon that breaks becomes a Golden Kunai",
-      "Quebra-Galho {0} de {1}": "Stopgap {0} of {1}",
       "{0}, custo {1}": "{0}, cost {1}",
       "Encerrar turno": "End turn",
       "Turno rival": "Rival's turn",
@@ -3211,7 +3213,6 @@
       "Baralho liberado: {0}": "Deck unlocked: {0}",
       "Cartas de {0} já podem aparecer nos pagamentos.": "{0} cards can now appear in payments.",
       "Missão fracassada": "Mission failed",
-      "Você comprou o quinto Quebra-Galho. Contrato rescindido por falta de pessoal.": "You drew the fifth Stopgap. Contract terminated for lack of staff.",
       "Contrato rescindido. O próximo da fila já foi chamado.": "Contract terminated. The next in line has already been called.",
       "Voltar ao balcão": "Back to the counter",
       "Dez serviços cumpridos. A guilda carimbou o contrato e está procurando outra dívida para você.": "Ten jobs done. The guild stamped the contract and is looking for another debt for you.",
@@ -3256,7 +3257,6 @@
       "Ver de perto": "A closer look",
       "Clique com o botão direito em qualquer carta. Pare o mouse ou toque em um termo em negrito para ler o que ele faz.": "Right-click any card. Hover over or tap a term in bold to read what it does.",
       "Fim do baralho": "End of the deck",
-      "Cada compra vira um Quebra-Galho 1/1. Quem comprar o quinto perde.": "Each draw becomes a 1/1 Stopgap. Whoever draws the fifth loses.",
       "Toque a sineta ou aperte E.": "Ring the bell or press E.",
       "Contratos": "Contracts",
       "A letra, de F a SSS, é a classe do contrato da sua run. Missões mais difíceis pagam moedas a mais, e elas ficam na bolsa até você gastar.": "The letter, from F to SSS, is your run's contract rank. Harder missions pay extra coins, and they stay in your bag until you spend them.",
@@ -3582,7 +3582,6 @@
       ex_ghost: ["Ex Fantasma", "Al descartar: invoca un Fantasmita 1/1."],
       bff: ["BFF", "Al entrar: descarta 1 carta. Roba 1 carta."],
       textao: ["Testamento", "Inflige 3 de daño a un enemigo aleatorio. Baraja en tu mazo 5 cartas aleatorias de tu descarte."],
-      quebragalho: ["Chapuza", ""],
       substituto: ["Suplente", ""],
       hidra_ficha: ["Hidra", ""],
       rato_ficha: ["Rata", "Al entrar: recibe +1 de ataque por cada otra rata de tu lado."],
@@ -4233,6 +4232,7 @@
     palavras: {
       "Descartar": { nome: "Descartar", forma: "[Dd]escart(?:ar|arla|as?|an|es|aste|adas?)", texto: "Una carta de tu mano va al descarte por efecto de otra. Aparecen 3 cartas aleatorias de tu mano, y tú eliges. Usar un hechizo o perder una criatura no cuenta." },
       "Revirar": { nome: "Rebuscar", texto: "Aparecen 3 cartas aleatorias de tu descarte. Elige una: va a tu mano." },
+      "Do Além": { nome: "Del Más Allá", texto: "Cuando el mazo se acaba y las cartas del descarte vuelven a él, esta se queda en el descarte. Otros efectos tampoco la barajan de vuelta." },
       "Ao descartar": { nome: "Al descartar", texto: "Se activa cuando la carta es descartada de tu mano por un efecto." },
       "Investida": { nome: "Embestida", texto: "Puede atacar en el turno en que entra." },
       "Ímpeto": { nome: "Ímpetu", texto: "Puede atacar el turno en que entra y puede atacar al héroe aunque haya criaturas enemigas en juego." },
@@ -4592,7 +4592,6 @@
       "Lua Cheia": "Luna Llena",
       "Clipe, chiclete e vitória.": "Clip, chicle y victoria.",
       "Quebrou o Galho": "Salió del Paso",
-      "Dê o golpe final no chefe com um Quebra-Galho.": "Da el golpe final al jefe con una Chapuza.",
       "Gambiarra Certificada": "Chapuza Certificada",
       "A atendente escondeu a sineta.": "La empleada escondió la campanilla.",
       "Já Ouvimos": "Ya Te Oímos",
@@ -4761,6 +4760,12 @@
       "Precisa de uma criatura sua em campo.": "Necesitas una criatura tuya en juego.",
       "Sua mão está cheia.": "Tu mano está llena.",
       "Seu baralho acabou.": "Tu mazo se acabó.",
+      "{0}: o baralho recomeçou com {1} {1|carta|cartas} do descarte.": "{0}: el mazo se reinició con {1} {1|carta|cartas} del descarte.",
+      "Baralho renovado!": "¡Mazo renovado!",
+      "Quando ele acabar, as cartas do descarte voltam.": "Cuando se acabe, las cartas del descarte vuelven.",
+      "As cartas do descarte voltam embaralhadas para o baralho, dos dois lados. As que têm Do Além ficam lá.": "Las cartas del descarte vuelven barajadas al mazo, en ambos lados. Las que tienen Del Más Allá se quedan allí.",
+      "Vença uma luta em que o seu baralho recomeçou 2 vezes.": "Gana un combate en el que tu mazo se reinició 2 veces.",
+      "O baralho não acaba mais: quando fica vazio, as cartas do descarte voltam embaralhadas. O Quebra-Galho saiu do jogo. Vale também para os chefes.": "El mazo ya no se acaba: cuando queda vacío, las cartas del descarte vuelven barajadas. La Chapuza salió del juego. También vale para los jefes.",
       "A próxima magia já será copiada.": "El próximo hechizo ya será copiado.",
       "Nenhuma magia comum no seu descarte.": "Ningún hechizo común en tu descarte.",
       "Sua mesa está cheia.": "Tu mesa está llena.",
@@ -4843,7 +4848,6 @@
       "{0}: o escudo anulou o dano.": "{0}: el escudo anuló el daño.",
       "{0} bloqueou o dano.": "{0} bloqueó el daño.",
       "{0}: +{1} de vida.": "{0}: +{1} de vida.",
-      "{0}: baralho vazio, Quebra-Galho {1}/{2}.": "{0}: mazo vacío, Chapuza {1}/{2}.",
       "Mão cheia: {0} foi para o descarte.": "Mano llena: {0} fue al descarte.",
       "{0}: mão cheia, uma carta foi para o descarte.": "{0}: mano llena, una carta fue al descarte.",
       "{0} entrou em campo ({1}).": "{0} entró en juego ({1}).",
@@ -5147,7 +5151,6 @@
       "Próxima capturada custa {0} a menos": "La próxima capturada cuesta {0} menos",
       "Próxima capturada +{0}/+{0}": "Próxima capturada +{0}/+{0}",
       "A próxima arma que quebrar vira uma Kunai Dourada": "La próxima arma que se rompa se convierte en un Kunai Dorado",
-      "Quebra-Galho {0} de {1}": "Chapuza {0} de {1}",
       "{0}, custo {1}": "{0}, costo {1}",
       "Encerrar turno": "Terminar turno",
       "Turno rival": "Turno rival",
@@ -5306,7 +5309,6 @@
       "Baralho liberado: {0}": "Mazo desbloqueado: {0}",
       "Cartas de {0} já podem aparecer nos pagamentos.": "Las cartas de {0} ya pueden aparecer en los pagos.",
       "Missão fracassada": "Misión fracasada",
-      "Você comprou o quinto Quebra-Galho. Contrato rescindido por falta de pessoal.": "Robaste la quinta Chapuza. Contrato rescindido por falta de personal.",
       "Contrato rescindido. O próximo da fila já foi chamado.": "Contrato rescindido. Ya llamaron al siguiente de la fila.",
       "Voltar ao balcão": "Volver al mostrador",
       "Dez serviços cumpridos. A guilda carimbou o contrato e está procurando outra dívida para você.": "Diez servicios cumplidos. El gremio selló el contrato y está buscando otra deuda para ti.",
@@ -5351,7 +5353,6 @@
       "Ver de perto": "Ver de cerca",
       "Clique com o botão direito em qualquer carta. Pare o mouse ou toque em um termo em negrito para ler o que ele faz.": "Haz clic derecho en cualquier carta. Deja el mouse encima o toca un término en negrita para leer qué hace.",
       "Fim do baralho": "Fin del mazo",
-      "Cada compra vira um Quebra-Galho 1/1. Quem comprar o quinto perde.": "Cada robo se vuelve una Chapuza 1/1. Quien robe la quinta pierde.",
       "Toque a sineta ou aperte E.": "Toca la campanilla o presiona E.",
       "Contratos": "Contratos",
       "A letra, de F a SSS, é a classe do contrato da sua run. Missões mais difíceis pagam moedas a mais, e elas ficam na bolsa até você gastar.": "La letra, de F a SSS, es el rango del contrato de tu partida. Las misiones más difíciles pagan monedas de más, y quedan en la bolsa hasta que las gastes.",
@@ -5957,7 +5958,7 @@
         reqEvent: "criatura",
         reqText: "criaturas suas que entraram em campo",
         cooldown: 2,
-        whyNot: (g2) => g2.side.hand.length >= 7 ? t("Sua mão está cheia.") : g2.side.deck.length ? "" : t("Seu baralho acabou."),
+        whyNot: (g2) => g2.side.hand.length >= 7 ? t("Sua mão está cheia.") : g2.podeComprar() ? "" : t("Seu baralho acabou."),
         use: (g2) => g2.interview(3),
         cond: { de: "soma", chave: "criaturas.cacador", meta: 60, texto: "Ponha 60 criaturas em campo com o Caçador." }
       },
@@ -6476,7 +6477,7 @@
     barril: { cat: "secreta", secreta: true, nome: "Era Só um Barril", texto: "E era mesmo.", req: "Vença a Cobra no Barril sem quebrar nenhum barril.", quando: "venceu", ok: (x) => x.chefe === "cobra" && !x.l.barril, premio: verso("Barril", "#7a4636", "#a8673c", "M7 3h10q4 9 0 18H7q-4-9 0-18zM5 9h14M5 15h14") },
     ouvinte: { cat: "secreta", secreta: true, nome: "Deixa Ela Terminar", texto: "A história era ótima.", req: "Vença a Guerreira Blá-Blá-Blá jogando no máximo 2 cartas por turno.", quando: "venceu", ok: (x) => x.chefe === "blabla" && x.l.maxCartas <= 2, premio: titulo("Bom Ouvinte") },
     lobos: { cat: "secreta", secreta: true, nome: "Solidão Compartilhada", texto: "Agora são três lobos solitários.", req: "Vença o Lobo Solitário depois de ele encher a própria mesa.", quando: "venceu", ok: (x) => x.chefe === "lobo" && x.l.mesaCheia, premio: moldura("Lua Cheia", "radial-gradient(circle at calc(100% - 11px) 12px,#fff3c0 0 7px,transparent 8px),#4b3a78", "#f3f0e6") },
-    galho: { cat: "secreta", secreta: true, nome: "Quebrou o Galho", texto: "Clipe, chiclete e vitória.", req: "Dê o golpe final no chefe com um Quebra-Galho.", quando: "venceu", ok: (x) => x.golpe === "quebragalho", premio: titulo("Gambiarra Certificada") },
+    galho: { cat: "secreta", secreta: true, nome: "Quebrou o Galho", texto: "Clipe, chiclete e vitória.", req: "Vença uma luta em que o seu baralho recomeçou 2 vezes.", quando: "venceu", ok: (x) => (x.l.recomecou || 0) >= 2, premio: titulo("Gambiarra Certificada") },
     sineta: { cat: "secreta", secreta: true, nome: "Já Ouvimos", texto: "A atendente escondeu a sineta.", req: "Toque 30 vezes na sineta durante o turno do inimigo, na mesma luta.", quando: "luta", ok: (x) => x.l.toques >= 30, premio: sineta("Abafada", "#77708f", "#4d4763", "#c9c4d6", ["sineta", 0.6, 0.45]) },
     // ---------- engraçadas ----------
     justa: { cat: "secreta", secreta: true, nome: "Justa Causa", texto: "A causa foi você.", req: "No seu turno, perca 3 criaturas suas.", quando: "luta", ok: (x) => x.l.maxMinhas >= 3, premio: verso("Carta de Demissão", "#b92a58", "#d93a6a", "M3 6h18v13H3zM3 6l9 7 9-7") },
@@ -6597,6 +6598,7 @@
     Maldição: { forma: "Maldição(?=:)", texto: "Equipamento que você prende a uma criatura inimiga. A mesma maldição não acumula: a nova toma o lugar da igual. Maldições diferentes somam." },
     Descartar: { forma: "[Dd]escart(?:a[rm]?|ou|adas?|e(?= (?:até )?\\d| (?:a )?sua ))", texto: "Uma carta da sua mão vai para o descarte por efeito de outra. Aparecem 3 cartas sorteadas da sua mão, e você escolhe. Usar uma magia ou perder uma criatura não conta." },
     Revirar: { forma: "Revirar|Revirada", texto: "Aparecem 3 cartas sorteadas do seu descarte. Escolha uma: ela vai para a sua mão." },
+    "Do Além": { texto: "Quando o baralho acaba e as cartas do descarte voltam para ele, esta continua no descarte. Outros efeitos também não a embaralham de volta." },
     "Ao entrar": { cond: true, texto: "Ativa quando a criatura é jogada da mão. Não ativa se outra carta a invocar." },
     "Ao morrer": { cond: true, texto: "Ativa quando a criatura morre, inclusive por tributo." },
     "Ao descartar": { cond: true, texto: "Ativa quando a carta é descartada da sua mão por um efeito." },
@@ -6629,6 +6631,7 @@
         "Conta opcional, no botão do topo do menu: entre com e-mail e senha e continue do mesmo ponto em outro aparelho."
       ]],
       ["Regras da luta", [
+        "O baralho não acaba mais: quando fica vazio, as cartas do descarte voltam embaralhadas. O Quebra-Galho saiu do jogo. Vale também para os chefes.",
         "O inimigo não fica mais parado diante de uma criatura grande: se puder matá-la em 2 turnos, ataca para desgastá-la."
       ]]
     ],
@@ -7079,9 +7082,7 @@
     ossoduro: { name: "Osso Duro de Roer", icon: "☠️", text: "A cada 3 turnos dele, recebe um Cavaleiro Ossudo na mão.", conta: (side) => `${side.turns % 3}/3`, onTurnStart: (g2) => {
       if (g2.side.turns % 3 === 0) g2.give("ossudo");
     } },
-    oportunista: { name: "Fungo Oportunista", icon: "🦠", text: "Quando uma criatura sua perde ataque por uma maldição dele, ele compra 1 carta.", onWeaken: (g2) => {
-      if (g2.side.deck.length) g2.draw(1);
-    } },
+    oportunista: { name: "Fungo Oportunista", icon: "🦠", text: "Quando uma criatura sua perde ataque por uma maldição dele, ele compra 1 carta.", onWeaken: (g2) => g2.draw(1) },
     bruxa: { name: "Praga", icon: "🤢", text: "No fim do turno, se jogou uma magia, causa 1 de dano a você.", onTurnEnd: (g2) => {
       if (g2.side.spellsPlayed > 0) g2.damage(g2.foeHero, 1);
     } },
@@ -7312,7 +7313,6 @@
     aposentado: "Já foi aventureiro. Aí levou uma flechada no joelho.",
     mochileira: "Nunca entra em pânico. Nunca esquece a toalha.",
     pocao: "Vermelha cura, azul dá mana. Esta é meio roxa.",
-    quebragalho: "Um clipe, um chiclete e ele abre qualquer masmorra.",
     gosma_ficha: "Vale 1 de experiência. Não insista.",
     esqueleto_t: "Montado com peças de três jogos diferentes.",
     figurante: "Vestiu a camisa vermelha sem perguntar por quê.",
@@ -7456,7 +7456,6 @@
   var HAND_LIMIT = 7;
   var MAX_MANA = 7;
   var ENEMY_EXTRA_MANA = 1;
-  var FATIGUE_LIMIT = 5;
   var UNLOCK_ENEMY = "silverpawn";
   var LAST_ROUND = 10;
   var MIN_DECK = 8;
@@ -8310,8 +8309,7 @@
     e2.poison = 0;
     if (b2.active === "player") b2.cut = true;
     emit(b2, "rise", {}, t("{0} se levantou como um javali, com {1} de vida.", e2.name, vida));
-    const p2 = b2.sides.player;
-    for (let i = Math.min(2, p2.deck.length); i > 0; i--) draw(b2, "player");
+    draw(b2, "player", 2);
     return true;
   }
   function finish(b2, winner, reason) {
@@ -8515,22 +8513,30 @@
       emit(b2, "heal", { target: uid, n: real }, t("{0}: +{1} de vida.", def(c).name, real));
     }
   }
+  var doAlem = (c) => def(c).kw?.includes("Do Além");
+  var fica = (side, c) => doAlem(c) || side.returning.includes(c.uid);
+  var podeVoltar = (side) => side.discard.some((c) => !fica(side, c));
+  function recomeca(b2, s) {
+    const side = b2.sides[s], l2 = side.discard.filter((c) => !fica(side, c)).map(({ menos, menosTurno, ...c }) => c);
+    if (side.deck.length || !l2.length) return;
+    side.discard = side.discard.filter((c) => fica(side, c));
+    side.resets = (side.resets || 0) + 1;
+    side.deck = shuffle(b2, l2);
+    emit(b2, "shuffle", { side: s, n: l2.length, de: "descarte", reset: true, ...s === "player" && { ids: l2.map((c) => c.id) } }, t("{0}: o baralho recomeçou com {1} {1|carta|cartas} do descarte.", side.name, l2.length));
+  }
   function draw(b2, s, n = 1, fonte = null) {
     const side = b2.sides[s];
     for (let i = 0; i < n && !b2.winner; i++) {
-      let card = side.deck.shift();
-      if (!card) {
-        side.fatigue++;
-        card = { uid: b2.nextUid++, id: "quebragalho" };
-      }
+      recomeca(b2, s);
+      const card = side.deck.shift();
+      if (!card) return;
       if (side.hand.length < HAND_LIMIT) {
         side.hand.push(card);
-        emit(b2, "draw", { side: s, uid: card.uid, de: card.id === "quebragalho" ? "gerada" : "baralho", fonte }, card.id === "quebragalho" ? t("{0}: baralho vazio, Quebra-Galho {1}/{2}.", side.name, side.fatigue, FATIGUE_LIMIT) : "");
+        emit(b2, "draw", { side: s, uid: card.uid, de: "baralho", fonte });
       } else {
         if (!def(card).token) side.discard.push(card);
         emit(b2, "burn", { side: s, id: card.id }, s === "player" ? t("Mão cheia: {0} foi para o descarte.", def(card).name) : t("{0}: mão cheia, uma carta foi para o descarte.", side.name));
       }
-      if (side.fatigue >= FATIGUE_LIMIT) finish(b2, other(s), "deck");
     }
   }
   var autoSlot = (b2, s, open) => s === "enemy" ? pick(b2, open) : open[0];
@@ -9247,21 +9253,23 @@
       // embaralha no baralho até n magias do descarte, as últimas primeiro. skip: a magia que está sendo jogada
       // N cartas do descarte, ao acaso, voltam para o baralho
       recycle: (n) => {
-        const side = b2.sides[s], l2 = shuffle(b2, side.discard).slice(0, n);
+        const side = b2.sides[s], l2 = shuffle(b2, side.discard.filter((c) => !doAlem(c))).slice(0, n);
         side.discard = side.discard.filter((c) => !l2.includes(c));
         if (l2.length) intoDeck(b2, s, l2, "descarte");
       },
       recycleSpells: (n) => {
-        const side = b2.sides[s], l2 = side.discard.filter((c) => def(c).type === "magia").slice(-n);
+        const side = b2.sides[s], l2 = side.discard.filter((c) => def(c).type === "magia" && !doAlem(c)).slice(-n);
         side.discard = side.discard.filter((c) => !l2.includes(c));
         intoDeck(b2, s, l2, "descarte");
       },
+      podeComprar: () => !!b2.sides[s].deck.length || podeVoltar(b2.sides[s]),
       chance: () => rand(b2) < 0.5,
       ativa: (id) => ativa(b2, s, id),
       activations: () => Object.values(b2.sides[s].ativou).reduce((n, x) => n + x, 0),
       canHit: (c) => +(c.attacks > 0 && !c.stone && (!c.sick || hasKw(b2, c, "Investida"))),
       // Entrevista em Grupo: mostra as cartas do topo e espera a escolha (choose, em actions.js). Sem criatura, elas vão direto para o fundo.
       interview: (n) => {
+        recomeca(b2, s);
         const side = b2.sides[s], cartas = side.deck.splice(0, n);
         if (cartas.some((c) => def(c).type === "criatura")) {
           b2.escolha = { cartas };
@@ -9357,7 +9365,7 @@
       foePile: () => b2.sides[foe].discard.length,
       // a carta descartada volta para a mão no fim do turno
       returnLater: () => {
-        b2.sides[s].returning.push(extra.card);
+        if (extra.card) b2.sides[s].returning.push(extra.card);
       },
       minhaVez: () => b2.active === s,
       // restaura n de um personagem ferido aliado, ao acaso: o herói ou uma criatura
@@ -9525,7 +9533,7 @@
       mana: 0,
       maxMana: 0,
       turns: 0,
-      fatigue: 0,
+      resets: 0,
       hand: deck.splice(0, START_HAND + sum("extraCards")),
       deck,
       board: [],
@@ -9707,7 +9715,7 @@
     const card = playable.find((c) => def(c).ai === "inverter"), side = b2.sides[s], ganho = (c) => c.hp - c.atk;
     if (!card) return null;
     const meus = side.board.filter((c) => !c.home && c.hp > 0), pronto = meus.filter((c) => canAttack(b2, c) && ganho(c) >= 2).sort((x, y) => ganho(y) - ganho(x))[0];
-    const neutro = side.deck.length > 6 && side.hand.length <= 5 ? meus.find((c) => Math.abs(ganho(c)) <= 1) : null, t2 = pronto || neutro;
+    const neutro = side.hand.length <= 5 ? meus.find((c) => Math.abs(ganho(c)) <= 1) : null, t2 = pronto || neutro;
     return t2 ? { t: "play", uid: card.uid, targets: [t2.uid] } : null;
   }
   function removalAction(b2, s, playable) {
@@ -9839,7 +9847,7 @@
     baile_mortos: (x) => x.se(x.side.board.length <= 1),
     agora_meu: (x) => x.se(x.side.board.length <= 2),
     pega: (x) => x.se(true),
-    casamento_relampago: (x) => x.se(x.side.deck.length > 6 && x.side.hand.length <= 2),
+    casamento_relampago: (x) => x.se(x.side.hand.length <= 2),
     mensagem_repetida: (x) => x.se(x.side.hand.length >= 6 || x.side.hand.some((c) => def(c).onDiscard)),
     pacote_petisco: (x) => x.se(true),
     casa_assombrada: (x) => x.se(x.falta("casa_assombrada")),
@@ -9884,7 +9892,7 @@
       foes,
       hero: "hero:" + other(s),
       eu: "hero:" + s,
-      compra: side.deck.length > 6 && side.hand.length <= 5,
+      compra: side.hand.length <= 5,
       um: (t2) => t2 === void 0 ? null : [t2],
       se: (ok) => ok ? [] : null,
       soma: (l2) => l2.reduce((n, c) => n + value(b2, c), 0),
@@ -9953,7 +9961,7 @@
     if (extra && (!creature || def(extra).ai === "invocar" && side.board.length <= SLOTS - 2 && def(extra).cost >= def(side.hand.find((c) => c.uid === creature.uid)).cost)) return { t: "play", uid: extra.uid };
     const custo = (c) => c ? getCost(b2, s, side.hand.find((x) => x.uid === c.uid)) : 0;
     const compra2 = by("comprar");
-    if (compra2 && side.hand.length <= 5 && side.deck.length > 6 && (!creature || side.board.length >= 2 || side.mana >= custo(creature) + custo(compra2))) return { t: "play", uid: compra2.uid };
+    if (compra2 && side.hand.length <= 5 && (!creature || side.board.length >= 2 || side.mana >= custo(creature) + custo(compra2))) return { t: "play", uid: compra2.uid };
     const solta5 = by("sempre");
     if (solta5 && (!creature || side.board.length >= 2 || side.mana >= custo(creature) + custo(solta5))) return { t: "play", uid: solta5.uid };
     if (creature) return creature;
@@ -10374,6 +10382,7 @@ ${caixas}<path d="M88 288q14-26 24-6t24-4 26 0 30-4" fill="none" stroke="#3d4aa8
     Recuar: '<path class="c" d="M18 6L4 18l14 12v-7h16V13H18z"/><path d="M12 36h22"/>',
     Rastrear: '<ellipse class="c" cx="20" cy="26" rx="9" ry="8"/><path class="c" d="M8 12v6M16 7v6M24 7v6M32 12v6"/>',
     Descartar: '<path class="c" d="M12 4h16v18H12z"/><path d="M20 14v18M13 26l7 8 7-8M5 37h30"/>',
+    "Do Além": '<path class="c" d="M9 34V17a11 11 0 0 1 22 0v17l-5-4-6 4-6-4z"/><path d="M16 18v2M24 18v2"/>',
     Revirar: '<path class="c" d="M5 20h30v15H5z"/><path d="M20 27V6M13 12l7-8 7 8"/>',
     Calar: '<path class="c" d="M5 7h30v20H20l-8 8v-8H5z"/><path d="M14 12l12 10M26 12L14 22"/>',
     Inverter: '<path d="M12 34V10M28 6v24"/><path class="c" d="M4 14l8-10 8 10zM20 26l8 10 8-10z"/>',
@@ -14321,6 +14330,9 @@ ${caixas}<path d="M88 288q14-26 24-6t24-4 26 0 30-4" fill="none" stroke="#3d4aa8
         l2.origem = ev.uid === "hero:player" ? "arma" : p2.board.find((c) => c.uid === ev.uid)?.id ?? null;
         if (l2.origem) l2.agiu = true;
         break;
+      case "shuffle":
+        if (ev.reset && meu) l2.recomecou = (l2.recomecou || 0) + 1;
+        break;
       case "power":
         l2.agiu = l2.poder = true;
         l2.origem = null;
@@ -15509,7 +15521,6 @@ ${moeda(796, 922)}${moeda(768, 934)}${moeda(806, 942)}</g>`);
     capanga: ["corrida", 1],
     figurante: ["aplauso", 1],
     substituto: ["pop_gente", 1],
-    quebragalho: ["ferramentas", 1],
     aposentado: ["velho", 1],
     mochileira: ["mochila", 1],
     cauboi: ["cauboi", 1],
@@ -16964,7 +16975,6 @@ ${runs ? "" : `<p>${t("Sua ficha está em branco. Termine uma run e ela começa 
     barra($2("#rmana"), e2.mana, e2.maxMana);
     $2("#turno").textContent = t("Turno {0}", Math.max(1, p2.turns));
     $2("#deck .num").textContent = p2.deck.length;
-    $2("#deck").classList.toggle("pouco", p2.deck.length <= 2);
     const D2 = p2.discard.length;
     $2("#descarte .num").textContent = D2 || "";
     poe2($2("#folhas"), Array.from({ length: Math.min(4, D2) }, (_, i) => `<path class="o" style="stroke-width:4" fill="${["#f3f0e6", "#f4be3f", "#8fa8ee", "#8fd0b2"][i]}" d="M${14 + i * 2} ${92 - i * 13}l58-${6 + i * 3} 4 20-60 7z"/>`).join(""));
@@ -16986,7 +16996,7 @@ ${runs ? "" : `<p>${t("Sua ficha está em branco. Termine uma run e ela começa 
       y.className = "num" + cor(w.dur, CARDS[w.id].dur);
     }
     poe2($2("#fumaca"), Array.from({ length: p2.smoke }, () => `<i>${us("fumo")}</i>`).join(""));
-    $2("#estado").innerHTML = [p2.copyNext && t("Próxima magia em dobro"), p2.stepped && t("Arma alcança o chefe"), p2.charge && t("Próximo turno: arma +{0}, só contra criaturas", p2.charge), p2.noFace && t("Arma só ataca criaturas neste turno"), p2.weapon?.garantia && t("Arma na garantia"), p2.immune && t("Imune a dano"), p2.heroStone && t("Seu herói virou pedra"), e2.glare && t("Sem óculos: quem atacar vira pedra"), hidden(s, "enemy") && t("A Cobra se escondeu: quebre o barril dela ou sofra 4"), e2.mines && (e2.mines > 1 ? t("Mina no chão: sua próxima criatura sofre 3 ({0} minas)", e2.mines) : t("Mina no chão: sua próxima criatura sofre 3")), p2.mines && t("Mina no chão: a próxima criatura dele sofre 3"), s.active === "player" && mostra && e2.turns > 0 && !e2.turn.hurt && e2.passives.includes("olhempramim") && t("Ele quer atenção: cause dano a ele ou sofra 3"), s.active === "player" && mostra && cardLimit(s, "player") && t("Ela vai pular seu turno: mais {0} {0|carta|cartas}", cardLimit(s, "player") - p2.cardsPlayed), s.active === "player" && mostra && e2.passives.some((i) => PASSIVES[i].mutes?.(e2, p2)) && t("Sua próxima criatura entra calada"), e2.nextOf.rato && t("Próximo rato dele: +{0} de ataque", e2.nextOf.rato), e2.shield && (e2.shield > 1 ? t("Escudo dele: anula os próximos {0} danos", e2.shield) : t("Escudo dele: anula o próximo dano")), p2.shield && t("Seu escudo anula o próximo dano"), p2.spellNull && (p2.spellNull > 1 ? t("Suas próximas {0} magias serão anuladas", p2.spellNull) : t("Sua próxima magia será anulada")), ...e2.agenda.map((x) => t("{0} dele chega em {1} {1|turno|turnos}", CARDS[x.id].name, x.turns || 1)), ...p2.agenda.map((x) => t("Sua {0} chega em {1} {1|turno|turnos}", CARDS[x.id].name, x.turns || 1)), p2.nextBuff && t("Próxima criatura +{0}/+{1}", p2.nextBuff.atk, p2.nextBuff.hp), p2.capNext?.menos && t("Próxima capturada custa {0} a menos", p2.capNext.menos), p2.capNext?.bonus && t("Próxima capturada +{0}/+{0}", p2.capNext.bonus), p2.dourada && t("A próxima arma que quebrar vira uma Kunai Dourada"), p2.fatigue && t("Quebra-Galho {0} de {1}", p2.fatigue, FATIGUE_LIMIT)].filter(Boolean).map((x) => `<span>${x}</span>`).join("");
+    $2("#estado").innerHTML = [p2.copyNext && t("Próxima magia em dobro"), p2.stepped && t("Arma alcança o chefe"), p2.charge && t("Próximo turno: arma +{0}, só contra criaturas", p2.charge), p2.noFace && t("Arma só ataca criaturas neste turno"), p2.weapon?.garantia && t("Arma na garantia"), p2.immune && t("Imune a dano"), p2.heroStone && t("Seu herói virou pedra"), e2.glare && t("Sem óculos: quem atacar vira pedra"), hidden(s, "enemy") && t("A Cobra se escondeu: quebre o barril dela ou sofra 4"), e2.mines && (e2.mines > 1 ? t("Mina no chão: sua próxima criatura sofre 3 ({0} minas)", e2.mines) : t("Mina no chão: sua próxima criatura sofre 3")), p2.mines && t("Mina no chão: a próxima criatura dele sofre 3"), s.active === "player" && mostra && e2.turns > 0 && !e2.turn.hurt && e2.passives.includes("olhempramim") && t("Ele quer atenção: cause dano a ele ou sofra 3"), s.active === "player" && mostra && cardLimit(s, "player") && t("Ela vai pular seu turno: mais {0} {0|carta|cartas}", cardLimit(s, "player") - p2.cardsPlayed), s.active === "player" && mostra && e2.passives.some((i) => PASSIVES[i].mutes?.(e2, p2)) && t("Sua próxima criatura entra calada"), e2.nextOf.rato && t("Próximo rato dele: +{0} de ataque", e2.nextOf.rato), e2.shield && (e2.shield > 1 ? t("Escudo dele: anula os próximos {0} danos", e2.shield) : t("Escudo dele: anula o próximo dano")), p2.shield && t("Seu escudo anula o próximo dano"), p2.spellNull && (p2.spellNull > 1 ? t("Suas próximas {0} magias serão anuladas", p2.spellNull) : t("Sua próxima magia será anulada")), ...e2.agenda.map((x) => t("{0} dele chega em {1} {1|turno|turnos}", CARDS[x.id].name, x.turns || 1)), ...p2.agenda.map((x) => t("Sua {0} chega em {1} {1|turno|turnos}", CARDS[x.id].name, x.turns || 1)), p2.nextBuff && t("Próxima criatura +{0}/+{1}", p2.nextBuff.atk, p2.nextBuff.hp), p2.capNext?.menos && t("Próxima capturada custa {0} a menos", p2.capNext.menos), p2.capNext?.bonus && t("Próxima capturada +{0}/+{0}", p2.capNext.bonus), p2.dourada && t("A próxima arma que quebrar vira uma Kunai Dourada")].filter(Boolean).map((x) => `<span>${x}</span>`).join("");
     $2("#rbarril").hidden = !e2.barrel;
     $2("#rbarril .num").textContent = e2.barrel;
     const jeito = e2.once.rise && figura !== "_caido" ? "_javali" : hidden(s, "enemy") ? "_oculta" : e2.fase ? "_" + e2.fase : e2.glare ? "_olhar" : e2.stress ? "_" + e2.stress : "";
@@ -18324,10 +18334,11 @@ ${runs ? "" : `<p>${t("Sua ficha está em branco. Termine uma run e ela começa 
       const meu = ev.side === "player", P = PILHA[ev.side], A2 = ev.de === "descarte" ? meu ? { x: 1850, y: 980 } : { x: 1100, y: 60 } : ev.de === "mao" ? meu ? { x: 965, y: 900 } : { x: 700, y: 60 } : U.has(ev.fonte) ? lugar2(ev.fonte) : meu ? { x: 960, y: 560 } : { x: 960, y: 190 }, n = Math.min(3, ev.n), g2 = ger;
       desenha(ev.snap);
       som("papel");
+      if (ev.reset && meu) salto({ x: P.x - 330, y: P.y - 130 }, t("Baralho renovado!"), "#8fe3ff");
       await Promise.all(Array.from({ length: n }, async (_, i) => {
         await esp2(i * 110);
         if (g2 !== ger) return;
-        const f = mk(ev.ids?.[i] ?? "quebragalho", "voa"), k = (i - (n - 1) / 2) * 120, s = meu ? 0.5 : 0.32, op = { duration: meu ? 620 : 420, easing: "cubic-bezier(.4,0,.3,1)" };
+        const f = mk(ev.ids?.[i] ?? "cavaleiro", "voa"), k = (i - (n - 1) / 2) * 120, s = meu ? 0.5 : 0.32, op = { duration: meu ? 620 : 420, easing: "cubic-bezier(.4,0,.3,1)" };
         f.style.zIndex = 74;
         st2.append(f);
         deCostas(f, meu ? costasMinhas() : COSTAS_DELE, meu ? [0.62, 1] : [0, 1], op);
@@ -18821,7 +18832,7 @@ ${novo ? `<div class="chao" style="left:120px;top:950px;width:700px;height:90px"
       const s = run.stats.at(-1);
       return desfecho(t("Missão cumprida!"), t("{0} aceitou os termos. A guilda já descontou a parte dela.", ENEMIES[s.enemyId].name) + (s.moedas ? " " + t("{0} {0|moeda|moedas} na bolsa.", s.moedas) : ""), t("Receber pagamento"), "segue") + (liberou ? `<div class="liberou"><b>${t("Baralho liberado: {0}", CLASSES[run.cls].novo.name)}</b><span>${t("Cartas de {0} já podem aparecer nos pagamentos.", CLASSES[run.cls].archetypes[CLASSES[run.cls].novo.arch])}</span></div>` : "");
     },
-    derrota: () => desfecho(t("Missão fracassada"), run.stats.at(-1).reason === "deck" ? t("Você comprou o quinto Quebra-Galho. Contrato rescindido por falta de pessoal.") : t("Contrato rescindido. O próximo da fila já foi chamado."), t("Voltar ao balcão"), "menu", 180) + novidades(run) + doMes(run),
+    derrota: () => desfecho(t("Missão fracassada"), t("Contrato rescindido. O próximo da fila já foi chamado."), t("Voltar ao balcão"), "menu", 180) + novidades(run) + doMes(run),
     // Conclusão da run: resumo do baralho, dos turnos e das passivas, com as dez lutas embaixo.
     final: () => `${fundo("guilda")}<div class="chao" style="left:270px;top:920px;width:520px;height:80px"></div>${quem()}<div class="nomefim">${CLASSES[run.cls].name}${tituloEmUso()}</div>${QUITADO}${doMes(run)}${novidades(run).replace('class="novas"', 'class="novas alto"')}<h1 style="left:960px;top:70px;width:900px;font-size:92px">${t("Dívida quitada!")}</h1><p style="left:964px;top:186px;width:820px">${t("Dez serviços cumpridos. A guilda carimbou o contrato e está procurando outra dívida para você.")}</p>
 ${liberou3 ? `<div class="liberou fim"><b>${t("Baralho liberado: {0}", CLASSES[run.cls].terceiro.name)}</b><span>${t("As cartas dele já podem aparecer nas próximas runs.")}</span></div>` : ""}<div class="resumo">${run.passives.map((k) => `<i data-ps="${k}" tabindex="0" role="img" aria-label="${PASSIVES[k].name}">${quadro2("p_" + k)}</i>`).join("")}</div>${lutas()}<button class="btn" data-a="menu" style="left:960px;top:900px">${t("Voltar ao balcão")}</button><button class="btn sec" data-a="baralho" style="left:1310px;top:900px">${t("Ver baralho")}</button>${run.dia ? `<button class="btn sec" data-a="copiadia" style="left:1570px;top:900px;white-space:nowrap">${t("Copiar resultado")}</button>` : ""}${run.debug ? '<button class="btn sec" data-a="denovo" style="left:1590px;top:900px">De novo</button>' : ""}`,
@@ -18970,13 +18981,13 @@ ${liberou3 ? `<div class="liberou fim"><b>${t("Baralho liberado: {0}", CLASSES[r
   }
   var invocadas = (id) => ({ ratos: ["rato_ficha", "ratazana_real"], slime: ["gosma_ficha", "gosmicula"], goblins: ["caixa", "goblin_ficha"], bruxa: ["lama", "sapo_ficha"], troll: ["pedrinha"], mimico: ["bau_ficha", "espada_ficha"], disco: ["homenzinho_ficha"], silverpawn: ["fa_ficha"], medusa: ["atena"], flautista: ["rato_fa", "ratinho", "tartaruguinha"], semcabeca: ["cavalinho", "aldeao_furioso"], paladino: ["estatua_feia"], lince: ["espada_madeira", "espada_montanha"], cobra: ["barril", "guarda_plantao", "reforco", "soldado48"], contrario: ["valdir"], blabla: ["missao_prin"], rodolf: ["irmao2", "irmao3", "recruta_orc", "presas"] }[id] || []).filter((c) => CARDS[c] && !ENEMIES[id].deck[c]);
   var livro = { parte: "cartas", pas: "cacador", aba: "cacador", sub: 0, ini: 0 };
-  var COMO = `<div class="regras"><div><b>${t("Vencer")}</b>${t("Zere a vida do chefe antes que ele zere a sua.")}</div><div><b>${t("Mesa vazia")}</b>${t("O herói só pode ser atacado se não houver criaturas do lado dele. Ímpeto e magias ignoram isso.")}</div><div><b>${t("Mana")}</b>${t("Sobe 1 por turno, até 7. O que sobra não passa para o próximo turno.")}</div><div><b>${t("Criaturas")}</b>${t("Cada lado tem três colunas. Uma criatura espera um turno para atacar.")}</div><div><b>${t("Jogar e atacar")}</b>${t("Arraste, ou clique na carta ou criatura e depois no alvo. Com a arma, clique no seu retrato. Esc cancela.")}</div><div><b>${t("Teclado")}</b>${t("1 a 7 escolhem a carta da mão. E encerra o turno, M liga ou desliga o som, H abre o histórico e Esc abre a saída.")}</div><div><b>${t("Ver de perto")}</b>${t("Clique com o botão direito em qualquer carta. Pare o mouse ou toque em um termo em negrito para ler o que ele faz.")}</div><div><b>${t("Fim do baralho")}</b>${t("Cada compra vira um Quebra-Galho 1/1. Quem comprar o quinto perde.")}</div><div><b>${t("Encerrar turno")}</b>${t("Toque a sineta ou aperte E.")}</div><div><b>${t("Contratos")}</b>${t("A letra, de F a SSS, é a classe do contrato da sua run. Missões mais difíceis pagam moedas a mais, e elas ficam na bolsa até você gastar.")}</div></div>`;
+  var COMO = `<div class="regras"><div><b>${t("Vencer")}</b>${t("Zere a vida do chefe antes que ele zere a sua.")}</div><div><b>${t("Mesa vazia")}</b>${t("O herói só pode ser atacado se não houver criaturas do lado dele. Ímpeto e magias ignoram isso.")}</div><div><b>${t("Mana")}</b>${t("Sobe 1 por turno, até 7. O que sobra não passa para o próximo turno.")}</div><div><b>${t("Criaturas")}</b>${t("Cada lado tem três colunas. Uma criatura espera um turno para atacar.")}</div><div><b>${t("Jogar e atacar")}</b>${t("Arraste, ou clique na carta ou criatura e depois no alvo. Com a arma, clique no seu retrato. Esc cancela.")}</div><div><b>${t("Teclado")}</b>${t("1 a 7 escolhem a carta da mão. E encerra o turno, M liga ou desliga o som, H abre o histórico e Esc abre a saída.")}</div><div><b>${t("Ver de perto")}</b>${t("Clique com o botão direito em qualquer carta. Pare o mouse ou toque em um termo em negrito para ler o que ele faz.")}</div><div><b>${t("Fim do baralho")}</b>${t("As cartas do descarte voltam embaralhadas para o baralho, dos dois lados. As que têm Do Além ficam lá.")}</div><div><b>${t("Encerrar turno")}</b>${t("Toque a sineta ou aperte E.")}</div><div><b>${t("Contratos")}</b>${t("A letra, de F a SSS, é a classe do contrato da sua run. Missões mais difíceis pagam moedas a mais, e elas ficam na bolsa até você gastar.")}</div></div>`;
   var PARTES = { cartas: t("Cartas"), classes: t("Classes"), passivas: t("Passivas"), palavras: t("Palavras-chave"), chefes: t("Chefes"), jogar: t("Como jogar") };
   var semFicha = (l2) => l2.sort((x, y) => !!CARDS[x].descoberta - !!CARDS[y].descoberta || !!CARDS[x].token - !!CARDS[y].token || CARDS[x].cost - CARDS[y].cost || CARDS[x].name.localeCompare(CARDS[y].name));
   function gruposDe(aba3) {
     if (aba3 === "inimigas") return Array.from({ length: LAST_ROUND }, (_, i) => [t("Rodada {0}", i + 1), Object.keys(ENEMIES).filter((id) => ENEMIES[id].round === i + 1)]);
     const todas4 = Object.keys(CARDS);
-    if (aba3 === "neutras") return [[t("Neutras"), semFicha([...todas4.filter((id) => CARDS[id].arch === "neutra"), "quebragalho"])]];
+    if (aba3 === "neutras") return [[t("Neutras"), semFicha(todas4.filter((id) => CARDS[id].arch === "neutra"))]];
     const C = CLASSES[aba3], fichas2 = FICHAS[aba3], x = { novas: TESTE || liberado(aba3), terceiras: TESTE || tem3(aba3) }, solto = (id) => liberada(x, CARDS[id]);
     return [[t("Iniciais"), semFicha([...new Set(C.deck)])], ...["novo", "terceiro"].filter((k) => C[k] && x[k === "novo" ? "novas" : "terceiras"]).map((k) => [C[k].name, semFicha([...new Set(C[k].deck)])]), ...Object.entries(C.archetypes).filter(([k]) => tipoLiberado(x, C, k)).map(([k, n]) => [n, semFicha(todas4.filter((id) => CARDS[id].arch === k && !C.deck.includes(id) && !CARDS[id].inicial && !CARDS[id].token && solto(id)))]), ...[[t("Especiais ★"), semFicha(todas4.filter((id) => CARDS[id].special === aba3 && solto(id)))]].filter(([, l2]) => l2.length), [t("Fichas"), fichas2.filter((id) => solto(id) && (x.novas || !CARDS[id].novo))]];
   }
@@ -19467,12 +19478,12 @@ ${liberou3 ? `<div class="liberou fim"><b>${t("Baralho liberado: {0}", CLASSES[r
   });
   dicaObj($2("#deck"), () => {
     const p2 = V.sides.player;
-    return [t("Seu baralho"), t("{0} {0|carta restante|cartas restantes}.", p2.deck.length) + " " + t("Clique para ver a ordem.") + (p2.fatigue ? " " + t("Quebra-Galho {0} de {1}", p2.fatigue, FATIGUE_LIMIT) + "." : ""), 1440, 800];
+    return [t("Seu baralho"), t("{0} {0|carta restante|cartas restantes}.", p2.deck.length) + " " + t("Clique para ver a ordem.") + " " + t("Quando ele acabar, as cartas do descarte voltam."), 1440, 800];
   });
   dicaObj($2("#descarte"), () => [t("Descarte"), t("{0} {0|carta|cartas}.", V.sides.player.discard.length) + " " + t("Clique para ver."), 1560, 800]);
   dicaObj($2("#rivaldeck"), () => {
     const e2 = V.sides.enemy;
-    return [t("Baralho do chefe"), t("{0} {0|carta|cartas} no baralho e {1} na mão.", e2.deck.length, e2.hand.length) + " " + t("Clique para ver o descarte dele.") + (e2.fatigue ? " " + t("Quebra-Galho {0} de {1}", e2.fatigue, FATIGUE_LIMIT) + "." : ""), 470, 110];
+    return [t("Baralho do chefe"), t("{0} {0|carta|cartas} no baralho e {1} na mão.", e2.deck.length, e2.hand.length) + " " + t("Clique para ver o descarte dele."), 470, 110];
   });
   function verPilha(k) {
     if (!V || !T_.hidden || sel || V.phase === "mulligan" || $2("#cartas").className) return;

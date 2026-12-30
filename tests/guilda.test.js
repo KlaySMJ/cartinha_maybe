@@ -147,5 +147,5 @@ test('Condições: a contagem libera descobertas e poderes uma vez só, e conqui
 
 test('Luta com características e poder alternativo joga até o fim, contra todos os chefes', async () => {
   const { enemyTurn } = await import('../src/engine/ai/index.js');
-  for (const id in ENEMIES) for (const cls in CLASSES) { const run = newRun(3, cls, { nivel: 10, poder: Object.keys(CLASSES[cls].poderes)[0] }); run.round = ENEMIES[id].round; run.enemies[run.round - 1] = id; const b = B.createBattle(lutaDe(run)); B.mulligan(b, []); for (let i = 0; i < 80 && !b.winner; i++) b.active === 'player' ? B.endTurn(b) : enemyTurn(b); assert.ok(b.winner); }
+  for (const id in ENEMIES) for (const cls in CLASSES) { const run = newRun(3, cls, { nivel: 10, poder: Object.keys(CLASSES[cls].poderes)[0] }); run.round = ENEMIES[id].round; run.enemies[run.round - 1] = id; const b = B.createBattle(lutaDe(run)); B.mulligan(b, []); for (let i = 0; i < 200 && !b.winner; i++) b.active === 'player' ? B.endTurn(b) : enemyTurn(b); assert.ok(b.winner); }
 });

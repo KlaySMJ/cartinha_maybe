@@ -8,7 +8,7 @@ import { PASSIVES } from '../../data/passives/index.js';
 import { ENEMIES } from '../../data/enemies/index.js';
 import { ARMA_DEMAIS, FORA_DO_RASTRO } from '../../data/rastro.js';
 import { liberada } from '../../data/liberada.js';
-import { FATIGUE_LIMIT, HAND_LIMIT, SLOTS } from '../../data/config.js';
+import { HAND_LIMIT, SLOTS } from '../../data/config.js';
 import { pick, rand, shuffle } from '../rng.js';
 import { finish, resolveDeaths } from './deaths.js';
 import { emit } from './events.js';
@@ -172,19 +172,30 @@ export function healCreature(b, uid, n) {
   if (real > 0) { c.hp += real; emit(b, 'heal', { target: uid, n: real }, t('{0}: +{1} de vida.', def(c).name, real)); }
 }
 // fonte: criatura ou magia de campo que causou a compra, só para a animação.
+// Do Além: a carta não sai do descarte para o baralho.
+const doAlem = c => def(c).kw?.includes('Do Além');
+// Quem já vai voltar para a mão no fim do turno (Fênix, Machado Voador) também espera no descarte.
+const fica = (side, c) => doAlem(c) || side.returning.includes(c.uid);
+export const podeVoltar = side => side.discard.some(c => !fica(side, c));
+// O baralho acabou: as cartas do descarte voltam embaralhadas, sem descontos presos a elas (regra de K, 30/12). Vale para os dois lados.
+export function recomeca(b, s) {
+  const side = b.sides[s], l = side.discard.filter(c => !fica(side, c)).map(({ menos, menosTurno, ...c }) => c);
+  if (side.deck.length || !l.length) return;
+  side.discard = side.discard.filter(c => fica(side, c)); side.resets = (side.resets || 0) + 1; side.deck = shuffle(b, l);
+  emit(b, 'shuffle', { side: s, n: l.length, de: 'descarte', reset: true, ...(s === 'player' && { ids: l.map(c => c.id) }) }, t('{0}: o baralho recomeçou com {1} {1|carta|cartas} do descarte.', side.name, l.length));
+}
+// Baralho e descarte vazios: não compra nada.
 export function draw(b, s, n = 1, fonte = null) {
   const side = b.sides[s];
   for (let i = 0; i < n && !b.winner; i++) {
-    let card = side.deck.shift();
-    if (!card) { side.fatigue++; card = { uid: b.nextUid++, id: 'quebragalho' }; }
+    recomeca(b, s); const card = side.deck.shift(); if (!card) return;
     if (side.hand.length < HAND_LIMIT) {
       side.hand.push(card);
-      emit(b, 'draw', { side: s, uid: card.uid, de: card.id === 'quebragalho' ? 'gerada' : 'baralho', fonte }, card.id === 'quebragalho' ? t('{0}: baralho vazio, Quebra-Galho {1}/{2}.', side.name, side.fatigue, FATIGUE_LIMIT) : '');
+      emit(b, 'draw', { side: s, uid: card.uid, de: 'baralho', fonte });
     } else {
       if (!def(card).token) side.discard.push(card);
       emit(b, 'burn', { side: s, id: card.id }, s === 'player' ? t('Mão cheia: {0} foi para o descarte.', def(card).name) : t('{0}: mão cheia, uma carta foi para o descarte.', side.name));
     }
-    if (side.fatigue >= FATIGUE_LIMIT) finish(b, other(s), 'deck');
   }
 }
 // Coluna usada quando ninguém escolheu: sorteada para o inimigo, a mais à esquerda para o jogador.
@@ -725,15 +736,16 @@ export function ctx(b, s, extra = {}) {
     equipToDeck: () => { const side = b.sides[s], i = side.discard.findIndex(c => c.uid === extra.equip?.uid); if (i >= 0) intoDeck(b, s, side.discard.splice(i, 1), 'descarte'); },
     // embaralha no baralho até n magias do descarte, as últimas primeiro. skip: a magia que está sendo jogada
     // N cartas do descarte, ao acaso, voltam para o baralho
-    recycle: n => { const side = b.sides[s], l = shuffle(b, side.discard).slice(0, n); side.discard = side.discard.filter(c => !l.includes(c)); if (l.length) intoDeck(b, s, l, 'descarte'); },
-    recycleSpells: n => { const side = b.sides[s], l = side.discard.filter(c => def(c).type === 'magia').slice(-n); side.discard = side.discard.filter(c => !l.includes(c)); intoDeck(b, s, l, 'descarte'); },
+    recycle: n => { const side = b.sides[s], l = shuffle(b, side.discard.filter(c => !doAlem(c))).slice(0, n); side.discard = side.discard.filter(c => !l.includes(c)); if (l.length) intoDeck(b, s, l, 'descarte'); },
+    recycleSpells: n => { const side = b.sides[s], l = side.discard.filter(c => def(c).type === 'magia' && !doAlem(c)).slice(-n); side.discard = side.discard.filter(c => !l.includes(c)); intoDeck(b, s, l, 'descarte'); },
+    podeComprar: () => !!b.sides[s].deck.length || podeVoltar(b.sides[s]),
     chance: () => rand(b) < .5,
     ativa: id => ativa(b, s, id),
     activations: () => Object.values(b.sides[s].ativou).reduce((n, x) => n + x, 0),
     canHit: c => +(c.attacks > 0 && !c.stone && (!c.sick || hasKw(b, c, 'Investida'))),
     // Entrevista em Grupo: mostra as cartas do topo e espera a escolha (choose, em actions.js). Sem criatura, elas vão direto para o fundo.
     interview: n => {
-      const side = b.sides[s], cartas = side.deck.splice(0, n);
+      recomeca(b, s); const side = b.sides[s], cartas = side.deck.splice(0, n);
       if (cartas.some(c => def(c).type === 'criatura')) { b.escolha = { cartas }; return; }
       side.deck.push(...cartas); emit(b, 'banner', { text2: t('Nenhum candidato!'), side: s });
     },
@@ -784,7 +796,7 @@ export function ctx(b, s, extra = {}) {
     hitAll: n => { g.damageMany(g.theirs().map(c => c.uid), n); if (!b.winner) g.damage(g.foeHero, n); },
     foePile: () => b.sides[foe].discard.length,
     // a carta descartada volta para a mão no fim do turno
-    returnLater: () => { b.sides[s].returning.push(extra.card); },
+    returnLater: () => { if (extra.card) b.sides[s].returning.push(extra.card); },
     minhaVez: () => b.active === s,
     // restaura n de um personagem ferido aliado, ao acaso: o herói ou uma criatura
     healAny: n => { const side = b.sides[s], l = [...(side.hp < side.maxHp ? ['hero'] : []), ...side.board.filter(c => c.hp > 0 && c.hp < c.maxHp).map(c => c.uid)]; if (!l.length) return false; const q = pick(b, l); g.heal(n, q); return true; },

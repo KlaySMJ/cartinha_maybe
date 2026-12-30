@@ -114,5 +114,5 @@ test('Classe completa: três baralhos, no Serviço do Dia, e a run anda até o f
   for (const id of [...CLASSES.eghoul.deck, 'fantasminha', 'heroi_eghoul', 'p_contatos_antigos']) assert.ok(drawn().includes(id), id);
 });
 test('Lutas inteiras contra todos os chefes: terminam, e o estado é só dados', () => {
-  for (const enemyId of Object.keys(ENEMIES)) { const run = debugRun(9, 'eghoul', enemyId), b = B.createBattle(lutaDe(run)); B.mulligan(b, []); for (let i = 0; i < 80 && !b.winner; i++) { b.active === 'player' ? turno(b, { ...NIVEIS.rapido, feixe: 2, finais: 1, respostas: 1 }) : enemyTurn(b); assert.deepEqual(JSON.parse(JSON.stringify(b)), b); assert.ok(b.sides.player.hand.length <= 7); } assert.ok(b.winner, enemyId); }
+  for (const enemyId of Object.keys(ENEMIES)) { const run = debugRun(9, 'eghoul', enemyId), b = B.createBattle(lutaDe(run)); B.mulligan(b, []); for (let i = 0; i < 200 && !b.winner; i++) { b.active === 'player' ? turno(b, { ...NIVEIS.rapido, feixe: 2, finais: 1, respostas: 1 }) : enemyTurn(b); assert.deepEqual(JSON.parse(JSON.stringify(b)), b); assert.ok(b.sides.player.hand.length <= 7); } assert.ok(b.winner, enemyId); }
 });

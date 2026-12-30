@@ -73,7 +73,7 @@ function flipAction(b, s, playable) {
   const card = playable.find(c => def(c).ai === 'inverter'), side = b.sides[s], ganho = c => c.hp - c.atk;
   if (!card) return null;
   const meus = side.board.filter(c => !c.home && c.hp > 0), pronto = meus.filter(c => canAttack(b, c) && ganho(c) >= 2).sort((x, y) => ganho(y) - ganho(x))[0];
-  const neutro = side.deck.length > 6 && side.hand.length <= 5 ? meus.find(c => Math.abs(ganho(c)) <= 1) : null, t = pronto || neutro;
+  const neutro = side.hand.length <= 5 ? meus.find(c => Math.abs(ganho(c)) <= 1) : null, t = pronto || neutro;
   return t ? { t: 'play', uid: card.uid, targets: [t.uid] } : null;
 }
 
@@ -132,7 +132,7 @@ const USOS = {
   // E-Ghoul
   tres_manha: x => x.se(x.side.discard.length > 0 && x.side.hand.length <= 5), bloqueado: x => (x.compra ? x.um(x.mata(3) ?? x.foes[0]?.uid) : null), textao: x => x.se(true),
   story_apagado: x => x.se(x.compra && x.side.hand.length >= 2), saudade: x => x.se(x.side.board.length <= 2), liga_ex: x => x.se(x.side.board.length <= 1), baile_mortos: x => x.se(x.side.board.length <= 1), agora_meu: x => x.se(x.side.board.length <= 2),
-  pega: x => x.se(true), casamento_relampago: x => x.se(x.side.deck.length > 6 && x.side.hand.length <= 2), mensagem_repetida: x => x.se(x.side.hand.length >= 6 || x.side.hand.some(c => def(c).onDiscard)), pacote_petisco: x => x.se(true), casa_assombrada: x => x.se(x.falta('casa_assombrada')),
+  pega: x => x.se(true), casamento_relampago: x => x.se(x.side.hand.length <= 2), mensagem_repetida: x => x.se(x.side.hand.length >= 6 || x.side.hand.some(c => def(c).onDiscard)), pacote_petisco: x => x.se(true), casa_assombrada: x => x.se(x.falta('casa_assombrada')),
   petisco: x => x.se(x.side.board.length > 0), indireta: x => x.um(x.mata(x.side.turn.descartou ? 4 : 2)), primeira_mordida: x => x.um(x.mata(5) ?? x.foes.find(c => value(x.b, c) >= 7)?.uid), fingir_morto: x => x.um(x.mata(2)),
   vacuo: x => x.um(x.foes.filter(c => !c.stone && getAtk(x.b, c) >= 2).sort((p, q) => getAtk(x.b, q) - getAtk(x.b, p))[0]?.uid), dossie: x => { const n = Math.min(6, Math.floor(x.b.sides[other(x.s)].discard.length / 2)); return n >= 3 ? [x.mata(n) ?? x.hero] : null; },
   mudar_ele: x => x.um(x.pronto ?? x.side.board.find(c => !c.home)?.uid), dar_um_tempo: x => x.um(x.ferida(4)), print_vazado: x => x.se(x.side.hand.length <= 6), mais_uma_vez: x => x.se(x.side.hand.length <= 5),
@@ -144,7 +144,7 @@ const USOS = {
 };
 function feiticoAction(b, s, playable) {
   const side = b.sides[s], foes = [...b.sides[other(s)].board].sort((p, q) => value(b, q) - value(b, p));
-  const x = { b, s, side, foes, hero: 'hero:' + other(s), eu: 'hero:' + s, compra: side.deck.length > 6 && side.hand.length <= 5,
+  const x = { b, s, side, foes, hero: 'hero:' + other(s), eu: 'hero:' + s, compra: side.hand.length <= 5,
     um: t => (t === undefined ? null : [t]), se: ok => (ok ? [] : null), soma: l => l.reduce((n, c) => n + value(b, c), 0),
     falta: id => !side.fields.some(f => f.id === id), // magia de campo que ainda não está em campo
     fracos: n => foes.find(c => c.hp <= n)?.uid,
@@ -221,7 +221,7 @@ export function enemyAction(b) {
   // Compra quando a mão está curta e não atrapalha a jogada do turno. Perto do fim do baralho, para de comprar.
   const custo = c => (c ? getCost(b, s, side.hand.find(x => x.uid === c.uid)) : 0);
   const compra = by('comprar');
-  if (compra && side.hand.length <= 5 && side.deck.length > 6 && (!creature || side.board.length >= 2 || side.mana >= custo(creature) + custo(compra))) return { t: 'play', uid: compra.uid };
+  if (compra && side.hand.length <= 5 && (!creature || side.board.length >= 2 || side.mana >= custo(creature) + custo(compra))) return { t: 'play', uid: compra.uid };
   const solta = by('sempre');
   if (solta && (!creature || side.board.length >= 2 || side.mana >= custo(creature) + custo(solta))) return { t: 'play', uid: solta.uid };
   if (creature) return creature;

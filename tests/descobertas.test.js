@@ -64,7 +64,7 @@ test('Oferta de carta especial: só especiais, e pelo menos uma combina com o ba
     const run = newRun(s, cls, { descobertas: DESCOBERTAS }), tipos = Object.keys(CLASSES[cls].archetypes).filter(k => k !== CLASSES[cls].terceiro.tipoNovo), tipo = tipos[s % tipos.length]; run.deck = Object.keys(CARDS).filter(id => CARDS[id].arch === tipo);
     const o = makeSpecials(run); assert.equal(new Set(o).size, 3); assert.ok(o.every(id => CARDS[id].special === cls && !run.deck.includes(id))); assert.ok(o.some(id => motivo(run, id)), `${cls} ${tipo}`);
   }
-  const run = newRun(1, 'shinobi'); run.deck = Array(9).fill('quebragalho').concat(['rodizio', 'critica', 'esteira_sushi', 'vigilancia']);
+  const run = newRun(1, 'shinobi'); run.deck = Array(9).fill('substituto').concat(['rodizio', 'critica', 'esteira_sushi', 'vigilancia']);
   assert.ok(peso(run, 'chuva') > 5 * peso(run, 'kitsune')); assert.deepEqual(motivo(run, 'chuva'), { tipo: 'veneno', n: 4 }); assert.equal(motivo(run, 'kitsune'), null);
 });
 

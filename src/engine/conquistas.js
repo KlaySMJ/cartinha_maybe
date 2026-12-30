@@ -38,6 +38,7 @@ export function olha(l, ev, ficha) {
     case 'attack':
       l.alvo = ev.target; l.origem = ev.uid === 'hero:player' ? 'arma' : p.board.find(c => c.uid === ev.uid)?.id ?? null;
       if (l.origem) l.agiu = true; break;
+    case 'shuffle': if (ev.reset && meu) l.recomecou = (l.recomecou || 0) + 1; break;
     case 'power': l.agiu = l.poder = true; l.origem = null; break;
     case 'damage':
       for (const h of ev.hits) {

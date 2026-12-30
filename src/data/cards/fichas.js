@@ -1,7 +1,6 @@
 import { criatura } from './helpers.js';
 
 export const fichas = {
-  quebragalho: criatura('Quebra-Galho', '🔧', 0, 1, 1, { token: true, fine: 'Veio porque o deck acabou.' }),
   hidra_ficha: criatura('Hidra', '🐍', 2, 2, 2, { token: true }),
   substituto: criatura('Substituto', '🙋', 0, 1, 1, { token: true, fine: 'Rosto não fornecido pela agência.' }),
   // também é carta do baralho do Rei dos Ratos; a invocada pela Ninhada vira ficha sozinha (ver summon)

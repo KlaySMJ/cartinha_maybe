@@ -58,10 +58,10 @@ test('Arqueira: 2 flechas, mais 1 com o Centauro, e uma de 3 na primeira morte',
   for (let seed = 1; seed < 40; seed++) { const z = setup({ enemy: 'arqueira', seed, mine: ['substituto', 'substituto', 'substituto'] }); z.p.hp = 50; z.e.turns = 1; B.endTurn(z.b); const f = tipos(z, 'arrow'), g = f.filter(e => e.big).length; assert.ok(g <= 1); if (tipos(z, 'death').length) { assert.equal(g, 1); viu++; } }
   assert.ok(viu > 5);
 });
-test('compra dos inimigos: usam a carta e param perto do fim do baralho', () => {
+test('compra dos inimigos: usam a carta mesmo perto do fim do baralho', () => {
   const x = setup({ enemy: 'arqueira' }); B.endTurn(x.b); x.e.mana = 2; x.e.hand = [{ uid: x.b.nextUid++, id: 'aljava' }];
   const d = x.e.deck.length; enemyTurn(x.b); assert.equal(x.e.deck.length, d - 2);
-  B.endTurn(x.b); x.e.mana = 2; x.e.hand = [{ uid: x.b.nextUid++, id: 'aljava' }]; x.e.deck.length = 5; enemyTurn(x.b); assert.equal(x.e.deck.length, 5);
+  B.endTurn(x.b); x.e.mana = 2; x.e.hand = [{ uid: x.b.nextUid++, id: 'aljava' }]; x.e.deck.length = 5; enemyTurn(x.b); assert.equal(x.e.deck.length, 3);
 });
 test('cartas de compra das classes', () => {
   let x = setup({ cls: 'hacker', hand: ['abas'] }); play(x); assert.equal(x.p.hand.length, 2);

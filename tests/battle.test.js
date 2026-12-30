@@ -4,6 +4,7 @@ import { CARDS } from '../src/data/cards/index.js';
 import { CLASSES } from '../src/data/classes/index.js';
 import { ENEMIES } from '../src/data/enemies/index.js';
 import * as B from '../src/engine/battle/index.js';
+import { draw } from '../src/engine/battle/effects.js';
 import { enemyTurn } from '../src/engine/ai/index.js';
 import { resolveDeaths } from '../src/engine/battle/deaths.js';
 import { battleSeed, enemyOf, newRun, refusePack, takePack } from '../src/engine/run/index.js';
@@ -39,13 +40,21 @@ test('começa com 3 cartas, compra no turno 1 e a mana vai até 7', () => {
   assert.equal(b.sides.player.hand.length, 7, 'mão limitada a 7');
 });
 
-test('deck de 10 cartas perde no turno 12, no quinto Quebra-Galho', () => {
-  const b = B.createBattle({ deck: CLASSES.cacador.deck, enemyId: 'slime' });
-  B.mulligan(b, []);
-  while (!b.winner) B.endTurn(b);
-  assert.equal(b.winner, 'enemy');
-  assert.equal(b.endReason, 'deck');
-  assert.equal(b.sides.player.turns, 12);
+test('baralho vazio: o descarte volta embaralhado, sem descontos; sem nada para voltar, não compra e ninguém perde', () => {
+  const b = B.createBattle({ deck: CLASSES.cacador.deck, enemyId: 'slime' }), p = b.sides.player, e = b.sides.enemy; B.mulligan(b, []); b.record = true;
+  p.deck = []; p.hand = []; p.discard = [{ uid: 901, id: 'cavaleiro', menos: 3 }, { uid: 902, id: 'pocao' }, { uid: 903, id: 'crush_zumbi' }, { uid: 904, id: 'sumi_vida' }];
+  b.events = []; draw(b, 'player'); assert.equal(p.hand.length, 1); assert.equal(p.deck.length, 1); assert.deepEqual(p.discard.map(c => c.id), ['crush_zumbi', 'sumi_vida'], 'Do Além fica');
+  assert.deepEqual(b.events.map(x => x.t), ['shuffle', 'draw']); assert.ok(b.events[0].reset); assert.equal(p.resets, 1);
+  draw(b, 'player', 5); assert.deepEqual(p.hand.map(c => c.uid).sort(), [901, 902]); assert.ok(p.hand.every(c => !c.menos)); assert.equal(b.winner, null); assert.equal(p.resets, 1);
+  p.hand = []; p.deck = []; p.discard = [{ uid: 906, id: 'fenix' }]; p.returning = [906]; draw(b, 'player'); assert.equal(p.hand.length, 0, 'a Fênix espera o fim do turno'); p.returning = [];
+  e.deck = []; e.hand = []; e.discard = [{ uid: 905, id: 'gosminha' }]; draw(b, 'enemy'); assert.equal(e.hand.length, 1, 'vale para o chefe');
+  const c = B.createBattle({ deck: CLASSES.cacador.deck, enemyId: 'slime' }); B.mulligan(c, []); for (let i = 0; i < 60; i++) { c.sides.player.hp = c.sides.enemy.hp = 9; B.endTurn(c); } assert.equal(c.winner, null);
+});
+test('Do Além: Textão e Restaurar não embaralham essas cartas de volta', () => {
+  const b = B.createBattle({ cls: 'eghoul', deck: CLASSES.eghoul.deck, enemyId: 'slime' }), p = b.sides.player; B.mulligan(b, []); p.mana = 20; p.passives = [];
+  p.hand = [{ uid: 901, id: 'textao' }]; p.discard = [{ uid: 902, id: 'peixinho' }, { uid: 903, id: 'orc' }, { uid: 904, id: 'sumi_vida' }]; B.playCard(b, 'player', 901);
+  assert.deepEqual(p.discard.map(c => c.id).sort(), ['peixinho', 'sumi_vida', 'textao']);
+  for (const [id, d] of Object.entries(CARDS)) if (d.onRemoved || d.onRevive) assert.ok(d.kw?.includes('Do Além'), id);
 });
 
 test('herói só é atacado com a mesa vazia, exceto por Ímpeto', () => {

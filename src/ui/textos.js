@@ -5,7 +5,6 @@ export const FRASES = {
   aposentado: "Já foi aventureiro. Aí levou uma flechada no joelho.",
   mochileira: "Nunca entra em pânico. Nunca esquece a toalha.",
   pocao: "Vermelha cura, azul dá mana. Esta é meio roxa.",
-  quebragalho: "Um clipe, um chiclete e ele abre qualquer masmorra.",
   gosma_ficha: "Vale 1 de experiência. Não insista.",
   esqueleto_t: "Montado com peças de três jogos diferentes.",
   figurante: "Vestiu a camisa vermelha sem perguntar por quê.",

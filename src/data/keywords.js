@@ -21,6 +21,7 @@ export const PALAVRAS = {
   Maldição: { forma: 'Maldição(?=:)', texto: 'Equipamento que você prende a uma criatura inimiga. A mesma maldição não acumula: a nova toma o lugar da igual. Maldições diferentes somam.' },
   Descartar: { forma: '[Dd]escart(?:a[rm]?|ou|adas?|e(?= (?:até )?\\d| (?:a )?sua ))', texto: 'Uma carta da sua mão vai para o descarte por efeito de outra. Aparecem 3 cartas sorteadas da sua mão, e você escolhe. Usar uma magia ou perder uma criatura não conta.' },
   Revirar: { forma: 'Revirar|Revirada', texto: 'Aparecem 3 cartas sorteadas do seu descarte. Escolha uma: ela vai para a sua mão.' },
+  'Do Além': { texto: 'Quando o baralho acaba e as cartas do descarte voltam para ele, esta continua no descarte. Outros efeitos também não a embaralham de volta.' },
   'Ao entrar': { cond: true, texto: 'Ativa quando a criatura é jogada da mão. Não ativa se outra carta a invocar.' },
   'Ao morrer': { cond: true, texto: 'Ativa quando a criatura morre, inclusive por tributo.' },
   'Ao descartar': { cond: true, texto: 'Ativa quando a carta é descartada da sua mão por um efeito.' },

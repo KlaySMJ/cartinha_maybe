@@ -15,6 +15,7 @@ const DES = {
   Recuar: '<path class="c" d="M18 6L4 18l14 12v-7h16V13H18z"/><path d="M12 36h22"/>',
   Rastrear: '<ellipse class="c" cx="20" cy="26" rx="9" ry="8"/><path class="c" d="M8 12v6M16 7v6M24 7v6M32 12v6"/>',
   Descartar: '<path class="c" d="M12 4h16v18H12z"/><path d="M20 14v18M13 26l7 8 7-8M5 37h30"/>',
+  'Do Além': '<path class="c" d="M9 34V17a11 11 0 0 1 22 0v17l-5-4-6 4-6-4z"/><path d="M16 18v2M24 18v2"/>',
   Revirar: '<path class="c" d="M5 20h30v15H5z"/><path d="M20 27V6M13 12l7-8 7 8"/>',
   Calar: '<path class="c" d="M5 7h30v20H20l-8 8v-8H5z"/><path d="M14 12l12 10M26 12L14 22"/>',
   Inverter: '<path d="M12 34V10M28 6v24"/><path class="c" d="M4 14l8-10 8 10zM20 26l8 10 8-10z"/>',

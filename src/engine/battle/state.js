@@ -22,7 +22,7 @@ function makeSide(b, id, name, baseHp, ids, passives) {
   const hp = baseHp + sum('extraHp');
   const deck = shuffle(b, ids.map(i => ({ uid: b.nextUid++, id: i })));
   return {
-    id, name, hp, maxHp: hp, mana: 0, maxMana: 0, turns: 0, fatigue: 0,
+    id, name, hp, maxHp: hp, mana: 0, maxMana: 0, turns: 0, resets: 0,
     hand: deck.splice(0, START_HAND + sum('extraCards')), deck, board: [], discard: [], fields: [], passives: [...passives],
     discount: 0, spellDiscount: 0, copyNext: false, immune: false, encore: false, fase: 0, once: {}, turn: {}, glare: false, stress: 0, heroStone: 0, guardUsed: false, nextBuff: null, reserved: null, diedThisTurn: false,
     cardsPlayed: 0, creaturesPlayed: 0, spellsPlayed: 0, lastDead: null, returning: [], manaDebt: 0, fallen: {}, graves: [], tally: 0, hex: 0, fallenIds: [], caught: null, charge: 0, pawBonus: 0, pawKill: false, nextHp: 0, nextOf: {}, agenda: [], shield: 0, spellNull: 0, arrows: 0, scripts: 0, magias: 0, capNext: null, pecas: 0, rastreadas: 0, ultimaRast: null, rastNext: null, descartadas: 0, dourada: false, mines: 0, lastSpell: null, barrel: 0, poison: 0, item: null, lastHurt: false, power: null, ativou: {}, tresFas: false,

@@ -20,7 +20,7 @@ export const cacador = {
     entrevista: {
       name: 'Entrevista em Grupo', icon: '🪑', text: 'Veja as 3 cartas do topo do seu baralho e leve uma criatura para a mão. As outras vão para o fundo.',
       req: 4, reqEvent: 'criatura', reqText: 'criaturas suas que entraram em campo', cooldown: 2,
-      whyNot: g => (g.side.hand.length >= 7 ? t('Sua mão está cheia.') : g.side.deck.length ? '' : t('Seu baralho acabou.')),
+      whyNot: g => (g.side.hand.length >= 7 ? t('Sua mão está cheia.') : g.podeComprar() ? '' : t('Seu baralho acabou.')),
       use: g => g.interview(3),
       cond: { de: 'soma', chave: 'criaturas.cacador', meta: 60, texto: 'Ponha 60 criaturas em campo com o Caçador.' },
     },

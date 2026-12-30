@@ -38,12 +38,11 @@ Uma guilda de fantasia medieval tentou invocar heróis lendários e errou. Viera
 ## 1.3 Mão e fim do deck
 
 - A mão tem limite de 7 cartas. Ao comprar com a mão cheia, a carta vai para o descarte.
-- Com o deck vazio, cada compra vira um **Quebra-Galho**: criatura 1/1, custo 0.
-- Quem comprar o quinto Quebra-Galho perde na hora, mesmo que ele seja descartado por mão cheia.
+- **O deck recomeça (regra de K, 30/12):** ao comprar com o deck vazio, as cartas do descarte voltam embaralhadas para ele, e a compra segue. Os descontos presos a uma carta se perdem.
+- Voltam todas as que estão no descarte: magias usadas, criaturas mortas, equipamentos, cartas descartadas e cartas geradas na luta. Fichas não vão para o descarte, então não voltam. Cartas removidas também não.
+- **Do Além:** a carta com essa palavra-chave não sai do descarte para o deck, nem por outros efeitos (Textão, Restaurar Sistema). Têm Do Além as que ativam ao serem removidas ou invocadas do descarte: Petisco, Furão, Cachorrinho, Peixinho da Descarga, Sumi da Sua Vida, Cerberuszinho, Crush Zumbi e os Ex Nerd, da Academia, Tóxico, Músico e Ciumento.
+- Com o deck e o descarte vazios, a compra não acontece. Ninguém perde por fim de deck, e o Quebra-Galho saiu do jogo.
 - A regra vale para os dois lados.
-- O descarte não volta para o deck durante a luta. **[S5]**
-
-Sem compras extras, um deck de 10 cartas acaba no turno 7 e causa derrota no turno 12. Cada carta a mais dá um turno a mais.
 
 ## 1.4 Ataque
 
@@ -89,7 +88,7 @@ Sem compras extras, um deck de 10 cartas acaba no turno 7 e causa derrota no tur
 
 Equipamentos e magias de campo contam como magia para efeitos como "ao jogar uma magia". **[S12]**
 
-**Ficha** é uma criatura criada por efeito. Ela ocupa espaço, pode ser tributada e some do jogo ao morrer, sem ir para o descarte. O Quebra-Galho some da mesma forma. **[S13]**
+**Ficha** é uma criatura criada por efeito. Ela ocupa espaço, pode ser tributada e some do jogo ao morrer, sem ir para o descarte. **[S13]**
 
 ## 1.7 Tributo
 
@@ -99,7 +98,7 @@ Equipamentos e magias de campo contam como magia para efeitos como "ao jogar uma
 4. A nova criatura entra na coluna escolhida, que pode estar livre ou ser a de uma das tributadas.
 
 - O tributo é exigido mesmo com espaços livres.
-- Valem fichas, Quebra-Galhos e criaturas recém-invocadas. Também valem as que já atacaram no turno. **[S14]**
+- Valem fichas e criaturas recém-invocadas. Também valem as que já atacaram no turno. **[S14]**
 - **A coluna da nova criatura fica reservada.** Se um Ao morrer invocar fichas, elas só ocupam as colunas restantes. Sem isso, uma ficha poderia bloquear a carta já paga. **[S15]**
 
 ## 1.8 Casos especiais
@@ -765,7 +764,7 @@ Todos são sugestões. **[S39]** Cada um ensina uma parte do jogo.
 | 2 | Mexer o Esqueleto (campo) | 2 | Por 4 turnos: no fim do turno do dono, invoque um Esqueleto, Arqueiro Esqueleto ou Cavaleiro Ossudo aleatório. |
 | 3 | Reerguer (magia) | 2 | Invoque a última criatura sua que morreu, exceto fichas. |
 
-**Cogumelo Tóxico (18 de vida).** Apresenta maldições e magias de campo. *Fungo Oportunista:* Quando uma criatura do jogador perde ataque por uma maldição dele, ele compra 1 carta. Com o baralho vazio, não compra.
+**Cogumelo Tóxico (18 de vida).** Apresenta maldições e magias de campo. *Fungo Oportunista:* Quando uma criatura do jogador perde ataque por uma maldição dele, ele compra 1 carta.
 
 | Qtd. | Carta | Custo | Texto |
 |---|---|---|---|
@@ -1524,7 +1523,7 @@ São 92, contando cada patamar: 34 avulsas e 19 progressivas, em 58 patamares. V
 | Era Só um Barril | Vença a Cobra no Barril sem quebrar nenhum barril. | Verso: Barril |
 | Deixa Ela Terminar | Vença a Guerreira Blá-Blá-Blá jogando no máximo 2 cartas por turno. | Título: Bom Ouvinte |
 | Solidão Compartilhada | Vença o Lobo Solitário depois de ele encher a própria mesa. | Moldura: Lua Cheia |
-| Quebrou o Galho | Dê o golpe final no chefe com um Quebra-Galho. | Título: Gambiarra Certificada |
+| Quebrou o Galho | Vença uma luta em que o seu baralho recomeçou 2 vezes. | Título: Gambiarra Certificada |
 | Já Ouvimos | Toque 30 vezes na sineta durante o turno do inimigo, na mesma luta. | Sineta: Abafada |
 | Justa Causa | No seu turno, perca 3 criaturas suas. | Verso: Carta de Demissão |
 | Morreu, mas Passa Bem | Jogue a Fênix Teimosa 5 vezes na mesma luta. | Moldura: Chamuscada |
