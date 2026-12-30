@@ -128,7 +128,7 @@ export async function valida() {
   }
   // arquivos importados, com as maiúsculas certas
   const js = arquivos(SRC, '.js'), fontes = new Map(js.map(f => [f, readFileSync(f, 'utf8')]));
-  for (const [f, t] of fontes) for (const [, de] of t.matchAll(/^\s*(?:import|export)[^'"\n]*['"](\.[^'"]+)['"]/gm)) { if (!existeExato(resolve(dirname(f), de))) err(curto(f), `importa "${de}", que não existe (confira maiúsculas e minúsculas)`); }
+  for (const [f, t] of fontes) for (const [, de] of t.matchAll(/^\s*(?:import|export)[^'"\n]*['"](\.\.?\/[^'"]+)['"]/gm)) { if (!existeExato(resolve(dirname(f), de))) err(curto(f), `importa "${de}", que não existe (confira maiúsculas e minúsculas)`); }
   // sons
   const sons = new Set(readdirSync(SONS).filter(f => f.endsWith('.mp3')).map(f => f.slice(0, -4)));
   for (const [f, t] of fontes) if (f.includes(join('src', 'ui'))) for (const [, k] of t.matchAll(/\bsom\('(\w+)'[,)]/g)) if (!sons.has(k)) err(curto(f), `toca o som "${k}", que não existe em src/ui/sons`);

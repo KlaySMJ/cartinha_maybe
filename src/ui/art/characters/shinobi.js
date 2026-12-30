@@ -112,3 +112,4 @@ export const shinobi = {
   p_cortina: () => prop('#a8742c', '#c08a3c', puff(30, 92, 1) + puff(92, 92, 1) + p('M10 8 H110 V20 H10Z', '#ffd34d') + p('M12 20 Q40 50 16 108 H6 V20Z M108 20 Q80 50 104 108 H114 V20Z', red) + g('translate(27 30) scale(.55)', robe(night, '#6b5fa5') + ninja({})) + puff(60, 104, 0.9, '#fff')),
   p_juramento: () => prop('#a8742c', '#c08a3c', r(26, 16, 68, 88, '#fdf3d8', 2) + r(16, 8, 88, 14, '#c98a4b', 6) + r(16, 98, 88, 14, '#c98a4b', 6) + text(60, 42, 15, 'JURO', INK, '', 34) + p('M38 52 H82 M38 62 H74', 'none', 'stroke="#9a8f86" stroke-width="3"') + e(70, 82, 12, 12, red) + p('M70 75 V89 M63 82 H77', 'none', 'stroke="#fff" stroke-width="3"')),
 };
+export const pecas = { red, forge, blade }; // para antigas.js

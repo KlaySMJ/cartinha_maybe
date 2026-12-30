@@ -108,7 +108,7 @@ body {
   width: 100%;
   height: 100%;
 }
-#stage.fora > :not(#tela, #insp, #cartas, #pasta, #sair, #ajustes, #tip, #foco) {
+#stage.fora > :not(.nevoa, #tela, #insp, #cartas, #pasta, #sair, #ajustes, #tip, #foco) {
   display: none;
 }
 .g {
@@ -508,6 +508,8 @@ svg .f {
   bottom: -6px;
   transform-origin: 50% 100%;
   cursor: pointer;
+  animation: respira 2.6s infinite ease-in-out;
+  animation-delay: var(--d);
 }
 .uni .fig img {
   position: absolute;
@@ -515,8 +517,6 @@ svg .f {
   left: -124px;
   width: 248px;
   transform-origin: 50% 100%;
-  animation: resp 2.6s infinite ease-in-out;
-  animation-delay: var(--d);
 }
 .uni.aliada .fig img {
   pointer-events: none;
@@ -547,6 +547,11 @@ svg .f {
 @keyframes resp {
   50% {
     transform: scale(1.008, .982);
+  }
+}
+@keyframes respira {
+  50% {
+    scale: 1.008 .982;
   }
 }
 .uni.cansada .fig {
@@ -960,10 +965,23 @@ svg .f {
   display: none;
   place-items: center;
 }
+.nevoa {
+  left: -960px;
+  top: -540px;
+  width: 3840px;
+  height: 2160px;
+  pointer-events: none;
+}
+.nevoa[hidden],
+.leve .nevoa {
+  display: none;
+}
 :root:not(.leve) :is(#insp, #cartas, #troca) {
   background: #160c1eb3;
-  -webkit-backdrop-filter: blur(14px);
-  backdrop-filter: blur(14px);
+}
+:root:not(.leve) #stage:has(> :is(#insp, #cartas, #troca).on) > :not(#insp, #cartas, #troca) :is(*, ::before, ::after),
+:root:not(.leve) #stage:has(> :is(#insp, #cartas, #troca).on) > :not(#insp, #cartas, #troca) {
+  animation-play-state: paused !important;
 }
 #insp {
   z-index: 98;
@@ -1753,7 +1771,7 @@ svg .f {
   paint-order: stroke fill;
 }
 @media (prefers-reduced-motion:reduce) {
-  .uni .fig img,
+  .uni .fig,
   .vaga.on {
     animation: none;
   }
@@ -2466,7 +2484,7 @@ svg .f {
 #eu.pedra .figh {
   filter: grayscale(1) contrast(.85) brightness(1.12);
 }
-.uni.pedra .fig img,
+.uni.pedra .fig,
 #eu.pedra .figh > img {
   animation: none;
 }
@@ -2716,8 +2734,8 @@ svg .f {
   justify-content: flex-start;
   width: 330px;
   padding: 24px 20px;
-  background: var(--papel);
-  color: var(--ink);
+  background: #3b2f4a;
+  color: var(--papel);
   border: 6px solid var(--ink);
   border-radius: 18px 23px 17px 24px;
   transition: transform .2s var(--quica);
@@ -2737,6 +2755,7 @@ svg .f {
 }
 .esc b {
   display: block;
+  color: var(--manila);
   font: 800 29px/1.1 Gra;
   margin-bottom: 8px;
 }
@@ -2998,8 +3017,10 @@ svg .f {
 .uni.sono .fig {
   filter: saturate(.45) brightness(.86);
 }
-.uni.sono .fig img {
+.uni.sono .fig {
   animation: none;
+}
+.uni.sono .fig img {
   rotate: 7deg;
 }
 .uni.sono .espera {
@@ -3152,7 +3173,7 @@ svg .f {
   height: auto;
 }
 .lista {
-  left: 470px;
+  left: 495px;
   top: 316px;
   width: 1360px;
   height: 640px;
@@ -3934,16 +3955,15 @@ svg .f {
 }
 .poderes {
   left: 40px;
-  top: 142px;
+  top: 146px;
   width: 400px;
   display: flex;
-  justify-content: center;
-  gap: 18px;
+  gap: 28px;
 }
 .pw {
   position: relative;
-  width: 112px;
-  height: 112px;
+  width: 106px;
+  height: 106px;
   border-radius: 50%;
   transition: transform .15s var(--quica);
   filter: brightness(.72);
@@ -5074,7 +5094,7 @@ dfn {
   font: 400 calc(20px*var(--t))/1.25 Atk, sans-serif;
   color: #d9cfe6;
 }
-.leve .uni .fig img,
+.leve .uni .fig,
 .leve #poder.livre .faisca,
 .leve #poder.livre .lustre::before {
   animation: none;
@@ -5265,7 +5285,7 @@ dfn {
   gap: 16px;
 }
 #tela .deck {
-  width: 466px;
+  width: 446px;
   padding: 11px 14px 8px 134px;
 }
 #tela .deck b {
@@ -5276,7 +5296,7 @@ dfn {
   width: 98px;
 }
 .cel #tela .deck b {
-  font-size: 30px;
+  font-size: 28px;
 }
 .cel #tela .deck {
   top: 114px;
@@ -5288,8 +5308,15 @@ dfn {
   top: 32px;
 }
 .cel #tela .deck span {
-  font-size: 23px;
-  line-height: 1.1;
+  font-size: 22px;
+  line-height: 1.08;
+}
+#tela .deck span {
+  display: block;
+}
+.cel .pal:has(.poderinfo .fita) .heroi {
+  scale: .77;
+  transform-origin: 50% 100%;
 }
 .carta.no-rastro .corpo::after {
   content: var(--rastreada,"Rastreada");
@@ -5327,6 +5354,264 @@ dfn {
 #cartas .btn:disabled {
   opacity: .5;
   cursor: default;
+}
+.ficha.notas {
+  height: 700px;
+  text-align: left;
+}
+.ficha.notas.menor {
+  height: 626px;
+}
+.notas h3 {
+  text-align: center;
+}
+.notas > h3:not(:first-child) {
+  margin-top: 34px;
+}
+.novid {
+  columns: 2;
+  column-gap: 60px;
+  max-width: 1500px;
+  margin: 0 auto;
+}
+.novid section {
+  break-inside: avoid;
+  margin-bottom: 22px;
+}
+.novid h3 {
+  text-align: left;
+}
+.novid ul {
+  margin: 0;
+  padding-left: 24px;
+}
+.novid li {
+  font-size: calc(20px*var(--t));
+  line-height: 1.32;
+  margin-bottom: 8px;
+}
+.pares {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 30px 28px;
+  padding: 6px 0 10px;
+}
+.par {
+  width: 496px;
+  box-sizing: border-box;
+  background: #3b2f4a;
+  border: 4px solid var(--ink);
+  border-radius: 14px 18px 13px 19px;
+  padding: 12px 16px 14px;
+  text-align: center;
+}
+.lados {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 14px;
+}
+.lados small,
+.era small {
+  display: block;
+  font: 700 calc(18px*min(var(--t), 1.3))/1 Gra;
+  color: #d9cfe6;
+  margin-bottom: 18px;
+}
+.lados > div:last-child small,
+.era .ficou small {
+  color: var(--ceu);
+}
+.lados > i {
+  font: 800 40px/1 Gra;
+  color: var(--ceu);
+}
+.par ul {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin: 22px 0 0;
+  padding: 0;
+}
+.par li {
+  background: var(--papel);
+  color: var(--ink);
+  border: 3px solid var(--ink);
+  border-radius: 9px;
+  padding: 2px 11px 3px;
+  font: 700 calc(17px*var(--t))/1.25 Atk;
+}
+#cartas .par p {
+  font-size: calc(16px*var(--t));
+  margin: 10px 0 0;
+}
+.par s {
+  opacity: .6;
+}
+.era {
+  display: flex;
+  gap: 22px;
+  align-items: center;
+  max-width: 1500px;
+  margin: 0 auto 16px;
+  box-sizing: border-box;
+  background: #3b2f4a;
+  border: 4px solid var(--ink);
+  border-radius: 12px 15px 11px 16px;
+  padding: 12px 22px;
+}
+.era .obj {
+  position: relative;
+  flex: none;
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  border: 5px solid var(--ink);
+  overflow: hidden;
+}
+.era > div:last-child {
+  flex: 1;
+}
+.era b {
+  font-weight: 700;
+}
+.era > div > b {
+  display: block;
+  font: 700 calc(24px*var(--t))/1.15 Gra;
+  color: var(--manila);
+  margin-bottom: 6px;
+}
+#cartas .era p {
+  display: flex;
+  gap: 14px;
+  margin: 0 0 4px;
+  font-size: calc(19px*var(--t));
+  line-height: 1.28;
+}
+.era small {
+  flex: none;
+  width: calc(72px*var(--t));
+  line-height: 1.4;
+  margin: 0;
+}
+#cartas .era p:not(.ficou) {
+  color: #cbbfd8;
+}
+.conta {
+  position: absolute;
+  top: 18px;
+  width: 64px;
+  height: 64px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+.conta svg {
+  width: 100%;
+  height: 100%;
+}
+.conta:hover {
+  filter: brightness(1.25);
+}
+.conta:not(.dentro) .luz {
+  display: none;
+}
+.janela-conta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 26px;
+  margin: 36px auto 40px;
+}
+.janela-conta > div {
+  display: flex;
+  gap: 18px;
+}
+#cartas .janela-conta .erro:empty {
+  display: none;
+}
+.janela-conta label {
+  display: grid;
+  gap: 8px;
+  width: 640px;
+  text-align: left;
+  font: 700 calc(24px*var(--t))/1.1 Gra;
+}
+.janela-conta input {
+  padding: 14px 18px;
+  border: 5px solid var(--ink);
+  border-radius: 14px;
+  background: var(--papel);
+  color: var(--ink);
+  font-size: calc(28px*var(--t));
+  user-select: text;
+}
+.janela-conta input:focus-visible {
+  outline: 5px solid #6fc3ff;
+}
+#cartas .janela-conta .erro {
+  color: #ffb3a0;
+  max-width: 1000px;
+}
+.duas-runs {
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  margin: 36px 0 40px;
+}
+.duas-runs > div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  width: 620px;
+  padding: 28px 24px 32px;
+  border: 6px solid var(--ink);
+  border-radius: 24px;
+  background: #2f2a55;
+  font-size: calc(24px*var(--t));
+  line-height: 1.25;
+}
+.duas-runs b {
+  font: 800 calc(40px*var(--t))/1.1 Gra;
+}
+.duas-runs small {
+  font-size: calc(21px*var(--t));
+  color: #f4be3f;
+}
+.duas-runs .btn {
+  position: static;
+  margin-top: 14px;
+}
+.dev {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  vertical-align: middle;
+  padding: 4px 16px 4px 6px;
+  border: 4px solid var(--ink);
+  border-radius: 32px;
+  background: #3b2f4a;
+  color: var(--manila);
+  font: 700 1em/1.1 Gra;
+  cursor: help;
+}
+.dev > :first-child {
+  position: relative;
+  display: block;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  overflow: hidden;
+  flex: none;
+}
+.dev:hover,
+.dev:focus-visible {
+  filter: brightness(1.2);
 }
 
 /* src/styles/index.css */

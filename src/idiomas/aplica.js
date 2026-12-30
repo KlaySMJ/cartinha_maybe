@@ -6,6 +6,8 @@ import { CLASSES } from '../data/classes/index.js';
 import { CATEGORIAS, CONQUISTAS, TIPOS } from '../data/conquistas.js';
 import { CARACTERISTICAS } from '../data/contratos.js';
 import { ENEMIES } from '../data/enemies/index.js';
+import { PALAVRAS } from '../data/keywords.js';
+import { NOTAS } from '../data/notas.js';
 import { PASSIVES } from '../data/passives/index.js';
 import { TITULOS } from '../ui/textos.js';
 import { idioma, t, TRADUCOES } from './index.js';
@@ -21,6 +23,11 @@ export function textosDosDados(f) {
   for (const P of Object.values(PASSIVES)) if (P.crown) todos(P.crown);
   for (const q of Object.values(CONQUISTAS)) { c(q, 'texto'); if (!q.grupo) c(q, 'nome', 'req'); if (q.premio) c(q.premio, 'nome'); }
   for (const x of Object.values(CARACTERISTICAS)) c(x, 'nome', 'texto');
+  for (const N of NOTAS) {
+    for (const [i, g] of Object.entries(N.novidades)) { c(N.novidades[i], 0); todos(g[1]); }
+    for (const d of Object.values(N.cartas)) { c(d, 'name', 'text', 'pede'); (d.kw || []).forEach((k, i) => { if (!PALAVRAS[k]) c(d.kw, i); }); } // palavra-chave que saiu do jogo
+    for (const d of Object.values(N.passivas)) c(d, 'text'); for (const d of Object.values(N.contrato)) c(d, 'texto');
+  }
 }
 
 const T = TRADUCOES[idioma];

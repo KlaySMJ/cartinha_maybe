@@ -54,6 +54,7 @@ São 10 rodadas planejadas e todas jogáveis (a 8 e a 9 com dois inimigos cada; 
 - Loja com 3 opções sorteadas entre 7 (`src/engine/run/shop.js`) depois das rodadas 3, 5 e 9. A guilda paga 2, 3 e 4 moedas, e o que sobra fica na bolsa (`run.moedas`).
 - Depois das rodadas 3, 6 e 9: carta especial.
 - Sistemas da guilda, de 27/12: Quadro de Missões, notas de F a SSS, Características da Guilda, Freela, poderes heroicos alternativos, Ficha da Guilda, Balcão, Serviço do Dia e Funcionário do Mês. Regras nas seções 1.11 e 8 de `docs/regras.md`; código na seção "Código", abaixo.
+- Login opcional com e-mail e senha, ligado em 30/12 (projeto `guildforhire` do Firebase): `docs/login.md`.
 - 92 conquistas, contando os patamares, com prêmios só visuais.
 - Compêndio no menu, com as descobertas dentro do tipo delas e o progresso de cada uma.
 - **Ferramentas de teste desligadas** (`DEBUG = false`, em `src/data/config.js`). Para usar sem mudar o código, abra `index.html#teste`: voltam os botões Testar luta, loja e cartas, e as cartas inimigas no Compêndio.
@@ -98,6 +99,7 @@ JavaScript puro em módulos, sem framework. O esbuild junta `src` em `dist`. Ima
 | `npm test` | Confere os dados, monta e testa. Em 29/12: 257 testes, todos passam |
 | `npm run validar` | Confere os dados: ids repetidos ou inexistentes, efeitos sem registro, arquivos que faltam, cartas inacessíveis e traduções. Também roda dentro do `montar`, que para se houver problema |
 | `npm run referencia -- 40` | Retrato do balanceamento, com sementes fixas, para comparar antes e depois de uma mudança (cerca de 4 min) |
+| `npm run notas -- <commit>` | Lista como as cartas e passivas eram naquele commit, para a nota da atualização (`src/data/notas.js`) |
 | `npm run simular -- 100 shinobi normal arqueira` | Mede uma luta. Classe pode ser `todas`; nível, `rapido`, `normal` ou `forte` |
 | `npm run simular -- 100 hacker normal --novo` | Runs com o segundo baralho. `--novas`: baralho original com o quinto tipo. `--descobertas`, `--nivel=5` (classe A) e `--poder=entrevista` também funcionam |
 | `npm run classificar` | Mede cada chefe por classe e grava as notas dos contratos (cerca de 7 min) |

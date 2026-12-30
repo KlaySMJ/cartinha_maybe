@@ -15,6 +15,8 @@ if (!ficha.migrada) {
   for (const id in ficha.venceu) ficha.chefes[id] ??= { v: ficha.venceu[id].length, d: 0 };
   ficha.migrada = true; salvaFicha(ficha);
 }
+// O progresso mudou por fora (conta, em nuvem.js): troca o conteúdo da ficha sem trocar o objeto, que outros arquivos já usam.
+export function recarregaFicha() { for (const k in ficha) delete ficha[k]; Object.assign(ficha, juntaFicha(carregaFicha()), { migrada: true }); vesteCartas(); }
 let l = contaNova(), aba = 'combate', tudo = false; // tudo: só no modo de teste, mostra e deixa usar todos os prêmios
 const tem = id => tudo || !!ficha.feitas[id];
 

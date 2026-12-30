@@ -64,3 +64,14 @@ const FICHA = 'guild-for-hire.conquistas';
 export const carregaFicha = () => le(FICHA, f => f.v === 1);
 export function salvaFicha(f) { try { localStorage.setItem(FICHA, JSON.stringify(f)); } catch { /* sem salvamento */ } }
 export function clearRun() { try { localStorage.removeItem(KEY); } catch { /* nada a limpar */ } }
+
+// ---------- conta ----------
+// Todo o progresso de uma vez, para a conta (src/ui/nuvem.js). Ajustes de som e velocidade ficam só no aparelho.
+const poe = (k, v) => (v ? localStorage.setItem(k, JSON.stringify(v)) : localStorage.removeItem(k));
+const comLuta = (k, l) => { const run = le(k); return run?.v === 1 ? { run, luta: le(l), historico: le(l + '.historico') } : null; };
+export const leTudo = () => ({ ficha: carregaFicha(), baralhos: liberados(), passivas: le(VISTAS) || {}, run: comLuta(KEY, LUTA), dia: comLuta(DIA, LUTA + '.dia') });
+export function gravaTudo(d) { poe(FICHA, d.ficha); poe(BARALHOS, d.baralhos); poe(VISTAS, d.passivas); poe(KEY, d.run?.run); poe(LUTA, d.run?.luta); poe(LUTA + '.historico', d.run?.historico); poe(DIA, d.dia?.run); poe(LUTA + '.dia', d.dia?.luta); poe(LUTA + '.dia.historico', d.dia?.historico); }
+// Situação da conta neste aparelho. Aqui um erro precisa aparecer: sem ela, a próxima junção contaria em dobro.
+const CONTA = 'guild-for-hire.conta';
+export const leConta = (uid = '') => le(CONTA + (uid && '.' + uid));
+export const gravaConta = (c, uid = '') => poe(CONTA + (uid && '.' + uid), c);

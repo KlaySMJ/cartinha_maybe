@@ -34,14 +34,14 @@ const sons = { name: 'sons', setup(b) {
 // e em dist/versao.json, que o menu consulta para saber se há versão nova (src/ui/lib/versao.js).
 const versao = { name: 'versao', setup(b) { b.onEnd(r => {
   if (r.errors.length) return;
-  const h = createHash('sha256'); for (const f of ['jogo.js', 'jogo-estilo.css']) h.update(readFileSync(`${dist}/${f}`)); const v = h.digest('hex').slice(0, 10);
+  const h = createHash('sha256'); for (const f of ['jogo.js', 'jogo-estilo.css', 'nuvem.js']) h.update(readFileSync(`${dist}/${f}`)); const v = h.digest('hex').slice(0, 10);
   writeFileSync(`${dist}/versao.json`, `{"v":"${v}"}\n`);
   const pagina = fileURLToPath(new URL('../index.html', import.meta.url)), antes = readFileSync(pagina, 'utf8'), depois = antes.replace(/(dist\/jogo(?:\.js|-estilo\.css))(\?v=\w+)?"/g, `$1?v=${v}"`);
   if (depois !== antes) writeFileSync(pagina, depois);
 }); } };
 const ctx = await context({
   absWorkingDir: fileURLToPath(new URL('..', import.meta.url)),
-  entryPoints: { jogo: 'src/ui/main.js', 'jogo-estilo': 'src/styles/index.css' },
+  entryPoints: { jogo: 'src/ui/main.js', nuvem: 'src/ui/lib/firebase.js', 'jogo-estilo': 'src/styles/index.css' },
   outdir: 'dist', bundle: true, format: 'iife', charset: 'utf8', target: 'es2022',
   loader: { '.woff2': 'dataurl', '.webp': 'file', '.mp3': 'dataurl' }, assetNames: 'arte/[name]', publicPath: 'dist', plugins: [sons, versao], logLevel: 'info',
   banner: { js: '// Gerado por "npm run montar". Edite os arquivos em src/, não este.', css: '/* Gerado por "npm run montar". Edite os arquivos em src/, não este. */' },

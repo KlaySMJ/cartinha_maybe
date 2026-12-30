@@ -84,6 +84,7 @@ O chão de tábuas com faixas parecia uma esteira parada. K escolheu trocar por 
 - **Loja da rodada 9, a pedido de K (26/12):** já aparece na run. Vencer a 9 dá pacote, carta especial (`SPECIAL_ROUNDS` agora inclui a 9) e loja e segue para a rodada 10. A última rodada só paga recompensas se tiver loja em `SHOP_COINS`; por isso a 10 encerra direto.
 - **Medição da loja da rodada 3 (400 runs por classe, antes e depois):** Caçador 33% e 29%, Shinobi 38% e 37%, Hacker 32% e 32%. Dentro da margem de erro. O jogador simulado nunca usa Trocar passiva.
 - **Escolhas nossas, para K avaliar:** opção mais cara que a bolsa da visita não aparece, e antes do primeiro boss a troca de passiva só oferece as normais.
+- **Trocar passiva, a pedido de K (29/12):** o nome da passiva devolvida mostra o texto dela ao passar o mouse, tocar ou clicar (`.dev` e `data-ps`). As opções da troca (`.esc`) seguem o padrão das janelas, com fundo roxo e título amarelo. A dica (`#tip`) continua clara no jogo todo, decisão dele.
 - **Para testar:** menu, Testar loja (L), "Depois da rodada 3", "5" ou "9".
 - **Dados da run:** `run.bonusHp` guarda a vida da Marmita e vai para `createBattle`.
 
@@ -420,6 +421,45 @@ Quarta classe, aprovada por K carta por carta. Três baralhos (Visualizou e Sumi
 - **Medição rápida (30/12, baralho inicial, nível rápido, sem treino, margem de 10 a 15 pontos; Ratos/Lobo/Slime/Goblins/Esqueletos/Cogumelo):** Visualizou e Sumiu 91/92/75/86/80/31 (65 lutas por chefe), Recaída 95/96/85/91/65/41 (78), **Cemitério de Pets 56/92/10/46/33/0 (39), fraco demais**: compra muito, remove cartas e não devolve nenhuma ao baralho, então perde por fim de baralho. Nada foi mudado; falta K decidir. O jogador simulado não conhece a classe e pode jogar pior o Pets.
 - **Provisório:** classe liberada para todos. A linha dela em `vitorias.js` é a média das outras classes, e não uma medição.
 - **Falta:** K jogar; decidir se a classe começa trancada; `npm run treinar` e `npm run classificar`; vozes próprias; cartas de descoberta; tudo dela no brief de imagens.
+
+## Patch notes (29/12)
+
+Pedido de K: botão no menu com as notas da atualização. A primeira traz tudo de 29/12, e as mudanças mostram a carta como era e como ficou.
+
+- **Janela:** abas Novidades, Cartas (por classe e neutras), Chefes (passivas e cartas) e Contrato (ascensão). Clicar em uma carta amplia a versão clicada.
+- **Dados:** `src/data/notas.js`, a nota mais nova primeiro. Só guarda como era; o "agora" vem do jogo ou da nota seguinte. **Toda mudança de carta, passiva ou característica precisa entrar na nota do dia.**
+- **Nota nova:** `npm run notas -- <commit de antes>` escreve as listas. Depois, escreva as novidades e traduza em `en.js` e `es.js`.
+- **Código:** `src/ui/notas.js`; testes em `tests/notas.test.js`. Desenhos que saíram do jogo ficam em `characters/antigas.js`. Ao trocar o desenho de uma carta, leve o antigo para lá e aponte com `arte`.
+- **De fora, de propósito:** trocas só de redação e a passiva secreta do Rodolf (com as Presas do Javali), para não estragar a surpresa.
+- **Junção:** o ramo `prd-fases-0-1` (Fases 0 a 6) foi juntado aqui com a "Versão sempre atual".
+
+## Tela de baralho com três caixas (30/12)
+
+K achou os botões de poder espremidos ao lado dos três baralhos. As caixas ficaram um pouco mais estreitas e começam mais à direita, e os poderes têm mais espaço entre si e até a primeira caixa (`.poderes` e `.deck`, em `jogo.css`). Conferido em 1920x1080 e 844x390, nos três idiomas.
+
+## Luta mais leve (30/12)
+
+K achou o jogo pesado. Medido no navegador sem placa de vídeo, com 6 criaturas em campo; falta ele confirmar no PC dele. O visual não mudou.
+
+- **Desfoque das janelas:** é uma foto pequena e borrada da mesa, feita ao abrir (`src/ui/nevoa.js`, classe `.nevoa`), e o que está atrás para de se mexer. K ainda achou travado só com a pausa: a carta entrando caía para 9 quadros por segundo, e agora fica em 60. Não volte para `backdrop-filter`, que refaz a tela inteira a cada movimento. Só na qualidade Completa. A foto só leva imagens e fundos de cor.
+- **Contorno azul:** a respiração da criatura foi da imagem para a `.fig`, que leva o contorno (`respira`, de 45 para 60). Não ponha animação contínua dentro de um elemento com `filter`: o filtro é refeito a cada quadro.
+- **Correção:** `paraGolpe`, em `main.js`, não cancela mais a respiração do chefe que ataca com arma.
+- **Se ainda pesar:** o próximo é o efeito do T. Rex (foi de 23 para 37 quadros por segundo) e o do Satélite (de 34 para 54).
+
+## Inimigo não trava mais (30/12)
+
+Pedido de K: o inimigo ficava parado diante de uma criatura grande. Agora ele a desgasta quando ela vale mais que a atacante e pode morrer em 2 turnos, com as mais fracas primeiro; se não der, espera. Código: `cerco` e `bestAttack`, em `src/engine/ai/index.js`; regra na seção 1.10 de `docs/regras.md`.
+
+- **Medição:** a dificuldade não mudou além da margem. `npm run referencia -- 60`, lutas vencidas antes e depois: Caçador 86/86 e 89/90, Shinobi 90/90 e 91/91 (original e novo). Hacker, 130 runs por baralho em outras sementes: 89/90 e 87/88; runs vencidas 32/33 e 25/28. `vitorias.js` não foi refeito.
+
+## Login (29/12)
+
+Pedido de K: login simples, com e-mail e senha, para levar o progresso a outro aparelho, de graça. **Ligado em 30/12** no projeto `guildforhire` do Firebase, criado por K (plano grátis). Funcionamento e código em `docs/login.md`.
+
+- **Tela:** botão redondo de conta, só no menu, ao lado de Ajustes. Os botões do menu não mudaram.
+- **Testado** no emulador do Firebase com dois aparelhos: junção, queda de internet, conflito de run, troca de conta, apagar conta e acesso à conta alheia. No projeto real (30/12): criar conta, entrar em outro aparelho, regras de acesso e apagar conta. **Falta** ver a chegada do e-mail de Esqueci a senha.
+- **Escolhas nossas, a confirmar:** textos e desenho do botão, e o botão Apagar a conta.
+- **Junção com as Fases 0 a 6 (29/12):** textos em inglês e espanhol, histórico da luta também na conta e o botão encostado em Ajustes. Conferido no navegador com um servidor de mentira, e não com o Firebase.
 
 ## Depois
 

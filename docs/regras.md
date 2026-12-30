@@ -138,7 +138,7 @@ O jogador vê a passiva, a mana e o número de cartas na mão do inimigo, mas n�
 1. Se puder vencer neste turno, vence.
 2. Joga magias que destroem ou enfraquecem a criatura mais forte do jogador.
 3. Joga criaturas com Investida.
-4. Ataca. Prefere trocas em que destrói sem morrer, depois trocas de igual valor. Ataca o herói sempre que puder, se não houver uma troca melhor. Não faz ataques em que só ele perde.
+4. Ataca. Prefere trocas em que destrói sem morrer, depois trocas de igual valor. Ataca o herói sempre que puder, se não houver uma troca melhor. Não faz ataques em que só ele perde, com uma exceção: se a sua criatura valer mais que a atacante e as criaturas dele, somando as deste turno e as do próximo, puderem matá-la, ele a desgasta, com as mais fracas primeiro (pedido de K, 30/12). Se nem em 2 turnos der, fica parado e junta mesa.
 5. Gasta o resto da mana na carta mais cara possível. Só tributa se a nova criatura valer mais que as perdidas.
 
 **Compra:** a partir da rodada 6, os inimigos têm cartas que compram. Eles usam quando a mão está curta e param quando restam 6 cartas ou menos no baralho.
@@ -1589,3 +1589,5 @@ Cada patamar é uma conquista com frase própria. O prêmio vem no último.
 - Conta para conquistas, descobertas e para a Ficha, mas não abre classe de contrato.
 
 **Ajustes** (botão no topo de qualquer tela): volume da música, volume dos efeitos e velocidade das animações, de 50% a 300%. Ficam salvos no navegador.
+
+**Patch notes** (botão no menu): o que mudou em cada atualização, com cartas, passivas e contratos lado a lado, antes e agora.
