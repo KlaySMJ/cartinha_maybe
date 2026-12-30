@@ -7,7 +7,7 @@ Complementa `docs/fase-7-proposta.md`, do branch `prd-fases-0-1`, e vale no luga
 | 3. Baralho 3, Cemitério de Pets | Mudanças pedidas por K aplicadas |
 | Poderes alternativos | Números de K |
 | Passivas liberáveis dos baralhos 2 e 3 | Aprovadas por K |
-| 4. Recompensas de cada tipo | Ghosting, Recaída e Pets revistos por K. Exposed escolhido por K. Falta o tema do segundo tipo complementar |
+| 4. Recompensas de cada tipo | Ghosting, Recaída e Pets revistos por K. Complementares escolhidos por K: Exposed e Red Flag. Red Flag proposto, falta Exposed |
 | 5. Outras passivas da classe | Falta |
 | 6. Cartas especiais | Falta |
 
@@ -91,11 +91,17 @@ K não citou Indireta e Deixou no Vácuo, que ficaram como estavam. O "uma vez p
 
 **Exposed**, escolhido por K: faz o inimigo descartar e aproveita o descarte dele. Sugestão nossa: também jogar no descarte cartas do topo do baralho do inimigo, porque a mão dele costuma ficar vazia.
 
-**Segundo tipo, falta K escolher.** Ele pediu outras opções no lugar de Na Fossa e Brechó.
+**Red Flag**, escolhido por K: cartas fortes e baratas que cobram descartes.
 
-| Tema | Ideia |
-|---|---|
-| Red Flag | Cartas fortes e baratas que cobram descartes |
-| Carência | Fica mais forte com 2 cartas ou menos na mão |
-| Glow Up | Melhora cada vez que é descartada, até o fim da luta |
-| Vampirada | Rouba vida, mais ainda no turno em que você descarta |
+## Recompensas de Red Flag (proposta, falta K revisar)
+
+| Carta | Tipo | Custo | Texto |
+|---|---|---|---|
+| Eu Consigo Mudar Ele | Magia | 1 | Uma criatura sua recebe +3/+3. Descarte 1 carta. |
+| Bad Boy de Carroça | Criatura | 2 | 4/4. Ao entrar: descarte 2 cartas. Perde 1/1 para cada uma que faltar. |
+| Amor à Primeira Mordida | Magia | 2 | Cause 5 de dano a uma criatura. Descarte 1 carta. |
+| Poeta Maldito | Criatura | 3 | 3/5. No fim do seu turno, descarte 1 carta aleatória. |
+| Casamento Relâmpago | Magia | 3 | Descarte a sua mão. Compre 3 cartas. |
+| Dragão Possessivo | Criatura | 5 | 6/6. Atropelar. Ao entrar: descarte a sua mão. |
+
+Falta também: recompensas de Exposed e o efeito da Cria de Devorador de Mentes.
