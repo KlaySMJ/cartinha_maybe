@@ -420,6 +420,10 @@ Pedido de K: botão no menu com as notas da atualização. A primeira traz tudo 
 - **De fora, de propósito:** trocas só de redação e a passiva secreta do Rodolf (com as Presas do Javali), para não estragar a surpresa.
 - **Junção:** o ramo `prd-fases-0-1` (Fases 0 a 6) foi juntado aqui com a "Versão sempre atual".
 
+## Tela de baralho com três caixas (30/12)
+
+K achou os botões de poder espremidos ao lado dos três baralhos. As caixas ficaram um pouco mais estreitas e começam mais à direita, e os poderes têm mais espaço entre si e até a primeira caixa (`.poderes` e `.deck`, em `jogo.css`). Conferido em 1920x1080 e 844x390, nos três idiomas.
+
 ## Login (29/12)
 
 Pedido de K: login simples, com e-mail e senha, para levar o progresso a outro aparelho, de graça. **Ligado em 30/12** no projeto `guildforhire` do Firebase, criado por K (plano grátis). Funcionamento e código em `docs/login.md`.
