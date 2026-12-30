@@ -8,8 +8,8 @@ Complementa `docs/fase-7-proposta.md`, do branch `prd-fases-0-1`, e vale no luga
 | Poderes alternativos | Números de K |
 | Passivas liberáveis dos baralhos 2 e 3 | Aprovadas por K |
 | 4. Recompensas de cada tipo | Ghosting, Recaída e Pets revistos por K. Complementares escolhidos por K: Exposed e Red Flag. os dois revistos. Recompensas completas |
-| 5. Outras passivas da classe | Propostas, falta K revisar |
-| 6. Cartas especiais | Falta |
+| 5. Outras passivas da classe | Revistas por K |
+| 6. Cartas especiais | Propostas, falta K revisar |
 
 A passiva da classe, Contatos Antigos, vale para os três baralhos.
 
@@ -56,10 +56,10 @@ A passiva da classe, Contatos Antigos, vale para os três baralhos.
 | Ex Insistente | Criatura | 1 | 1/2. Ao descartar: no fim do turno, volta para a sua mão. |
 | Mensagem Repetida | Magia | 3 | Descarte 1 carta. O Ao descartar dela ativa duas vezes. |
 | Deixou no Vácuo | Magia | 2 | Ao jogar ou descartar: uma criatura inimiga perde o próximo ataque. |
-| Stalker de Lençol | Criatura | 3 | 2/4. Uma vez por turno, quando você descarta uma carta, cause 1 de dano a 2 criaturas inimigas aleatórias. |
+| Fantasma Espião | Criatura | 3 | 2/4. Uma vez por turno, quando você descarta uma carta, cause 1 de dano a 2 criaturas inimigas aleatórias. |
 | Amiga Gótica | Criatura | 4 | 3/4. Ao entrar: descarte 1 carta. Invoque uma Aparição 2/2. |
 
-K não citou Indireta e Deixou no Vácuo, que ficaram como estavam. O "uma vez por turno" do Stalker e os atributos da Amiga Gótica também.
+K não citou Indireta e Deixou no Vácuo, que ficaram como estavam. O "uma vez por turno" do Fantasma Espião (era Stalker de Lençol) e os atributos da Amiga Gótica também.
 
 ## Recompensas de Recaída (revistas por K)
 
@@ -121,12 +121,27 @@ K não citou Amor à Primeira Mordida e Casamento Relâmpago, que ficaram como e
 
 K não citou Print Vazado e Dossiê Completo, que ficaram como estavam. **Leitura nossa, a confirmar:** na Fofoqueira, você escolhe a carta.
 
-## Outras passivas da classe (proposta, falta K revisar)
+## Outras passivas da classe (revistas por K)
 
 | Passiva | Efeito |
 |---|---|
 | Lista de Contatos | Revirar mostra 4 cartas em vez de 3. |
 | Última Mensagem | Em cada luta, o primeiro Ao descartar ativa duas vezes. |
 | Contato de Emergência | Em cada luta, a primeira carta que você Revirar custa 2 a menos. |
-| Delineador à Prova de Choro | A cada 3 cartas que você descarta na luta, restaure 2 de vida. |
+| Figurinha | A cada 2 cartas que você descarta, restaure 1 de vida de um personagem aliado aleatório. |
 | Fantasma Grudento | Comece cada luta com um Fantasminha 1/1 em campo. |
+
+**Leituras nossas, a confirmar:** na Figurinha, personagem aliado é o herói ou uma criatura, e o sorteio é só entre os feridos. K não citou as outras quatro, que ficaram como estavam.
+
+## Cartas especiais (proposta, falta K revisar)
+
+| Carta | Tipo | Custo | Texto |
+|---|---|---|---|
+| Celular Amaldiçoado | Campo | 3 | Por 3 turnos: no início do seu turno, Revirar. A carta custa 1 a menos. |
+| Rainha do Drama | Criatura | 4 | 3/5. Uma vez por turno, um Ao descartar seu ativa duas vezes. |
+| Sumi da Sua Vida | Magia | 4 | Destrua uma criatura inimiga. Ao descartar: cause 3 de dano a um inimigo aleatório. |
+| Noiva em Fuga | Criatura | 5 | 4/4. Ao entrar: invoque do seu descarte duas criaturas de custo 3 ou menos. |
+| Cão Infernal do Vizinho | Criatura | 5 | 5/5. Investida. Ao ser removido do descarte: é invocado e destrói uma criatura inimiga aleatória. Uma vez por luta. |
+| Cancelamento Geral | Magia | 5 | Você e o inimigo descartam a mão. Cause 1 de dano a todos os inimigos para cada carta descartada, até 5. |
+| Ex Imortal | Criatura | 6 | 6/6. Uma vez por luta, ao morrer, descarte 1 carta para invocá-lo de novo. |
+| Baile dos Mortos | Magia | 7 | Encha a sua mesa com criaturas aleatórias do seu descarte. |
