@@ -5,7 +5,7 @@ import { CARDS } from '../../data/cards/index.js';
 import { ENEMIES } from '../../data/enemies/index.js';
 import { PASSIVES } from '../../data/passives/index.js';
 import { caracteristicasDe, chance, CLASSES_CONTRATO, nota, PAGA } from '../../data/contratos.js';
-import { BOSS_ROUNDS, LAST_ROUND, MIN_DECK, PASSIVE_ROUNDS, PACK_SIZE, QUADRO_BONUS, QUADRO_ROUNDS, SHOP_COINS, SPECIAL_ROUNDS } from '../../data/config.js';
+import { BOSS_ROUNDS, LAST_ROUND, MIN_DECK, MOEDA_RODADA, PASSIVE_ROUNDS, PACK_SIZE, QUADRO_ROUNDS, SHOP_COINS, SPECIAL_ROUNDS } from '../../data/config.js';
 import { pick, shuffle } from '../rng.js';
 import { makeBossPassives, makePacks, makePassives, makeSpecials } from './rewards.js';
 import { makeShop, SHOP } from './shop.js';
@@ -57,14 +57,15 @@ export const lutaDe = run => ({ cls: run.cls, deck: run.deck, enemyId: enemyOf(r
 
 // ---------- Contrato da missão ----------
 // A nota da missão é a classe do contrato da run (a ascensão). O pagamento sai da dificuldade do chefe, que não aparece como letra.
-// extra: moedas do quadro, para o mais difícil dos dois.
-export function contrato(run, id = enemyOf(run), extra = run.extra) {
-  return { nota: CLASSES_CONTRATO[run.nivel || 0], moedas: run.round === LAST_ROUND ? 0 : PAGA[nota(id, run.cls, run.caracteristicas)] + extra };
+// Toda rodada tem uma moeda garantida (extra): no quadro ela é de um dos dois chefes; nas outras rodadas, do chefe que veio.
+// A dificuldade, igual para todas as classes, soma mais moedas (PAGA).
+export function contrato(run, id = enemyOf(run), extra = run.quadro?.[run.round] ? run.extra : MOEDA_RODADA) {
+  return { nota: CLASSES_CONTRATO[run.nivel || 0], moedas: run.round === LAST_ROUND ? 0 : PAGA[nota(id, null, run.caracteristicas)] + extra };
 }
-// Os dois contratos do quadro. O chefe com menos chance de vitória para a classe paga mais; empate não paga a ninguém.
+// Os dois contratos do quadro. Paga a moeda o chefe mais difícil na média das classes, o mesmo para todas; no empate, o primeiro (a ordem já foi sorteada).
 export function quadroDe(run) {
-  const ids = run.quadro[run.round], p = ids.map(id => chance(id, run.cls, run.caracteristicas));
-  return ids.map((id, i) => ({ id, ...contrato(run, id, p[i] < p[1 - i] ? QUADRO_BONUS : 0), extra: p[i] < p[1 - i] ? QUADRO_BONUS : 0 }));
+  const ids = run.quadro[run.round], p = ids.map(id => chance(id, null, run.caracteristicas)), dono = p[0] <= p[1] ? 0 : 1;
+  return ids.map((id, i) => { const extra = i === dono ? MOEDA_RODADA : 0; return { id, ...contrato(run, id, extra), extra }; });
 }
 export function chooseMission(run, i) { const q = quadroDe(run)[i]; if (!q) throw new Error(t('Escolha inválida.')); run.enemies[run.round - 1] = q.id; run.extra = q.extra; run.stage = 'missao'; }
 

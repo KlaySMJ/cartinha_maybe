@@ -181,7 +181,7 @@ São 10 rodadas. Nas rodadas 2, 3, 4, 6 e 7, o jogador escolhe entre dois chefes
 - A primeira carta combina com o plano da run, se houver alguma: um tipo que tenha pelo menos 3 cartas no baralho. As outras saem por peso, com o mesmo critério. A tela não diz com o que a carta combina (pedido de K, 29/12).
 - A tela diz por que cada carta apareceu.
 
-**Bolsa de moedas:** as moedas ficam na run. A guilda paga 2 depois da rodada 3, 3 depois da 5 e 4 depois da 9, ao abrir a loja, e o que sobra vale na próxima. Contratos difíceis pagam a mais (ver "Contratos").
+**Bolsa de moedas:** as moedas ficam na run. A guilda paga 2 depois da rodada 3, 3 depois da 5 e 4 depois da 9, ao abrir a loja, e o que sobra vale na próxima. Além disso, toda rodada paga 1 moeda, menos a última, e contratos difíceis pagam mais (ver "Contratos").
 
 **Loja (depois das rodadas 3, 5 e 9):** 3 opções sorteadas das 7 abaixo, sempre com pelo menos uma de 1 moeda e nenhuma mais cara que a bolsa. Cada opção só pode ser usada uma vez por visita.
 
@@ -199,8 +199,8 @@ São 10 rodadas. Nas rodadas 2, 3, 4, 6 e 7, o jogador escolhe entre dois chefes
 
 **Contratos**
 - **Nota da missão:** é a classe do contrato da run (a ascensão), igual em todas as lutas: F, E, D, C, B, A, A+, S, S+, SS ou SSS. A dificuldade de cada luta, que só define o pagamento, sai da chance de vitória medida no simulador para aquela classe contra aquele chefe (`src/data/vitorias.js`), corrigida pelas Características da Guilda em vigor.
-- **Pagamento pela dificuldade:** com chance de vitória abaixo de 38%, 3; de 38% a 59%, 2; de 60% a 75%, 1; de 76% em diante, só o pacote. A dificuldade não aparece como letra.
-- **Quadro de Missões:** o mais difícil dos dois, para a classe, paga 1 moeda a mais. Empate não paga a ninguém.
+- **Pagamento pela dificuldade:** soma-se à moeda da rodada e usa a média de todas as classes, igual para todo mundo. Com chance de vitória abaixo de 38%, 3; de 38% a 59%, 2; de 60% a 75%, 1; de 76% em diante, nada além da moeda da rodada. A dificuldade não aparece como letra.
+- **Moeda da rodada:** toda rodada, da 1 à 9, paga 1 moeda, em qualquer classe. No Quadro de Missões, quem paga é o chefe mais difícil dos dois na média das classes, o mesmo para todas; no empate, um deles, por sorteio. Nas outras rodadas, é o chefe que veio.
 - **Classe do contrato:** antes da run, o jogador escolhe a classe, de F a SSS. Cada uma soma uma característica às anteriores. Vencer uma run na classe mais alta que você tem abre a próxima, em cada herói.
 
 | Classe | Característica da Guilda | Regra |

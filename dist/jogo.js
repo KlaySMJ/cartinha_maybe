@@ -3469,6 +3469,7 @@
       "A luta está mais leve, principalmente com janelas abertas e muitas criaturas em campo.": "Battles run lighter, especially with windows open and many creatures on the board.",
       "O quadro da missão dos chefes com duas passivas ou mais voltou a aparecer inteiro.": "The mission board of bosses with two or more passives shows up whole again.",
       "Os poderes têm mais espaço na tela de escolha do baralho.": "Powers have more room on the deck selection screen.",
+      "Toda rodada paga 1 moeda, menos a última, em qualquer classe. No Quadro de Missões, só um dos dois chefes paga: o mais difícil. Chefes mais difíceis pagam mais.": "Every round pays 1 coin, except the last one, for any class. On the Mission Board, only one of the two bosses pays: the harder one. Tougher bosses pay more.",
       "Cause 1 de dano a um inimigo aleatório, duas vezes.": "Deal 1 damage to a random enemy, twice.",
       "Overclock também ativa na sua quarta magia do turno.": "Overclock also activates on your fourth spell each turn.",
       "A cada 3 turnos dele, rouba algo seu para sempre, ao acaso, e leva para a mão dele: a arma, uma criatura ou uma carta da mão.": "Every 3 of his turns, steals something of yours for good, at random, and takes it to his hand: your weapon, a creature or a card from your hand.",
@@ -5605,8 +5606,9 @@
       "Mais força para o baralho original do Caçador, para dois baralhos do Hacker (o original e a Oficina de Garagem) e para oito passivas.": "Más fuerza para el mazo original del Cazador, dos mazos del Hacker (el original y Taller de Garaje) y ocho pasivas.",
       "Menos força para a Fuga Planejada, do Shinobi, e para três cartas que venciam lutas demais.": "Menos fuerza para Fuga Planeada, del Shinobi, y para tres cartas que ganaban demasiados combates.",
       "A luta está mais leve, principalmente com janelas abertas e muitas criaturas em campo.": "El combate es más liviano, sobre todo con ventanas abiertas y muchas criaturas en juego.",
-      "O quadro da missão dos chefes com duas passivas ou mais voltou a aparecer inteiro.": "El tablero de la misión de los jefes con dos pasivas o más vuelve a verse completo.",
+      "O quadro da missão dos chefes com duas passivas ou mais voltou a aparecer inteiro.": "El tablón de la misión de los jefes con dos pasivas o más vuelve a verse completo.",
       "Os poderes têm mais espaço na tela de escolha do baralho.": "Los poderes tienen más espacio en la pantalla de elección de mazo.",
+      "Toda rodada paga 1 moeda, menos a última, em qualquer classe. No Quadro de Missões, só um dos dois chefes paga: o mais difícil. Chefes mais difíceis pagam mais.": "Cada ronda paga 1 moneda, menos la última, con cualquier clase. En el Tablón de Misiones, solo uno de los dos jefes paga: el más difícil. Los jefes más difíciles pagan más.",
       "Cause 1 de dano a um inimigo aleatório, duas vezes.": "Inflige 1 de daño a un enemigo aleatorio, dos veces.",
       "Overclock também ativa na sua quarta magia do turno.": "Overclock también se activa con tu cuarto hechizo del turno.",
       "A cada 3 turnos dele, rouba algo seu para sempre, ao acaso, e leva para a mão dele: a arma, uma criatura ou uma carta da mão.": "Cada 3 turnos suyos, roba algo tuyo para siempre, al azar, y lo lleva a su mano: el arma, una criatura o una carta de la mano.",
@@ -6652,8 +6654,12 @@
   var caracteristicasDe = (nivel3) => ORDEM.slice(0, nivel3);
   var CORTES = [95, 91, 87, 82, 76, 69, 60, 50, 38, 25];
   var logit = (p2) => Math.log(p2 / (1 - p2));
+  var medida = (id, cls2) => {
+    const v2 = VITORIA[id] ?? {}, l2 = Object.values(v2);
+    return cls2 ? v2[cls2] ?? 80 : l2.length ? l2.reduce((n, x) => n + x, 0) / l2.length : 80;
+  };
   function chance(id, cls2, lista2 = []) {
-    const p2 = Math.min(0.97, Math.max(0.02, (VITORIA[id]?.[cls2] ?? 80) / 100)), r2 = ENEMIES[id].round;
+    const p2 = Math.min(0.97, Math.max(0.02, medida(id, cls2) / 100)), r2 = ENEMIES[id].round;
     const peso2 = lista2.reduce((n, k) => {
       const c = CARACTERISTICAS[k];
       return n + (c.vale && !c.vale(r2, lista2) ? 0 : typeof c.peso === "function" ? c.peso(r2) : c.peso);
@@ -6727,6 +6733,7 @@
         "Do Além é uma palavra-chave nova: a carta fica no descarte quando o baralho recomeça. É das cartas da E-Ghoul que ativam ao serem removidas ou invocadas de lá.",
         "O inimigo não fica mais parado diante de uma criatura grande: se puder matá-la em 2 turnos, ataca para desgastá-la.",
         "A partir do turno 30, os dois heróis sofrem 1 de dano por turno, para nenhuma luta ficar sem fim.",
+        "Toda rodada paga 1 moeda, menos a última, em qualquer classe. No Quadro de Missões, só um dos dois chefes paga: o mais difícil. Chefes mais difíceis pagam mais.",
         "Mais vida para três chefes: Slime de Esgoto 18 (era 12), Esqueletos do Cemitério 24 (era 16) e Cogumelo Tóxico 22 (era 18)."
       ]],
       ["Chefes mais fortes", [
@@ -7633,7 +7640,7 @@
   var SHOP_HP = 3;
   var PACK_SIZE = 3;
   var QUADRO_ROUNDS = [2, 3, 4, 6, 7];
-  var QUADRO_BONUS = 1;
+  var MOEDA_RODADA = 1;
   var FREELA_FROM = 6;
   var FREELA_CHANCE = 0.5;
   var DEBUG = false;
@@ -10398,12 +10405,15 @@
   var enemyOf = (run2) => run2.enemies[run2.round - 1];
   var battleSeed = (run2) => Math.imul(run2.seed + run2.round * 7919, 2654435761) | 0;
   var lutaDe = (run2) => ({ cls: run2.cls, deck: run2.deck, enemyId: enemyOf(run2), passives: run2.passives, bonusHp: run2.bonusHp, novas: run2.novas, terceiras: run2.terceiras, descobertas: run2.descobertas, poder: run2.poder, caracteristicas: run2.caracteristicas, seed: battleSeed(run2) });
-  function contrato(run2, id = enemyOf(run2), extra = run2.extra) {
-    return { nota: CLASSES_CONTRATO[run2.nivel || 0], moedas: run2.round === LAST_ROUND ? 0 : PAGA[nota(id, run2.cls, run2.caracteristicas)] + extra };
+  function contrato(run2, id = enemyOf(run2), extra = run2.quadro?.[run2.round] ? run2.extra : MOEDA_RODADA) {
+    return { nota: CLASSES_CONTRATO[run2.nivel || 0], moedas: run2.round === LAST_ROUND ? 0 : PAGA[nota(id, null, run2.caracteristicas)] + extra };
   }
   function quadroDe(run2) {
-    const ids2 = run2.quadro[run2.round], p2 = ids2.map((id) => chance(id, run2.cls, run2.caracteristicas));
-    return ids2.map((id, i) => ({ id, ...contrato(run2, id, p2[i] < p2[1 - i] ? QUADRO_BONUS : 0), extra: p2[i] < p2[1 - i] ? QUADRO_BONUS : 0 }));
+    const ids2 = run2.quadro[run2.round], p2 = ids2.map((id) => chance(id, null, run2.caracteristicas)), dono2 = p2[0] <= p2[1] ? 0 : 1;
+    return ids2.map((id, i) => {
+      const extra = i === dono2 ? MOEDA_RODADA : 0;
+      return { id, ...contrato(run2, id, extra), extra };
+    });
   }
   function chooseMission(run2, i) {
     const q = quadroDe(run2)[i];

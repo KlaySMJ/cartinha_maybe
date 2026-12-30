@@ -21,6 +21,7 @@ export const NOTAS = [{
       'Do Além é uma palavra-chave nova: a carta fica no descarte quando o baralho recomeça. É das cartas da E-Ghoul que ativam ao serem removidas ou invocadas de lá.',
       'O inimigo não fica mais parado diante de uma criatura grande: se puder matá-la em 2 turnos, ataca para desgastá-la.',
       'A partir do turno 30, os dois heróis sofrem 1 de dano por turno, para nenhuma luta ficar sem fim.',
+      'Toda rodada paga 1 moeda, menos a última, em qualquer classe. No Quadro de Missões, só um dos dois chefes paga: o mais difícil. Chefes mais difíceis pagam mais.',
       'Mais vida para três chefes: Slime de Esgoto 18 (era 12), Esqueletos do Cemitério 24 (era 16) e Cogumelo Tóxico 22 (era 18).',
     ]],
     ['Chefes mais fortes', [

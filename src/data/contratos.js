@@ -33,9 +33,10 @@ export { VITORIA };
 const CORTES = [95, 91, 87, 82, 76, 69, 60, 50, 38, 25];
 
 const logit = p => Math.log(p / (1 - p));
-// Chance estimada de vencer o chefe com esta classe e estas características.
+// Chance estimada de vencer o chefe com esta classe e estas características. Sem classe (null), a média de todas: é ela que define o pagamento, igual para todo mundo.
+const medida = (id, cls) => { const v = VITORIA[id] ?? {}, l = Object.values(v); return cls ? v[cls] ?? 80 : l.length ? l.reduce((n, x) => n + x, 0) / l.length : 80; };
 export function chance(id, cls, lista = []) {
-  const p = Math.min(.97, Math.max(.02, (VITORIA[id]?.[cls] ?? 80) / 100)), r = ENEMIES[id].round;
+  const p = Math.min(.97, Math.max(.02, medida(id, cls) / 100)), r = ENEMIES[id].round;
   const peso = lista.reduce((n, k) => { const c = CARACTERISTICAS[k]; return n + (c.vale && !c.vale(r, lista) ? 0 : typeof c.peso === 'function' ? c.peso(r) : c.peso); }, 0);
   return 100 / (1 + Math.exp(+peso.toFixed(4) - logit(p))); // sem o resto do arredondamento, que faria a chance subir um fio
 }
@@ -43,5 +44,5 @@ export function nota(id, cls, lista = []) {
   const p = chance(id, cls, lista), i = CORTES.findIndex(n => p >= n);
   return CLASSES_CONTRATO[i < 0 ? CORTES.length : i];
 }
-// Moedas que a missão paga pela dificuldade, ao vencer.
+// Moedas que a missão paga pela dificuldade, ao vencer, além da moeda garantida de cada rodada (MOEDA_RODADA).
 export const PAGA = { F: 0, E: 0, D: 0, C: 0, B: 0, A: 1, 'A+': 1, S: 2, 'S+': 2, SS: 3, SSS: 3 };

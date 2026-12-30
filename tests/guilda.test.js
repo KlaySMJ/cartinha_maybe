@@ -34,15 +34,23 @@ function luta({ cls = 'cacador', enemyId = 'lobo', mao = [], meus = [], deles = 
 
 test('versão normal: ferramentas de teste desligadas', () => assert.equal(DEBUG, false));
 
-test('Quadro: rodadas 2, 3, 4, 6 e 7, dois chefes diferentes, e só o mais difícil paga a moeda a mais', () => {
+test('Quadro: rodadas 2, 3, 4, 6 e 7, dois chefes diferentes, e sempre um deles, o mais difícil, paga a moeda da rodada', () => {
   for (const cls in CLASSES) for (let s = 1; s < 40; s++) {
     const run = newRun(s, cls); assert.deepEqual(Object.keys(run.quadro).map(Number), [2, 3, 4, 6, 7]);
     for (const r of [2, 3, 4, 6, 7]) {
-      ate(run, r, 'quadro'); const q = quadroDe(run), [x, y] = q.map(m => chance(m.id, cls)); assert.notEqual(q[0].id, q[1].id);
-      assert.deepEqual(q.map(m => m.extra), x === y ? [0, 0] : x < y ? [1, 0] : [0, 1]); assert.equal(q[0].moedas, PAGA[nota(q[0].id, cls)] + q[0].extra);
+      ate(run, r, 'quadro'); const q = quadroDe(run), [x, y] = q.map(m => chance(m.id, null)); assert.notEqual(q[0].id, q[1].id);
+      assert.equal(q[0].extra + q[1].extra, 1); if (x !== y) assert.deepEqual(q.map(m => m.extra), x < y ? [1, 0] : [0, 1]); assert.equal(q[0].moedas, PAGA[nota(q[0].id, null)] + q[0].extra);
       const antes = run.moedas, i = s % 2; chooseMission(run, i); assert.equal(enemyOf(run), q[i].id); assert.equal(contrato(run).moedas, q[i].moedas);
       winBattle(run, stat(run)); assert.equal(run.moedas, antes + q[i].moedas);
     }
+  }
+});
+
+test('Toda rodada paga pelo menos 1 moeda a qualquer classe; a última, nenhuma', () => {
+  for (const cls in CLASSES) for (let s = 1; s < 20; s++) {
+    const run = newRun(s, cls);
+    for (let r = 1; r <= 9; r++) { ate(run, r, run.quadro[r] ? 'quadro' : 'missao'); if (run.quadro[r]) chooseMission(run, quadroDe(run).findIndex(m => m.extra)); assert.ok(contrato(run).moedas >= 1, `${cls} ${r}`); }
+    ate(run, 10, 'missao'); assert.equal(contrato(run).moedas, 0);
   }
 });
 
@@ -54,10 +62,10 @@ test('Bolsa: o que sobra de uma loja vale na próxima, e a run antiga continua d
   drawEnemies(velha); winBattle(velha, stat(velha)); takePack(velha, 0); takePassive(velha, 0); assert.equal(velha.stage, 'missao'); assert.equal(velha.moedas, velha.stats[0].moedas);
 });
 
-test('A letra da missão é a classe do contrato da run, em todo chefe, e o pagamento continua pela dificuldade', () => {
+test('A letra da missão é a classe do contrato da run, em todo chefe, e o pagamento pela dificuldade é igual para todas as classes', () => {
   for (const cls in CLASSES) CLASSES_CONTRATO.forEach((letra, nivel) => {
     const run = newRun(5, cls, { nivel });
-    for (const id in ENEMIES) { run.round = ENEMIES[id].round; const k = contrato(run, id, 0); assert.equal(k.nota, letra, id); assert.equal(k.moedas, run.round === 10 ? 0 : PAGA[nota(id, cls, run.caracteristicas)]); }
+    for (const id in ENEMIES) { run.round = ENEMIES[id].round; const k = contrato(run, id, 0); assert.equal(k.nota, letra, id); assert.equal(k.moedas, run.round === 10 ? 0 : PAGA[nota(id, null, run.caracteristicas)]); }
   });
   const run = newRun(5, 'cacador', { nivel: 3 }); assert.ok(quadroDe(Object.assign(run, { round: 2 })).every(m => m.nota === 'C')); winBattle(run, stat(run)); assert.equal(run.stats[0].nota, 'C');
 });

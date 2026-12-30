@@ -2048,6 +2048,7 @@ export const en = {
     'A luta está mais leve, principalmente com janelas abertas e muitas criaturas em campo.': "Battles run lighter, especially with windows open and many creatures on the board.",
     'O quadro da missão dos chefes com duas passivas ou mais voltou a aparecer inteiro.': "The mission board of bosses with two or more passives shows up whole again.",
     'Os poderes têm mais espaço na tela de escolha do baralho.': "Powers have more room on the deck selection screen.",
+    'Toda rodada paga 1 moeda, menos a última, em qualquer classe. No Quadro de Missões, só um dos dois chefes paga: o mais difícil. Chefes mais difíceis pagam mais.': "Every round pays 1 coin, except the last one, for any class. On the Mission Board, only one of the two bosses pays: the harder one. Tougher bosses pay more.",
     'Cause 1 de dano a um inimigo aleatório, duas vezes.': 'Deal 1 damage to a random enemy, twice.',
     'Overclock também ativa na sua quarta magia do turno.': 'Overclock also activates on your fourth spell each turn.',
     'A cada 3 turnos dele, rouba algo seu para sempre, ao acaso, e leva para a mão dele: a arma, uma criatura ou uma carta da mão.': 'Every 3 of his turns, steals something of yours for good, at random, and takes it to his hand: your weapon, a creature or a card from your hand.',
