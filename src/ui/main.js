@@ -46,6 +46,7 @@ import { confereAgora, contaAtual, contaPassiva, costas, encerra, ficha, mostraT
 import { arrasta, mudaQualidade, padroes, qualidade, telaAjustes, velocidade } from './ajustes.js';
 import { carimbo, celaDescoberta, descobertaPresa, doMes, escolhaPoder, listaCaracteristicas, listaChefes, moeda, novidades, partesGuilda, poderSolto, prepara, seletor, telaClasses, telaDia, telaFicha, telaQuadro, textoDoDia, trocaAbaFicha } from './guilda.js';
 import { ICONES } from './poderes.js';
+import { ligaNevoa } from './nevoa.js';
 import { CHEGADA, EFEITOS, ligaEspeciais, MOMENTOS, SEGUE } from './especiais.js';
 import { GRUPOS_PASSIVA, listaClasses, listaPassivas, plano } from './classes.js';
 
@@ -404,6 +405,7 @@ async function destaca(el, de, id) {
   await an(el, [{ transform: de }, { transform: 'translate(960px,470px) scale(1.06) rotate(-2deg)', offset: .6 }, { transform: para }], { duration: 340, easing: SAI }); el.style.transform = para; papeis(960, 470, L, 14); await esp(330); return para;
 }
 // O efeito próprio de cada especial fica em especiais.js. Aqui só se dizem os lugares da mesa.
+ligaNevoa(st, () => qualidade() > 1);
 ligaEspeciais({ st, an, esp, som, treme, papeis, qualidade });
 const efeitoDe = (id, em, snap) => luzDe(id) && EFEITOS[id]?.({ em, eu: lugar('hero:player'), chefe: lugar('hero:enemy'), chapa: $('#eu .figh'), deles: snap.sides.enemy.board.map(c => lugar(c.uid)), meus: snap.sides.player.board.map(c => lugar(c.uid)), livres: XS.player.map((x, i) => ({ x, y: YS.player - 130, i })).filter(v => !snap.sides.player.board.some(c => c.slot === v.i)), campo: lugarCampo('player', (F => (i => i < 0 ? F.length : i)(F.findIndex(f => f.id === id)))(snap.sides.player.fields)), arma: !!snap.sides.player.weapon });
 // Efeito curto que repete na luta: a cada golpe, magia ou compra. Menos de meio segundo, e nunca na qualidade mínima.

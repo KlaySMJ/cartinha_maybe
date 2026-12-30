@@ -11,7 +11,7 @@ body{position:fixed;inset:0}
 #cena{will-change:transform;left:-960px;top:-540px;width:3840px;height:2160px;pointer-events:none}
 #cena>*,.fundo>*{display:block;width:100%;height:100%}
 /* Fora da luta, a mesa não é desenhada nem animada por trás da tela. */
-#stage.fora>:not(#tela,#insp,#cartas,#pasta,#sair,#ajustes,#tip,#foco){display:none}
+#stage.fora>:not(.nevoa,#tela,#insp,#cartas,#pasta,#sair,#ajustes,#tip,#foco){display:none}
 .g{font-family:Gra,cursive;font-weight:800}
 .num{font-family:Gra,cursive;font-weight:800;color:var(--papel);-webkit-text-stroke:7px var(--ink);paint-order:stroke fill;line-height:1}
 svg{display:block;overflow:visible}
@@ -135,9 +135,10 @@ svg .f{stroke:var(--ink);stroke-width:3;stroke-linejoin:round;stroke-linecap:rou
 .salto{z-index:72;pointer-events:none;font-size:76px;width:200px;text-align:center;margin-left:-100px}
 .pap{z-index:35;width:26px;height:18px;border:3px solid var(--ink);pointer-events:none}
 #insp,#cartas,#troca{inset:-540px -960px;z-index:80;background:#160c1ee0;display:none;place-items:center}
-/* Desfoque atrás das janelas: só na qualidade Completa, porque pesa em aparelho fraco. */
-:root:not(.leve) :is(#insp,#cartas,#troca){background:#160c1eb3;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
-/* Com o desfoque na tela, o que está atrás para de se mexer: cada movimento obrigava a desfocar a tela inteira de novo. */
+/* Desfoque atrás das janelas: só na qualidade Completa. É uma foto borrada (.nevoa, em nevoa.js), e não backdrop-filter, que refazia a tela inteira a cada quadro. */
+.nevoa{left:-960px;top:-540px;width:3840px;height:2160px;pointer-events:none}.nevoa[hidden],.leve .nevoa{display:none}
+:root:not(.leve) :is(#insp,#cartas,#troca){background:#160c1eb3}
+/* Com a foto na frente, o que está atrás para de se mexer: ninguém vê. */
 :root:not(.leve) #stage:has(>:is(#insp,#cartas,#troca).on)>:not(#insp,#cartas,#troca) :is(*,::before,::after),:root:not(.leve) #stage:has(>:is(#insp,#cartas,#troca).on)>:not(#insp,#cartas,#troca){animation-play-state:paused!important}
 #insp{z-index:98}#cartas{z-index:94}#troca{z-index:78}#insp.on,#cartas.on,#troca.on{display:grid}
 #insp .cx{display:flex;gap:90px;align-items:center;transform:scale(calc(.55 + .45*var(--t)))}
