@@ -15,8 +15,8 @@ export const rodada4 = {
 
   // Disco Voador
   homenzinho_ficha: criatura('Clone Verde', '👽', 0, 1, 1, { token: true, fine: 'Saiu do milharal já falando mal do planeta.' }),
-  homenzinho: criatura('Homenzinho Verde', '👽', 2, 1, 1, { text: 'Ao entrar: invoque outro Homenzinho Verde.', onEnter: g => g.summon('homenzinho'), fine: 'Vem em paz. Trouxe um raio, por via das dúvidas.' }),
-  vaca: criatura('Vaca Abduzida', '🐄', 2, 2, 3, { text: 'Ao morrer: invoque um Clone Verde 1/1.', onDeath: g => g.summon('homenzinho_ficha'), fine: 'Viu as estrelas de perto. Prefere capim.' }),
+  homenzinho: criatura('Homenzinho Verde', '👽', 2, 2, 1, { text: 'Ao entrar: invoque outro Homenzinho Verde.', onEnter: g => g.summon('homenzinho'), fine: 'Vem em paz. Trouxe um raio, por via das dúvidas.' }),
+  vaca: criatura('Vaca Abduzida', '🐄', 2, 3, 3, { text: 'Ao morrer: invoque um Clone Verde 1/1.', onDeath: g => g.summon('homenzinho_ficha'), fine: 'Viu as estrelas de perto. Prefere capim.' }),
   sonda: criatura('Sonda Curiosa', '🛰️', 2, 2, 1, { kw: ['Ímpeto'], fine: 'Só quer ver de perto. Bem de perto.' }),
   androide: criatura('Androide Educado', '🤖', 4, 5, 5, { text: 'Ao entrar: sua outra criatura mais fraca volta para a sua mão.',
     onEnter: g => { const c = g.mine().filter(x => x.uid !== g.self).sort((x, y) => !!x.token - !!y.token || g.atk(x) + x.hp - g.atk(y) - y.hp)[0]; if (c) g.bounce(c.uid); }, fine: 'Pede licença antes de desintegrar.' }),

@@ -1,7 +1,5 @@
 import { t } from '../../idiomas/index.js';
 import { CARDS } from '../cards/index.js';
-// Silverpawn: depois de chegar à metade da vida, a pata bate em todo turno, mesmo que ele se cure.
-const furioso = side => side.encore || side.hp <= side.maxHp / 2;
 // Rodolf: a coroa se parte com dois terços e com um terço da vida (side.fase, em deaths.js).
 const limite = (side, fase) => Math.floor(side.maxHp * (3 - fase) / 3);
 const ITENS = ['bomba', 'gancho', 'espada'];
@@ -20,20 +18,20 @@ export const inimigos = {
   bruxa: { name: 'Praga', icon: '🤢', text: 'No fim do turno, se jogou uma magia, causa 1 de dano a você.', onTurnEnd: g => { if (g.side.spellsPlayed > 0) g.damage(g.foeHero, 1); } },
   troll: { name: 'Regeneração', icon: '💚', text: 'Quando um Pedregulho dele mata uma criatura, restaura 1 de vida.', onCardKill: (g, id) => { if (id === 'pedregulho') g.heal(1); } },
   alfa: { name: 'Instinto', icon: '🐾', text: 'A cada 2 turnos dele, a primeira criatura que joga recebe Investida.', conta: side => String(2 - side.turns % 2), rushFirst: side => side.turns % 2 === 0, onPlayCreature: (g, c) => { if (g.side.turns % 2 === 0 && g.side.creaturesPlayed === 0) c.kw.push('Investida'); } },
-  mimico: { name: 'Imitação', icon: '🧰', text: 'A primeira criatura que você joga em cada turno ganha uma cópia 1/1 do lado dele.', onFoeCreature: (g, c, first) => { if (first) g.copy(c); } },
+  mimico: { name: 'Imitação', icon: '🧰', text: 'A primeira criatura que você joga em cada turno ganha uma cópia 2/2 do lado dele.', onFoeCreature: (g, c, first) => { if (first) g.copy(c, 2); } },
   disco: { name: 'Abdução', icon: '🛸', text: 'A cada 3 turnos dele, sua criatura com mais ataque volta para a sua mão.', onTurnStart: g => {
     const alvo = g.theirs().sort((x, y) => g.atk(y) - g.atk(x) || y.hp - x.hp)[0];
     if (g.side.turns % 3 === 0 && alvo) { g.announce(t('Abdução!')); g.bounce(alvo.uid); }
   } },
   vampiro: { name: 'Bronzeado de Sangue', icon: '🧛', text: 'Quando uma criatura dele causa dano a você, ele restaura a mesma quantidade de vida.', onHeroHit: (g, n) => g.heal(n) },
-  silverpawn: { name: 'Pata de Metal', icon: '🦾', text: 'A cada 2 turnos dele, no fim do turno, causa 1 de dano à sua criatura com mais vida, ou a você se a sua mesa estiver vazia. Depois de chegar à metade da vida, bate em todo turno. Bis: uma vez por luta, com metade da vida ou menos, ele chama dois Fãs Invasores 2/2.',
+  silverpawn: { name: 'Pata de Metal', icon: '🦾', text: 'No fim de cada turno dele, causa 1 de dano à sua criatura com mais vida, ou a você se a sua mesa estiver vazia. Bis: uma vez por luta, com metade da vida ou menos, ele chama dois Fãs Invasores 2/2.',
     onTurnStart: g => {
       if (g.side.encore || g.side.hp > g.side.maxHp / 2) return;
       g.side.encore = true; g.show('encore');
       for (let i = 2; i > 0; i--) g.summon('fa_ficha');
     },
-    paw: true, conta: side => [!furioso(side) && 2 - side.turns % 2, side.pawBonus && `+${side.pawBonus}`, side.pawKill && '☠'].filter(Boolean).join(' '),
-    onTurnEnd: g => { if (furioso(g.side) || g.side.turns % 2 === 0) g.paw(); } },
+    paw: true, conta: side => [side.pawBonus && `+${side.pawBonus}`, side.pawKill && '☠'].filter(Boolean).join(' '),
+    onTurnEnd: g => { g.paw(); } },
   // Medusa: olhar ligado (side.glare) vale durante o turno seguinte do jogador.
   medusa: { name: 'Quem Acendeu a Luz?', icon: '🕶️', text: 'A cada 2 turnos, ela tira os óculos. No seu turno seguinte, quem atacar vira pedra e não ataca no próximo, inclusive o seu herói.',
     onTurnStart: g => { if (g.side.turns % 2 === 0) { g.side.glare = true; g.show('glare', { on: true }); } },

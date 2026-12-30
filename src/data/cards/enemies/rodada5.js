@@ -6,9 +6,9 @@ export const rodada5 = {
   // Silverpawn
   fa_ficha: criatura('Fã Invasor', '🎤', 0, 2, 2, { token: true, fine: 'Subiu no palco. O segurança também é fã.' }),
   fagrade: criatura('Fã da Grade', '🤘', 1, 2, 1, { text: 'Ao entrar: a próxima Pata de Metal causa +1 de dano.', onEnter: g => { g.side.pawBonus++; }, fine: 'Acampou três luas para ver o show de costas.' }),
-  ursopunk: criatura('Urso Punk', '🐻', 2, 2, 2, { text: 'Ao entrar: ativa a Pata de Metal.', onEnter: g => g.paw(), fine: 'Hiberna contra o sistema.' }),
+  ursopunk: criatura('Urso Punk', '🐻', 2, 3, 3, { text: 'Ao entrar: ativa a Pata de Metal.', onEnter: g => g.paw(), fine: 'Hiberna contra o sistema.' }),
   polvo: criatura('Polvo Baterista', '🐙', 3, 2, 3, { text: 'Ao entrar: cause 1 de dano a todas as criaturas inimigas.', fine: 'Oito baquetas, nenhum ritmo.', onEnter: g => todas(g, 1) }),
-  baixista: criatura('Ex-Baixista', '🎸', 4, 3, 3, { kw: ['Investida'], fine: 'Saiu da banda. Ninguém ouviu.' }),
+  baixista: criatura('Ex-Baixista', '🎸', 4, 4, 4, { kw: ['Investida'], fine: 'Saiu da banda. Ninguém ouviu.' }),
   estrela_palco: criatura('Estrela do Palco', '🐼', 5, 4, 5, { text: 'Ao entrar: ativa a Pata de Metal.', onEnter: g => g.paw(), fine: 'Só faz bis se tiver bambu no camarim.' }),
   luxo: magia('Luxo e Fama', '💎', 3, 'Cause 1 de dano a 2 inimigos aleatórios. A próxima Pata de Metal causa +1 de dano.', { ai: 'sempre', fine: 'Exigiu toalhas brancas e queijo sem buraco.', play: g => { for (const t of g.sampleFoes(2)) g.damage(t, 1); g.side.pawBonus++; } }),
   moral: magia('Encher o Moral', '❤️', 3, 'Restaure 5 de vida e ative a Pata de Metal.', { ai: 'sempre', fine: 'Elogio de mãe também conta.', play: g => { g.heal(5); g.paw(); } }),

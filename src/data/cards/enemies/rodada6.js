@@ -5,8 +5,8 @@ const todas = (g, n) => g.damageMany(g.theirs().map(c => c.uid), n);
 export const rodada6 = {
   // Medusa de Ressaca
   cobrinha: criatura('Cobrinha Enjoada', '🐍', 1, 3, 1, { fine: 'Caiu do cabelo. Não quer voltar.' }),
-  convidado: criatura('Convidado de Pedra', '🗿', 2, 1, 4, { text: 'Cada criatura que atacar esta vira pedra.', onAttacked: (g, who) => g.petrify(who), fine: 'Foi o último a sair da festa. Ainda não saiu.' }),
-  satiro: criatura('Sátiro da Saideira', '🍷', 3, 4, 3, { fine: 'Esta é a última. Como as outras nove.' }),
+  convidado: criatura('Convidado de Pedra', '🗿', 2, 2, 5, { text: 'Cada criatura que atacar esta vira pedra.', onAttacked: (g, who) => g.petrify(who), fine: 'Foi o último a sair da festa. Ainda não saiu.' }),
+  satiro: criatura('Sátiro da Saideira', '🍷', 3, 4, 5, { fine: 'Esta é a última. Como as outras nove.' }),
   gorgona: criatura('Irmã Górgona', '👩', 4, 4, 5, { fine: 'Veio reclamar do barulho. Trouxe o próprio copo.' }),
   ciclope: criatura('Ciclope Porteiro', '👁️', 5, 6, 6, { fine: 'Confere seu nome na lista com o olho que tem.' }),
   olhar: magia('Olhar Atravessado', '👀', 3, 'Cause 2 de dano a um inimigo aleatório e transforme-o em pedra.', { fine: 'Você falou alto. Ela virou a cabeça bem devagar.', ai: 'sempre', play: g => { const [t] = g.sampleFoes(1); g.damage(t, 2); g.petrify(t); } }),

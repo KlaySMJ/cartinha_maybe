@@ -92,7 +92,7 @@ test('Mímico copia só a primeira criatura do turno; a cópia some ao morrer', 
   play(x); play(x, 1);
   assert.deepEqual(ids(x.e), ['entregadora']);
   const c = x.e.board[0];
-  assert.deepEqual([c.atk, c.hp], [1, 1]);
+  assert.deepEqual([c.atk, c.hp], [2, 2]);
   assert.ok(B.hasKw(x.b, c, 'Ímpeto'));
   const antes = x.e.discard.length; c.hp = 0; B.endTurn(x.b);
   assert.equal(x.e.discard.length, antes);
@@ -109,16 +109,10 @@ test('Vampiro se cura com o dano que as criaturas dele causam ao herói', () => 
   x.e.hp = 10; B.endTurn(x.b); B.attack(x.b, x.f[0].uid, 'hero:player');
   assert.equal(x.e.hp, 13);
 });
-test('Pata de Metal: a cada 2 turnos, e em todos depois da metade da vida', () => {
-  const x = setup({ enemy: 'silverpawn', mine: ['cavaleiro', 'orc'] }), conta = () => PASSIVES.silverpawn.conta(x.e);
-  B.endTurn(x.b); B.endTurn(x.b); assert.equal(x.m[1].hp, 5, 'turno 1: não bate'); assert.equal(conta(), '1');
-  B.endTurn(x.b); B.endTurn(x.b); assert.equal(conta(), '2');
-  assert.equal(x.m[1].hp, 4); assert.equal(x.m[0].hp, 3);
-  x.p.board = []; x.e.hp = 5; const hp = x.p.hp;
-  B.endTurn(x.b); B.endTurn(x.b);
-  assert.equal(x.p.hp, hp - 1); assert.equal(conta(), '');
-  x.e.board = []; B.endTurn(x.b); x.e.hp = 20; B.endTurn(x.b); assert.equal(x.p.hp, hp - 2, 'turno par');
-  B.endTurn(x.b); B.endTurn(x.b); assert.equal(x.p.hp, hp - 3, 'curado, continua em todo turno');
+test('Pata de Metal: bate no fim de todo turno dele', () => {
+  const x = setup({ enemy: 'silverpawn', mine: ['cavaleiro', 'orc'] }), vira = () => { B.endTurn(x.b); x.e.board = []; x.e.hand = []; B.endTurn(x.b); };
+  vira(); assert.equal(x.m[1].hp, 4); vira(); assert.equal(x.m[1].hp + x.m[0].hp, 6); assert.equal(PASSIVES.silverpawn.conta(x.e), '');
+  x.p.board = []; const hp = x.p.hp; vira(); assert.equal(x.p.hp, hp - 1);
 });
 test('Bis: com metade da vida, chama dois fãs uma única vez', () => {
   const x = setup({ enemy: 'silverpawn' });
@@ -292,7 +286,7 @@ test('Bruxa: Gato Preto, Golem com Lama, Sapo com Raio e Maldição', () => {
   x = setup({ enemy: 'bruxa', mine: ['orc'], foes: ['sapo'] }); B.attack(x.b, x.m[0].uid, x.f[0].uid); assert.deepEqual(mao(x), ['raio']);
 });
 test('Troll: Demolidor, Trollzinho, Ciclope e Rebanho', () => {
-  let x = vez('troll', ['troll_demolidor', 'trollzinho', 'ciclope_confuso'], { mine: ['orc'] }); x.joga(0); x.joga(1); x.joga(2, { targets: [x.m[0].uid] }); assert.deepEqual(mao(x), ['pedrinha', 'sapo']); assert.equal(x.m[0].hp, 2);
+  let x = vez('troll', ['troll_demolidor', 'trollzinho', 'ciclope_confuso'], { mine: ['orc'] }); x.joga(0); x.joga(1); x.joga(2, { targets: [x.m[0].uid] }); assert.deepEqual(mao(x), ['pedregulho', 'sapo']); assert.equal(x.m[0].hp, 2);
   x = vez('troll', ['rebanho']); x.joga(0); assert.deepEqual(ids(x.e), ['cabra', 'cabra']);
 });
 test('Troll: só se cura quando o Pedregulho mata', () => {

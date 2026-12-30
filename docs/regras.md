@@ -798,8 +798,7 @@ Todos são sugestões. **[S39]** Cada um ensina uma parte do jogo.
 |---|---|---|---|
 | 3 | Cabra | 1 | 2/1. Atropelar. |
 | 2 | Trollzinho | 2 | 2/3. Ao entrar: compre 1 carta. |
-| 2 | Troll Demolidor | 2 | 1/4. Ao entrar: coloque uma Pedrinha na mão. |
-| gerada | Pedrinha (magia) | 0 | Cause 1 de dano a uma criatura. Não ativa a cura dele. |
+| 2 | Troll Demolidor | 2 | 1/4. Ao entrar: gere um Pedregulho na mão. |
 | 2 | Ciclope Confuso | 4 | 3/3. Ao entrar: cause 3 de dano a uma criatura. |
 | 2 | Troll Engenheiro | 5 | 4/4. Atropelar. |
 | 2 | Rebanho (magia) | 4 | Invoque duas Cabras 2/1 com Atropelar. |
@@ -820,7 +819,7 @@ Todos são sugestões. **[S39]** Cada um ensina uma parte do jogo.
 
 ## Rodada 4: decks de 21 cartas, com passiva
 
-**Mímico (22 de vida).** *Imitação:* A primeira criatura que você joga em cada turno ganha uma cópia 1/1 do lado dele.
+**Mímico (22 de vida).** *Imitação:* A primeira criatura que você joga em cada turno ganha uma cópia 2/2 do lado dele.
 
 | Qtd. | Carta | Custo | Texto |
 |---|---|---|---|
@@ -837,8 +836,8 @@ Todos são sugestões. **[S39]** Cada um ensina uma parte do jogo.
 
 | Qtd. | Carta | Custo | Texto |
 |---|---|---|---|
-| 3 | Homenzinho Verde | 2 | 1/1. Ao entrar: invoque outro Homenzinho Verde. |
-| 3 | Vaca Abduzida | 2 | 2/3. Ao morrer: invoque um Clone Verde 1/1. |
+| 3 | Homenzinho Verde | 2 | 2/1. Ao entrar: invoque outro Homenzinho Verde. |
+| 3 | Vaca Abduzida | 2 | 3/3. Ao morrer: invoque um Clone Verde 1/1. |
 | 3 | Sonda Curiosa | 2 | 2/1. Ímpeto. |
 | 3 | Androide Educado | 4 | 5/5. Ao entrar: a outra criatura mais fraca dele volta para a mão. |
 | 1 | Mascarado | 6 | 2/2. Ao entrar: recebe +2/+2 para cada criatura inimiga. |
@@ -862,14 +861,14 @@ Todos são sugestões. **[S39]** Cada um ensina uma parte do jogo.
 
 ## Rodada 5 (miniboss): decks de 24 cartas, com passiva
 
-**Silverpawn (26 de vida).** *Pata de Metal:* A cada 2 turnos dele, no fim do turno, causa 1 de dano à sua criatura com mais vida, ou a você se a sua mesa estiver vazia. Depois que ele chega à metade da vida, bate em todo turno até o fim da luta, mesmo que se cure. *Bis:* uma vez por luta, no início do turno dele com metade da vida ou menos, chama dois Fãs Invasores 2/2. Os reforços da Pata somam e valem só para o próximo golpe, mesmo que ele acerte o herói.
+**Silverpawn (26 de vida).** *Pata de Metal:* No fim de cada turno dele, causa 1 de dano à sua criatura com mais vida, ou a você se a sua mesa estiver vazia. *Bis:* uma vez por luta, no início do turno dele com metade da vida ou menos, chama dois Fãs Invasores 2/2. Os reforços da Pata somam e valem só para o próximo golpe, mesmo que ele acerte o herói.
 
 | Qtd. | Carta | Custo | Texto |
 |---|---|---|---|
 | 3 | Fã da Grade | 1 | 2/1. Ao entrar: a próxima Pata de Metal causa +1 de dano. |
-| 3 | Urso Punk | 2 | 2/2. Ao entrar: ativa a Pata de Metal. |
+| 3 | Urso Punk | 2 | 3/3. Ao entrar: ativa a Pata de Metal. |
 | 3 | Polvo Baterista | 3 | 2/3. Ao entrar: cause 1 de dano a todas as criaturas inimigas. |
-| 3 | Ex-Baixista | 4 | 3/3. Investida. |
+| 3 | Ex-Baixista | 4 | 4/4. Investida. |
 | 2 | Estrela do Palco | 5 | 4/5. Ao entrar: ativa a Pata de Metal. |
 | 2 | Luxo e Fama (magia) | 3 | Cause 1 de dano a 2 inimigos aleatórios, herói incluso. A próxima Pata de Metal causa +1 de dano. |
 | 1 | Encher o Moral (magia) | 3 | Restaure 5 de vida e ative a Pata de Metal. |
@@ -886,8 +885,8 @@ A partir desta rodada, todo inimigo tem duas passivas.
 | Qtd. | Carta | Custo | Texto |
 |---|---|---|---|
 | 3 | Cobrinha Enjoada | 1 | 3/1. |
-| 3 | Convidado de Pedra | 2 | 1/4. Cada criatura que atacar esta vira pedra. |
-| 3 | Sátiro da Saideira | 3 | 4/3. |
+| 3 | Convidado de Pedra | 2 | 2/5. Cada criatura que atacar esta vira pedra. |
+| 3 | Sátiro da Saideira | 3 | 4/5. |
 | 3 | Irmã Górgona | 4 | 4/5. |
 | 3 | Perseus??? | 4 | 3/3. Ao entrar: cause 2 de dano a 3 inimigos aleatórios. |
 | 1 | Minotauro Baladeiro | 5 | 5/5. Ao entrar: destrua todas as criaturas inimigas que atacaram no turno anterior. |
@@ -1078,14 +1077,14 @@ Dois inimigos por enquanto, como a 8. No máximo 3 cópias de cada carta.
 | 3 | Pergaminho Lacrado | 1 | 1/2. Ao morrer: compre 1 carta. |
 | 3 | Seta Amarela | 2 | 2/1. Ao entrar: cause 2 de dano a um inimigo aleatório. |
 | 3 | Resumo do Resumo (magia) | 1 | Compre 1 carta. Neste turno, sua próxima criatura custa 1 a menos. |
-| 3 | Zé Lootinho | 2 | 1/4. Ao entrar: a próxima criatura que você jogar recebe +1/+1. |
-| 3 | Papagaio Resumidor | 2 | 2/2. Ímpeto. |
+| 3 | Zé Lootinho | 2 | 2/5. Ao entrar: a próxima criatura que você jogar recebe +1/+1. |
+| 3 | Papagaio Resumidor | 2 | 3/3. Ímpeto. |
 | 3 | Corta Essa (magia) | 2 | Cale uma criatura inimiga e cause 2 de dano a ela. |
 | 3 | Contexto Demais (maldição) | 2 | Maldição: -2 de ataque. |
 | 3 | Missão Secundária | 3 | 2/3. Depois de 2 turnos em campo, vira a Missão Principal 6/6. |
 | 3 | Pula Essa Parte (magia) | 3 | Cause 4 de dano à criatura inimiga que entrou por último. |
 | 3 | Já Vi Esse Final (magia) | 3 | Compre 2 cartas. |
-| 3 | Sábio Tagarela | 4 | 3/5. Quando o oponente joga a segunda carta no turno, ele sofre 1 de dano. |
+| 3 | Sábio Tagarela | 4 | 4/6. Quando o oponente joga a segunda carta no turno, ele sofre 1 de dano. |
 | 3 | Dona Spoiler | 4 | 4/4. Ao entrar: compre 1 carta e restaure 2 de vida. |
 | 3 | Legenda Acelerada (campo) | 4 | Por 2 turnos: no fim do turno do oponente, ele sofre 1 de dano por carta na mão, até 3. |
 | 1 | Dragão no Meio da Frase | 7 | 5/5. Ao entrar: Cale todas as criaturas inimigas e cause 2 de dano a cada uma. |

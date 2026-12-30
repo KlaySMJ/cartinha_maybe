@@ -12,12 +12,11 @@ export const rodada3 = {
   virousapo: equipamento('Virou Sapo', '🐸', 3, 'Maldição: o ataque da criatura passa a ser 1.', { target: ['inimiga'], setAtk: 1, ai: 'maldicao' }),
   cabra: criatura('Cabra', '🐐', 1, 2, 1, { kw: ['Atropelar'] }),
   trollzinho: criatura('Trollzinho', '🧌', 2, 2, 3, { text: 'Ao entrar: compre 1 carta.', onEnter: g => g.draw(1) }),
-  troll_demolidor: criatura('Troll Demolidor', '🧌', 2, 1, 4, { text: 'Ao entrar: gere uma Pedrinha na sua mão.', fine: 'Derruba primeiro. Pede a planta depois.', onEnter: g => g.give('pedrinha') }),
+  troll_demolidor: criatura('Troll Demolidor', '🧌', 2, 1, 4, { text: 'Ao entrar: gere um Pedregulho na sua mão.', fine: 'Derruba primeiro. Pede a planta depois.', onEnter: g => g.give('pedregulho') }),
   ciclope_confuso: criatura('Ciclope Confuso', '👁️', 4, 3, 3, { text: 'Ao entrar: cause 3 de dano a uma criatura.', target: ['inimiga'], fine: 'Mirou na placa. Diz que foi de propósito.', onEnter: g => { if (g.targets[0]) g.damage(g.targets[0], 3); } }),
   rebanho: magia('Rebanho', '🐐', 4, 'Invoque duas Cabras 2/1 com Atropelar.', { ai: 'invocar', needsSpace: true, fine: 'Abriram a porteira. Fecharam tarde.', play: g => { g.summon('cabra'); g.summon('cabra'); } }),
   trollpai: criatura('Troll Engenheiro', '🧌', 5, 4, 4, { kw: ['Atropelar'] }),
   // só entra na mão pelo Troll Demolidor
-  pedrinha: magia('Pedrinha', '🪨', 0, 'Cause 1 de dano a uma criatura.', { target: ['inimiga'], dmg: 1, ai: 'remover', fine: 'Sobra de obra. Quem achou foi o seu sapato.', play: g => g.damage(g.targets[0], 1) }),
   pedregulho: magia('Pedregulho', '🪨', 3, 'Cause 3 de dano a uma criatura.', { target: ['inimiga'], dmg: 3, ai: 'remover', play: g => { const c = g.theirs().find(x => x.uid === g.targets[0]); g.damage(g.targets[0], 3); if (c?.hp <= 0) g.cardKill('pedregulho'); } }),
   pedagio: campo('Pedágio', '🚧', 2, 'Por 2 turnos: a primeira carta do oponente em cada turno custa 1 a mais.', { ai: 'campo', turns: 2, toll: 1 }),
   rastreador: criatura('Rastreador', '🐕', 3, 3, 3),
