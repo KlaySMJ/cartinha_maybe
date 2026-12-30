@@ -7,11 +7,18 @@
 export const NOTAS = [{
   dia: '2026-12-30',
   novidades: [
+    ['Classe nova', [
+      'E-Ghoul, a quarta classe, já liberada para todo mundo. Ela descarta cartas, tira cartas do descarte e invoca criaturas de lá.',
+      'São três baralhos: Visualizou e Sumiu, Recaída (vença o Silverpawn com ela) e Cemitério de Pets (vença a rodada 10 com ela).',
+      'Cinco tipos de carta (Ghosting, Exposed, Red Flag, Recaída e Pets), 8 cartas especiais, 9 passivas e 3 poderes heroicos.',
+    ]],
     ['Telas', [
       'Conta opcional, no botão do topo do menu: entre com e-mail e senha e continue do mesmo ponto em outro aparelho.',
+      'O ícone do Overclock mostra quantas magias faltam para ele ativar.',
     ]],
     ['Regras da luta', [
       'O baralho não acaba mais: quando fica vazio, as cartas do descarte voltam embaralhadas. O Quebra-Galho saiu do jogo. Vale também para os chefes.',
+      'Do Além é uma palavra-chave nova: a carta fica no descarte quando o baralho recomeça. É das cartas da E-Ghoul que ativam ao serem removidas ou invocadas de lá.',
       'O inimigo não fica mais parado diante de uma criatura grande: se puder matá-la em 2 turnos, ataca para desgastá-la.',
     ]],
   ],

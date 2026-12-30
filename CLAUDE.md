@@ -441,6 +441,7 @@ Mudança de mecânica pedida por K, porque perder por fim de baralho não dava s
 - **Do Além:** palavra-chave das 12 cartas com `onRemoved` ou `onRevive`, que não voltam ao baralho. O teste cobra: carta nova com um desses ganchos precisa dela.
 - **Escolhas nossas, a confirmar:** o nome Do Além; as cartas com "Ao descartar" voltam ao baralho; cartas geradas na luta também voltam; descontos se perdem; a conquista Quebrou o Galho agora pede vencer com 2 recomeços.
 - **Falta:** treinar e medir de novo. Tudo que foi medido antes é da regra antiga.
+- **Patch notes de 30/12:** completas, com a E-Ghoul, o baralho que recomeça e as mudanças do Hacker. A `main` recebeu tudo em 30/12, a pedido de K, inclusive a E-Ghoul.
 
 ## Junção com a main e simulador (30/12)
 

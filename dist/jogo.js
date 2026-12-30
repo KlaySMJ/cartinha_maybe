@@ -2664,6 +2664,12 @@
       "Precisa de uma criatura sua em campo.": "You need a creature of your own in play.",
       "Sua mão está cheia.": "Your hand is full.",
       "Seu baralho acabou.": "Your deck is empty.",
+      "Classe nova": "New class",
+      "E-Ghoul, a quarta classe, já liberada para todo mundo. Ela descarta cartas, tira cartas do descarte e invoca criaturas de lá.": "E-Ghoul, the fourth class, already unlocked for everyone. She discards cards, removes cards from the discard pile and summons creatures from it.",
+      "São três baralhos: Visualizou e Sumiu, Recaída (vença o Silverpawn com ela) e Cemitério de Pets (vença a rodada 10 com ela).": "Three decks: Left on Read, Relapse (beat Silverpawn with her) and Pet Cemetery (beat round 10 with her).",
+      "Cinco tipos de carta (Ghosting, Exposed, Red Flag, Recaída e Pets), 8 cartas especiais, 9 passivas e 3 poderes heroicos.": "Five card types (Ghosting, Exposed, Red Flag, Relapse and Pets), 8 special cards, 9 passives and 3 heroic powers.",
+      "Do Além é uma palavra-chave nova: a carta fica no descarte quando o baralho recomeça. É das cartas da E-Ghoul que ativam ao serem removidas ou invocadas de lá.": "Restless is a new keyword: the card stays in the discard pile when the deck restarts. It belongs to the E-Ghoul cards that activate when removed or summoned from there.",
+      "O ícone do Overclock mostra quantas magias faltam para ele ativar.": "The Overclock icon shows how many spells are left until it activates.",
       "{0}: o baralho recomeçou com {1} {1|carta|cartas} do descarte.": "{0}: the deck restarted with {1} {1|card|cards} from the discard pile.",
       "Baralho renovado!": "Deck renewed!",
       "Quando ele acabar, as cartas do descarte voltam.": "When it runs out, the discard pile returns to it.",
@@ -4760,6 +4766,12 @@
       "Precisa de uma criatura sua em campo.": "Necesitas una criatura tuya en juego.",
       "Sua mão está cheia.": "Tu mano está llena.",
       "Seu baralho acabou.": "Tu mazo se acabó.",
+      "Classe nova": "Clase nueva",
+      "E-Ghoul, a quarta classe, já liberada para todo mundo. Ela descarta cartas, tira cartas do descarte e invoca criaturas de lá.": "E-Ghoul, la cuarta clase, ya liberada para todos. Descarta cartas, quita cartas del descarte e invoca criaturas de allí.",
+      "São três baralhos: Visualizou e Sumiu, Recaída (vença o Silverpawn com ela) e Cemitério de Pets (vença a rodada 10 com ela).": "Son tres mazos: Me Dejó en Visto, Recaída (vence a Silverpawn con ella) y Cementerio de Mascotas (vence la ronda 10 con ella).",
+      "Cinco tipos de carta (Ghosting, Exposed, Red Flag, Recaída e Pets), 8 cartas especiais, 9 passivas e 3 poderes heroicos.": "Cinco tipos de carta (Ghosting, Exposed, Red Flag, Recaída y Mascotas), 8 cartas especiales, 9 pasivas y 3 poderes heroicos.",
+      "Do Além é uma palavra-chave nova: a carta fica no descarte quando o baralho recomeça. É das cartas da E-Ghoul que ativam ao serem removidas ou invocadas de lá.": "Del Más Allá es una palabra clave nueva: la carta se queda en el descarte cuando el mazo se reinicia. Es de las cartas de la E-Ghoul que se activan al ser quitadas o invocadas desde allí.",
+      "O ícone do Overclock mostra quantas magias faltam para ele ativar.": "El icono de Overclock muestra cuántos hechizos faltan para que se active.",
       "{0}: o baralho recomeçou com {1} {1|carta|cartas} do descarte.": "{0}: el mazo se reinició con {1} {1|carta|cartas} del descarte.",
       "Baralho renovado!": "¡Mazo renovado!",
       "Quando ele acabar, as cartas do descarte voltam.": "Cuando se acabe, las cartas del descarte vuelven.",
@@ -6627,11 +6639,18 @@
   var NOTAS = [{
     dia: "2026-12-30",
     novidades: [
+      ["Classe nova", [
+        "E-Ghoul, a quarta classe, já liberada para todo mundo. Ela descarta cartas, tira cartas do descarte e invoca criaturas de lá.",
+        "São três baralhos: Visualizou e Sumiu, Recaída (vença o Silverpawn com ela) e Cemitério de Pets (vença a rodada 10 com ela).",
+        "Cinco tipos de carta (Ghosting, Exposed, Red Flag, Recaída e Pets), 8 cartas especiais, 9 passivas e 3 poderes heroicos."
+      ]],
       ["Telas", [
-        "Conta opcional, no botão do topo do menu: entre com e-mail e senha e continue do mesmo ponto em outro aparelho."
+        "Conta opcional, no botão do topo do menu: entre com e-mail e senha e continue do mesmo ponto em outro aparelho.",
+        "O ícone do Overclock mostra quantas magias faltam para ele ativar."
       ]],
       ["Regras da luta", [
         "O baralho não acaba mais: quando fica vazio, as cartas do descarte voltam embaralhadas. O Quebra-Galho saiu do jogo. Vale também para os chefes.",
+        "Do Além é uma palavra-chave nova: a carta fica no descarte quando o baralho recomeça. É das cartas da E-Ghoul que ativam ao serem removidas ou invocadas de lá.",
         "O inimigo não fica mais parado diante de uma criatura grande: se puder matá-la em 2 turnos, ataca para desgastá-la."
       ]]
     ],
