@@ -33,8 +33,12 @@ export const inimigos = {
     paw: true, conta: side => [side.pawBonus && `+${side.pawBonus}`, side.pawKill && '☠'].filter(Boolean).join(' '),
     onTurnEnd: g => { g.paw(); } },
   // Medusa: olhar ligado (side.glare) vale durante o turno seguinte do jogador.
-  medusa: { name: 'Quem Acendeu a Luz?', icon: '🕶️', text: 'A cada 2 turnos, ela tira os óculos. No seu turno seguinte, quem atacar vira pedra e não ataca no próximo, inclusive o seu herói.',
-    onTurnStart: g => { if (g.side.turns % 2 === 0) { g.side.glare = true; g.show('glare', { on: true }); } },
+  medusa: { name: 'Quem Acendeu a Luz?', icon: '🕶️', text: 'A cada 2 turnos, ela tira os óculos. No seu turno seguinte, quem atacar vira pedra e não ataca no próximo, inclusive o seu herói. A cada 3 turnos, destrói sua criatura com mais ataque.',
+    onTurnStart: g => {
+      if (g.side.turns % 2 === 0) { g.side.glare = true; g.show('glare', { on: true }); }
+      const alvo = g.theirs().sort((a, b) => g.atk(b) - g.atk(a) || b.hp - a.hp)[0];
+      if (g.side.turns % 3 === 0 && alvo) { g.announce(t('Virou pedra e quebrou!')); g.destroy(alvo.uid); }
+    },
     onFoeTurnEnd: g => { if (g.side.glare) { g.side.glare = false; g.show('glare', { on: false }); } },
     onFoeAttack: (g, who) => { if (g.side.glare) g.petrify(who); } },
   cobras: { name: 'Cobras no Cabelo', icon: '🐍', text: 'Quem ataca a Medusa diretamente sofre 1 de dano, inclusive o seu herói.', onFoeAttack: (g, who, target) => { if (target === g.hero) g.damage(who, 1); } },

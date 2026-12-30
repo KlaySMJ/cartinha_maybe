@@ -880,7 +880,7 @@ Todos são sugestões. **[S39]** Cada um ensina uma parte do jogo.
 
 A partir desta rodada, todo inimigo tem duas passivas.
 
-**Medusa de Ressaca (24 de vida).** *Quem Acendeu a Luz?:* A cada 2 turnos, ela tira os óculos. No seu turno seguinte, quem atacar vira pedra e não ataca no próximo, inclusive o seu herói. *Cobras no Cabelo:* Quem ataca a Medusa diretamente sofre 1 de dano, inclusive o seu herói.
+**Medusa de Ressaca (24 de vida).** *Quem Acendeu a Luz?:* A cada 2 turnos, ela tira os óculos. No seu turno seguinte, quem atacar vira pedra e não ataca no próximo, inclusive o seu herói. A cada 3 turnos dela, no início do turno, destrói sua criatura com mais ataque (no empate, a de mais vida). O Ao morrer ativa. *Cobras no Cabelo:* Quem ataca a Medusa diretamente sofre 1 de dano, inclusive o seu herói.
 
 | Qtd. | Carta | Custo | Texto |
 |---|---|---|---|

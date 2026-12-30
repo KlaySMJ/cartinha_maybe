@@ -442,14 +442,14 @@ Mudança de mecânica pedida por K, porque perder por fim de baralho não dava s
 - **Escolhas nossas, a confirmar:** o nome Do Além; as cartas com "Ao descartar" voltam ao baralho; cartas geradas na luta também voltam; descontos se perdem; a conquista Quebrou o Galho agora pede vencer com 2 recomeços.
 - **Medição final (30/12, treino refeito, 100 runs por baralho, nível rápido, margem de 10 pontos), runs vencidas por baralho 1/2/3:** Caçador 32/46/67, Shinobi 57/49/60, Hacker 40/46/33, E-Ghoul 40/31/62. Vale no lugar das anteriores. Rodadas 1 e 2: 100% em todos os baralhos. Mais difíceis: Rodolf 69%, Feiticeira 74%, Paladino 83%. Piores casos: E-Ghoul 2 contra Paladino (50%) e Feiticeira (51%), Hacker 3 contra Rodolf (56%).
 - **Cuidado com `aprendido.json`:** carta de outra classe só entra pelo Freela, em cerca de 100 das 6.000 lutas. O valor dela é quase ruído.
-- **Falta:** `npm run classificar` (as moedas ainda seguem a dificuldade antiga) e levar o nerf do Shinobi para a `main`, quando K pedir.
+- **Falta:** `npm run classificar` (as moedas ainda seguem a dificuldade antiga).
 - **Patch notes de 30/12:** completas, com a E-Ghoul, o baralho que recomeça e as mudanças do Hacker. A `main` recebeu tudo em 30/12, a pedido de K, inclusive a E-Ghoul.
 
 ## Fuga Planejada mais fraca (30/12)
 
 Nerf de K no terceiro baralho do Shinobi, que dominava a mesa desde o começo: Ninja de Meio Período causa 1 de dano ao entrar (era 2) e Batedora de Carteiras dá +1 de ataque à arma (era +2). O Recuar não mudou.
 
-## Pacote de ajustes de 30/12, noite (no ramo, ainda não na main)
+## Pacote de ajustes de 30/12, noite (na main desde 30/12, a pedido de K)
 
 Números de K, depois da listagem de cartas, passivas e chefes.
 
@@ -459,7 +459,7 @@ Números de K, depois da listagem de cartas, passivas e chefes.
 - **Outros chefes, pedidos por K:** Troll Demolidor volta a gerar um Pedregulho (a Pedrinha saiu do jogo); Silverpawn bate com a Pata em todo turno, Urso Punk 3/3 e Ex-Baixista 4/4; Medusa com Sátiro 4/5 e Convidado de Pedra 2/5; Guerreira com Papagaio 3/3, Zé Lootinho 2/5 e Sábio 4/6; Disco com Homenzinho Verde 2/1 e Vaca 3/3; Mímico copia em 2/2.
 - **Disco e Mímico, decididos por K:** a passiva do Disco virou Clonagem (a cada 3 turnos, a criatura mais forte volta para a mão e fica um clone 3/3 do lado dele; o nome é nosso). O Mímico mantém a Imitação, com Cadeira Mordedora 3/3 e Armário Faminto 4/5. Testes: Disco 83%, Mímico 88% (60 lutas).
 - **Baralhos fracos, reforço pedido por K, números nossos:** Rescisão também compra 1 carta (Caçador 1, runs 40%). Hacker 1: Robô Aspirador 2/3, Drone de Café 2/5 e Suporte Técnico 4/4 (48% → 58%). Hacker 3: Robozinho 2/1, R.C. 001 3/2 e Monitoria 2/4 (30% → 53%). 40 runs por opção, margem de 15 pontos. Testados e **não aplicados**: Peça custando 0 (Hacker 3 a 68%), Baixar Mais RAM a 1 (Hacker 1 a 40%).
-- **Medusa, em aberto:** 97% de vitórias. Mais dano das cobras, olhar em todo turno, pedra na mais forte, Atena e cartas mais baratas não mudaram nada (96 a 100%). Só destruir a criatura mais forte pesa: a cada 3 turnos, 93%; junto com o olhar atual, 89%; a cada 2 turnos, 81%. Falta K decidir.
+- **Medusa, decidida por K:** além dos óculos, destrói a cada 3 turnos a criatura do jogador com mais ataque. Teste: 97% → 89% (96 lutas). Mais dano das cobras, olhar em todo turno, pedra na mais forte, Atena e cartas mais baratas não mudaram nada (96 a 100%).
 - **Medição com o pacote (60 runs por baralho, nível rápido, sem treinar de novo, margem de 12 pontos), runs vencidas por baralho 1/2/3:** Caçador 25/47/60, Shinobi 48/37/58, Hacker 27/47/27, E-Ghoul 52/38/63. Lutas vencidas: Slime 98, Esqueletos 97, Cogumelo 95, Silverpawn 93, Guerreira 94; Troll, Mímico, Disco e Medusa seguem em 98 a 99. O peso caiu nos baralhos originais: Cogumelo 77% (Caçador 1) e 68% (Hacker 1), Esqueletos 76% (Hacker 1), Silverpawn 70% (Caçador 1).
 - **Oficina de Garagem:** Caixa de Ferramentas embaralhando 2 Peças piorou de 43% para 18%: não usar.
 - **Luta arrastada:** do turno 30 em diante, os dois heróis sofrem 1 de dano por turno (`LONG_FIGHT` e `arrasta`, em `turns.js`). O Cemitério de Pets podia ficar sem baralho e sem descarte e a luta não acabava.
@@ -512,6 +512,10 @@ Pedido de K: login simples, com e-mail e senha, para levar o progresso a outro a
 - **Testado** no emulador do Firebase com dois aparelhos: junção, queda de internet, conflito de run, troca de conta, apagar conta e acesso à conta alheia. No projeto real (30/12): criar conta, entrar em outro aparelho, regras de acesso e apagar conta. **Falta** ver a chegada do e-mail de Esqueci a senha.
 - **Escolhas nossas, a confirmar:** textos e desenho do botão, e o botão Apagar a conta.
 - **Junção com as Fases 0 a 6 (29/12):** textos em inglês e espanhol, histórico da luta também na conta e o botão encostado em Ajustes. Conferido no navegador com um servidor de mentira, e não com o Firebase.
+
+## Quadro da missão consertado (30/12)
+
+K viu o informativo do Rodolf e do Lince quebrado. A caixa roxa dos patch notes usava a classe `.par`, a mesma das habilidades na tela da missão, e estragava todo chefe com duas passivas ou mais. Agora ela só vale dentro de `.pares`. Classe nova no CSS: confira antes se o nome já existe. Conferido nos 24 chefes, em 1920x1080 e 844x390, nos três idiomas.
 
 ## Depois
 

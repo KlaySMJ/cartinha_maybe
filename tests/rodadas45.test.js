@@ -182,13 +182,13 @@ test('oferta depois do boss varia e nunca repete o que você já tem', () => {
   assert.equal(vistas.size, 18);
 });
 test('Medusa: com os óculos fora, quem ataca vira pedra por um turno, inclusive o herói', () => {
-  const x = setup({ enemy: 'medusa', mine: ['cavaleiro', 'orc'], cls: 'shinobi', hand: ['espada_usada'] }); x.e.deck = Array.from({ length: 9 }, () => ({ uid: x.b.nextUid++, id: 'ciclope' }));
+  const x = setup({ enemy: 'medusa', mine: ['cavaleiro', 'orc', 'trex'], cls: 'shinobi', hand: ['espada_usada'] }); x.e.deck = Array.from({ length: 9 }, () => ({ uid: x.b.nextUid++, id: 'ciclope' }));
   x.p.mana = 9; play(x);
   B.endTurn(x.b); B.endTurn(x.b); assert.equal(x.e.glare, false);
   B.endTurn(x.b); assert.equal(x.e.glare, true); B.endTurn(x.b); assert.equal(x.e.glare, true);
   x.e.board = []; const hp = x.p.hp;
   B.attack(x.b, x.m[1].uid, 'hero:enemy'); assert.equal(x.m[1].hp, 4, 'cobras mordem'); B.heroAttack(x.b, 'hero:enemy'); assert.equal(x.p.hp, hp - 1);
-  B.endTurn(x.b); assert.equal(x.e.glare, false); B.endTurn(x.b);
+  B.endTurn(x.b); assert.equal(x.e.glare, false); assert.deepEqual(ids(x.p), ['cavaleiro', 'orc'], 'terceiro turno: destrói a de mais ataque'); B.endTurn(x.b);
   assert.deepEqual([B.canAttack(x.b, x.m[0]), B.canAttack(x.b, x.m[1]), B.canHeroAttack(x.b, 'player')], [true, false, false]);
   B.endTurn(x.b); x.e.board = []; B.endTurn(x.b); assert.ok(B.canAttack(x.b, x.m[1])); assert.ok(B.canHeroAttack(x.b, 'player'));
 });

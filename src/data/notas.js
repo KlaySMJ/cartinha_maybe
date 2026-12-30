@@ -23,6 +23,22 @@ export const NOTAS = [{
       'A partir do turno 30, os dois heróis sofrem 1 de dano por turno, para nenhuma luta ficar sem fim.',
       'Mais vida para três chefes: Slime de Esgoto 18 (era 12), Esqueletos do Cemitério 24 (era 16) e Cogumelo Tóxico 22 (era 18).',
     ]],
+    ['Chefes mais fortes', [
+      'Medusa de Ressaca: a cada 3 turnos, também destrói sua criatura com mais ataque.',
+      'Disco Voador: a Abdução virou Clonagem. Ele devolve sua criatura mais forte para a mão e fica com um clone 3/3 dela.',
+      'Silverpawn: a Pata de Metal bate no fim de todo turno dele. Mímico: a cópia da sua criatura vem 2/2.',
+      'O Troll Demolidor volta a gerar um Pedregulho, e a Pedrinha saiu do jogo.',
+      'Criaturas de oito chefes ficaram mais fortes. Veja uma por uma na aba Chefes.',
+    ]],
+    ['Equilíbrio', [
+      'Mais força para o baralho original do Caçador, para dois baralhos do Hacker (o original e a Oficina de Garagem) e para oito passivas.',
+      'Menos força para a Fuga Planejada, do Shinobi, e para três cartas que venciam lutas demais.',
+    ]],
+    ['Correções', [
+      'A luta está mais leve, principalmente com janelas abertas e muitas criaturas em campo.',
+      'O quadro da missão dos chefes com duas passivas ou mais voltou a aparecer inteiro.',
+      'Os poderes têm mais espaço na tela de escolha do baralho.',
+    ]],
   ],
   cartas: {
     ninja_meio: { text: 'Ao entrar: cause 2 de dano a uma criatura inimiga aleatória.' },
@@ -70,6 +86,7 @@ export const NOTAS = [{
     lista_contatos: { text: 'Revirar mostra 4 cartas em vez de 3.' },
     treinamento: { text: 'Criaturas com Tributo entram com +1/+1.' },
     silverpawn: { text: 'A cada 2 turnos dele, no fim do turno, causa 1 de dano à sua criatura com mais vida, ou a você se a sua mesa estiver vazia. Depois de chegar à metade da vida, bate em todo turno. Bis: uma vez por luta, com metade da vida ou menos, ele chama dois Fãs Invasores 2/2.' },
+    medusa: { text: 'A cada 2 turnos, ela tira os óculos. No seu turno seguinte, quem atacar vira pedra e não ataca no próximo, inclusive o seu herói.' },
     disco: { text: 'A cada 3 turnos dele, sua criatura com mais ataque volta para a sua mão.' },
     mimico: { text: 'A primeira criatura que você joga em cada turno ganha uma cópia 1/1 do lado dele.' },
     relogio: { text: 'Tenha 1 de mana a mais nos seus 2 primeiros turnos de cada luta.' },

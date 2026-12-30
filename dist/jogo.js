@@ -2102,7 +2102,7 @@
       disco: ["Cloning", "Every 3 of its turns, your creature with the highest attack returns to your hand, and a 3/3 clone of it stays on its side."],
       vampiro: ["Blood Tan", "When one of his creatures deals damage to you, he restores the same amount of health."],
       silverpawn: ["Metal Paw", "At the end of each of his turns, deals 1 damage to your creature with the highest health, or to you if your board is empty. Encore: once per battle, at half health or less, he calls two 2/2 Stage Crashers."],
-      medusa: ["Who Turned On the Light?", "Every 2 turns, she takes off her glasses. On your next turn, whoever attacks turns to stone and can't attack on the following one, including your hero."],
+      medusa: ["Who Turned On the Light?", "Every 2 turns, she takes off her glasses. On your next turn, whoever attacks turns to stone and can't attack on the following one, including your hero. Every 3 turns, she destroys your creature with the highest attack."],
       cobras: ["Snakes in Her Hair", "Whoever attacks Medusa directly takes 1 damage, including your hero."],
       flautista: ["Wrong Note", "Every 2 turns, your weakest creature joins his side, can attack and goes back at the end of the turn. If his board is full, it flees to your hand."],
       praga: ["Rat Plague", "At the end of his turn, if he has fewer than 2 creatures, summons a 1/1 Rat Fan."],
@@ -3146,7 +3146,7 @@
       "Pata de Metal": "Metal Paw",
       "Bate em todo turno dele. Com metade da vida, chama a plateia.": "Hits every one of his turns. At half health, calls the crowd.",
       "Quem Acendeu a Luz?": "Who Turned On the Light?",
-      "A cada 2 turnos ela tira os óculos. No seu turno seguinte, quem atacar vira pedra e não ataca no próximo.": "Every 2 turns she takes off her glasses. On your next turn, whoever attacks turns to stone and can't attack on the following one.",
+      "A cada 2 turnos ela tira os óculos. No seu turno seguinte, quem atacar vira pedra e não ataca no próximo. A cada 3 turnos, destrói sua criatura com mais ataque.": "Every 2 turns she takes off her glasses. On your next turn, whoever attacks turns to stone and can't attack on the following one. Every 3 turns, destroys your highest-attack creature.",
       "Cobras no Cabelo": "Snakes in Her Hair",
       "Quem ataca a Medusa diretamente sofre 1 de dano.": "Whoever attacks Medusa directly takes 1 damage.",
       "Nota Errada": "Wrong Note",
@@ -3455,6 +3455,20 @@
       "A cada 2 turnos dele, no fim do turno, causa 1 de dano à sua criatura com mais vida, ou a você se a sua mesa estiver vazia. Depois de chegar à metade da vida, bate em todo turno. Bis: uma vez por luta, com metade da vida ou menos, ele chama dois Fãs Invasores 2/2.": "Every 2 of his turns, at the end of the turn, deals 1 damage to your creature with the highest health, or to you if your board is empty. After reaching half health, hits every turn. Encore: once per battle, at half health or less, he calls two 2/2 Stage Crashers.",
       "A cada 3 turnos dele, sua criatura com mais ataque volta para a sua mão.": "Every 3 of its turns, your creature with the highest attack returns to your hand.",
       "Destrua uma criatura sua. Cause 3 de dano a uma criatura inimiga.": "Destroy one of your creatures. Deal 3 damage to an enemy creature.",
+      "A cada 2 turnos, ela tira os óculos. No seu turno seguinte, quem atacar vira pedra e não ataca no próximo, inclusive o seu herói.": "Every 2 turns, she takes off her glasses. On your next turn, whoever attacks turns to stone and can't attack on the following one, including your hero.",
+      "Virou pedra e quebrou!": "Turned to stone and shattered!",
+      "Chefes mais fortes": "Stronger bosses",
+      "Medusa de Ressaca: a cada 3 turnos, também destrói sua criatura com mais ataque.": "Hungover Medusa: every 3 turns, she also destroys your creature with the highest attack.",
+      "Disco Voador: a Abdução virou Clonagem. Ele devolve sua criatura mais forte para a mão e fica com um clone 3/3 dela.": "Flying Saucer: Abduction became Cloning. It returns your strongest creature to your hand and keeps a 3/3 clone of it.",
+      "Silverpawn: a Pata de Metal bate no fim de todo turno dele. Mímico: a cópia da sua criatura vem 2/2.": "Silverpawn: the Metal Paw hits at the end of every one of his turns. Mimic: the copy of your creature is a 2/2.",
+      "O Troll Demolidor volta a gerar um Pedregulho, e a Pedrinha saiu do jogo.": "The Demolition Troll gives a Boulder again, and the Pebble left the game.",
+      "Criaturas de oito chefes ficaram mais fortes. Veja uma por uma na aba Chefes.": "Creatures from eight bosses got stronger. See them one by one in the Bosses tab.",
+      "Equilíbrio": "Balance",
+      "Mais força para o baralho original do Caçador, para dois baralhos do Hacker (o original e a Oficina de Garagem) e para oito passivas.": "More power for the Hunter's original deck, two Hacker decks (the original and Garage Workshop) and eight passives.",
+      "Menos força para a Fuga Planejada, do Shinobi, e para três cartas que venciam lutas demais.": "Less power for the Shinobi's Planned Getaway and for three cards that won too many battles.",
+      "A luta está mais leve, principalmente com janelas abertas e muitas criaturas em campo.": "Battles run lighter, especially with windows open and many creatures on the board.",
+      "O quadro da missão dos chefes com duas passivas ou mais voltou a aparecer inteiro.": "The mission board of bosses with two or more passives shows up whole again.",
+      "Os poderes têm mais espaço na tela de escolha do baralho.": "Powers have more room on the deck selection screen.",
       "Cause 1 de dano a um inimigo aleatório, duas vezes.": "Deal 1 damage to a random enemy, twice.",
       "Overclock também ativa na sua quarta magia do turno.": "Overclock also activates on your fourth spell each turn.",
       "A cada 3 turnos dele, rouba algo seu para sempre, ao acaso, e leva para a mão dele: a arma, uma criatura ou uma carta da mão.": "Every 3 of his turns, steals something of yours for good, at random, and takes it to his hand: your weapon, a creature or a card from your hand.",
@@ -4226,7 +4240,7 @@
       disco: ["Clonación", "Cada 3 turnos suyos, tu criatura con más ataque vuelve a tu mano y un clon 3/3 de ella se queda de su lado."],
       vampiro: ["Bronceado de Sangre", "Cuando una criatura suya te inflige daño, él restaura la misma cantidad de vida."],
       silverpawn: ["Pata de Metal", "Al final de cada turno suyo, inflige 1 de daño a tu criatura con más vida, o a ti si tu mesa está vacía. Bis: una vez por combate, con la mitad de la vida o menos, llama a dos Fans Invasores 2/2."],
-      medusa: ["¿Quién Prendió la Luz?", "Cada 2 turnos, se quita los lentes. En tu turno siguiente, quien ataque se vuelve piedra y no ataca en el próximo, incluso tu héroe."],
+      medusa: ["¿Quién Prendió la Luz?", "Cada 2 turnos, se quita los lentes. En tu turno siguiente, quien ataque se vuelve piedra y no ataca en el próximo, incluso tu héroe. Cada 3 turnos, destruye tu criatura con más ataque."],
       cobras: ["Serpientes en el Pelo", "Quien ataca a Medusa directamente sufre 1 de daño, incluso tu héroe."],
       flautista: ["Nota Equivocada", "Cada 2 turnos, tu criatura más débil pasa a su lado, puede atacar y vuelve al final del turno. Si su mesa está llena, huye a tu mano."],
       praga: ["Plaga de Ratas", "Al final de su turno, si tiene menos de 2 criaturas, invoca una Rata Fan 1/1."],
@@ -5270,7 +5284,7 @@
       "Pata de Metal": "Pata de Metal",
       "Bate em todo turno dele. Com metade da vida, chama a plateia.": "Golpea en todos sus turnos. Con la mitad de la vida, llama al público.",
       "Quem Acendeu a Luz?": "¿Quién Prendió la Luz?",
-      "A cada 2 turnos ela tira os óculos. No seu turno seguinte, quem atacar vira pedra e não ataca no próximo.": "Cada 2 turnos se quita los lentes. En tu turno siguiente, quien ataque se vuelve piedra y no ataca en el próximo.",
+      "A cada 2 turnos ela tira os óculos. No seu turno seguinte, quem atacar vira pedra e não ataca no próximo. A cada 3 turnos, destrói sua criatura com mais ataque.": "Cada 2 turnos se quita los lentes. En tu turno siguiente, quien ataque se vuelve piedra y no ataca en el próximo. Cada 3 turnos, destruye tu criatura con más ataque.",
       "Cobras no Cabelo": "Serpientes en el Pelo",
       "Quem ataca a Medusa diretamente sofre 1 de dano.": "Quien ataca a Medusa directamente sufre 1 de daño.",
       "Nota Errada": "Nota Equivocada",
@@ -5579,6 +5593,20 @@
       "A cada 2 turnos dele, no fim do turno, causa 1 de dano à sua criatura com mais vida, ou a você se a sua mesa estiver vazia. Depois de chegar à metade da vida, bate em todo turno. Bis: uma vez por luta, com metade da vida ou menos, ele chama dois Fãs Invasores 2/2.": "Cada 2 turnos suyos, al final del turno, inflige 1 de daño a tu criatura con más vida, o a ti si tu mesa está vacía. Después de llegar a la mitad de la vida, golpea todos los turnos. Bis: una vez por combate, con la mitad de la vida o menos, llama a dos Fans Invasores 2/2.",
       "A cada 3 turnos dele, sua criatura com mais ataque volta para a sua mão.": "Cada 3 turnos suyos, tu criatura con más ataque vuelve a tu mano.",
       "Destrua uma criatura sua. Cause 3 de dano a uma criatura inimiga.": "Destruye una criatura tuya. Inflige 3 de daño a una criatura enemiga.",
+      "A cada 2 turnos, ela tira os óculos. No seu turno seguinte, quem atacar vira pedra e não ataca no próximo, inclusive o seu herói.": "Cada 2 turnos, se quita los lentes. En tu turno siguiente, quien ataque se vuelve piedra y no ataca en el próximo, incluso tu héroe.",
+      "Virou pedra e quebrou!": "¡Se volvió piedra y se rompió!",
+      "Chefes mais fortes": "Jefes más fuertes",
+      "Medusa de Ressaca: a cada 3 turnos, também destrói sua criatura com mais ataque.": "Medusa con Resaca: cada 3 turnos, también destruye tu criatura con más ataque.",
+      "Disco Voador: a Abdução virou Clonagem. Ele devolve sua criatura mais forte para a mão e fica com um clone 3/3 dela.": "Platillo Volador: Abducción pasó a ser Clonación. Devuelve tu criatura más fuerte a la mano y se queda con un clon 3/3 de ella.",
+      "Silverpawn: a Pata de Metal bate no fim de todo turno dele. Mímico: a cópia da sua criatura vem 2/2.": "Silverpawn: la Pata de Metal golpea al final de todos sus turnos. Mímico: la copia de tu criatura es 2/2.",
+      "O Troll Demolidor volta a gerar um Pedregulho, e a Pedrinha saiu do jogo.": "El Trol Demoledor vuelve a dar un Peñasco, y la Piedrita salió del juego.",
+      "Criaturas de oito chefes ficaram mais fortes. Veja uma por uma na aba Chefes.": "Las criaturas de ocho jefes son más fuertes. Míralas una por una en la pestaña Jefes.",
+      "Equilíbrio": "Equilibrio",
+      "Mais força para o baralho original do Caçador, para dois baralhos do Hacker (o original e a Oficina de Garagem) e para oito passivas.": "Más fuerza para el mazo original del Cazador, dos mazos del Hacker (el original y Taller de Garaje) y ocho pasivas.",
+      "Menos força para a Fuga Planejada, do Shinobi, e para três cartas que venciam lutas demais.": "Menos fuerza para Fuga Planeada, del Shinobi, y para tres cartas que ganaban demasiados combates.",
+      "A luta está mais leve, principalmente com janelas abertas e muitas criaturas em campo.": "El combate es más liviano, sobre todo con ventanas abiertas y muchas criaturas en juego.",
+      "O quadro da missão dos chefes com duas passivas ou mais voltou a aparecer inteiro.": "El tablero de la misión de los jefes con dos pasivas o más vuelve a verse completo.",
+      "Os poderes têm mais espaço na tela de escolha do baralho.": "Los poderes tienen más espacio en la pantalla de elección de mazo.",
       "Cause 1 de dano a um inimigo aleatório, duas vezes.": "Inflige 1 de daño a un enemigo aleatorio, dos veces.",
       "Overclock também ativa na sua quarta magia do turno.": "Overclock también se activa con tu cuarto hechizo del turno.",
       "A cada 3 turnos dele, rouba algo seu para sempre, ao acaso, e leva para a mão dele: a arma, uma criatura ou uma carta da mão.": "Cada 3 turnos suyos, roba algo tuyo para siempre, al azar, y lo lleva a su mano: el arma, una criatura o una carta de la mano.",
@@ -6700,6 +6728,22 @@
         "O inimigo não fica mais parado diante de uma criatura grande: se puder matá-la em 2 turnos, ataca para desgastá-la.",
         "A partir do turno 30, os dois heróis sofrem 1 de dano por turno, para nenhuma luta ficar sem fim.",
         "Mais vida para três chefes: Slime de Esgoto 18 (era 12), Esqueletos do Cemitério 24 (era 16) e Cogumelo Tóxico 22 (era 18)."
+      ]],
+      ["Chefes mais fortes", [
+        "Medusa de Ressaca: a cada 3 turnos, também destrói sua criatura com mais ataque.",
+        "Disco Voador: a Abdução virou Clonagem. Ele devolve sua criatura mais forte para a mão e fica com um clone 3/3 dela.",
+        "Silverpawn: a Pata de Metal bate no fim de todo turno dele. Mímico: a cópia da sua criatura vem 2/2.",
+        "O Troll Demolidor volta a gerar um Pedregulho, e a Pedrinha saiu do jogo.",
+        "Criaturas de oito chefes ficaram mais fortes. Veja uma por uma na aba Chefes."
+      ]],
+      ["Equilíbrio", [
+        "Mais força para o baralho original do Caçador, para dois baralhos do Hacker (o original e a Oficina de Garagem) e para oito passivas.",
+        "Menos força para a Fuga Planejada, do Shinobi, e para três cartas que venciam lutas demais."
+      ]],
+      ["Correções", [
+        "A luta está mais leve, principalmente com janelas abertas e muitas criaturas em campo.",
+        "O quadro da missão dos chefes com duas passivas ou mais voltou a aparecer inteiro.",
+        "Os poderes têm mais espaço na tela de escolha do baralho."
       ]]
     ],
     cartas: {
@@ -6748,6 +6792,7 @@
       lista_contatos: { text: "Revirar mostra 4 cartas em vez de 3." },
       treinamento: { text: "Criaturas com Tributo entram com +1/+1." },
       silverpawn: { text: "A cada 2 turnos dele, no fim do turno, causa 1 de dano à sua criatura com mais vida, ou a você se a sua mesa estiver vazia. Depois de chegar à metade da vida, bate em todo turno. Bis: uma vez por luta, com metade da vida ou menos, ele chama dois Fãs Invasores 2/2." },
+      medusa: { text: "A cada 2 turnos, ela tira os óculos. No seu turno seguinte, quem atacar vira pedra e não ataca no próximo, inclusive o seu herói." },
       disco: { text: "A cada 3 turnos dele, sua criatura com mais ataque volta para a sua mão." },
       mimico: { text: "A primeira criatura que você joga em cada turno ganha uma cópia 1/1 do lado dele." },
       relogio: { text: "Tenha 1 de mana a mais nos seus 2 primeiros turnos de cada luta." },
@@ -7238,11 +7283,16 @@
     medusa: {
       name: "Quem Acendeu a Luz?",
       icon: "🕶️",
-      text: "A cada 2 turnos, ela tira os óculos. No seu turno seguinte, quem atacar vira pedra e não ataca no próximo, inclusive o seu herói.",
+      text: "A cada 2 turnos, ela tira os óculos. No seu turno seguinte, quem atacar vira pedra e não ataca no próximo, inclusive o seu herói. A cada 3 turnos, destrói sua criatura com mais ataque.",
       onTurnStart: (g2) => {
         if (g2.side.turns % 2 === 0) {
           g2.side.glare = true;
           g2.show("glare", { on: true });
+        }
+        const alvo2 = g2.theirs().sort((a, b2) => g2.atk(b2) - g2.atk(a) || b2.hp - a.hp)[0];
+        if (g2.side.turns % 3 === 0 && alvo2) {
+          g2.announce(t("Virou pedra e quebrou!"));
+          g2.destroy(alvo2.uid);
         }
       },
       onFoeTurnEnd: (g2) => {
@@ -18675,7 +18725,7 @@ ${runs ? "" : `<p>${t("Sua ficha está em branco. Termine uma run e ela começa 
     disco: ["trator", t("Clonagem"), t("A cada 3 turnos, leva sua criatura com mais ataque para a sua mão e fica com um clone 3/3."), "pasto"],
     vampiro: ["morcego", t("Bronzeado de Sangue"), t("Restaura a vida que as criaturas dele tiram de você."), "praia"],
     silverpawn: ["p_pata", t("Pata de Metal"), t("Bate em todo turno dele. Com metade da vida, chama a plateia."), "palco"],
-    medusa: ["oculos", t("Quem Acendeu a Luz?"), t("A cada 2 turnos ela tira os óculos. No seu turno seguinte, quem atacar vira pedra e não ataca no próximo."), "festa", "cobrinha", t("Cobras no Cabelo"), t("Quem ataca a Medusa diretamente sofre 1 de dano.")],
+    medusa: ["oculos", t("Quem Acendeu a Luz?"), t("A cada 2 turnos ela tira os óculos. No seu turno seguinte, quem atacar vira pedra e não ataca no próximo. A cada 3 turnos, destrói sua criatura com mais ataque."), "festa", "cobrinha", t("Cobras no Cabelo"), t("Quem ataca a Medusa diretamente sofre 1 de dano.")],
     flautista: ["flauta", t("Nota Errada"), t("A cada 2 turnos, leva sua criatura mais fraca para lutar por ele. No fim do turno, ela volta."), "praca", "rato_ficha", t("Praga de Ratos"), t("Com menos de 2 criaturas, ele invoca um Rato Fã 1/1.")],
     semcabeca: ["abobora", t("Sem Pé nem Cabeça"), t("A primeira morte dele em cada turno dá +2 de vida à próxima criatura que entrar."), "abobora", "cha", t("Pavio Curto"), t("A cada 4 mortes dele, perde a cabeça: 2 de dano a todas as suas criaturas.")],
     paladino: ["brilho", t("Brilho Próprio"), t("A cada 2 turnos dele, a primeira criatura que joga bloqueia o primeiro dano."), "salao", "espelho", t("Olhem pra Mim!"), t("Se ele não sofrer dano no seu turno, causa 3 de dano a você. Não vale no seu primeiro turno.")],
