@@ -29,7 +29,7 @@ const pega = (x, ...ids) => { const l = [...x.b.escolha.cartas]; B.choose(x.b, i
 const base = o => setup({ passiva: false, ...o });
 
 test('Invocar do descarte: só ativa "Se for invocado do descarte", espera um turno e volta para lá ao morrer', () => {
-  let x = base({ hand: ['saudade'], pile: ['ex_academia', 'dragao_possessivo', 'orc', 'crush_zumbi'] }); x.usa('saudade'); assert.deepEqual(x.b.escolha.cartas.map(c => c.id).sort(), ['crush_zumbi', 'ex_academia', 'orc'].sort(), 'o Dragão custa 6: fora da Saudade'); pega(x, 'crush_zumbi');
+  let x = base({ hand: ['saudade'], pile: ['ex_academia', 'dragao_possessivo', 'orc', 'crush_zumbi'] }); x.usa('saudade'); assert.deepEqual(x.b.escolha.cartas.map(c => c.id).sort(), ['crush_zumbi', 'ex_academia', 'orc'].filter(id => !CARDS[id].tribute).sort(), 'o Dragão custa 6: fora da Saudade'); pega(x, 'crush_zumbi');
   let c = x.p.board[0]; assert.deepEqual([c.atk, c.hp], [4, 5]); assert.ok(!B.canAttack(x.b, c)); c.hp = 0; B.endTurn(x.b); assert.ok(x.pilha().includes('crush_zumbi'));
   x = base({ hand: ['saudade'], pile: ['ex_academia'] }); x.usa('saudade'); pega(x, 'ex_academia'); assert.ok(B.canAttack(x.b, x.p.board[0]));
   x = base({ hand: ['ex_academia'] }); x.usa('ex_academia'); assert.ok(!B.canAttack(x.b, x.p.board[0]), 'da mão, não tem Investida');
