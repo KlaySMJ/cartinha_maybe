@@ -40,7 +40,7 @@ A passiva da classe, Contatos Antigos, vale para os três baralhos.
 
 | Qtd. | Carta | Tipo | Custo | Texto |
 |---|---|---|---|---|
-| 2 | Pega! | Magia | 1 | Descarte até 2 cartas. Compre a mesma quantidade. |
+| 2 | Pega! | Magia | 1 | Coloque 2 Cachorrinhos no seu descarte. Embaralhe 1 no seu baralho. |
 | 2 | Cachorrinho | Criatura | 2 | 2/2. Ao entrar: descarte 1 carta. Ao ser removido do descarte: é invocado e causa 1 de dano a todos os inimigos. Uma vez por luta. |
 | 1 | Ursinho Suspeito | Criatura | 2 | 1/4. No início do seu turno, remova 1 carta do seu descarte. |
 | 1 | Hamster Imortal | Criatura | 2 | 2/3. Ao entrar: remova até 2 cartas do seu descarte. Recebe +1/+1 para cada uma. |
@@ -125,11 +125,11 @@ K não citou Indireta e Deixou no Vácuo, que ficaram como estavam. O "uma vez p
 | Amor à Primeira Mordida | Magia | 2 | Cause 5 de dano a uma criatura. Descarte 1 carta. |
 | Poeta Maldito | Criatura | 3 | 3/5. No fim do seu turno, a carta do topo do seu baralho vai para o descarte. |
 | Casamento Relâmpago | Magia | 3 | Descarte a sua mão. Compre 3 cartas. |
-| Dragão Possessivo | Criatura | 5 | 6/6. Ímpeto. Atropelar. Ao entrar: descarte a sua mão. |
+| Dragão Possessivo | Criatura | 6 | 7/8. Ímpeto. Atropelar. Ao entrar: descarte a sua mão. |
 
 K não citou Amor à Primeira Mordida e Casamento Relâmpago, que ficaram como estavam. **Leituras nossas, a confirmar:** em Eu Consigo Mudar Ele, a carta sai da mão; o Bad Boy não morre, então não ativa Ao morrer; a carta que o Poeta tira do baralho não ativa Ao descartar.
 
-**Risco:** a Saudade (custo 5 ou menos) invoca o Dragão Possessivo no turno 3, já com Ímpeto e sem descartar a mão. A 6 de mana, ele fica fora dela.
+**Resolvido em 30/12:** a Saudade (custo 5 ou menos) invocava o Dragão Possessivo no turno 3, já com Ímpeto e sem descartar a mão. Agora ele custa 6 e fica fora dela.
 
 ## Recompensas de Exposed (revistas por K)
 

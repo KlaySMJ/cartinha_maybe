@@ -36,7 +36,7 @@ export const eghoul = {
 
   // ---------- Baralho 3: Cemitério de Pets ----------
   ...marca({ inicial: 'eghoul', arch: 'pets', terceiro: true }, {
-    pega: magia('Pega!', '🎾', 1, 'Descarte até 2 cartas. Compre a mesma quantidade.', { play: g => g.discard({ n: 2, min: 0, por: 'pega' }), fim: (g, l) => { if (l.length) g.draw(l.length); } }),
+    pega: magia('Pega!', '🎾', 1, 'Coloque 2 Cachorrinhos no seu descarte. Embaralhe 1 no seu baralho.', { play: g => { g.bury(['cachorrinho', 'cachorrinho']); g.shuffleIn('cachorrinho', 1); } }),
     cachorrinho: criatura('Cachorrinho', '🐶', 2, 2, 2, { text: 'Ao entrar: descarte 1 carta. Ao ser removido do descarte: é invocado e causa 1 de dano a todos os inimigos. Uma vez por luta.', onEnter: g => g.discard(), onRemoved: g => { g.riseRemoved(); g.hitAll(1); } }),
     ursinho_suspeito: criatura('Ursinho Suspeito', '🧸', 2, 1, 4, { text: 'No início do seu turno, remova 1 carta do seu descarte.', onTurnStart: g => g.removeCards({ n: 1 }) }),
     hamster_imortal: criatura('Hamster Imortal', '🐹', 2, 2, 3, { text: 'Ao entrar: remova até 2 cartas do seu descarte. Recebe +1/+1 para cada uma.', onEnter: g => g.removeCards({ n: 2, min: 0, por: 'hamster_imortal' }), fim: (g, l) => { if (l.length) g.buff(g.self, l.length, l.length); } }),
@@ -83,7 +83,7 @@ export const eghoul = {
     primeira_mordida: magia('Amor à Primeira Mordida', '🫦', 2, 'Cause 5 de dano a uma criatura. Descarte 1 carta.', { target: ['criatura'], play: g => { g.damage(g.targets[0], 5); g.discard(); } }),
     poeta_maldito: criatura('Poeta Maldito', '🥀', 3, 3, 5, { text: 'No fim do seu turno, a carta do topo do seu baralho vai para o descarte.', onTurnEnd: g => g.mill() }),
     casamento_relampago: magia('Casamento Relâmpago', '💍', 3, 'Descarte a sua mão. Compre 3 cartas.', { play: g => { g.discardHand(); g.draw(3); } }),
-    dragao_possessivo: criatura('Dragão Possessivo', '🐉', 5, 6, 6, { kw: ['Ímpeto', 'Atropelar'], text: 'Ao entrar: descarte a sua mão.', onEnter: g => g.discardHand() }),
+    dragao_possessivo: criatura('Dragão Possessivo', '🐉', 6, 7, 8, { kw: ['Ímpeto', 'Atropelar'], text: 'Ao entrar: descarte a sua mão.', onEnter: g => g.discardHand() }),
   }),
 
   // ---------- Recompensas: Exposed ----------

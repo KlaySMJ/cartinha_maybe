@@ -427,6 +427,12 @@ Quarta classe, aprovada por K carta por carta. Três baralhos (Visualizou e Sumi
 
 Pedido de K, no lugar de cartas novas para o No Ar: ativa a cada 2 magias, e não uma vez por turno. A conta passa de um turno para o outro (`side.magias`), escolha nossa a confirmar. O Superaquecimento ficaria sem efeito e virou "Uma vez por turno, Overclock ativa duas vezes", também a confirmar. Passiva do jogador com `conta` agora mostra o contador no ícone (Overclock e Contatos Antigos).
 
+- **React, a pedido de K (30/12):** custa 2 e causa 1 de dano a todas as criaturas inimigas (era custo 1, 1 de dano a um inimigo aleatório, duas vezes). K escreveu "No Ar"; lemos como o React, a confirmar.
+
+- **Pega!, a pedido de K (30/12):** coloca 2 Cachorrinhos no descarte e embaralha 1 no baralho (era descartar até 2 e comprar a mesma quantidade). Não conta como descartar. Segue a 1 de mana.
+
+- **Dragão Possessivo, nerf de K (30/12):** custa 6 e é 7/8 (era 5, 6/6). Segue com Ímpeto, Atropelar e descartando a mão. O nerf é a Saudade não invocá-lo mais, porque ela só pega custo 5 ou menos.
+
 ## Junção com a main e simulador (30/12)
 
 - **Junção:** a `main` (login, patch notes, luta mais leve, inimigo que desgasta) foi juntada no ramo da E-Ghoul. A `main` ainda não tem a E-Ghoul. Em 30/12 a `main` foi juntada de novo, a pedido de K, no ramo `claude/focused-maxwell-opr5tx`, com a tela Testar cartas novas em páginas, que inclui a E-Ghoul.

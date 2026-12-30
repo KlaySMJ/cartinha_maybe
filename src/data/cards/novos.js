@@ -98,7 +98,7 @@ export const novosHacker = {
     boa_noite: magia('Boa Noite, Chat', '👋', 1, 'Gere na sua mão uma magia aleatória do Hacker. Embaralhe um Encerrar a Live no seu baralho.', { fine: 'São dez da manhã. Ninguém corrigiu.', play: g => { g.giveSpell(['hacker']); g.shuffleIn('encerrar', 1); } }),
     fa_um: criatura('Fã Número Um', '🤩', 1, 1, 2, { text: 'Ao entrar: gere na sua mão uma magia aleatória do Hacker.', fine: 'Existe um Fã Número Dois. Eles não se falam.', onEnter: g => g.giveSpell(['hacker']) }),
     camera_capacete: criatura('Fantasma', '👻', 2, 2, 4, { text: 'Ao entrar: gere na sua mão uma magia aleatória de outra classe.', fine: 'Assiste todo dia, do começo ao fim. Nunca mandou um oi.', onEnter: g => g.giveSpell(['cacador', 'shinobi']) }),
-    reacao: magia('React', '😱', 1, 'Cause 1 de dano a um inimigo aleatório, duas vezes.', { fine: 'Pausou o vídeo para concordar com o vídeo.', play: g => { for (let i = 0; i < 2; i++) { g.damage(g.randomFoe(), 1); g.settle(); } } }),
+    reacao: magia('React', '😱', 2, 'Cause 1 de dano a todas as criaturas inimigas.', { fine: 'Pausou o vídeo para concordar com o vídeo.', play: g => g.damageMany(g.theirs().map(c => c.uid), 1) }),
     moderador: criatura('Moderador Implacável', '🔨', 3, 3, 2, { target: ['inimiga'], text: 'Ao entrar: Cale uma criatura inimiga.', fine: 'Baniu o vilão, o chat e, sem querer, a própria mãe.', onEnter: g => { if (g.targets[0] !== undefined) g.mute(g.targets[0]); } }),
   }),
   ...recompensas({

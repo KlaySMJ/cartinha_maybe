@@ -14,7 +14,10 @@ export const NOTAS = [{
       'O inimigo não fica mais parado diante de uma criatura grande: se puder matá-la em 2 turnos, ataca para desgastá-la.',
     ]],
   ],
-  cartas: {}, contrato: {},
+  cartas: {
+    reacao: { cost: 1, text: 'Cause 1 de dano a um inimigo aleatório, duas vezes.' },
+  },
+  contrato: {},
   passivas: {
     overclock: { text: 'Ao jogar sua segunda magia no mesmo turno, cause 1 de dano a um inimigo aleatório.' },
     superaquecimento: { text: 'Overclock também ativa na sua quarta magia do turno.' },

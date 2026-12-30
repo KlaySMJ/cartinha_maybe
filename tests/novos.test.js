@@ -131,7 +131,7 @@ test('Live: Chat Decide, Live de 24H, Avatar, R.A.I.D, Betty, React e Moderador'
     x = setup('hacker', { hand: ['raid'] }); x.b.novas = true; x.b.rng = s * 733; x.joga(0); assert.equal(x.p.board.length, 3); assert.ok(x.p.board.every(c => c.token && CARDS[c.id].type === 'criatura' && !CARDS[c.id].token && CARDS[c.id].cost <= 2));
   }
   const x = setup('hacker', { hand: ['script', 'sobrecarga', 'reacao', 'moderador'], mine: ['patrocinador'], foes: ['orc'] }); x.p.passives = []; x.joga(1, ['hero:enemy']); assert.equal(x.p.hand.length, 3); x.joga(0, [x.f[0].uid]); assert.equal(x.p.hand.length, 3);
-  const v = x.e.hp + x.f[0].hp; x.joga(2); assert.equal(x.e.hp + x.f[0].hp, v - 2); assert.equal(x.p.hand.length, 2, 'a Betty reage só uma vez por turno'); x.joga(3, [x.f[0].uid]); assert.ok(x.f[0].mute);
+  const v = x.e.hp + x.f[0].hp; x.joga(2); assert.equal(x.e.hp + x.f[0].hp, v - 1); assert.equal(x.p.hand.length, 2, 'a Betty reage só uma vez por turno'); x.joga(3, [x.f[0].uid]); assert.ok(x.f[0].mute);
 });
 test('Hacker: Cookies, Telemarketing, Geladeira, Torradeira, Termos, El Code, Restaurar e Ovelha', () => {
   let x = setup('hacker', { hand: ['script', 'script', 'cookies'], mine: ['telemarketing', 'torradeira', 'geladeira'], foes: ['trollpai'] }); x.f[0].hp = 30; x.p.passives = []; x.p.hp = 5; const hp = x.e.hp; x.joga(0, [x.f[0].uid]); x.joga(1, [x.f[0].uid]); assert.equal(x.m[1].attacks, 2); x.joga(2, [x.f[0].uid]); assert.equal(x.f[0].hp, 25); assert.equal(x.e.hp, hp - 3); x.volta(); assert.equal(x.p.hp, 7);
@@ -166,7 +166,7 @@ test('Acesso Remoto: a criatura escolhida bate em outro inimigo, nunca nela mesm
   const x = setup('hacker', { hand: ['acesso_remoto'], foes: ['orc'] }), hp = x.e.hp; x.joga(0, [x.f[0].uid]); assert.equal(x.e.hp, hp - 6);
 });
 
-test('No Ar: Boa Noite, Chat embaralha um Encerrar a Live, que dá 2 magias do Hacker; React acerta duas vezes', () => {
+test('No Ar: Boa Noite, Chat embaralha um Encerrar a Live, que dá 2 magias do Hacker; React acerta a mesa inimiga', () => {
   assert.equal(CLASSES.hacker.novo.deck.filter(id => id === 'reacao').length, 2); assert.equal(CLASSES.hacker.novo.deck.filter(id => id === 'enquete').length, 1);
   let x = setup('hacker', { hand: ['boa_noite'] }); x.b.novas = true; const n = x.p.deck.length; x.joga(0);
   assert.equal(x.p.deck.length, n + 1); assert.equal(x.p.deck.filter(c => c.id === 'encerrar').length, 1); assert.equal(x.p.hand.length, 1);
@@ -174,5 +174,5 @@ test('No Ar: Boa Noite, Chat embaralha um Encerrar a Live, que dá 2 magias do H
     x = setup('hacker', { hand: ['encerrar'] }); x.b.novas = true; x.b.rng = s * 517; const mana = x.p.mana; x.joga(0);
     assert.equal(x.p.mana, mana - 2); assert.equal(x.p.hand.length, 2); assert.ok(x.p.hand.every(c => CARDS[c.id].type === 'magia' && c.id !== 'encerrar'));
   }
-  x = setup('hacker', { hand: ['reacao'] }); x.p.passives = []; const hp = x.e.hp; x.joga(0); assert.equal(x.e.hp, hp - 2);
+  x = setup('hacker', { hand: ['reacao'], mine: ['orc'], foes: ['ogro', 'orc'] }); x.p.passives = []; const hp = x.e.hp, v = x.f.map(c => c.hp), m = x.m[0].hp; x.joga(0); assert.equal(x.e.hp, hp); assert.deepEqual(x.f.map(c => c.hp), v.map(n => n - 1)); assert.equal(x.m[0].hp, m);
 });

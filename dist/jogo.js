@@ -312,8 +312,9 @@
     }),
     // ---------- Baralho 3: Cemitério de Pets ----------
     ...marca({ inicial: "eghoul", arch: "pets", terceiro: true }, {
-      pega: magia("Pega!", "🎾", 1, "Descarte até 2 cartas. Compre a mesma quantidade.", { play: (g2) => g2.discard({ n: 2, min: 0, por: "pega" }), fim: (g2, l2) => {
-        if (l2.length) g2.draw(l2.length);
+      pega: magia("Pega!", "🎾", 1, "Coloque 2 Cachorrinhos no seu descarte. Embaralhe 1 no seu baralho.", { play: (g2) => {
+        g2.bury(["cachorrinho", "cachorrinho"]);
+        g2.shuffleIn("cachorrinho", 1);
       } }),
       cachorrinho: criatura("Cachorrinho", "🐶", 2, 2, 2, { text: "Ao entrar: descarte 1 carta. Ao ser removido do descarte: é invocado e causa 1 de dano a todos os inimigos. Uma vez por luta.", onEnter: (g2) => g2.discard(), onRemoved: (g2) => {
         g2.riseRemoved();
@@ -398,7 +399,7 @@
         g2.discardHand();
         g2.draw(3);
       } }),
-      dragao_possessivo: criatura("Dragão Possessivo", "🐉", 5, 6, 6, { kw: ["Ímpeto", "Atropelar"], text: "Ao entrar: descarte a sua mão.", onEnter: (g2) => g2.discardHand() })
+      dragao_possessivo: criatura("Dragão Possessivo", "🐉", 6, 7, 8, { kw: ["Ímpeto", "Atropelar"], text: "Ao entrar: descarte a sua mão.", onEnter: (g2) => g2.discardHand() })
     }),
     // ---------- Recompensas: Exposed ----------
     ...marca({ arch: "exposed" }, {
@@ -583,12 +584,7 @@
       } }),
       fa_um: criatura("Fã Número Um", "🤩", 1, 1, 2, { text: "Ao entrar: gere na sua mão uma magia aleatória do Hacker.", fine: "Existe um Fã Número Dois. Eles não se falam.", onEnter: (g2) => g2.giveSpell(["hacker"]) }),
       camera_capacete: criatura("Fantasma", "👻", 2, 2, 4, { text: "Ao entrar: gere na sua mão uma magia aleatória de outra classe.", fine: "Assiste todo dia, do começo ao fim. Nunca mandou um oi.", onEnter: (g2) => g2.giveSpell(["cacador", "shinobi"]) }),
-      reacao: magia("React", "😱", 1, "Cause 1 de dano a um inimigo aleatório, duas vezes.", { fine: "Pausou o vídeo para concordar com o vídeo.", play: (g2) => {
-        for (let i = 0; i < 2; i++) {
-          g2.damage(g2.randomFoe(), 1);
-          g2.settle();
-        }
-      } }),
+      reacao: magia("React", "😱", 2, "Cause 1 de dano a todas as criaturas inimigas.", { fine: "Pausou o vídeo para concordar com o vídeo.", play: (g2) => g2.damageMany(g2.theirs().map((c) => c.uid), 1) }),
       moderador: criatura("Moderador Implacável", "🔨", 3, 3, 2, { target: ["inimiga"], text: "Ao entrar: Cale uma criatura inimiga.", fine: "Baniu o vilão, o chat e, sem querer, a própria mãe.", onEnter: (g2) => {
         if (g2.targets[0] !== void 0) g2.mute(g2.targets[0]);
       } })
@@ -1437,7 +1433,7 @@
       saudade: ["Miss You", "Summon a creature that costs 5 or less from your discard pile, out of 3 random ones."],
       ex_academia: ["Gym Bro Ex", "If summoned from the discard pile, has Charge."],
       ex_toxico: ["Toxic Ex", "If summoned from the discard pile, deal 2 damage to all enemy creatures."],
-      pega: ["Fetch!", "Discard up to 2 cards. Draw the same number."],
+      pega: ["Fetch!", "Put 2 Puppies into your discard pile. Shuffle 1 into your deck."],
       cachorrinho: ["Puppy", "On play: discard 1 card. When removed from the discard pile: it is summoned and deals 1 damage to all enemies. Once per battle."],
       ursinho_suspeito: ["Suspicious Teddy", "At the start of your turn, remove 1 card from your discard pile."],
       hamster_imortal: ["Immortal Hamster", "On play: remove up to 2 cards from your discard pile. Gains +1/+1 for each one."],
@@ -1715,7 +1711,7 @@
       boa_noite: ["Good Evening, Chat", "Add a random Hacker spell to your hand. Shuffle an End the Stream into your deck."],
       fa_um: ["Number One Fan", "On play: add a random Hacker spell to your hand."],
       camera_capacete: ["Ghost", "On play: add a random spell from another class to your hand."],
-      reacao: ["React", "Deal 1 damage to a random enemy, twice."],
+      reacao: ["React", "Deal 1 damage to all enemy creatures."],
       moderador: ["Ruthless Moderator", "On play: Silence an enemy creature."],
       antivirus: ["El Code", "On play: add a random Hacker spell to your hand. It costs 3 less."],
       doacao: ["Anonymous Donation", "Add 2 random spells from any class to your hand. They cost 1 less."],
@@ -3429,6 +3425,7 @@
       "A primeira passiva oferece 2 opções.": "The first passive offers 2 options.",
       "O chefe da rodada 10 tem mais 10 de vida.": "The round 10 boss has 10 extra health.",
       "Ao jogar sua segunda magia no mesmo turno, cause 1 de dano a um inimigo aleatório.": "When you play your second spell in the same turn, deal 1 damage to a random enemy.",
+      "Cause 1 de dano a um inimigo aleatório, duas vezes.": "Deal 1 damage to a random enemy, twice.",
       "Overclock também ativa na sua quarta magia do turno.": "Overclock also activates on your fourth spell each turn.",
       "A cada 3 turnos dele, rouba algo seu para sempre, ao acaso, e leva para a mão dele: a arma, uma criatura ou uma carta da mão.": "Every 3 of his turns, steals something of yours for good, at random, and takes it to his hand: your weapon, a creature or a card from your hand.",
       "Magias não podem afetar o Rodolf.": "Spells can't affect Rodolf.",
@@ -3531,7 +3528,7 @@
       saudade: ["Te Extraño", "Invoca de tu descarte una criatura de costo 5 o menos, entre 3 al azar."],
       ex_academia: ["Ex del Gimnasio", "Si es invocado del descarte, tiene Embestida."],
       ex_toxico: ["Ex Tóxico", "Si es invocado del descarte, inflige 2 de daño a todas las criaturas enemigas."],
-      pega: ["¡Ve por Ella!", "Descarta hasta 2 cartas. Roba la misma cantidad."],
+      pega: ["¡Ve por Ella!", "Pon 2 Perritos en tu descarte. Baraja 1 en tu mazo."],
       cachorrinho: ["Cachorrito", "Al entrar: descarta 1 carta. Al ser removido del descarte: es invocado e inflige 1 de daño a todos los enemigos. Una vez por combate."],
       ursinho_suspeito: ["Osito Sospechoso", "Al inicio de tu turno, remueve 1 carta de tu descarte."],
       hamster_imortal: ["Hámster Inmortal", "Al entrar: remueve hasta 2 cartas de tu descarte. Recibe +1/+1 por cada una."],
@@ -3809,7 +3806,7 @@
       boa_noite: ["Buenas Noches, Chat", "Agrega a tu mano un hechizo aleatorio del Hacker. Baraja un Terminar el Directo en tu mazo."],
       fa_um: ["Fan Número Uno", "Al entrar: agrega a tu mano un hechizo aleatorio del Hacker."],
       camera_capacete: ["Fantasma", "Al entrar: agrega a tu mano un hechizo aleatorio de otra clase."],
-      reacao: ["React", "Inflige 1 de daño a un enemigo aleatorio, dos veces."],
+      reacao: ["React", "Inflige 1 de daño a todas las criaturas enemigas."],
       moderador: ["Moderador Implacable", "Al entrar: Silencia a una criatura enemiga."],
       antivirus: ["El Code", "Al entrar: agrega a tu mano un hechizo aleatorio del Hacker, que cuesta 3 menos."],
       doacao: ["Donación Anónima", "Agrega a tu mano 2 hechizos aleatorios de cualquier clase, que cuestan 1 menos."],
@@ -5523,6 +5520,7 @@
       "A primeira passiva oferece 2 opções.": "La primera pasiva ofrece 2 opciones.",
       "O chefe da rodada 10 tem mais 10 de vida.": "El jefe de la ronda 10 tiene 10 de vida más.",
       "Ao jogar sua segunda magia no mesmo turno, cause 1 de dano a um inimigo aleatório.": "Al jugar tu segundo hechizo en el mismo turno, inflige 1 de daño a un enemigo aleatorio.",
+      "Cause 1 de dano a um inimigo aleatório, duas vezes.": "Inflige 1 de daño a un enemigo aleatorio, dos veces.",
       "Overclock também ativa na sua quarta magia do turno.": "Overclock también se activa con tu cuarto hechizo del turno.",
       "A cada 3 turnos dele, rouba algo seu para sempre, ao acaso, e leva para a mão dele: a arma, uma criatura ou uma carta da mão.": "Cada 3 turnos suyos, roba algo tuyo para siempre, al azar, y lo lleva a su mano: el arma, una criatura o una carta de la mano.",
       "Magias não podem afetar o Rodolf.": "Los hechizos no pueden afectar a Rodolf.",
@@ -6634,7 +6632,9 @@
         "O inimigo não fica mais parado diante de uma criatura grande: se puder matá-la em 2 turnos, ataca para desgastá-la."
       ]]
     ],
-    cartas: {},
+    cartas: {
+      reacao: { cost: 1, text: "Cause 1 de dano a um inimigo aleatório, duas vezes." }
+    },
     contrato: {},
     passivas: {
       overclock: { text: "Ao jogar sua segunda magia no mesmo turno, cause 1 de dano a um inimigo aleatório." },
@@ -9801,7 +9801,7 @@
     boa_noite: (x) => x.se(x.side.hand.length <= 6),
     doacao: (x) => x.se(x.side.hand.length <= 5),
     clipe: (x) => x.se(x.side.hand.length <= 6),
-    reacao: (x) => x.se(true),
+    reacao: (x) => x.se(x.foes.length >= 2 || x.mata(1) !== void 0),
     enquete: (x) => x.se(true),
     doze_horas: (x) => x.se(x.falta("doze_horas")),
     raid: (x) => x.se(x.side.board.length <= 1),
@@ -9838,7 +9838,7 @@
     liga_ex: (x) => x.se(x.side.board.length <= 1),
     baile_mortos: (x) => x.se(x.side.board.length <= 1),
     agora_meu: (x) => x.se(x.side.board.length <= 2),
-    pega: (x) => x.se(x.compra && x.side.hand.length >= 2),
+    pega: (x) => x.se(true),
     casamento_relampago: (x) => x.se(x.side.deck.length > 6 && x.side.hand.length <= 2),
     mensagem_repetida: (x) => x.se(x.side.hand.length >= 6 || x.side.hand.some((c) => def(c).onDiscard)),
     pacote_petisco: (x) => x.se(true),

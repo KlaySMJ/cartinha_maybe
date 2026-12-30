@@ -420,7 +420,7 @@ Um gênio de pijama que veio de outro mundo por engano. **Transforma várias mag
 | 2 | Boa Noite, Chat | Magia comum | 1 | Gere na sua mão uma magia aleatória do Hacker. Embaralhe um Encerrar a Live no seu baralho. |
 | 2 | Fã Número Um | Criatura | 1 | 1/2. Ao entrar: gere na sua mão uma magia aleatória do Hacker. |
 | 2 | Fantasma | Criatura | 2 | 2/4. Ao entrar: gere na sua mão uma magia aleatória de outra classe. |
-| 2 | React | Magia comum | 1 | Cause 1 de dano a um inimigo aleatório, duas vezes. |
+| 2 | React | Magia comum | 2 | Cause 1 de dano a todas as criaturas inimigas. |
 | 1 | Moderador Implacável | Criatura | 3 | 3/2. Ao entrar: Cale uma criatura inimiga. |
 
 **Encerrar a Live** (magia comum, custo 2): coloque na sua mão 2 magias aleatórias do Hacker. Só existe na luta, criada pelo Boa Noite, Chat. Não sai em pacote, loja nem sorteio de magia.
@@ -601,7 +601,7 @@ O Namorado Vampiro não pode ser rastreado, e o inimigo o trata como alvo prefer
 
 | Qtd. | Carta | Tipo | Custo | Texto |
 |---|---|---|---|---|
-| 2 | Pega! | Magia | 1 | Descarte até 2 cartas. Compre a mesma quantidade. |
+| 2 | Pega! | Magia | 1 | Coloque 2 Cachorrinhos no seu descarte. Embaralhe 1 no seu baralho. |
 | 2 | Cachorrinho | Criatura | 2 | 2/2. Ao entrar: descarte 1 carta. Ao ser removido do descarte: é invocado e causa 1 de dano a todos os inimigos. Uma vez por luta. |
 | 1 | Ursinho Suspeito | Criatura | 2 | 1/4. No início do seu turno, remova 1 carta do seu descarte. |
 | 1 | Hamster Imortal | Criatura | 2 | 2/3. Ao entrar: remova até 2 cartas do seu descarte. Recebe +1/+1 para cada uma. |
@@ -643,7 +643,7 @@ O Namorado Vampiro não pode ser rastreado, e o inimigo o trata como alvo prefer
 | Amor à Primeira Mordida | Magia | 2 | Cause 5 de dano a uma criatura. Descarte 1 carta. |
 | Poeta Maldito | Criatura | 3 | 3/5. No fim do seu turno, a carta do topo do seu baralho vai para o descarte. |
 | Casamento Relâmpago | Magia | 3 | Descarte a sua mão. Compre 3 cartas. |
-| Dragão Possessivo | Criatura | 5 | 6/6. Ímpeto, Atropelar. Ao entrar: descarte a sua mão. |
+| Dragão Possessivo | Criatura | 6 | 7/8. Ímpeto, Atropelar. Ao entrar: descarte a sua mão. |
 
 **Recaída**
 

@@ -29,7 +29,7 @@ const pega = (x, ...ids) => { const l = [...x.b.escolha.cartas]; B.choose(x.b, i
 const base = o => setup({ passiva: false, ...o });
 
 test('Invocar do descarte: só ativa "Se for invocado do descarte", espera um turno e volta para lá ao morrer', () => {
-  let x = base({ hand: ['saudade'], pile: ['ex_academia', 'dragao_possessivo', 'orc', 'crush_zumbi'] }); x.usa('saudade'); assert.deepEqual(x.b.escolha.cartas.map(c => c.id).sort(), ['crush_zumbi', 'dragao_possessivo', 'ex_academia', 'orc'].filter(id => !CARDS[id].tribute).sort()); pega(x, 'crush_zumbi');
+  let x = base({ hand: ['saudade'], pile: ['ex_academia', 'dragao_possessivo', 'orc', 'crush_zumbi'] }); x.usa('saudade'); assert.deepEqual(x.b.escolha.cartas.map(c => c.id).sort(), ['crush_zumbi', 'ex_academia', 'orc'].sort(), 'o Dragão custa 6: fora da Saudade'); pega(x, 'crush_zumbi');
   let c = x.p.board[0]; assert.deepEqual([c.atk, c.hp], [4, 5]); assert.ok(!B.canAttack(x.b, c)); c.hp = 0; B.endTurn(x.b); assert.ok(x.pilha().includes('crush_zumbi'));
   x = base({ hand: ['saudade'], pile: ['ex_academia'] }); x.usa('saudade'); pega(x, 'ex_academia'); assert.ok(B.canAttack(x.b, x.p.board[0]));
   x = base({ hand: ['ex_academia'] }); x.usa('ex_academia'); assert.ok(!B.canAttack(x.b, x.p.board[0]), 'da mão, não tem Investida');
@@ -53,7 +53,7 @@ test('Recaída: Amiga Falsa, Cupido, Dar um Tempo, Liga dos Ex e Ex de Outra Cid
 test('Remover do descarte: sai da luta, o jogador escolhe, "até" permite parar, e não conta como descartar', () => {
   let x = base({ hand: ['hamster_imortal'], pile: ['pocao', 'orc', 'bff'] }); x.usa('hamster_imortal'); assert.deepEqual([x.b.escolha.min, x.b.escolha.n], [0, 2]); pega(x, 'orc', 'pocao'); assert.deepEqual([x.p.board[0].atk, x.p.board[0].hp], [4, 5]); assert.deepEqual(x.pilha(), ['bff']); assert.equal(x.p.descartadas, 0);
   x = base({ hand: ['hamster_imortal'], pile: ['pocao'] }); x.usa('hamster_imortal'); B.choose(x.b, []); assert.equal(x.p.board[0].atk, 2); assert.deepEqual(x.pilha(), ['pocao']);
-  x = base({ hand: ['pega', 'orc', 'pocao'] }); x.usa('pega'); pega(x, 'orc', 'pocao'); assert.equal(x.p.hand.length, 2); assert.equal(x.p.descartadas, 2);
+  x = base({ hand: ['pega', 'orc'] }); const n = x.p.deck.length; x.usa('pega'); assert.equal(x.b.escolha, null); assert.deepEqual(x.pilha().sort(), ['cachorrinho', 'cachorrinho', 'pega']); assert.deepEqual([x.p.deck.length, x.p.deck.filter(c => c.id === 'cachorrinho').length, x.p.descartadas, x.p.hand.length], [n + 1, 1, 0, 1]);
   x = base({ hand: ['poodle_inferno'], pile: ['orc', 'orc', 'orc', 'orc'], foes: ['ogro', 'ogro'] }); x.f.forEach(q => { q.hp = 9; }); x.usa('poodle_inferno'); pega(x, 'orc', 'orc', 'orc'); assert.deepEqual(x.f.map(q => q.hp), [6, 6]);
   x = base({ hand: ['hora_racao'], pile: ['orc', 'orc'], foes: ['ogro', 'ogro', 'ogro'] }); x.usa('hora_racao'); pega(x, 'orc', 'orc'); assert.equal(x.e.board.length, 1); assert.deepEqual(x.pilha(), ['hora_racao']);
   x = base({ hand: ['hora_racao'], pile: ['orc'], foes: ['ogro'] }); assert.ok(B.whyNotPlay(x.b, 'player', x.p.hand[0].uid));
@@ -117,7 +117,7 @@ test('Passivas da E-Ghoul', () => {
   let x = com('lista_contatos', { hand: ['tres_manha'], pile: ['orc', 'orc', 'orc', 'orc', 'orc'] }); x.usa('tres_manha'); assert.equal(x.b.escolha.cartas.length, 4);
   x = com('ultima_mensagem', { hand: ['contatinho', 'contatinho', 'contatinho'] }); x.usa('contatinho'); pega(x, 'contatinho'); assert.equal(x.e.maxHp - x.e.hp, 2);
   x = com('contato_emergencia', { hand: ['tres_manha', 'tres_manha'], pile: ['ogro', 'ogro'] }); x.usa('tres_manha'); pega(x, 'ogro'); assert.equal(x.p.hand.at(-1).menos, 2); x.usa('tres_manha'); pega(x, 'ogro'); assert.equal(x.p.hand.at(-1).menos, undefined);
-  x = com('figurinha', { hand: ['pega', 'orc', 'pocao'] }); x.p.hp = 5; x.usa('pega'); pega(x, 'orc', 'pocao'); assert.equal(x.p.hp, 6);
+  x = com('figurinha', { hand: ['contatinho', 'story_apagado', 'orc', 'pocao'] }); x.p.hp = 5; x.usa('contatinho'); pega(x, 'pocao'); assert.equal(x.p.hp, 5); x.usa('story_apagado'); pega(x, 'orc'); assert.equal(x.p.hp, 6);
   x = com('dessa_vez', { hand: ['liga_ex'], pile: ['ex_ghost', 'ex_ghost'] }); x.usa('liga_ex'); pega(x, 'ex_ghost', 'ex_ghost'); assert.deepEqual(x.p.board.map(c => c.atk).sort(), [2, 4]);
   x = com('barriga_cheia', { pile: ['orc', 'orc', 'orc'] }); x.p.hp = 5; for (let i = 0; i < 2; i++) removePile(x.b, 'player', [x.p.discard[0].uid]); assert.equal(x.p.hp, 7); x.p.turns += 2; removePile(x.b, 'player', [x.p.discard[0].uid]); assert.equal(x.p.hp, 9);
   assert.equal(luta('fantasma_grudento').board[0].id, 'fantasminha'); assert.equal(luta('osso_enterrado').discard[0].id, 'cachorrinho'); const p = luta('contato_fixado'); assert.equal(p.discard.length, 1); assert.equal(CARDS[p.discard[0].id].type, 'criatura');
