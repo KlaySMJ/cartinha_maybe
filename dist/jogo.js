@@ -3130,6 +3130,7 @@
       "O Veneno agora também pega no herói inimigo: 1 de dano por turno. O poder Tempero da Casa, do Shinobi, também envenena o chefe.": "Poison now affects the enemy hero too: 1 damage per turn. The Shinobi's House Seasoning power also poisons the boss.",
       "Carta que embaralha algo no baralho agora embaralha o baralho inteiro.": "Cards that shuffle something into the deck now shuffle the whole deck.",
       "Telas": "Screens",
+      "Conta opcional, no botão do topo do menu: entre com e-mail e senha e continue do mesmo ponto em outro aparelho.": "Optional account, from the button at the top of the menu: sign in with email and password and pick up where you left off on another device.",
       "O jogo está em português, inglês e espanhol. Escolha em Ajustes.": "The game is available in Portuguese, English and Spanish. Choose in Settings.",
       "Histórico da luta, no botão do topo ou na tecla H.": "Battle history, on the top button or the H key.",
       "Clique no seu baralho, no descarte ou na pilha do chefe para ver as cartas.": "Click your deck, the discard pile or the boss's pile to see the cards.",
@@ -5080,6 +5081,7 @@
       "O Veneno agora também pega no herói inimigo: 1 de dano por turno. O poder Tempero da Casa, do Shinobi, também envenena o chefe.": "El Veneno ahora también afecta al héroe enemigo: 1 de daño por turno. El poder Sazón de la Casa, del Shinobi, también envenena al jefe.",
       "Carta que embaralha algo no baralho agora embaralha o baralho inteiro.": "Las cartas que barajan algo en el mazo ahora barajan el mazo entero.",
       "Telas": "Pantallas",
+      "Conta opcional, no botão do topo do menu: entre com e-mail e senha e continue do mesmo ponto em outro aparelho.": "Cuenta opcional, en el botón de arriba del menú: entra con correo y contraseña y sigue desde el mismo punto en otro dispositivo.",
       "O jogo está em português, inglês e espanhol. Escolha em Ajustes.": "El juego está en portugués, inglés y español. Elige en Ajustes.",
       "Histórico da luta, no botão do topo ou na tecla H.": "Historial del combate, en el botón de arriba o con la tecla H.",
       "Clique no seu baralho, no descarte ou na pilha do chefe para ver as cartas.": "Haz clic en tu mazo, en el descarte o en la pila del jefe para ver las cartas.",
@@ -6106,6 +6108,16 @@
 
   // src/data/notas.js
   var NOTAS = [{
+    dia: "2026-12-30",
+    novidades: [
+      ["Telas", [
+        "Conta opcional, no botão do topo do menu: entre com e-mail e senha e continue do mesmo ponto em outro aparelho."
+      ]]
+    ],
+    cartas: {},
+    passivas: {},
+    contrato: {}
+  }, {
     dia: "2026-12-29",
     novidades: [
       ["Baralhos novos", [
@@ -13137,7 +13149,7 @@ ${caixas}<path d="M88 288q14-26 24-6t24-4 26 0 30-4" fill="none" stroke="#3d4aa8
   }
 
   // src/ui/lib/nuvem-config.js
-  var PROJETO = null;
+  var PROJETO = { apiKey: "AIzaSyAy1kT7mep5Ba0C5vNs0KPK7aZI24Ulcjw", authDomain: "guildforhire.firebaseapp.com", projectId: "guildforhire", appId: "1:20740507469:web:af2ce7ac1a1b8d2c4c5904" };
   var SITES = ["klaysmj.github.io", "localhost"];
 
   // src/engine/conquistas.js

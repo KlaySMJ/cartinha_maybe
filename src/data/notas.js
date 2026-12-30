@@ -5,6 +5,14 @@
 // Campos da carta: name, cost, atk, hp, dur, kw, text, pede (condição para liberar) e arte (desenho antigo, em src/ui/art/characters/antigas.js).
 // Os textos são traduzidos por src/idiomas, como os outros. Passiva secreta não entra: a surpresa é dela.
 export const NOTAS = [{
+  dia: '2026-12-30',
+  novidades: [
+    ['Telas', [
+      'Conta opcional, no botão do topo do menu: entre com e-mail e senha e continue do mesmo ponto em outro aparelho.',
+    ]],
+  ],
+  cartas: {}, passivas: {}, contrato: {},
+}, {
   dia: '2026-12-29',
   novidades: [
     ['Baralhos novos', [

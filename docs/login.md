@@ -1,8 +1,8 @@
-# Login: como ligar
+# Login
 
-O jogo já tem login com e-mail e senha, que guarda o progresso na conta e o leva para outro aparelho. Falta só o projeto do Firebase. Enquanto ele não existir, o botão não aparece e nada muda no jogo.
+Login com e-mail e senha, que guarda o progresso na conta e o leva para outro aparelho. **Ligado em 30/12/2026** no projeto `guildforhire` do Firebase, na conta Google de K. Para desligar, ponha `null` em `PROJETO`, em `src/ui/lib/nuvem-config.js`: o botão some e o progresso dos aparelhos fica.
 
-## Passo a passo (só K pode fazer)
+## Como o projeto foi criado (para refazer em outro)
 
 1. Entre em https://console.firebase.google.com e crie um projeto. Pode recusar o Google Analytics. Fique no plano **Spark**, que é grátis e não pede cartão.
 2. **Authentication** > Vamos começar > **E-mail/senha** > Ativar > Salvar. Deixe "Link do e-mail" desligado.
