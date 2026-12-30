@@ -158,4 +158,4 @@ K não citou Print Vazado e Dossiê Completo, que ficaram como estavam. **Leitur
 - Classe liberada desde o começo ou trancada (sugestão: vencer uma run com qualquer classe).
 - As leituras marcadas "a confirmar" neste arquivo.
 
-**Situação (30/12):** o baralho 1 está no jogo (seção 2.6 de `docs/regras.md`). Falta K jogar. No simulador, ele perde por fim de baralho contra o Slime (40% de vitórias) e o Cogumelo (3%).
+**Situação (30/12):** o baralho 1 está no jogo (seção 2.6 de `docs/regras.md`). Falta K jogar. O Textão mudou no mesmo dia, a pedido de K: 3 de dano e 5 cartas aleatórias do descarte voltam ao baralho. Números em `CLAUDE.md`.

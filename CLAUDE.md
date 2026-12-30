@@ -416,8 +416,8 @@ Quarta classe, aprovada por K para montar uma parte por vez. Pronto: baralho Vis
 - **Código:** `eghoul.js` em `classes`, `cards` e `passives`; `discard`, `pede` e `escolhido` em `effects.js`; ganchos `onDiscard` e `onMyDiscard`; `ameaca` na carta é o que o inimigo soma ao valor dela. Janelas em `ESCOLHAS`, no `main.js`. Testes em `tests/eghoul.test.js`.
 - **Classe em montagem:** `emMontagem` e `PRONTAS` (`classes/index.js`). Código que percorre classes e precisa dos três baralhos usa `PRONTAS`. Tirar `emMontagem` quando os baralhos 2 e 3 entrarem.
 - **Provisório:** classe liberada para todos, 3 pacotes de Ghosting, só passivas gerais, sem carta especial. A linha dela em `vitorias.js` é a média das outras classes, e não uma medição.
-- **Medição (baralho inicial, 80 lutas por chefe, nível normal):** Lobo 93%, Ratos 85%, Goblins 73%, Esqueletos 61%, Slime 40%, Cogumelo 3%. Quase todas as derrotas são por fim de baralho: Bloqueado e BFF compram cartas e nada as devolve ao baralho. Nada foi mudado; K decide depois de jogar.
-- **Falta:** K jogar; decidir o fim de baralho e se a classe começa trancada; baralhos 2 e 3, recompensas, passivas, poderes e especiais.
+- **Textão, a pedido de K (30/12):** perdeu o +1 por descarte e agora embaralha 5 cartas do descarte no baralho, além dos 3 de dano. As 5 serem aleatórias é escolha nossa, a confirmar. Medição (baralho inicial, 100 lutas por chefe, nível normal; antes, com 80): Ratos 85% → 97%, Lobo 93% → 96%, Goblins 73% → 92%, Esqueletos 61% → 82%, Slime 40% → 76%, Cogumelo 3% → 50%. As derrotas que sobram ainda são quase todas por fim de baralho. Testado e **não aplicado**: o Revirar devolver ao baralho as 2 cartas não escolhidas.
+- **Falta:** K jogar; decidir se a classe começa trancada; baralhos 2 e 3, recompensas, passivas, poderes e especiais.
 
 ## Depois
 

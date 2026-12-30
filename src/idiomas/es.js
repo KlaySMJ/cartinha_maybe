@@ -10,7 +10,7 @@ export const es = {
     bloqueado: ["Bloqueado", "Al jugarla o descartarla: inflige 3 de daño a una criatura y roba 1 carta."],
     ex_ghost: ["Ex Fantasma", "Al descartar: invoca un Fantasmita 1/1."],
     bff: ["BFF", "Al entrar: descarta 1 carta. Roba 1 carta."],
-    textao: ["Testamento", "Inflige 3 de daño a un enemigo aleatorio, más 1 por cada carta que descartaste en este combate, hasta 7."],
+    textao: ["Testamento", "Inflige 3 de daño a un enemigo aleatorio. Baraja en tu mazo 5 cartas aleatorias de tu descarte."],
     quebragalho: ['Chapuza', ''],
     substituto: ['Suplente', ''],
     hidra_ficha: ['Hidra', ''],

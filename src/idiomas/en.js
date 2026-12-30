@@ -10,7 +10,7 @@ export const en = {
     bloqueado: ["Blocked", "On playing or discarding this: deal 3 damage to a creature and draw 1 card."],
     ex_ghost: ["Ghosting Ex", "On discard: summon a 1/1 Lil' Ghost."],
     bff: ["BFF", "On play: discard 1 card. Draw 1 card."],
-    textao: ["Wall of Text", "Deal 3 damage to a random enemy, plus 1 for each card you discarded this battle, up to 7."],
+    textao: ["Wall of Text", "Deal 3 damage to a random enemy. Shuffle 5 random cards from your discard pile into your deck."],
     quebragalho: ['Stopgap', ''],
     substituto: ['Substitute', ''],
     hidra_ficha: ['Hydra', ''],

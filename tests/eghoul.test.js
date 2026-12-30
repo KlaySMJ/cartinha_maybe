@@ -22,7 +22,7 @@ function setup({ hand = [], mine = [], foes = [], pile = [], enemy = 'slime', se
   return { b, p, e, m, f, usa: (id, targets = []) => B.playCard(b, 'player', p.hand.find(c => c.id === id).uid, { targets }), pega: id => B.choose(b, b.escolha.cartas.find(c => c.id === id).uid), mao: () => p.hand.map(c => c.id), pilha: () => p.discard.map(c => c.id) };
 }
 
-test('Descartar: você escolhe, conta para o Textão e para o poder, e a escolha é obrigatória', () => {
+test('Descartar: você escolhe, conta para o poder, e a escolha é obrigatória', () => {
   const x = setup({ hand: ['contatinho', 'cavaleiro', 'pocao'], passiva: false }); x.usa('contatinho');
   assert.equal(x.b.escolha.tipo, 'descartar'); assert.deepEqual(x.b.escolha.cartas.map(c => c.id), ['cavaleiro', 'pocao']);
   assert.throws(() => B.choose(x.b, null)); assert.ok(B.whyNotPlay(x.b, 'player', x.p.hand[0].uid));
@@ -48,8 +48,11 @@ test('Namorado Vampiro: +1/+1 uma vez por turno', () => {
   const x = setup({ hand: ['contatinho', 'contatinho', 'pocao', 'pocao'], mine: ['namorado_vampiro'], passiva: false }), n = x.m[0];
   x.usa('contatinho'); x.pega('pocao'); assert.deepEqual([n.atk, n.hp], [2, 3]); x.usa('contatinho'); x.pega('pocao'); assert.deepEqual([n.atk, n.hp], [2, 3]);
 });
-test('Textão: 3 mais 1 por descarte, até 7, em um inimigo só', () => {
-  for (const [n, dano] of [[0, 3], [2, 5], [4, 7], [9, 7]]) { const x = setup({ hand: ['textao'] }), hp = x.e.hp; x.p.descartadas = n; x.usa('textao'); assert.equal(hp - x.e.hp, dano); }
+test('Textão: 3 de dano em um inimigo e até 5 cartas do descarte voltam ao baralho, sem ele mesmo', () => {
+  for (const n of [0, 3, 8]) {
+    const x = setup({ hand: ['textao'], pile: Array(n).fill('ex_ghost') }), hp = x.e.hp, deck = x.p.deck.length, vai = Math.min(5, n); x.usa('textao');
+    assert.equal(hp - x.e.hp, 3); assert.equal(x.p.deck.length, deck + vai); assert.equal(x.p.deck.filter(c => c.id === 'ex_ghost').length, vai); assert.deepEqual(x.pilha(), [...Array(n - vai).fill('ex_ghost'), 'textao']);
+  }
 });
 test('Três da Manhã: a carta volta do descarte e custa 1 a menos só neste turno', () => {
   const x = setup({ hand: ['tres_manha'], pile: ['bff', 'textao'] }); x.usa('tres_manha'); assert.equal(x.b.escolha.tipo, 'revirar'); assert.ok(!x.b.escolha.cartas.some(c => c.id === 'tres_manha'));

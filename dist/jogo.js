@@ -271,7 +271,6 @@
   };
 
   // src/data/cards/eghoul.js
-  var TEXTAO_MAX = 7;
   var eghoul = {
     // Ficha
     fantasminha: criatura("Fantasminha", "👻", 0, 1, 1, { token: true }),
@@ -287,7 +286,10 @@
     }, onDiscard: (g2) => g2.pickFoe() }),
     ex_ghost: criatura("Ex Ghost", "👻", 2, 2, 3, { arch: "ghosting", text: "Ao descartar: invoque um Fantasminha 1/1.", onDiscard: (g2) => g2.summon("fantasminha") }),
     bff: criatura("BFF", "💅", 3, 3, 3, { arch: "ghosting", text: "Ao entrar: descarte 1 carta. Compre 1 carta.", onEnter: (g2) => g2.discard({ compra: 1 }) }),
-    textao: magia("Textão", "📝", 3, `Cause 3 de dano a um inimigo aleatório, mais 1 para cada carta que você descartou nesta luta, até ${TEXTAO_MAX}.`, { arch: "ghosting", play: (g2) => g2.damage(g2.randomFoe(), Math.min(TEXTAO_MAX, 3 + g2.side.descartadas)) })
+    textao: magia("Textão", "📝", 3, "Cause 3 de dano a um inimigo aleatório. Embaralhe no seu baralho 5 cartas aleatórias do seu descarte.", { arch: "ghosting", play: (g2) => {
+      g2.damage(g2.randomFoe(), 3);
+      g2.recycle(5);
+    } })
   };
 
   // src/data/cards/novos.js
@@ -1281,7 +1283,7 @@
       bloqueado: ["Blocked", "On playing or discarding this: deal 3 damage to a creature and draw 1 card."],
       ex_ghost: ["Ghosting Ex", "On discard: summon a 1/1 Lil' Ghost."],
       bff: ["BFF", "On play: discard 1 card. Draw 1 card."],
-      textao: ["Wall of Text", "Deal 3 damage to a random enemy, plus 1 for each card you discarded this battle, up to 7."],
+      textao: ["Wall of Text", "Deal 3 damage to a random enemy. Shuffle 5 random cards from your discard pile into your deck."],
       quebragalho: ["Stopgap", ""],
       substituto: ["Substitute", ""],
       hidra_ficha: ["Hydra", ""],
@@ -3095,7 +3097,7 @@
       bloqueado: ["Bloqueado", "Al jugarla o descartarla: inflige 3 de daño a una criatura y roba 1 carta."],
       ex_ghost: ["Ex Fantasma", "Al descartar: invoca un Fantasmita 1/1."],
       bff: ["BFF", "Al entrar: descarta 1 carta. Roba 1 carta."],
-      textao: ["Testamento", "Inflige 3 de daño a un enemigo aleatorio, más 1 por cada carta que descartaste en este combate, hasta 7."],
+      textao: ["Testamento", "Inflige 3 de daño a un enemigo aleatorio. Baraja en tu mazo 5 cartas aleatorias de tu descarte."],
       quebragalho: ["Chapuza", ""],
       substituto: ["Suplente", ""],
       hidra_ficha: ["Hidra", ""],
@@ -8138,6 +8140,12 @@
         if (i >= 0) intoDeck(b2, s, side.discard.splice(i, 1), "descarte");
       },
       // embaralha no baralho até n magias do descarte, as últimas primeiro. skip: a magia que está sendo jogada
+      // N cartas do descarte, ao acaso, voltam para o baralho
+      recycle: (n) => {
+        const side = b2.sides[s], l2 = shuffle(b2, side.discard).slice(0, n);
+        side.discard = side.discard.filter((c) => !l2.includes(c));
+        if (l2.length) intoDeck(b2, s, l2, "descarte");
+      },
       recycleSpells: (n) => {
         const side = b2.sides[s], l2 = side.discard.filter((c) => def(c).type === "magia").slice(-n);
         side.discard = side.discard.filter((c) => !l2.includes(c));

@@ -579,7 +579,7 @@ Quarta classe. Por enquanto só existe o baralho 1; os outros dois, as recompens
 | 2 | Bloqueado | Magia | 2 | Ao jogar ou descartar: cause 3 de dano a uma criatura e compre 1 carta. |
 | 2 | Ex Ghost | Criatura | 2 | 2/3. Ao descartar: invoque um Fantasminha 1/1. |
 | 1 | BFF | Criatura | 3 | 3/3. Ao entrar: descarte 1 carta. Compre 1 carta. |
-| 1 | Textão | Magia | 3 | Cause 3 de dano a um inimigo aleatório, mais 1 para cada carta que você descartou nesta luta, até 7. |
+| 1 | Textão | Magia | 3 | Cause 3 de dano a um inimigo aleatório. Embaralhe no seu baralho 5 cartas aleatórias do seu descarte. |
 
 O Namorado Vampiro não pode ser rastreado, e o inimigo o trata como alvo preferido: remoção e ataques vão nele primeiro, mas o golpe que derrota o herói vem antes.
 

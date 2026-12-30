@@ -628,6 +628,8 @@ export function ctx(b, s, extra = {}) {
     // o equipamento de quem morreu volta para o baralho, em posição aleatória
     equipToDeck: () => { const side = b.sides[s], i = side.discard.findIndex(c => c.uid === extra.equip?.uid); if (i >= 0) intoDeck(b, s, side.discard.splice(i, 1), 'descarte'); },
     // embaralha no baralho até n magias do descarte, as últimas primeiro. skip: a magia que está sendo jogada
+    // N cartas do descarte, ao acaso, voltam para o baralho
+    recycle: n => { const side = b.sides[s], l = shuffle(b, side.discard).slice(0, n); side.discard = side.discard.filter(c => !l.includes(c)); if (l.length) intoDeck(b, s, l, 'descarte'); },
     recycleSpells: n => { const side = b.sides[s], l = side.discard.filter(c => def(c).type === 'magia').slice(-n); side.discard = side.discard.filter(c => !l.includes(c)); intoDeck(b, s, l, 'descarte'); },
     chance: () => rand(b) < .5,
     ativa: id => ativa(b, s, id),
