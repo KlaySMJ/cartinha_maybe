@@ -7,8 +7,8 @@ Complementa `docs/fase-7-proposta.md`, do branch `prd-fases-0-1`, e vale no luga
 | 3. Baralho 3, Cemitério de Pets | Mudanças pedidas por K aplicadas |
 | Poderes alternativos | Números de K |
 | Passivas liberáveis dos baralhos 2 e 3 | Aprovadas por K |
-| 4. Recompensas de cada tipo | Ghosting, Recaída e Pets revistos por K. Complementares escolhidos por K: Exposed e Red Flag. Red Flag revisto, Exposed proposto |
-| 5. Outras passivas da classe | Falta |
+| 4. Recompensas de cada tipo | Ghosting, Recaída e Pets revistos por K. Complementares escolhidos por K: Exposed e Red Flag. os dois revistos. Recompensas completas |
+| 5. Outras passivas da classe | Propostas, falta K revisar |
 | 6. Cartas especiais | Falta |
 
 A passiva da classe, Contatos Antigos, vale para os três baralhos.
@@ -56,7 +56,7 @@ A passiva da classe, Contatos Antigos, vale para os três baralhos.
 | Ex Insistente | Criatura | 1 | 1/2. Ao descartar: no fim do turno, volta para a sua mão. |
 | Mensagem Repetida | Magia | 3 | Descarte 1 carta. O Ao descartar dela ativa duas vezes. |
 | Deixou no Vácuo | Magia | 2 | Ao jogar ou descartar: uma criatura inimiga perde o próximo ataque. |
-| Stalker de Lençol | Criatura | 3 | 2/4. Uma vez por turno, quando você descarta uma carta, cause 1 de dano a todos os inimigos. |
+| Stalker de Lençol | Criatura | 3 | 2/4. Uma vez por turno, quando você descarta uma carta, cause 1 de dano a 2 criaturas inimigas aleatórias. |
 | Amiga Gótica | Criatura | 4 | 3/4. Ao entrar: descarte 1 carta. Invoque uma Aparição 2/2. |
 
 K não citou Indireta e Deixou no Vácuo, que ficaram como estavam. O "uma vez por turno" do Stalker e os atributos da Amiga Gótica também.
@@ -108,13 +108,25 @@ K não citou Amor à Primeira Mordida e Casamento Relâmpago, que ficaram como e
 
 **Risco:** a Saudade (custo 5 ou menos) invoca o Dragão Possessivo no turno 3, já com Ímpeto e sem descartar a mão. A 6 de mana, ele fica fora dela.
 
-## Recompensas de Exposed (proposta, falta K revisar)
+## Recompensas de Exposed (revistas por K)
 
 | Carta | Tipo | Custo | Texto |
 |---|---|---|---|
 | Print Vazado | Magia | 2 | O inimigo descarta 1 carta aleatória. Gere uma cópia dela na sua mão. |
-| Fofoqueira da Torre | Criatura | 2 | 2/3. Ao entrar: as 2 cartas do topo do baralho do inimigo vão para o descarte dele. |
-| Detetive de Ex | Criatura | 3 | 2/4. No início do seu turno, a carta do topo do baralho do inimigo vai para o descarte dele. Se for uma criatura, recebe +1/+1. |
+| Fofoqueira da Torre | Criatura | 2 | 2/3. Ao entrar: escolha 1 carta do descarte do inimigo. Ela vai para o seu descarte. |
+| Detetive Particular | Criatura | 3 | 2/4. No início do seu turno, a carta do topo do baralho do inimigo vai para o descarte dele. Se for uma criatura, recebe +1/+1. |
 | Dossiê Completo | Magia | 3 | Cause a um inimigo 1 de dano para cada 2 cartas no descarte do inimigo, até 6. |
-| Vergonha em Praça Pública | Campo | 3 | Por 3 turnos: no fim do turno do inimigo, ele descarta 1 carta aleatória. Se não tiver, sofre 2 de dano. |
-| Roubei Seu Contato | Magia | 4 | Invoque do seu lado uma criatura de custo 4 ou menos do descarte do inimigo. |
+| Apedrejamento | Campo | 3 | Por 3 turnos: no fim do turno do inimigo, ele descarta 1 carta aleatória. Se não tiver, sofre 2 de dano. |
+| Agora é Meu! | Magia | 4 | Invoque do seu lado uma criatura de custo 4 ou menos do descarte do inimigo. |
+
+K não citou Print Vazado e Dossiê Completo, que ficaram como estavam. **Leitura nossa, a confirmar:** na Fofoqueira, você escolhe a carta.
+
+## Outras passivas da classe (proposta, falta K revisar)
+
+| Passiva | Efeito |
+|---|---|
+| Lista de Contatos | Revirar mostra 4 cartas em vez de 3. |
+| Última Mensagem | Em cada luta, o primeiro Ao descartar ativa duas vezes. |
+| Contato de Emergência | Em cada luta, a primeira carta que você Revirar custa 2 a menos. |
+| Delineador à Prova de Choro | A cada 3 cartas que você descarta na luta, restaure 2 de vida. |
+| Fantasma Grudento | Comece cada luta com um Fantasminha 1/1 em campo. |
