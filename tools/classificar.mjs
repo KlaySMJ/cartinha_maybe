@@ -1,5 +1,5 @@
 // Mede a chance de vitória contra cada chefe, por classe, e grava em src/data/vitorias.js: é dela que sai a nota de cada missão (src/data/contratos.js).
-//   npm run classificar            240 runs por classe, metade com cada baralho
+//   npm run classificar            240 runs por classe, divididas entre os três baralhos
 //   npm run classificar -- 600     mais runs, margem menor
 //   npm run classificar -- 240 --nivel=5   só mostra os números com um contrato de classe A, sem gravar. Serve para conferir os pesos das características
 // Quem perde continua, para todo chefe ser enfrentado. O chefe de cada rodada é sorteado, e não escolhido no quadro.
@@ -16,7 +16,7 @@ import { enemyOf, lutaDe, newRun } from '../src/engine/run/index.js';
 import { NIVEIS, passaRodada, trocaInicial, turno } from './jogador.mjs';
 
 function joga({ cls, baralho, nivel, semente }) {
-  const run = newRun(semente, cls, { baralho, novas: true, nivel, descobertas: semente % 2 ? DESCOBERTAS : [] }), lutas = [];
+  const run = newRun(semente, cls, { baralho, novas: true, terceiras: baralho === 'terceiro', nivel, descobertas: semente % 2 ? DESCOBERTAS : [] }), lutas = [];
   run.quadro = {}; // sem escolha: mede todos
   while (run.stage === 'missao') {
     const b = createBattle(lutaDe(run)); mulligan(b, trocaInicial(b));
@@ -28,7 +28,7 @@ function joga({ cls, baralho, nivel, semente }) {
 if (!isMainThread) parentPort.on('message', t => parentPort.postMessage({ cls: t.cls, lutas: joga(t) }));
 else {
   const args = process.argv.slice(2), nivel = +(args.find(a => a.startsWith('--nivel='))?.split('=')[1] || 0), N = +(args.find(a => /^\d+$/.test(a)) || 240), fila = [];
-  for (let i = 0; i < N; i++) for (const cls in CLASSES) fila.push({ cls, baralho: i % 2 ? 'novo' : 'base', nivel, semente: 5000 + (i >> 1) });
+  for (let i = 0; i < N; i++) for (const cls in CLASSES) fila.push({ cls, baralho: ['base', 'novo', 'terceiro'][i % 3], nivel, semente: 5000 + Math.floor(i / 3) });
   const conta = {}; let i = 0, vivos = 0, limpas = {};
   await new Promise((ok, erro) => {
     for (let k = 0; k < availableParallelism(); k++) {

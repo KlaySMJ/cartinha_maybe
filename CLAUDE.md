@@ -422,6 +422,12 @@ Quarta classe, aprovada por K carta por carta. Três baralhos (Visualizou e Sumi
 - **Provisório:** classe liberada para todos. A linha dela em `vitorias.js` é a média das outras classes, e não uma medição.
 - **Falta:** K jogar; decidir se a classe começa trancada; `npm run treinar` e `npm run classificar`; vozes próprias; cartas de descoberta; tudo dela no brief de imagens.
 
+## Junção com a main e simulador (30/12)
+
+- **Junção:** a `main` (login, patch notes, luta mais leve, inimigo que desgasta) foi juntada no ramo da E-Ghoul. A `main` ainda não tem a E-Ghoul.
+- **Ferramentas:** `treinar`, `simular`, `estrategias`, `classificar` e `referencia` agora incluem a E-Ghoul e o terceiro baralho de cada classe. `treinar` e `simular` usam todos os núcleos (`tools/paralelo.mjs`) e repetem o mesmo resultado. Novos: `npm run treinar -- 200 --teste` (não grava) e `npm run simular -- 100 eghoul normal --terceiro`.
+- **Treino não rodado, a pedido de K:** `aprendido.json` e `vitorias.js` não mudaram. A E-Ghoul segue sem valores aprendidos.
+
 ## Patch notes (29/12)
 
 Pedido de K: botão no menu com as notas da atualização. A primeira traz tudo de 29/12, e as mudanças mostram a carta como era e como ficou.

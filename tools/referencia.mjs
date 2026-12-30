@@ -35,7 +35,7 @@ if (!isMainThread) parentPort.on('message', t => parentPort.postMessage({ t, lut
 else {
   const args = process.argv.slice(2), op = k => args.find(a => a.startsWith(`--${k}=`))?.split('=')[1], N = +(args.find(a => /^\d+$/.test(a)) || 60);
   const niveis = (op('niveis') || '0').split(',').map(Number), fila = [], ini = Date.now();
-  for (const nivel of niveis) for (let i = 0; i < N; i++) for (const cls in CLASSES) for (const baralho of ['base', 'novo']) fila.push({ cls, baralho, nivel, semente: 9000 + i });
+  for (const nivel of niveis) for (let i = 0; i < N; i++) for (const cls in CLASSES) for (const baralho of ['base', 'novo', 'terceiro']) fila.push({ cls, baralho, nivel, semente: 9000 + i });
   const feitas = []; let i = 0, vivos = 0;
   await new Promise((ok, erro) => {
     for (let k = 0; k < availableParallelism(); k++) {
@@ -46,7 +46,7 @@ else {
   });
   const media = l => (l.length ? l.reduce((a, n) => a + n, 0) / l.length : 0), pc = l => Math.round(100 * media(l)), r1 = n => +n.toFixed(1);
   const saida = { runs: N, segundos: Math.round((Date.now() - ini) / 1000), geral: {}, chefes: {}, passivas: {}, cartas: {} };
-  for (const nivel of niveis) for (const cls in CLASSES) for (const baralho of ['base', 'novo']) {
+  for (const nivel of niveis) for (const cls in CLASSES) for (const baralho of ['base', 'novo', 'terceiro']) {
     const rs = feitas.filter(f => f.t.nivel === nivel && f.t.cls === cls && f.t.baralho === baralho).map(f => f.lutas), todas = rs.flat(), perde = rs.map(r => r.findIndex(l => !l.v) + 1).filter(Boolean);
     saida.geral[`${CLASSES_CONTRATO[nivel]} ${CLASSES[cls].name} ${baralho}`] = { 'runs vencidas %': pc(rs.map(r => +r.every(l => l.v))), 'lutas vencidas %': pc(todas.map(l => l.v)), 'rodada da 1ª derrota': r1(media(perde)), 'turnos por luta': r1(media(todas.map(l => l.t))), 'mana parada por turno': r1(media(todas.map(l => l.sobra / l.t))), 'fim por baralho %': pc(todas.map(l => l.deck)) };
   }
