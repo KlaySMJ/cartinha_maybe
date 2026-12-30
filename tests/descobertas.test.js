@@ -25,7 +25,7 @@ test('31 descobertas: 7 de tipo e 2 especiais por classe, e 4 neutras, todas com
   for (const { cond } of DESCOBERTAS.map(id => CARDS[id])) assert.ok(['soma', 'rec'].includes(cond.de) && cond.meta > 0 && cond.chave && cond.texto);
   for (const cls in CLASSES) {
     const l = TIPO.filter(id => CARDS[id].descoberta === cls); assert.equal(l.length, 7); assert.equal(DESCOBERTAS.filter(id => CARDS[id].special === cls && CARDS[id].descoberta === cls).length, 2);
-    assert.deepEqual([...new Set(l.map(id => CARDS[id].arch))].sort(), Object.keys(CLASSES[cls].archetypes).sort());
+    assert.deepEqual([...new Set(l.map(id => CARDS[id].arch))].sort(), Object.keys(CLASSES[cls].archetypes).filter(k => k !== CLASSES[cls].terceiro.tipoNovo).sort());
     for (const id of Object.keys(CARDS).filter(k => CARDS[k].special === cls)) assert.ok(AFINIDADE[id].every(k => k in CLASSES[cls].archetypes), id);
   }
 });
@@ -62,12 +62,12 @@ test('Oferta de carta especial: só especiais, e pelo menos uma combina com o ba
     const run = newRun(s, cls, { descobertas: DESCOBERTAS }), tipo = Object.keys(CLASSES[cls].archetypes)[s % 5]; run.deck = Object.keys(CARDS).filter(id => CARDS[id].arch === tipo);
     const o = makeSpecials(run); assert.equal(new Set(o).size, 3); assert.ok(o.every(id => CARDS[id].special === cls && !run.deck.includes(id))); assert.ok(o.some(id => motivo(run, id)), `${cls} ${tipo}`);
   }
-  const run = newRun(1, 'shinobi'); run.deck = Array(9).fill('wasabi').concat(['rodizio', 'critica', 'esteira_sushi', 'vigilancia']);
-  assert.ok(peso(run, 'chuva') > 5 * peso(run, 'kitsune')); assert.match(motivo(run, 'chuva').texto, /Veneno: 4/); assert.equal(motivo(run, 'kitsune'), null);
+  const run = newRun(1, 'shinobi'); run.deck = Array(9).fill('quebragalho').concat(['rodizio', 'critica', 'esteira_sushi', 'vigilancia']);
+  assert.ok(peso(run, 'chuva') > 5 * peso(run, 'kitsune')); assert.deepEqual(motivo(run, 'chuva'), { tipo: 'veneno', n: 4 }); assert.equal(motivo(run, 'kitsune'), null);
 });
 
 test('Caçador: as sete fazem o que dizem', () => {
-  let x = luta('cacador', { meus: ['sindicalista', 'cavaleiro', 'cavaleiro'] }); x.m[1].hp = x.m[2].hp = 0; x.p.hand = [{ uid: 900, id: 'pocao' }]; x.joga(); assert.deepEqual(x.ids(x.p), ['sindicalista']); B.endTurn(x.b); assert.deepEqual(x.ids(x.p).sort(), ['sindicalista', 'substituto', 'substituto']);
+  let x = luta('cacador', { mao: ['sindicalista'] }); x.joga(); assert.deepEqual(x.ids(x.p).sort(), ['estagiario', 'estagiario', 'sindicalista']);
   x = luta('cacador', { meus: ['hipopotamo'], deles: ['filhote'] }); B.endTurn(x.b); x.e.board[0].sick = false; x.e.board[0].attacks = 1; B.attack(x.b, x.e.board[0].uid, x.p.board[0].uid); assert.equal(x.p.board[0].atk, 6);
   x = luta('cacador', { meus: ['motoboy'], deles: ['orc'] }); const u = x.m[0].uid; B.attack(x.b, u, 'hero:enemy'); assert.equal(x.e.hp, 57); assert.deepEqual([x.p.board.length, x.p.hand[0].id], [0, 'motoboy']);
   x = luta('cacador', { meus: ['estilista', 'cavaleiro'], mao: ['capa', 'capa'] }); x.joga(0, [x.m[1].uid]); assert.equal(x.p.board[0].atk, 3); assert.equal(x.p.board[1].hp, 6); x.joga(0, [x.p.board[0].uid]); assert.equal(x.p.board[0].atk, 3); // só uma vez por turno
@@ -84,26 +84,26 @@ test('Shinobi: as sete fazem o que dizem', () => {
   x = luta('shinobi', { meus: ['dardos_bar'], mao: ['bumerangue', 'bumerangue'], deles: ['orc'] }); x.joga(0, [x.f[0].uid]); assert.equal(x.p.hand.length, 2); x.joga(0, [x.f[0].uid]); assert.equal(x.p.hand.length, 1);
   x = luta('shinobi', { meus: ['chef_madrugada'], mao: ['shuriken'], deles: ['filhote', 'orc'] }); x.f[0].poison = 1; x.joga(0, [x.f[0].uid]); assert.equal(x.e.board[0].poison, 3);
   x = luta('shinobi', { meus: ['sensei', 'clone_ficha'], mao: ['katana', 'capa'], passivas: ['bainha'] }); x.joga(); assert.equal(x.p.ativou.bainha, 1); assert.equal(x.p.weapon.atk, 5);
-  x = luta('shinobi', { mao: ['kunai_dourada'], passivas: ['kunai_premium', 'cinto'] }); x.joga(); x.p.weapon.dur = 1; B.heroAttack(x.b, 'hero:enemy'); assert.deepEqual([x.p.weapon.id, x.p.weapon.atk, x.p.weapon.dur], ['kunai', 3, 3]); assert.ok(!x.p.once.cinto); // o Cinto fica para a próxima
+  x = luta('shinobi', { mao: ['kunai_dourada'], passivas: ['cinto'] }); x.joga(); x.p.weapon.dur = 1; B.heroAttack(x.b, 'hero:enemy'); assert.deepEqual([x.p.weapon.id, x.p.weapon.atk, x.p.weapon.dur], ['kunai_dourada', 3, 2]); assert.equal(x.p.dourada, false, 'só uma vez por carta jogada'); assert.ok(!x.p.once.cinto); // o Cinto fica para a próxima
 });
 
 test('Hacker: as sete fazem o que dizem', () => {
   let x = luta('hacker', { mao: ['script', 'script', 'encaminhado'], deles: ['trex'] }); const vida = () => x.e.hp + x.e.board.reduce((n, c) => n + c.hp, 0); x.joga(0, [x.f[0].uid]); x.joga(0, [x.f[0].uid]); const antes = vida(); x.joga(); assert.equal(antes - vida(), 6);
-  x = luta('hacker', { meus: ['assembleia', 'drone'], mao: ['pocao', 'pocao'] }); x.joga(); assert.deepEqual(x.p.board.map(c => c.hp), [6, 5]); x.joga(); assert.deepEqual(x.p.board.map(c => c.hp), [6, 5]);
-  x = luta('hacker', { mao: ['virus_estimacao'], deles: ['filhote', 'orc'] }); x.joga(); assert.equal(x.e.board[1].equip.id, 'pendrive'); x.volta(); assert.equal(x.e.board.find(c => c.id === 'orc').hp, 3);
+  x = luta('hacker', { meus: ['assembleia', 'drone'], mao: ['pocao', 'pocao'] }); x.joga(0, ['hero:player']); assert.deepEqual(x.p.board.map(c => c.hp), [6, 5]); x.joga(0, ['hero:player']); assert.deepEqual(x.p.board.map(c => c.hp), [6, 5]);
+  x = luta('hacker', { mao: ['virus_estimacao'], deles: ['filhote', 'orc'] }); x.joga(); assert.equal(x.e.board[1].equips[0].id, 'pendrive'); x.volta(); assert.equal(x.e.board.find(c => c.id === 'orc').hp, 3);
   x = luta('hacker', { mao: ['nuvem_particular'] }); x.joga(); x.volta(); assert.equal(x.p.hand.filter(c => c.id === 'script').length, 1);
   x = luta('hacker', { meus: ['editor'], mao: ['enquete'], deles: ['orc'], deck: 'cavaleiro' }); const n = x.p.deck.length; x.joga(); assert.ok(x.p.deck.length < n || x.p.deck.length > n); assert.equal(x.p.board[0].used, true);
-  x = luta('hacker', { meus: ['sysadmin'], mao: ['pocao', 'pocao'] }); x.joga(); x.joga(); assert.equal(x.p.ativou.overclock, 1); assert.deepEqual(x.p.hand.map(c => c.id), ['script']);
+  x = luta('hacker', { meus: ['sysadmin'], mao: ['pocao', 'pocao'] }); x.joga(0, ['hero:player']); x.joga(0, ['hero:player']); assert.equal(x.p.ativou.overclock, 1); assert.deepEqual(x.p.hand.map(c => c.id), ['script']);
   x = luta('hacker', { mao: ['relatorio_erros'] }); x.p.ativou = { overclock: 5 }; x.joga(); assert.equal(x.e.hp, 55); x = luta('hacker', { mao: ['relatorio_erros'] }); x.joga(); assert.equal(x.e.hp, 58);
 });
 
 test('Especiais e neutras novas: as dez fazem o que dizem', () => {
-  let x = luta('cacador', { meus: ['hidra'], deles: ['filhote'] }); B.attack(x.b, x.m[0].uid, x.f[0].uid); assert.deepEqual(x.ids(x.p), ['hidra', 'hidra']); const c = x.p.board[1]; assert.deepEqual([c.atk, c.hp], [2, 2]);
+  let x = luta('cacador', { meus: ['hidra'], deles: ['filhote'] }); x.m[0].hp = 1; B.attack(x.b, x.m[0].uid, x.f[0].uid); assert.deepEqual(x.ids(x.p), ['hidra_ficha', 'hidra_ficha']); const c = x.p.board[1]; assert.deepEqual([c.atk, c.hp], [2, 2]);
   x = luta('cacador', { meus: ['cavaleiro', 'orc'], mao: ['churrasco'] }); x.joga(); assert.deepEqual(x.p.board.map(k => [k.atk, k.hp]), [[4, 5], [8, 7]]);
   x = luta('shinobi', { mao: ['katana', 'duble'] }); x.joga(); B.heroAttack(x.b, 'hero:enemy'); assert.throws(() => B.heroAttack(x.b, 'hero:enemy')); x.joga(); B.heroAttack(x.b, 'hero:enemy'); assert.equal(x.e.hp, 52); assert.equal(x.p.smoke, 1);
   x = luta('shinobi', { mao: ['motosserra'], deles: ['orc', 'orc'] }); x.joga(); B.heroAttack(x.b, x.f[0].uid); assert.deepEqual(x.e.board.map(k => k.hp), [1, 4]);
   x = luta('hacker', { mao: ['formatar'], deles: ['orc', 'filhote'] }); x.joga(); assert.deepEqual(x.ids(x.e), ['orc']); assert.ok(x.e.board[0].mute && x.e.board[0].hp === 4);
-  x = luta('hacker', { mao: ['robo_sucata', 'ram', 'ram'] }); const robo = x.p.hand[0], custo = () => B.getCost(x.b, 'player', robo); assert.equal(custo(), 7); x.joga(1); assert.equal(custo(), 6); x.joga(1); assert.equal(custo(), 5); x.volta(); assert.equal(custo(), 7);
+  x = luta('hacker', { mao: ['robo_sucata', 'ram', 'ram'] }); const robo = x.p.hand[0], custo = () => B.getCost(x.b, 'player', robo); assert.equal(custo(), 15); x.joga(1); assert.equal(custo(), 14); x.joga(1); assert.equal(custo(), 13); x.volta(); assert.equal(custo(), 13, 'conta a luta toda');
   x = luta('cacador', { meus: ['coveiro', 'orc'], deles: ['filhote'] }); x.p.hp = 5; B.attack(x.b, x.m[1].uid, x.f[0].uid); assert.equal(x.p.hp, 6);
   x = luta('hacker', { mao: ['cobrador'], deles: ['orc', 'cavaleiro'] }); x.joga(); assert.deepEqual(x.ids(x.e), ['orc']);
   x = luta('shinobi', { mao: ['mapa'] }); x.p.hp = 5; x.joga(); assert.deepEqual([x.p.hand.length, x.p.hp], [2, 7]);

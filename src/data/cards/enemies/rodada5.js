@@ -11,7 +11,7 @@ export const rodada5 = {
   baixista: criatura('Ex-Baixista', '🎸', 4, 3, 3, { kw: ['Investida'], fine: 'Saiu da banda. Ninguém ouviu.' }),
   estrela_palco: criatura('Estrela do Palco', '🐼', 5, 4, 5, { text: 'Ao entrar: ativa a Pata de Metal.', onEnter: g => g.paw(), fine: 'Só faz bis se tiver bambu no camarim.' }),
   luxo: magia('Luxo e Fama', '💎', 3, 'Cause 1 de dano a 2 inimigos aleatórios. A próxima Pata de Metal causa +1 de dano.', { ai: 'sempre', fine: 'Exigiu toalhas brancas e queijo sem buraco.', play: g => { for (const t of g.sampleFoes(2)) g.damage(t, 1); g.side.pawBonus++; } }),
-  moral: magia('Encher o Moral', '❤️', 3, 'Recupere 5 de vida e ative a Pata de Metal.', { ai: 'sempre', fine: 'Elogio de mãe também conta.', play: g => { g.heal(5); g.paw(); } }),
+  moral: magia('Encher o Moral', '❤️', 3, 'Restaure 5 de vida e ative a Pata de Metal.', { ai: 'sempre', fine: 'Elogio de mãe também conta.', play: g => { g.heal(5); g.paw(); } }),
   distorcao: magia('Distorção', '📢', 4, 'Cause 2 de dano a todas as criaturas inimigas.', { fine: 'Três notas. As três erradas de propósito.', ai: 'varrer', dmg: 2, play: g => todas(g, 2) }),
   volume: campo('Volume no 11', '🎚️', 2, 'Por 3 turnos: as criaturas do dono têm +1 de ataque.', { fine: 'O botão ia até 10. Ele trouxe o próprio botão.', ai: 'campo', turns: 3, atkBonus: () => 1 }),
   voz: equipamento('Voz na Sua Cabeça', '👻', 2, 'Maldição: -1 de ataque. No início do turno do dono, a criatura sofre 1 de dano.', { fine: 'É um urso. Ele tem opinião sobre tudo.', target: ['inimiga'], atk: -1, ai: 'maldicao', onTick: g => g.damage(g.self, 1) }),

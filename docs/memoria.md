@@ -1,7 +1,7 @@
 # Guild for Hire: memória do projeto
 
 Leia inteiro antes de mexer em algo. Serve para qualquer IA ou pessoa que continue o jogo.
-**Atualizado em 27/12/2026.** Ao fim de cada etapa, atualize este arquivo e o `CLAUDE.md`.
+**Atualizado em 29/12/2026.** Ao fim de cada etapa, atualize este arquivo e o `CLAUDE.md`.
 
 ## O que é
 
@@ -28,8 +28,9 @@ São 10 rodadas planejadas e todas jogáveis (a 8 e a 9 com dois inimigos cada; 
 - Da rodada 6 em diante, todo inimigo tem **2 passivas**. Da 7 em diante, elas são **agressivas**.
 - Baralho inimigo grande nas rodadas altas, para o jogador não vencer porque as cartas do inimigo acabaram. Hoje: 12, 15, 18, 21, 24, 30, 34, 38, 40 e 42 cartas nas rodadas 1 a 10. No máximo 3 cópias de cada carta.
 - Toda rodada nova traz também algumas cartas que compram cartas, para os dois lados.
-- A frase de piada só aparece no Compêndio, na carta ampliada. Fora dele, carta sem efeito fica sem texto.
-- Cada classe tem dois baralhos iniciais. O segundo é liberado ao vencer o Silverpawn com ela (seção 2.4 de `docs/regras.md`). Carta com `inicial` nunca entra em pacote ou loja; carta com `novo` é recompensa: só a do quinto tipo depende do desbloqueio.
+- A frase de piada não aparece em lugar nenhum desde 29/12 (`PIADAS = false`, em `src/ui/textos.js`). Os textos continuam guardados. Carta sem efeito fica sem texto.
+- K prefere tela limpa: recusou "Combina com", as linhas Joga com, Ponto forte e Limitação, o gráfico de custos na caixa do baralho e caixas brancas em volta das medalhas.
+- Cada classe tem dois baralhos iniciais. O segundo é liberado ao vencer o Silverpawn com ela (seção 2.4 de `docs/regras.md`). Carta com `inicial` sai em pacote, loja e sorteio depois do desbloqueio (K mudou em 29/12), no tipo dado por `TIPO`, em `novos.js`; carta com `novo` é recompensa: só a do quinto tipo depende do desbloqueio.
 - Carta nova do jogador precisa ter efeito. O dono acha que já há cartas demais só com ataque e vida.
 - Passiva do jogador que funciona em todo turno costuma ficar forte demais. Prefira "uma vez por luta" ou "a cada 2 turnos".
 
@@ -62,6 +63,7 @@ São 10 rodadas planejadas e todas jogáveis (a 8 e a 9 com dois inimigos cada; 
 ## Pendências
 
 **Esperando resposta do dono**
+0. Jogar os terceiros baralhos (Fase 6, 29/12). Só depois treinar, simular e classificar, uma vez só. As leituras a confirmar estão em `CLAUDE.md`, seção "Fase 6". Primeiros números a olhar: Ninja a 0 depois de Recuar, Batedora com +2 na arma todo turno e a compra do Especialista em Cofres.
 1. O Hacker inicial continua fraco (6% das runs no simulador rápido, contra 38% do Caçador e 59% do Shinobi). Tirar a vantagem do desbloqueio não resolveu: quem o fortalece é o quinto tipo, Ao Vivo (48%), e não as recompensas novas dos tipos antigos. Fortalecer o começo dele ou liberar o Ao Vivo desde a primeira run?
 2. O Caçador sofre com Flautista (50%), Paladino (61%) e Lince (63%).
 3. Nomes, frases, números, condições e desenhos das 31 descobertas, dos 6 poderes e das 58 conquistas progressivas são escolhas nossas.
@@ -79,7 +81,7 @@ São 10 rodadas planejadas e todas jogáveis (a 8 e a 9 com dois inimigos cada; 
 
 ## Dificuldade medida
 
-Vitórias (%) do simulador contra cada chefe ficam em `src/data/vitorias.js`, geradas por `npm run classificar` (260 runs por classe, 27/12). As notas dos contratos saem dali: **rode de novo depois de mudar carta ou inimigo**. Os números antigos deste arquivo foram apagados porque eram de antes de várias mudanças.
+Vitórias (%) do simulador contra cada chefe ficam em `src/data/vitorias.js`, geradas por `npm run classificar` (260 runs por classe, 27/12). O pagamento em moedas de cada missão sai dali (a letra que aparece é a da ascensão): **rode de novo depois de mudar carta ou inimigo**. Os números antigos deste arquivo foram apagados porque eram de antes de várias mudanças.
 
 O simulador joga pior que o dono, que diz vencer sempre com o Caçador, mas apertado. Meta: 85% na rodada 6, 83% na 7 e 80% na 8.
 
@@ -87,13 +89,15 @@ O `aprendido.json` guarda o treino de 26/12, mais o valor das cartas novas. Um t
 
 ## Código
 
-JavaScript puro em módulos, sem framework. O esbuild junta `src` em `dist`. Imagens (`dist/arte`) e trilha (`dist/musica.js`) ficam separadas e só carregam quando preciso: o jogo depende da pasta `dist` inteira. `dist/versao.json` diz ao menu se há versão nova (`src/ui/lib/versao.js`).
+JavaScript puro em módulos, sem framework. O esbuild junta `src` em `dist`. Imagens (`dist/arte`), efeitos sonoros (`dist/efeitos.js`) e trilha (`dist/musica.js`) ficam separados e só carregam quando preciso: o jogo depende da pasta `dist` inteira. `dist/versao.json` diz ao menu se há versão nova (`src/ui/lib/versao.js`).
 
 | Comando | O que faz |
 |---|---|
 | `npm install` | Só na primeira vez (Node 20 ou mais novo) |
 | `npm run montar` | Gera `dist`. Obrigatório depois de editar `src` |
-| `npm test` | Monta e testa. Em 27/12: 202 testes, todos passam |
+| `npm test` | Confere os dados, monta e testa. Em 29/12: 257 testes, todos passam |
+| `npm run validar` | Confere os dados: ids repetidos ou inexistentes, efeitos sem registro, arquivos que faltam, cartas inacessíveis e traduções. Também roda dentro do `montar`, que para se houver problema |
+| `npm run referencia -- 40` | Retrato do balanceamento, com sementes fixas, para comparar antes e depois de uma mudança (cerca de 4 min) |
 | `npm run simular -- 100 shinobi normal arqueira` | Mede uma luta. Classe pode ser `todas`; nível, `rapido`, `normal` ou `forte` |
 | `npm run simular -- 100 hacker normal --novo` | Runs com o segundo baralho. `--novas`: baralho original com o quinto tipo. `--descobertas`, `--nivel=5` (classe A) e `--poder=entrevista` também funcionam |
 | `npm run classificar` | Mede cada chefe por classe e grava as notas dos contratos (cerca de 7 min) |
@@ -113,7 +117,8 @@ Para jogar, abra `index.html`. O mapa das pastas está no `README.md`.
 | Poderes alternativos | `poderes`, em `src/data/classes` | `poderDe` | `escolhaPoder`; ícones em `src/ui/poderes.js` |
 | Estatísticas e condições | `cond` da carta ou do poder | `estatistica` e `achou`, em `engine/conquistas.js` | avisos em `src/ui/conquistas.js` |
 | Ficha, Funcionário e Serviço do Dia | | `engine/ficha.js` e `engine/run/dia.js` | `telaFicha`, `doMes` e `telaDia` |
-| Ajustes | | | `src/ui/ajustes.js` e `volumes`, em `som.js` |
+| Ajustes e qualidade visual | | | `src/ui/ajustes.js` e `volumes`, em `som.js` |
+| Efeito das cartas especiais | `special`, na carta | | `src/ui/especiais.js` e `destaca`, em `main.js` |
 
 - **Descoberta nova:** carta em `descobertas.js` com `arch` (o tipo, ou `neutra`) ou dentro de `especial(...)`, e `cond`; especial nova também precisa de `AFINIDADE`, em `engine/run/descoberta.js`, desenho em `characters/descobertas.js` e, se for magia, uma linha em `USOS`, na IA.
 - **Passiva nova** que faça efeito em um momento certo: chame `g.ativa('id')` nele, para contar nas conquistas e nas cartas que reagem a passivas.
@@ -137,6 +142,13 @@ Para jogar, abra `index.html`. O mapa das pastas está no `README.md`.
 - Inimigo com arma: `side.weapon` funciona dos dois lados. A IA decide o golpe em `heroStrike`. Antes de criar uma carta, confira também se o nome já existe (a Espada na Pedra do Caçador quase virou duas).
 - Não edite `dist` à mão.
 - No PC do dono, os arquivos usam fim de linha do Windows (CRLF), menos os de `dist`.
+
+### Idiomas
+
+- O português fica junto dos dados e das telas. Inglês e espanhol: `src/idiomas/en.js` e `es.js`. Cartas e passivas pelo id; o resto, pelo próprio texto em português.
+- Texto novo na tela ou no motor vai dentro de `t('...')`. Valores são `{0}`; plural é `{0|carta|cartas}`.
+- `src/idiomas/aplica.js` troca os textos dos dados quando a página abre. Por isso é o primeiro import do `main.js`, e trocar o idioma recarrega a página.
+- Mudou um texto em português? A tradução dele perde a chave. O `npm run validar` avisa e a montagem para.
 
 ## Outros documentos
 

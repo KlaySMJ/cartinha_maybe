@@ -1,13 +1,14 @@
 // Tela, avisos e prêmios das conquistas. O que cada uma pede está em src/data/conquistas.js e a contagem, em src/engine/conquistas.js.
+import { local, t } from '../idiomas/index.js';
 import { CATEGORIAS, CONQUISTAS, TIPOS } from '../data/conquistas.js';
-import { achou, confere, contaNova, fichaNova, olha, registra } from '../engine/conquistas.js';
+import { achou, confere, contaNova, juntaFicha, olha, registra } from '../engine/conquistas.js';
 import { fechaRun, perfilDe, somaFolha } from '../engine/ficha.js';
 import { CARDS } from '../data/cards/index.js';
 import { CLASSES } from '../data/classes/index.js';
 import { carregaFicha, salvaFicha } from './lib/storage.js';
 import { som } from './som.js';
 
-export const ficha = Object.assign(fichaNova(), carregaFicha()), ids = Object.keys(CONQUISTAS), $ = s => document.querySelector(s);
+export const ficha = juntaFicha(carregaFicha()), ids = Object.keys(CONQUISTAS), $ = s => document.querySelector(s);
 // Quem já jogava antes da Ficha da Guilda: aproveita, uma vez só, as vitórias que as conquistas já guardavam.
 if (!ficha.migrada) {
   for (const c in CLASSES) if (ficha.runs[c]) { Object.assign(perfilDe(ficha, c), { runs: ficha.runs[c], vitorias: ficha.runs[c], rodada: 10 }); ficha.nivel[c] ??= 1; }
@@ -22,6 +23,8 @@ export const novaConta = salva => { l = Object.assign(contaNova(), salva); }; //
 export const contaAtual = () => l;
 export const vigia = (ev, teste) => olha(l, ev, teste ? null : ficha); // luta de teste não entra na ficha
 export const toqueNaSineta = () => { l.toques++; };
+// Uma passiva escolhida, na run de verdade.
+export function contaPassiva(run) { if (run.debug) return; const k = 'passivas.' + run.cls; ficha.soma[k] = (ficha.soma[k] || 0) + 1; confereAgora(run); }
 // Confere depois de cada jogada, ao entrar numa rodada e no fim da luta. Lutas de teste não contam.
 export function confereAgora(run, extra = {}) {
   if (run.debug) return;
@@ -43,9 +46,9 @@ export function encerra(run) {
 const MEDALHA = '<svg viewBox="0 0 100 100"><path class="o" fill="#d93a6a" d="M30 6h40l-8 36H38z"/><path fill="#8f2247" d="M50 6h20l-8 36H50z"/><circle class="o" cx="50" cy="62" r="30" fill="#f4be3f"/><circle cx="50" cy="62" r="20" fill="none" stroke="#b57a26" stroke-width="4"/><path fill="#fff3c0" stroke="#b57a26" stroke-width="3" stroke-linejoin="round" d="M50 46l5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1z"/></svg>';
 // Conquista, carta de Descoberta ou poder alternativo: o que o aviso diz. Há conquistas com o mesmo id de uma carta comum (barril, fenix).
 function anuncio(id) {
-  if (CARDS[id]?.descoberta) { const d = CARDS[id], C = CLASSES[d.descoberta]; return { tipo: 'Descoberta', nome: d.name, extra: !C ? 'Já pode sair nos pacotes de qualquer classe' : `Já pode sair em ${d.special ? 'Especiais' : C.archetypes[d.arch]}, de ${C.name}` }; }
-  if (id.startsWith('poder:')) { const k = id.slice(6), C = Object.values(CLASSES).find(x => x.poderes[k]); return { tipo: 'Poder heroico novo', nome: C.poderes[k].name, extra: `Escolha na tela de baralho de ${C.name}` }; }
-  const c = CONQUISTAS[id]; return { tipo: 'Conquista', nome: c.nome, extra: c.premio ? `${TIPOS[c.premio.tipo]}: ${c.premio.nome}` : `Grau ${c.grau} de ${c.de}` };
+  if (CARDS[id]?.descoberta) { const d = CARDS[id], C = CLASSES[d.descoberta]; return { tipo: t('Descoberta'), nome: d.name, extra: !C ? t('Já pode sair nos pacotes de qualquer classe') : t('Já pode sair em {0}, de {1}', d.special ? t('Especiais') : C.archetypes[d.arch], C.name) }; }
+  if (id.startsWith('poder:')) { const k = id.slice(6), C = Object.values(CLASSES).find(x => x.poderes[k]); return { tipo: t('Poder heroico novo'), nome: C.poderes[k].name, extra: t('Escolha na tela de baralho de {0}', C.name) }; }
+  const c = CONQUISTAS[id]; return { tipo: t('Conquista'), nome: c.nome, extra: c.premio ? `${TIPOS[c.premio.tipo]}: ${c.premio.nome}` : t('Grau {0} de {1}', c.grau, c.de) };
 }
 const fila = []; let mostrando = false;
 function avisa(id) { fila.push(id); if (!mostrando) proximo(); }
@@ -59,6 +62,8 @@ async function proximo() {
 
 /* ---------- prêmios em uso ---------- */
 export const emUso = tipo => { const id = ficha.uso[tipo]; return id && tem(id) && CONQUISTAS[id]?.premio?.tipo === tipo ? CONQUISTAS[id].premio : null; };
+// Título escolhido, em letra menor. Vai sempre embaixo do nome da classe.
+export const tituloEmUso = () => { const p = emUso('titulo'); return p ? `<small>${p.nome}</small>` : ''; };
 const desenho = (p, x, y, k) => `<g transform="translate(${x} ${y}) scale(${k})" fill="none" stroke="#1a1020" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${p.d}"/></g>`;
 // Costas de uma carta com o verso escolhido, em 300x450. Vazio sem verso em uso.
 const frente = v => `<rect x="3" y="3" width="294" height="444" rx="22" fill="${v.cor[1]}" stroke="#1a1020" stroke-width="6"/><rect x="24" y="24" width="252" height="402" rx="13" fill="none" stroke="${v.cor[0]}" stroke-width="9"/>${[[62, 62], [238, 62], [62, 388], [238, 388]].map(([x, y]) => `<path d="M${x} ${y - 15}l15 15-15 15-15-15z" fill="${v.cor[0]}"/>`).join('')}<circle cx="150" cy="225" r="88" fill="${v.cor[0]}" stroke="#1a1020" stroke-width="6"/>${desenho({ d: v.d }, 84, 159, 5.5)}`;
@@ -67,8 +72,8 @@ export const costas = () => { const v = emUso('verso'); return v ? `<svg class="
 export function vesteCartas() { const m = emUso('moldura'), S = $('#stage'); S.classList.toggle('moldurada', !!m); S.style.setProperty('--mol', m ? m.cor[0] : ''); }
 // Pinta a mesa com o que o jogador escolheu. Sem escolha, tudo volta ao original.
 export function vestePremios(nome) {
-  const v = emUso('verso'), m = emUso('moldura'), s = emUso('sineta'), t = emUso('titulo'), P = $('#eu .plaq'), D = $('#deck svg'), S = $('#sineta');
-  P.innerHTML = `${t ? `<small>${t.nome}</small>` : ''}${nome}`; P.style.background = m ? m.cor[0] : ''; P.style.color = m ? m.cor[1] : '';
+  const v = emUso('verso'), m = emUso('moldura'), s = emUso('sineta'), P = $('#eu .plaq'), D = $('#deck svg'), S = $('#sineta');
+  P.innerHTML = nome + tituloEmUso(); P.style.background = m ? m.cor[0] : ''; P.style.color = m ? m.cor[1] : '';
   D.querySelector('.verso')?.remove(); D.classList.toggle('vestido', !!v); vesteCartas();
   if (v) D.insertAdjacentHTML('beforeend', `<g class="verso">${[[40, 2, 7], [31, 1, -3], [24, 0, 1]].map(([x, y, g]) => `<g transform="translate(${x} ${y}) rotate(${g} 50 78) scale(.35)">${frente(v)}</g>`).join('')}</g>`);
   S.classList.toggle('vestida', !!s); if (s) ['--s1', '--s2', '--s3'].forEach((k, i) => S.style.setProperty(k, s.cor[i]));
@@ -88,19 +93,20 @@ const COR = { combate: '#e8503a', numeros: '#3fb6c9', carreira: '#c98a2c', progr
 const ultimo = id => { const c = CONQUISTAS[id]; return c.grupo ? c.grupo + c.de : id; };
 const cartoes = k => { const l = ids.filter(id => CONQUISTAS[id].cat === k); return l.filter(id => { const c = CONQUISTAS[id]; return !c.grupo || (feito(id) ? c.grau === c.de : c.grau === 1 || feito(c.grupo + (c.grau - 1))); }); };
 const feito = id => !!ficha.feitas[id];
-const num = n => n.toLocaleString('pt-BR');
+const num = n => n.toLocaleString(local);
 function item(id) {
   const c = CONQUISTAS[id], dono = ultimo(id), feita = c.grupo ? feito(id) : tem(id), pode = tem(dono), oculta = c.secreta && !feita, p = CONQUISTAS[dono].premio, usa = ficha.uso[p.tipo] === dono, n = c.meta && Math.min(c.meta, c.valor(ficha));
-  const antes = c.grau > 1 && !feita ? CONQUISTAS[c.grupo + (c.grau - 1)].texto : '', pinos = c.grupo ? `<small class="pinos" aria-label="${feita ? c.de : c.grau - 1} de ${c.de} graus">${Array.from({ length: c.de }, (_, i) => `<i class="${feito(c.grupo + (i + 1)) ? 'on' : ''}"></i>`).join('')}</small>` : '';
-  return `<div class="cq ${feita ? 'feita' : c.grau > 1 ? 'meia' : ''}" style="--cor:${COR[c.cat]}"><i class="med">${feita || c.grau > 1 ? MEDALHA : '<svg viewBox="0 0 100 100"><use href="#s-cadeado"/></svg>'}${pinos}</i><div class="qual"><b>${oculta ? '???' : c.nome}</b><span>${oculta ? 'Conquista secreta.' : c.req}</span>${feita ? `<em>${c.texto}</em>` : c.meta ? `${antes ? `<em>${antes}</em>` : ''}<u role="img" aria-label="${num(n)} de ${num(c.meta)}"><i style="width:${100 * n / c.meta}%"></i><small>${num(n)} de ${num(c.meta)}</small></u>` : ''}</div>
-<div class="premio">${oculta ? '<i class="am tit">?</i>' : amostra(p)}<span>${oculta ? 'Prêmio secreto' : `${TIPOS[p.tipo]}<br><b>${p.nome}</b>`}</span>${pode ? `<button class="btn men ${usa ? '' : 'sec'}" data-a="cqusa" data-v="${dono}" aria-pressed="${usa}">${usa ? 'Em uso' : 'Usar'}</button>` : ''}</div></div>`;
+  const antes = c.grau > 1 && !feita ? CONQUISTAS[c.grupo + (c.grau - 1)].texto : '', pinos = c.grupo ? `<small class="pinos" aria-label="${t('{0} de {1} graus', feita ? c.de : c.grau - 1, c.de)}">${Array.from({ length: c.de }, (_, i) => `<i class="${feito(c.grupo + (i + 1)) ? 'on' : ''}"></i>`).join('')}</small>` : '';
+  return `<div class="cq ${feita ? 'feita' : c.grau > 1 ? 'meia' : ''}" style="--cor:${COR[c.cat]}"><i class="med">${feita || c.grau > 1 ? MEDALHA : '<svg viewBox="0 0 100 100"><use href="#s-cadeado"/></svg>'}${pinos}</i><div class="qual"><b>${oculta ? '???' : c.nome}</b><span>${oculta ? t('Conquista secreta.') : c.req}</span>${feita ? `<em>${c.texto}</em>` : c.meta ? `${antes ? `<em>${antes}</em>` : ''}<u role="img" aria-label="${t('{0} de {1}', num(n), num(c.meta))}"><i style="width:${100 * n / c.meta}%"></i><small>${t('{0} de {1}', num(n), num(c.meta))}</small></u>` : ''}</div>
+<div class="premio">${oculta ? '<i class="am tit">?</i>' : amostra(p)}<span>${oculta ? t('Prêmio secreto') : `${TIPOS[p.tipo]}<br><b>${p.nome}</b>`}</span>${pode ? `<button class="btn men ${usa ? '' : 'sec'}" data-a="cqusa" data-v="${dono}" aria-pressed="${usa}">${usa ? t('Em uso') : t('Usar')}</button>` : ''}</div></div>`;
 }
-export function telaConquistas(teste) {
-  const feitas = l => l.filter(feito).length, da = k => ids.filter(id => CONQUISTAS[id].cat === k), bt = (a, v, t, on) => `<button class="btn men ${on ? '' : 'sec'}" data-a="${a}" data-v="${v}" aria-pressed="${on}">${t}</button>`;
-  return [`Conquistas`, `${feitas(ids)} de ${ids.length}`, `<div class="livro"><div>${Object.keys(CATEGORIAS).map(k => bt('cqaba', k, `${CATEGORIAS[k]} ${feitas(da(k))}/${da(k).length}`, k === aba)).join('')}</div>${teste ? `<div>${bt('cqtudo', '', tudo ? 'Mostrando todas (teste)' : 'Mostrar todas (teste)', tudo)}</div>` : ''}</div><div class="cqs">${cartoes(aba).map(item).join('')}</div>`];
+// partes: as abas da janela da Guilda.
+export function telaConquistas(teste, partes = '') {
+  const feitas = l => l.filter(feito).length, da = k => ids.filter(id => CONQUISTAS[id].cat === k), bt = (a, v, x, on) => `<button class="btn men ${on ? '' : 'sec'}" data-a="${a}" data-v="${v}" aria-pressed="${on}">${x}</button>`;
+  return [t('Guilda'), '', `<div class="livro">${partes}<div>${Object.keys(CATEGORIAS).map(k => bt('cqaba', k, `${CATEGORIAS[k]} ${feitas(da(k))}/${da(k).length}`, k === aba)).join('')}</div>${teste ? `<div>${bt('cqtudo', '', tudo ? 'Mostrando todas (teste)' : 'Mostrar todas (teste)', tudo)}</div>` : ''}</div><p class="miudo">${t('{0} de {1} conquistas', feitas(ids), ids.length)}</p><div class="cqs">${cartoes(aba).map(item).join('')}</div>`];
 }
 export const trocaAba = k => { aba = k; };
 export const mostraTudo = () => { tudo = !tudo; };
 // Usar de novo o prêmio que já está em uso tira ele.
 export const temPremio = tem;
-export function usaPremio(id) { const t = CONQUISTAS[id].premio.tipo; if (!tem(id)) return; if (ficha.uso[t] === id) delete ficha.uso[t]; else ficha.uso[t] = id; salvaFicha(ficha); vesteCartas(); }
+export function usaPremio(id) { const k = CONQUISTAS[id].premio.tipo; if (!tem(id)) return; if (ficha.uso[k] === id) delete ficha.uso[k]; else ficha.uso[k] = id; salvaFicha(ficha); vesteCartas(); }

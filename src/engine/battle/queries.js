@@ -1,4 +1,5 @@
 // Perguntas sobre o estado. Nada aqui altera a luta.
+import { t } from '../../idiomas/index.js';
 import { CARDS } from '../../data/cards/index.js';
 import { poderDe } from '../../data/classes/index.js';
 import { PASSIVES } from '../../data/passives/index.js';
@@ -21,42 +22,47 @@ export function openSlots(b, s, tributes = []) {
   return Array.from({ length: SLOTS }, (_, i) => i).filter(i => i !== side.reserved && !taken.includes(i));
 }
 
-// Rei dos Porcos: enquanto o Rodolf estiver armado, o grupo dele tem a palavra-chave.
-// As presas do javali não contam como arma.
+// Arma de verdade: as presas do javali não contam.
 export const armed = side => !!side.weapon && !def(side.weapon).forever;
-const auraKw = (b, c, kw) => armed(b.sides[c.owner]) && !!def(c).tribe && b.sides[c.owner].passives.some(id => PASSIVES[id].armedKw?.kw === kw && PASSIVES[id].armedKw.tribe === def(c).tribe);
-// Vilão Principal: magias, comuns ou de campo, não afetam o herói desse lado.
-export const spellProof = (b, s) => b.sides[s].passives.some(id => PASSIVES[id].spellProof);
+// Rei dos Porcos: a partir da fase marcada, e até o fim, o grupo do Rodolf tem a palavra-chave enquanto ele tiver uma arma. Aqui as presas do javali contam.
+export const hordeKw = (side, d, kw) => !!d.tribe && !!side.weapon && side.passives.some(id => { const h = PASSIVES[id].hordeKw; return h?.kw === kw && h.tribe === d.tribe && (side.fase || 0) >= h.fase; });
+const auraKw = (b, c, kw) => hordeKw(b.sides[c.owner], def(c), kw);
+// Vilão Principal: a partir da fase marcada, magias, comuns ou de campo, não afetam o herói desse lado.
+export const spellProof = (b, s) => b.sides[s].passives.some(id => PASSIVES[id].spellProof <= (b.sides[s].fase || 0));
 export function hasKw(b, c, kw) {
-  return !!(auraKw(b, c, kw) || def(c).kw?.includes(kw) || c.kw.includes(kw) || c.tempKw.includes(kw) || (c.equip && def(c.equip).kw?.includes(kw)));
+  if (kw === 'Investida' && hasKw(b, c, 'Ímpeto')) return true; // Ímpeto inclui a Investida
+  return !!(auraKw(b, c, kw) || def(c).kw?.includes(kw) || c.kw.includes(kw) || c.tempKw.includes(kw) || c.equips.some(q => def(q).kw?.includes(kw)));
 }
 // Dano que a criatura sofre em combate com outra criatura.
 export const combatDamage = (c, n) => (def(c).frail ? n * 2 : n);
 export function getAtk(b, c) {
   const side = b.sides[c.owner];
-  const eq = c.equip && def(c.equip);
-  if (eq && eq.setAtk !== undefined) return Math.max(0, eq.setAtk + c.tempAtk);
+  if (c.zerado) return 0; // Mestre Ji
+  // Todos os equipamentos somam. Uma maldição que fixa o ataque vale mais que qualquer bônus que não seja do turno; com duas, vale a menor.
+  let fixo, eq = 0;
+  for (const q of c.equips) { const d = def(q); eq += d.atk || 0; if (d.setAtk !== undefined) fixo = Math.min(fixo ?? d.setAtk, d.setAtk); }
+  if (fixo !== undefined) return Math.max(0, fixo + c.tempAtk);
   const has = kw => hasKw(b, c, kw);
-  let a = c.atk + c.tempAtk + (eq?.atk || 0) + (def(c).extraAtk?.(side, c) || 0);
-  if (side.field) a += def(side.field).atkBonus?.(has) || 0;
-  const contra = b.sides[other(c.owner)].field;
-  if (contra) a += def(contra).foeAtk || 0;
+  let a = c.atk + c.tempAtk + eq + (def(c).extraAtk?.(side, c) || 0);
+  for (const f of side.fields) a += def(f).atkBonus?.(has) || 0;
+  for (const f of b.sides[other(c.owner)].fields) a += def(f).foeAtk || 0;
   for (const id of side.passives) a += PASSIVES[id].atkBonus?.(has) || 0;
   return Math.max(0, a);
 }
 // Desconto que vale uma vez por luta, na primeira carta com o custo impresso mínimo.
 export const couponFor = (side, id, d) => { const q = PASSIVES[id].coupon; return !!q && !side.once[id] && d.cost >= q.min && (!q.magia || !['criatura', 'arma'].includes(d.type)); };
+// Carteirinha do Parque: desconto na primeira criatura rastreada jogada na luta.
+export const trackCoupon = side => (side.once.rastreada ? 0 : side.passives.reduce((n, id) => n + (PASSIVES[id].trackCoupon || 0), 0));
 export function getCost(b, s, card) {
   const side = b.sides[s], d = def(card);
-  let cost = d.cost - (card.menos || 0);
-  if (d.type === 'criatura') cost -= side.discount + (d.saving?.(side) || 0) + (card.cap ? side.board.reduce((n, c) => n + (def(c).capSaving || 0), 0) - 1 : 0); // capturada custa 1 a mais
+  let cost = d.cost - (card.menos || 0) - (card.menosTurno || 0);
+  if (d.type === 'criatura') cost -= side.discount + (d.saving?.(side) || 0) + (card.cap ? (side.capNext?.menos || 0) - 1 : 0) + (card.rast ? trackCoupon(side) : 0) + (side.creaturesPlayed ? 0 : side.fields.reduce((n, f) => n + (def(f).firstCreature || 0), 0)); // capturada custa 1 a mais
   else {
     cost -= side.spellDiscount + (d.type === 'arma' ? 0 : side.hex);
     for (const src of [...side.board.map(def), ...side.passives.map(id => PASSIVES[id])]) cost -= src.spellSaving?.(side) || 0;
   }
   for (const id of side.passives) if (couponFor(side, id, d)) cost -= PASSIVES[id].coupon.menos;
-  const foeField = b.sides[other(s)].field;
-  if (foeField && def(foeField).toll && side.cardsPlayed === 0) cost += def(foeField).toll;
+  if (side.cardsPlayed === 0) for (const f of b.sides[other(s)].fields) cost += def(f).toll || 0;
   return Math.max(0, cost);
 }
 // d: a carta que vai mirar. Magia não pode escolher um herói imune a magias.
@@ -66,32 +72,35 @@ export function validTargets(b, s, spec, d) {
   const mine = b.sides[s].board.map(c => c.uid), foes = b.sides[other(s)].board.map(c => c.uid);
   if (LIMITE[spec]) return b.sides[other(s)].board.filter(c => c.hp > 0 && c.hp <= LIMITE[spec]).map(c => c.uid);
   if (spec === 'envenenada') return b.sides[other(s)].board.filter(c => c.poison > 0).map(c => c.uid);
+  if (spec === 'aliado') return [...mine, 'hero:' + s]; // criatura sua ou o seu herói
   if (spec === 'inimigo') return ['magia', 'campo'].includes(d?.type) && spellProof(b, other(s)) ? foes : [...foes, 'hero:' + other(s)]; // criatura ou herói
   return spec === 'aliada' ? mine : spec === 'inimiga' ? foes : [...mine, ...foes];
 }
 // Devolve '' se a carta pode ser jogada, ou o motivo de não poder.
 export function whyNotPlay(b, s, uid) {
   const side = b.sides[s], card = side.hand.find(c => c.uid === uid);
-  if (b.phase !== 'main' || b.winner || b.active !== s) return 'Não é a sua vez.';
-  if (b.escolha) return 'Escolha uma carta primeiro.';
-  if (!card) return 'A carta não está na mão.';
+  if (b.phase !== 'main' || b.winner || b.active !== s) return t('Não é a sua vez.');
+  if (b.escolha) return t('Escolha uma carta primeiro.');
+  if (!card) return t('A carta não está na mão.');
   const d = def(card);
-  if (d.type === 'arma' && side.weapon && def(side.weapon).forever) return 'Javali não segura arma.';
-  if (getCost(b, s, card) > side.mana) return 'Mana insuficiente.';
+  if (d.type === 'arma' && side.weapon && def(side.weapon).forever) return t('Javali não segura arma.');
+  if (getCost(b, s, card) > side.mana) return t('Mana insuficiente.');
   if (d.type === 'criatura') {
-    if (d.tribute && side.board.length < d.tribute) return `Precisa de ${d.tribute} criatura${d.tribute > 1 ? 's' : ''} sua${d.tribute > 1 ? 's' : ''} para o tributo.`;
-    if (!d.tribute && side.board.length >= SLOTS) return 'Sua mesa está cheia.';
+    if (d.tribute && side.board.length < d.tribute) return t('Precisa de {0} {0|criatura sua|criaturas suas} para o tributo.', d.tribute);
+    if (!d.tribute && side.board.length >= SLOTS) return t('Sua mesa está cheia.');
   } else {
-    for (const spec of d.target || []) if (!validTargets(b, s, spec, d).length) return LIMITE[spec] ? `Precisa de uma criatura inimiga com até ${LIMITE[spec]} de vida.` : spec === 'envenenada' ? 'Precisa de uma criatura inimiga com Veneno.' : spec === 'aliada' ? 'Precisa de uma criatura sua em campo.' : 'Precisa de uma criatura inimiga em campo.';
-    if (d.needsSpace && side.board.length >= SLOTS) return 'Sua mesa está cheia.';
-    if (d.needsSmoke && !side.smoke) return 'Você não tem Fumaça.';
-    if (d.needsFoeCreature && !b.sides[other(s)].board.length) return 'Precisa de uma criatura inimiga em campo.';
-    if (d.needsFoeHand && !b.sides[other(s)].hand.length) return 'O inimigo está sem cartas na mão.';
-    if (d.needsDeck && !side.deck.some(c => c.id === d.needsDeck)) return `Não há ${def({ id: d.needsDeck }).name} no seu baralho.`;
-    if (d.needsScripts && !side.scripts) return 'Você ainda não jogou um Script Pronto nesta luta.';
-    if (d.needsFallen && !side.fallenIds.length) return 'Nenhuma criatura sua morreu ainda.';
-    if (d.needsCaught && !side.caught) return 'Você ainda não capturou ninguém nesta luta.';
-    if (d.needsDead && !side.lastDead) return 'Nenhuma criatura morreu ainda.';
+    for (const spec of d.target || []) if (!validTargets(b, s, spec, d).length) return LIMITE[spec] ? t('Precisa de uma criatura inimiga com até {0} de vida.', LIMITE[spec]) : spec === 'envenenada' ? t('Precisa de uma criatura inimiga com Veneno.') : spec === 'aliada' ? t('Precisa de uma criatura sua em campo.') : t('Precisa de uma criatura inimiga em campo.');
+    if (d.needsSpace && side.board.length >= SLOTS) return t('Sua mesa está cheia.');
+    if (d.needsSmoke && !side.smoke) return t('Você não tem Fumaça.');
+    if (d.needsFoeCreature && !b.sides[other(s)].board.length) return t('Precisa de uma criatura inimiga em campo.');
+    if (d.needsFoeHand && !b.sides[other(s)].hand.length) return t('O inimigo está sem cartas na mão.');
+    if (d.needsDeck && !side.deck.some(c => c.id === d.needsDeck)) return t('Não há {0} no seu baralho.', def({ id: d.needsDeck }).name);
+    if (d.needsScripts && !side.scripts) return t('Você ainda não jogou um Script Pronto nesta luta.');
+    if (d.needsFallen && !side.fallenIds.length) return t('Nenhuma criatura sua morreu ainda.');
+    if (d.needsCaught && !side.caught) return t('Você ainda não capturou ninguém nesta luta.');
+    if (d.needsTracked && !side.ultimaRast) return t('Você ainda não jogou uma criatura rastreada nesta luta.');
+    if (d.needsAlly && side.board.length < d.needsAlly) return d.needsAlly > 1 ? t('Precisa de {0} criaturas suas em campo.', d.needsAlly) : t('Precisa de uma criatura sua em campo.');
+    if (d.needsDead && !side.lastDead) return t('Nenhuma criatura morreu ainda.');
   }
   return '';
 }
@@ -99,22 +108,22 @@ export function whyNotPlay(b, s, uid) {
 export const hidden = (b, s) => b.sides[s].barrel > 0;
 // Magia de campo que impede a criatura de atacar, ou ''.
 export function heldBy(b, c) {
-  const contra = b.sides[other(c.owner)].field;
-  return contra && c.hp <= (def(contra).drown || 0) ? def(contra).name : '';
+  const f = b.sides[other(c.owner)].fields.find(x => c.hp <= (def(x).drown || 0));
+  return f ? def(f).name : '';
 }
 export function canAttack(b, c) {
   return !b.winner && b.phase === 'main' && b.active === c.owner && c.attacks > 0 && !c.stone && (!c.sick || hasKw(b, c, 'Investida')) && getAtk(b, c) > 0 && !heldBy(b, c);
 }
 export function attackTargets(b, c) {
   const foe = other(c.owner), list = b.sides[foe].board.map(x => x.uid);
-  if (!c.noHero && (!list.length || hidden(b, foe) || hasKw(b, c, 'Esquivo'))) list.push('hero:' + foe);
+  if (!c.noHero && (!list.length || hidden(b, foe) || hasKw(b, c, 'Ímpeto'))) list.push('hero:' + foe);
   return list;
 }
 export function whyNotPower(b) {
   const p = b.sides.player, pw = poderDe(b.cls, b.poder);
-  if (b.active !== 'player' || b.winner || b.phase !== 'main') return 'Não é a sua vez.';
-  if (b.escolha) return 'Escolha uma carta primeiro.';
-  if (p.power.progress < pw.req) return `Falta cumprir o requisito: ${p.power.progress}/${pw.req}.`;
-  if (p.power.cooldown > 0) return `Em recarga: ${p.power.cooldown} turno(s).`;
+  if (b.active !== 'player' || b.winner || b.phase !== 'main') return t('Não é a sua vez.');
+  if (b.escolha) return t('Escolha uma carta primeiro.');
+  if (p.power.progress < pw.req) return t('Falta cumprir o requisito: {0}/{1}.', p.power.progress, pw.req);
+  if (p.power.cooldown > 0) return t('Em recarga: {0} {0|turno|turnos}.', p.power.cooldown);
   return pw.whyNot?.(ctx(b, 'player')) || '';
 }

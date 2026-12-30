@@ -1,3 +1,4 @@
+import { t } from '../../../idiomas/index.js';
 import { campo, criatura, magia } from '../helpers.js';
 
 export const rodada7 = {
@@ -18,13 +19,13 @@ export const rodada7 = {
   autobiografia: magia('Autobiografia em Três Volumes', '📚', 3, 'Compre 2 cartas.', { fine: 'O primeiro volume é só o prefácio.', ai: 'comprar', play: g => g.draw(2) }),
 
   // Feiticeira Indecisa
-  vassoura: criatura('Vassoura Perdida', '🧹', 1, 1, 1, { text: 'Ao entrar: coloque uma magia aleatória na mão.', onEnter: g => g.giveFeitico(), fine: 'Ela pediu norte. Depois sul. Depois um lanche.' }),
+  vassoura: criatura('Vassoura Perdida', '🧹', 1, 1, 1, { text: 'Ao entrar: gere uma magia aleatória na sua mão.', onEnter: g => g.giveFeitico(), fine: 'Ela pediu norte. Depois sul. Depois um lanche.' }),
   gato_discorda: criatura('Gato que Discorda', '🐈', 2, 1, 3, { text: 'Ao morrer: anula a próxima magia do oponente.', onDeath: g => g.nullNext(), fine: 'Escolha o que escolher, ele preferia o outro.' }),
   aprendiz_confusa: criatura('Aprendiz Confusa', '📓', 2, 1, 4, { text: 'Quando você lança uma magia, recebe +1 de ataque.', fine: 'Anotou tudo. Inclusive as sete correções.', onSpell: g => g.buff(g.self, 1, 0) }),
-  coruja: criatura('Coruja Vira-Casaca', '🦉', 3, 2, 3, { kw: ['Esquivo'], text: 'Ao entrar: compre 1 carta.', fine: 'Vira a cabeça e, junto, a opinião.', onEnter: g => g.draw(1) }),
-  caldeirao: criatura('Caldeirão Andante', '🫕', 4, 3, 4, { text: 'Ao entrar: coloque na mão uma criatura aleatória de qualquer lugar.', onEnter: g => g.giveCreature(), fine: 'Sopa ou veneno? Decide no caminho.' }),
-  golem_rascunho: criatura('Golem de Rascunho', '📝', 5, 4, 5, { text: 'Ao entrar: coloque 2 magias aleatórias na mão.', onEnter: g => { g.giveFeitico(); g.giveFeitico(); }, fine: 'Versão final_2_agora_vai.' }),
-  mago_relogio: criatura('Mago do Relógio', '⏱️', 2, 1, 1, { text: 'Ao entrar: jogue uma moeda. Cara: destrua uma criatura inimiga aleatória. Coroa: destrua esta.', fine: 'Tem hora marcada. Só não sabe com quem.', onEnter: g => { if (g.chance()) { g.announce('Cara!'); g.destroy(g.randomFoeCreature()); } else { g.announce('Coroa!'); g.destroy(g.self); } } }),
+  coruja: criatura('Coruja Vira-Casaca', '🦉', 3, 2, 3, { kw: ['Ímpeto'], text: 'Ao entrar: compre 1 carta.', fine: 'Vira a cabeça e, junto, a opinião.', onEnter: g => g.draw(1) }),
+  caldeirao: criatura('Caldeirão Andante', '🫕', 4, 3, 4, { text: 'Ao entrar: gere na sua mão uma criatura aleatória do jogo inteiro.', onEnter: g => g.giveCreature(), fine: 'Sopa ou veneno? Decide no caminho.' }),
+  golem_rascunho: criatura('Golem de Rascunho', '📝', 5, 4, 5, { text: 'Ao entrar: gere 2 magias aleatórias na sua mão.', onEnter: g => { g.giveFeitico(); g.giveFeitico(); }, fine: 'Versão final_2_agora_vai.' }),
+  mago_relogio: criatura('Mago do Relógio', '⏱️', 2, 1, 1, { text: 'Ao entrar: jogue uma moeda. Cara: destrua uma criatura inimiga aleatória. Coroa: destrua esta.', fine: 'Tem hora marcada. Só não sabe com quem.', onEnter: g => { if (g.chance()) { g.announce(t('Cara!')); g.destroy(g.randomFoeCreature()); } else { g.announce(t('Coroa!')); g.destroy(g.self); } } }),
   melhor_maga: magia('A Melhor Maga de Todas', '🏆', 2, 'Lance uma magia aleatória.', { fine: 'Segundo pesquisa feita por ela, com ela.', ai: 'sempre', play: g => g.castRandom() }),
   isekai_magia: magia('ISEKAI', '🚚', 2, 'Invoque um Herói Atropelado 3/3.', { fine: 'Um caminhão, um clarão e nenhum seguro.', ai: 'invocar', needsSpace: true, play: g => g.summon('isekai') }),
   escola_magia: magia('Escola de Magia', '🏰', 4, 'Lance 3 magias aleatórias.', { fine: 'Três aulas. Nenhuma presença.', ai: 'sempre', play: g => { for (let i = 0; i < 3; i++) g.castRandom(); } }),
@@ -37,7 +38,7 @@ export const rodada7 = {
   livro_sem: magia('Livro Sem Marcador', '📖', 3, 'Compre 2 cartas.', { fine: 'Já leu a página 12 quarenta vezes.', ai: 'comprar', play: g => g.draw(2) }),
 
   // Arqueira Míope
-  falcao: criatura('Falcão-Guia', '🦅', 1, 1, 1, { kw: ['Esquivo'], fine: 'Um pio é esquerda. Dois é "abaixa!".' }),
+  falcao: criatura('Falcão-Guia', '🦅', 1, 1, 1, { kw: ['Ímpeto'], fine: 'Um pio é esquerda. Dois é "abaixa!".' }),
   catador: criatura('Catador de Flechas', '🧺', 2, 1, 3, { text: 'Ao entrar: compre 1 carta.', fine: 'Acha flecha em árvore, em vaca e em si mesmo.', onEnter: g => g.draw(1) }),
   alvo_palha: criatura('Alvo de Palha', '🎯', 2, 0, 6, { fine: 'Vinte anos de serviço. Nenhum arranhão.' }),
   elfo_pe: criatura('Elfo Flechado no Pé', '🧝', 3, 3, 3, { arrows: 1, text: 'Em campo: a Arqueira atira 1 flecha a mais por turno.', fine: 'Era aventureiro também. Aí veio o treino com ela.' }),

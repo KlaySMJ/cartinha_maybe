@@ -11,7 +11,7 @@ import { newRun } from '../src/engine/run/index.js';
 function setup({ hand = [], mine = [], foes = [], passives = [], weapon } = {}) {
   const b = B.createBattle({ cls: 'shinobi', deck: Array(20).fill('shuriken'), enemyId: 'slime', passives, seed: 7 });
   B.mulligan(b, []);
-  const put = (s, id, slot) => { const d = CARDS[id]; const c = { uid: b.nextUid++, id, owner: s, slot, atk: d.atk, hp: d.hp, maxHp: d.hp, tempAtk: 0, kw: [], tempKw: [], equip: null, sick: false, attacks: 1 }; b.sides[s].board.push(c); return c; };
+  const put = (s, id, slot) => { const d = CARDS[id]; const c = { uid: b.nextUid++, id, owner: s, slot, atk: d.atk, hp: d.hp, maxHp: d.hp, tempAtk: 0, kw: [], tempKw: [], equips: [], sick: false, attacks: 1 }; b.sides[s].board.push(c); return c; };
   const p = b.sides.player;
   p.mana = p.maxMana = 7;
   p.hand = hand.map(id => ({ uid: b.nextUid++, id }));
@@ -24,7 +24,7 @@ const round = b => { B.endTurn(b); b.sides.enemy.hand = []; B.endTurn(b); };
 test('classe tem deck de 10 e 5 cartas novas por arquétipo', () => {
   const deck = CLASSES.shinobi.deck;
   assert.equal(deck.length, 10);
-  for (const arch of Object.keys(CLASSES.shinobi.archetypes).filter(x => x !== CLASSES.shinobi.novo.arch)) assert.equal(Object.keys(shinobi).filter(id => shinobi[id].arch === arch && !deck.includes(id)).length, { golpe: 5, forja: 7 }[arch] ?? 6, arch);
+  for (const arch of Object.keys(CLASSES.shinobi.archetypes).filter(x => ![CLASSES.shinobi.novo.arch, CLASSES.shinobi.terceiro.arch].includes(x))) assert.equal(Object.keys(shinobi).filter(id => shinobi[id].arch === arch && !deck.includes(id)).length, { golpe: 5, forja: 7 }[arch] ?? 6, arch);
   for (const id of Object.keys(shinobi)) assert.equal(CARDS[id], shinobi[id], 'id repetido em outro arquivo: ' + id);
   const run = newRun(4, 'shinobi');
   assert.equal(makePacks(run).length, 3);
@@ -129,7 +129,7 @@ test('ataque do herói segue a mesa vazia e recebe dano de volta', () => {
   assert.equal(p.hp, p.maxHp - 2); // 3 do Slime Gordo, menos 1 da passiva da classe
 });
 
-test('Atropelar na arma passa o excesso; Esquivo ignora a mesa', () => {
+test('Atropelar na arma passa o excesso; Ímpeto ignora a mesa', () => {
   const { b, e, f } = setup({ foes: ['gosminha'], weapon: 'martelo' });
   B.heroAttack(b, f[0].uid);
   assert.equal(e.hp, e.maxHp - 3);

@@ -1,5 +1,6 @@
 // Ficha da Guilda: o que fica quando a run acaba. Perfil por classe, chefes, recordes, histórico e classes de contrato liberadas.
 // Só lê a run e escreve na ficha (fichaNova, em conquistas.js). Quem salva é src/ui/conquistas.js.
+import { idioma, t } from '../idiomas/index.js';
 import { CARDS } from '../data/cards/index.js';
 import { CLASSES } from '../data/classes/index.js';
 import { CLASSES_CONTRATO, NIVEL_MAX } from '../data/contratos.js';
@@ -18,8 +19,8 @@ export function somaFolha(run, folha) { for (const id in folha) { const f = (run
 export function funcionario(run) {
   const id = Object.keys(run.folha || {}).filter(k => CARDS[k] && run.folha[k].d > 0).sort((x, y) => run.folha[y].d - run.folha[x].d)[0];
   if (!id) return null;
-  const { d, m, j } = run.folha[id], vez = (n, um, mais) => `${n} ${n === 1 ? um : mais}`;
-  const frase = m >= 10 ? `Morreu ${m} vezes. Ainda sem aumento.` : m >= 3 ? `Morreu ${m} vezes e voltou ao serviço em todas.` : j >= 12 ? `Bateu ponto ${j} vezes. Hora extra: nenhuma.` : m ? `Morreu ${vez(m, 'vez', 'vezes')}. O atestado não foi aceito.` : CARDS[id].type === 'criatura' ? 'Nunca morreu. O RH está investigando.' : CARDS[id].type === 'arma' ? 'É uma arma. Ganhou de todo mundo.' : 'É uma magia. Os colegas protestaram.';
+  const { d, m, j } = run.folha[id];
+  const frase = m >= 10 ? t('Morreu {0} vezes. Ainda sem aumento.', m) : m >= 3 ? t('Morreu {0} vezes e voltou ao serviço em todas.', m) : j >= 12 ? t('Bateu ponto {0} vezes. Hora extra: nenhuma.', j) : m ? t('Morreu {0} {0|vez|vezes}. O atestado não foi aceito.', m) : CARDS[id].type === 'criatura' ? t('Nunca morreu. O RH está investigando.') : CARDS[id].type === 'arma' ? t('É uma arma. Ganhou de todo mundo.') : t('É uma magia. Os colegas protestaram.');
   return { id, d, m, j, frase };
 }
 
@@ -27,16 +28,16 @@ export function funcionario(run) {
 export function fechaRun(ficha, run, agora = Date.now()) {
   const venceu = run.stage === 'vitoria', P = perfilDe(ficha, run.cls), nome = CLASSES[run.cls].name, turnos = run.stats.reduce((n, s) => n + s.turns, 0), ult = run.stats.at(-1), novas = [];
   const primeira = !P.runs, vencidas = run.stats.filter(s => s.won);
-  if (run.round > P.rodada && (run.round > 1 || venceu)) { if (!venceu) novas.push(primeira ? `Primeira run com o ${nome}: chegou à rodada ${run.round}.` : `É a primeira vez que você chega à rodada ${run.round} com o ${nome}.`); }
+  if (run.round > P.rodada && (run.round > 1 || venceu)) { if (!venceu) novas.push(primeira ? t('Primeira run com o {0}: chegou à rodada {1}.', nome, run.round) : t('É a primeira vez que você chega à rodada {0} com o {1}.', run.round, nome)); }
   P.rodada = Math.max(P.rodada, run.round); P.runs++;
   for (const s of run.stats) {
     const c = ficha.chefes[s.enemyId] ??= { v: 0, d: 0 }; s.won ? c.v++ : c.d++;
-    if (s.won && c.v === 1) novas.push(`Primeira vitória contra: ${ENEMIES[s.enemyId].name}.`);
+    if (s.won && c.v === 1) novas.push(t('Primeira vitória contra: {0}.', ENEMIES[s.enemyId].name));
   }
   if (venceu) {
     P.vitorias++;
-    if (!P.turnos || turnos < P.turnos) { if (P.turnos) novas.push(`Novo recorde com o ${nome}: ${turnos} turnos.`); P.turnos = turnos; }
-    if (!run.dia && run.nivel >= (ficha.nivel[run.cls] || 0) && run.nivel < NIVEL_MAX) { ficha.nivel[run.cls] = run.nivel + 1; novas.unshift(`Contratos de classe ${CLASSES_CONTRATO[run.nivel + 1]} liberados para o ${nome}.`); }
+    if (!P.turnos || turnos < P.turnos) { if (P.turnos) novas.push(t('Novo recorde com o {0}: {1} turnos.', nome, turnos)); P.turnos = turnos; }
+    if (!run.dia && run.nivel >= (ficha.nivel[run.cls] || 0) && run.nivel < NIVEL_MAX) { ficha.nivel[run.cls] = run.nivel + 1; novas.unshift(t('Contratos de classe {0} liberados para o {1}.', CLASSES_CONTRATO[run.nivel + 1], nome)); }
     if (!run.dia) ficha.rec.contrato = Math.max(ficha.rec.contrato ?? -1, run.nivel);
   }
   const func = funcionario(run);
@@ -47,10 +48,11 @@ export function fechaRun(ficha, run, agora = Date.now()) {
 }
 
 // ---------- Serviço do Dia ----------
-const dataBR = dia => dia.split('-').reverse().slice(0, 2).join('/');
+// Dia e mês, na ordem do idioma: em inglês, o mês vem antes.
+export const dataCurta = dia => { const [, m, d] = dia.split('-'); return idioma === 'en' ? `${m}/${d}` : `${d}/${m}`; };
 // O texto que o jogador cola numa conversa.
 export function resumoDoDia(run) {
   const turnos = run.stats.reduce((n, s) => n + s.turns, 0), C = CLASSES[run.cls], E = ENEMIES[run.stats.at(-1)?.enemyId], venceu = run.stage === 'vitoria';
-  const fim = venceu ? 'cumpri as 10 rodadas' : `rodada ${run.round}, caí para: ${E?.name}`;
-  return `Guild for Hire · Serviço de ${dataBR(run.dia)}: ${C.name} (${nomeDoBaralho(run.cls, run.baralho)}), ${fim}. ${turnos} turnos. ${run.stats.map(s => (s.won ? '🟩' : '🟥')).join('')}`;
+  const fim = venceu ? t('cumpri as 10 rodadas') : t('rodada {0}, caí para: {1}', run.round, E?.name);
+  return t('Guild for Hire · Serviço de {0}: {1} ({2}), {3}. {4} turnos. {5}', dataCurta(run.dia), C.name, nomeDoBaralho(run.cls, run.baralho), fim, turnos, run.stats.map(s => (s.won ? '🟩' : '🟥')).join(''));
 }

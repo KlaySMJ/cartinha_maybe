@@ -9,6 +9,9 @@ import { getWeaponAtk } from './battle/index.js';
 // soma: totais entre runs; rec: recordes. As chaves estão em estatistica(), mais abaixo, e são as mesmas das condições (cond) de descobertas e poderes.
 // achados: descobertas e poderes alternativos já liberados. O resto da Ficha da Guilda (perfil, histórico) está em engine/ficha.js.
 export const fichaNova = () => ({ v: 1, feitas: {}, cartas: [], venceu: {}, runs: {}, rodada: 0, uso: {}, soma: {}, rec: {}, achados: {}, estilos: {}, nivel: {}, perfil: {}, chefes: {}, historico: [], dias: {} });
+// Ficha salva por cima da nova: o que falta ou veio com o formato errado fica com o valor inicial, e o resto do progresso é mantido.
+const forma = x => (Array.isArray(x) ? 'lista' : x === null ? 'nada' : typeof x);
+export function juntaFicha(salva) { const f = fichaNova(); for (const k in salva || {}) if (!(k in f) || forma(salva[k]) === forma(f[k])) f[k] = salva[k]; return f; }
 export const contaNova = () => ({ meuTurno: false, agiu: false, dano: 0, maxDano: 0, dele: 0, maxDele: 0, minhas: 0, maxMinhas: 0, cartas: 0, maxCartas: 0, parado: 0, maxParado: 0, criaturas: 0, fenix: 0, capturadas: 0, toques: 0, maxGolpe: 0, perdeu: false, sufoco: false, mesaCheia: false, barril: false, ratazana: false, bis: false, telaAzul: false, poder: false, origem: null, alvo: null, golpe: null, fonte: null, acao: 0, magias: 0, cura: 0, invocou: 0, efeitos: 0, protecao: 0, ativou: {}, folha: {} });
 
 // Um evento do motor por vez, na ordem. ev.snap é a luta naquele instante.
@@ -85,17 +88,17 @@ function estatistica(l, ev, ficha) {
         const chefe = h.target === 'hero:enemy'; if (!chefe && !dele(h.target)) continue;
         folha(l.fonte, 'd', h.n); if (chefe) soma('dano', h.n);
         const golpe = l.origem && h.target === l.alvo;
-        if (golpe && l.origem !== 'arma') { rec('golpe', h.n); rec('golpe.' + cls, h.n); if (chefe && (vale(l.origem, 'Investida') || vale(l.origem, 'Esquivo'))) soma('ligeiro', h.n); }
+        if (golpe && l.origem !== 'arma') { rec('golpe', h.n); rec('golpe.' + cls, h.n); if (chefe && (vale(l.origem, 'Investida') || vale(l.origem, 'Ímpeto'))) soma('ligeiro', h.n); }
         if (!golpe) rec('efeitos', l.efeitos += h.n);
       } break;
     case 'death': {
       const meus = p.board.filter(c => ev.uids.includes(c.uid)), seus = e.board.filter(c => ev.uids.includes(c.uid)).length;
-      for (const c of meus) folha(c.id, 'm'); soma('mortes.' + cls, meus.length); soma('derrotou', seus); l.fonte = null;
+      for (const c of meus) folha(c.id, 'm'); soma('aoMorrer', meus.filter(c => !c.mute && (CARDS[c.id].onDeath || c.equips.some(q => CARDS[q.id].onDeath))).length); soma('derrotou', seus); l.fonte = null;
       if (l.meuTurno) rec('acao', l.acao += seus); break;
     }
     case 'heal': if (ev.target === 'hero:player') rec('cura', l.cura += ev.n); break;
     case 'capture': if (meu) soma('capturas'); break;
-    case 'poison': if (dele(ev.target)) { soma('veneno', ev.n); rec('venenoUm', e.board.find(c => c.uid === ev.target).poison); } break;
+    case 'poison': if (ev.target === 'hero:enemy') soma('veneno', ev.n); else if (dele(ev.target)) { soma('veneno', ev.n); rec('venenoUm', e.board.find(c => c.uid === ev.target).poison); } break;
     case 'weapon': if (meu && ev.melhorou) soma('melhorias'); if (meu && ev.equipou === 'kunai') soma('kunais'); break;
     case 'smoke': if (meu && ev.anulou) { soma('fumaca'); rec('protecao', ++l.protecao); } break;
     case 'immune': if (meu) rec('protecao', ++l.protecao); break;
@@ -116,15 +119,15 @@ export function achou(ficha) {
 // Guarda na ficha a luta vencida e, se foi a última, a run. Conta todas as lutas da run, para pegar as anteriores a uma atualização.
 export function registra(ficha, run) {
   ficha.soma.lutas = (ficha.soma.lutas || 0) + 1;
-  const tipos = {}; for (const id of run.deck) { const a = CARDS[id].arch; if (a && a !== 'neutra') tipos[a] = (tipos[a] || 0) + 1; }
-  for (const a in tipos) if (tipos[a] >= 8) ficha.estilos[a] = true; // Carteira Assinada
+  const tipos = {}; for (const id of run.deck) { const a = CARDS[id].arch; if (a && a !== 'neutra' && !CARDS[id].inicial) tipos[a] = (tipos[a] || 0) + 1; }
+  for (const a in tipos) if (tipos[a] >= 8) ficha.estilos[a] = true; // Carteira Assinada. As iniciais do segundo baralho não contam: o do Shinobi já começa com 9 de Veneno
   for (const s of run.stats) if (s.won) { const v = ficha.venceu[s.enemyId] ??= []; if (!v.includes(run.cls)) v.push(run.cls); }
   if (run.stage === 'vitoria') ficha.runs[run.cls] = (ficha.runs[run.cls] || 0) + 1;
 }
 
 // Confere o que ainda falta e devolve os ids novos. venceu e run dizem em que momento estamos.
 export function confere(ficha, { l = contaNova(), run, b = null, venceu = false, fimDaRun = false }) {
-  ficha.rodada = Math.max(ficha.rodada, run.round); ficha.rec['passivas.' + run.cls] = Math.max(ficha.rec['passivas.' + run.cls] || 0, run.passives.length + 1);
+  ficha.rodada = Math.max(ficha.rodada, run.round);
   const x = { f: ficha, l, run, chefe: b?.enemyId, vida: b?.sides.player.hp, golpe: b?.endReason === 'vida' ? l.golpe : null };
   const agora = { luta: true, ficha: true, venceu, run: fimDaRun };
   const novas = Object.keys(CONQUISTAS).filter(id => { const c = CONQUISTAS[id]; return !ficha.feitas[id] && agora[c.quando] && (c.meta ? c.valor(ficha) >= c.meta : c.ok(x)); });

@@ -2,7 +2,7 @@
 
 @AGENTS.md
 
-Siga as instruções de `AGENTS.md` antes de qualquer tarefa. Este arquivo guarda o estado do projeto. Atualizado em 27/12/2026.
+Siga as instruções de `AGENTS.md` antes de qualquer tarefa. Este arquivo guarda o estado do projeto. Atualizado em 29/12/2026.
 
 ## O projeto
 
@@ -28,7 +28,7 @@ Jogo de cartas roguelite para navegador, em JavaScript puro com esbuild. K fala 
 - **Luta:** chefe grande no meio e carta em foco grande na esquerda. Sem "Últimas ações", sem botão de recomeçar e sem a dica "ou ataque com o goblin".
 - **Mesa inimiga vazia:** clicar na criatura já ataca o chefe.
 - **Tela de missão:** só o resumo da habilidade. Sem a vida do jogador e sem "O que esperar".
-- **Frases de piada:** só aparecem no Compêndio, na carta ampliada. No resto do jogo a carta mostra só o efeito, e a carta sem efeito fica com a caixa vazia.
+- **Frases de piada:** ocultas em todo o jogo desde 29/12, inclusive no Compêndio. A chave é `PIADAS`, em `textos.js`. A carta sem efeito fica com a caixa vazia.
 - **Não aprovado:** `docs/redesign/04_PROPOSTAS_NAO_APROVADAS.md` e os inimigos de `docs/redesign/06_DIRECAO_E_IDEIAS.md`.
 
 ## Rodadas 4 a 7 (feito em outra máquina, juntado em 25/12)
@@ -62,7 +62,7 @@ O chão de tábuas com faixas parecia uma esteira parada. K escolheu trocar por 
 - **Pedido de K:** um baralho inicial novo por classe, liberado ao vencer o Silverpawn com ela, com cartas próprias que não aparecem nos pacotes. Junto, 2 recompensas novas por tipo e um quinto tipo. Ele pediu para fazer tudo seguindo a nossa lógica e vai **ajustar depois**: nomes, números, frases e desenhos são escolhas nossas, a confirmar.
 - **Baralhos:** Temporada de Caça (Caçador, tipo Captura), Rodízio Suspeito (Shinobi, tipo Veneno) e No Ar (Hacker, tipo Ao Vivo). São 64 cartas. Tabelas e regras na seção 2.4 de `docs/regras.md`.
 - **Tela, a pedido de K:** a escolha do baralho vem depois da classe (`TELA.baralhos`). As duas opções aparecem e clicar em uma lista as cartas. O trancado pode ser visto, mas não escolhido.
-- **Código:** cartas em `src/data/cards/novos.js`, desenhos em `characters/novos.js`, testes em `tests/novos.test.js`. `CLASSES[cls].novo` guarda o baralho e o tipo. Nas cartas, `inicial` nunca sai em pacote ou loja e `novo` só sai com `run.novas`. O desbloqueio fica no navegador (`liberado` e `libera`, em `storage.js`; inimigo em `UNLOCK_ENEMY`).
+- **Código:** cartas em `src/data/cards/novos.js`, desenhos em `characters/novos.js`, testes em `tests/novos.test.js`. `CLASSES[cls].novo` guarda o baralho e o tipo. Nas cartas, `inicial` sai em pacote e loja só com `run.novas`, no tipo de `TIPO` (K mudou em 29/12; os tipos são escolha nossa), e `novo` só sai com `run.novas`. O desbloqueio fica no navegador (`liberado` e `libera`, em `storage.js`; inimigo em `UNLOCK_ENEMY`).
 - **Efeitos novos:** `g.capture`, `trap` (Caixote), `card.cap` e `c.cap` (carta capturada, custa 1 a mais), `g.poison` e `c.poison`, `g.mute` agora também em carta do jogador, `g.charge`, `g.warranty`, `side.fallenIds`. Alvos novos: `captura2`, `captura4` e `envenenada`.
 - **Para testar** (`index.html#teste`): menu, **Testar cartas novas (C)**: escolhe até 6 cartas, que já começam na mão com 7 de mana (`run.debug.mao`). Na tela de baralho, o trancado tem o botão Liberar (teste). Em Testar luta (D) também dá para trocar o baralho e liberar ou trancar todos.
 - **Artefato:** o jogo também está publicado para K em claude.ai, artefato "Guild for Hire" (só ele vê). Para atualizar, publicar `index.html` e o `dist` por cima.
@@ -94,7 +94,7 @@ K achou rápido demais. Agora toda carta do inimigo para à esquerda pelo tempo 
 ## Desempenho (25/12)
 
 K achou o jogo pesado e pediu que as imagens carregassem só quando preciso.
-- **`dist` agora tem mais arquivos:** `jogo.js`, `jogo-estilo.css`, `musica.js`, `musica_luta.js`, `musica_silverpawn.js`, `musica_loja.js`, `musica_final.js` e as pastas `arte` e `vozes`. Copie todos ao mover o jogo.
+- **`dist` agora tem mais arquivos:** `jogo.js`, `jogo-estilo.css`, `efeitos.js`, `musica.js`, `musica_luta.js`, `musica_silverpawn.js`, `musica_loja.js`, `musica_final.js` e as pastas `arte` e `vozes`. Copie todos ao mover o jogo.
 - **Imagens:** cada `.webp` fica solto em `dist/arte` e carrega quando aparece. Os desenhos SVG das cartas e os cenários são montados no primeiro uso.
 - **Trilha:** carrega depois do primeiro toque e só com o som ligado. O ruído de escritório não entra mais no jogo montado. Agora são cinco músicas, uma por arquivo `dist/musica*.js`.
 - **Vozes, a pedido de K (26/12):** saíram do `jogo.js`, que caiu de 7,1 MB para 1 MB. Cada uma fica em `dist/vozes` e carrega no começo da luta que pode usá-la (`preparaVozes`, em `som.js`) ou na hora. Voz que falha ou demora mais de 0,35 s dá lugar ao carimbo.
@@ -162,7 +162,7 @@ K manda uma carta por vez, com o que muda. O que ele não citar fica como está.
 
 ## Herói na luta (26/12)
 
-Pedido de K: Shinobi e Hacker aparecem só da cintura para cima, cortados na tábua; o Caçador aparece inteiro, porque é baixinho. É só CSS (`#eu[data-cls]`, em `jogo.css`); as imagens não mudaram. No ataque com arma (`.avanca`) o corte some e o corpo todo aparece.
+Pedido de K: Shinobi e Hacker aparecem só da cintura para cima, cortados na tábua; o Caçador aparece inteiro, porque é baixinho. É só CSS (`#eu[data-cls]`, em `jogo.css`); as imagens não mudaram. Desde 29/12 o corte vale também no ataque com arma, a pedido de K.
 
 ## Rodada 10 e conclusão (26/12)
 
@@ -260,7 +260,7 @@ Pedido de K: implantar dez propostas da análise de design (documento "Guild for
 
 - **DEBUG desligado.** `index.html#teste` traz as ferramentas de volta sem mudar o código.
 - **Ajustes:** botão no topo, com música, efeitos e velocidade das animações. Toda animação passa pelo `Element.prototype.animate` trocado em `ajustes.js`; esperas usam `esp`.
-- **Notas de F a SSS:** a nota de cada missão sai de `src/data/vitorias.js`. Depois de mudar carta ou inimigo, rode `npm run classificar`.
+- **Letra da missão, regra de K (29/12):** é a classe do contrato da run (a ascensão), igual em todos os chefes. `src/data/vitorias.js` agora só define as moedas. Depois de mudar carta ou inimigo, rode `npm run classificar`.
 - **Características da Guilda:** nome de K para as Notas de Rodapé. Duas regras são substitutas nossas, porque Letras Miúdas e Fiado não existem: Corte de Pessoal (A+) e Juros sobre Juros (SSS).
 - **Descoberta, regra de K (27/12):** não são cartas especiais. São 21 cartas comuns, cada uma do seu tipo (`arch`), que podem sair nos pacotes, na loja e nos sorteios depois de liberadas (`solta`, em `run/descoberta.js`; `descobertas`, na run e na luta). A primeira versão as punha na oferta de especiais, por engano nosso. Tipos das seis que reagem a passivas são escolha nossa (tabela em `docs/regras.md`). Simulador rápido, 150 runs com todas liberadas: Caçador 32%, Shinobi 49%, Hacker 9%.
 - **Poderes:** Entrevista em Grupo, Troca de Mão e Desfazer são da análise; Promoção Relâmpago, Tempero da Casa e Botnet são nossos. A Troca de Mão ganhou +1/+1, porque a versão pura vencia 19% das runs.
@@ -276,7 +276,7 @@ Pedido de K: implantar dez propostas da análise de design (documento "Guild for
 - **Conquistas, a pedido de K (27/12):** a categoria Engraçadas saiu, e as seis dela agora são secretas.
 - **Ficha da Guilda, a pedido de K (27/12):** saíram do Resumo a linha de totais e os retratos do Funcionário do Mês. O Balcão cabe sem barra de rolagem mesmo com todos os prêmios; prêmio novo não pode criar mais uma linha.
 - **Letras no celular, a pedido de K (27/12):** quando o jogo aparece abaixo de 60% do tamanho (`ESC < .6`, em `ajusta`), entra a classe `cel` na raiz. A carta dá mais espaço ao texto e menos ao desenho, a carta em foco cresce e `--t` vai até 1,55. Regras no fim de `jogo.css`. Texto novo de carta ou missão precisa caber também em 844x390.
-- **Pergunta em aberto (27/12):** K acha que a letra da missão devia ser a da ascensão, e não a dificuldade da luta. Proposta feita: letra só da ascensão, sem moedas por nota. Falta ele confirmar.
+- **Resolvido por K (29/12):** a letra da missão é a da ascensão. As moedas continuam pela dificuldade, sem mostrar letra (escolha nossa, para não mexer na loja). O anel amarelo do selo ficou só no A+; de S em diante ele aparecia por trás da estrela.
 - **Serviço do Dia, a pedido de K (27/12):** as cartas iniciais são sorteadas entre as dos dois baralhos da classe (`baralhoSorteado`, em `dia.js`), iguais para todas as runs do dia. Era um dos dois baralhos prontos. Runs completas com cartas sorteadas (100, nível rápido): Caçador 37%, Shinobi 30%, Hacker 45%.
 - **Retrato da Ficha (27/12):** cada classe tem o próprio enquadramento (`.fc .rosto[data-cls]`, no CSS). Arte nova de herói pede acertar o dela.
 - **Testes:** `tests/guilda.test.js` e `tests/descobertas.test.js`. Uma run completa e um Serviço do Dia foram jogados no navegador, com a página recarregada a cada luta.
@@ -289,7 +289,134 @@ Pedido de K: quem abre o menu principal precisa estar na última versão publica
 - **Versão:** `npm run montar` calcula a partir do jogo montado e grava em `dist/versao.json` e no `?v=` do `index.html`. Publique os três juntos: `index.html`, `dist/versao.json` e o resto do `dist`.
 - **Limites:** aberto com dois cliques ou sem internet, não confere nada. Não foi testado no site publicado nem no artefato.
 
+## PRD evolutivo, Fases 0 e 1 (29/12)
+
+K mandou um PRD com 8 fases. A 0 e a 1 estão prontas no ramo `prd-fases-0-1`. Relatório: `docs/relatorio-fases-0-1.md`. Várias partes das fases 2 a 7 pedem proposta e aprovação antes.
+
+- **Equipamentos somam:** cada criatura leva quantos quiser (`c.equips`, uma lista). Escolha nossa, a confirmar: a mesma maldição não acumula, a nova toma o lugar da igual.
+- **Poção Genérica:** cura 5 do herói ou de uma criatura aliada (alvo `aliado`).
+- **Slime de Esgoto:** as Gotinhas não contam para a Divisão Celular (`semDivisao`).
+- **Origem das cartas:** todo evento que põe carta na mão leva `de` (baralho, descarte, campo, cópia, captura, arma, escolha, gerada). Efeito novo precisa dizer a origem.
+- **Verso equipado:** aparece na compra e no embaralhamento.
+- **Correção:** `onKill` disparava duas vezes, e o Carrasco do Rei curava 4 em vez de 2.
+- **`npm run validar`:** confere os dados e para a montagem se faltar algo. **`npm run referencia`:** retrato do balanceamento.
+- **Salvamento:** texto quebrado fica guardado em `<chave>.copia`; `consertaRun` tira da run o que saiu do jogo.
+- **Falta:** `npm run treinar` e `npm run classificar`, e testar em Linux, Firefox e celular de verdade.
+
+## Rodolf em fases (29/12)
+
+K escolheu "A coroa se parte", de `docs/rodolf-proposta.md`; cartas, vida e javali ficam como estavam. Tabela das fases em `docs/regras.md`.
+
+- **Decisão de K:** a Investida dos orcs começa com 26 de vida, vale até o fim e depende de ele ter arma. As Presas do Javali valem para isso (pedido de K, 29/12), mas não para o Cavaleiro de Javali nem para o Armeiro.
+- **Código:** `side.fase` (0 a 2), que só sobe, em `partem` (`deaths.js`); evento `crown`. Nas passivas: `crown` (avisos), `hordeKw` (era `armedKw`), `spellProof` agora é o número da fase, e `dorme` apaga o ícone. A coroa racha e depois entorta (`heroi_rodolf_1` e `_2`).
+- **Medição (192 lutas, nível rápido):** Caçador 48%, Shinobi 48%, Hacker 50% (era 27/22/39 no mesmo teste). Com o roubo e a imunidade valendo a luta toda: 19/25/36, **recusado por K (29/12)**: o roubo e a imunidade ficam em fases. Em `vitorias.js`, só a linha do Rodolf mudou.
+- **Javali redesenhado, a pedido de K (29/12):** mais bestial (pelo eriçado, boca aberta com dentes, presas maiores, orelha rasgada) e sem a crina e a capa vermelhas. O fundo e o ícone da passiva também deixaram de ser vermelhos. Os olhos seguem vermelhos, confirmado por K; a pedra da coroa também ficou vermelha. Desenho `javali`, em `rodolf.js`.
+- **Escolhas nossas, a confirmar:** os avisos "A coroa se parte!" e "O rei está acuado!" e o desenho da coroa rachada.
+
+## Fase 2 do PRD (29/12)
+
+Proposta aprovada por K (`docs/fase-2-proposta.md`), com as mudanças que ele pediu ao ver cada tela. Relatório: `docs/relatorio-fase-2.md`. Nenhuma regra mudou.
+
+- **Topo da luta:** só "Turno N". Um só controle de volume, dentro de Ajustes; a tecla M continua.
+- **Título do jogador:** embaixo do nome da classe, menor.
+- **Menu:** Continuar, Jogar, Guilda e Compêndio. **Jogar** troca os botões, no mesmo lugar, por Nova run, Serviço do Dia e Voltar, sem abrir janela. Sem run salva, Continuar não aparece.
+- **Guilda e Compêndio:** janelas com abas. Chefes aparece nas duas, com o mesmo código (`listaChefes`).
+- **Palavras-chave:** só em negrito, sem sublinhado (pedido de K). `src/data/keywords.js` (`PALAVRAS`) e `src/ui/palavras.js`. Termo novo em carta precisa entrar no catálogo; o teste cobra.
+- **Histórico da luta:** `src/ui/diario.js`, botão no topo e tecla H. Uma jogada por linha, com o desenho de quem fez e de quem sofreu; parar o mouse mostra a frase. Salvo em `<luta>.historico`, fora do estado da luta. Evento novo do motor precisa de uma entrada em `FAZ`, ou aparece só com o texto dele.
+- **Conclusão:** o selo "Quitado" é o contrato com os dez serviços marcados e a palavra carimbada (`quitado.js`; K recusou o carimbo simples e o lacre de cera). As passivas são só as medalhas. K ainda não viu este selo.
+- **Baralhos:** tipo e uma frase de estratégia (`PLANO`, em `src/ui/classes.js`; textos nossos, a confirmar).
+- **Escolha de passiva:** mostra as que o jogador já tem.
+- **Fontes:** ficam as atuais (Grandstander e Atkinson), decisão de K em 29/12. Não propor Grenze Gotisch nem Bree Serif de novo.
+- **Recusado por K:** "Combina com" nas passivas e nas cartas especiais, as três linhas de perfil da classe e o gráfico de custos na caixa do baralho.
+
+## Fase 3 do PRD: idiomas (29/12)
+
+Proposta aprovada por K (`docs/fase-3-proposta.md`). Relatório: `docs/relatorio-fase-3.md`. Nenhuma regra mudou.
+
+- **Decisões de K:** nomes engraçados são adaptados em cada idioma, e não ao pé da letra; Rodolf é sério nos três; palavras desenhadas nas artes ficam em português, menos o selo "Quitado".
+- **Carta, passiva ou texto novo precisa entrar em `src/idiomas/en.js` e `es.js`.** Sem isso a montagem para. Texto de tela vai em `t('...')`.
+- **Português padronizado:** gerar (carta nova na mão), restaurar (vida), receber (bônus), voltar para a mão. Lista em `docs/fase-3-textos.md`.
+- **Escolha:** em Ajustes. A página recarrega e a luta volta do mesmo ponto.
+- **Quadro da missão:** subiu um pouco, porque o botão passava da borda em dois chefes.
+- **Falta:** revisão por quem fala inglês e espanhol, e comparar o texto de cada carta com o código dela.
+
+## Nerf dos primeiros chefes (29/12)
+
+Pedido de K, aplicado **sem medir no simulador, por escolha dele**. O Lobo Solitário está ok para ele.
+
+- **Slime:** Divisão Celular a cada 5 mortes (era 3). Gosminha custa 2, Slime Médio 3 e Slime Gordo 5 (1 a mais cada).
+- **Ratos:** Ratazana Real custa 6 e é 10/9 (era 5, 10/10). Ratazana 2/1 (era 2/2). Leitura nossa: "Razana custa 6" é a Real.
+- **Esqueletos:** Esqueleto 1/2 (era 1/3). Mexer o Esqueleto já não invocava Carregadores de Caixão: sorteia Esqueleto, Arqueiro ou Cavaleiro Ossudo, e ficou assim. Quem pode trazer os Carregadores de volta é o Reerguer.
+- **Cogumelo:** Esporo 0/4 (era 1/3).
+- **Falta:** `npm run treinar` e `npm run classificar`. As moedas pagas por esses chefes ainda seguem a dificuldade antiga.
+
+## Fase 4 do PRD: animações e desempenho (29/12)
+
+Relatório: `docs/relatorio-fase-4.md`. Nenhuma regra mudou. Falas dos chefes e sons do Caçador estão em `docs/fase-4-proposta.md`, **não aprovados**.
+
+- **Efeito para cada carta especial, a pedido de K:** 30, em `src/ui/especiais.js`. Desenhos nossos, que ele vai ajustar. Especial nova precisa de uma entrada em `EFEITOS` ou `CHEGADA`; o teste cobra. Para ver: `index.html#teste`, Testar cartas novas, ou `efeito('fenix')` no console durante a luta.
+- **Desfoque atrás das janelas, a pedido de K (29/12):** `#cartas`, `#insp` e `#troca`, em `jogo.css`. Só na qualidade Completa; nas outras fica o fundo escuro.
+- **Entrada das especiais:** `destaca`, em `main.js`, só nas cartas do jogador. Toca o som `especial` se ele existir; hoje toca o da magia da classe.
+- **Qualidade visual** (Ajustes): Completa, Reduzida e Mínima, em `ajustes.js`; classes `leve` e `minima` na raiz. Efeito novo deve respeitar `seco()` ou `qualidade()`. Contorno azul, dano e alvos aparecem sempre.
+- **Carregamento:** os efeitos sonoros ficam em `dist/efeitos.js`, carregado no primeiro toque. A tela da missão já traz a próxima luta (`adianta`).
+- **Falta:** K ver os efeitos, e testar em celular de verdade, Firefox, Safari e Linux.
+
+## Ascensão refeita (29/12)
+
+Item 3 da Fase 5, pedido e aprovado por K. Tabela em `docs/regras.md`; medição em `docs/ascensao-proposta.md`.
+
+- **Mudou:** B também paga 1 moeda a menos; A põe uma criatura do chefe em campo nas rodadas 5 e 7 (eram três Fãs no Bis); A+ vale nas rodadas 3, 5 e 8 (eram 4 e 8); S tira 3 de vida (eram 2); S+ tira uma opção das duas ofertas de passiva; SSS tira 1 carta em todas as lutas (era +10 de vida no Rodolf) e não soma com A+.
+- **Ids antigos mantidos:** `fas` é a Casa Cheia nova e `final` é o Juros sobre Juros novo, por causa das runs salvas.
+- **Medição:** lutas vencidas de 87% (F) a 65% (SSS), sem o salto que havia em SS. B e A quase não pesam (menos de 1 ponto, dentro da margem). O Caçador original é o que mais sofre no topo (48%).
+- **Falta:** `npm run treinar` e `npm run classificar`. O pagamento em moedas usa pesos nossos para as regras novas.
+
+## Ajustes pontuais (29/12)
+
+Seis etapas de `docs/ajustes-proposta.md`, aprovadas por K. **Sem medir no simulador, por ordem dele.** Testes em `tests/ajustes.test.js`.
+
+- **Ímpeto no lugar do Esquivo, em tudo:** ataca no turno em que entra e pode bater no herói com a mesa cheia. `hasKw(b, c, 'Investida')` já é verdadeiro para quem tem Ímpeto. A palavra Esquivo saiu do jogo; onde este arquivo ainda diz Esquivo, leia Ímpeto. Capanga 3/3 e Avestruz 2/2.
+- **Magias de campo juntas:** `side.fields` é uma lista (era `side.field`). Diferentes ficam juntas; igual soma turnos, ou `vezes` no Caixote. Vale para os chefes. Efeito de campo novo deve percorrer a lista, e nunca olhar só o primeiro.
+- **Veneno no chefe:** `side.poison`, 1 de dano por turno. `g.poisonAll` pega também o herói; `g.poisonRandom`, só quando não há criatura.
+- **Ver as pilhas:** clicar no baralho (na ordem de compra), no descarte ou no baralho do chefe (abre o descarte dele). Só depois da troca inicial. `verPilha`, em `main.js`.
+- **Embaralhar:** carta que embaralha algo no baralho embaralha o baralho inteiro (`intoDeck`). Regra de K.
+- **Ataque do Shinobi e do Hacker:** o corte na cintura continua durante o golpe.
+- **Cartas especiais:** o feixe de luz saiu. Em `especiais.js`, `EFEITOS` toca antes de a criatura, arma ou campo aparecer; `CHEGADA`, depois; `MOMENTOS`, durante a luta (menos de meio segundo). Especial nova precisa estar em `EFEITOS` ou `CHEGADA`. A Espada na Pedra não tem efeito, por decisão de K.
+- **Falta:** K jogar e avaliar os desenhos.
+
+## Planilha de 28/12 (29/12)
+
+As 54 mudanças de cartas pedidas por K estão no jogo: `docs/ajustes-planilha-2812.md`. **Sem medir no simulador, por ordem dele.** Os ids não mudaram, por causa das runs salvas. Onde este arquivo ainda usa um nome antigo, a tabela da planilha diz o novo.
+
+- **Baralhos:** Temporada de Caça virou **Pesk Pague** (pesca) e Rodízio Suspeito virou **Clã do Veneno** (ninjas e samurais com veneno).
+- **Desenhos:** 41, em `src/ui/art/characters/planilha.js`, todos nossos, para K avaliar. Os antigos dessas cartas saíram (estão no git). As vozes das criaturas que trocaram de tema seguem emprestadas.
+- **Código:** `g.nextCaptured` e `side.capNext` (próxima capturada mais barata ou com bônus), `side.dourada` (próxima arma que quebra vira Kunai Dourada, em `breakWeapon`), `side.magias` (magias da luta), ficha `hidra_ficha`. Arma agora também tem `onEnter`, ao ser jogada da mão.
+- **Condições:** `aoMorrer` conta os Ao morrer ativados. Uma run só chega a 3 passivas, contando a da classe, então o Plano de Carreira pede **escolher 4 passivas com o Caçador, somando as runs** (`contaPassiva`, em `ui/conquistas.js`). Escolha nossa, a confirmar.
+- **Outras escolhas nossas, a confirmar:** as Hidras 2/2 não invocam outras; "Troll" com dois L e "Mapa-Múndi" com hífen e acento.
+- **Frases ocultas (`fine`):** não mudaram, e várias ainda falam do tema antigo.
+- **Testar cartas novas (C)** agora lista também as cartas de descoberta.
+- **Falta:** K jogar e avaliar os desenhos.
+
+## Fase 6: terceiro baralho por classe (29/12)
+
+Cartas revistas por K nas planilhas. **Sem medir no simulador, por ordem dele: primeiro ele joga.** Regras e tabelas na seção 2.5 de `docs/regras.md`.
+
+- **Baralhos:** Safári sem Volta (Caçador, Rastrear), Fuga Planejada (Shinobi, Recuar) e Oficina de Garagem (Hacker, Peças). Cada um traz 10 cartas iniciais, 6 recompensas, 2 especiais e 2 passivas.
+- **Regra de K:** as cartas dos baralhos 2 e 3 saem nos pacotes depois de liberadas. O terceiro é liberado ao vencer a última rodada (`LAST_ROUND`) com a classe.
+- **Código:** cartas em `src/data/cards/terceiros.js`, desenhos em `characters/terceiros.js`, o que está liberado em `src/data/liberada.js` (`run.novas`, `run.terceiras`), quem não pode ser rastreado em `src/data/rastro.js`, `canRetreat` e `retreat` no motor, testes em `tests/terceiros.test.js`. Criatura nova de chefe que só funcione com ele precisa entrar em `rastro.js`.
+- **Ids:** `impressora3d` e `papagaio_tradutor`, porque `impressora` e `papagaio` já existiam. Id repetido apaga a carta antiga sem aviso.
+- **Testes do Caldeirão:** separados em `caldeirao1` e `caldeirao2`, para rodarem ao mesmo tempo.
+- **Leituras nossas, a confirmar:** a compra do Especialista em Cofres é automática; Curto-Circuito até 6 no total; o J.I.A.D. conta para o Robô de Corda; Rastrear não pode ser recusado e, com a mão cheia, perde a criatura; Chefe do Clã com alvos aleatórios; o Caminhão atira mesmo se morrer; a lista de quem não é rastreado; frases, traduções, desenhos, efeitos das especiais e vozes emprestadas.
+- **Falta:** as cartas novas no brief de imagens e as vozes próprias.
+
 ## Depois
+
+- **Ajustes pontuais:** feitos.
+- **PRD:** Fase 2 concluída. Fase 3 (idiomas) feita, falta K conferir. Fase 4 feita, menos falas e sons, que K deixou para depois. Da Fase 5, K pediu só a dificuldade da Ascensão, já feita.
+- **Planilha de cartas de 28/12:** feita (seção acima). Próximo na ordem de K: Fase 6 e só então o simulador.
+- **Fase 6 (terceiro baralho por classe):** **feita em 29/12, sem medir** (seção "Fase 6"). Falta K jogar e só então treinar, simular e classificar. Cada baralho é liberado ao vencer o último chefe da run com a classe (hoje, o Rodolf). Hacker revisto por K; Shinobi revisto por K na planilha; Caçador refeito com Rastrear (escolhe 1 de 3 criaturas do jogo e leva uma cópia), revisto por K na planilha. K pediu para não rodar o simulador antes de tudo pronto.
+- **Fase 7 (quarta classe):** só análise, a pedido de K (29/12), em `docs/fase-7-proposta.md`: Mestre de RPG (dados, nossa recomendação), Viajante do Tempo (cartas adiadas) e Lutador (paga com a vida). Depois K pediu uma classe de descarte: proposta D. **Aprovados: Descartar e Revirar.** Invocar do descarte e remover cartas dele ficam só no texto, sem palavra-chave. Personagem, direção de K: necromante com base em uma e-girl, sem nome de classe comum de RPG. **Nome aprovado: E-Ghoul.** Ordem de K, uma etapa por vez: baralho 1 com passiva e poder (passiva escolhida por K: na primeira vez em cada turno que você descartar uma carta, Revirar; poder com 3 descartes e recarga 5; cartas revistas por K em 29/12, com leituras nossas a confirmar; o Namorado Vampiro fica sem limite e a IA do inimigo deve focar nele, com o plano no documento), baralho 2 (Recaída, revisto por K), baralho 3 (Mapa Astral, tema de signos e tarô, proposto, falta K revisar; ele recusou o tema de quarto e rituais), recompensas de cada tipo, passivas da classe e cartas especiais. K descartou a ideia da Vó.
+- A cópia do PRD em Downloads tem uma seção a mais, "Ajustes Pontuais", ainda não feita: detalhe de maldição e equipamento do inimigo ao passar o mouse (ver o baralho e o descarte já foi feito) e não comprar no primeiro turno (muda regra).
+- Achar um lugar para o gráfico de custos do baralho, que K mandou tirar da caixa porque quebrava o texto.
 
 - Ajustar os números do Rodolf com K e dar a ele vozes e imagens próprias (falta no brief).
 - Terceiro inimigo das rodadas 8 e 9.

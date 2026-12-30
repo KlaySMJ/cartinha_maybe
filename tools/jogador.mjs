@@ -5,7 +5,7 @@
 import { readFileSync } from 'node:fs';
 import { CARDS } from '../src/data/cards/index.js';
 import { poderDe } from '../src/data/classes/index.js';
-import { act, attackTargets, canAttack, canHeroAttack, canOffer, find, getAtk, getWeaponAtk, hasKw, heroAttackTargets, openSlots, validTargets, whyNotPlay, whyNotPower } from '../src/engine/battle/index.js';
+import { act, attackTargets, canAttack, canHeroAttack, canOffer, canRetreat, find, getAtk, getWeaponAtk, hasKw, heroAttackTargets, openSlots, validTargets, whyNotPlay, whyNotPower } from '../src/engine/battle/index.js';
 import { enemyTurn, value } from '../src/engine/ai/index.js';
 import { shuffle } from '../src/engine/rng.js';
 import { chooseMission, leaveShop, quadroDe, takePack, takePassive, takeSpecial, winBattle } from '../src/engine/run/index.js';
@@ -20,16 +20,18 @@ const media = l => l.reduce((a, n) => a + n, 0) / l.length;
 
 export function acoes(b) {
   const p = b.sides.player, out = [], vistas = new Set();
-  if (b.escolha) return b.escolha.cartas.filter(c => CARDS[c.id].type === 'criatura').map(c => ({ t: 'choose', uid: c.uid })); // Entrevista em Grupo
+  if (b.escolha) return b.escolha.cartas.filter(c => CARDS[c.id].type === 'criatura').map(c => ({ t: 'choose', uid: c.uid })); // Entrevista em Grupo e Rastrear
   for (const c of p.hand) {
-    const igual = c.id + (c.cap ? '*' : '') + (c.menos || '');
+    const igual = c.id + (c.cap ? '*' : '') + (c.rast ? '~' : '') + ((c.menos || 0) + (c.menosTurno || 0) || '');
     if (vistas.has(igual) || whyNotPlay(b, 'player', c.uid)) continue;
     vistas.add(igual); // cópias iguais na mão são a mesma jogada
     const d = CARDS[c.id];
     let targets = [[]];
     for (const spec of d.target || []) targets = targets.flatMap(t => validTargets(b, 'player', spec === 'criatura' && b.sides.enemy.board.length ? 'inimiga' : spec, d).map(x => [...t, x]));
+    if (d.distintos) targets = targets.filter(l => new Set(l).size === l.length);
     if (d.type === 'criatura') targets = targets.length ? targets : [[]];
-    if (d.type === 'equipamento' && (d.atk || 0) >= 0 && d.target[0] === 'aliada') targets = targets.filter(([u]) => !find(b, u).equip);
+    if (d.type === 'equipamento' && d.target[0] === 'inimiga') targets = targets.filter(([u]) => !find(b, u).equips.some(q => q.id === c.id)); // a mesma maldição não acumula
+    if (d.target?.[0] === 'aliado') targets = targets.filter(([u]) => typeof u === 'string' || find(b, u).hp < find(b, u).maxHp); // não gasta cura em quem está inteiro
     for (const tributes of combos(p.board.map(x => x.uid), d.tribute || 0)) {
       if (d.type === 'criatura' && !openSlots(b, 'player', tributes).length) continue;
       for (const t of targets) out.push({ t: 'play', uid: c.uid, tributes, targets: t });
@@ -38,6 +40,7 @@ export function acoes(b) {
   for (const c of p.board) if (canAttack(b, c)) for (const target of attackTargets(b, c)) out.push({ t: 'attack', uid: c.uid, target });
   if (canHeroAttack(b, 'player')) for (const target of heroAttackTargets(b, 'player')) out.push({ t: 'heroAttack', target });
   for (const c of p.board) if (canOffer(b, c)) out.push({ t: 'offer', uid: c.uid });
+  for (const c of p.board) if (canRetreat(b, c)) out.push({ t: 'recuar', uid: c.uid });
   if (!whyNotPower(b)) out.push({ t: 'power' });
   return out;
 }
@@ -51,7 +54,7 @@ const efeito = (d, re) => (re.test(d.text || '') ? 1 : 0);
 export const ESTILOS = {
   equilibrado: { nome: 'Equilibrado', pesos: {} },
   agressivo: { nome: 'Agressivo', pesos: { chefe: 2, fim: 2, aberto: 1.5, vida: .5, perigo: .5, defendido: .5, meuAtk: 1.3, meuHp: .8, atkDele: .6, hpDele: .6, corpoDele: .6, mao: .7, arma: 1.3 },
-    gosto: d => (d.type === 'criatura' ? (d.atk - d.hp) * .012 : 0) + (3 - d.cost) * .01 + (d.kw || []).filter(k => ['Investida', 'Esquivo', 'Atropelar'].includes(k)).length * .02 + efeito(d, /de dano|de ataque/i) * .015 },
+    gosto: d => (d.type === 'criatura' ? (d.atk - d.hp) * .012 : 0) + (3 - d.cost) * .01 + (d.kw || []).filter(k => ['Investida', 'Ímpeto', 'Atropelar'].includes(k)).length * .02 + efeito(d, /de dano|de ataque/i) * .015 },
   paciente: { nome: 'Paciente', pesos: { chefe: .5, fim: .6, aberto: .6, vida: 1.6, perigo: 1.5, defendido: 1.4, meuAtk: .8, meuHp: 1.3, atkDele: 1.4, hpDele: 1.2, corpoDele: 1.3, mao: 1.3 },
     gosto: d => (d.type === 'criatura' ? (d.hp - d.atk) * .012 : 0) + (d.cost - 3) * .01 + efeito(d, /compre \d|recupere|cure|de vida/i) * .02 },
   iniciante: { nome: 'Iniciante', pesos: {}, erro: .15, passa: .05, sorte: true }, // vê só a jogada da vez, sem pensar na resposta do inimigo
@@ -63,24 +66,25 @@ const pesosDe = e => (e.w ??= Object.fromEntries(Object.entries(PESOS).map(([k, 
 export function nota(b) {
   if (b.winner) return b.winner === 'player' ? 1000 : -1000;
   const { player: p, enemy: e } = b.sides, w = W;
-  const mesa = (s, a, h, c0) => s.board.reduce((n, c) => { const x = getAtk(b, c); return n + x * a + c.hp * h + c0 + (value(b, c) - x - c.hp) + (hasKw(b, c, 'Esquivo') ? x * w.esquivo : 0); }, 0);
+  const mesa = (s, a, h, c0) => s.board.reduce((n, c) => { const x = getAtk(b, c); return n + x * a + c.hp * h + c0 + (value(b, c) - x - c.hp) + (hasKw(b, c, 'Ímpeto') ? x * w.esquivo : 0); }, 0);
   let n = p.hp * w.vida - Math.max(0, 10 - p.hp) * w.perigo - e.hp * w.chefe + Math.max(0, 10 - e.hp) * w.fim;
   n += mesa(p, w.meuAtk, w.meuHp, w.corpo) - mesa(e, w.atkDele, w.hpDele, w.corpoDele);
   n += Math.min(p.hand.length, 6) * w.mao - Math.min(e.hand.length, 6) * w.maoDele;
   if (p.board.length) n += w.defendido; if (!e.board.length) n += w.aberto; // mesa vazia deixa o herói exposto
   if (p.weapon) n += getWeaponAtk(b, 'player') * Math.min(3, p.weapon.dur) * w.arma;
-  n += p.smoke * w.fumaca + ((p.field ? 1 : 0) - (e.field ? 1 : 0)) * w.campo - p.fatigue * w.fadiga;
+  n += p.smoke * w.fumaca + (p.fields.length - e.fields.length) * w.campo - p.fatigue * w.fadiga;
   n += (p.shield - e.shield) * 3 * w.vida; // escudo: vale mais ou menos um golpe
   // Rodolf: enquanto ele não levanta, conta a segunda vida e a mesa que vai se perder. Sem isso, o jogador evitaria derrubá-lo.
   if (e.passives.includes('javali') && !e.once.rise) n -= 15 * w.chefe + 60;
   for (const [s, v] of [[p, -w.vida], [e, w.vida]]) for (const c of s.board) if (c.poison) n += v * Math.min(c.hp, c.poison * (c.poison + 1) / 2) * .8; // Veneno: dano que ainda vai cair
+  n += Math.min(e.hp, e.poison || 0) * w.chefe * .8 - Math.min(p.hp, p.poison || 0) * w.vida * .8; // no herói, 1 por turno
   n += p.charge * w.arma; // golpe carregado
   if (e.barrel) n -= (2 * w.chefe + 4 * w.vida) * (.5 + e.barrel / 12); // barril da Cobra: quebrar evita o bote e pode feri-la
   if (p.power) n += (p.power.progress / poderDe(b.cls, b.poder).req - p.power.cooldown * .2) * w.poder;
   return n;
 }
 
-const chave = b => { const lado = s => [s.hp, s.barrel, s.mana, s.smoke, s.discount, s.spellsPlayed, s.fatigue, s.hand.map(c => c.id + (c.cap ? '*' : '') + (c.menos || '')).sort().join(), s.board.map(c => [c.id, c.atk, c.hp, c.tempAtk, c.attacks, c.sick, c.stone, c.block, c.mute, c.poison, c.wait, c.equip?.id].join()).sort().join('|'), s.weapon && [s.weapon.id, s.weapon.atk, s.weapon.dur, s.weapon.attacks, s.weapon.garantia].join(), s.field?.id, s.power?.cooldown, s.copyNext, s.offered, s.stepped, s.noFace, JSON.stringify([s.once, s.turn, s.glare, s.stress, s.heroStone, s.shield, s.spellNull, s.nextHp, s.nextOf, s.hex, s.manaDebt, s.pawBonus, s.pawKill, s.arrows, s.agenda, s.charge, s.caught, s.fallenIds.length, s.ativou, s.turn.mortes])].join(';'); return lado(b.sides.player) + '#' + lado(b.sides.enemy) + b.winner; };
+const chave = b => { const lado = s => [s.hp, s.barrel, s.mana, s.smoke, s.discount, s.spellsPlayed, s.fatigue, s.hand.map(c => c.id + (c.cap ? '*' : '') + (c.rast ? '~' : '') + ((c.menos || 0) + (c.menosTurno || 0) || '')).sort().join(), s.board.map(c => [c.id, c.atk, c.hp, c.tempAtk, c.attacks, c.sick, c.stone, c.block, c.mute, c.poison, c.wait, c.zerado, c.equips.map(q => q.id).sort().join('+')].join()).sort().join('|'), s.weapon && [s.weapon.id, s.weapon.atk, s.weapon.dur, s.weapon.attacks, s.weapon.garantia].join(), s.poison, s.fields.map(f => f.id + f.turns + (f.vezes || '')).join(), s.power?.cooldown, s.copyNext, s.offered, s.stepped, s.noFace, JSON.stringify([s.once, s.turn, s.glare, s.stress, s.heroStone, s.shield, s.spellNull, s.nextHp, s.nextOf, s.hex, s.manaDebt, s.pawBonus, s.pawKill, s.arrows, s.agenda, s.charge, s.caught, s.pecas, s.rastreadas, s.ultimaRast, s.rastNext, s.fallenIds.length, s.ativou, s.turn.mortes])].join(';'); return lado(b.sides.player) + '#' + lado(b.sides.enemy) + b.winner; };
 
 const mesas = b => ['player', 'enemy'].map(s => b.sides[s].board.map(c => c.uid + ':' + c.id + c.hp).join()).join('/') + '~' + b.sides.player.hand.map(c => c.uid + c.id).join() + (b.escolha ? '?' + b.escolha.cartas.map(c => c.uid) : ''); // para conferir se saiu como previsto
 
