@@ -1,5 +1,5 @@
 // Serviço do Dia: uma run por dia, igual para todo mundo. A data vira a semente, que escolhe classe, cartas iniciais, poder, chefes e duas características do contrato.
-import { CLASSES } from '../../data/classes/index.js';
+import { CLASSES, PRONTAS } from '../../data/classes/index.js';
 import { CARDS } from '../../data/cards/index.js';
 import { ORDEM } from '../../data/contratos.js';
 import { pick, shuffle } from '../rng.js';
@@ -16,7 +16,7 @@ export function baralhoSorteado(seed, cls) {
   return d.sort((x, y) => CARDS[x].cost - CARDS[y].cost || (x < y ? -1 : x > y ? 1 : 0));
 }
 export function servicoDoDia(dia) {
-  const s = { rng: semente(dia) }, cls = pick(s, Object.keys(CLASSES));
+  const s = { rng: semente(dia) }, cls = pick(s, PRONTAS);
   pick(s, [0, 1]); // era o sorteio entre os dois baralhos prontos; fica para não mudar a classe e as regras dos dias
   const poder = pick(s, [null, ...Object.keys(CLASSES[cls].poderes)]), regras = shuffle(s, ORDEM).slice(0, 2);
   return { dia, seed: semente(dia + '#'), cls, baralho: 'sorteado', deck: baralhoSorteado(semente(dia + 'baralho'), cls), poder, caracteristicas: ORDEM.filter(k => regras.includes(k)) };

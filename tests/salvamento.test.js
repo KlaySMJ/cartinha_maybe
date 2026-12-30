@@ -4,7 +4,7 @@ import { enemyAction } from '../src/engine/ai/index.js';
 import { act, createBattle, mulligan, whyNotPlay } from '../src/engine/battle/index.js';
 import { attackTargets, canAttack, validTargets } from '../src/engine/battle/index.js';
 import { CARDS } from '../src/data/cards/index.js';
-import { CLASSES } from '../src/data/classes/index.js';
+import { CLASSES, PRONTAS } from '../src/data/classes/index.js';
 import { ENEMIES } from '../src/data/enemies/index.js';
 import { newRun } from '../src/engine/run/index.js';
 
@@ -25,7 +25,7 @@ function jogada(b) {
 const passo = b => { try { act(b, b.active === 'player' ? jogada(b) : enemyAction(b)); } catch { act(b, { t: 'end' }); } };
 
 test('Luta salva e retomada a cada jogada termina igual à que nunca parou, contra todos os chefes', () => {
-  for (const cls of Object.keys(CLASSES)) for (const enemyId of Object.keys(ENEMIES)) {
+  for (const cls of PRONTAS) for (const enemyId of Object.keys(ENEMIES)) {
     const run = newRun(5, cls, { novas: true }); run.round = ENEMIES[enemyId].round; run.enemies[run.round - 1] = enemyId;
     const deck = [...run.deck, ...CLASSES[cls].novo.deck, ...Object.keys(CARDS).filter(id => CARDS[id].special === cls)], op = { cls, deck, enemyId, seed: 11, novas: true };
     const a = createBattle(op); let b = createBattle(op); mulligan(a, []); mulligan(b, []);

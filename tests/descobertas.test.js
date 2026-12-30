@@ -3,7 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { CARDS } from '../src/data/cards/index.js';
 import { DESCOBERTAS } from '../src/data/cards/descobertas.js';
-import { CLASSES } from '../src/data/classes/index.js';
+import { CLASSES, PRONTAS } from '../src/data/classes/index.js';
 import * as B from '../src/engine/battle/index.js';
 import { magiasDe } from '../src/engine/battle/effects.js';
 import { newCreature } from '../src/engine/battle/state.js';
@@ -23,7 +23,7 @@ const TIPO = DESCOBERTAS.filter(id => !CARDS[id].special && CARDS[id].arch !== '
 test('31 descobertas: 7 de tipo e 2 especiais por classe, e 4 neutras, todas com condição', () => {
   assert.deepEqual([DESCOBERTAS.length, TIPO.length, DESCOBERTAS.filter(id => CARDS[id].descoberta === 'neutra' && CARDS[id].arch === 'neutra').length], [31, 21, 4]);
   for (const { cond } of DESCOBERTAS.map(id => CARDS[id])) assert.ok(['soma', 'rec'].includes(cond.de) && cond.meta > 0 && cond.chave && cond.texto);
-  for (const cls in CLASSES) {
+  for (const cls of PRONTAS) {
     const l = TIPO.filter(id => CARDS[id].descoberta === cls); assert.equal(l.length, 7); assert.equal(DESCOBERTAS.filter(id => CARDS[id].special === cls && CARDS[id].descoberta === cls).length, 2);
     assert.deepEqual([...new Set(l.map(id => CARDS[id].arch))].sort(), Object.keys(CLASSES[cls].archetypes).filter(k => k !== CLASSES[cls].terceiro.tipoNovo).sort());
     for (const id of Object.keys(CARDS).filter(k => CARDS[k].special === cls)) assert.ok(AFINIDADE[id].every(k => k in CLASSES[cls].archetypes), id);
@@ -31,7 +31,7 @@ test('31 descobertas: 7 de tipo e 2 especiais por classe, e 4 neutras, todas com
 });
 
 test('Especiais e neutras trancadas não saem; liberadas, saem na oferta, nos pacotes e na Vitrine', () => {
-  for (const cls in CLASSES) {
+  for (const cls of PRONTAS) {
     const esp = DESCOBERTAS.filter(id => CARDS[id].special === cls), neu = DESCOBERTAS.filter(id => CARDS[id].arch === 'neutra'), vi = new Set();
     for (let s = 1; s < 400; s++) {
       const presa = newRun(s, cls), solta = newRun(s, cls, { descobertas: DESCOBERTAS }); presa.moedas = solta.moedas = 9;
@@ -43,7 +43,7 @@ test('Especiais e neutras trancadas não saem; liberadas, saem na oferta, nos pa
 });
 
 test('Descoberta trancada não sai em lugar nenhum; liberada, sai nos pacotes do tipo dela, na loja e nos sorteios', () => {
-  for (const cls in CLASSES) {
+  for (const cls of PRONTAS) {
     const minhas = TIPO.filter(id => CARDS[id].descoberta === cls), vi = new Set();
     for (let s = 1; s < 400; s++) {
       const presa = newRun(s, cls, { novas: true }), solta = newRun(s, cls, { novas: true, descobertas: minhas }); presa.round = solta.round = s % 10 + 1;
@@ -58,7 +58,7 @@ test('Descoberta trancada não sai em lugar nenhum; liberada, sai nos pacotes do
 });
 
 test('Oferta de carta especial: só especiais, e pelo menos uma combina com o baralho', () => {
-  for (const cls in CLASSES) for (let s = 1; s < 150; s++) {
+  for (const cls of PRONTAS) for (let s = 1; s < 150; s++) {
     const run = newRun(s, cls, { descobertas: DESCOBERTAS }), tipo = Object.keys(CLASSES[cls].archetypes)[s % 5]; run.deck = Object.keys(CARDS).filter(id => CARDS[id].arch === tipo);
     const o = makeSpecials(run); assert.equal(new Set(o).size, 3); assert.ok(o.every(id => CARDS[id].special === cls && !run.deck.includes(id))); assert.ok(o.some(id => motivo(run, id)), `${cls} ${tipo}`);
   }

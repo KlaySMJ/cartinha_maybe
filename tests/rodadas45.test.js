@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { CARDS } from '../src/data/cards/index.js';
-import { CLASSES } from '../src/data/classes/index.js';
+import { PRONTAS } from '../src/data/classes/index.js';
 import { ENEMIES } from '../src/data/enemies/index.js';
 import { PASSIVES } from '../src/data/passives/index.js';
 import { portrait } from '../src/ui/art/index.js';
@@ -29,7 +29,7 @@ const play = (x, i = 0, o = {}) => B.playCard(x.b, 'player', x.h[i], o);
 test('loja: 3 opções sorteadas, uma vez cada, com troco sempre útil', () => {
   const vistas = new Set(), naLoja = (seed, cls, options) => { const run = newRun(seed, cls); run.round = 5; run.stage = 'loja'; run.passives = ['colete']; run.moedas = 4; run.offer = makeShop(run); if (options) { run.offer.options = options; for (const id of options) run.offer.show[id] ??= SHOP[id].sorteia?.(run); } return run; };
   for (let i = 0; i < 300; i++) {
-    const run = naLoja(i, Object.keys(CLASSES)[i % 3]), { options } = run.offer; options.forEach(id => vistas.add(id));
+    const run = naLoja(i, PRONTAS[i % 3]), { options } = run.offer; options.forEach(id => vistas.add(id));
     assert.equal(new Set(options).size, 3); assert.ok(options.some(id => SHOP[id].cost === 1));
   }
   assert.equal(vistas.size, 7);
@@ -47,14 +47,14 @@ test('loja: 3 opções sorteadas, uma vez cada, com troco sempre útil', () => {
 
 test('lojas com só o pagamento da rodada na bolsa: nada mais caro que ela', () => {
   for (const [round, moedas] of [[3, 2], [5, 3], [9, 4]]) for (let i = 0; i < 200; i++) {
-    const run = newRun(i, Object.keys(CLASSES)[i % 3]); run.round = round; run.passives = ['colete']; run.moedas = moedas; run.offer = makeShop(run); const { options, show } = run.offer;
+    const run = newRun(i, PRONTAS[i % 3]); run.round = round; run.passives = ['colete']; run.moedas = moedas; run.offer = makeShop(run); const { options, show } = run.offer;
     assert.equal(new Set(options).size, 3); assert.ok(options.every(id => SHOP[id].cost <= moedas)); assert.ok(options.some(id => SHOP[id].cost === 1));
     if (show.passiva) { assert.equal(new Set(show.passiva).size, 3); assert.equal(show.passiva.some(id => PASSIVES[id].boss), round > 3); assert.ok(!show.passiva.includes('colete')); }
   }
 });
 
 test('a run vai até a rodada 10, com Silverpawn na 5, passiva depois dele e loja na 3, na 5 e na 9', () => {
-  for (const cls of Object.keys(CLASSES)) {
+  for (const cls of PRONTAS) {
     const run = newRun(11, cls), etapas = [];
     while (run.stage !== 'vitoria') {
       etapas.push(run.stage + run.round);
@@ -76,7 +76,7 @@ test('run salva com 3 rodadas ganha os inimigos que faltam', () => {
   assert.ok(run.enemies.every((id, i) => ENEMIES[id].round === i + 1));
 });
 test('8 especiais por classe, fora dos pacotes, e toda carta e chefe tem desenho', () => {
-  for (const cls of Object.keys(CLASSES)) assert.equal(Object.values(CARDS).filter(c => c.special === cls && !c.descoberta && !c.terceiro).length, 8);
+  for (const cls of PRONTAS) assert.equal(Object.values(CARDS).filter(c => c.special === cls && !c.descoberta && !c.terceiro).length, 8);
   for (let s = 1; s < 100; s++) for (const p of makePacks(newRun(s))) assert.ok(p.cards.every(id => !CARDS[id].special));
   const d = drawn();
   for (const id of Object.keys(CARDS)) assert.ok(d.includes(id), id);

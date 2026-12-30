@@ -3,6 +3,14 @@
 // Os nomes são adaptados, e não ao pé da letra. Nada do Rodolf tem piada, em nenhum idioma.
 export const en = {
   cartas: {
+    fantasminha: ["Lil' Ghost"],
+    contatinho: ["Side Chat", "On play: discard 1 card. On discard: deal 1 damage to a random enemy."],
+    namorado_vampiro: ["Vampire Boyfriend", "Once per turn, when you discard a card, gains +1/+1."],
+    tres_manha: ["Three A.M.", "Rummage. The chosen card costs 1 less this turn."],
+    bloqueado: ["Blocked", "On playing or discarding this: deal 3 damage to a creature and draw 1 card."],
+    ex_ghost: ["Ghosting Ex", "On discard: summon a 1/1 Lil' Ghost."],
+    bff: ["BFF", "On play: discard 1 card. Draw 1 card."],
+    textao: ["Wall of Text", "Deal 3 damage to a random enemy, plus 1 for each card you discarded this battle, up to 7."],
     quebragalho: ['Stopgap', ''],
     substituto: ['Substitute', ''],
     hidra_ficha: ['Hydra', ''],
@@ -554,6 +562,7 @@ export const en = {
     parque: ['Mostly Safe Park', 'Track two creatures that cost 5 or less. The chosen ones enter play directly, without activating On play.'],
   },
   passivas: {
+    contatos_antigos: ["Old Contacts", "The first time you discard a card each turn, Rummage."],
     reposicao: ['Replacement Hire', 'The first time each turn one of your creatures dies, your next creature costs 1 less. Only applies to one creature per turn.'],
     equipe: ['Full Team', 'Start each battle with a 1/1 Substitute in play.'],
     taxa: ['Severance Fee', 'The first time each turn one of your creatures dies, deal 1 damage to the enemy hero.'],
@@ -642,6 +651,9 @@ export const en = {
   },
   // forma: como a palavra aparece nos textos, quando não é só o próprio nome
   palavras: {
+    'Descartar': { nome: 'Discard', forma: '[Dd]iscard(?:ed|ing|s)?(?! pile)', texto: 'A card from your hand goes to the discard pile because of another card. You choose which. Using a spell or losing a creature does not count.' },
+    'Revirar': { nome: 'Rummage', texto: '3 random cards from your discard pile appear. Choose one: it goes to your hand.' },
+    'Ao descartar': { nome: 'On discard', texto: 'Activates when the card is discarded from your hand by an effect.' },
     'Investida': { nome: 'Charge', texto: 'Can attack on the turn it enters.' },
     'Ímpeto': { nome: 'Momentum', texto: 'Can attack the turn it enters, and can attack the hero even with enemy creatures in play.' },
     'Atropelar': { nome: 'Trample', texto: 'When attacking a creature, the excess damage hits the enemy hero.' },
@@ -661,6 +673,24 @@ export const en = {
     'Rastrear': { nome: 'Track', forma: '[Tt]rack(?:ed)?', texto: '3 creatures from the game appear, one of them from the boss of the battle, if there is one. Choose one: a copy goes to your hand. It is a tracked creature.' },
   },
   textos: {
+    "E-Ghoul": "E-Ghoul",
+    "Fala com os mortos. Eles visualizam e não respondem.": "She texts the dead. They leave her on read.",
+    "Visualizou e Sumiu": "Left on Read",
+    "Ghosting": "Ghosting",
+    "Oi, Sumido": "Hey, Stranger",
+    "Escolha uma criatura de custo 3 ou menos no seu descarte e invoque-a.": "Choose a creature that costs 3 or less in your discard pile and summon it.",
+    "cartas descartadas": "cards discarded",
+    "Nenhuma criatura de custo 3 ou menos no seu descarte.": "No creature that costs 3 or less in your discard pile.",
+    "{0}: descartou {1}.": "{0}: discarded {1}.",
+    "descartada": "discarded",
+    "Descarte para ativar efeitos e traga as cartas de volta.": "Discard to trigger effects, then bring the cards back.",
+    "Depois, ainda falta uma escolha.": "After this, there is one more choice.",
+    "Ela custa {0} a menos neste turno.": "It costs {0} less this turn.",
+    "Depois, você compra {0} {0|carta|cartas}.": "Then you draw {0} {0|card|cards}.",
+    "Escolha uma carta da sua mão para descartar.": "Choose a card from your hand to discard.",
+    "Escolha uma carta do seu descarte. Ela vai para a sua mão.": "Choose a card from your discard pile. It goes to your hand.",
+    "Escolha quem volta do descarte. A criatura entra em campo e espera um turno para atacar.": "Choose who comes back from the discard pile. The creature enters play and waits a turn to attack.",
+    "Escolha a criatura que sofre 3 de dano.": "Choose the creature that takes 3 damage.",
     "−{0} no próximo turno": "−{0} next turn",
     "1 de dano no fim de cada turno do oponente. Ainda dura {0} {0|turno|turnos}.": "1 damage at the end of each of the opponent's turns. {0} {0|turn|turns} left.",
     "Clique para ver a ordem.": "Click to see the order.",

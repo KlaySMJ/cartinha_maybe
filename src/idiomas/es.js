@@ -3,6 +3,14 @@
 // Os nomes são adaptados, e não ao pé da letra. Nada do Rodolf tem piada, em nenhum idioma.
 export const es = {
   cartas: {
+    fantasminha: ["Fantasmita"],
+    contatinho: ["Ligue", "Al entrar: descarta 1 carta. Al descartar: inflige 1 de daño a un enemigo aleatorio."],
+    namorado_vampiro: ["Novio Vampiro", "Una vez por turno, cuando descartas una carta, recibe +1/+1."],
+    tres_manha: ["Las Tres de la Mañana", "Rebuscar. La carta elegida cuesta 1 menos este turno."],
+    bloqueado: ["Bloqueado", "Al jugarla o descartarla: inflige 3 de daño a una criatura y roba 1 carta."],
+    ex_ghost: ["Ex Fantasma", "Al descartar: invoca un Fantasmita 1/1."],
+    bff: ["BFF", "Al entrar: descarta 1 carta. Roba 1 carta."],
+    textao: ["Testamento", "Inflige 3 de daño a un enemigo aleatorio, más 1 por cada carta que descartaste en este combate, hasta 7."],
     quebragalho: ['Chapuza', ''],
     substituto: ['Suplente', ''],
     hidra_ficha: ['Hidra', ''],
@@ -554,6 +562,7 @@ export const es = {
     parque: ['Parque Casi Seguro', 'Rastrea dos criaturas de coste 5 o menos. Las elegidas entran directo en juego, sin activar Al entrar.'],
   },
   passivas: {
+    contatos_antigos: ["Contactos Antiguos", "La primera vez que descartes una carta en cada turno, Rebuscar."],
     reposicao: ['Reemplazo', 'La primera vez en cada turno que una criatura tuya muere, tu próxima criatura cuesta 1 menos. Solo vale para una criatura por turno.'],
     equipe: ['Equipo Completo', 'Empieza cada combate con un Suplente 1/1 en juego.'],
     taxa: ['Cargo por Rescisión', 'La primera vez en cada turno que una criatura tuya muere, inflige 1 de daño al héroe enemigo.'],
@@ -642,6 +651,9 @@ export const es = {
   },
   // forma: como a palavra aparece nos textos, quando não é só o próprio nome
   palavras: {
+    'Descartar': { nome: 'Descartar', forma: '[Dd]escart(?:ar|arla|as?|es|aste|adas?)', texto: 'Una carta de tu mano va al descarte por efecto de otra. Tú eliges cuál. Usar un hechizo o perder una criatura no cuenta.' },
+    'Revirar': { nome: 'Rebuscar', texto: 'Aparecen 3 cartas aleatorias de tu descarte. Elige una: va a tu mano.' },
+    'Ao descartar': { nome: 'Al descartar', texto: 'Se activa cuando la carta es descartada de tu mano por un efecto.' },
     'Investida': { nome: 'Embestida', texto: 'Puede atacar en el turno en que entra.' },
     'Ímpeto': { nome: 'Ímpetu', texto: 'Puede atacar el turno en que entra y puede atacar al héroe aunque haya criaturas enemigas en juego.' },
     'Atropelar': { nome: 'Arrollar', texto: 'Al atacar a una criatura, el daño que sobra golpea al héroe enemigo.' },
@@ -661,6 +673,24 @@ export const es = {
     'Rastrear': { nome: 'Rastrear', forma: '[Rr]astre(?:ad[ao]s?|ar?)', texto: 'Aparecen 3 criaturas del juego, una de ellas del jefe del combate, si hay. Elige una: una copia va a tu mano. Es una criatura rastreada.' },
   },
   textos: {
+    "E-Ghoul": "E-Ghoul",
+    "Fala com os mortos. Eles visualizam e não respondem.": "Les escribe a los muertos. La dejan en visto.",
+    "Visualizou e Sumiu": "Me Dejó en Visto",
+    "Ghosting": "Ghosting",
+    "Oi, Sumido": "Hola, Perdido",
+    "Escolha uma criatura de custo 3 ou menos no seu descarte e invoque-a.": "Elige una criatura de coste 3 o menos de tu descarte e invócala.",
+    "cartas descartadas": "cartas descartadas",
+    "Nenhuma criatura de custo 3 ou menos no seu descarte.": "No hay criaturas de coste 3 o menos en tu descarte.",
+    "{0}: descartou {1}.": "{0}: descartó {1}.",
+    "descartada": "descartada",
+    "Descarte para ativar efeitos e traga as cartas de volta.": "Descarta para activar efectos y trae las cartas de vuelta.",
+    "Depois, ainda falta uma escolha.": "Después queda otra elección.",
+    "Ela custa {0} a menos neste turno.": "Cuesta {0} menos este turno.",
+    "Depois, você compra {0} {0|carta|cartas}.": "Después robas {0} {0|carta|cartas}.",
+    "Escolha uma carta da sua mão para descartar.": "Elige una carta de tu mano para descartar.",
+    "Escolha uma carta do seu descarte. Ela vai para a sua mão.": "Elige una carta de tu descarte. Va a tu mano.",
+    "Escolha quem volta do descarte. A criatura entra em campo e espera um turno para atacar.": "Elige quién vuelve del descarte. La criatura entra en juego y espera un turno para atacar.",
+    "Escolha a criatura que sofre 3 de dano.": "Elige la criatura que sufre 3 de daño.",
     "−{0} no próximo turno": "−{0} el próximo turno",
     "1 de dano no fim de cada turno do oponente. Ainda dura {0} {0|turno|turnos}.": "1 de daño al final de cada turno del oponente. {0|Queda|Quedan} {0} {0|turno|turnos}.",
     "Clique para ver a ordem.": "Haz clic para ver el orden.",

@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { CARDS } from '../src/data/cards/index.js';
-import { CLASSES } from '../src/data/classes/index.js';
+import { CLASSES, PRONTAS } from '../src/data/classes/index.js';
 import { PASSIVES } from '../src/data/passives/index.js';
 import * as B from '../src/engine/battle/index.js';
 import { makePacks, makePassives } from '../src/engine/run/rewards.js';
@@ -86,7 +86,7 @@ test('Cupom e Assinatura valem uma vez; Capacete anula o primeiro dano; Kit cura
 });
 test('passivas: 7 por classe e 6 gerais, com desenho, e a oferta evita as da última run', () => {
   const quais = c => Object.keys(PASSIVES).filter(id => PASSIVES[id].cls === c && !PASSIVES[id].boss && !PASSIVES[id].terceiro); assert.equal(quais('geral').length, 6);
-  for (const cls of Object.keys(CLASSES)) {
+  for (const cls of PRONTAS) {
     assert.equal(quais(cls).length, 7); let antes = []; const vistas = new Set();
     for (let s = 1; s < 80; s++) { const run = newRun(s * 7, cls); run.evita = antes; const o = makePassives(run); assert.equal(new Set(o).size, 3); assert.ok(o.every(id => !antes.includes(id))); assert.deepEqual(o.map(id => PASSIVES[id].cls), [cls, cls, 'geral']); antes = o; o.forEach(id => vistas.add(id)); }
     assert.equal(vistas.size, 13);

@@ -23,7 +23,7 @@ function jogada(b) {
 }
 const lutas = [], textos = [];
 for (const cls of Object.keys(CLASSES)) for (const enemyId of Object.keys(ENEMIES)) {
-  const deck = [...CLASSES[cls].deck, ...CLASSES[cls].novo.deck, ...Object.keys(CARDS).filter(id => CARDS[id].special === cls)];
+  const deck = [...CLASSES[cls].deck, ...(CLASSES[cls].novo?.deck ?? []), ...Object.keys(CARDS).filter(id => CARDS[id].special === cls)];
   const b = createBattle({ cls, deck, enemyId, seed: 7, novas: true, record: true }); mulligan(b, []);
   for (let i = 0; i < 600 && !b.winner; i++) {
     try { act(b, b.active === 'player' ? jogada(b) : enemyAction(b)); } catch { act(b, { t: 'end' }); }

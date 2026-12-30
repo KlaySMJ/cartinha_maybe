@@ -19,8 +19,11 @@ export const PALAVRAS = {
   Calar: { forma: 'Calar|Cale|calada', texto: 'A criatura perde os efeitos escritos na carta até sair de campo. Ficam só o ataque e a vida.' },
   Inverter: { forma: 'Inverter|[Ii]nvert[ae]', texto: 'Troca o ataque pela vida. A vida nunca fica abaixo de 1. Bônus de equipamento e de campo ficam por cima.' },
   Maldição: { forma: 'Maldição(?=:)', texto: 'Equipamento que você prende a uma criatura inimiga. A mesma maldição não acumula: a nova toma o lugar da igual. Maldições diferentes somam.' },
+  Descartar: { forma: '[Dd]escart(?:ar?|ou|adas?|e(?= \\d))', texto: 'Uma carta da sua mão vai para o descarte por efeito de outra. Você escolhe qual. Usar uma magia ou perder uma criatura não conta.' },
+  Revirar: { texto: 'Aparecem 3 cartas sorteadas do seu descarte. Escolha uma: ela vai para a sua mão.' },
   'Ao entrar': { cond: true, texto: 'Ativa quando a criatura é jogada da mão. Não ativa se outra carta a invocar.' },
   'Ao morrer': { cond: true, texto: 'Ativa quando a criatura morre, inclusive por tributo.' },
+  'Ao descartar': { cond: true, texto: 'Ativa quando a carta é descartada da sua mão por um efeito.' },
   'Em campo': { cond: true, texto: 'Vale enquanto a criatura estiver viva na mesa.' },
 };
 const NOMES = Object.keys(PALAVRAS), LIMITE = ['(?<![\\p{L}])(?:', ')(?![\\p{L}])'];

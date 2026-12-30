@@ -49,6 +49,7 @@ export function novoDiario(salvo) {
       if (!atual || (atual.k === 'compra' && atual.l !== ev.side)) abre('compra', ev.side, 'hero:' + ev.side);
       const r = atual.r.find(x => x.q === q && x.c); if (r && dele) r.c++; else atual.r.push({ q, c: 1, n: passo });
     },
+    discard: ev => { (atual ?? abre('outro', ev.side, null)).r.push({ q: 'c:' + ev.id, x: [t('descartada')], n: passo }); },
     burn: ev => atual?.r.push({ q: ev.side === 'player' ? 'c:' + ev.id : 'mao', x: [t('mão cheia')], n: passo }),
   };
   const MUDOS = new Set(['turn', 'end', 'field', 'arrow', 'paw', 'boom', 'stress', 'copy']); // só animação, ou já dito por outro evento

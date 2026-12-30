@@ -2,8 +2,10 @@ import { t } from '../../idiomas/index.js';
 import { PASSIVES } from '../../data/passives/index.js';
 import { MAX_MANA } from '../../data/config.js';
 import { resolveDeaths } from './deaths.js';
-import { ctx, draw, dropField, sendBack, summon, tickHeroPoison, tickPoison } from './effects.js';
+import { choose } from './actions.js';
+import { ctx, draw, ESCOLHA_DE_CARTA, dropField, sendBack, summon, tickHeroPoison, tickPoison } from './effects.js';
 import { emit } from './events.js';
+import { pick } from '../rng.js';
 import { def, other } from './queries.js';
 import { improveWeapon, weaponTurnEnd, weaponTurnStart } from './weapons.js';
 
@@ -43,6 +45,7 @@ export function startTurn(b, s) {
 export function endTurn(b) {
   if (b.phase !== 'main' || b.winner) return;
   const s = b.active, side = b.sides[s];
+  while (ESCOLHA_DE_CARTA.includes(b.escolha?.tipo)) { choose(b, pick(b, b.escolha.cartas).uid); if (b.winner || b.active !== s) return; } // obrigatória: sem resposta, sai ao acaso
   if (b.escolha && !b.escolha.tipo) side.deck.push(...b.escolha.cartas); // encerrou sem escolher: só as da Entrevista são do baralho
   b.escolha = null; b.fila = [];
   for (const c of side.hand) delete c.menosTurno;

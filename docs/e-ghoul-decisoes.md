@@ -148,9 +148,14 @@ K não citou Print Vazado e Dossiê Completo, que ficaram como estavam. **Leitur
 
 **Leituras nossas, a confirmar:** a Casa Assombrada não Revira sozinha; Sumi da Sua Vida não atinge o chefe; o Cerberuszinho manteve custo, atributos e Investida; o Ex Vampiro manteve a volta. K não citou a Rainha do Drama.
 
+## Artes
+
+- **Heroína:** arte enviada por K em 30/12, já no jogo (`src/ui/arte/her_eghoul_neutro.webp`; original em `docs/redesign/arte-original/her_eghoul_neutro.png`).
+- **Os Ex, ideia de K (30/12):** cada Ex pode ser uma criatura diferente (orc, vampiro, zumbi etc.). Vale para os três baralhos e as recompensas: Ex Ghost, Ex Nerd, Ex da Academia, Ex Tóxico, Ex Insistente, Ex Músico, Ex Ciumento, Ex de Outra Cidade e Ex Vampiro. Pelo nome, o Ex Ghost já é fantasma e o Ex Vampiro já é vampiro; os outros estão em aberto.
+
 ## Falta decidir
 
 - Classe liberada desde o começo ou trancada (sugestão: vencer uma run com qualquer classe).
 - As leituras marcadas "a confirmar" neste arquivo.
 
-**Próximo passo:** montar o baralho 1 no jogo, com desenhos provisórios, a partir do `prd-fases-0-1`. Aprovado por K em 30/12.
+**Situação (30/12):** o baralho 1 está no jogo (seção 2.6 de `docs/regras.md`). Falta K jogar. No simulador, ele perde por fim de baralho contra o Slime (40% de vitórias) e o Cogumelo (3%).

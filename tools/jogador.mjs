@@ -20,7 +20,7 @@ const media = l => l.reduce((a, n) => a + n, 0) / l.length;
 
 export function acoes(b) {
   const p = b.sides.player, out = [], vistas = new Set();
-  if (b.escolha) return b.escolha.cartas.filter(c => CARDS[c.id].type === 'criatura').map(c => ({ t: 'choose', uid: c.uid })); // Entrevista em Grupo e Rastrear
+  if (b.escolha) return b.escolha.cartas.filter((c, i, l) => (['descartar', 'revirar'].includes(b.escolha.tipo) ? l.findIndex(x => x.id === c.id && x.menos === c.menos) === i : CARDS[c.id].type === 'criatura')).map(c => ({ t: 'choose', uid: c.uid })); // Entrevista em Grupo, Rastrear e as escolhas da E-Ghoul
   for (const c of p.hand) {
     const igual = c.id + (c.cap ? '*' : '') + (c.rast ? '~' : '') + ((c.menos || 0) + (c.menosTurno || 0) || '');
     if (vistas.has(igual) || whyNotPlay(b, 'player', c.uid)) continue;
@@ -84,7 +84,7 @@ export function nota(b) {
   return n;
 }
 
-const chave = b => { const lado = s => [s.hp, s.barrel, s.mana, s.smoke, s.discount, s.spellsPlayed, s.fatigue, s.hand.map(c => c.id + (c.cap ? '*' : '') + (c.rast ? '~' : '') + ((c.menos || 0) + (c.menosTurno || 0) || '')).sort().join(), s.board.map(c => [c.id, c.atk, c.hp, c.tempAtk, c.attacks, c.sick, c.stone, c.block, c.mute, c.poison, c.wait, c.zerado, c.equips.map(q => q.id).sort().join('+')].join()).sort().join('|'), s.weapon && [s.weapon.id, s.weapon.atk, s.weapon.dur, s.weapon.attacks, s.weapon.garantia].join(), s.poison, s.fields.map(f => f.id + f.turns + (f.vezes || '')).join(), s.power?.cooldown, s.copyNext, s.offered, s.stepped, s.noFace, JSON.stringify([s.once, s.turn, s.glare, s.stress, s.heroStone, s.shield, s.spellNull, s.nextHp, s.nextOf, s.hex, s.manaDebt, s.pawBonus, s.pawKill, s.arrows, s.agenda, s.charge, s.caught, s.pecas, s.rastreadas, s.ultimaRast, s.rastNext, s.fallenIds.length, s.ativou, s.turn.mortes])].join(';'); return lado(b.sides.player) + '#' + lado(b.sides.enemy) + b.winner; };
+const chave = b => { const lado = s => [s.hp, s.barrel, s.mana, s.smoke, s.discount, s.spellsPlayed, s.fatigue, s.hand.map(c => c.id + (c.cap ? '*' : '') + (c.rast ? '~' : '') + ((c.menos || 0) + (c.menosTurno || 0) || '')).sort().join(), s.board.map(c => [c.id, c.atk, c.hp, c.tempAtk, c.attacks, c.sick, c.stone, c.block, c.mute, c.poison, c.wait, c.zerado, c.equips.map(q => q.id).sort().join('+')].join()).sort().join('|'), s.weapon && [s.weapon.id, s.weapon.atk, s.weapon.dur, s.weapon.attacks, s.weapon.garantia].join(), s.poison, s.fields.map(f => f.id + f.turns + (f.vezes || '')).join(), s.power?.cooldown, s.copyNext, s.offered, s.stepped, s.noFace, JSON.stringify([s.once, s.turn, s.glare, s.stress, s.heroStone, s.shield, s.spellNull, s.nextHp, s.nextOf, s.hex, s.manaDebt, s.pawBonus, s.pawKill, s.arrows, s.agenda, s.charge, s.caught, s.pecas, s.rastreadas, s.ultimaRast, s.rastNext, s.fallenIds.length, s.ativou, s.turn.mortes, s.descartadas, s.descartadas && s.discard.map(c => c.id).sort()])].join(';'); return lado(b.sides.player) + '#' + lado(b.sides.enemy) + b.winner + (b.escolha?.tipo ?? '') + (b.fila?.length || ''); };
 
 const mesas = b => ['player', 'enemy'].map(s => b.sides[s].board.map(c => c.uid + ':' + c.id + c.hp).join()).join('/') + '~' + b.sides.player.hand.map(c => c.uid + c.id).join() + (b.escolha ? '?' + b.escolha.cartas.map(c => c.uid) : ''); // para conferir se saiu como previsto
 
@@ -117,7 +117,8 @@ function planeja(b, { feixe, finais, respostas, horizonte }) {
     }
     frente = novos.sort((x, y) => y.n - x.n).slice(0, feixe);
   }
-  const melhores = [...fins.values()].sort((x, y) => y.n - x.n).slice(0, finais);
+  const todos = [...fins.values()], prontos = todos.filter(f => !f.b.escolha); // não termina o turno com uma escolha aberta
+  const melhores = (prontos.length ? prontos : todos).sort((x, y) => y.n - x.n).slice(0, finais);
   if (melhores.length === 1) return melhores[0];
   let top = null;
   for (const f of melhores) {

@@ -6,6 +6,8 @@ export const VOZES = {
   orc: ['ogro', 1.1], ogro: ['ogro', .9], trollzinho: ['troll', 1.35], trollpai: ['troll', .9], troll_demolidor: ['troll', .75], ciclope_confuso: ['ogro', .8], minotauro: ['minotauro', 1], golemlama: ['golem', 1],
   // Gente
   cavaleiro: ['armadura', 1], escudeiro: ['armadura', 1.2], capanga: ['corrida', 1], figurante: ['aplauso', 1], substituto: ['pop_gente', 1], quebragalho: ['ferramentas', 1], aposentado: ['velho', 1], mochileira: ['mochila', 1], cauboi: ['cauboi', 1], golpista: ['moedas', 1], suporte: ['telefone', 1],
+  // E-Ghoul (emprestadas)
+  contatinho: ['pop_gente', .85], namorado_vampiro: ['vampiro', 1.1], ex_ghost: ['fantasma', .9], bff: ['pop_gente', 1.2], fantasminha: ['fantasma', 1.3],
   // Clã
   aprendiz: ['kiai', 1.1], discipulo: ['kiai_fogo', 1], cosplay: ['samurai', 1], ninja: ['ninja', 1], assassina: ['ninja', .9], ferreira: ['bigorna', 1], afiador: ['afiador', 1], clone_ficha: ['clone', 1.15], clone_malfeito: ['clone', .85],
   // Mortos-vivos

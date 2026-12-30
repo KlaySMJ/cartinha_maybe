@@ -36,7 +36,7 @@ export function mede(m, ev) {
 }
 // Quantas cartas de cada tipo há no baralho. As do segundo baralho contam no quinto tipo, que é o dele.
 export function tiposDe(deck, cls) {
-  const N = CLASSES[cls].novo, t = {};
+  const N = CLASSES[cls].novo ?? { deck: [] }, t = {};
   for (const id of deck) { const a = CARDS[id]?.arch ?? (N.deck.includes(id) ? N.arch : null); if (a && a !== 'neutra') soma1(t, a); }
   return t;
 }

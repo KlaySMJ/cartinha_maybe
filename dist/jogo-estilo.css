@@ -1153,7 +1153,7 @@ svg .f {
   gap: 22px;
 }
 .nicho {
-  width: 520px;
+  width: 432px;
   height: 640px;
   top: 128px;
   border: 8px solid var(--ink);
@@ -2315,7 +2315,7 @@ svg .f {
   transform-origin: 50% 100%;
   animation: resp 3s infinite ease-in-out;
 }
-#eu:is([data-cls=shinobi], [data-cls=hacker]) .figh > img {
+#eu:is([data-cls=shinobi], [data-cls=hacker], [data-cls=eghoul]) .figh > img {
   height: var(--h);
   bottom: calc(var(--h)*-.42);
   clip-path: inset(-30px -30px 42%);
@@ -2328,6 +2328,10 @@ svg .f {
 #eu[data-cls=hacker] .figh > img {
   --h:660px;
   translate: calc(-50% - 34px) 0;
+}
+#eu[data-cls=eghoul] .figh > img {
+  --h:650px;
+  translate: -50% 0;
 }
 #eu .pau {
   left: -6px;
@@ -3374,6 +3378,11 @@ svg .f {
   --fx:#12503f;
   --sl:#c6f27a;
 }
+.brasao.eghoul,
+[data-dono=eghoul] {
+  --fx:#ffe3ea;
+  --sl:#C2183F;
+}
 .carta[data-dono] .nome {
   right: 44px;
 }
@@ -4297,8 +4306,8 @@ svg .f {
 }
 .tresfichas {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 26px;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
   margin: 6px 0 20px;
 }
 .fc {
@@ -4357,6 +4366,10 @@ svg .f {
 }
 .fc .rosto[data-cls=hacker] img {
   left: -56px;
+}
+.fc .rosto[data-cls=eghoul] img {
+  left: -52px;
+  top: 0;
 }
 .fc .rosto::after {
   content: "";

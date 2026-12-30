@@ -150,6 +150,11 @@ Para jogar, abra `index.html`. O mapa das pastas está no `README.md`.
 - `src/idiomas/aplica.js` troca os textos dos dados quando a página abre. Por isso é o primeiro import do `main.js`, e trocar o idioma recarrega a página.
 - Mudou um texto em português? A tradução dele perde a chave. O `npm run validar` avisa e a montagem para.
 
+### Escolhas do jogador no meio de um efeito
+
+- `pede` (`effects.js`) põe a escolha na fila, e `choose` (`actions.js`) a resolve. O código depois de `g.discard()` ou `g.rummage()` roda antes da escolha: o que precisa vir depois vai como opção (`compra`).
+- O simulador escolhe por `acoes`, em `tools/jogador.mjs`. O inimigo resolve tudo ao acaso.
+
 ## Outros documentos
 
 - `docs/regras.md`: regras completas, classes, cartas e inimigos.

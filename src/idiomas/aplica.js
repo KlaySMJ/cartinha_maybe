@@ -16,7 +16,7 @@ export function textosDosDados(f) {
   const poder = p => { c(p, 'name', 'text', 'reqText'); c(p.cond, 'texto'); };
   todos(TYPE_NAMES); todos(TITULOS); todos(CATEGORIAS); todos(TIPOS);
   for (const d of Object.values(CARDS)) { c(d.offer, 'text'); c(d.cond, 'texto'); }
-  for (const C of Object.values(CLASSES)) { c(C, 'name', 'pitch', 'deckName'); c(C.novo, 'name', 'pitch'); c(C.terceiro, 'name', 'pitch'); todos(C.archetypes); poder(C.power); Object.values(C.poderes).forEach(poder); }
+  for (const C of Object.values(CLASSES)) { c(C, 'name', 'pitch', 'deckName'); if (C.novo) c(C.novo, 'name', 'pitch'); if (C.terceiro) c(C.terceiro, 'name', 'pitch'); todos(C.archetypes); poder(C.power); Object.values(C.poderes).forEach(poder); }
   for (const E of Object.values(ENEMIES)) c(E, 'name', 'mission');
   for (const P of Object.values(PASSIVES)) if (P.crown) todos(P.crown);
   for (const q of Object.values(CONQUISTAS)) { c(q, 'texto'); if (!q.grupo) c(q, 'nome', 'req'); if (q.premio) c(q.premio, 'nome'); }

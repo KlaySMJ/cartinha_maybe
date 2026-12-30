@@ -3,6 +3,7 @@ import { t } from '../../idiomas/index.js';
 import { nomePalavra } from '../../data/keywords.js';
 import { CARDS } from '../../data/cards/index.js';
 import { CLASSES, poderDe } from '../../data/classes/index.js';
+import { voltavel } from '../../data/classes/eghoul.js';
 import { PASSIVES } from '../../data/passives/index.js';
 import { ENEMIES } from '../../data/enemies/index.js';
 import { ARMA_DEMAIS, FORA_DO_RASTRO } from '../../data/rastro.js';
@@ -372,7 +373,7 @@ export const CRIATURAS = Object.keys(CARDS).filter(id => CARDS[id].type === 'cri
 // Magias comuns de uma classe, sem as especiais. As dos baralhos novos dependem do desbloqueio (b.novas).
 // Fora do Shinobi, ficam de fora as que não fazem nada sem uma arma, sem Veneno ou sem captura.
 // Trancada: carta do segundo ou do terceiro baralho, ou do tipo de um deles, antes do desbloqueio, e Descoberta que o jogador ainda não liberou.
-const trancada = (b, cls, d, id) => (d.descoberta && !b.descobertas?.includes(id)) || !liberada(b, d) || (!b.novas && d.arch === CLASSES[cls].novo.arch);
+const trancada = (b, cls, d, id) => (d.descoberta && !b.descobertas?.includes(id)) || !liberada(b, d) || (!b.novas && !!d.arch && d.arch === CLASSES[cls].novo?.arch);
 const SO_NA_CLASSE = { shinobi: ['grito', 'tutorial', 'fita', 'garantia', 'tres_episodios', 'intoxicacao', 'ultimo_capitulo'], cacador: ['toto', 'ja_vi', 'lanche_trilha'] };
 // ---------- Rastrear ----------
 // Criaturas do jogo inteiro que podem aparecer. Fora: as de FORA_DO_RASTRO, as que ainda não foram descobertas e, para quem não tem como ter arma, as que só servem com uma.
@@ -390,8 +391,61 @@ function rastrear(b, s, op) {
   b.fila.push({ tipo: 'rastrear', para, menos, cartas: ids.map(id => ({ uid: b.nextUid++, id })) });
   if (!b.escolha) proximaEscolha(b);
 }
+// ---------- Descartar e Revirar ----------
+// Só conta como descartar quando um efeito tira a carta da mão: magia usada, morte, troca inicial e mão cheia não contam.
+// Ordem: o Ao descartar da carta, as criaturas que reagem e, por último, as passivas.
+export function discard(b, s, uid) {
+  const side = b.sides[s], i = side.hand.findIndex(c => c.uid === uid); if (i < 0) return;
+  const [card] = side.hand.splice(i, 1), d = def(card);
+  delete card.menosTurno; side.discard.push(card); side.descartadas++;
+  countForPower(b, s, 'descarte');
+  emit(b, 'discard', { side: s, uid, id: card.id }, t('{0}: descartou {1}.', side.name, d.name));
+  d.onDiscard?.(ctx(b, s, { spell: d.type === 'magia', card: uid })); resolveDeaths(b);
+  for (const c of [...side.board]) if (!b.winner && c.hp > 0 && side.board.includes(c)) def(c).onMyDiscard?.(ctx(b, s, { self: c.uid }), card);
+  resolveDeaths(b);
+  if (!b.winner) for (const id of side.passives) PASSIVES[id].onDiscard?.(ctx(b, s), card);
+}
+// Pedido de escolha do jogador. O inimigo resolve na hora, ao acaso; no alvo, prefere quem morre com o dano.
+//   descartar: uma carta da mão; depois, compra N. revirar: 3 cartas do descarte, menos a de uid "fora". invocar: criatura do descarte. alvo: criatura inimiga que leva 3 de dano; depois, compra 1.
+// As opções só são montadas quando a vez da escolha chega, porque a anterior pode mudar a mão e o descarte.
+function pede(b, s, e) {
+  if (b.winner) return;
+  if (s === 'player') { b.fila.push(e); proximaEscolha(b); return; }
+  const l = opcoes(b, s, e); if (!l.length) return semOpcao(b, s, e);
+  const c = e.tipo === 'alvo' ? find(b, (l.find(x => find(b, x.uid).hp <= 3) ?? pick(b, l)).uid) : pick(b, l);
+  escolhido(b, s, e, c.uid);
+}
+const REVIRA = 3;
+function opcoes(b, s, e) {
+  const side = b.sides[s];
+  if (e.tipo === 'descartar') return side.hand;
+  if (e.tipo === 'revirar') return side.hand.length >= HAND_LIMIT ? [] : shuffle(b, side.discard.filter(c => c.uid !== e.fora)).slice(0, REVIRA);
+  if (e.tipo === 'invocar') return openSlots(b, s).length ? side.discard.filter(voltavel) : [];
+  return b.sides[other(s)].board.filter(c => c.hp > 0).map(c => ({ uid: c.uid, id: c.id }));
+}
+// Sem nada para escolher, o resto do efeito ainda acontece.
+function semOpcao(b, s, e) { if (e.compra) draw(b, s, e.compra); }
+// Aplica a escolha. Também é chamado por choose, em actions.js.
+export function escolhido(b, s, e, uid) {
+  const side = b.sides[s], tira = () => side.discard.splice(side.discard.findIndex(c => c.uid === uid), 1)[0];
+  if (e.tipo === 'descartar') discard(b, s, uid);
+  else if (e.tipo === 'alvo') ctx(b, s, { spell: true }).damage(uid, 3);
+  else if (e.tipo === 'invocar') { const card = tira(); summon(b, s, card.id, { card }); }
+  else {
+    const card = tira(); if (e.menos) card.menosTurno = (card.menosTurno || 0) + e.menos;
+    side.hand.push(card); emit(b, 'draw', { side: s, uid, de: 'descarte' }, t('{0} voltou para a mão.', def(card).name));
+  }
+  resolveDeaths(b);
+  if (e.compra && !b.winner) draw(b, s, e.compra);
+}
+export const ESCOLHA_DE_CARTA = ['descartar', 'revirar', 'invocar', 'alvo'];
 // Uma escolha por vez: a próxima da fila espera a atual.
-export function proximaEscolha(b) { if (!b.escolha && b.fila?.length && !b.winner) b.escolha = b.fila.shift(); }
+export function proximaEscolha(b) {
+  while (!b.escolha && b.fila?.length && !b.winner) {
+    const e = b.fila.shift(); if (!ESCOLHA_DE_CARTA.includes(e.tipo)) { b.escolha = e; return; }
+    const l = opcoes(b, 'player', e); if (l.length) b.escolha = { ...e, cartas: l.map(c => ({ ...c })) }; else semOpcao(b, 'player', e);
+  }
+}
 export const magiasDe = (b, cls) => { const { deck, archetypes } = CLASSES[cls]; return Object.keys(CARDS).filter(id => { const d = CARDS[id]; return d.type === 'magia' && (deck.includes(id) || archetypes[d.arch] || d.inicial === cls) && !trancada(b, cls, d, id) && !(b.cls !== cls && SO_NA_CLASSE[cls]?.includes(id)); }); };
 const criaturasDe = (b, cls) => { const { deck, archetypes } = CLASSES[cls]; return Object.keys(CARDS).filter(id => { const d = CARDS[id]; return d.type === 'criatura' && !d.token && !d.tribute && (deck.includes(id) || archetypes[d.arch] || d.inicial === cls) && !trancada(b, cls, d, id); }); };
 // Põe na mão uma carta criada por efeito. Ela só existe nesta luta.
@@ -613,6 +667,12 @@ export function ctx(b, s, extra = {}) {
       returned(b, s);
       return true;
     },
+    // Descartar 1 carta; compra: cartas compradas depois, mesmo sem ter o que descartar
+    discard: ({ compra = 0 } = {}) => pede(b, s, { tipo: 'descartar', compra }),
+    // Revirar. menos: desconto da escolhida, só neste turno. fora: carta que não aparece. Devolve false se não há o que revirar.
+    rummage: ({ menos = 0, fora = null } = {}) => { const e = { tipo: 'revirar', menos, fora }, tem = b.sides[s].discard.some(c => c.uid !== fora); if (tem) pede(b, s, e); return tem; },
+    callBack: () => pede(b, s, { tipo: 'invocar' }),
+    pickFoe: () => pede(b, s, { tipo: 'alvo', compra: 1 }),
     // o mesmo, mas só no fim do turno em que ela morreu
     recallLater: () => { b.sides[s].returning.push(g.self); },
     heal: (n, t) => (typeof t === 'number' ? healCreature(b, t, n) : heal(b, s, n)), draw: n => draw(b, s, n, extra.campo ?? extra.self ?? null), summon: id => summon(b, s, id, { near: extra.near }),

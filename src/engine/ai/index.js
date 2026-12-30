@@ -3,7 +3,8 @@ import { act, attackTargets, canAttack, canHeroAttack, combatDamage, def, find, 
 import { PASSIVES } from '../../data/passives/index.js';
 import { SLOTS } from '../../data/config.js';
 
-export const value = (b, c) => getAtk(b, c) + c.hp + (def(c).kw?.length || 0) + (def(c).onDeath ? 1 : 0) + (c.block ? 2 : 0);
+// ameaca: criatura que cresce a cada turno se ficar viva (Namorado Vampiro). Calada, ela perde a marca.
+export const value = (b, c) => getAtk(b, c) + c.hp + (def(c).kw?.length || 0) + (def(c).onDeath ? 1 : 0) + (c.block ? 2 : 0) + (def(c).ameaca || 0);
 const keep = (b, c) => (c.home ? 0 : value(b, c)); // criatura do outro lado: pode ser gasta à vontade
 const cardValue = d => d.atk + d.hp + (d.kw?.length || 0);
 
@@ -25,7 +26,7 @@ function bestAttack(b, s) {
       if (resort) score = kills ? 10 + value(b, t) : 2;
       else if (kills && !dies) score = 10 + value(b, t);
       else if (kills) score = value(b, t) - keep(b, c) + 3;
-      else if (!dies) score = 1;
+      else if (!dies) score = 1 + (def(t).ameaca ? .5 : 0); // entre golpes que não matam, primeiro em quem cresce
       else if (c.home) score = 1;
       else score = together && value(b, t) > value(b, c) ? 2 : -1;
       if (hasKw(b, c, 'Atropelar')) score += Math.max(0, a - t.hp);
@@ -114,6 +115,8 @@ const USOS = {
   saida_emergencia: x => (x.compra ? x.um(x.ferida(3) ?? x.side.board.find(c => !c.home && def(c).onEnter && !def(c).tribute)?.uid) : null), golpe_costas: x => x.um(x.mata(3)), lista_suspeitos: x => (x.compra ? [x.mata(x.side.hand.length) ?? x.hero] : null), crime_perfeito: x => x.se(x.side.board.length + x.side.hand.length <= 7 && x.side.board.some(c => !c.home && def(c).onEnter && c.attacks < 1)),
   binoculo: x => x.se(x.side.hand.length <= 5), dardo_tranquilizante: x => x.um(x.mata(3)), zoologico: x => x.se(x.side.hand.length <= 4), parque: x => x.se(x.side.board.length <= 1), ja_vi: x => x.se(x.side.board.length <= 2), lanche_trilha: x => x.se(x.compra),
   impressora3d: x => x.se(x.falta('impressora3d')), porta_fundos: x => x.se(x.falta('porta_fundos')), safari_ferias: x => x.se(x.falta('safari_ferias')),
+  // E-Ghoul
+  tres_manha: x => x.se(x.side.discard.length > 0 && x.side.hand.length <= 5), bloqueado: x => (x.compra ? x.um(x.mata(3) ?? x.foes[0]?.uid) : null), textao: x => x.se(true),
   // Descobertas
   churrasco: x => x.se(x.side.board.length >= 2), formatar: x => x.se(x.foes.filter(c => !c.mute && (def(c).text || def(c).kw?.length)).length >= 2 || x.mata(1) !== undefined), mapa: x => x.se(x.compra),
   caminhao_zoo: x => x.se(x.falta('caminhao_zoo')), nuvem_particular: x => x.se(x.falta('nuvem_particular')), plano_carreira: x => x.um(x.pronto ?? x.side.board[0]?.uid), ultimo_capitulo: x => x.se(true), encaminhado: x => x.se(true), relatorio_erros: x => x.se(true),

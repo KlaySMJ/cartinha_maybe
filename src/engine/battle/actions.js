@@ -3,7 +3,7 @@ import { t } from '../../idiomas/index.js';
 import { poderDe } from '../../data/classes/index.js';
 import { PASSIVES } from '../../data/passives/index.js';
 import { resolveDeaths } from './deaths.js';
-import { ativa, attach, autoSlot, bounce, countForPower, ctx, damageHero, enter, foeAttacked, guard, heroHit, joined, proximaEscolha, putField, revenge, soak, summon, trap } from './effects.js';
+import { ativa, attach, autoSlot, bounce, countForPower, ctx, damageHero, enter, ESCOLHA_DE_CARTA, escolhido, foeAttacked, guard, heroHit, joined, proximaEscolha, putField, revenge, soak, summon, trap } from './effects.js';
 import { emit } from './events.js';
 import { attackTargets, canAttack, cardLimit, combatDamage, couponFor, def, find, getAtk, getCost, hasKw, isToken, openSlots, other, trackCoupon, validTargets, whyNotPlay, whyNotPower } from './queries.js';
 import { HAND_LIMIT } from '../../data/config.js';
@@ -110,11 +110,12 @@ function afterCard(b, s) {
   if (b.cut) return cutTurn(b);
   if (b.winner || !limite || n < limite || b.active !== s) return;
   emit(b, 'skip', {}, t('{0} pulou o resto do turno.', foe.name));
+  if (b.escolha) { b.cut = true; return; } // a escolha aberta termina antes
   endTurn(b);
 }
 
 // O Rodolf levantou como javali no meio da jogada: o turno do jogador acaba quando ela termina.
-export function cutTurn(b) { if (b.cut && !b.winner && b.active === 'player') endTurn(b); }
+export function cutTurn(b) { if (b.cut && !b.escolha && !b.winner && b.active === 'player') endTurn(b); }
 
 // Avisa quem reage a magias. A própria magia recém-jogada não reage a si mesma.
 function afterSpell(b, s, uid, spell) {
@@ -201,11 +202,16 @@ export function retreat(b, uid) {
 }
 
 // Entrevista em Grupo: leva uma das criaturas vistas (uid) ou nenhuma (null). O resto vai para o fundo do baralho.
-// Rastrear: a escolha é obrigatória, e as outras somem.
+// Rastrear: a escolha é obrigatória, e as outras somem. Descartar, Revirar, alvo e poder da E-Ghoul: também obrigatória (escolhido, em effects.js).
 export function choose(b, uid = null) {
   const e = b.escolha, s = b.active, side = b.sides[s];
   if (!e) throw new Error(t('Não há nada para escolher.'));
   const card = uid === null ? null : e.cartas.find(c => c.uid === uid);
+  if (ESCOLHA_DE_CARTA.includes(e.tipo)) {
+    if (!card) throw new Error(t('Escolha inválida.'));
+    escolhido(b, 'player', e, uid); b.escolha = null; proximaEscolha(b); // só abre a próxima quando esta terminou, com a compra
+    return cutTurn(b);
+  }
   if ((uid !== null || e.tipo === 'rastrear') && (!card || def(card).type !== 'criatura')) throw new Error(t('Escolha uma criatura.'));
   b.escolha = null;
   if (e.tipo === 'rastrear') {
@@ -217,7 +223,7 @@ export function choose(b, uid = null) {
   }
   side.deck.push(...e.cartas.filter(c => c !== card));
   if (card) { side.hand.push(card); emit(b, 'draw', { side: b.active, uid: card.uid, de: 'escolha' }, t('{0} foi contratado.', def(card).name)); }
-  proximaEscolha(b);
+  proximaEscolha(b); cutTurn(b);
 }
 
 // Executa uma ação descrita como dados (usado pelo inimigo, pelo simulador e pelos testes).

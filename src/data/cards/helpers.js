@@ -35,6 +35,8 @@
 //   onReturn(g) (criatura ou arma): uma criatura do mesmo lado voltou para a mão · onAllyIn(g, c) também em arma, só no turno do dono
 //   onTracked(g, c): você jogou uma criatura rastreada · firstCreature (campo): desconto na primeira criatura do turno
 //   needsTracked: só depois de jogar uma rastreada · needsAlly: criaturas suas necessárias · distintos: os alvos não podem se repetir
+//   onDiscard(g): esta carta foi descartada da mão por um efeito · onMyDiscard(g, carta) (criatura): você descartou uma carta por efeito
+//   ameaca: quanto o inimigo soma ao valor da criatura ao escolher um alvo
 //   Inverter (g.invert) e calar (g.mute) estão em effects.js; uma criatura calada usa a ficha vazia de queries.js
 export const criatura = (name, icon, cost, atk, hp, extra = {}) => ({ type: 'criatura', name, icon, cost, atk, hp, kw: [], text: '', ...extra });
 export const magia = (name, icon, cost, text, extra = {}) => ({ type: 'magia', name, icon, cost, text, ...extra });

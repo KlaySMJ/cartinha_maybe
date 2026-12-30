@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { CARDS } from '../src/data/cards/index.js';
-import { CLASSES, poderDe } from '../src/data/classes/index.js';
+import { CLASSES, PRONTAS, poderDe } from '../src/data/classes/index.js';
 import { CARACTERISTICAS, caracteristicasDe, chance, CLASSES_CONTRATO, NIVEL_MAX, nota, ORDEM, PAGA } from '../src/data/contratos.js';
 import { DEBUG, SHOP_COINS } from '../src/data/config.js';
 import { ENEMIES } from '../src/data/enemies/index.js';
@@ -91,7 +91,7 @@ test('Características: cada uma muda o que diz', () => {
 
 test('Freela: só do pagamento da rodada 6 em diante, um pacote, de outra classe e sem nada que dependa de arma', () => {
   let com = 0;
-  for (const cls in CLASSES) {
+  for (const cls of PRONTAS) {
     for (const f of freelas(newRun(1, cls))) { assert.notEqual(f.cls, cls); assert.notEqual(f.arch, CLASSES[f.cls].novo.arch); for (const id of f.pool) assert.ok(CARDS[id].type !== 'arma' && !/arma|arremesso/i.test(CARDS[id].text || ''), id); }
     for (let s = 1; s < 120; s++) { const run = newRun(s, cls); run.round = 5; assert.ok(makePacks(run).every(p => !p.freela)); run.round = 6; const l = makePacks(run).filter(p => p.freela); assert.ok(l.length <= 1); com += l.length; for (const p of l) assert.ok(p.arch in CLASSES[p.freela].archetypes && p.cards.length === 3); }
   }
@@ -99,7 +99,7 @@ test('Freela: só do pagamento da rodada 6 em diante, um pacote, de outra classe
 });
 
 test('Poderes alternativos: três por classe, com condição, e cada um faz o que diz', () => {
-  for (const cls in CLASSES) { assert.equal(Object.keys(CLASSES[cls].poderes).length, 2); for (const p of Object.values(CLASSES[cls].poderes)) assert.ok(p.cond.meta > 0 && p.cond.texto && p.name && p.text && p.req && p.cooldown); assert.equal(poderDe(cls, null), CLASSES[cls].power); }
+  for (const cls of PRONTAS) { assert.equal(Object.keys(CLASSES[cls].poderes).length, 2); for (const p of Object.values(CLASSES[cls].poderes)) assert.ok(p.cond.meta > 0 && p.cond.texto && p.name && p.text && p.req && p.cooldown); assert.equal(poderDe(cls, null), CLASSES[cls].power); }
   const pronto = (cls, poder, o = {}) => { const x = luta({ cls, op: { poder }, ...o }); x.p.power.progress = 9; return x; };
   let x = pronto('cacador', 'entrevista'); x.p.deck = ['rescisao', 'orc', 'cavaleiro', 'capanga'].map(id => ({ uid: x.b.nextUid++, id })); B.usePower(x.b);
   assert.deepEqual(x.b.escolha.cartas.map(c => c.id), ['rescisao', 'orc', 'cavaleiro']); assert.match(B.whyNotPower(x.b), /Escolha/); assert.throws(() => B.choose(x.b, x.b.escolha.cartas[0].uid), /criatura/);

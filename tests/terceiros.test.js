@@ -3,7 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { CARDS } from '../src/data/cards/index.js';
 import { terceiros } from '../src/data/cards/terceiros.js';
-import { CLASSES } from '../src/data/classes/index.js';
+import { CLASSES, PRONTAS } from '../src/data/classes/index.js';
 import { ENEMIES } from '../src/data/enemies/index.js';
 import { PASSIVES } from '../src/data/passives/index.js';
 import { ARMA_DEMAIS, FORA_DO_RASTRO } from '../src/data/rastro.js';
@@ -31,7 +31,7 @@ function setup(cls, { hand = [], mine = [], foes = [], passives = [], weapon, en
 const conta = (l, id) => l.filter(x => x === id).length;
 
 test('terceiro baralho: 10 cartas só dele, 6 recompensas, 2 especiais e 2 passivas por classe, com desenho, voz e efeito', () => {
-  for (const [cls, C] of Object.entries(CLASSES)) {
+  for (const [cls, C] of PRONTAS.map(k => [k, CLASSES[k]])) {
     const T = C.terceiro, l = Object.entries(terceiros); assert.equal(T.deck.length, 10); assert.ok(T.deck.every(id => CARDS[id].inicial === cls && CARDS[id].terceiro && CARDS[id].arch === T.arch && !C.deck.includes(id) && !C.novo.deck.includes(id)));
     assert.equal(l.filter(([, c]) => c.arch === T.arch && !c.inicial).length, 6); assert.equal(l.filter(([, c]) => c.special === cls).length, 2);
     assert.equal(Object.values(PASSIVES).filter(p => p.cls === cls && p.terceiro).length, 2); assert.equal(T.tipoNovo in C.archetypes || T.tipoNovo === null, true);
@@ -42,7 +42,7 @@ test('terceiro baralho: 10 cartas só dele, 6 recompensas, 2 especiais e 2 passi
 });
 
 test('trancado: nada do terceiro baralho sai em pacote, loja, especiais, passivas ou sorteio; liberado, sai tudo', () => {
-  for (const [cls, C] of Object.entries(CLASSES)) {
+  for (const [cls, C] of PRONTAS.map(k => [k, CLASSES[k]])) {
     const cartas = new Set(), esp = new Set(), pas = new Set();
     for (let s = 1; s < 500; s++) {
       const presa = newRun(s, cls, { novas: true }), solta = newRun(s, cls, { novas: true, terceiras: true });
@@ -150,7 +150,7 @@ test('encerrar o turno com rastreio pendente não trava, e a luta salva no meio 
 });
 
 test('lutas inteiras sorteadas com os três baralhos, sem erro e com a luta sempre salvável', () => {
-  for (const cls in CLASSES) for (let seed = 1; seed < 13; seed++) {
+  for (const cls of PRONTAS) for (let seed = 1; seed < 13; seed++) {
     const extra = Object.keys(terceiros).filter(id => !terceiros[id].token && (terceiros[id].special === cls || (terceiros[id].arch === CLASSES[cls].terceiro.arch && !terceiros[id].inicial)));
     const b = B.createBattle({ cls, deck: [...CLASSES[cls].terceiro.deck, ...extra], enemyId: Object.keys(ENEMIES)[seed * 2 % Object.keys(ENEMIES).length], passives: Object.keys(PASSIVES).filter(id => PASSIVES[id].cls === cls && PASSIVES[id].terceiro), seed, novas: true, terceiras: true }); B.mulligan(b, []);
     let r = seed; const sorte = n => (r = r * 48271 % 2147483647) % n;

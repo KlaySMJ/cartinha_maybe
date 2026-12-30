@@ -558,6 +558,33 @@ Monte seus robôs peça por peça.
 
 **Passivas:** Peça Sobrando: Comece cada luta com uma Peça na mão. Garantia de Fábrica: A cada 3 magias que você joga na luta, gere uma Peça na sua mão.
 
+## 2.6 E-Ghoul (em montagem)
+
+Quarta classe. Por enquanto só existe o baralho 1; os outros dois, as recompensas, as passivas da classe e as cartas especiais estão em `docs/e-ghoul-decisoes.md`.
+
+- **Descartar:** uma carta da sua mão vai para o descarte por efeito de outra, e você escolhe qual. Magia usada, criatura morta, troca inicial e mão cheia não contam.
+- **Revirar:** aparecem 3 cartas sorteadas do seu descarte, e uma vai para a sua mão. Com a mão cheia ou o descarte vazio, nada acontece.
+- **Ordem:** o Ao descartar da carta, depois as criaturas que reagem e, por último, a passiva.
+- As escolhas são obrigatórias. Se o turno acabar com uma aberta, ela sai ao acaso.
+- **Passiva, Contatos Antigos:** na primeira vez em cada turno que você descartar uma carta, Revirar. A carta recém-descartada não aparece.
+- **Poder, Oi, Sumido:** escolha uma criatura de custo 3 ou menos no seu descarte e invoque-a. Requisito: descartar 3 cartas. Recarga: 5. Ela não ativa Ao entrar e espera um turno. Criatura com Tributo não aparece.
+
+### Visualizou e Sumiu (Ghosting)
+
+| Qtd. | Carta | Tipo | Custo | Texto |
+|---|---|---|---|---|
+| 2 | Contatinho | Criatura | 1 | 2/2. Ao entrar: descarte 1 carta. Ao descartar: cause 1 de dano a um inimigo aleatório. |
+| 1 | Namorado Vampiro | Criatura | 1 | 1/2. Uma vez por turno, quando você descarta uma carta, recebe +1/+1. |
+| 1 | Três da Manhã | Magia | 1 | Revirar. A carta escolhida custa 1 a menos neste turno. |
+| 2 | Bloqueado | Magia | 2 | Ao jogar ou descartar: cause 3 de dano a uma criatura e compre 1 carta. |
+| 2 | Ex Ghost | Criatura | 2 | 2/3. Ao descartar: invoque um Fantasminha 1/1. |
+| 1 | BFF | Criatura | 3 | 3/3. Ao entrar: descarte 1 carta. Compre 1 carta. |
+| 1 | Textão | Magia | 3 | Cause 3 de dano a um inimigo aleatório, mais 1 para cada carta que você descartou nesta luta, até 7. |
+
+O Namorado Vampiro não pode ser rastreado, e o inimigo o trata como alvo preferido: remoção e ataques vão nele primeiro, mas o golpe que derrota o herói vem antes.
+
+**Provisório, até o resto da classe existir:** ela está liberada para todos; os 3 pacotes são de Ghosting; as passivas oferecidas são só as gerais; não há etapa de carta especial; ela fica fora do Serviço do Dia e das conquistas que pedem todas as classes.
+
 # 3. Inimigos das rodadas 1 a 7
 
 Todos são sugestões. **[S39]** Cada um ensina uma parte do jogo.

@@ -85,7 +85,8 @@ function afterPack(run) {
   if (PASSIVE_ROUNDS.includes(run.round) || !run.passives.length) { run.stage = 'passiva'; run.offer = ofertaPassiva(run); } else afterPassive(run);
 }
 function afterPassive(run) {
-  if (SPECIAL_ROUNDS.includes(run.round)) { run.stage = 'especial'; run.offer = makeSpecials(run); } else afterSpecial(run);
+  const o = SPECIAL_ROUNDS.includes(run.round) ? makeSpecials(run) : []; // classe sem cartas especiais pula a etapa
+  if (o.length) { run.stage = 'especial'; run.offer = o; } else afterSpecial(run);
 }
 function afterSpecial(run) {
   if (SHOP_COINS[run.round]) { run.moedas += SHOP_COINS[run.round] - (run.caracteristicas?.includes('loja') ? 1 : 0); /* Estoque Baixo */ run.stage = 'loja'; run.offer = makeShop(run); } else nextRound(run);

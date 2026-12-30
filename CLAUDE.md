@@ -2,7 +2,7 @@
 
 @AGENTS.md
 
-Siga as instruções de `AGENTS.md` antes de qualquer tarefa. Este arquivo guarda o estado do projeto. Atualizado em 29/12/2026.
+Siga as instruções de `AGENTS.md` antes de qualquer tarefa. Este arquivo guarda o estado do projeto. Atualizado em 30/12/2026.
 
 ## O projeto
 
@@ -407,6 +407,17 @@ Cartas revistas por K nas planilhas. **Sem medir no simulador, por ordem dele: p
 - **Testes do Caldeirão:** separados em `caldeirao1` e `caldeirao2`, para rodarem ao mesmo tempo.
 - **Leituras nossas, a confirmar:** a compra do Especialista em Cofres é automática; Curto-Circuito até 6 no total; o J.I.A.D. conta para o Robô de Corda; Rastrear não pode ser recusado e, com a mão cheia, perde a criatura; Chefe do Clã com alvos aleatórios; o Caminhão atira mesmo se morrer; a lista de quem não é rastreado; frases, traduções, desenhos, efeitos das especiais e vozes emprestadas.
 - **Falta:** as cartas novas no brief de imagens e as vozes próprias.
+
+## E-Ghoul no jogo: baralho 1 (30/12)
+
+Quarta classe, aprovada por K para montar uma parte por vez. Pronto: baralho Visualizou e Sumiu, passiva, poder, Descartar, Ao descartar e Revirar. Regras na seção 2.6 de `docs/regras.md`; o resto da classe, em `docs/e-ghoul-decisoes.md`.
+
+- **Arte da heroína:** de K. As 8 cartas têm desenhos provisórios nossos (`characters/eghoul.js`) e vozes emprestadas. Ideia de K: cada Ex pode ser uma criatura diferente (orc, vampiro, zumbi etc.).
+- **Código:** `eghoul.js` em `classes`, `cards` e `passives`; `discard`, `pede` e `escolhido` em `effects.js`; ganchos `onDiscard` e `onMyDiscard`; `ameaca` na carta é o que o inimigo soma ao valor dela. Janelas em `ESCOLHAS`, no `main.js`. Testes em `tests/eghoul.test.js`.
+- **Classe em montagem:** `emMontagem` e `PRONTAS` (`classes/index.js`). Código que percorre classes e precisa dos três baralhos usa `PRONTAS`. Tirar `emMontagem` quando os baralhos 2 e 3 entrarem.
+- **Provisório:** classe liberada para todos, 3 pacotes de Ghosting, só passivas gerais, sem carta especial. A linha dela em `vitorias.js` é a média das outras classes, e não uma medição.
+- **Medição (baralho inicial, 80 lutas por chefe, nível normal):** Lobo 93%, Ratos 85%, Goblins 73%, Esqueletos 61%, Slime 40%, Cogumelo 3%. Quase todas as derrotas são por fim de baralho: Bloqueado e BFF compram cartas e nada as devolve ao baralho. Nada foi mudado; K decide depois de jogar.
+- **Falta:** K jogar; decidir o fim de baralho e se a classe começa trancada; baralhos 2 e 3, recompensas, passivas, poderes e especiais.
 
 ## Depois
 

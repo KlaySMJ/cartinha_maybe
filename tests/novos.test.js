@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { CARDS } from '../src/data/cards/index.js';
-import { CLASSES } from '../src/data/classes/index.js';
+import { CLASSES, PRONTAS } from '../src/data/classes/index.js';
 import { ENEMIES } from '../src/data/enemies/index.js';
 import * as B from '../src/engine/battle/index.js';
 import { damageMany } from '../src/engine/battle/effects.js';
@@ -28,7 +28,7 @@ function setup(cls, { hand = [], mine = [], foes = [], passives = [], weapon, en
 const mao = x => x.p.hand.map(c => c.id);
 
 test('cada classe tem um segundo baralho de 10, só com cartas próprias, e um quinto tipo com 6 cartas e mais 2 por tipo antigo', () => {
-  for (const cls in CLASSES) {
+  for (const cls of PRONTAS) {
     const { novo, archetypes, deck } = CLASSES[cls];
     assert.equal(novo.deck.length, 10); assert.ok(novo.deck.every(id => CARDS[id].inicial === cls && CARDS[id].arch in archetypes && !deck.includes(id)));
     const tipos = Object.keys(archetypes).filter(a => a !== CLASSES[cls].terceiro.tipoNovo); assert.equal(tipos.length, 5); assert.ok(archetypes[novo.arch]);
@@ -37,7 +37,7 @@ test('cada classe tem um segundo baralho de 10, só com cartas próprias, e um q
   for (const [id, c] of Object.entries(CARDS)) if (c.novo || c.inicial) { assert.ok(drawn().includes(id), id); assert.ok(c.fine && (c.text || c.kw.length), id); if (c.type === 'criatura') assert.ok(VOZES[id], id); }
 });
 test('trancado: só o quinto tipo e as iniciais do segundo baralho ficam de fora, e todas saem depois do desbloqueio; as recompensas novas dos tipos antigos valem desde a primeira run', () => {
-  for (const cls in CLASSES) {
+  for (const cls of PRONTAS) {
     const tipos = new Set(), antigas = new Set(), iniciais = new Set(), loja = new Set();
     for (let s = 1; s < 400; s++) {
       const velha = newRun(s, cls), nova = newRun(s, cls, { novas: true });
@@ -144,7 +144,7 @@ test('Hacker: Cookies, Telemarketing, Geladeira, Torradeira, Termos, El Code, Re
 test('toda criatura inimiga capturada funciona do lado do jogador, com qualquer classe', () => {
   const ids = Object.keys(CARDS).filter(id => CARDS[id].type === 'criatura');
   for (const [i, id] of ids.entries()) {
-    const x = setup(Object.keys(CLASSES)[i % 3], { hand: ['rede_borboleta', 'toto'], mine: ['cavaleiro', 'orc'], foes: ['cavaleiro', id], enemy: Object.keys(ENEMIES)[i % 23] }); x.f[1].hp = 1; x.p.hp = x.e.hp = 90; x.joga(0, [x.f[1].uid]);
+    const x = setup(PRONTAS[i % 3], { hand: ['rede_borboleta', 'toto'], mine: ['cavaleiro', 'orc'], foes: ['cavaleiro', id], enemy: Object.keys(ENEMIES)[i % 23] }); x.f[1].hp = 1; x.p.hp = x.e.hp = 90; x.joga(0, [x.f[1].uid]);
     const c = x.p.hand.find(q => q.cap); assert.equal(c.id, id); x.p.mana = 30; const d = CARDS[id];
     B.playCard(x.b, 'player', c.uid, { tributes: x.p.board.slice(0, d.tribute || 0).map(q => q.uid), targets: (d.target || []).map(t => B.validTargets(x.b, 'player', t)[0]) });
     if (!B.whyNotPlay(x.b, 'player', x.h[1])) x.joga(1);

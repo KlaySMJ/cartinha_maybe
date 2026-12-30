@@ -7,10 +7,10 @@
 // secreta: aparece como "???" até ser feita.
 import { local, t } from '../idiomas/index.js';
 import { CARDS } from './cards/index.js';
-import { CLASSES } from './classes/index.js';
+import { PRONTAS } from './classes/index.js';
 import { ENEMIES } from './enemies/index.js';
 
-const classes = Object.keys(CLASSES), chefes = Object.keys(ENEMIES);
+const classes = PRONTAS, chefes = Object.keys(ENEMIES);
 const especiais = cls => Object.keys(CARDS).filter(id => CARDS[id].special === cls && !CARDS[id].descoberta);
 const classesQue = (f, id) => classes.filter(c => f.venceu[id]?.includes(c)).length;
 
