@@ -69,7 +69,7 @@ export const eghoul = {
   // ---------- Recompensas: Pets ----------
   ...marca({ arch: 'pets', terceiro: true }, {
     peixinho: criatura('Peixinho da Descarga', '🐟', 1, 1, 2, { kw: ['Do Além'], text: 'Ao ser removido do descarte: compre 1 carta.', onRemoved: g => g.draw(1) }),
-    pacote_petisco: magia('Pacote de Petisco', '🦴', 1, 'Coloque 2 Petiscos no seu descarte. Ao ser removido, cada um dá +1/+1 a uma criatura sua aleatória.', { play: g => g.bury(['petisco', 'petisco']) }),
+    pacote_petisco: magia('Pacote de Petisco', '🦴', 1, 'Coloque 2 Petiscos no seu descarte e compre 1 carta. Ao ser removido, cada um dá +1/+1 a uma criatura sua aleatória.', { play: g => { g.bury(['petisco', 'petisco']); g.draw(1); } }),
     fingir_morto: magia('Fingir de Morto', '🙃', 2, 'Remova 1 carta do seu descarte. Cause a uma criatura dano igual ao custo dela mais 1.', { target: ['criatura'], needsPile: { n: 1 }, play: g => g.removeCards({ n: 1, por: 'fingir_morto', targets: g.targets }), fim: (g, [c]) => { if (c) g.damage(g.targets[0], g.def(c).cost + 1); } }),
     jabuti: criatura('Jabuti Preguiçoso', '🐢', 3, 1, 6, { text: 'Uma vez por turno, quando você remove uma carta do seu descarte, restaure 2 de vida.', onMyRemove: g => { if (g.once()) g.heal(2); } }),
     coelha_zumbi: criatura('Coelha Zumbi', '🐰', 3, 2, 3, { kw: ['Ímpeto'], text: 'Ao entrar: você e o inimigo descartam 1 carta.', onEnter: g => { g.discard(); g.foeDiscard(1); } }),
@@ -98,13 +98,13 @@ export const eghoul = {
 
   // ---------- Especiais ----------
   ...marca({ special: 'eghoul' }, {
-    casa_assombrada: campo('Casa Assombrada', '🏚️', 3, 'Por 3 turnos: as cartas que você Revirar custam 2 a menos, e Revirar mostra 1 opção a menos.', { turns: 3, rummageSaving: 2, rummageLess: 1 }),
+    casa_assombrada: campo('Casa Assombrada', '🏚️', 3, 'Por 3 turnos: as cartas que você Revirar custam 2 a menos.', { turns: 3, rummageSaving: 2 }),
     ex_vampiro: criatura('Ex Vampiro', '🧛', 3, 4, 2, { kw: ['Investida'], text: 'Uma vez por luta, ao morrer, descarte 1 carta para invocá-lo de novo.', onDeath: g => { const k = 'ex_vampiro' + g.self; if (g.side.once[k] || !g.side.hand.length || !g.inDiscard()) return; g.side.once[k] = true; g.discard({ por: 'ex_vampiro' }); }, fim: (g, [c]) => { if (c) g.fromPile(g.self); } }),
     mais_uma_vez: magia('Mais uma Vez!', '🎤', 3, 'Escolha 2 cartas do seu descarte. Gere uma cópia de uma na sua mão e uma cópia da outra no descarte.', { needsPile: { n: 2 }, play: g => g.copyPile(['mao', 'descarte']) }),
     rainha_drama: criatura('Rainha do Drama', '👑', 4, 3, 5, { dobraDescarte: true, text: 'Uma vez por turno, um Ao descartar seu ativa duas vezes.' }),
     sumi_vida: magia('Sumi da Sua Vida', '💨', 4, 'Ao jogar ou ao ser removida do descarte: destrua uma criatura inimiga aleatória.', { kw: ['Do Além'], terceiro: true, needsFoeCreature: true, play: g => g.destroy(g.randomFoeCreature()), onRemoved: g => g.destroy(g.randomFoeCreature()) }),
     noiva_carnical: criatura('Noiva Carniçal', '👰', 5, 4, 4, { text: 'Ao entrar: invoque do seu descarte duas criaturas de custo 3 ou menos, entre 3 sorteadas.', onEnter: g => g.callBack({ n: 2, max: 3 }) }),
-    cerberuszinho: criatura('Cerberuszinho', '🐕‍🦺', 5, 5, 5, { terceiro: true, kw: ['Do Além', 'Investida'], text: 'Ao ser removido do descarte: é invocado e causa 3 de dano a um inimigo aleatório, duas vezes. Ao morrer: coloque uma cópia dele no seu descarte. A cópia não deixa outra.', onRemoved: g => { g.riseRemoved(); for (let i = 0; i < 2; i++) g.damage(g.randomFoe(), 3); }, onDeath: (g, c) => { if (!c.copia) g.bury(['cerberuszinho'], { copia: true }); } }),
+    cerberuszinho: criatura('Cerberuszinho', '🐕‍🦺', 5, 5, 5, { terceiro: true, kw: ['Do Além', 'Investida'], text: 'Ao ser removido do descarte: é invocado e causa 2 de dano a um inimigo aleatório, duas vezes. Ao morrer: coloque uma cópia dele no seu descarte. A cópia não deixa outra.', onRemoved: g => { g.riseRemoved(); for (let i = 0; i < 2; i++) g.damage(g.randomFoe(), 2); }, onDeath: (g, c) => { if (!c.copia) g.bury(['cerberuszinho'], { copia: true }); } }),
     baile_mortos: magia('Baile dos Mortos', '🪩', 6, 'Encha a sua mesa com criaturas aleatórias do seu descarte.', { needsSpace: true, needsPile: { criatura: true }, play: g => g.fillFromPile() }),
   }),
 };

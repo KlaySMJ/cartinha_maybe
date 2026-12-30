@@ -55,6 +55,8 @@ const wear = (b, s) => { const side = b.sides[s]; if (!def(side.weapon).forever 
 // kunai: arremessa uma Kunai avulsa, sem gastar a arma.
 export function throwPower(b, s, { quebra = false, kunai = false } = {}) {
   const side = b.sides[s], bonus = side.passives.reduce((n, p) => n + (PASSIVES[p].throwBonus || 0), 0);
+  const dur = side.passives.find(p => PASSIVES[p].throwDur);
+  if (dur && side.weapon && !quebra && !side.turn.mira) { side.turn.mira = true; side.weapon.dur += PASSIVES[dur].throwDur; ativa(b, s, dur); } // Mira de Fliperama: antes do desgaste, então a arma não quebra
   if (kunai || !side.weapon) return 1 + bonus;
   const n = getWeaponAtk(b, s);
   if (quebra) breakWeapon(b, s); else wear(b, s);

@@ -367,7 +367,10 @@
     // ---------- Recompensas: Pets ----------
     ...marca({ arch: "pets", terceiro: true }, {
       peixinho: criatura("Peixinho da Descarga", "🐟", 1, 1, 2, { kw: ["Do Além"], text: "Ao ser removido do descarte: compre 1 carta.", onRemoved: (g2) => g2.draw(1) }),
-      pacote_petisco: magia("Pacote de Petisco", "🦴", 1, "Coloque 2 Petiscos no seu descarte. Ao ser removido, cada um dá +1/+1 a uma criatura sua aleatória.", { play: (g2) => g2.bury(["petisco", "petisco"]) }),
+      pacote_petisco: magia("Pacote de Petisco", "🦴", 1, "Coloque 2 Petiscos no seu descarte e compre 1 carta. Ao ser removido, cada um dá +1/+1 a uma criatura sua aleatória.", { play: (g2) => {
+        g2.bury(["petisco", "petisco"]);
+        g2.draw(1);
+      } }),
       fingir_morto: magia("Fingir de Morto", "🙃", 2, "Remova 1 carta do seu descarte. Cause a uma criatura dano igual ao custo dela mais 1.", { target: ["criatura"], needsPile: { n: 1 }, play: (g2) => g2.removeCards({ n: 1, por: "fingir_morto", targets: g2.targets }), fim: (g2, [c]) => {
         if (c) g2.damage(g2.targets[0], g2.def(c).cost + 1);
       } }),
@@ -419,7 +422,7 @@
     }),
     // ---------- Especiais ----------
     ...marca({ special: "eghoul" }, {
-      casa_assombrada: campo("Casa Assombrada", "🏚️", 3, "Por 3 turnos: as cartas que você Revirar custam 2 a menos, e Revirar mostra 1 opção a menos.", { turns: 3, rummageSaving: 2, rummageLess: 1 }),
+      casa_assombrada: campo("Casa Assombrada", "🏚️", 3, "Por 3 turnos: as cartas que você Revirar custam 2 a menos.", { turns: 3, rummageSaving: 2 }),
       ex_vampiro: criatura("Ex Vampiro", "🧛", 3, 4, 2, { kw: ["Investida"], text: "Uma vez por luta, ao morrer, descarte 1 carta para invocá-lo de novo.", onDeath: (g2) => {
         const k = "ex_vampiro" + g2.self;
         if (g2.side.once[k] || !g2.side.hand.length || !g2.inDiscard()) return;
@@ -432,9 +435,9 @@
       rainha_drama: criatura("Rainha do Drama", "👑", 4, 3, 5, { dobraDescarte: true, text: "Uma vez por turno, um Ao descartar seu ativa duas vezes." }),
       sumi_vida: magia("Sumi da Sua Vida", "💨", 4, "Ao jogar ou ao ser removida do descarte: destrua uma criatura inimiga aleatória.", { kw: ["Do Além"], terceiro: true, needsFoeCreature: true, play: (g2) => g2.destroy(g2.randomFoeCreature()), onRemoved: (g2) => g2.destroy(g2.randomFoeCreature()) }),
       noiva_carnical: criatura("Noiva Carniçal", "👰", 5, 4, 4, { text: "Ao entrar: invoque do seu descarte duas criaturas de custo 3 ou menos, entre 3 sorteadas.", onEnter: (g2) => g2.callBack({ n: 2, max: 3 }) }),
-      cerberuszinho: criatura("Cerberuszinho", "🐕‍🦺", 5, 5, 5, { terceiro: true, kw: ["Do Além", "Investida"], text: "Ao ser removido do descarte: é invocado e causa 3 de dano a um inimigo aleatório, duas vezes. Ao morrer: coloque uma cópia dele no seu descarte. A cópia não deixa outra.", onRemoved: (g2) => {
+      cerberuszinho: criatura("Cerberuszinho", "🐕‍🦺", 5, 5, 5, { terceiro: true, kw: ["Do Além", "Investida"], text: "Ao ser removido do descarte: é invocado e causa 2 de dano a um inimigo aleatório, duas vezes. Ao morrer: coloque uma cópia dele no seu descarte. A cópia não deixa outra.", onRemoved: (g2) => {
         g2.riseRemoved();
-        for (let i = 0; i < 2; i++) g2.damage(g2.randomFoe(), 3);
+        for (let i = 0; i < 2; i++) g2.damage(g2.randomFoe(), 2);
       }, onDeath: (g2, c) => {
         if (!c.copia) g2.bury(["cerberuszinho"], { copia: true });
       } }),
@@ -694,9 +697,8 @@
       dupla_assalto: criatura("Dupla de Assalto", "👥", 2, 3, 3, { kw: R, text: "Ao entrar: se outra criatura sua entrou neste turno, cause 3 de dano a um inimigo aleatório.", fine: "Um distrai. O outro também.", onEnter: (g2) => {
         if (g2.entered() > 1) g2.damage(g2.randomFoe(), 3);
       } }),
-      especialista_cofres: criatura("Especialista em Cofres", "🔐", 4, 2, 5, { kw: R, text: "Ao entrar: compre 2 cartas e restaure 3 de vida.", fine: "A senha era 1234.", onEnter: (g2) => {
+      especialista_cofres: criatura("Especialista em Cofres", "🔐", 4, 2, 5, { kw: R, text: "Ao entrar: compre 2 cartas.", fine: "A senha era 1234.", onEnter: (g2) => {
         g2.draw(2);
-        g2.heal(3);
       } }),
       chefe_cla: criatura("Chefe do Clã", "👑", 5, 4, 5, { text: "Ao entrar: repete o Ao entrar das suas outras criaturas.", fine: "De novo, e agora com vontade.", onEnter: (g2) => g2.repeatEnter() }),
       porta_fundos: campo("Porta dos Fundos", "🚪", 2, "Por 3 turnos: a primeira criatura que você joga em cada turno custa 2 a menos.", { turns: 3, firstCreature: 2, fine: "Entrada só para funcionários e ninjas." }),
@@ -755,7 +757,7 @@
       } })
     }),
     ...especiais("cacador", {
-      cacadora_lendas: criatura("Caçadora de Lendas", "🏹", 5, 4, 4, { text: "Ao entrar: Rastrear uma criatura de custo 5 ou mais. Ela custa 3 a menos.", fine: "Tem foto de todas. Tremidas.", onEnter: (g2) => g2.rastrear({ min: 5, menos: 3 }) }),
+      cacadora_lendas: criatura("Caçadora de Lendas", "🏹", 5, 4, 4, { text: "Ao entrar: Rastrear uma criatura de custo 5 ou mais. Ela custa 2 a menos.", fine: "Tem foto de todas. Tremidas.", onEnter: (g2) => g2.rastrear({ min: 5, menos: 2 }) }),
       parque: magia("Parque Quase Seguro", "🦕", 6, "Rastrear duas criaturas de custo 5 ou menos. As escolhidas entram direto em campo, sem ativar o Ao entrar.", { needsSpace: true, fine: "A cerca funciona nove dias em dez.", play: (g2) => {
         g2.rastrear({ max: 5, para: "campo" });
         g2.rastrear({ max: 5, para: "campo" });
@@ -785,7 +787,7 @@
       if (g2.mine().length === 1) g2.buff(g2.self, 1, 1);
     } }),
     uivo: magia("Uivo", "🌕", 1, "Criaturas aliadas recebem +1 de ataque neste turno.", { ai: "grito", play: (g2) => g2.mine().forEach((c) => g2.temp(c.uid, 1)) }),
-    gosminha: criatura("Gosminha", "🟢", 2, 1, 1, { text: "Ao entrar: invoque uma Gosmícula 0/1.", onEnter: (g2) => g2.summon("gosmicula") }),
+    gosminha: criatura("Gosminha", "🟢", 1, 1, 1, { text: "Ao entrar: invoque uma Gosmícula 0/1.", onEnter: (g2) => g2.summon("gosmicula") }),
     gelatina: criatura("Gelatina de Festa", "🍮", 1, 1, 2, { text: "Ao morrer: uma criatura aliada aleatória recebe +1/+1.", fine: "Sobrou do aniversário do rei. Do rei anterior.", onDeath: (g2) => {
       const c = g2.randomAlly();
       if (c) g2.buff(c, 1, 1);
@@ -797,8 +799,8 @@
         g2.destroyMany(l2);
       }
     } }),
-    slimemedio: criatura("Slime Médio", "🟩", 3, 1, 2, { text: "Ao morrer: invoque uma Gotinha 1/1.", onDeath: (g2) => g2.summon("gosma_ficha") }),
-    slimegordo: criatura("Slime Gordo", "🫠", 5, 3, 4, { text: "Ao morrer: invoque um Slime Médio.", onDeath: (g2) => g2.summon("slimemedio") })
+    slimemedio: criatura("Slime Médio", "🟩", 2, 2, 3, { text: "Ao morrer: invoque uma Gotinha 1/1.", onDeath: (g2) => g2.summon("gosma_ficha") }),
+    slimegordo: criatura("Slime Gordo", "🫠", 4, 4, 4, { text: "Ao morrer: invoque um Slime Médio.", onDeath: (g2) => g2.summon("slimemedio") })
   };
 
   // src/data/cards/enemies/rodada2.js
@@ -817,15 +819,15 @@
       })
     }),
     faca: equipamento("Faca Enferrujada", "🔪", 1, "+2 de ataque.", { atk: 2, ai: "equipar" }),
-    esqueleto: criatura("Esqueleto", "💀", 1, 1, 2),
+    esqueleto: criatura("Esqueleto", "💀", 1, 2, 2),
     arqueiro: criatura("Arqueiro Esqueleto", "🏹", 2, 2, 2, { text: "Ao entrar: cause 1 de dano a uma criatura.", target: ["inimiga"], onEnter: (g2) => g2.damage(g2.targets[0], 1) }),
     ossudo: criatura("Cavaleiro Ossudo", "☠️", 3, 4, 3, { tribute: 1 }),
     carregadores: criatura("Carregadores de Caixão", "⚰️", 3, 2, 3, { text: "Ao morrer: invoque um esqueleto aleatório.", fine: "Eles dançam. Você paga o velório.", onDeath: (g2) => g2.summonRandom(["esqueleto", "arqueiro", "ossudo"]) }),
     mexer_esqueleto: campo("Mexer o Esqueleto", "🪩", 2, "Por 4 turnos: no fim do seu turno, invoque um esqueleto aleatório.", { ai: "campo", turns: 4, fine: "O corpo foi. O ritmo ficou.", onEnd: (g2) => g2.summonRandom(["esqueleto", "arqueiro", "ossudo"]) }),
     reerguer: magia("Reerguer", "🪦", 2, "Invoque a última criatura sua que morreu, exceto fichas.", { ai: "invocar", needsSpace: true, needsDead: true, play: (g2) => g2.revive() }),
-    esporo: criatura("Esporo", "🍄", 1, 0, 4, { tribe: "cogumelo" }),
+    esporo: criatura("Esporo", "🍄", 1, 2, 3, { tribe: "cogumelo" }),
     cogumelo_caverna: criatura("Cogumelo da Caverna", "🍄", 2, 1, 1, { tribe: "cogumelo", text: "A criatura que matar esta em combate é equipada com um Mofo.", fine: "Não coma. Não encoste. Não respire perto.", revenge: "mofo" }),
-    cogumelao: criatura("Cogumelão", "🍄", 3, 2, 5, { tribe: "cogumelo" }),
+    cogumelao: criatura("Cogumelão", "🍄", 3, 4, 5, { tribe: "cogumelo" }),
     cogumelo_prado: criatura("Cogumelo do Prado", "🍄", 3, 2, 3, { tribe: "cogumelo", text: "Ao entrar: invoque uma cópia de um cogumelo aleatório seu que morreu nesta luta.", fine: "Brota onde outro caiu. Não pergunte o adubo.", onEnter: (g2) => g2.summonFallen("cogumelo") }),
     mofo: equipamento("Mofo", "🦠", 1, "Maldição: a criatura recebe -2 de ataque.", { target: ["inimiga"], atk: -2, ai: "maldicao" }),
     nuvem: campo("Nuvem de Esporos", "🌫️", 3, "Por 2 turnos: no início do turno do dono, cause 1 de dano às criaturas do oponente.", { ai: "campo", turns: 2, onStart: (g2) => g2.damageMany(g2.theirs().map((c) => c.uid), 1) })
@@ -1101,7 +1103,7 @@
         },
         cond: soma("criaturas.cacador", 150, "Ponha 150 criaturas em campo com o Caçador.")
       }),
-      churrasco: magia("Confra", "🍖", 4, "Suas criaturas recebem +2/+2.", {
+      churrasco: magia("Confra", "🍖", 3, "Suas criaturas recebem +2/+2.", {
         fine: "Presença facultativa. Quem faltou foi citado na reunião.",
         play: (g2) => {
           for (const c of g2.mine()) g2.buff(c.uid, 2, 2);
@@ -1453,7 +1455,7 @@
       ex_ciumento: ["Jealous Ex", "If summoned from the discard pile, destroy the enemy creature with the least health."],
       ex_cidade: ["Long-Distance Ex", 'On play: put two random creatures with "If summoned from the discard pile" into your discard pile.'],
       peixinho: ["Flushed Goldfish", "When removed from the discard pile: draw 1 card."],
-      pacote_petisco: ["Bag of Treats", "Put 2 Treats into your discard pile. When removed, each gives +1/+1 to a random creature of yours."],
+      pacote_petisco: ["Bag of Treats", "Put 2 Treats into your discard pile and draw 1 card. When removed, each gives +1/+1 to a random creature of yours."],
       fingir_morto: ["Play Dead", "Remove 1 card from your discard pile. Deal to a creature damage equal to its cost plus 1."],
       jabuti: ["Lazy Tortoise", "Once per turn, when you remove a card from your discard pile, restore 2 health."],
       coelha_zumbi: ["Zombie Bunny", "On play: you and the enemy discard 1 card."],
@@ -1470,13 +1472,13 @@
       dossie: ["Full Dossier", "Deal to an enemy 1 damage for every 2 cards in the enemy's discard pile, up to 6."],
       apedrejamento: ["Public Stoning", "For 3 turns: at the end of the enemy's turn, they discard 1 random card. If they have none, they take 2 damage."],
       agora_meu: ["Mine Now!", "Summon on your side a creature that costs 4 or less from the enemy's discard pile, out of 3 random ones."],
-      casa_assombrada: ["Haunted House", "For 3 turns: the cards you Rummage cost 2 less, and Rummage shows 1 fewer option."],
+      casa_assombrada: ["Haunted House", "For 3 turns: the cards you Rummage cost 2 less."],
       ex_vampiro: ["Vampire Ex", "Once per battle, on dying, discard 1 card to summon it again."],
       mais_uma_vez: ["One More Time!", "Choose 2 cards from your discard pile. Add a copy of one to your hand and a copy of the other to the discard pile."],
       rainha_drama: ["Drama Queen", "Once per turn, an On discard of yours activates twice."],
       sumi_vida: ["Out of Your Life", "When played or removed from the discard pile: destroy a random enemy creature."],
       noiva_carnical: ["Ghoul Bride", "On play: summon two creatures that cost 3 or less from your discard pile, out of 3 random ones."],
-      cerberuszinho: ["Lil' Cerberus", "When removed from the discard pile: it is summoned and deals 3 damage to a random enemy, twice. On death: put a copy of it into your discard pile. The copy leaves no other."],
+      cerberuszinho: ["Lil' Cerberus", "When removed from the discard pile: it is summoned and deals 2 damage to a random enemy, twice. On death: put a copy of it into your discard pile. The copy leaves no other."],
       baile_mortos: ["Dead Man's Ball", "Fill your board with random creatures from your discard pile."],
       fantasminha: ["Lil' Ghost"],
       contatinho: ["Side Chat", "On play: discard 1 card. On discard: deal 1 damage to a random enemy."],
@@ -2010,7 +2012,7 @@
       saida_emergencia: ["Emergency Exit", "A creature of yours returns to hand and costs 2 less this turn. Draw 1 card."],
       golpe_costas: ["Backstab", "Deal 3 damage to an enemy creature, plus 2 for each creature of yours that entered play this turn."],
       dupla_assalto: ["Partners in Crime", "On play: if another creature of yours entered this turn, deal 3 damage to a random enemy."],
-      especialista_cofres: ["Safecracker", "On play: draw 2 cards and restore 3 health."],
+      especialista_cofres: ["Safecracker", "On play: draw 2 cards."],
       chefe_cla: ["Clan Boss", "On play: repeats the On play of your other creatures."],
       porta_fundos: ["Back Door", "For 3 turns: the first creature you play each turn costs 2 less."],
       adaga_cerimonial: ["Ceremonial Dagger", "When a creature of yours enters, this weapon gains +2 attack this turn."],
@@ -2032,11 +2034,11 @@
       jiad: ["J.A.M.M.", "Equip 2 Spare Parts to each creature of yours."],
       mestre_woo: ["Master Woo", "On play: steal 3 attack from an enemy creature. Your weapon gains that attack."],
       crime_perfeito: ["The Perfect Crime", "All your creatures return to hand and cost 0 this turn."],
-      cacadora_lendas: ["Legend Hunter", "On play: Track a creature that costs 5 or more. It costs 3 less."],
+      cacadora_lendas: ["Legend Hunter", "On play: Track a creature that costs 5 or more. It costs 2 less."],
       parque: ["Mostly Safe Park", "Track two creatures that cost 5 or less. The chosen ones enter play directly, without activating On play."]
     },
     passivas: {
-      lista_contatos: ["Contact List", "Rummage shows 4 cards instead of 3."],
+      lista_contatos: ["Contact List", "Old Contacts returns 2 cards instead of 1."],
       ultima_mensagem: ["Last Message", "In each battle, the first On discard activates twice."],
       contato_emergencia: ["Emergency Contact", "In each battle, the first card you Rummage costs 2 less."],
       figurinha: ["Sticker", "For every 2 cards you discard, restore 1 health to a random allied character."],
@@ -2049,7 +2051,7 @@
       reposicao: ["Replacement Hire", "The first time each turn one of your creatures dies, your next creature costs 1 less. Only applies to one creature per turn."],
       equipe: ["Full Team", "Start each battle with a 1/1 Substitute in play."],
       taxa: ["Severance Fee", "The first time each turn one of your creatures dies, deal 1 damage to the enemy hero."],
-      treinamento: ["Heavy Training", "Creatures with Tribute enter with +1/+1."],
+      treinamento: ["Heavy Training", "Creatures with Tribute enter with +2/+2."],
       frete: ["Express Shipping", "Your creatures with Charge or Momentum have +1 attack."],
       folga: ["Covering a Shift", "Once per battle, when your last creature in play dies, summon two 1/1 Substitutes."],
       fila: ["Waiting List", "When your third creature dies each battle, draw 2 cards."],
@@ -2061,7 +2063,7 @@
       juramento: ["Clan Oath", "The first time each turn one of your creatures dies, your weapon gains +1 attack."],
       cinto: ["Full Belt", "The first time your weapon breaks each battle, equip a 2/2 Kunai."],
       meditacao: ["Guided Meditation", "Each battle, your hero's first attack against a creature takes no damage back."],
-      mira: ["Arcade Aim", "Your Throws deal +1 damage."],
+      mira: ["Arcade Aim", "Your Throws deal +1 damage. The first one each turn gives your weapon +1 durability."],
       overclock: ["Overclock", "For every 2 spells you play, deal 1 damage to a random enemy."],
       turbinado: ["Ice Cooler", "Overclock deals 2 damage instead of 1."],
       madrugada: ["Night Owl Mode", "Your third spell each turn costs 2 less."],
@@ -2072,12 +2074,12 @@
       ilimitada: ["Unlimited Cloud", "Start each battle with 3 extra Canned Scripts in your deck."],
       colete: ["Reinforced Vest", "Start each battle with 5 extra health."],
       mochila: ["Big Backpack", "Start each battle with 1 extra card."],
-      cafeguilda: ["Guild Coffee", "On the first turn of each battle, have 1 extra mana."],
-      capacete: ["Hard Hat", "The first damage your hero takes each battle is negated."],
+      cafeguilda: ["Guild Coffee", "Have 1 extra mana on every one of your turns."],
+      capacete: ["Hard Hat", "The first 2 times your hero would take damage each battle, it is negated."],
       kit: ["Emergency Kit", "Once per battle, when you drop to 8 health or less, restore 4."],
-      cupom: ["First Purchase Coupon", "Your first card that costs 4 or more each battle costs 1 less."],
+      cupom: ["First Purchase Coupon", "Your first card that costs 3 or more each battle costs 1 less."],
       pata_reserva: ["Spare Paw", "Every 2 of your turns, at the end of the turn, deal 1 damage to the enemy creature with the highest health, or to the boss if their board is empty."],
-      segunda_chance: ["Second Chance", "Once per battle, when you reach 0 health, come back with 1."],
+      segunda_chance: ["Second Chance", "Once per battle, when you reach 0 health, come back with 10."],
       relogio: ["Fast Clock", "Have 1 extra mana on your first 2 turns of each battle."],
       leve_dois: ["Buy One, Get One", "The first creature you play each battle enters with a 1/1 copy."],
       sem_descanso: ["No Rest", "The first creature that costs 2 or less you play each turn has Charge."],
@@ -2664,6 +2666,9 @@
       "Precisa de uma criatura sua em campo.": "You need a creature of your own in play.",
       "Sua mão está cheia.": "Your hand is full.",
       "Seu baralho acabou.": "Your deck is empty.",
+      "A partir do turno 30, os dois heróis sofrem 1 de dano por turno, para nenhuma luta ficar sem fim.": "From turn 30 on, both heroes take 1 damage per turn, so no battle goes on forever.",
+      "Mais vida para três chefes: Slime de Esgoto 18 (era 12), Esqueletos do Cemitério 24 (era 16) e Cogumelo Tóxico 22 (era 18).": "More health for three bosses: Sewer Slime 18 (was 12), Graveyard Skeletons 24 (was 16) and Toxic Mushroom 22 (was 18).",
+      "A luta se arrasta! 1 de dano nos dois heróis por turno.": "The battle drags on! Both heroes take 1 damage per turn.",
       "Classe nova": "New class",
       "E-Ghoul, a quarta classe, já liberada para todo mundo. Ela descarta cartas, tira cartas do descarte e invoca criaturas de lá.": "E-Ghoul, the fourth class, already unlocked for everyone. She discards cards, removes cards from the discard pile and summons creatures from it.",
       "São três baralhos: Visualizou e Sumiu, Recaída (vença o Silverpawn com ela) e Cemitério de Pets (vença a rodada 10 com ela).": "Three decks: Left on Read, Relapse (beat Silverpawn with her) and Pet Cemetery (beat round 10 with her).",
@@ -3433,6 +3438,18 @@
       "Ao jogar sua segunda magia no mesmo turno, cause 1 de dano a um inimigo aleatório.": "When you play your second spell in the same turn, deal 1 damage to a random enemy.",
       "Ao entrar: cause 2 de dano a uma criatura inimiga aleatória.": "On play: deal 2 damage to a random enemy creature.",
       "Ao entrar: sua arma recebe +2 de ataque.": "On play: your weapon gains +2 attack.",
+      "Ao entrar: compre 2 cartas e restaure 3 de vida.": "On play: draw 2 cards and restore 3 health.",
+      "Ao entrar: Rastrear uma criatura de custo 5 ou mais. Ela custa 3 a menos.": "On play: Track a creature that costs 5 or more. It costs 3 less.",
+      "Ao ser removido do descarte: é invocado e causa 3 de dano a um inimigo aleatório, duas vezes. Ao morrer: coloque uma cópia dele no seu descarte. A cópia não deixa outra.": "When removed from the discard pile: it is summoned and deals 3 damage to a random enemy, twice. On death: put a copy of it into your discard pile. The copy leaves no other.",
+      "Por 3 turnos: as cartas que você Revirar custam 2 a menos, e Revirar mostra 1 opção a menos.": "For 3 turns: the cards you Rummage cost 2 less, and Rummage shows 1 fewer option.",
+      "Coloque 2 Petiscos no seu descarte. Ao ser removido, cada um dá +1/+1 a uma criatura sua aleatória.": "Put 2 Treats into your discard pile. When removed, each gives +1/+1 to a random creature of yours.",
+      "Uma vez por luta, ao chegar a 0 de vida, volte com 1.": "Once per battle, when you reach 0 health, come back with 1.",
+      "O primeiro dano que seu herói sofrer em cada luta é anulado.": "The first damage your hero takes each battle is negated.",
+      "Sua primeira carta de custo 4 ou mais em cada luta custa 1 a menos.": "Your first card that costs 4 or more each battle costs 1 less.",
+      "No primeiro turno de cada luta, tenha 1 de mana a mais.": "On the first turn of each battle, have 1 extra mana.",
+      "Seus arremessos causam +1 de dano.": "Your Throws deal +1 damage.",
+      "Revirar mostra 4 cartas em vez de 3.": "Rummage shows 4 cards instead of 3.",
+      "Criaturas com Tributo entram com +1/+1.": "Creatures with Tribute enter with +1/+1.",
       "Cause 1 de dano a um inimigo aleatório, duas vezes.": "Deal 1 damage to a random enemy, twice.",
       "Overclock também ativa na sua quarta magia do turno.": "Overclock also activates on your fourth spell each turn.",
       "A cada 3 turnos dele, rouba algo seu para sempre, ao acaso, e leva para a mão dele: a arma, uma criatura ou uma carta da mão.": "Every 3 of his turns, steals something of yours for good, at random, and takes it to his hand: your weapon, a creature or a card from your hand.",
@@ -3557,7 +3574,7 @@
       ex_ciumento: ["Ex Celoso", "Si es invocado del descarte, destruye la criatura enemiga con menos vida."],
       ex_cidade: ["Ex a Distancia", 'Al entrar: pon en tu descarte dos criaturas aleatorias que tengan "Si es invocado del descarte".'],
       peixinho: ["Pececito del Inodoro", "Al ser removido del descarte: roba 1 carta."],
-      pacote_petisco: ["Bolsa de Premios", "Pon 2 Premios en tu descarte. Al ser removido, cada uno da +1/+1 a una criatura tuya aleatoria."],
+      pacote_petisco: ["Bolsa de Premios", "Pon 2 Premios en tu descarte y roba 1 carta. Al ser removido, cada uno da +1/+1 a una criatura tuya aleatoria."],
       fingir_morto: ["Hacerse el Muerto", "Remueve 1 carta de tu descarte. Inflige a una criatura daño igual al costo de la carta más 1."],
       jabuti: ["Tortuga Perezosa", "Una vez por turno, cuando remueves una carta de tu descarte, restaura 2 de vida."],
       coelha_zumbi: ["Coneja Zombi", "Al entrar: tú y el enemigo descartan 1 carta."],
@@ -3574,13 +3591,13 @@
       dossie: ["Expediente Completo", "Inflige a un enemigo 1 de daño por cada 2 cartas en el descarte del enemigo, hasta 6."],
       apedrejamento: ["Apedreo", "Por 3 turnos: al final del turno del enemigo, este descarta 1 carta aleatoria. Si no tiene, sufre 2 de daño."],
       agora_meu: ["¡Ahora es Mío!", "Invoca de tu lado una criatura de costo 4 o menos del descarte del enemigo, entre 3 al azar."],
-      casa_assombrada: ["Casa Embrujada", "Por 3 turnos: las cartas que elijas al Rebuscar cuestan 2 menos, y Rebuscar muestra 1 opción menos."],
+      casa_assombrada: ["Casa Embrujada", "Por 3 turnos: las cartas que elijas al Rebuscar cuestan 2 menos."],
       ex_vampiro: ["Ex Vampiro", "Una vez por combate, cuando muere, descarta 1 carta para invocarlo de nuevo."],
       mais_uma_vez: ["¡Una Vez Más!", "Elige 2 cartas de tu descarte. Genera una copia de una en tu mano y una copia de la otra en el descarte."],
       rainha_drama: ["Reina del Drama", "Una vez por turno, un Al descartar tuyo se activa dos veces."],
       sumi_vida: ["Fuera de tu Vida", "Al jugarla o al ser removida del descarte: destruye una criatura enemiga aleatoria."],
       noiva_carnical: ["Novia Necrófaga", "Al entrar: invoca de tu descarte dos criaturas de costo 3 o menos, entre 3 al azar."],
-      cerberuszinho: ["Cerberito", "Al ser removido del descarte: es invocado e inflige 3 de daño a un enemigo aleatorio, dos veces. Al morir: pon una copia de él en tu descarte. La copia no deja otra."],
+      cerberuszinho: ["Cerberito", "Al ser removido del descarte: es invocado e inflige 2 de daño a un enemigo aleatorio, dos veces. Al morir: pon una copia de él en tu descarte. La copia no deja otra."],
       baile_mortos: ["Baile de los Muertos", "Llena tu mesa con criaturas aleatorias de tu descarte."],
       fantasminha: ["Fantasmita"],
       contatinho: ["Ligue", "Al entrar: descarta 1 carta. Al descartar: inflige 1 de daño a un enemigo aleatorio."],
@@ -4114,7 +4131,7 @@
       saida_emergencia: ["Salida de Emergencia", "Una criatura tuya vuelve a la mano y cuesta 2 menos en este turno. Roba 1 carta."],
       golpe_costas: ["Puñalada por la Espalda", "Inflige 3 de daño a una criatura enemiga, más 2 por cada criatura tuya que entró en juego en este turno."],
       dupla_assalto: ["Pareja de Asalto", "Al entrar: si otra criatura tuya entró en este turno, inflige 3 de daño a un enemigo aleatorio."],
-      especialista_cofres: ["Experta en Cajas Fuertes", "Al entrar: roba 2 cartas y restaura 3 de vida."],
+      especialista_cofres: ["Experta en Cajas Fuertes", "Al entrar: roba 2 cartas."],
       chefe_cla: ["Jefe del Clan", "Al entrar: repite el Al entrar de tus otras criaturas."],
       porta_fundos: ["Puerta Trasera", "Por 3 turnos: la primera criatura que juegas en cada turno cuesta 2 menos."],
       adaga_cerimonial: ["Daga Ceremonial", "Cuando entra una criatura tuya, esta arma recibe +2 de ataque en este turno."],
@@ -4136,11 +4153,11 @@
       jiad: ["I.A.D.A.", "Equipa 2 Piezas a cada criatura tuya."],
       mestre_woo: ["Maestro Woo", "Al entrar: roba 3 de ataque a una criatura enemiga. Tu arma recibe ese ataque."],
       crime_perfeito: ["El Crimen Perfecto", "Todas tus criaturas vuelven a la mano y cuestan 0 en este turno."],
-      cacadora_lendas: ["Cazadora de Leyendas", "Al entrar: Rastrea una criatura de coste 5 o más. Cuesta 3 menos."],
+      cacadora_lendas: ["Cazadora de Leyendas", "Al entrar: Rastrea una criatura de coste 5 o más. Cuesta 2 menos."],
       parque: ["Parque Casi Seguro", "Rastrea dos criaturas de coste 5 o menos. Las elegidas entran directo en juego, sin activar Al entrar."]
     },
     passivas: {
-      lista_contatos: ["Lista de Contactos", "Rebuscar muestra 4 cartas en vez de 3."],
+      lista_contatos: ["Lista de Contactos", "Contactos Antiguos devuelve 2 cartas en vez de 1."],
       ultima_mensagem: ["Último Mensaje", "En cada combate, el primer Al descartar se activa dos veces."],
       contato_emergencia: ["Contacto de Emergencia", "En cada combate, la primera carta que elijas al Rebuscar cuesta 2 menos."],
       figurinha: ["Sticker", "Por cada 2 cartas que descartas, restaura 1 de vida de un personaje aliado aleatorio."],
@@ -4153,7 +4170,7 @@
       reposicao: ["Reemplazo", "La primera vez en cada turno que una criatura tuya muere, tu próxima criatura cuesta 1 menos. Solo vale para una criatura por turno."],
       equipe: ["Equipo Completo", "Empieza cada combate con un Suplente 1/1 en juego."],
       taxa: ["Cargo por Rescisión", "La primera vez en cada turno que una criatura tuya muere, inflige 1 de daño al héroe enemigo."],
-      treinamento: ["Entrenamiento Pesado", "Las criaturas con Tributo entran con +1/+1."],
+      treinamento: ["Entrenamiento Pesado", "Las criaturas con Tributo entran con +2/+2."],
       frete: ["Envío Exprés", "Tus criaturas con Embestida o Ímpetu tienen +1 de ataque."],
       folga: ["Cubrir el Turno", "Una vez por combate, cuando muera tu última criatura en juego, invoca dos Suplentes 1/1."],
       fila: ["Lista de Espera", "Cuando muera tu tercera criatura en cada combate, roba 2 cartas."],
@@ -4165,7 +4182,7 @@
       juramento: ["Juramento del Clan", "La primera vez en cada turno que una criatura tuya muere, tu arma recibe +1 de ataque."],
       cinto: ["Cinturón Lleno", "La primera vez que tu arma se rompa en cada combate, equipa un Kunai 2/2."],
       meditacao: ["Meditación Guiada", "En cada combate, el primer ataque de tu héroe a una criatura no recibe daño de vuelta."],
-      mira: ["Puntería de Arcade", "Tus Lanzamientos infligen +1 de daño."],
+      mira: ["Puntería de Arcade", "Tus Lanzamientos infligen +1 de daño. El primero de cada turno da +1 de durabilidad a tu arma."],
       overclock: ["Overclock", "Por cada 2 hechizos que juegues, inflige 1 de daño a un enemigo aleatorio."],
       turbinado: ["Cooler de Hielo", "Overclock inflige 2 de daño en vez de 1."],
       madrugada: ["Modo Madrugada", "Tu tercer hechizo en cada turno cuesta 2 menos."],
@@ -4176,12 +4193,12 @@
       ilimitada: ["Nube Ilimitada", "Empieza cada combate con 3 Scripts Listos más en el mazo."],
       colete: ["Chaleco Reforzado", "Empieza cada combate con 5 de vida más."],
       mochila: ["Mochila Grande", "Empieza cada combate con 1 carta más."],
-      cafeguilda: ["Café del Gremio", "En el primer turno de cada combate, ten 1 de maná más."],
-      capacete: ["Casco de Obra", "El primer daño que sufra tu héroe en cada combate se anula."],
+      cafeguilda: ["Café del Gremio", "Ten 1 de maná más en todos tus turnos."],
+      capacete: ["Casco de Obra", "Los 2 primeros daños que sufra tu héroe en cada combate se anulan."],
       kit: ["Kit de Emergencia", "Una vez por combate, al quedar con 8 de vida o menos, restaura 4."],
-      cupom: ["Cupón de Primera Compra", "Tu primera carta de costo 4 o más en cada combate cuesta 1 menos."],
+      cupom: ["Cupón de Primera Compra", "Tu primera carta de costo 3 o más en cada combate cuesta 1 menos."],
       pata_reserva: ["Pata de Repuesto", "Cada 2 turnos tuyos, al final del turno, inflige 1 de daño a la criatura enemiga con más vida, o al jefe si su mesa está vacía."],
-      segunda_chance: ["Segunda Oportunidad", "Una vez por combate, al llegar a 0 de vida, vuelve con 1."],
+      segunda_chance: ["Segunda Oportunidad", "Una vez por combate, al llegar a 0 de vida, vuelve con 10."],
       relogio: ["Reloj Adelantado", "Ten 1 de maná más en tus 2 primeros turnos de cada combate."],
       leve_dois: ["Lleva Dos", "La primera criatura que juegas en cada combate entra con una copia 1/1."],
       sem_descanso: ["Sin Descanso", "La primera criatura de costo hasta 2 que juegas en cada turno tiene Embestida."],
@@ -4768,6 +4785,9 @@
       "Precisa de uma criatura sua em campo.": "Necesitas una criatura tuya en juego.",
       "Sua mão está cheia.": "Tu mano está llena.",
       "Seu baralho acabou.": "Tu mazo se acabó.",
+      "A partir do turno 30, os dois heróis sofrem 1 de dano por turno, para nenhuma luta ficar sem fim.": "Desde el turno 30, los dos héroes sufren 1 de daño por turno, para que ningún combate sea eterno.",
+      "Mais vida para três chefes: Slime de Esgoto 18 (era 12), Esqueletos do Cemitério 24 (era 16) e Cogumelo Tóxico 22 (era 18).": "Más vida para tres jefes: Slime de Alcantarilla 18 (era 12), Esqueletos del Cementerio 24 (era 16) y Hongo Tóxico 22 (era 18).",
+      "A luta se arrasta! 1 de dano nos dois heróis por turno.": "¡El combate se alarga! 1 de daño a los dos héroes por turno.",
       "Classe nova": "Clase nueva",
       "E-Ghoul, a quarta classe, já liberada para todo mundo. Ela descarta cartas, tira cartas do descarte e invoca criaturas de lá.": "E-Ghoul, la cuarta clase, ya liberada para todos. Descarta cartas, quita cartas del descarte e invoca criaturas de allí.",
       "São três baralhos: Visualizou e Sumiu, Recaída (vença o Silverpawn com ela) e Cemitério de Pets (vença a rodada 10 com ela).": "Son tres mazos: Me Dejó en Visto, Recaída (vence a Silverpawn con ella) y Cementerio de Mascotas (vence la ronda 10 con ella).",
@@ -5537,6 +5557,18 @@
       "Ao jogar sua segunda magia no mesmo turno, cause 1 de dano a um inimigo aleatório.": "Al jugar tu segundo hechizo en el mismo turno, inflige 1 de daño a un enemigo aleatorio.",
       "Ao entrar: cause 2 de dano a uma criatura inimiga aleatória.": "Al entrar: inflige 2 de daño a una criatura enemiga aleatoria.",
       "Ao entrar: sua arma recebe +2 de ataque.": "Al entrar: tu arma recibe +2 de ataque.",
+      "Ao entrar: compre 2 cartas e restaure 3 de vida.": "Al entrar: roba 2 cartas y restaura 3 de vida.",
+      "Ao entrar: Rastrear uma criatura de custo 5 ou mais. Ela custa 3 a menos.": "Al entrar: Rastrea una criatura de coste 5 o más. Cuesta 3 menos.",
+      "Ao ser removido do descarte: é invocado e causa 3 de dano a um inimigo aleatório, duas vezes. Ao morrer: coloque uma cópia dele no seu descarte. A cópia não deixa outra.": "Al ser removido del descarte: es invocado e inflige 3 de daño a un enemigo aleatorio, dos veces. Al morir: pon una copia de él en tu descarte. La copia no deja otra.",
+      "Por 3 turnos: as cartas que você Revirar custam 2 a menos, e Revirar mostra 1 opção a menos.": "Por 3 turnos: las cartas que elijas al Rebuscar cuestan 2 menos, y Rebuscar muestra 1 opción menos.",
+      "Coloque 2 Petiscos no seu descarte. Ao ser removido, cada um dá +1/+1 a uma criatura sua aleatória.": "Pon 2 Premios en tu descarte. Al ser removido, cada uno da +1/+1 a una criatura tuya aleatoria.",
+      "Uma vez por luta, ao chegar a 0 de vida, volte com 1.": "Una vez por combate, al llegar a 0 de vida, vuelve con 1.",
+      "O primeiro dano que seu herói sofrer em cada luta é anulado.": "El primer daño que sufra tu héroe en cada combate se anula.",
+      "Sua primeira carta de custo 4 ou mais em cada luta custa 1 a menos.": "Tu primera carta de costo 4 o más en cada combate cuesta 1 menos.",
+      "No primeiro turno de cada luta, tenha 1 de mana a mais.": "En el primer turno de cada combate, ten 1 de maná más.",
+      "Seus arremessos causam +1 de dano.": "Tus Lanzamientos infligen +1 de daño.",
+      "Revirar mostra 4 cartas em vez de 3.": "Rebuscar muestra 4 cartas en vez de 3.",
+      "Criaturas com Tributo entram com +1/+1.": "Las criaturas con Tributo entran con +1/+1.",
       "Cause 1 de dano a um inimigo aleatório, duas vezes.": "Inflige 1 de daño a un enemigo aleatorio, dos veces.",
       "Overclock também ativa na sua quarta magia do turno.": "Overclock también se activa con tu cuarto hechizo del turno.",
       "A cada 3 turnos dele, rouba algo seu para sempre, ao acaso, e leva para a mão dele: a arma, uma criatura ou uma carta da mão.": "Cada 3 turnos suyos, roba algo tuyo para siempre, al azar, y lo lleva a su mano: el arma, una criatura o una carta de la mano.",
@@ -6194,7 +6226,7 @@
       round: 1,
       name: "Slime de Esgoto",
       icon: "🟢",
-      hp: 12,
+      hp: 18,
       passive: "divisao",
       mission: "Desentupir o esgoto real",
       tip: "Cria muros. Atropelar e Ímpeto ajudam.",
@@ -6218,7 +6250,7 @@
       round: 2,
       name: "Esqueletos do Cemitério",
       icon: "💀",
-      hp: 16,
+      hp: 24,
       passive: "ossoduro",
       mission: "Encerrar a festa no cemitério",
       tip: "Sacrificam os fracos para trazer cavaleiros.",
@@ -6228,7 +6260,7 @@
       round: 2,
       name: "Cogumelo Tóxico",
       icon: "🍄",
-      hp: 18,
+      hp: 22,
       passive: "oportunista",
       mission: "Vistoriar a horta suspeita",
       tip: "Enfraquece suas criaturas aos poucos.",
@@ -6655,16 +6687,37 @@
       ["Regras da luta", [
         "O baralho não acaba mais: quando fica vazio, as cartas do descarte voltam embaralhadas. O Quebra-Galho saiu do jogo. Vale também para os chefes.",
         "Do Além é uma palavra-chave nova: a carta fica no descarte quando o baralho recomeça. É das cartas da E-Ghoul que ativam ao serem removidas ou invocadas de lá.",
-        "O inimigo não fica mais parado diante de uma criatura grande: se puder matá-la em 2 turnos, ataca para desgastá-la."
+        "O inimigo não fica mais parado diante de uma criatura grande: se puder matá-la em 2 turnos, ataca para desgastá-la.",
+        "A partir do turno 30, os dois heróis sofrem 1 de dano por turno, para nenhuma luta ficar sem fim.",
+        "Mais vida para três chefes: Slime de Esgoto 18 (era 12), Esqueletos do Cemitério 24 (era 16) e Cogumelo Tóxico 22 (era 18)."
       ]]
     ],
     cartas: {
       ninja_meio: { text: "Ao entrar: cause 2 de dano a uma criatura inimiga aleatória." },
       batedora_carteiras: { text: "Ao entrar: sua arma recebe +2 de ataque." },
+      especialista_cofres: { text: "Ao entrar: compre 2 cartas e restaure 3 de vida." },
+      cacadora_lendas: { text: "Ao entrar: Rastrear uma criatura de custo 5 ou mais. Ela custa 3 a menos." },
+      cerberuszinho: { text: "Ao ser removido do descarte: é invocado e causa 3 de dano a um inimigo aleatório, duas vezes. Ao morrer: coloque uma cópia dele no seu descarte. A cópia não deixa outra." },
+      casa_assombrada: { text: "Por 3 turnos: as cartas que você Revirar custam 2 a menos, e Revirar mostra 1 opção a menos." },
+      pacote_petisco: { text: "Coloque 2 Petiscos no seu descarte. Ao ser removido, cada um dá +1/+1 a uma criatura sua aleatória." },
+      churrasco: { cost: 4 },
+      gosminha: { cost: 2 },
+      slimemedio: { cost: 3, atk: 1, hp: 2 },
+      slimegordo: { cost: 5, atk: 3 },
+      esqueleto: { atk: 1 },
+      esporo: { atk: 0, hp: 4 },
+      cogumelao: { atk: 2 },
       reacao: { cost: 1, text: "Cause 1 de dano a um inimigo aleatório, duas vezes." }
     },
     contrato: {},
     passivas: {
+      segunda_chance: { text: "Uma vez por luta, ao chegar a 0 de vida, volte com 1." },
+      capacete: { text: "O primeiro dano que seu herói sofrer em cada luta é anulado." },
+      cupom: { text: "Sua primeira carta de custo 4 ou mais em cada luta custa 1 a menos." },
+      cafeguilda: { text: "No primeiro turno de cada luta, tenha 1 de mana a mais." },
+      mira: { text: "Seus arremessos causam +1 de dano." },
+      lista_contatos: { text: "Revirar mostra 4 cartas em vez de 3." },
+      treinamento: { text: "Criaturas com Tributo entram com +1/+1." },
       overclock: { text: "Ao jogar sua segunda magia no mesmo turno, cause 1 de dano a um inimigo aleatório." },
       superaquecimento: { text: "Overclock também ativa na sua quarta magia do turno." }
     }
@@ -6827,11 +6880,11 @@
       g2.damage(g2.foeHero, 1);
       g2.ativa("taxa");
     } },
-    treinamento: { name: "Treinamento Pesado", icon: "🏋️", cls: "cacador", text: "Criaturas com Tributo entram com +1/+1.", onPlayCreature: (g2, c) => {
+    treinamento: { name: "Treinamento Pesado", icon: "🏋️", cls: "cacador", text: "Criaturas com Tributo entram com +2/+2.", onPlayCreature: (g2, c) => {
       if (g2.def(c).tribute) {
-        c.atk++;
-        c.hp++;
-        c.maxHp++;
+        c.atk += 2;
+        c.hp += 2;
+        c.maxHp += 2;
         g2.ativa("treinamento");
       }
     } },
@@ -6957,7 +7010,7 @@
       g2.side.once.planoB = true;
       g2.ativa("plano_b");
     } },
-    mira: { name: "Mira de Fliperama", icon: "🕹️", cls: "shinobi", text: "Seus arremessos causam +1 de dano.", throwBonus: 1 }
+    mira: { name: "Mira de Fliperama", icon: "🕹️", cls: "shinobi", text: "Seus arremessos causam +1 de dano. O primeiro de cada turno dá +1 de durabilidade à sua arma.", throwBonus: 1, throwDur: 1 }
   };
 
   // src/data/passives/eghoul.js
@@ -6969,10 +7022,12 @@
       text: "A cada 2 turnos seus, no início do turno, uma carta aleatória do seu descarte volta para a mão. Ela conta como Revirada.",
       conta: (side) => 2 - side.turns % 2,
       onTurnStart: (g2) => {
-        if (g2.side.turns % 2 === 0 && g2.pileToHand()) g2.ativa("contatos_antigos");
+        if (g2.side.turns % 2) return;
+        const n = 1 + g2.side.passives.filter((id) => id === "lista_contatos").length;
+        for (let i = 0; i < n && g2.pileToHand(); i++) if (!i) g2.ativa("contatos_antigos");
       }
     },
-    lista_contatos: { name: "Lista de Contatos", icon: "📒", cls: "eghoul", text: "Revirar mostra 4 cartas em vez de 3.", rummageMore: 1 },
+    lista_contatos: { name: "Lista de Contatos", icon: "📒", cls: "eghoul", text: "Contatos Antigos devolve 2 cartas em vez de 1." },
     ultima_mensagem: { name: "Última Mensagem", icon: "✉️", cls: "eghoul", text: "Em cada luta, o primeiro Ao descartar ativa duas vezes.", dobraPrimeiro: true },
     contato_emergencia: { name: "Contato de Emergência", icon: "🆘", cls: "eghoul", text: "Em cada luta, a primeira carta que você Revirar custa 2 a menos.", rummageCoupon: 2 },
     figurinha: { name: "Figurinha", icon: "🧷", cls: "eghoul", text: "A cada 2 cartas que você descarta, restaure 1 de vida de um personagem aliado aleatório.", onDiscard: (g2) => {
@@ -7007,13 +7062,13 @@
   var gerais = {
     colete: { name: "Colete Reforçado", icon: "🦺", cls: "geral", text: "Comece cada luta com 5 de vida a mais.", extraHp: 5 },
     mochila: { name: "Mochila Grande", icon: "🎒", cls: "geral", text: "Comece cada luta com 1 carta a mais.", extraCards: 1 },
-    cafeguilda: { name: "Café da Guilda", icon: "☕", cls: "geral", text: "No primeiro turno de cada luta, tenha 1 de mana a mais.", firstTurnMana: 1 },
-    capacete: { name: "Capacete de Obra", icon: "⛑️", cls: "geral", text: "O primeiro dano que seu herói sofrer em cada luta é anulado.", onBattleStart: (g2) => {
-      g2.side.shield++;
+    cafeguilda: { name: "Café da Guilda", icon: "☕", cls: "geral", text: "Tenha 1 de mana a mais em todos os seus turnos.", extraMana: 1 },
+    capacete: { name: "Capacete de Obra", icon: "⛑️", cls: "geral", text: "Os 2 primeiros danos que seu herói sofrer em cada luta são anulados.", onBattleStart: (g2) => {
+      g2.side.shield += 2;
       g2.ativa("capacete");
     } },
     kit: { name: "Kit de Emergência", icon: "🩹", cls: "geral", text: "Uma vez por luta, ao ficar com 8 de vida ou menos, restaure 4.", rescue: { ate: 8, cura: 4 } },
-    cupom: { name: "Cupom de Primeira Compra", icon: "🏷️", cls: "geral", text: "Sua primeira carta de custo 4 ou mais em cada luta custa 1 a menos.", coupon: { min: 4, menos: 1 } }
+    cupom: { name: "Cupom de Primeira Compra", icon: "🏷️", cls: "geral", text: "Sua primeira carta de custo 3 ou mais em cada luta custa 1 a menos.", coupon: { min: 3, menos: 1 } }
   };
 
   // src/data/passives/boss.js
@@ -7026,7 +7081,7 @@
       g2.damage(id, 1);
       g2.ativa("pata_reserva");
     } },
-    segunda_chance: { name: "Segunda Chance", icon: "💗", boss: true, cls: "geral", text: "Uma vez por luta, ao chegar a 0 de vida, volte com 1.", secondLife: 1 },
+    segunda_chance: { name: "Segunda Chance", icon: "💗", boss: true, cls: "geral", text: "Uma vez por luta, ao chegar a 0 de vida, volte com 10.", secondLife: 10 },
     relogio: { name: "Relógio Adiantado", icon: "⏰", boss: true, cls: "geral", text: "Tenha 1 de mana a mais nos seus 2 primeiros turnos de cada luta.", earlyMana: 2 },
     leve_dois: { name: "Leve Dois", icon: "👯", boss: true, cls: "cacador", text: "A primeira criatura que você joga em cada luta entra com uma cópia 1/1.", onCreatureIn: (g2, c) => {
       if (once(g2.side.once, "leve_dois")) {
@@ -7480,6 +7535,7 @@
   var START_HAND = 3;
   var HAND_LIMIT = 7;
   var MAX_MANA = 7;
+  var LONG_FIGHT = 30;
   var ENEMY_EXTRA_MANA = 1;
   var UNLOCK_ENEMY = "silverpawn";
   var LAST_ROUND = 10;
@@ -7659,7 +7715,7 @@
     side.immune = false;
     side.turns++;
     side.maxMana = Math.min(MAX_MANA, side.maxMana + 1);
-    side.mana = side.maxMana + (side.turns === 1 ? side.passives.reduce((n, id) => n + (PASSIVES[id].firstTurnMana || 0), 0) : 0) + side.passives.filter((id) => side.turns <= (PASSIVES[id].earlyMana || 0)).length;
+    side.mana = side.maxMana + side.passives.reduce((n, id) => n + (PASSIVES[id].extraMana || 0), 0) + side.passives.filter((id) => side.turns <= (PASSIVES[id].earlyMana || 0)).length;
     side.mana = Math.max(0, side.mana - side.manaDebt);
     side.manaDebt = 0;
     for (const x of ["player", "enemy"]) {
@@ -7702,7 +7758,14 @@
     for (const c of [...b2.sides[other(s)].board, ...side.board]) for (const q of [...c.equips]) if (q.by === s) def(q).onTick?.(ctx(b2, s, { self: c.uid }));
     for (const c of [...side.board]) if (c.hp > 0 && !b2.winner) def(c).onTurnStart?.(ctx(b2, s, { self: c.uid }));
     resolveDeaths(b2);
+    if (!b2.winner && s === "player" && side.turns >= LONG_FIGHT) arrasta(b2, side.turns);
     if (!b2.winner) draw(b2, s);
+  }
+  function arrasta(b2, turno) {
+    if (turno === LONG_FIGHT) emit(b2, "banner", { text2: t("A luta se arrasta! 1 de dano nos dois heróis por turno.") });
+    for (const x of ["enemy", "player"]) damageHero(b2, x, 1);
+    resolveDeaths(b2);
+    b2.cut = false;
   }
   function endTurn(b2) {
     if (b2.phase !== "main" || b2.winner) return;
@@ -8088,6 +8151,12 @@
   };
   function throwPower(b2, s, { quebra = false, kunai: kunai4 = false } = {}) {
     const side = b2.sides[s], bonus = side.passives.reduce((n2, p2) => n2 + (PASSIVES[p2].throwBonus || 0), 0);
+    const dur = side.passives.find((p2) => PASSIVES[p2].throwDur);
+    if (dur && side.weapon && !quebra && !side.turn.mira) {
+      side.turn.mira = true;
+      side.weapon.dur += PASSIVES[dur].throwDur;
+      ativa(b2, s, dur);
+    }
     if (kunai4 || !side.weapon) return 1 + bonus;
     const n = getWeaponAtk(b2, s);
     if (quebra) breakWeapon(b2, s);
@@ -8913,7 +8982,7 @@
     if (e2.tipo === "embaralhar") return side.hand;
     if (e2.tipo === "remover" || e2.tipo === "copiar") return side.discard.filter((c) => c.uid !== e2.fora);
     if (e2.tipo === "fofoca") return foe.discard;
-    if (e2.tipo === "revirar") return side.hand.length >= HAND_LIMIT ? [] : shuffle(b2, side.discard.filter((c) => c.uid !== e2.fora)).slice(0, Math.max(1, REVIRA + side.passives.reduce((n, id) => n + (PASSIVES[id].rummageMore || 0), 0) - side.fields.reduce((n, f) => n + (def(f).rummageLess || 0), 0)));
+    if (e2.tipo === "revirar") return side.hand.length >= HAND_LIMIT ? [] : shuffle(b2, side.discard.filter((c) => c.uid !== e2.fora)).slice(0, REVIRA);
     if (e2.tipo === "invocar") return openSlots(b2, s).length ? sorteadas(b2, (e2.dele ? foe : side).discard.filter((c) => voltavel(c, e2.max))) : [];
     return foe.board.filter((c) => c.hp > 0).map((c) => ({ uid: c.uid, id: c.id }));
   }
@@ -15944,7 +16013,7 @@ ${moeda(796, 922)}${moeda(768, 934)}${moeda(806, 942)}</g>`);
     for (const k in AJUSTES) ajusta(k, AJUSTES[k].padrao);
     mudaQualidade(null);
   };
-  function arrasta(el) {
+  function arrasta2(el) {
     const k = el.dataset.ajuste;
     if (!k) return;
     const a = AJUSTES[k];
@@ -19630,9 +19699,9 @@ ${liberou3 ? `<div class="liberou fim"><b>${t("Baralho liberado: {0}", CLASSES[r
       ajustes();
     }
   };
-  $2("#cartas").addEventListener("input", (e2) => arrasta(e2.target));
+  $2("#cartas").addEventListener("input", (e2) => arrasta2(e2.target));
   $2("#cartas").addEventListener("change", (e2) => {
-    const k = arrasta(e2.target);
+    const k = arrasta2(e2.target);
     if (k === "efeitos") som(...somDaSineta());
     else if (k === "velocidade") pulo(e2.target.nextElementSibling);
   });

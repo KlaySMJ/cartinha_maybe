@@ -79,10 +79,10 @@ test('inimigo travado: desgasta a criatura grande se der para matá-la em 2 turn
     const x = setup({ mine: ['ogro'], foes }); x.m[0].hp = vida ?? x.m[0].hp; x.b.active = 'enemy'; x.e.mana = 20;
     x.e.hand = mao.map((id, i) => ({ uid: 900 + i, id })); return { ...x, a: enemyAction(x.b) };
   };
-  const pequenas = luta(['esqueleto', 'esqueleto']), forca = 2 * B.getAtk(pequenas.b, pequenas.f[0]), hp = pequenas.m[0].hp;
+  const pequenas = luta(['gosminha', 'gosminha']), forca = 2 * B.getAtk(pequenas.b, pequenas.f[0]), hp = pequenas.m[0].hp;
   assert.ok(forca < hp); assert.notEqual(pequenas.a.t, 'attack'); // nem em 2 turnos: espera
-  const reforco = luta(['esqueleto', 'esqueleto'], ['carregadores', 'carregadores']);
+  const reforco = luta(['gosminha', 'gosminha'], ['carregadores', 'carregadores']);
   assert.equal(reforco.a.t, 'attack'); assert.equal(reforco.a.target, reforco.m[0].uid);
-  const mista = luta(['carregadores', 'esqueleto'], ['carregadores', 'carregadores'], 6), fraca = [...mista.f].sort((p, q) => value(mista.b, p) - value(mista.b, q))[0];
+  const mista = luta(['carregadores', 'gosminha'], ['carregadores', 'carregadores'], 6), fraca = [...mista.f].sort((p, q) => value(mista.b, p) - value(mista.b, q))[0];
   assert.equal(mista.a.t, 'attack'); assert.equal(mista.a.uid, fraca.uid);
 });

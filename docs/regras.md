@@ -42,6 +42,7 @@ Uma guilda de fantasia medieval tentou invocar heróis lendários e errou. Viera
 - Voltam todas as que estão no descarte: magias usadas, criaturas mortas, equipamentos, cartas descartadas e cartas geradas na luta. Fichas não vão para o descarte, então não voltam. Cartas removidas também não.
 - **Do Além:** a carta com essa palavra-chave não sai do descarte para o deck, nem por outros efeitos (Textão, Restaurar Sistema). Têm Do Além as que ativam ao serem removidas ou invocadas do descarte: Petisco, Furão, Cachorrinho, Peixinho da Descarga, Sumi da Sua Vida, Cerberuszinho, Crush Zumbi e os Ex Nerd, da Academia, Tóxico, Músico e Ciumento.
 - Com o deck e o descarte vazios, a compra não acontece. Ninguém perde por fim de deck, e o Quebra-Galho saiu do jogo.
+- **Luta arrastada (aprovada por K, 30/12):** a partir do turno 30 do jogador, os dois heróis sofrem 1 de dano no início de cada turno dele. É para nenhuma luta ficar sem fim. Empate é derrota.
 - A regra vale para os dois lados.
 
 ## 1.4 Ataque
@@ -493,7 +494,7 @@ Siga o rastro e leve o bicho que encontrar.
 | Fotógrafa da Natureza | Criatura | 3 | 2/4. Uma vez por turno, quando você joga uma criatura rastreada, compre 1 carta. |
 | Zoológico Clandestino | Magia comum | 4 | Rastrear duas criaturas de custo 5 ou menos. |
 | Empregado Assustado | Criatura | 4 | 3/4. Ao entrar: gere na sua mão uma criatura rastreada aleatória. |
-| Caçadora de Lendas ★ | Criatura | 5 | 4/4. Ao entrar: Rastrear uma criatura de custo 5 ou mais. Ela custa 3 a menos. |
+| Caçadora de Lendas ★ | Criatura | 5 | 4/4. Ao entrar: Rastrear uma criatura de custo 5 ou mais. Ela custa 2 a menos. |
 | Parque Quase Seguro ★ | Magia comum | 6 | Rastrear duas criaturas de custo 5 ou menos. As escolhidas entram direto em campo, sem ativar o Ao entrar. |
 
 **Passivas:** Faro Fino: Rastrear mostra 4 criaturas em vez de 3. Carteirinha do Parque: Em cada luta, a primeira criatura rastreada que você joga custa 2 a menos.
@@ -518,7 +519,7 @@ Entre, faça o serviço e suma. Depois, entre de novo.
 | Carta | Tipo | Custo | Atributos e texto |
 |---|---|---|---|
 | Dupla de Assalto | Criatura | 2 | 3/3. Recuar. Ao entrar: se outra criatura sua entrou neste turno, cause 3 de dano a um inimigo aleatório. |
-| Especialista em Cofres | Criatura | 4 | 2/5. Recuar. Ao entrar: compre 2 cartas e restaure 3 de vida. |
+| Especialista em Cofres | Criatura | 4 | 2/5. Recuar. Ao entrar: compre 2 cartas. |
 | Chefe do Clã | Criatura | 5 | 4/5. Ao entrar: repete o Ao entrar das suas outras criaturas. |
 | Porta dos Fundos | Magia de campo | 2 | Por 3 turnos: a primeira criatura que você joga em cada turno custa 2 a menos. |
 | Adaga Cerimonial | Arma | 2 | 2/3. Quando uma criatura sua entra, esta arma recebe +2 de ataque neste turno. |
@@ -660,7 +661,7 @@ O Namorado Vampiro não pode ser rastreado, e o inimigo o trata como alvo prefer
 | Carta | Tipo | Custo | Texto |
 |---|---|---|---|
 | Peixinho da Descarga | Criatura | 1 | 1/2. Ao ser removido do descarte: compre 1 carta. |
-| Pacote de Petisco | Magia | 1 | Coloque 2 Petiscos no seu descarte. Ao ser removido, cada um dá +1/+1 a uma criatura sua aleatória. |
+| Pacote de Petisco | Magia | 1 | Coloque 2 Petiscos no seu descarte e compre 1 carta. Ao ser removido, cada um dá +1/+1 a uma criatura sua aleatória. |
 | Fingir de Morto | Magia | 2 | Remova 1 carta do seu descarte. Cause a uma criatura dano igual ao custo dela mais 1. |
 | Jabuti Preguiçoso | Criatura | 3 | 1/6. Uma vez por turno, quando você remove uma carta do seu descarte, restaure 2 de vida. |
 | Coelha Zumbi | Criatura | 3 | 2/3. Ímpeto. Ao entrar: você e o inimigo descartam 1 carta. |
@@ -670,13 +671,13 @@ O Namorado Vampiro não pode ser rastreado, e o inimigo o trata como alvo prefer
 
 | Carta | Tipo | Custo | Texto |
 |---|---|---|---|
-| Casa Assombrada ★ | Magia de campo | 3 | Por 3 turnos: as cartas que você Revirar custam 2 a menos, e Revirar mostra 1 opção a menos. |
+| Casa Assombrada ★ | Magia de campo | 3 | Por 3 turnos: as cartas que você Revirar custam 2 a menos. |
 | Ex Vampiro ★ | Criatura | 3 | 4/2. Investida. Uma vez por luta, ao morrer, descarte 1 carta para invocá-lo de novo. |
 | Mais uma Vez! ★ | Magia | 3 | Escolha 2 cartas do seu descarte. Gere uma cópia de uma na sua mão e uma cópia da outra no descarte. |
 | Rainha do Drama ★ | Criatura | 4 | 3/5. Uma vez por turno, um Ao descartar seu ativa duas vezes. |
 | Sumi da Sua Vida ★ | Magia | 4 | Ao jogar ou ao ser removida do descarte: destrua uma criatura inimiga aleatória. |
 | Noiva Carniçal ★ | Criatura | 5 | 4/4. Ao entrar: invoque do seu descarte duas criaturas de custo 3 ou menos, entre 3 sorteadas. |
-| Cerberuszinho ★ | Criatura | 5 | 5/5. Investida. Ao ser removido do descarte: é invocado e causa 3 de dano a um inimigo aleatório, duas vezes. Ao morrer: coloque uma cópia dele no seu descarte. A cópia não deixa outra. |
+| Cerberuszinho ★ | Criatura | 5 | 5/5. Investida. Ao ser removido do descarte: é invocado e causa 2 de dano a um inimigo aleatório, duas vezes. Ao morrer: coloque uma cópia dele no seu descarte. A cópia não deixa outra. |
 | Baile dos Mortos ★ | Magia | 6 | Encha a sua mesa com criaturas aleatórias do seu descarte. |
 
 **Fichas**
@@ -690,7 +691,7 @@ O Namorado Vampiro não pode ser rastreado, e o inimigo o trata como alvo prefer
 
 ### Passivas e poderes
 
-- **Lista de Contatos**: Revirar mostra 4 cartas em vez de 3.
+- **Lista de Contatos**: Contatos Antigos devolve 2 cartas em vez de 1.
 - **Última Mensagem**: Em cada luta, o primeiro Ao descartar ativa duas vezes.
 - **Contato de Emergência**: Em cada luta, a primeira carta que você Revirar custa 2 a menos.
 - **Figurinha**: A cada 2 cartas que você descarta, restaure 1 de vida de um personagem aliado aleatório.
@@ -730,15 +731,15 @@ Todos são sugestões. **[S39]** Cada um ensina uma parte do jogo.
 | 2 | Lobo Veloz | 3 | 3/2. Investida. |
 | 2 | Uivo (magia) | 1 | Criaturas aliadas recebem +1 de ataque neste turno. |
 
-**Slime de Esgoto (12 de vida).** Ensina a passar por muros e o valor de Atropelar. *Divisão Celular:* A cada 5 criaturas dele que morrem, ele invoca uma Gosmícula 0/1. As Gosmículas também contam; as fichas que o Slime Médio deixa (Gotinhas), não.
+**Slime de Esgoto (18 de vida).** Ensina a passar por muros e o valor de Atropelar. *Divisão Celular:* A cada 5 criaturas dele que morrem, ele invoca uma Gosmícula 0/1. As Gosmículas também contam; as fichas que o Slime Médio deixa (Gotinhas), não.
 
 | Qtd. | Carta | Custo | Texto |
 |---|---|---|---|
-| 3 | Gosminha | 2 | 1/1. Ao entrar: invoque uma Gosmícula 0/1. |
+| 3 | Gosminha | 1 | 1/1. Ao entrar: invoque uma Gosmícula 0/1. |
 | 3 | Gelatina de Festa | 1 | 1/2. Ao morrer: uma criatura aliada aleatória recebe +1/+1. |
 | 1 | Slime Fominha | 4 | 2/2. Ao entrar: devore suas outras criaturas e receba +2/+2 para cada uma. |
-| 3 | Slime Médio | 3 | 1/2. Ao morrer: invoque uma ficha 1/1. |
-| 2 | Slime Gordo | 5 | 3/4. Ao morrer: invoque um Slime Médio. |
+| 3 | Slime Médio | 2 | 2/3. Ao morrer: invoque uma ficha 1/1. |
+| 2 | Slime Gordo | 4 | 4/4. Ao morrer: invoque um Slime Médio. |
 
 ## Rodada 2: decks de 15 cartas, com passiva
 
@@ -753,24 +754,24 @@ Todos são sugestões. **[S39]** Cada um ensina uma parte do jogo.
 | 2 | Chefe Goblin | 4 | 3/4. Ao entrar: seus outros goblins recebem +1/+1. |
 | 2 | Faca Enferrujada (equipamento) | 1 | +2 de ataque. |
 
-**Esqueletos do Cemitério (16 de vida).** Apresentam o tributo. *Osso Duro de Roer:* A cada 3 turnos dele, recebe um Cavaleiro Ossudo na mão.
+**Esqueletos do Cemitério (24 de vida).** Apresentam o tributo. *Osso Duro de Roer:* A cada 3 turnos dele, recebe um Cavaleiro Ossudo na mão.
 
 | Qtd. | Carta | Custo | Texto |
 |---|---|---|---|
-| 3 | Esqueleto | 1 | 1/2 |
+| 3 | Esqueleto | 1 | 2/2 |
 | 3 | Arqueiro Esqueleto | 2 | 2/2. Ao entrar: cause 1 de dano a uma criatura. |
 | 1 | Carregadores de Caixão | 3 | 2/3. Ao morrer: invoque um Esqueleto, Arqueiro Esqueleto ou Cavaleiro Ossudo aleatório. |
 | 3 | Cavaleiro Ossudo | 3 | 4/3. Tributo 1. |
 | 2 | Mexer o Esqueleto (campo) | 2 | Por 4 turnos: no fim do turno do dono, invoque um Esqueleto, Arqueiro Esqueleto ou Cavaleiro Ossudo aleatório. |
 | 3 | Reerguer (magia) | 2 | Invoque a última criatura sua que morreu, exceto fichas. |
 
-**Cogumelo Tóxico (18 de vida).** Apresenta maldições e magias de campo. *Fungo Oportunista:* Quando uma criatura do jogador perde ataque por uma maldição dele, ele compra 1 carta.
+**Cogumelo Tóxico (22 de vida).** Apresenta maldições e magias de campo. *Fungo Oportunista:* Quando uma criatura do jogador perde ataque por uma maldição dele, ele compra 1 carta.
 
 | Qtd. | Carta | Custo | Texto |
 |---|---|---|---|
-| 3 | Esporo | 1 | 0/4 |
+| 3 | Esporo | 1 | 2/3 |
 | 2 | Cogumelo da Caverna | 2 | 1/1. A criatura que matar esta em combate é equipada com um Mofo, se sobreviver. |
-| 3 | Cogumelão | 3 | 2/5 |
+| 3 | Cogumelão | 3 | 4/5 |
 | 1 | Cogumelo do Prado | 3 | 2/3. Ao entrar: invoque uma cópia de um cogumelo aleatório dele que morreu nesta luta. |
 | 3 | Mofo (maldição) | 1 | A criatura recebe -2 de ataque, até o mínimo de 0. |
 | 3 | Nuvem de Esporos (campo) | 3 | Por 2 turnos: no início do turno do inimigo, cause 1 de dano às criaturas do jogador. |
@@ -1231,17 +1232,17 @@ Para as recompensas funcionarem, foi preciso criar cartas e passivas que não es
 |---|---|---|
 | Equipe Completa | Caçador | Comece cada luta com um Substituto 1/1 em campo. |
 | Taxa de Rescisão | Caçador | Na primeira vez em cada turno que uma criatura sua morre, cause 1 de dano ao herói inimigo. |
-| Treinamento Pesado | Caçador | Criaturas com Tributo entram com +1/+1. |
+| Treinamento Pesado | Caçador | Criaturas com Tributo entram com +2/+2. |
 | Frete Expresso | Caçador | Suas criaturas com Investida ou Ímpeto têm +1 de ataque. |
 | Cobrindo Folga | Caçador | Uma vez por luta, quando sua última criatura em campo morrer, invoque dois Substitutos 1/1. |
 | Fila de Espera | Caçador | Quando sua terceira criatura morrer em cada luta, compre 2 cartas. |
 | Kit de Boas-Vindas | Caçador | A primeira criatura que você equipar em cada luta recebe +1/+1 a mais. |
 | Colete Reforçado | Geral | Comece cada luta com 5 de vida a mais. |
 | Mochila Grande | Geral | Comece cada luta com 1 carta a mais. |
-| Café da Guilda | Geral | No primeiro turno de cada luta, tenha 1 de mana a mais. |
-| Capacete de Obra | Geral | O primeiro dano que seu herói sofrer em cada luta é anulado. |
+| Café da Guilda | Geral | Tenha 1 de mana a mais em todos os seus turnos. |
+| Capacete de Obra | Geral | Os 2 primeiros danos que seu herói sofrer em cada luta são anulados. |
 | Kit de Emergência | Geral | Uma vez por luta, ao ficar com 8 de vida ou menos, restaure 4. |
-| Cupom de Primeira Compra | Geral | Sua primeira carta de custo 4 ou mais em cada luta custa 1 a menos. |
+| Cupom de Primeira Compra | Geral | Sua primeira carta de custo 3 ou mais em cada luta custa 1 a menos. |
 
 ## Recompensas: Shinobi [S42]
 
@@ -1278,7 +1279,7 @@ Para as recompensas funcionarem, foi preciso criar cartas e passivas que não es
 | Juramento do Clã | Na primeira vez em cada turno que uma criatura sua morre, sua arma recebe +1 de ataque. |
 | Cinto Cheio | Na primeira vez que sua arma quebrar em cada luta, equipe uma Kunai 2/2. |
 | Meditação Guiada | Em cada luta, o primeiro ataque do seu herói a uma criatura não recebe dano de volta. |
-| Mira de Fliperama | Seus arremessos causam +1 de dano. |
+| Mira de Fliperama | Seus arremessos causam +1 de dano. O primeiro de cada turno dá +1 de durabilidade à sua arma. |
 
 ## Recompensas: Hacker [S43]
 
@@ -1338,7 +1339,7 @@ Depois do Silverpawn, a oferta mistura estas com as passivas normais que você a
 | Passiva | Origem | Texto |
 |---|---|---|
 | Pata Reserva | Geral | A cada 2 turnos seus, no fim do turno, cause 1 de dano à criatura inimiga com mais vida, ou ao chefe se a mesa dele estiver vazia. |
-| Segunda Chance | Geral | Uma vez por luta, ao chegar a 0 de vida, volte com 1. |
+| Segunda Chance | Geral | Uma vez por luta, ao chegar a 0 de vida, volte com 10. |
 | Relógio Adiantado | Geral | Tenha 1 de mana a mais nos seus 2 primeiros turnos de cada luta. |
 | Leve Dois | Caçador | A primeira criatura que você joga em cada luta entra com uma cópia 1/1. |
 | Sem Descanso | Caçador | A primeira criatura de custo até 2 que você joga em cada turno tem Investida. |
@@ -1442,7 +1443,7 @@ Uma passiva "ativa" quando faz efeito: na hora em que dá o desconto, causa o da
 | Carta | Grupo | Tipo | Custo | Atributos e texto | Como liberar |
 |---|---|---|---|---|---|
 | Hidra de Estimação | Especial do Caçador | Criatura | 5 | 4/4. Ao morrer: invoque 2 Hidras 2/2, que não têm esse efeito. | Ponha 150 criaturas em campo com o Caçador. |
-| Confra | Especial do Caçador | Magia comum | 4 | Suas criaturas recebem +2/+2. | Cause 15 de dano em um golpe de uma única criatura com o Caçador. |
+| Confra | Especial do Caçador | Magia comum | 3 | Suas criaturas recebem +2/+2. | Cause 15 de dano em um golpe de uma única criatura com o Caçador. |
 | Dublê de Risco | Especial do Shinobi | Criatura | 4 | 3/4. Ao entrar: ganhe 1 Fumaça. Seu herói pode atacar mais uma vez neste turno. | Anule 40 danos com Fumaça. |
 | Motosserra Cerimonial | Especial do Shinobi | Arma | 5 | 3 de ataque, 3 de durabilidade. Depois de cada golpe: cause 1 de dano a todas as criaturas inimigas. | Ataque com uma arma de 16 ou mais de ataque. |
 | Formatar o Reino | Especial do Hacker | Magia comum | 4 | Cale todas as criaturas inimigas e cause 1 de dano a cada uma. | Prenda 40 maldições em criaturas inimigas. |

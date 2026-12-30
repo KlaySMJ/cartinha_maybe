@@ -6,6 +6,7 @@ export const SLOTS = 3;
 export const START_HAND = 3;
 export const HAND_LIMIT = 7;
 export const MAX_MANA = 7;
+export const LONG_FIGHT = 30; // do turno 30 em diante, os dois heróis sofrem 1 de dano por turno
 export const ENEMY_EXTRA_MANA = 1; // o inimigo compensa jogar em segundo: começa com 2 e chega a 7 um turno antes
 export const UNLOCK_ENEMY = 'silverpawn'; // vencer este inimigo libera o segundo baralho da classe e o quinto tipo de carta. As recompensas novas dos tipos antigos valem desde a primeira run
 

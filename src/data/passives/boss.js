@@ -8,7 +8,7 @@ export const boss = {
     const alvo = g.theirs().sort((x, y) => y.hp - x.hp)[0], id = alvo ? alvo.uid : g.foeHero;
     g.show('paw', { target: id, side: 'player' }); g.damage(id, 1); g.ativa('pata_reserva');
   } },
-  segunda_chance: { name: 'Segunda Chance', icon: '💗', boss: true, cls: 'geral', text: 'Uma vez por luta, ao chegar a 0 de vida, volte com 1.', secondLife: 1 },
+  segunda_chance: { name: 'Segunda Chance', icon: '💗', boss: true, cls: 'geral', text: 'Uma vez por luta, ao chegar a 0 de vida, volte com 10.', secondLife: 10 },
   relogio: { name: 'Relógio Adiantado', icon: '⏰', boss: true, cls: 'geral', text: 'Tenha 1 de mana a mais nos seus 2 primeiros turnos de cada luta.', earlyMana: 2 },
 
   leve_dois: { name: 'Leve Dois', icon: '👯', boss: true, cls: 'cacador', text: 'A primeira criatura que você joga em cada luta entra com uma cópia 1/1.', onCreatureIn: (g, c) => { if (once(g.side.once, 'leve_dois')) { g.copy(c); g.ativa('leve_dois'); } } },

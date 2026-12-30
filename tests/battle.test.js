@@ -354,7 +354,7 @@ test('Lobo Solitário: Filhote fere, Cinzento em dupla e +1 de vida para quem es
 test('Slime de Esgoto: Gosmícula ao entrar, Slime Médio ao morrer e a cada 5 mortes, sem contar as Gotinhas', () => {
   const { b, e, f, m } = setup({ enemy: 'slime', foes: ['slimegordo'], mine: ['orc', 'cavaleiro'] }), nomes = () => e.board.map(c => c.id).sort();
   B.attack(b, m[0].uid, f[0].uid); assert.deepEqual(nomes(), ['slimemedio']); assert.equal(e.tally, 1);
-  B.attack(b, m[1].uid, e.board[0].uid); assert.deepEqual(nomes(), ['gosma_ficha']); assert.equal(e.discard.filter(c => c.id === 'slimemedio').length, 0);
+  e.board[0].hp = 1; B.attack(b, m[1].uid, e.board[0].uid); assert.deepEqual(nomes(), ['gosma_ficha']); assert.equal(e.discard.filter(c => c.id === 'slimemedio').length, 0);
   m[0].attacks = 1; B.attack(b, m[0].uid, e.board[0].uid); assert.deepEqual(nomes(), []); assert.equal(e.tally, 2, 'a Gotinha não conta'); e.tally = 4;
   B.endTurn(b); e.mana = 9; e.hand = [{ uid: 900, id: 'gosminha' }]; B.playCard(b, 'enemy', 900); assert.deepEqual(nomes(), ['gosmicula', 'gosminha']);
   e.board.find(c => c.id === 'gosmicula').hp = 0; resolveDeaths(b); assert.equal(e.tally, 5); assert.deepEqual(nomes(), ['gosmicula', 'gosminha'], 'a quinta morte traz outra');

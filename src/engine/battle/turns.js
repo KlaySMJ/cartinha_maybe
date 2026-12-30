@@ -1,9 +1,9 @@
 import { t } from '../../idiomas/index.js';
 import { PASSIVES } from '../../data/passives/index.js';
-import { MAX_MANA } from '../../data/config.js';
+import { LONG_FIGHT, MAX_MANA } from '../../data/config.js';
 import { resolveDeaths } from './deaths.js';
 import { choose } from './actions.js';
-import { aoAcaso, ctx, draw, ESCOLHA_DE_CARTA, dropField, sendBack, summon, tickHeroPoison, tickPoison } from './effects.js';
+import { aoAcaso, ctx, damageHero, draw, ESCOLHA_DE_CARTA, dropField, sendBack, summon, tickHeroPoison, tickPoison } from './effects.js';
 import { emit } from './events.js';
 import { def, other } from './queries.js';
 import { improveWeapon, weaponTurnEnd, weaponTurnStart } from './weapons.js';
@@ -14,7 +14,7 @@ export function startTurn(b, s) {
   side.immune = false;
   side.turns++;
   side.maxMana = Math.min(MAX_MANA, side.maxMana + 1);
-  side.mana = side.maxMana + (side.turns === 1 ? side.passives.reduce((n, id) => n + (PASSIVES[id].firstTurnMana || 0), 0) : 0) + side.passives.filter(id => side.turns <= (PASSIVES[id].earlyMana || 0)).length;
+  side.mana = side.maxMana + side.passives.reduce((n, id) => n + (PASSIVES[id].extraMana || 0), 0) + side.passives.filter(id => side.turns <= (PASSIVES[id].earlyMana || 0)).length;
   side.mana = Math.max(0, side.mana - side.manaDebt); side.manaDebt = 0; // Cheat de Mana
   for (const x of ['player', 'enemy']) { b.sides[x].lastHurt = !!b.sides[x].turn.hurt; b.sides[x].turn = {}; }
   side.cardsPlayed = side.creaturesPlayed = side.spellsPlayed = 0;
@@ -39,7 +39,14 @@ export function startTurn(b, s) {
   for (const c of [...b.sides[other(s)].board, ...side.board]) for (const q of [...c.equips]) if (q.by === s) def(q).onTick?.(ctx(b, s, { self: c.uid }));
   for (const c of [...side.board]) if (c.hp > 0 && !b.winner) def(c).onTurnStart?.(ctx(b, s, { self: c.uid }));
   resolveDeaths(b);
+  if (!b.winner && s === 'player' && side.turns >= LONG_FIGHT) arrasta(b, side.turns);
   if (!b.winner) draw(b, s);
+}
+// Luta arrastada: os dois heróis se cansam, para nenhuma luta ficar sem fim. Empate é derrota.
+function arrasta(b, turno) {
+  if (turno === LONG_FIGHT) emit(b, 'banner', { text2: t('A luta se arrasta! 1 de dano nos dois heróis por turno.') });
+  for (const x of ['enemy', 'player']) damageHero(b, x, 1);
+  resolveDeaths(b); b.cut = false; // se o Rodolf levantar aqui, o turno que está começando segue
 }
 export function endTurn(b) {
   if (b.phase !== 'main' || b.winner) return;

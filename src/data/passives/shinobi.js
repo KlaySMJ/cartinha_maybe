@@ -9,5 +9,5 @@ export const shinobi = {
   meditacao: { name: 'Meditação Guiada', icon: '🧘', cls: 'shinobi', text: 'Em cada luta, o primeiro ataque do seu herói a uma criatura não recebe dano de volta.', calmAttack: true },
   cortina_saida: { name: 'Cortina de Saída', icon: '💨', cls: 'shinobi', terceiro: true, text: 'A cada 2 turnos, ao Recuar uma criatura, ganhe 1 de Fumaça.', onRetreat: g => { const { once, turns } = g.side; if (once.saida && turns - once.saida < 2) return; once.saida = turns; g.smoke(1); g.ativa('cortina_saida'); } },
   plano_b: { name: 'Plano B', icon: '🅱️', cls: 'shinobi', terceiro: true, text: 'Uma vez por luta, quando uma criatura sua com Recuar morre, ela volta para a mão.', onDeath: (g, c) => { if (g.side.once.planoB || !g.def(c).kw?.includes('Recuar') || !g.recall()) return; g.side.once.planoB = true; g.ativa('plano_b'); } },
-  mira: { name: 'Mira de Fliperama', icon: '🕹️', cls: 'shinobi', text: 'Seus arremessos causam +1 de dano.', throwBonus: 1 },
+  mira: { name: 'Mira de Fliperama', icon: '🕹️', cls: 'shinobi', text: 'Seus arremessos causam +1 de dano. O primeiro de cada turno dá +1 de durabilidade à sua arma.', throwBonus: 1, throwDur: 1 },
 };

@@ -13,7 +13,7 @@
 // rise: vida com que ele se levanta na primeira vez que chega a 0. secret: aparece como "?" até acontecer.
 // onRetreat (uma criatura sua recuou). terceiro: só depois de liberar o terceiro baralho. trackMore: opções a mais ao Rastrear; trackCoupon: desconto na primeira rastreada da luta.
 // onDiscard(g, carta): você descartou uma carta por efeito, depois do Ao descartar dela.
-// Valores diretos: coupon (desconto na primeira carta cara), rescue (cura com pouca vida), calmAttack, softAttack (dano a menos no herói ao atacar criatura), throwBonus, extraHp, extraCards, firstTurnMana, earlyMana, secondLife, echo.
+// Valores diretos: coupon (desconto na primeira carta cara), rescue (cura com pouca vida), calmAttack, softAttack (dano a menos no herói ao atacar criatura), throwBonus, extraHp, extraCards, throwDur (durabilidade no primeiro arremesso do turno), extraMana (em todos os turnos), earlyMana, secondLife, echo.
 import { cacador } from './cacador.js';
 import { hacker } from './hacker.js';
 import { shinobi } from './shinobi.js';

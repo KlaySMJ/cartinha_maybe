@@ -1,4 +1,5 @@
 // Quarto grupo de cada classe (Arremesso, Equipados, Nuvem), passivas novas e memória do sorteio.
+import { throwPower } from '../src/engine/battle/weapons.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { CARDS } from '../src/data/cards/index.js';
@@ -32,7 +33,7 @@ test('Arremesso: gasta durabilidade, não devolve dano e não gasta o ataque do 
   let x = setup('shinobi', { hand: ['bumerangue'], foes: ['trollpai'], weapon: 'katana' }); const hp = x.p.hp, v = x.f[0].hp;
   x.joga(0, [x.f[0].uid]); assert.equal(x.f[0].hp, v - 4); assert.equal(x.p.hp, hp); assert.equal(x.p.weapon.dur, 1); assert.ok(B.canHeroAttack(x.b, 'player'));
   x = setup('shinobi', { hand: ['bumerangue'], foes: ['trollpai'] }); x.joga(0, [x.f[0].uid]); assert.equal(x.f[0].hp, v - 1); assert.equal(x.p.weapon, null);
-  x = setup('shinobi', { hand: ['bumerangue'], foes: ['trollpai'], weapon: 'katana', passives: ['mira'] }); x.joga(0, [x.f[0].uid]); assert.equal(x.f[0].hp, v - 5);
+  x = setup('shinobi', { hand: ['bumerangue'], foes: ['trollpai'], weapon: 'katana', passives: ['mira'] }); const dur = x.p.weapon.dur; x.joga(0, [x.f[0].uid]); assert.equal(x.f[0].hp, v - 5); assert.equal(x.p.weapon.dur, dur, 'o primeiro arremesso do turno não gasta'); throwPower(x.b, 'player'); assert.equal(x.p.weapon.dur, dur - 1, 'o segundo gasta');
 });
 test('Acertou, Ganhou compra só se matar; Jogar a Arma Fora quebra a arma e passa a sobra', () => {
   let x = setup('shinobi', { hand: ['acertou'], foes: ['rato'], weapon: 'katana' }); x.joga(0, [x.f[0].uid]); assert.equal(x.p.hand.length, 2);
@@ -77,10 +78,10 @@ test('Nuvem: Torrent, Sincronizando, Sonâmbula, Nuvenzinha, Zip e Dragão', () 
   x.joga(0, [x.f[0].uid]); x.joga(1, [x.f[0].uid]); assert.equal(x.f[0].hp, v - 4); assert.equal(x.p.hand.length, 3, 'só uma compra por turno'); x.p.scripts = 20; const t = x.e.hp + 99; x.f[0].hp = 99; x.joga(2); assert.equal(x.e.hp + x.f[0].hp, t - 8);
   x.joga(3); const d = x.p.board.find(c => c.id === 'dragao_dados'); assert.deepEqual([d.atk, d.hp], [8, 8]);
 });
-test('Cupom e Assinatura valem uma vez; Capacete anula o primeiro dano; Kit cura uma vez; Captcha segura a primeira', () => {
+test('Cupom e Assinatura valem uma vez; Capacete anula os 2 primeiros danos; Kit cura uma vez; Captcha segura a primeira', () => {
   let x = setup('hacker', { hand: ['telaazul', 'telaazul', 'servidor'], foes: ['orc', 'orc'], passives: ['cupom', 'premium'] }); const custo = i => B.getCost(x.b, 'player', x.p.hand[i]); assert.deepEqual([custo(0), custo(2)], [1, 3]); x.joga(0, [x.f[0].uid]); assert.equal(custo(0), 4); assert.equal(custo(1), 4);
   x = setup('cacador', { foes: ['orc'], passives: ['capacete', 'kit'] }); const hp = x.p.hp; const bate = () => { x.f[0].attacks = 1; x.f[0].sick = false; B.attack(x.b, x.f[0].uid, 'hero:player'); };
-  x.b.active = 'enemy'; bate(); assert.equal(x.p.hp, hp); bate(); assert.equal(x.p.hp, hp - 6); x.p.hp = 14; bate(); assert.equal(x.p.hp, 12); x.p.hp = 14; bate(); assert.equal(x.p.hp, 8, 'só uma vez');
+  x.b.active = 'enemy'; bate(); bate(); assert.equal(x.p.hp, hp); bate(); assert.equal(x.p.hp, hp - 6); x.p.hp = 14; bate(); assert.equal(x.p.hp, 12); x.p.hp = 14; bate(); assert.equal(x.p.hp, 8, 'só uma vez');
   x = setup('hacker', { passives: ['captcha'] }); B.endTurn(x.b); x.e.mana = 9; x.e.hand = [{ uid: 900, id: 'lobocinza' }, { uid: 901, id: 'lobocinza' }]; B.playCard(x.b, 'enemy', 900); B.playCard(x.b, 'enemy', 901); B.endTurn(x.b); x.e.hand = []; B.endTurn(x.b);
   const pode = u => B.canAttack(x.b, B.find(x.b, u)); assert.deepEqual([pode(900), pode(901)], [false, true]); x.e.hand = []; B.endTurn(x.b); B.endTurn(x.b); assert.ok(pode(900));
 });

@@ -505,7 +505,7 @@ function opcoes(b, s, e) {
   if (e.tipo === 'embaralhar') return side.hand;
   if (e.tipo === 'remover' || e.tipo === 'copiar') return side.discard.filter(c => c.uid !== e.fora);
   if (e.tipo === 'fofoca') return foe.discard;
-  if (e.tipo === 'revirar') return side.hand.length >= HAND_LIMIT ? [] : shuffle(b, side.discard.filter(c => c.uid !== e.fora)).slice(0, Math.max(1, REVIRA + side.passives.reduce((n, id) => n + (PASSIVES[id].rummageMore || 0), 0) - side.fields.reduce((n, f) => n + (def(f).rummageLess || 0), 0)));
+  if (e.tipo === 'revirar') return side.hand.length >= HAND_LIMIT ? [] : shuffle(b, side.discard.filter(c => c.uid !== e.fora)).slice(0, REVIRA);
   if (e.tipo === 'invocar') return openSlots(b, s).length ? sorteadas(b, (e.dele ? foe : side).discard.filter(c => voltavel(c, e.max))) : [];
   return foe.board.filter(c => c.hp > 0).map(c => ({ uid: c.uid, id: c.id }));
 }

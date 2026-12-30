@@ -65,7 +65,7 @@ test('Cachorrinho, Cerberuszinho, Furão e Sumi da Sua Vida reagem ao sair do de
   let x = base({ pile: ['cachorrinho', 'furao'], foes: ['ogro'] }), hp = x.e.hp; x.f[0].hp = 9; removePile(x.b, 'player', x.p.discard.map(c => c.uid)); assert.deepEqual(x.p.board.map(c => c.id), ['cachorrinho', 'furao']); assert.equal(x.b.escolha, null, 'sem Ao entrar'); assert.equal(x.e.hp, hp - 1); assert.equal(x.f[0].hp, 8); assert.ok(B.canAttack(x.b, x.p.board[1]));
   for (const c of x.p.board) c.hp = 0; resolveDeaths(x.b); assert.deepEqual(x.pilha(), [], 'somem ao morrer');
   x = base({ hand: ['cerberuszinho'] }); hp = x.e.hp; x.usa('cerberuszinho'); x.p.board[0].hp = 0; resolveDeaths(x.b); assert.deepEqual(x.pilha(), ['cerberuszinho', 'cerberuszinho']);
-  const copia = x.p.discard.find(c => c.copia); removePile(x.b, 'player', [copia.uid]); assert.equal(x.e.hp, hp - 6); assert.equal(x.p.board.length, 1); x.p.board[0].hp = 0; resolveDeaths(x.b); assert.equal(x.pilha().length, 1, 'a cópia não deixa outra');
+  const copia = x.p.discard.find(c => c.copia); removePile(x.b, 'player', [copia.uid]); assert.equal(x.e.hp, hp - 4); assert.equal(x.p.board.length, 1); x.p.board[0].hp = 0; resolveDeaths(x.b); assert.equal(x.pilha().length, 1, 'a cópia não deixa outra');
   x = base({ pile: ['sumi_vida'], foes: ['ogro'] }); removePile(x.b, 'player', [x.p.discard[0].uid]); assert.equal(x.e.board.length, 0); assert.ok(x.e.hp > 0);
 });
 test('Ursinho no início do turno, Uivo no fim: a escolha abre, e o turno espera por ela', () => {
@@ -104,7 +104,7 @@ test('Exposed: mexe na mão, no baralho e no descarte do inimigo', () => {
   x = base({ mine: ['detetive'] }); B.endTurn(x.b); x.e.board = []; x.e.deck[0].id = 'orc'; B.endTurn(x.b); assert.equal(x.m[0].atk, 3); assert.equal(x.e.discard.at(-1).id, 'orc');
 });
 test('Especiais: Casa Assombrada, Ex Vampiro, Mais uma Vez, Rainha do Drama, Noiva e Baile', () => {
-  let x = base({ hand: ['casa_assombrada', 'tres_manha'], pile: ['orc', 'orc', 'orc', 'orc'] }); x.usa('casa_assombrada'); x.usa('tres_manha'); assert.equal(x.b.escolha.cartas.length, 2); pega(x, 'orc'); assert.equal(B.getCost(x.b, 'player', x.p.hand[0]), Math.max(0, CARDS.orc.cost - 3)); B.endTurn(x.b); assert.equal(x.p.hand[0].menos, 2, 'o desconto fica');
+  let x = base({ hand: ['casa_assombrada', 'tres_manha'], pile: ['orc', 'orc', 'orc', 'orc'] }); x.usa('casa_assombrada'); x.usa('tres_manha'); assert.equal(x.b.escolha.cartas.length, 3); pega(x, 'orc'); assert.equal(B.getCost(x.b, 'player', x.p.hand[0]), Math.max(0, CARDS.orc.cost - 3)); B.endTurn(x.b); assert.equal(x.p.hand[0].menos, 2, 'o desconto fica');
   x = base({ mine: ['ex_vampiro'], hand: ['pocao', 'pocao'] }); x.m[0].hp = 0; resolveDeaths(x.b); pega(x, 'pocao'); assert.deepEqual(x.p.board.map(c => c.id), ['ex_vampiro']); assert.equal(x.p.board[0].hp, 2); x.p.board[0].hp = 0; resolveDeaths(x.b); assert.equal(x.p.board.length, 0); assert.equal(x.b.escolha, null, 'uma vez por luta');
   x = base({ mine: ['ex_vampiro'], hand: ['pocao'] }); x.b.active = 'enemy'; x.m[0].hp = 0; resolveDeaths(x.b); assert.equal(x.b.escolha, null, 'no turno do inimigo, sem janela'); assert.equal(x.p.board.length, 1); assert.equal(x.p.hand.length, 0);
   x = base({ hand: ['mais_uma_vez'], pile: ['orc', 'bff'] }); x.usa('mais_uma_vez'); pega(x, 'bff', 'orc'); assert.deepEqual(x.mao(), ['bff']); assert.deepEqual(x.pilha().sort(), ['bff', 'mais_uma_vez', 'orc', 'orc']);
@@ -114,7 +114,9 @@ test('Especiais: Casa Assombrada, Ex Vampiro, Mais uma Vez, Rainha do Drama, Noi
 });
 test('Passivas da E-Ghoul', () => {
   const com = (id, o) => { const x = base(o); x.p.passives = [id]; return x; }, luta = id => { const b = B.createBattle({ cls: 'eghoul', enemyId: 'slime', seed: 4, deck: CLASSES.eghoul.deck, passives: [id] }); B.mulligan(b, []); return b.sides.player; };
-  let x = com('lista_contatos', { hand: ['tres_manha'], pile: ['orc', 'orc', 'orc', 'orc', 'orc'] }); x.usa('tres_manha'); assert.equal(x.b.escolha.cartas.length, 4);
+  const volta = p => { const x = com(p, { pile: ['orc', 'orc', 'orc'] }); x.p.passives.push('contatos_antigos'); x.p.turns = 1; B.endTurn(x.b); x.e.hand = []; B.endTurn(x.b); return x.p.hand.filter(c => c.id === 'orc').length; };
+  assert.deepEqual([volta('mochila'), volta('lista_contatos')], [1, 2]);
+  let x = base({ hand: ['pacote_petisco'] }); x.p.deck = [{ uid: 990, id: 'orc' }]; x.usa('pacote_petisco'); assert.deepEqual([x.mao(), x.pilha().filter(i => i === 'petisco').length], [['orc'], 2]);
   x = com('ultima_mensagem', { hand: ['contatinho', 'contatinho', 'contatinho'] }); x.usa('contatinho'); pega(x, 'contatinho'); assert.equal(x.e.maxHp - x.e.hp, 2);
   x = com('contato_emergencia', { hand: ['tres_manha', 'tres_manha'], pile: ['ogro', 'ogro'] }); x.usa('tres_manha'); pega(x, 'ogro'); assert.equal(x.p.hand.at(-1).menos, 2); x.usa('tres_manha'); pega(x, 'ogro'); assert.equal(x.p.hand.at(-1).menos, undefined);
   x = com('figurinha', { hand: ['contatinho', 'story_apagado', 'orc', 'pocao'] }); x.p.hp = 5; x.usa('contatinho'); pega(x, 'pocao'); assert.equal(x.p.hp, 5); x.usa('story_apagado'); pega(x, 'orc'); assert.equal(x.p.hp, 6);

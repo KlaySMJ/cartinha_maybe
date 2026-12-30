@@ -12,9 +12,9 @@ export const rodada1 = {
   loboveloz: criatura('Lobo Veloz', '🐺', 3, 3, 2, { kw: ['Investida'] }),
   lobo_bolsa: criatura('Lobo da Bolsa', '📈', 2, 2, 2, { text: 'Ao entrar: se for a única criatura do seu lado, recebe +1/+1.', fine: 'Compra na baixa. Uiva na alta.', onEnter: g => { if (g.mine().length === 1) g.buff(g.self, 1, 1); } }),
   uivo: magia('Uivo', '🌕', 1, 'Criaturas aliadas recebem +1 de ataque neste turno.', { ai: 'grito', play: g => g.mine().forEach(c => g.temp(c.uid, 1)) }),
-  gosminha: criatura('Gosminha', '🟢', 2, 1, 1, { text: 'Ao entrar: invoque uma Gosmícula 0/1.', onEnter: g => g.summon('gosmicula') }),
+  gosminha: criatura('Gosminha', '🟢', 1, 1, 1, { text: 'Ao entrar: invoque uma Gosmícula 0/1.', onEnter: g => g.summon('gosmicula') }),
   gelatina: criatura('Gelatina de Festa', '🍮', 1, 1, 2, { text: 'Ao morrer: uma criatura aliada aleatória recebe +1/+1.', fine: 'Sobrou do aniversário do rei. Do rei anterior.', onDeath: g => { const c = g.randomAlly(); if (c) g.buff(c, 1, 1); } }),
   slime_fominha: criatura('Slime Fominha', '🍽️', 4, 2, 2, { text: 'Ao entrar: devore suas outras criaturas e receba +2/+2 para cada uma.', fine: 'Disse que ia só beliscar.', onEnter: g => { const l = g.mine().filter(c => c.uid !== g.self).map(c => c.uid); if (l.length) { g.buff(g.self, 2 * l.length, 2 * l.length); g.destroyMany(l); } } }),
-  slimemedio: criatura('Slime Médio', '🟩', 3, 1, 2, { text: 'Ao morrer: invoque uma Gotinha 1/1.', onDeath: g => g.summon('gosma_ficha') }),
-  slimegordo: criatura('Slime Gordo', '🫠', 5, 3, 4, { text: 'Ao morrer: invoque um Slime Médio.', onDeath: g => g.summon('slimemedio') }),
+  slimemedio: criatura('Slime Médio', '🟩', 2, 2, 3, { text: 'Ao morrer: invoque uma Gotinha 1/1.', onDeath: g => g.summon('gosma_ficha') }),
+  slimegordo: criatura('Slime Gordo', '🫠', 4, 4, 4, { text: 'Ao morrer: invoque um Slime Médio.', onDeath: g => g.summon('slimemedio') }),
 };

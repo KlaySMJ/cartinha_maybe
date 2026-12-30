@@ -109,7 +109,7 @@ test('Shinobi: Saída de Emergência, Crime Perfeito, Porta dos Fundos, Adaga, L
   x = setup('shinobi', { hand: ['porta_fundos', 'adaga_cerimonial', 'shadow', 'batedora_carteiras', 'lista_suspeitos'] }); x.usa('porta_fundos'); x.usa('adaga_cerimonial'); assert.equal(B.getCost(x.b, 'player', x.p.hand.find(q => q.id === 'shadow')), 1); x.usa('shadow'); assert.equal(B.getCost(x.b, 'player', x.p.hand.find(q => q.id === 'batedora_carteiras')), 2); assert.equal(B.getWeaponAtk(x.b, 'player'), 4);
   const hp = x.e.hp; x.usa('lista_suspeitos', ['hero:enemy']); assert.equal(x.e.hp, hp - x.p.hand.length); x.volta(); assert.equal(B.getWeaponAtk(x.b, 'player'), 2);
   x = setup('shinobi', { hand: ['mestre_woo'], foes: ['trollpai'], weapon: 'nunchaku' }); const a = x.f[0].atk, n = Math.min(3, a); x.usa('mestre_woo', [x.f[0].uid]); assert.deepEqual([x.f[0].atk, x.p.weapon.atk], [a - n, 1 + n]);
-  x = setup('shinobi', { hand: ['especialista_cofres'] }); x.p.hp -= 9; const h = x.p.hp; x.usa('especialista_cofres'); assert.deepEqual([x.p.hp, x.p.hand.length], [h + 3, 2]);
+  x = setup('shinobi', { hand: ['especialista_cofres'] }); x.p.hp -= 9; const h = x.p.hp; x.usa('especialista_cofres'); assert.deepEqual([x.p.hp, x.p.hand.length], [h, 2]);
 });
 
 test('Shinobi: Cortina de Saída a cada 2 turnos e Plano B uma vez por luta', () => {
@@ -142,7 +142,7 @@ test('Rastrear em fila e em campo: Zoológico, Parque, Dardo, Safári de Férias
   x = setup('cacador', { hand: ['safari_ferias'] }); x.usa('safari_ferias'); x.volta(); assert.ok(x.b.escolha.cartas.every(c => CARDS[c.id].cost <= 3)); x.escolhe(); assert.equal(x.p.hand.find(c => c.rast).menos, 1);
   x = setup('cacador', { hand: ['papagaio_tradutor'] }); x.usa('papagaio_tradutor'); assert.ok(x.b.escolha.cartas.every(c => CARDS[c.id].onEnter));
   x = setup('cacador', { hand: ['empregado'] }); x.usa('empregado'); assert.equal(x.b.escolha, null); assert.ok(x.p.hand[0].rast);
-  x = setup('cacador', { hand: ['cacadora_lendas'] }); x.usa('cacadora_lendas'); assert.ok(x.b.escolha.cartas.every(c => CARDS[c.id].cost >= 5)); const id = x.escolhe(); assert.equal(B.getCost(x.b, 'player', x.p.hand[0]), Math.max(0, CARDS[id].cost - 3));
+  x = setup('cacador', { hand: ['cacadora_lendas'] }); x.usa('cacadora_lendas'); assert.ok(x.b.escolha.cartas.every(c => CARDS[c.id].cost >= 5)); const id = x.escolhe(); assert.equal(B.getCost(x.b, 'player', x.p.hand[0]), Math.max(0, CARDS[id].cost - 2));
 });
 
 test('encerrar o turno com rastreio pendente não trava, e a luta salva no meio dele continua', () => {

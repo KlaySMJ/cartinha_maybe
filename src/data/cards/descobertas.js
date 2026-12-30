@@ -67,7 +67,7 @@ export const descobertas = {
   ...especial('cacador', {
     hidra: criatura('Hidra de Estimação', '🐍', 5, 4, 4, { text: 'Ao morrer: invoque 2 Hidras 2/2.', fine: 'Come por três. Discute por cinco.',
       onDeath: g => { g.summon('hidra_ficha'); g.summon('hidra_ficha'); }, cond: soma('criaturas.cacador', 150, 'Ponha 150 criaturas em campo com o Caçador.') }),
-    churrasco: magia('Confra', '🍖', 4, 'Suas criaturas recebem +2/+2.', { fine: 'Presença facultativa. Quem faltou foi citado na reunião.',
+    churrasco: magia('Confra', '🍖', 3, 'Suas criaturas recebem +2/+2.', { fine: 'Presença facultativa. Quem faltou foi citado na reunião.',
       play: g => { for (const c of g.mine()) g.buff(c.uid, 2, 2); }, cond: rec('golpe.cacador', 15, 'Cause 15 de dano em um golpe de uma única criatura com o Caçador.') }),
   }),
   ...especial('shinobi', {

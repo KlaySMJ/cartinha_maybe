@@ -21,7 +21,7 @@ test('as notas vêm da mais nova para a mais antiga e não contam passiva secret
   for (const N of NOTAS) for (const id in N.passivas) assert.ok(!PASSIVES[id].secret, id);
 });
 test('o "agora" de uma nota antiga não muda quando uma nota nova mexe na mesma carta', () => {
-  NOTAS.unshift({ dia: '2099-01-01', novidades: [], cartas: { esporo: { hp: 9 } }, passivas: {}, contrato: {} });
+  NOTAS.unshift({ dia: '2099-01-01', novidades: [], cartas: { ratazana: { hp: 9 } }, passivas: {}, contrato: {} });
   const i = NOTAS.findIndex(n => n.dia === '2026-12-29');
-  try { assert.equal(depois(i, 'cartas', 'esporo').hp, 9); assert.equal(antes(i, 'cartas', 'esporo').hp, 3); assert.equal(depois(0, 'cartas', 'esporo').hp, CARDS.esporo.hp); } finally { NOTAS.shift(); }
+  try { assert.equal(depois(i, 'cartas', 'ratazana').hp, 9); assert.equal(antes(i, 'cartas', 'ratazana').hp, 2); assert.equal(depois(0, 'cartas', 'ratazana').hp, CARDS.ratazana.hp); } finally { NOTAS.shift(); }
 });

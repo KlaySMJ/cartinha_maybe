@@ -45,7 +45,7 @@ export const terceiros = {
   }),
   ...recompensas('bateevolta', {
     dupla_assalto: criatura('Dupla de Assalto', '👥', 2, 3, 3, { kw: R, text: 'Ao entrar: se outra criatura sua entrou neste turno, cause 3 de dano a um inimigo aleatório.', fine: 'Um distrai. O outro também.', onEnter: g => { if (g.entered() > 1) g.damage(g.randomFoe(), 3); } }),
-    especialista_cofres: criatura('Especialista em Cofres', '🔐', 4, 2, 5, { kw: R, text: 'Ao entrar: compre 2 cartas e restaure 3 de vida.', fine: 'A senha era 1234.', onEnter: g => { g.draw(2); g.heal(3); } }),
+    especialista_cofres: criatura('Especialista em Cofres', '🔐', 4, 2, 5, { kw: R, text: 'Ao entrar: compre 2 cartas.', fine: 'A senha era 1234.', onEnter: g => { g.draw(2); } }),
     chefe_cla: criatura('Chefe do Clã', '👑', 5, 4, 5, { text: 'Ao entrar: repete o Ao entrar das suas outras criaturas.', fine: 'De novo, e agora com vontade.', onEnter: g => g.repeatEnter() }),
     porta_fundos: campo('Porta dos Fundos', '🚪', 2, 'Por 3 turnos: a primeira criatura que você joga em cada turno custa 2 a menos.', { turns: 3, firstCreature: 2, fine: 'Entrada só para funcionários e ninjas.' }),
     adaga_cerimonial: arma('Adaga Cerimonial', '🗡️', 2, 2, 3, { text: 'Quando uma criatura sua entra, esta arma recebe +2 de ataque neste turno.', fine: 'Só sai da caixa em dia de festa.', onAllyIn: g => g.improve({ temp: 2 }) }),
@@ -81,7 +81,7 @@ export const terceiros = {
     crime_perfeito: magia('Crime Perfeito', '🕵️', 3, 'Todas as suas criaturas voltam para a mão e custam 0 neste turno.', { needsAlly: 1, fine: 'Ninguém viu. Nem você, que acabou de ler.', play: g => { for (const c of g.mine()) g.bounce(c.uid, { menosTurno: 99 }); } }),
   }),
   ...especiais('cacador', {
-    cacadora_lendas: criatura('Caçadora de Lendas', '🏹', 5, 4, 4, { text: 'Ao entrar: Rastrear uma criatura de custo 5 ou mais. Ela custa 3 a menos.', fine: 'Tem foto de todas. Tremidas.', onEnter: g => g.rastrear({ min: 5, menos: 3 }) }),
+    cacadora_lendas: criatura('Caçadora de Lendas', '🏹', 5, 4, 4, { text: 'Ao entrar: Rastrear uma criatura de custo 5 ou mais. Ela custa 2 a menos.', fine: 'Tem foto de todas. Tremidas.', onEnter: g => g.rastrear({ min: 5, menos: 2 }) }),
     parque: magia('Parque Quase Seguro', '🦕', 6, 'Rastrear duas criaturas de custo 5 ou menos. As escolhidas entram direto em campo, sem ativar o Ao entrar.', { needsSpace: true, fine: 'A cerca funciona nove dias em dez.', play: g => { g.rastrear({ max: 5, para: 'campo' }); g.rastrear({ max: 5, para: 'campo' }); } }),
   }),
 };

@@ -126,7 +126,7 @@ test('ataque do herói segue a mesa vazia e recebe dano de volta', () => {
   assert.deepEqual(B.heroAttackTargets(b, 'player'), [f[0].uid]);
   B.heroAttack(b, f[0].uid);
   assert.equal(f[0].hp, CARDS.slimegordo.hp - CARDS.katana.atk);
-  assert.equal(p.hp, p.maxHp - 2); // 3 do Slime Gordo, menos 1 da passiva da classe
+  assert.equal(p.hp, p.maxHp - 3); // 4 do Slime Gordo, menos 1 da passiva da classe
 });
 
 test('Atropelar na arma passa o excesso; Ímpeto ignora a mesa', () => {

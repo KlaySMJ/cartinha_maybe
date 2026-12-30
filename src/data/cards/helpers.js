@@ -41,7 +41,7 @@
 //   onClose(g) (campo): no fim do turno de quem jogou, antes de tudo; pode pedir uma escolha, e o turno espera
 //   fim(g, cartas): depois da escolha pedida com "por" · needsPile: cartas exigidas no descarte (ver pilhaServe, em queries.js)
 //   vaiEmbora: depois de causar dano em combate, vai para o descarte sem morrer · dobraDescarte: um Ao descartar seu por turno ativa duas vezes
-//   rummageSaving e rummageLess (campo): desconto da carta Revirada e opções a menos ao Revirar
+//   rummageSaving (campo): desconto da carta Revirada
 //   ameaca: quanto o inimigo soma ao valor da criatura ao escolher um alvo
 //   Inverter (g.invert) e calar (g.mute) estão em effects.js; uma criatura calada usa a ficha vazia de queries.js
 export const criatura = (name, icon, cost, atk, hp, extra = {}) => ({ type: 'criatura', name, icon, cost, atk, hp, kw: [], text: '', ...extra });
