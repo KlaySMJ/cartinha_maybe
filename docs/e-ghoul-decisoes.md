@@ -7,7 +7,7 @@ Complementa `docs/fase-7-proposta.md`, do branch `prd-fases-0-1`, e vale no luga
 | 3. Baralho 3, Cemitério de Pets | Mudanças pedidas por K aplicadas |
 | Poderes alternativos | Números de K |
 | Passivas liberáveis dos baralhos 2 e 3 | Aprovadas por K |
-| 4. Recompensas de cada tipo | Ghosting e Recaída revistos por K. Pets proposto. Faltam os dois tipos complementares |
+| 4. Recompensas de cada tipo | Ghosting, Recaída e Pets revistos por K. Falta escolher o tema dos dois tipos complementares |
 | 5. Outras passivas da classe | Falta |
 | 6. Cartas especiais | Falta |
 
@@ -74,13 +74,23 @@ K não citou Indireta e Deixou no Vácuo, que ficaram como estavam. O "uma vez p
 
 **Leituras nossas, a confirmar:** as duas criaturas do Ex de Outra Cidade são geradas, vão para o descarte e somem no fim da luta; o Cupido só ganha +1/+1 se descartar. K não citou o Ex Ciumento, que ficou como estava.
 
-## Recompensas de Pets (proposta, falta K revisar)
+## Recompensas de Pets (revistas por K)
 
 | Carta | Tipo | Custo | Texto |
 |---|---|---|---|
 | Peixinho da Descarga | Criatura | 1 | 1/2. Ao ser removido do descarte: compre 1 carta. |
-| Pacote de Petisco | Magia | 1 | Coloque 3 Petiscos no seu descarte. Ao ser removido, cada um dá +1/+1 a uma criatura sua aleatória. |
-| Vai Buscar! | Magia | 2 | Remova 1 carta do seu descarte. Cause a uma criatura dano igual ao custo dela mais 1. |
-| Jabuti de Herança | Criatura | 3 | 1/6. Uma vez por turno, quando você remove uma carta do seu descarte, restaure 2 de vida. |
-| Coelha Zumbi | Criatura | 3 | 2/3. Ao entrar: remova até 2 cartas do seu descarte. Invoque um Coelhinho 1/1 para cada uma. |
-| Cérbero de Apartamento | Criatura | 6 | 5/5. Ao entrar: remova até 3 cartas do seu descarte. Para cada uma, cause 2 de dano a um inimigo aleatório. |
+| Pacote de Petisco | Magia | 1 | Coloque 2 Petiscos no seu descarte. Ao ser removido, cada um dá +1/+1 a uma criatura sua aleatória. |
+| Fingir de Morto | Magia | 2 | Remova 1 carta do seu descarte. Cause a uma criatura dano igual ao custo dela mais 1. |
+| Jabuti Preguiçoso | Criatura | 3 | 1/6. Uma vez por turno, quando você remove uma carta do seu descarte, restaure 2 de vida. |
+| Coelha Zumbi | Criatura | 3 | 2/3. Ímpeto. Ao entrar: você e o inimigo descartam 1 carta. |
+| Cria de Devorador de Mentes | Criatura | 4 | 3/4. Ao entrar: remova até 3 cartas do seu descarte. Para cada uma, cause 2 de dano a um inimigo aleatório. |
+
+**Leituras nossas, a confirmar:** o descarte da Coelha substitui o efeito antigo (remover e invocar Coelhinhos), você escolhe a sua carta e a do inimigo é aleatória. O nome "Cria de Devorador de Mentes" é nosso, a partir da ideia de K, e o efeito ficou o do antigo Cérbero, porque ele não citou outro.
+
+## Tipos complementares (proposta, falta K escolher)
+
+| Tipo | Ideia |
+|---|---|
+| Na Fossa | Fica mais forte com 5 ou mais cartas no descarte |
+| Brechó | Equipamentos usados e cartas que voltam do descarte para a mão ou o baralho |
+| Exposed (reserva) | Faz o inimigo descartar e aproveita o descarte dele |
