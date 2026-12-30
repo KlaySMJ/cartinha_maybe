@@ -424,7 +424,7 @@ Quarta classe, aprovada por K carta por carta. Três baralhos (Visualizou e Sumi
 
 ## Junção com a main e simulador (30/12)
 
-- **Junção:** a `main` (login, patch notes, luta mais leve, inimigo que desgasta) foi juntada no ramo da E-Ghoul. A `main` ainda não tem a E-Ghoul.
+- **Junção:** a `main` (login, patch notes, luta mais leve, inimigo que desgasta) foi juntada no ramo da E-Ghoul. A `main` ainda não tem a E-Ghoul. Em 30/12 a `main` foi juntada de novo, a pedido de K, no ramo `claude/focused-maxwell-opr5tx`, com a tela Testar cartas novas em páginas, que inclui a E-Ghoul.
 - **Ferramentas:** `treinar`, `simular`, `estrategias`, `classificar` e `referencia` agora incluem a E-Ghoul e o terceiro baralho de cada classe. `treinar` e `simular` usam todos os núcleos (`tools/paralelo.mjs`) e repetem o mesmo resultado. Novos: `npm run treinar -- 200 --teste` (não grava) e `npm run simular -- 100 eghoul normal --terceiro`.
 - **Treino não rodado, a pedido de K:** `aprendido.json` e `vitorias.js` não mudaram. A E-Ghoul segue sem valores aprendidos.
 
@@ -457,6 +457,10 @@ K achou o jogo pesado. Medido no navegador sem placa de vídeo, com 6 criaturas 
 Pedido de K: o inimigo ficava parado diante de uma criatura grande. Agora ele a desgasta quando ela vale mais que a atacante e pode morrer em 2 turnos, com as mais fracas primeiro; se não der, espera. Código: `cerco` e `bestAttack`, em `src/engine/ai/index.js`; regra na seção 1.10 de `docs/regras.md`.
 
 - **Medição:** a dificuldade não mudou além da margem. `npm run referencia -- 60`, lutas vencidas antes e depois: Caçador 86/86 e 89/90, Shinobi 90/90 e 91/91 (original e novo). Hacker, 130 runs por baralho em outras sementes: 89/90 e 87/88; runs vencidas 32/33 e 25/28. `vitorias.js` não foi refeito.
+
+## Testar cartas novas em páginas (30/12)
+
+Pedido de K: a lista passava da tela. Agora são 18 cartas por página (`POR_PAG`, em `main.js`), com setas dos lados. As escolhidas continuam ao trocar de página e aparecem embaixo, em "Na mão"; clicar em uma tira da lista. Conferido em 1529x998, 1920x1080 e 844x390.
 
 ## Login (29/12)
 

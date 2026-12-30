@@ -333,7 +333,10 @@ svg .f{stroke:var(--ink);stroke-width:3;stroke-linejoin:round;stroke-linecap:rou
 .falsa>svg{position:absolute;inset:0;width:100%;height:100%}.falsa>svg path{fill:none;stroke:#fff;stroke-width:7;stroke-linejoin:round;filter:drop-shadow(0 0 8px #1a1020)}
 #cena.fera{filter:saturate(1.15) brightness(.72) hue-rotate(-14deg)}
 /* Testar cartas novas (só com DEBUG) */
-.debug .provas{gap:12px 16px;max-width:1640px;margin:0 auto}.provas .mc[aria-pressed=true]{outline:7px solid var(--ceu);outline-offset:4px;border-radius:9px}.provas .mc[aria-pressed=true]::after{content:"✓";position:absolute;right:-8px;top:-12px;width:38px;height:38px;border-radius:50%;background:var(--ceu);color:var(--ink);border:4px solid var(--ink);font:800 26px/30px Gra;text-align:center;box-sizing:border-box}
+.debug.cartas{gap:18px;margin:16px 0 18px}.debug.cartas>div{align-items:center}.debug.cartas>.folha{flex-wrap:nowrap;gap:24px}.folha .seta{flex:none;width:72px;height:120px;padding:0;font-size:64px;line-height:1}
+.provas{display:flex;flex-wrap:wrap;align-content:flex-start;gap:24px 14px;width:1570px;height:510px}.pagina{margin-left:26px;font:700 calc(22px*var(--t))/1 Gra}
+.debug.cartas>.namao{flex-wrap:nowrap;height:calc(40px*var(--t));gap:10px;white-space:nowrap;font-size:calc(18px*min(var(--t),1.2))}.namao .btn.men{font-size:calc(16px*min(var(--t),1.2));padding:6px 12px 8px}
+.provas .mc[aria-pressed=true]{outline:7px solid var(--ceu);outline-offset:4px;border-radius:9px}.provas .mc[aria-pressed=true]::after{content:"✓";position:absolute;right:-8px;top:-12px;width:38px;height:38px;border-radius:50%;background:var(--ceu);color:var(--ink);border:4px solid var(--ink);font:800 26px/30px Gra;text-align:center;box-sizing:border-box}
 /* Identidade de classe: selo no canto de cima, à direita (SELO, em main.js). */
 .brasao{position:absolute;right:-13px;top:-15px;width:58px;height:58px;border:5px solid var(--ink);border-radius:50%;background:var(--sl);z-index:2;padding:4px;box-shadow:inset 0 -5px 0 #1a102030}
 .brasao svg{width:100%;height:100%;fill:var(--fx)}

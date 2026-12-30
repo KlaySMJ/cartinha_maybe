@@ -18950,7 +18950,9 @@ ${liberou3 ? `<div class="liberou fim"><b>${t("Baralho liberado: {0}", CLASSES[r
     const C = CLASSES[k];
     return [.../* @__PURE__ */ new Set([...C.terceiro?.deck ?? C.deck, ...Object.keys(CARDS).filter((id) => CARDS[id].terceiro && dono(id) === k), ...C.novo?.deck ?? [], ...Object.keys(CARDS).filter((id) => CARDS[id].novo && C.archetypes[CARDS[id].arch]), ...Object.keys(CARDS).filter((id) => CARDS[id].special === k && !CARDS[id].token), ...Object.keys(CARDS).filter((id) => [k, "neutra"].includes(CARDS[id].descoberta)), ...k === "shinobi" ? ["espada_longa"] : k === "eghoul" ? Object.keys(CARDS).filter((id) => CARDS[id].arch in C.archetypes) : []])];
   };
-  var teste = { mao: [], ultimo: "dvai", cls: "cacador", bar: "base", ini: "silverpawn", half: false, loja: 5, ops: [], cheio: false };
+  var POR_PAG = 18;
+  var escolhidas = () => teste.mao.length ? `<b>Na mão (${teste.mao.length} de 6):</b>${teste.mao.map((k) => `<button class="btn men sec" data-a="cpeg" data-v="${k}" aria-label="Tirar ${CARDS[k].name}">${CARDS[k].name} ✕</button>`).join("")}` : "<b>Nenhuma carta escolhida</b>";
+  var teste = { pag: 0, mao: [], ultimo: "dvai", cls: "cacador", bar: "base", ini: "silverpawn", half: false, loja: 5, ops: [], cheio: false };
   var outroBar = () => {
     const l2 = baralhosDe(teste.cls);
     teste.bar = l2[(l2.indexOf(teste.bar) + 1) % l2.length];
@@ -19292,10 +19294,18 @@ ${liberou3 ? `<div class="liberou fim"><b>${t("Baralho liberado: {0}", CLASSES[r
       repinta("baralhos");
     },
     testaCartas() {
-      abre2("Testar cartas novas", "Escolha até 6: elas já começam na sua mão, com 7 de mana. O resto do baralho é o terceiro da classe. Não mexe na run salva.", `<div class="debug"><div>${Object.keys(CLASSES).map((k) => botao3("ccls", k, CLASSES[k].name, k === teste.cls)).join("")}</div><div class="provas">${testadas(teste.cls).map((k) => mini(k, 0.42, `data-a="cpeg" data-v="${k}" aria-pressed="${teste.mao.includes(k)}"`)).join("")}</div><div>${["slime", "goblins", "troll", "silverpawn", "medusa", "rodolf"].map((k) => botao3("cini", k, ENEMIES[k].name, k === teste.ini)).join("")}</div><div><button class="btn gr" data-a="cvai">Lutar</button></div></div>`);
+      const todas4 = testadas(teste.cls), n = Math.ceil(todas4.length / POR_PAG), p2 = teste.pag = Math.min(teste.pag, n - 1);
+      const seta2 = (d, x, nome) => `<button class="btn seta" data-a="cpag" data-v="${d}" aria-label="${nome}" ${todas4[(p2 + d) * POR_PAG] ? "" : "disabled"}>${x}</button>`;
+      abre2("Testar cartas novas", "Escolha até 6: elas já começam na sua mão, com 7 de mana. O resto do baralho é o terceiro da classe.", `<div class="debug cartas"><div>${Object.keys(CLASSES).map((k) => botao3("ccls", k, CLASSES[k].name, k === teste.cls)).join("")}<b class="pagina">Página ${p2 + 1} de ${n}</b></div><div class="folha">${seta2(-1, "‹", "Página anterior")}<div class="provas">${todas4.slice(p2 * POR_PAG, (p2 + 1) * POR_PAG).map((k) => mini(k, 0.54, `data-a="cpeg" data-v="${k}" aria-pressed="${teste.mao.includes(k)}"`)).join("")}</div>${seta2(1, "›", "Próxima página")}</div><div class="namao">${escolhidas()}</div><div>${["slime", "goblins", "troll", "silverpawn", "medusa", "rodolf"].map((k) => botao3("cini", k, ENEMIES[k].name, k === teste.ini)).join("")}<button class="btn gr" data-a="cvai">Lutar</button></div></div>`);
+    },
+    cpag(d) {
+      teste.pag += +d;
+      ACT.testaCartas();
+      ($2(`#cartas [data-a=cpag][data-v="${d}"]:enabled`) || $2("#cartas [data-a=cpag]:enabled"))?.focus({ preventScroll: true });
     },
     ccls(v2) {
       teste.cls = v2;
+      teste.pag = 0;
       teste.mao = [];
       ACT.testaCartas();
     },
@@ -19310,7 +19320,8 @@ ${liberou3 ? `<div class="liberou fim"><b>${t("Baralho liberado: {0}", CLASSES[r
     cpeg(v2) {
       const m = teste.mao;
       teste.mao = m.includes(v2) ? m.filter((x) => x !== v2) : [...m, v2].slice(-6);
-      for (const e2 of document.querySelectorAll("#cartas [data-a=cpeg]")) e2.setAttribute("aria-pressed", teste.mao.includes(e2.dataset.v));
+      $2("#cartas .namao").innerHTML = escolhidas();
+      for (const e2 of document.querySelectorAll("#cartas .provas [data-a=cpeg]")) e2.setAttribute("aria-pressed", teste.mao.includes(e2.dataset.v));
     },
     cvai() {
       teste.ultimo = "cvai";
