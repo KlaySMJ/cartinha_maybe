@@ -7,7 +7,7 @@ Complementa `docs/fase-7-proposta.md`, do branch `prd-fases-0-1`, e vale no luga
 | 3. Baralho 3, Cemitério de Pets | Mudanças pedidas por K aplicadas |
 | Poderes alternativos | Números de K |
 | Passivas liberáveis dos baralhos 2 e 3 | Aprovadas por K |
-| 4. Recompensas de cada tipo | Ghosting revisto por K. Recaída proposta. Faltam Pets e os dois tipos complementares |
+| 4. Recompensas de cada tipo | Ghosting e Recaída revistos por K. Pets proposto. Faltam os dois tipos complementares |
 | 5. Outras passivas da classe | Falta |
 | 6. Cartas especiais | Falta |
 
@@ -61,13 +61,26 @@ A passiva da classe, Contatos Antigos, vale para os três baralhos.
 
 K não citou Indireta e Deixou no Vácuo, que ficaram como estavam. O "uma vez por turno" do Stalker e os atributos da Amiga Gótica também.
 
-## Recompensas de Recaída (proposta, falta K revisar)
+## Recompensas de Recaída (revistas por K)
 
 | Carta | Tipo | Custo | Texto |
 |---|---|---|---|
-| Cupido Demitido | Criatura | 2 | 2/3. Quando você invoca uma criatura do seu descarte, ela recebe +1/+1. |
-| Dar um Tempo | Magia | 2 | Uma criatura sua em campo vai para o descarte e é invocada de lá na hora, com a vida cheia. |
-| Grupo dos Ex | Magia | 3 | Invoque do seu descarte duas criaturas de custo 2 ou menos. |
-| Ex Músico | Criatura | 4 | 4/4. Se for invocado do descarte, compre 2 cartas. |
+| Cupido Demitido | Criatura | 2 | 2/3. Ao entrar: descarte sua carta de maior custo. Recebe +1/+1. |
+| Dar um Tempo | Magia | 3 | Uma criatura sua em campo vai para o descarte e é invocada de lá na hora, com a vida cheia. |
+| Liga dos Ex | Magia | 3 | Invoque do seu descarte duas criaturas de custo 2 ou menos. |
+| Ex Músico | Criatura | 4 | 4/4. Se for invocado do descarte, compre 1 carta. |
 | Ex Ciumento | Criatura | 4 | 3/5. Se for invocado do descarte, destrua a criatura inimiga com menos vida. |
-| Ex de Outra Cidade | Criatura | 5 | 5/6. Ao descartar: sua próxima magia neste turno custa 1 a menos. |
+| Ex de Outra Cidade | Criatura | 2 | 2/2. Ao entrar: coloque no seu descarte duas criaturas aleatórias que tenham "Se for invocado do descarte". |
+
+**Leituras nossas, a confirmar:** as duas criaturas do Ex de Outra Cidade são geradas, vão para o descarte e somem no fim da luta; o Cupido só ganha +1/+1 se descartar. K não citou o Ex Ciumento, que ficou como estava.
+
+## Recompensas de Pets (proposta, falta K revisar)
+
+| Carta | Tipo | Custo | Texto |
+|---|---|---|---|
+| Peixinho da Descarga | Criatura | 1 | 1/2. Ao ser removido do descarte: compre 1 carta. |
+| Pacote de Petisco | Magia | 1 | Coloque 3 Petiscos no seu descarte. Ao ser removido, cada um dá +1/+1 a uma criatura sua aleatória. |
+| Vai Buscar! | Magia | 2 | Remova 1 carta do seu descarte. Cause a uma criatura dano igual ao custo dela mais 1. |
+| Jabuti de Herança | Criatura | 3 | 1/6. Uma vez por turno, quando você remove uma carta do seu descarte, restaure 2 de vida. |
+| Coelha Zumbi | Criatura | 3 | 2/3. Ao entrar: remova até 2 cartas do seu descarte. Invoque um Coelhinho 1/1 para cada uma. |
+| Cérbero de Apartamento | Criatura | 6 | 5/5. Ao entrar: remova até 3 cartas do seu descarte. Para cada uma, cause 2 de dano a um inimigo aleatório. |
