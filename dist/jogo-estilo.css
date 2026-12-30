@@ -508,6 +508,8 @@ svg .f {
   bottom: -6px;
   transform-origin: 50% 100%;
   cursor: pointer;
+  animation: respira 2.6s infinite ease-in-out;
+  animation-delay: var(--d);
 }
 .uni .fig img {
   position: absolute;
@@ -515,8 +517,6 @@ svg .f {
   left: -124px;
   width: 248px;
   transform-origin: 50% 100%;
-  animation: resp 2.6s infinite ease-in-out;
-  animation-delay: var(--d);
 }
 .uni.aliada .fig img {
   pointer-events: none;
@@ -547,6 +547,11 @@ svg .f {
 @keyframes resp {
   50% {
     transform: scale(1.008, .982);
+  }
+}
+@keyframes respira {
+  50% {
+    scale: 1.008 .982;
   }
 }
 .uni.cansada .fig {
@@ -964,6 +969,10 @@ svg .f {
   background: #160c1eb3;
   -webkit-backdrop-filter: blur(14px);
   backdrop-filter: blur(14px);
+}
+:root:not(.leve) #stage:has(> :is(#insp, #cartas, #troca).on) > :not(#insp, #cartas, #troca) :is(*, ::before, ::after),
+:root:not(.leve) #stage:has(> :is(#insp, #cartas, #troca).on) > :not(#insp, #cartas, #troca) {
+  animation-play-state: paused !important;
 }
 #insp {
   z-index: 98;
@@ -1753,7 +1762,7 @@ svg .f {
   paint-order: stroke fill;
 }
 @media (prefers-reduced-motion:reduce) {
-  .uni .fig img,
+  .uni .fig,
   .vaga.on {
     animation: none;
   }
@@ -2462,7 +2471,7 @@ svg .f {
 #eu.pedra .figh {
   filter: grayscale(1) contrast(.85) brightness(1.12);
 }
-.uni.pedra .fig img,
+.uni.pedra .fig,
 #eu.pedra .figh > img {
   animation: none;
 }
@@ -2995,8 +3004,10 @@ svg .f {
 .uni.sono .fig {
   filter: saturate(.45) brightness(.86);
 }
-.uni.sono .fig img {
+.uni.sono .fig {
   animation: none;
+}
+.uni.sono .fig img {
   rotate: 7deg;
 }
 .uni.sono .espera {
@@ -5057,7 +5068,7 @@ dfn {
   font: 400 calc(20px*var(--t))/1.25 Atk, sans-serif;
   color: #d9cfe6;
 }
-.leve .uni .fig img,
+.leve .uni .fig,
 .leve #poder.livre .faisca,
 .leve #poder.livre .lustre::before {
   animation: none;

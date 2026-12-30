@@ -16184,10 +16184,13 @@ ${runs ? "" : `<p>${t("Sua ficha está em branco. Termine uma run e ela começa 
     pulo($2("#eu .vida"));
     if (!seco()) st2.animate([0, 1, -1, 0.7, -0.5, 0.25, 0].map((y) => ({ translate: `${y * f * 0.5}px ${y * f}px` })), { duration: 340, easing: "ease-out" });
   }
+  var paraGolpe = (el) => el.getAnimations().forEach((a) => {
+    if (!(a instanceof CSSAnimation)) a.cancel();
+  });
   function recolhe() {
     const { el, dx, dy, r: r2, z = 1, fim: fim2 } = golpe;
     golpe = null;
-    el.getAnimations().forEach((a) => a.cancel());
+    paraGolpe(el);
     an2(el, [{ transform: `translate(${dx}px,${dy}px) rotate(${r2}deg) scale(${z})` }, { transform: "none" }], { duration: z > 1 ? 380 : 280, easing: SAI }).then(() => {
       el.style.zIndex = "";
       fim2?.();
@@ -16813,7 +16816,7 @@ ${runs ? "" : `<p>${t("Sua ficha está em branco. Termine uma run e ela começa 
     },
     async rise(ev) {
       const T5 = document.querySelector(".falsa"), F2 = $2("#rival .figc"), nome = $2("#rplaca");
-      F2.getAnimations().forEach((a) => a.cancel());
+      paraGolpe(F2);
       som("inv_minotauro", 0.6, 1.6);
       som("mina");
       figura = "";

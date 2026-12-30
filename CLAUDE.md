@@ -2,7 +2,7 @@
 
 @AGENTS.md
 
-Siga as instruções de `AGENTS.md` antes de qualquer tarefa. Este arquivo guarda o estado do projeto. Atualizado em 29/12/2026.
+Siga as instruções de `AGENTS.md` antes de qualquer tarefa. Este arquivo guarda o estado do projeto. Atualizado em 30/12/2026.
 
 ## O projeto
 
@@ -423,6 +423,15 @@ Pedido de K: botão no menu com as notas da atualização. A primeira traz tudo 
 ## Tela de baralho com três caixas (30/12)
 
 K achou os botões de poder espremidos ao lado dos três baralhos. As caixas ficaram um pouco mais estreitas e começam mais à direita, e os poderes têm mais espaço entre si e até a primeira caixa (`.poderes` e `.deck`, em `jogo.css`). Conferido em 1920x1080 e 844x390, nos três idiomas.
+
+## Luta mais leve (30/12)
+
+K achou o jogo pesado. Medido no navegador sem placa de vídeo, com 6 criaturas em campo; falta ele confirmar no PC dele. O visual não mudou.
+
+- **Desfoque das janelas:** com `#insp`, `#cartas` ou `#troca` abertas, o que está atrás para de se mexer (de 8 para 60 quadros por segundo). Só na qualidade Completa, a única com desfoque.
+- **Contorno azul:** a respiração da criatura foi da imagem para a `.fig`, que leva o contorno (`respira`, de 45 para 60). Não ponha animação contínua dentro de um elemento com `filter`: o filtro é refeito a cada quadro.
+- **Correção:** `paraGolpe`, em `main.js`, não cancela mais a respiração do chefe que ataca com arma.
+- **Se ainda pesar:** o próximo é o efeito do T. Rex (foi de 23 para 37 quadros por segundo) e o do Satélite (de 34 para 54).
 
 ## Login (29/12)
 
