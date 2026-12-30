@@ -7,7 +7,7 @@ Complementa `docs/fase-7-proposta.md`, do branch `prd-fases-0-1`, e vale no luga
 | 3. Baralho 3, Cemitério de Pets | Mudanças pedidas por K aplicadas |
 | Poderes alternativos | Números de K |
 | Passivas liberáveis dos baralhos 2 e 3 | Aprovadas por K |
-| 4. Recompensas de cada tipo | Ghosting, Recaída e Pets revistos por K. Complementares escolhidos por K: Exposed e Red Flag. Red Flag proposto, falta Exposed |
+| 4. Recompensas de cada tipo | Ghosting, Recaída e Pets revistos por K. Complementares escolhidos por K: Exposed e Red Flag. Red Flag revisto, Exposed proposto |
 | 5. Outras passivas da classe | Falta |
 | 6. Cartas especiais | Falta |
 
@@ -83,9 +83,9 @@ K não citou Indireta e Deixou no Vácuo, que ficaram como estavam. O "uma vez p
 | Fingir de Morto | Magia | 2 | Remova 1 carta do seu descarte. Cause a uma criatura dano igual ao custo dela mais 1. |
 | Jabuti Preguiçoso | Criatura | 3 | 1/6. Uma vez por turno, quando você remove uma carta do seu descarte, restaure 2 de vida. |
 | Coelha Zumbi | Criatura | 3 | 2/3. Ímpeto. Ao entrar: você e o inimigo descartam 1 carta. |
-| Cria de Devorador de Mentes | Criatura | 4 | 3/4. Ao entrar: remova até 3 cartas do seu descarte. Para cada uma, cause 2 de dano a um inimigo aleatório. |
+| Cria de Devorador de Mentes | Criatura | 4 | 3/4. Ao entrar: remova até 2 cartas do seu descarte. O inimigo descarta 1 carta aleatória para cada uma. |
 
-**Leituras nossas, a confirmar:** o descarte da Coelha substitui o efeito antigo (remover e invocar Coelhinhos), você escolhe a sua carta e a do inimigo é aleatória. O nome "Cria de Devorador de Mentes" é nosso, a partir da ideia de K, e o efeito ficou o do antigo Cérbero, porque ele não citou outro.
+**Leituras nossas, a confirmar:** o descarte da Coelha substitui o efeito antigo (remover e invocar Coelhinhos), você escolhe a sua carta e a do inimigo é aleatória. O nome "Cria de Devorador de Mentes" é nosso, a partir da ideia de K. O efeito foi aprovado por ele.
 
 ## Tipos complementares
 
@@ -93,15 +93,28 @@ K não citou Indireta e Deixou no Vácuo, que ficaram como estavam. O "uma vez p
 
 **Red Flag**, escolhido por K: cartas fortes e baratas que cobram descartes.
 
-## Recompensas de Red Flag (proposta, falta K revisar)
+## Recompensas de Red Flag (revistas por K)
 
 | Carta | Tipo | Custo | Texto |
 |---|---|---|---|
-| Eu Consigo Mudar Ele | Magia | 1 | Uma criatura sua recebe +3/+3. Descarte 1 carta. |
-| Bad Boy de Carroça | Criatura | 2 | 4/4. Ao entrar: descarte 2 cartas. Perde 1/1 para cada uma que faltar. |
+| Eu Consigo Mudar Ele | Magia | 1 | Uma criatura sua recebe +3/+3. Embaralhe 1 carta da sua mão no baralho. |
+| Bad Boy de Dragão | Criatura | 2 | 4/5. Depois de causar dano, vai para o seu descarte. |
 | Amor à Primeira Mordida | Magia | 2 | Cause 5 de dano a uma criatura. Descarte 1 carta. |
-| Poeta Maldito | Criatura | 3 | 3/5. No fim do seu turno, descarte 1 carta aleatória. |
+| Poeta Maldito | Criatura | 3 | 3/5. No fim do seu turno, a carta do topo do seu baralho vai para o descarte. |
 | Casamento Relâmpago | Magia | 3 | Descarte a sua mão. Compre 3 cartas. |
-| Dragão Possessivo | Criatura | 5 | 6/6. Atropelar. Ao entrar: descarte a sua mão. |
+| Dragão Possessivo | Criatura | 5 | 6/6. Ímpeto. Atropelar. Ao entrar: descarte a sua mão. |
 
-Falta também: recompensas de Exposed e o efeito da Cria de Devorador de Mentes.
+K não citou Amor à Primeira Mordida e Casamento Relâmpago, que ficaram como estavam. **Leituras nossas, a confirmar:** em Eu Consigo Mudar Ele, a carta sai da mão; o Bad Boy não morre, então não ativa Ao morrer; a carta que o Poeta tira do baralho não ativa Ao descartar.
+
+**Risco:** a Saudade (custo 5 ou menos) invoca o Dragão Possessivo no turno 3, já com Ímpeto e sem descartar a mão. A 6 de mana, ele fica fora dela.
+
+## Recompensas de Exposed (proposta, falta K revisar)
+
+| Carta | Tipo | Custo | Texto |
+|---|---|---|---|
+| Print Vazado | Magia | 2 | O inimigo descarta 1 carta aleatória. Gere uma cópia dela na sua mão. |
+| Fofoqueira da Torre | Criatura | 2 | 2/3. Ao entrar: as 2 cartas do topo do baralho do inimigo vão para o descarte dele. |
+| Detetive de Ex | Criatura | 3 | 2/4. No início do seu turno, a carta do topo do baralho do inimigo vai para o descarte dele. Se for uma criatura, recebe +1/+1. |
+| Dossiê Completo | Magia | 3 | Cause a um inimigo 1 de dano para cada 2 cartas no descarte do inimigo, até 6. |
+| Vergonha em Praça Pública | Campo | 3 | Por 3 turnos: no fim do turno do inimigo, ele descarta 1 carta aleatória. Se não tiver, sofre 2 de dano. |
+| Roubei Seu Contato | Magia | 4 | Invoque do seu lado uma criatura de custo 4 ou menos do descarte do inimigo. |
