@@ -199,7 +199,7 @@ São 10 rodadas. Nas rodadas 2, 3, 4, 6 e 7, o jogador escolhe entre dois chefes
 
 **Contratos**
 - **Nota da missão:** é a classe do contrato da run (a ascensão), igual em todas as lutas: F, E, D, C, B, A, A+, S, S+, SS ou SSS. A dificuldade de cada luta, que só define o pagamento, sai da chance de vitória medida no simulador para aquela classe contra aquele chefe (`src/data/vitorias.js`), corrigida pelas Características da Guilda em vigor.
-- **Pagamento pela dificuldade:** soma-se à moeda da rodada e usa a média de todas as classes, igual para todo mundo. Com chance de vitória abaixo de 38%, 3; de 38% a 59%, 2; de 60% a 75%, 1; de 76% em diante, nada além da moeda da rodada. A dificuldade não aparece como letra.
+- **Pagamento pela dificuldade:** soma-se à moeda da rodada e usa a média de todas as classes, igual para todo mundo. Com chance de vitória abaixo de 38%, 3 a mais; de 38% a 79%, 2; de 80% a 90,4%, 1; acima disso, nada além da moeda da rodada. No contrato F, a Feiticeira vale 3 ao todo, e Medusa, Paladino e Arqueira, 2. A dificuldade não aparece como letra.
 - **Moeda da rodada:** toda rodada, da 1 à 9, paga 1 moeda, em qualquer classe. No Quadro de Missões, quem paga é o chefe mais difícil dos dois para a classe, então pode mudar de uma classe para outra. Mas, se um deles for bem mais difícil na média das classes (5 pontos de vitória ou mais), é sempre ele, para todas. No empate, um deles, por sorteio. Nas outras rodadas, é o chefe que veio.
 - **Classe do contrato:** antes da run, o jogador escolhe a classe, de F a SSS. Cada uma soma uma característica às anteriores. Vencer uma run na classe mais alta que você tem abre a próxima, em cada herói.
 

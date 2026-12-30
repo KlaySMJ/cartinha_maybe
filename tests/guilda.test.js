@@ -3,7 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { CARDS } from '../src/data/cards/index.js';
 import { CLASSES, PRONTAS, poderDe } from '../src/data/classes/index.js';
-import { CARACTERISTICAS, caracteristicasDe, chance, CLASSES_CONTRATO, NIVEL_MAX, nota, ORDEM, PAGA } from '../src/data/contratos.js';
+import { CARACTERISTICAS, caracteristicasDe, chance, CLASSES_CONTRATO, NIVEL_MAX, nota, ORDEM, pagaMais } from '../src/data/contratos.js';
 import { DEBUG, SHOP_COINS } from '../src/data/config.js';
 import { ENEMIES } from '../src/data/enemies/index.js';
 import { PASSIVES } from '../src/data/passives/index.js';
@@ -39,7 +39,7 @@ test('Quadro: rodadas 2, 3, 4, 6 e 7, dois chefes diferentes, e sempre um deles,
     const run = newRun(s, cls); assert.deepEqual(Object.keys(run.quadro).map(Number), [2, 3, 4, 6, 7]);
     for (const r of [2, 3, 4, 6, 7]) {
       ate(run, r, 'quadro'); const q = quadroDe(run), geral = q.map(m => chance(m.id, null)), [x, y] = Math.abs(geral[0] - geral[1]) >= 5 ? geral : q.map(m => chance(m.id, cls)); assert.notEqual(q[0].id, q[1].id);
-      assert.equal(q[0].extra + q[1].extra, 1); if (x !== y) assert.deepEqual(q.map(m => m.extra), x < y ? [1, 0] : [0, 1]); assert.equal(q[0].moedas, PAGA[nota(q[0].id, null)] + q[0].extra);
+      assert.equal(q[0].extra + q[1].extra, 1); if (x !== y) assert.deepEqual(q.map(m => m.extra), x < y ? [1, 0] : [0, 1]); assert.equal(q[0].moedas, pagaMais(q[0].id) + q[0].extra);
       const antes = run.moedas, i = s % 2; chooseMission(run, i); assert.equal(enemyOf(run), q[i].id); assert.equal(contrato(run).moedas, q[i].moedas);
       winBattle(run, stat(run)); assert.equal(run.moedas, antes + q[i].moedas);
     }
@@ -65,7 +65,7 @@ test('Bolsa: o que sobra de uma loja vale na próxima, e a run antiga continua d
 test('A letra da missão é a classe do contrato da run, em todo chefe, e o pagamento pela dificuldade é igual para todas as classes', () => {
   for (const cls in CLASSES) CLASSES_CONTRATO.forEach((letra, nivel) => {
     const run = newRun(5, cls, { nivel });
-    for (const id in ENEMIES) { run.round = ENEMIES[id].round; const k = contrato(run, id, 0); assert.equal(k.nota, letra, id); assert.equal(k.moedas, run.round === 10 ? 0 : PAGA[nota(id, null, run.caracteristicas)]); }
+    for (const id in ENEMIES) { run.round = ENEMIES[id].round; const k = contrato(run, id, 0); assert.equal(k.nota, letra, id); assert.equal(k.moedas, run.round === 10 ? 0 : pagaMais(id, run.caracteristicas)); }
   });
   const run = newRun(5, 'cacador', { nivel: 3 }); assert.ok(quadroDe(Object.assign(run, { round: 2 })).every(m => m.nota === 'C')); winBattle(run, stat(run)); assert.equal(run.stats[0].nota, 'C');
 });
@@ -76,7 +76,7 @@ test('Notas: dez características, uma por classe, e a dificuldade nunca cai qua
     let antes = 101, posto = 0;
     for (let n = 0; n <= NIVEL_MAX; n++) { const c = chance(id, cls, caracteristicasDe(n)), i = CLASSES_CONTRATO.indexOf(nota(id, cls, caracteristicasDe(n))); assert.ok(c <= antes && i >= posto, `${id} ${cls} ${n}`); antes = c; posto = i; }
   }
-  const pagas = CLASSES_CONTRATO.map(n => PAGA[n]); assert.deepEqual(pagas, [...pagas].sort((x, y) => x - y));
+  for (const id in ENEMIES) { let antes = 0; for (let n = 0; n <= NIVEL_MAX; n++) { const m = pagaMais(id, caracteristicasDe(n)); assert.ok(m >= antes, `${id} ${n}`); antes = m; } }
 });
 
 test('Características: cada uma muda o que diz', () => {

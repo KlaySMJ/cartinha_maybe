@@ -44,5 +44,7 @@ export function nota(id, cls, lista = []) {
   const p = chance(id, cls, lista), i = CORTES.findIndex(n => p >= n);
   return CLASSES_CONTRATO[i < 0 ? CORTES.length : i];
 }
-// Moedas que a missão paga pela dificuldade, ao vencer, além da moeda garantida de cada rodada (MOEDA_RODADA).
-export const PAGA = { F: 0, E: 0, D: 0, C: 0, B: 0, A: 1, 'A+': 1, S: 2, 'S+': 2, SS: 3, SSS: 3 };
+// Moedas pela dificuldade, além da moeda garantida da rodada (MOEDA_RODADA). Usa a média das classes: o chefe vale o mesmo para todas.
+// [abaixo de quantos % de vitória, moedas a mais]
+export const PAGA = [[38, 3], [80, 2], [90.4, 1]];
+export const pagaMais = (id, lista = []) => { const p = chance(id, null, lista); return PAGA.find(([corte]) => p < corte)?.[1] ?? 0; };

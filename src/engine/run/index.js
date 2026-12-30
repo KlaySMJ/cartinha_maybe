@@ -4,7 +4,7 @@ import { CLASSES } from '../../data/classes/index.js';
 import { CARDS } from '../../data/cards/index.js';
 import { ENEMIES } from '../../data/enemies/index.js';
 import { PASSIVES } from '../../data/passives/index.js';
-import { caracteristicasDe, chance, CLASSES_CONTRATO, nota, PAGA } from '../../data/contratos.js';
+import { caracteristicasDe, chance, CLASSES_CONTRATO, pagaMais } from '../../data/contratos.js';
 import { BEM_MAIS_DIFICIL, BOSS_ROUNDS, LAST_ROUND, MIN_DECK, MOEDA_RODADA, PASSIVE_ROUNDS, PACK_SIZE, QUADRO_ROUNDS, SHOP_COINS, SPECIAL_ROUNDS } from '../../data/config.js';
 import { pick, shuffle } from '../rng.js';
 import { makeBossPassives, makePacks, makePassives, makeSpecials } from './rewards.js';
@@ -60,7 +60,7 @@ export const lutaDe = run => ({ cls: run.cls, deck: run.deck, enemyId: enemyOf(r
 // Toda rodada tem uma moeda garantida (extra): no quadro ela é de um dos dois chefes; nas outras rodadas, do chefe que veio.
 // A dificuldade, igual para todas as classes, soma mais moedas (PAGA).
 export function contrato(run, id = enemyOf(run), extra = run.quadro?.[run.round] ? run.extra : MOEDA_RODADA) {
-  return { nota: CLASSES_CONTRATO[run.nivel || 0], moedas: run.round === LAST_ROUND ? 0 : PAGA[nota(id, null, run.caracteristicas)] + extra };
+  return { nota: CLASSES_CONTRATO[run.nivel || 0], moedas: run.round === LAST_ROUND ? 0 : pagaMais(id, run.caracteristicas) + extra };
 }
 // Os dois contratos do quadro. Se um chefe é bem mais difícil na média das classes, ele paga a moeda a todas. Se são parecidos, paga o mais difícil para a classe desta run; no empate, o primeiro (a ordem já foi sorteada).
 export function quadroDe(run) {
