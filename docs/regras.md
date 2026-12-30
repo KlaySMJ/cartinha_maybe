@@ -153,16 +153,16 @@ São 10 rodadas. Nas rodadas 2, 3, 4, 6 e 7, o jogador escolhe entre dois chefes
 
 | Rodada | Pacote de cartas | Extra ao vencer | Deck ao entrar* | Sua vida [S44] | Vida do inimigo [S26] | Meta de vitória [S27] |
 |---|---|---|---|---|---|---|
-| 1 | 3 cartas | Passiva | 10 | 18 | 12 a 14 | 98% |
-| 2 | 3 cartas | | 13 | 20 | 16 a 18 | 97% |
+| 1 | 3 cartas | Passiva | 10 | 18 | 12 a 18 | 98% |
+| 2 | 3 cartas | | 13 | 20 | 17 a 24 | 97% |
 | 3 | 3 cartas | Carta especial e loja (+2 moedas) | 16 | 22 | 20 a 22 | 95% |
 | 4 | 3 cartas | | 20 | 24 | 22 a 24 | 94% |
 | **5 (miniboss)** | 3 cartas | Passiva e loja (+3 moedas) | 23 | 26 | 26 | 85% |
-| 6 | 3 cartas | Carta especial | 26 | 28 | 24 a 28 | 94% |
+| 6 | 3 cartas | Carta especial | 26 | 28 | 22 a 24 | 94% |
 | 7 | 3 cartas | | 30 | 30 | 20 a 24 | 83% |
 | 8 | 3 cartas | | 33 | 32 | 30 | 90% |
-| 9 | 3 cartas | Carta especial e loja (+4 moedas) | 36 | 34 | 40 | 88% |
-| **10 (boss)** | | Fim da run | 40 | 36 | 50 | 68% |
+| 9 | 3 cartas | Carta especial e loja (+4 moedas) | 36 | 34 | 36 a 38 | 88% |
+| **10 (boss)** | | Fim da run | 40 | 36 | 40, mais 15 do javali | 68% |
 
 \* Aceitando todos os pacotes e sem usar a loja. As metas multiplicadas dão cerca de 34%, ou 1 vitória em 3 runs.
 
