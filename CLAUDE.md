@@ -492,6 +492,10 @@ Pedido de K: login simples, com e-mail e senha, para levar o progresso a outro a
 - **Escolhas nossas, a confirmar:** textos e desenho do botão, e o botão Apagar a conta.
 - **Junção com as Fases 0 a 6 (29/12):** textos em inglês e espanhol, histórico da luta também na conta e o botão encostado em Ajustes. Conferido no navegador com um servidor de mentira, e não com o Firebase.
 
+## Quadro da missão consertado (30/12)
+
+K viu o informativo do Rodolf e do Lince quebrado. A caixa roxa dos patch notes usava a classe `.par`, a mesma das habilidades na tela da missão, e estragava todo chefe com duas passivas ou mais. Agora ela só vale dentro de `.pares`. Classe nova no CSS: confira antes se o nome já existe. Conferido nos 24 chefes, em 1920x1080 e 844x390, nos três idiomas.
+
 ## Depois
 
 - **Ajustes pontuais:** feitos.

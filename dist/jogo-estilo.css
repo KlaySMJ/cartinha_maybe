@@ -5431,7 +5431,7 @@ dfn {
   gap: 30px 28px;
   padding: 6px 0 10px;
 }
-.par {
+.pares .par {
   width: 496px;
   box-sizing: border-box;
   background: #3b2f4a;
@@ -5461,7 +5461,7 @@ dfn {
   font: 800 40px/1 Gra;
   color: var(--ceu);
 }
-.par ul {
+.pares .par ul {
   list-style: none;
   display: flex;
   flex-wrap: wrap;
@@ -5470,7 +5470,7 @@ dfn {
   margin: 22px 0 0;
   padding: 0;
 }
-.par li {
+.pares .par li {
   background: var(--papel);
   color: var(--ink);
   border: 3px solid var(--ink);
@@ -5478,11 +5478,11 @@ dfn {
   padding: 2px 11px 3px;
   font: 700 calc(17px*var(--t))/1.25 Atk;
 }
-#cartas .par p {
+#cartas .pares .par p {
   font-size: calc(16px*var(--t));
   margin: 10px 0 0;
 }
-.par s {
+.pares .par s {
   opacity: .6;
 }
 .era {
