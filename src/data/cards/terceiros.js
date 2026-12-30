@@ -34,8 +34,8 @@ export const terceiros = {
 
   // ---------- Shinobi: Fuga Planejada ----------
   ...iniciais('shinobi', 'bateevolta', {
-    ninja_meio: criatura('Ninja de Meio Período', '🥷', 1, 2, 2, { kw: R, text: 'Ao entrar: cause 2 de dano a uma criatura inimiga aleatória.', fine: 'Às seis, tem faculdade.', onEnter: g => { const t = g.randomFoeCreature(); if (t !== undefined) g.damage(t, 2); } }),
-    batedora_carteiras: criatura('Batedora de Carteiras', '👛', 2, 2, 3, { kw: R, text: 'Ao entrar: sua arma recebe +2 de ataque.', fine: 'Confira os bolsos depois de ler isto.', onEnter: g => g.improve({ atk: 2 }) }),
+    ninja_meio: criatura('Ninja de Meio Período', '🥷', 1, 2, 2, { kw: R, text: 'Ao entrar: cause 1 de dano a uma criatura inimiga aleatória.', fine: 'Às seis, tem faculdade.', onEnter: g => { const t = g.randomFoeCreature(); if (t !== undefined) g.damage(t, 1); } }),
+    batedora_carteiras: criatura('Batedora de Carteiras', '👛', 2, 2, 3, { kw: R, text: 'Ao entrar: sua arma recebe +1 de ataque.', fine: 'Confira os bolsos depois de ler isto.', onEnter: g => g.improve({ atk: 1 }) }),
     mestre_ji: criatura('Mestre Ji', '🧘', 2, 2, 4, { kw: R, target: ['inimiga'], text: 'Ao entrar: o ataque de uma criatura inimiga passa a ser 0 até o seu próximo turno.', fine: 'Venceu a luta sentado.', onEnter: g => g.zero(g.targets[0]) }),
     shadow: criatura('Shadow', '🌑', 3, 4, 3, { kw: ['Recuar', 'Investida'], fine: 'Você piscou. Ele agradece.' }),
     mestra_disfarces: criatura('Mestra dos Disfarces', '🎭', 3, 3, 4, { text: 'Uma vez por turno, quando uma criatura sua volta para a mão, compre 1 carta.', fine: 'Já foi três clientes hoje.', onReturn: g => { if (g.once()) g.draw(1); } }),

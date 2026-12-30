@@ -504,8 +504,8 @@ Entre, faça o serviço e suma. Depois, entre de novo.
 
 | Qtd. | Carta | Tipo | Custo | Atributos e texto |
 |---|---|---|---|---|
-| 2 | Ninja de Meio Período | Criatura | 1 | 2/2. Recuar. Ao entrar: cause 2 de dano a uma criatura inimiga aleatória. |
-| 2 | Batedora de Carteiras | Criatura | 2 | 2/3. Recuar. Ao entrar: sua arma recebe +2 de ataque. |
+| 2 | Ninja de Meio Período | Criatura | 1 | 2/2. Recuar. Ao entrar: cause 1 de dano a uma criatura inimiga aleatória. |
+| 2 | Batedora de Carteiras | Criatura | 2 | 2/3. Recuar. Ao entrar: sua arma recebe +1 de ataque. |
 | 1 | Mestre Ji | Criatura | 2 | 2/4. Recuar. Ao entrar: o ataque de uma criatura inimiga passa a ser 0 até o seu próximo turno. |
 | 1 | Shadow | Criatura | 3 | 4/3. Recuar. Investida. |
 | 1 | Mestra dos Disfarces | Criatura | 3 | 3/4. Uma vez por turno, quando uma criatura sua volta para a mão, compre 1 carta. |

@@ -443,6 +443,10 @@ Mudança de mecânica pedida por K, porque perder por fim de baralho não dava s
 - **Falta:** treinar e medir de novo. Tudo que foi medido antes é da regra antiga.
 - **Patch notes de 30/12:** completas, com a E-Ghoul, o baralho que recomeça e as mudanças do Hacker. A `main` recebeu tudo em 30/12, a pedido de K, inclusive a E-Ghoul.
 
+## Fuga Planejada mais fraca (30/12)
+
+Nerf de K no terceiro baralho do Shinobi, que dominava a mesa desde o começo: Ninja de Meio Período causa 1 de dano ao entrar (era 2) e Batedora de Carteiras dá +1 de ataque à arma (era +2). O Recuar não mudou.
+
 ## Junção com a main e simulador (30/12)
 
 - **Junção:** a `main` (login, patch notes, luta mais leve, inimigo que desgasta) foi juntada no ramo da E-Ghoul. A `main` ainda não tem a E-Ghoul. Em 30/12 a `main` foi juntada de novo, a pedido de K, no ramo `claude/focused-maxwell-opr5tx`, com a tela Testar cartas novas em páginas, que inclui a E-Ghoul.

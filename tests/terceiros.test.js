@@ -90,16 +90,16 @@ test('Hacker: J.I.A.D., Caminhão de Brinquedo e as duas passivas', () => {
 
 test('Recuar: de graça, uma vez por turno, custa 1 a menos e volta limpa', () => {
   const x = setup('shinobi', { hand: ['ninja_meio', 'shadow'], mine: ['mestra_disfarces'], foes: ['trollpai'], weapon: 'nunchaku' }), v = x.f[0].hp;
-  x.usa('ninja_meio'); assert.equal(x.f[0].hp, v - 2); const n = x.acha('ninja_meio'), mana = x.p.mana; n.atk += 3; n.hp = 1;
+  x.usa('ninja_meio'); assert.equal(x.f[0].hp, v - 1); const n = x.acha('ninja_meio'), mana = x.p.mana; n.atk += 3; n.hp = 1;
   assert.throws(() => B.retreat(x.b, x.m[0].uid)); assert.ok(acoes(x.b).some(a => a.t === 'recuar' && a.uid === n.uid));
   B.act(x.b, { t: 'recuar', uid: n.uid }); assert.equal(x.p.mana, mana); assert.equal(x.p.weapon.atk, 2); assert.ok(x.mao().includes('cavaleiro'), 'a Mestra compra 1 carta');
-  const c = x.p.hand.find(q => q.id === 'ninja_meio'); assert.equal(B.getCost(x.b, 'player', c), 0); x.usa('ninja_meio'); assert.equal(x.f[0].hp, v - 4); assert.deepEqual([x.acha('ninja_meio').atk, x.acha('ninja_meio').hp], [2, 2]);
+  const c = x.p.hand.find(q => q.id === 'ninja_meio'); assert.equal(B.getCost(x.b, 'player', c), 0); x.usa('ninja_meio'); assert.equal(x.f[0].hp, v - 2); assert.deepEqual([x.acha('ninja_meio').atk, x.acha('ninja_meio').hp], [2, 2]);
   assert.equal(B.canRetreat(x.b, x.acha('ninja_meio')), false); assert.throws(() => B.retreat(x.b, x.acha('ninja_meio').uid)); x.volta(); assert.equal(B.canRetreat(x.b, x.acha('ninja_meio')), true);
 });
 
 test('Shinobi: Mestre Ji zera o ataque até o próximo turno, Chefe do Clã repete e Golpe pelas Costas soma quem entrou', () => {
   let x = setup('shinobi', { hand: ['mestre_ji'], foes: ['trollpai'] }); x.usa('mestre_ji', [x.f[0].uid]); assert.equal(B.getAtk(x.b, x.f[0]), 0); B.endTurn(x.b); assert.equal(B.getAtk(x.b, x.f[0]), 0); B.endTurn(x.b); assert.equal(B.getAtk(x.b, x.f[0]), CARDS.trollpai.atk);
-  x = setup('shinobi', { hand: ['chefe_cla'], mine: ['batedora_carteiras', 'chefe_cla'], weapon: 'nunchaku' }); x.usa('chefe_cla'); assert.equal(x.p.weapon.atk, 3);
+  x = setup('shinobi', { hand: ['chefe_cla'], mine: ['batedora_carteiras', 'chefe_cla'], weapon: 'nunchaku' }); x.usa('chefe_cla'); assert.equal(x.p.weapon.atk, 2);
   x = setup('shinobi', { hand: ['shadow', 'dupla_assalto', 'golpe_costas'], foes: ['trollpai'] }); x.f[0].hp = x.f[0].maxHp = 30; const total = () => x.f[0].hp + x.e.hp, antes = total(); x.usa('shadow'); x.usa('dupla_assalto'); assert.equal(total(), antes - 3); const v = x.f[0].hp; x.usa('golpe_costas', [x.f[0].uid]); assert.equal(x.f[0].hp, v - 7);
 });
 

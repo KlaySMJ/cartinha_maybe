@@ -673,11 +673,11 @@
     }),
     // ---------- Shinobi: Fuga Planejada ----------
     ...iniciais2("shinobi", "bateevolta", {
-      ninja_meio: criatura("Ninja de Meio Período", "🥷", 1, 2, 2, { kw: R, text: "Ao entrar: cause 2 de dano a uma criatura inimiga aleatória.", fine: "Às seis, tem faculdade.", onEnter: (g2) => {
+      ninja_meio: criatura("Ninja de Meio Período", "🥷", 1, 2, 2, { kw: R, text: "Ao entrar: cause 1 de dano a uma criatura inimiga aleatória.", fine: "Às seis, tem faculdade.", onEnter: (g2) => {
         const t2 = g2.randomFoeCreature();
-        if (t2 !== void 0) g2.damage(t2, 2);
+        if (t2 !== void 0) g2.damage(t2, 1);
       } }),
-      batedora_carteiras: criatura("Batedora de Carteiras", "👛", 2, 2, 3, { kw: R, text: "Ao entrar: sua arma recebe +2 de ataque.", fine: "Confira os bolsos depois de ler isto.", onEnter: (g2) => g2.improve({ atk: 2 }) }),
+      batedora_carteiras: criatura("Batedora de Carteiras", "👛", 2, 2, 3, { kw: R, text: "Ao entrar: sua arma recebe +1 de ataque.", fine: "Confira os bolsos depois de ler isto.", onEnter: (g2) => g2.improve({ atk: 1 }) }),
       mestre_ji: criatura("Mestre Ji", "🧘", 2, 2, 4, { kw: R, target: ["inimiga"], text: "Ao entrar: o ataque de uma criatura inimiga passa a ser 0 até o seu próximo turno.", fine: "Venceu a luta sentado.", onEnter: (g2) => g2.zero(g2.targets[0]) }),
       shadow: criatura("Shadow", "🌑", 3, 4, 3, { kw: ["Recuar", "Investida"], fine: "Você piscou. Ele agradece." }),
       mestra_disfarces: criatura("Mestra dos Disfarces", "🎭", 3, 3, 4, { text: "Uma vez por turno, quando uma criatura sua volta para a mão, compre 1 carta.", fine: "Já foi três clientes hoje.", onReturn: (g2) => {
@@ -2001,8 +2001,8 @@
       impressora3d: ["3D Printer", "For 3 turns: at the start of your turn, add a Spare Part to your hand."],
       juntar_sucatas: ["Junkyard Fusion", "Destroy a creature of yours. Another creature of yours gains its attack, health and equipment."],
       mecatraje: ["MechaSuit", "When you play an equipment, gains +1/+1."],
-      ninja_meio: ["Part-Time Ninja", "On play: deal 2 damage to a random enemy creature."],
-      batedora_carteiras: ["Pickpocket", "On play: your weapon gains +2 attack."],
+      ninja_meio: ["Part-Time Ninja", "On play: deal 1 damage to a random enemy creature."],
+      batedora_carteiras: ["Pickpocket", "On play: your weapon gains +1 attack."],
       mestre_ji: ["Master Ji", "On play: the attack of an enemy creature becomes 0 until your next turn."],
       shadow: ["Shadow", ""],
       mestra_disfarces: ["Mistress of Disguise", "Once per turn, when a creature of yours returns to hand, draw 1 card."],
@@ -3431,6 +3431,8 @@
       "A primeira passiva oferece 2 opções.": "The first passive offers 2 options.",
       "O chefe da rodada 10 tem mais 10 de vida.": "The round 10 boss has 10 extra health.",
       "Ao jogar sua segunda magia no mesmo turno, cause 1 de dano a um inimigo aleatório.": "When you play your second spell in the same turn, deal 1 damage to a random enemy.",
+      "Ao entrar: cause 2 de dano a uma criatura inimiga aleatória.": "On play: deal 2 damage to a random enemy creature.",
+      "Ao entrar: sua arma recebe +2 de ataque.": "On play: your weapon gains +2 attack.",
       "Cause 1 de dano a um inimigo aleatório, duas vezes.": "Deal 1 damage to a random enemy, twice.",
       "Overclock também ativa na sua quarta magia do turno.": "Overclock also activates on your fourth spell each turn.",
       "A cada 3 turnos dele, rouba algo seu para sempre, ao acaso, e leva para a mão dele: a arma, uma criatura ou uma carta da mão.": "Every 3 of his turns, steals something of yours for good, at random, and takes it to his hand: your weapon, a creature or a card from your hand.",
@@ -4103,8 +4105,8 @@
       impressora3d: ["Impresora 3D", "Por 3 turnos: al inicio de tu turno, agrega una Pieza a tu mano."],
       juntar_sucatas: ["Fusión de Chatarra", "Destruye una criatura tuya. Otra criatura tuya recibe su ataque, su vida y sus equipos."],
       mecatraje: ["MecaTraje", "Cuando juegas un equipo, recibe +1/+1."],
-      ninja_meio: ["Ninja de Medio Tiempo", "Al entrar: inflige 2 de daño a una criatura enemiga aleatoria."],
-      batedora_carteiras: ["Carterista", "Al entrar: tu arma recibe +2 de ataque."],
+      ninja_meio: ["Ninja de Medio Tiempo", "Al entrar: inflige 1 de daño a una criatura enemiga aleatoria."],
+      batedora_carteiras: ["Carterista", "Al entrar: tu arma recibe +1 de ataque."],
       mestre_ji: ["Maestro Ji", "Al entrar: el ataque de una criatura enemiga pasa a ser 0 hasta tu próximo turno."],
       shadow: ["Shadow", ""],
       mestra_disfarces: ["Maestra del Disfraz", "Una vez por turno, cuando una criatura tuya vuelve a la mano, roba 1 carta."],
@@ -5533,6 +5535,8 @@
       "A primeira passiva oferece 2 opções.": "La primera pasiva ofrece 2 opciones.",
       "O chefe da rodada 10 tem mais 10 de vida.": "El jefe de la ronda 10 tiene 10 de vida más.",
       "Ao jogar sua segunda magia no mesmo turno, cause 1 de dano a um inimigo aleatório.": "Al jugar tu segundo hechizo en el mismo turno, inflige 1 de daño a un enemigo aleatorio.",
+      "Ao entrar: cause 2 de dano a uma criatura inimiga aleatória.": "Al entrar: inflige 2 de daño a una criatura enemiga aleatoria.",
+      "Ao entrar: sua arma recebe +2 de ataque.": "Al entrar: tu arma recibe +2 de ataque.",
       "Cause 1 de dano a um inimigo aleatório, duas vezes.": "Inflige 1 de daño a un enemigo aleatorio, dos veces.",
       "Overclock também ativa na sua quarta magia do turno.": "Overclock también se activa con tu cuarto hechizo del turno.",
       "A cada 3 turnos dele, rouba algo seu para sempre, ao acaso, e leva para a mão dele: a arma, uma criatura ou uma carta da mão.": "Cada 3 turnos suyos, roba algo tuyo para siempre, al azar, y lo lleva a su mano: el arma, una criatura o una carta de la mano.",
@@ -6655,6 +6659,8 @@
       ]]
     ],
     cartas: {
+      ninja_meio: { text: "Ao entrar: cause 2 de dano a uma criatura inimiga aleatória." },
+      batedora_carteiras: { text: "Ao entrar: sua arma recebe +2 de ataque." },
       reacao: { cost: 1, text: "Cause 1 de dano a um inimigo aleatório, duas vezes." }
     },
     contrato: {},

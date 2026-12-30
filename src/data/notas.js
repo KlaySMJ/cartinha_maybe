@@ -23,6 +23,8 @@ export const NOTAS = [{
     ]],
   ],
   cartas: {
+    ninja_meio: { text: 'Ao entrar: cause 2 de dano a uma criatura inimiga aleatória.' },
+    batedora_carteiras: { text: 'Ao entrar: sua arma recebe +2 de ataque.' },
     reacao: { cost: 1, text: 'Cause 1 de dano a um inimigo aleatório, duas vezes.' },
   },
   contrato: {},
