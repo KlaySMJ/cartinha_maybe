@@ -15,10 +15,10 @@ A passiva da classe, Contatos Antigos, vale para os três baralhos.
 
 ## Nerfs pedidos por K (30/12)
 
-- **Contatos Antigos:** a cada 2 turnos, uma carta aleatória do descarte volta para a mão (era Revirar ao descartar, uma vez por turno). Leituras nossas, a confirmar: age no início dos turnos pares, sozinha, sem precisar descartar, e não conta como Revirar.
+- **Contatos Antigos:** a cada 2 turnos, uma carta aleatória do descarte volta para a mão (era Revirar ao descartar, uma vez por turno). Leituras nossas, a confirmar: age no início dos turnos pares, sozinha, sem precisar descartar. A carta conta como Revirada (K, 30/12).
 - **Invocar do descarte:** 3 opções sorteadas. Aplicado a Saudade, Liga dos Ex, Noiva Carniçal, Agora é Meu! e ao poder Oi, Sumido.
 - **Descartar:** aparecem 3 cartas sorteadas da mão.
-- **Consequência:** a única fonte de Revirar agora é Três da Manhã. Lista de Contatos, Contato de Emergência e Casa Assombrada só servem com ela. Falta K decidir.
+- **Consequência:** só Três da Manhã ainda deixa escolher ao Revirar. A Lista de Contatos (4 opções) só serve com ela. Falta K decidir.
 
 ## Leituras nossas ao montar (30/12), a confirmar
 

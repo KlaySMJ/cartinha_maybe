@@ -627,7 +627,7 @@ export const es = {
     dessa_vez: ["Esta Vez es Diferente", "En cada combate, la primera criatura invocada de tu descarte recibe +2/+2."],
     osso_enterrado: ["Hueso Enterrado", "Empieza cada combate con un Cachorrito en el descarte."],
     barriga_cheia: ["Barriga Llena", "Cada 2 turnos, al remover una carta de tu descarte, restaura 2 de vida."],
-    contatos_antigos: ["Contactos Antiguos", "Cada 2 turnos tuyos, al inicio del turno, una carta aleatoria de tu descarte vuelve a tu mano."],
+    contatos_antigos: ["Contactos Antiguos", "Cada 2 turnos tuyos, al inicio del turno, una carta aleatoria de tu descarte vuelve a tu mano. Cuenta como Rebuscar."],
     reposicao: ['Reemplazo', 'La primera vez en cada turno que una criatura tuya muere, tu próxima criatura cuesta 1 menos. Solo vale para una criatura por turno.'],
     equipe: ['Equipo Completo', 'Empieza cada combate con un Suplente 1/1 en juego.'],
     taxa: ['Cargo por Rescisión', 'La primera vez en cada turno que una criatura tuya muere, inflige 1 de daño al héroe enemigo.'],

@@ -568,7 +568,7 @@ Quarta classe, completa: três baralhos, cinco tipos de recompensa, 8 cartas esp
 - **Remover do descarte:** a carta sai do descarte até o fim da luta. Não é descartar.
 - **Invocar do descarte:** você escolhe entre 3 criaturas sorteadas das que servem (desde 30/12; antes, todas apareciam). Vale para as cartas e para o poder. A criatura entra em campo, não ativa Ao entrar e espera um turno para atacar.
 - As escolhas são obrigatórias, menos as que dizem "até". Se o turno acabar com uma aberta, ela sai ao acaso. No turno do inimigo, toda escolha é ao acaso. Alvo de carta descartada é escolhido na mesa, com a mira.
-- **Passiva, Contatos Antigos:** a cada 2 turnos seus, no início do turno, uma carta aleatória do seu descarte volta para a mão. Não é Revirar e não depende de descartar. Com a mão cheia ou o descarte vazio, nada acontece. (Até 30/12: na primeira vez em cada turno que você descartasse, Revirar.)
+- **Passiva, Contatos Antigos:** a cada 2 turnos seus, no início do turno, uma carta aleatória do seu descarte volta para a mão. Ela conta como Revirada (pedido de K, 30/12): leva os descontos da Casa Assombrada e do Contato de Emergência. Não depende de descartar. Com a mão cheia ou o descarte vazio, nada acontece. (Até 30/12: na primeira vez em cada turno que você descartasse, Revirar.)
 - **Poder, Oi, Sumido:** invoque do seu descarte uma criatura de custo 3 ou menos, entre 3 sorteadas. Requisito: descartar 3 cartas. Recarga: 5. Ela não ativa Ao entrar e espera um turno. Criatura com Tributo não aparece.
 
 ### Visualizou e Sumiu (Ghosting)

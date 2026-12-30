@@ -67,6 +67,10 @@ test('Contatos Antigos: a cada 2 turnos, no início, uma carta do descarte ao ac
   const y = setup({ hand: ['contatinho', 'pocao'], pile: ['ex_ghost'] }); y.usa('contatinho'); y.pega('pocao'); assert.equal(y.b.escolha, null, 'descartar não Revira mais'); assert.equal(y.p.hand.length, 0);
   const saiu = new Set(Array.from({ length: 12 }, (_, i) => volta({ pile: ['ex_ghost', 'orc', 'bff'], seed: 50 + i })[0].mao()[0])); assert.equal(saiu.size, 3);
 });
+test('Contatos Antigos: a carta conta como Revirada e leva os descontos', () => {
+  const vez = (passiva, campo) => { const x = setup({ pile: ['ogro', 'ogro', 'ogro'] }); if (passiva) x.p.passives.push(passiva); if (campo) x.p.fields.push({ uid: 990, id: campo, turns: 3 }); const passa = () => { B.endTurn(x.b); x.e.hand = []; x.e.board = []; B.endTurn(x.b); }; passa(); const um = x.p.hand.filter(c => c.id === 'ogro').map(c => c.menos); passa(); passa(); return [um, x.p.hand.filter(c => c.id === 'ogro').map(c => c.menos)]; };
+  assert.deepEqual(vez(), [[undefined], [undefined, undefined]]); assert.deepEqual(vez('contato_emergencia'), [[2], [2, undefined]], 'só a primeira'); assert.deepEqual(vez(null, 'casa_assombrada')[0], [2]);
+});
 test('Contatos Antigos: com a mão cheia, nada volta', () => {
   const x = setup({ hand: Array(7).fill('pocao'), pile: ['ex_ghost'] }); B.endTurn(x.b); x.e.hand = []; B.endTurn(x.b); assert.equal(x.p.hand.length, 7); assert.ok(x.pilha().includes('ex_ghost'));
 });

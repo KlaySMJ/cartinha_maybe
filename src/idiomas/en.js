@@ -627,7 +627,7 @@ export const en = {
     dessa_vez: ["This Time It's Different", "In each battle, the first creature summoned from your discard pile gains +2/+2."],
     osso_enterrado: ["Buried Bone", "Start each battle with a Puppy in the discard pile."],
     barriga_cheia: ["Full Belly", "Every 2 turns, on removing a card from your discard pile, restore 2 health."],
-    contatos_antigos: ["Old Contacts", "Every 2 turns of yours, at the start of the turn, a random card from your discard pile returns to your hand."],
+    contatos_antigos: ["Old Contacts", "Every 2 turns of yours, at the start of the turn, a random card from your discard pile returns to your hand. It counts as a Rummage."],
     reposicao: ['Replacement Hire', 'The first time each turn one of your creatures dies, your next creature costs 1 less. Only applies to one creature per turn.'],
     equipe: ['Full Team', 'Start each battle with a 1/1 Substitute in play.'],
     taxa: ['Severance Fee', 'The first time each turn one of your creatures dies, deal 1 damage to the enemy hero.'],

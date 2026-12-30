@@ -776,8 +776,8 @@ export function ctx(b, s, extra = {}) {
     gossip: () => pede(b, s, { tipo: 'fofoca' }),
     copyPile: para => pede(b, s, { tipo: 'copiar', para, n: para.length }),
     fromPile: uid => fromPile(b, s, uid),
-    // uma carta aleatória do descarte volta para a mão. Não é Revirar. Devolve false com a mão cheia ou o descarte vazio.
-    pileToHand: () => { const side = b.sides[s], c = side.hand.length < HAND_LIMIT && pick(b, side.discard); if (!c) return false; side.discard = side.discard.filter(x => x !== c); side.hand.push(c); emit(b, 'draw', { side: s, uid: c.uid, de: 'descarte' }, t('{0} voltou para a mão.', def(c).name)); return true; },
+    // Contatos Antigos: Revirar sem escolha, uma carta aleatória do descarte. Leva os descontos de quem é Revirada. Devolve false com a mão cheia ou o descarte vazio.
+    pileToHand: () => { const side = b.sides[s], c = side.hand.length < HAND_LIMIT && pick(b, side.discard); if (!c) return false; escolhido(b, s, { tipo: 'revirar' }, [c.uid]); return true; },
     // a carta que acabou de ser removida do descarte é invocada. Some ao morrer: ela já saiu da luta.
     riseRemoved: () => summon(b, s, g.carta.id, g.carta.copia ? { card: { uid: b.nextUid++, id: g.carta.id, copia: true } } : {}),
     // todos os inimigos: as criaturas e o herói

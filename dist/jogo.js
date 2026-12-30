@@ -2051,7 +2051,7 @@
       dessa_vez: ["This Time It's Different", "In each battle, the first creature summoned from your discard pile gains +2/+2."],
       osso_enterrado: ["Buried Bone", "Start each battle with a Puppy in the discard pile."],
       barriga_cheia: ["Full Belly", "Every 2 turns, on removing a card from your discard pile, restore 2 health."],
-      contatos_antigos: ["Old Contacts", "Every 2 turns of yours, at the start of the turn, a random card from your discard pile returns to your hand."],
+      contatos_antigos: ["Old Contacts", "Every 2 turns of yours, at the start of the turn, a random card from your discard pile returns to your hand. It counts as a Rummage."],
       reposicao: ["Replacement Hire", "The first time each turn one of your creatures dies, your next creature costs 1 less. Only applies to one creature per turn."],
       equipe: ["Full Team", "Start each battle with a 1/1 Substitute in play."],
       taxa: ["Severance Fee", "The first time each turn one of your creatures dies, deal 1 damage to the enemy hero."],
@@ -4143,7 +4143,7 @@
       dessa_vez: ["Esta Vez es Diferente", "En cada combate, la primera criatura invocada de tu descarte recibe +2/+2."],
       osso_enterrado: ["Hueso Enterrado", "Empieza cada combate con un Cachorrito en el descarte."],
       barriga_cheia: ["Barriga Llena", "Cada 2 turnos, al remover una carta de tu descarte, restaura 2 de vida."],
-      contatos_antigos: ["Contactos Antiguos", "Cada 2 turnos tuyos, al inicio del turno, una carta aleatoria de tu descarte vuelve a tu mano."],
+      contatos_antigos: ["Contactos Antiguos", "Cada 2 turnos tuyos, al inicio del turno, una carta aleatoria de tu descarte vuelve a tu mano. Cuenta como Rebuscar."],
       reposicao: ["Reemplazo", "La primera vez en cada turno que una criatura tuya muere, tu próxima criatura cuesta 1 menos. Solo vale para una criatura por turno."],
       equipe: ["Equipo Completo", "Empieza cada combate con un Suplente 1/1 en juego."],
       taxa: ["Cargo por Rescisión", "La primera vez en cada turno que una criatura tuya muere, inflige 1 de daño al héroe enemigo."],
@@ -6594,7 +6594,7 @@
     Inverter: { forma: "Inverter|[Ii]nvert[ae]", texto: "Troca o ataque pela vida. A vida nunca fica abaixo de 1. Bônus de equipamento e de campo ficam por cima." },
     Maldição: { forma: "Maldição(?=:)", texto: "Equipamento que você prende a uma criatura inimiga. A mesma maldição não acumula: a nova toma o lugar da igual. Maldições diferentes somam." },
     Descartar: { forma: "[Dd]escart(?:a[rm]?|ou|adas?|e(?= (?:até )?\\d| (?:a )?sua ))", texto: "Uma carta da sua mão vai para o descarte por efeito de outra. Aparecem 3 cartas sorteadas da sua mão, e você escolhe. Usar uma magia ou perder uma criatura não conta." },
-    Revirar: { texto: "Aparecem 3 cartas sorteadas do seu descarte. Escolha uma: ela vai para a sua mão." },
+    Revirar: { forma: "Revirar|Revirada", texto: "Aparecem 3 cartas sorteadas do seu descarte. Escolha uma: ela vai para a sua mão." },
     "Ao entrar": { cond: true, texto: "Ativa quando a criatura é jogada da mão. Não ativa se outra carta a invocar." },
     "Ao morrer": { cond: true, texto: "Ativa quando a criatura morre, inclusive por tributo." },
     "Ao descartar": { cond: true, texto: "Ativa quando a carta é descartada da sua mão por um efeito." },
@@ -6927,7 +6927,7 @@
       name: "Contatos Antigos",
       icon: "📇",
       innate: true,
-      text: "A cada 2 turnos seus, no início do turno, uma carta aleatória do seu descarte volta para a mão.",
+      text: "A cada 2 turnos seus, no início do turno, uma carta aleatória do seu descarte volta para a mão. Ela conta como Revirada.",
       onTurnStart: (g2) => {
         if (g2.side.turns % 2 === 0 && g2.pileToHand()) g2.ativa("contatos_antigos");
       }
@@ -9328,13 +9328,11 @@
       gossip: () => pede(b2, s, { tipo: "fofoca" }),
       copyPile: (para) => pede(b2, s, { tipo: "copiar", para, n: para.length }),
       fromPile: (uid) => fromPile(b2, s, uid),
-      // uma carta aleatória do descarte volta para a mão. Não é Revirar. Devolve false com a mão cheia ou o descarte vazio.
+      // Contatos Antigos: Revirar sem escolha, uma carta aleatória do descarte. Leva os descontos de quem é Revirada. Devolve false com a mão cheia ou o descarte vazio.
       pileToHand: () => {
         const side = b2.sides[s], c = side.hand.length < HAND_LIMIT && pick(b2, side.discard);
         if (!c) return false;
-        side.discard = side.discard.filter((x) => x !== c);
-        side.hand.push(c);
-        emit(b2, "draw", { side: s, uid: c.uid, de: "descarte" }, t("{0} voltou para a mão.", def(c).name));
+        escolhido2(b2, s, { tipo: "revirar" }, [c.uid]);
         return true;
       },
       // a carta que acabou de ser removida do descarte é invocada. Some ao morrer: ela já saiu da luta.
