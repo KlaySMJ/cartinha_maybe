@@ -136,17 +136,19 @@ test('empate é derrota do jogador', () => {
   assert.equal(b.winner, 'enemy');
 });
 
-test('Hora Extra libera após 5 criaturas e recarrega em 3 turnos', () => {
+test('Hora Extra libera após 5 criaturas, compra 1 carta e recarrega em 4 turnos', () => {
   const { b, p, h } = setup({ hand: ['mutirao', 'cavaleiro'] });
   p.power.progress = 2;
   B.playCard(b, 'player', h[0]);
   assert.notEqual(B.whyNotPower(b), '');
   B.playCard(b, 'player', h[1]);
+  const mao = p.hand.length;
   B.usePower(b);
+  assert.equal(p.hand.length, mao + 1);
   assert.deepEqual(p.board.map(c => c.atk), [2, 2, 3]);
   const used = p.turns;
   while (B.whyNotPower(b)) { B.endTurn(b); }
-  assert.equal(p.turns, used + 3);
+  assert.equal(p.turns, used + 4);
 });
 
 test('magia de campo dura o número de turnos escrito', () => {

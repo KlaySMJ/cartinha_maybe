@@ -10,10 +10,10 @@ export const hacker = {
   passive: 'overclock',
   archetypes: { spam: 'Spam', bots: 'Bots', malware: 'Malware', nuvem: 'Nuvem', aovivo: 'Ao Vivo' },
   power: {
-    name: 'Ctrl+V', icon: '📋', text: 'Neste turno, sua próxima magia comum de custo até 3 faz efeito duas vezes.',
-    req: 4, reqEvent: 'magia', reqText: 'magias jogadas', cooldown: 3,
+    name: 'Ctrl+V', icon: '📋', text: 'Compre 1 carta. Neste turno, sua próxima magia comum de custo até 3 faz efeito duas vezes.',
+    req: 4, reqEvent: 'magia', reqText: 'magias jogadas', cooldown: 4,
     whyNot: g => (g.side.copyNext ? t('A próxima magia já será copiada.') : ''),
-    use: g => { g.side.copyNext = true; },
+    use: g => { g.side.copyNext = true; g.draw(1); },
   },
   poderes: { // ver cacador.js
     desfazer: {

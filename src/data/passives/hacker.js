@@ -14,5 +14,5 @@ export const hacker = {
   premium: { name: 'Assinatura Premium', icon: '💳', cls: 'hacker', text: 'Sua primeira magia de custo 4 ou mais em cada luta custa 2 a menos.', coupon: { min: 4, menos: 2, magia: true } },
   peca_sobrando: { name: 'Peça Sobrando', icon: '🔩', cls: 'hacker', terceiro: true, text: 'Comece cada luta com uma Peça na mão.', onBattleStart: g => { g.give('peca'); g.ativa('peca_sobrando'); } },
   garantia_fabrica: { name: 'Garantia de Fábrica', icon: '🧾', cls: 'hacker', terceiro: true, text: 'A cada 3 magias que você joga na luta, gere uma Peça na sua mão.', onSpell: (g, d) => { if (d.type !== 'arma' && g.side.magias % 3 === 0) { g.give('peca'); g.ativa('garantia_fabrica'); } } },
-  ilimitada: { name: 'Nuvem Ilimitada', icon: '🌥️', cls: 'hacker', text: 'Comece cada luta com 3 Scripts Prontos a mais no baralho.', onBattleStart: g => { g.shuffleIn('script', 3); g.ativa('ilimitada'); } },
+  ilimitada: { name: 'Nuvem Ilimitada', icon: '🌥️', cls: 'hacker', text: 'Comece cada luta com 2 Scripts Prontos a mais na mão.', onBattleStart: g => { g.give('script'); g.give('script'); g.ativa('ilimitada'); } },
 };

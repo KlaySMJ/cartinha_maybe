@@ -465,7 +465,7 @@
         const t2 = g2.randomFoeCreature();
         if (t2 !== void 0) g2.damage(t2, 2);
       } }),
-      rede_borboleta: magia("Rede de Pesca", "🥅", 2, "Capture uma criatura inimiga com até 2 de vida.", { target: ["captura2"], fine: "Já pegou borboleta, goblin e um vizinho.", play: (g2) => g2.capture(g2.targets[0]) }),
+      rede_borboleta: magia("Rede de Pesca", "🥅", 1, "Capture uma criatura inimiga com até 2 de vida.", { target: ["captura2"], fine: "Já pegou borboleta, goblin e um vizinho.", play: (g2) => g2.capture(g2.targets[0]) }),
       pescador: criatura("Pescador Mentiroso", "🎣", 2, 1, 2, { text: "Ao entrar: a próxima criatura que você jogar recebe +1/+1.", fine: "Era desse tamanho! Não, desse. Agora está maior.", onEnter: (g2) => g2.buffNext(1, 1) }),
       estilingue: magia("Isca e Anzol", "🪝", 1, "Cause 2 de dano a uma criatura inimiga. Se ela sobreviver, compre 1 carta.", { target: ["inimiga"], fine: "Derrubou um gigante uma vez. Ele fala disso até hoje.", play: (g2) => {
         g2.damage(g2.targets[0], 2);
@@ -2054,7 +2054,7 @@
       frete: ["Express Shipping", "Your creatures with Charge or Momentum have +1 attack."],
       folga: ["Covering a Shift", "Once per battle, when your last creature in play dies, summon two 1/1 Substitutes."],
       fila: ["Waiting List", "When your third creature dies each battle, draw 2 cards."],
-      boasvindas: ["Welcome Kit", "The first creature you equip each battle gains an extra +1/+1."],
+      boasvindas: ["Welcome Kit", "The first creature you equip each battle gains an extra +1/+1, and you draw 1 card."],
       kunai_inata: ["Always Have a Kunai", "If an effect upgrades your weapon and you don't have one, equip a 1/1 Kunai, which gets the upgrade right away. Your hero takes 1 less damage when attacking creatures with a weapon."],
       bainha: ["Reinforced Sheath", "Weapons from your deck enter with +1 durability."],
       kunai_premium: ["Premium Kunai", "Your Kunai enters with +1 attack and +1 durability."],
@@ -2070,7 +2070,7 @@
       residencial: ["Expired Antivirus", "The first creature to attack you each turn deals 1 less damage."],
       captcha: ["Captcha", "The first creature the enemy plays each battle loses its first attack."],
       premium: ["Premium Subscription", "Your first spell that costs 4 or more each battle costs 2 less."],
-      ilimitada: ["Unlimited Cloud", "Start each battle with 3 extra Canned Scripts in your deck."],
+      ilimitada: ["Unlimited Cloud", "Start each battle with 2 extra Canned Scripts in your hand."],
       colete: ["Reinforced Vest", "Start each battle with 5 extra health."],
       mochila: ["Big Backpack", "Start each battle with 1 extra card."],
       cafeguilda: ["Guild Coffee", "Start each battle with 1 extra maximum mana."],
@@ -2320,7 +2320,7 @@
       "Equipados": "Equipped",
       "Captura": "Capture",
       "Hora Extra": "Overtime",
-      "Suas criaturas em campo recebem +1/+1.": "Your creatures in play gain +1/+1.",
+      "Suas criaturas em campo recebem +1/+1. Compre 1 carta.": "Your creatures in play gain +1/+1. Draw 1 card.",
       "criaturas suas que entraram em campo": "creatures of yours put into play",
       "Entrevista em Grupo": "Group Interview",
       "Veja as 3 cartas do topo do seu baralho e leve uma criatura para a mão. As outras vão para o fundo.": "Look at the top 3 cards of your deck and take one creature into your hand. The others go to the bottom.",
@@ -2358,7 +2358,7 @@
       "Nuvem": "Cloud",
       "Ao Vivo": "Live",
       "Ctrl+V": "Ctrl+V",
-      "Neste turno, sua próxima magia comum de custo até 3 faz efeito duas vezes.": "This turn, your next common spell that costs up to 3 takes effect twice.",
+      "Compre 1 carta. Neste turno, sua próxima magia comum de custo até 3 faz efeito duas vezes.": "Draw 1 card. This turn, your next common spell that costs up to 3 takes effect twice.",
       "magias jogadas": "spells played",
       "Desfazer": "Undo",
       "A última magia comum que você jogou volta para a sua mão.": "The last common spell you played returns to your hand.",
@@ -3464,7 +3464,8 @@
       "O Troll Demolidor volta a gerar um Pedregulho, e a Pedrinha saiu do jogo.": "The Demolition Troll gives a Boulder again, and the Pebble left the game.",
       "Criaturas de oito chefes ficaram mais fortes. Veja uma por uma na aba Chefes.": "Creatures from eight bosses got stronger. See them one by one in the Bosses tab.",
       "Equilíbrio": "Balance",
-      "Mais força para o baralho original do Caçador, para dois baralhos do Hacker (o original e a Oficina de Garagem) e para oito passivas.": "More power for the Hunter's original deck, two Hacker decks (the original and Garage Workshop) and eight passives.",
+      "Mais força para o baralho original do Caçador, para dois baralhos do Hacker (o original e a Oficina de Garagem) e para dez passivas.": "More power for the Hunter's original deck, two Hacker decks (the original and Garage Workshop) and ten passives.",
+      "Os poderes Hora Extra e Ctrl+V agora também compram 1 carta, com 1 turno a mais de recarga.": "The Overtime and Ctrl+V powers now also draw 1 card, with 1 more turn of cooldown.",
       "Menos força para a Fuga Planejada, do Shinobi, e para três cartas que venciam lutas demais.": "Less power for the Shinobi's Planned Getaway and for three cards that won too many battles.",
       "A luta está mais leve, principalmente com janelas abertas e muitas criaturas em campo.": "Battles run lighter, especially with windows open and many creatures on the board.",
       "O quadro da missão dos chefes com duas passivas ou mais voltou a aparecer inteiro.": "The mission board of bosses with two or more passives shows up whole again.",
@@ -3472,6 +3473,8 @@
       "Toda rodada paga 1 moeda, menos a última, em qualquer classe. No Quadro de Missões, só um dos dois chefes paga: o mais difícil. Chefes mais difíceis pagam mais.": "Every round pays 1 coin, except the last one, for any class. On the Mission Board, only one of the two bosses pays: the harder one. Tougher bosses pay more.",
       "O medidor de moedas mostra quanto há na bolsa em todas as telas entre as lutas.": "The coin counter shows what is in your purse on every screen between battles.",
       "Pare o mouse no ícone de um equipamento para ver a carta dele. O texto dos equipamentos não aperta mais a carta da criatura.": "Hover an equipment icon to see its card. Equipment text no longer crowds the creature's card.",
+      "A primeira criatura que você equipar em cada luta recebe +1/+1 a mais.": "The first creature you equip each battle gains an extra +1/+1.",
+      "Comece cada luta com 3 Scripts Prontos a mais no baralho.": "Start each battle with 3 extra Canned Scripts in your deck.",
       "Cause 1 de dano a um inimigo aleatório, duas vezes.": "Deal 1 damage to a random enemy, twice.",
       "Overclock também ativa na sua quarta magia do turno.": "Overclock also activates on your fourth spell each turn.",
       "A cada 3 turnos dele, rouba algo seu para sempre, ao acaso, e leva para a mão dele: a arma, uma criatura ou uma carta da mão.": "Every 3 of his turns, steals something of yours for good, at random, and takes it to his hand: your weapon, a creature or a card from your hand.",
@@ -4195,7 +4198,7 @@
       frete: ["Envío Exprés", "Tus criaturas con Embestida o Ímpetu tienen +1 de ataque."],
       folga: ["Cubrir el Turno", "Una vez por combate, cuando muera tu última criatura en juego, invoca dos Suplentes 1/1."],
       fila: ["Lista de Espera", "Cuando muera tu tercera criatura en cada combate, roba 2 cartas."],
-      boasvindas: ["Kit de Bienvenida", "La primera criatura que equipes en cada combate recibe +1/+1 adicional."],
+      boasvindas: ["Kit de Bienvenida", "La primera criatura que equipes en cada combate recibe +1/+1 adicional, y robas 1 carta."],
       kunai_inata: ["Siempre Hay un Kunai", "Si un efecto mejora tu arma y no tienes una, equipa un Kunai 1/1, que ya recibe la mejora. Tu héroe sufre 1 de daño menos al atacar criaturas con un arma."],
       bainha: ["Vaina Reforzada", "Las armas de tu mazo entran con +1 de durabilidad."],
       kunai_premium: ["Kunai Premium", "Tu Kunai entra con +1 de ataque y +1 de durabilidad."],
@@ -4211,7 +4214,7 @@
       residencial: ["Antivirus Vencido", "La primera criatura que te ataque en cada turno inflige 1 de daño menos."],
       captcha: ["Captcha", "La primera criatura que juegue el enemigo en cada combate pierde su primer ataque."],
       premium: ["Suscripción Premium", "Tu primer hechizo de costo 4 o más en cada combate cuesta 2 menos."],
-      ilimitada: ["Nube Ilimitada", "Empieza cada combate con 3 Scripts Listos más en el mazo."],
+      ilimitada: ["Nube Ilimitada", "Empieza cada combate con 2 Scripts Listos más en la mano."],
       colete: ["Chaleco Reforzado", "Empieza cada combate con 5 de vida más."],
       mochila: ["Mochila Grande", "Empieza cada combate con 1 carta más."],
       cafeguilda: ["Café del Gremio", "Empieza cada combate con 1 de maná máximo más."],
@@ -4461,7 +4464,7 @@
       "Equipados": "Equipados",
       "Captura": "Captura",
       "Hora Extra": "Horas Extra",
-      "Suas criaturas em campo recebem +1/+1.": "Tus criaturas en juego reciben +1/+1.",
+      "Suas criaturas em campo recebem +1/+1. Compre 1 carta.": "Tus criaturas en juego reciben +1/+1. Roba 1 carta.",
       "criaturas suas que entraram em campo": "criaturas tuyas que entraron en juego",
       "Entrevista em Grupo": "Entrevista Grupal",
       "Veja as 3 cartas do topo do seu baralho e leve uma criatura para a mão. As outras vão para o fundo.": "Mira las 3 cartas de arriba de tu mazo y lleva una criatura a tu mano. Las otras van al fondo.",
@@ -4499,7 +4502,7 @@
       "Nuvem": "Nube",
       "Ao Vivo": "En Vivo",
       "Ctrl+V": "Ctrl+V",
-      "Neste turno, sua próxima magia comum de custo até 3 faz efeito duas vezes.": "Este turno, tu próximo hechizo común de costo hasta 3 hace efecto dos veces.",
+      "Compre 1 carta. Neste turno, sua próxima magia comum de custo até 3 faz efeito duas vezes.": "Roba 1 carta. Este turno, tu próximo hechizo común de costo hasta 3 hace efecto dos veces.",
       "magias jogadas": "hechizos jugados",
       "Desfazer": "Deshacer",
       "A última magia comum que você jogou volta para a sua mão.": "El último hechizo común que jugaste vuelve a tu mano.",
@@ -5605,7 +5608,8 @@
       "O Troll Demolidor volta a gerar um Pedregulho, e a Pedrinha saiu do jogo.": "El Trol Demoledor vuelve a dar un Peñasco, y la Piedrita salió del juego.",
       "Criaturas de oito chefes ficaram mais fortes. Veja uma por uma na aba Chefes.": "Las criaturas de ocho jefes son más fuertes. Míralas una por una en la pestaña Jefes.",
       "Equilíbrio": "Equilibrio",
-      "Mais força para o baralho original do Caçador, para dois baralhos do Hacker (o original e a Oficina de Garagem) e para oito passivas.": "Más fuerza para el mazo original del Cazador, dos mazos del Hacker (el original y Taller de Garaje) y ocho pasivas.",
+      "Mais força para o baralho original do Caçador, para dois baralhos do Hacker (o original e a Oficina de Garagem) e para dez passivas.": "Más fuerza para el mazo original del Cazador, dos mazos del Hacker (el original y Taller de Garaje) y diez pasivas.",
+      "Os poderes Hora Extra e Ctrl+V agora também compram 1 carta, com 1 turno a mais de recarga.": "Los poderes Horas Extra y Ctrl+V ahora también roban 1 carta, con 1 turno más de recarga.",
       "Menos força para a Fuga Planejada, do Shinobi, e para três cartas que venciam lutas demais.": "Menos fuerza para Fuga Planeada, del Shinobi, y para tres cartas que ganaban demasiados combates.",
       "A luta está mais leve, principalmente com janelas abertas e muitas criaturas em campo.": "El combate es más liviano, sobre todo con ventanas abiertas y muchas criaturas en juego.",
       "O quadro da missão dos chefes com duas passivas ou mais voltou a aparecer inteiro.": "El tablón de la misión de los jefes con dos pasivas o más vuelve a verse completo.",
@@ -5613,6 +5617,8 @@
       "Toda rodada paga 1 moeda, menos a última, em qualquer classe. No Quadro de Missões, só um dos dois chefes paga: o mais difícil. Chefes mais difíceis pagam mais.": "Cada ronda paga 1 moneda, menos la última, con cualquier clase. En el Tablón de Misiones, solo uno de los dos jefes paga: el más difícil. Los jefes más difíciles pagan más.",
       "O medidor de moedas mostra quanto há na bolsa em todas as telas entre as lutas.": "El contador de monedas muestra cuánto hay en la bolsa en todas las pantallas entre combates.",
       "Pare o mouse no ícone de um equipamento para ver a carta dele. O texto dos equipamentos não aperta mais a carta da criatura.": "Pasa el mouse por el ícono de un equipo para ver su carta. El texto de los equipos ya no aprieta la carta de la criatura.",
+      "A primeira criatura que você equipar em cada luta recebe +1/+1 a mais.": "La primera criatura que equipes en cada combate recibe +1/+1 adicional.",
+      "Comece cada luta com 3 Scripts Prontos a mais no baralho.": "Empieza cada combate con 3 Scripts Listos más en el mazo.",
       "Cause 1 de dano a um inimigo aleatório, duas vezes.": "Inflige 1 de daño a un enemigo aleatorio, dos veces.",
       "Overclock também ativa na sua quarta magia do turno.": "Overclock también se activa con tu cuarto hechizo del turno.",
       "A cada 3 turnos dele, rouba algo seu para sempre, ao acaso, e leva para a mão dele: a arma, uma criatura ou uma carta da mão.": "Cada 3 turnos suyos, roba algo tuyo para siempre, al azar, y lo lleva a su mano: el arma, una criatura o una carta de la mano.",
@@ -6032,13 +6038,16 @@
     power: {
       name: "Hora Extra",
       icon: "📣",
-      text: "Suas criaturas em campo recebem +1/+1.",
+      text: "Suas criaturas em campo recebem +1/+1. Compre 1 carta.",
       req: 5,
       reqEvent: "criatura",
       reqText: "criaturas suas que entraram em campo",
-      cooldown: 3,
+      cooldown: 4,
       whyNot: (g2) => g2.mine().length ? "" : t("Precisa de uma criatura sua em campo."),
-      use: (g2) => g2.mine().forEach((c) => g2.buff(c.uid, 1, 1))
+      use: (g2) => {
+        g2.mine().forEach((c) => g2.buff(c.uid, 1, 1));
+        g2.draw(1);
+      }
     },
     // Poderes alternativos: o jogador escolhe um antes da run. cond: como liberar (o mesmo formato de cards/descobertas.js)
     poderes: {
@@ -6142,14 +6151,15 @@
     power: {
       name: "Ctrl+V",
       icon: "📋",
-      text: "Neste turno, sua próxima magia comum de custo até 3 faz efeito duas vezes.",
+      text: "Compre 1 carta. Neste turno, sua próxima magia comum de custo até 3 faz efeito duas vezes.",
       req: 4,
       reqEvent: "magia",
       reqText: "magias jogadas",
-      cooldown: 3,
+      cooldown: 4,
       whyNot: (g2) => g2.side.copyNext ? t("A próxima magia já será copiada.") : "",
       use: (g2) => {
         g2.side.copyNext = true;
+        g2.draw(1);
       }
     },
     poderes: {
@@ -6749,7 +6759,8 @@
         "Criaturas de oito chefes ficaram mais fortes. Veja uma por uma na aba Chefes."
       ]],
       ["Equilíbrio", [
-        "Mais força para o baralho original do Caçador, para dois baralhos do Hacker (o original e a Oficina de Garagem) e para oito passivas.",
+        "Mais força para o baralho original do Caçador, para dois baralhos do Hacker (o original e a Oficina de Garagem) e para dez passivas.",
+        "Os poderes Hora Extra e Ctrl+V agora também compram 1 carta, com 1 turno a mais de recarga.",
         "Menos força para a Fuga Planejada, do Shinobi, e para três cartas que venciam lutas demais."
       ]],
       ["Correções", [
@@ -6767,6 +6778,7 @@
       casa_assombrada: { text: "Por 3 turnos: as cartas que você Revirar custam 2 a menos, e Revirar mostra 1 opção a menos." },
       pacote_petisco: { text: "Coloque 2 Petiscos no seu descarte. Ao ser removido, cada um dá +1/+1 a uma criatura sua aleatória." },
       rescisao: { text: "Destrua uma criatura sua. Cause 3 de dano a uma criatura inimiga." },
+      rede_borboleta: { cost: 2 },
       aspirador: { hp: 2 },
       drone: { hp: 4 },
       suporte: { atk: 3 },
@@ -6796,6 +6808,8 @@
     },
     contrato: {},
     passivas: {
+      boasvindas: { text: "A primeira criatura que você equipar em cada luta recebe +1/+1 a mais." },
+      ilimitada: { text: "Comece cada luta com 3 Scripts Prontos a mais no baralho." },
       segunda_chance: { text: "Uma vez por luta, ao chegar a 0 de vida, volte com 1." },
       capacete: { text: "O primeiro dano que seu herói sofrer em cada luta é anulado." },
       cupom: { text: "Sua primeira carta de custo 4 ou mais em cada luta custa 1 a menos." },
@@ -7001,10 +7015,11 @@
     } },
     faro_fino: { name: "Faro Fino", icon: "👃", cls: "cacador", terceiro: true, text: "Rastrear mostra 4 criaturas em vez de 3.", trackMore: 1 },
     carteirinha: { name: "Carteirinha do Parque", icon: "🎟️", cls: "cacador", terceiro: true, text: "Em cada luta, a primeira criatura rastreada que você joga custa 2 a menos.", trackCoupon: 2 },
-    boasvindas: { name: "Kit de Boas-Vindas", icon: "🎁", cls: "cacador", text: "A primeira criatura que você equipar em cada luta recebe +1/+1 a mais.", onEquipped: (g2, c) => {
+    boasvindas: { name: "Kit de Boas-Vindas", icon: "🎁", cls: "cacador", text: "A primeira criatura que você equipar em cada luta recebe +1/+1 a mais, e você compra 1 carta.", onEquipped: (g2, c) => {
       if (g2.side.once.boasvindas) return;
       g2.side.once.boasvindas = true;
       g2.buff(c.uid, 1, 1);
+      g2.draw(1);
       g2.ativa("boasvindas");
     } }
   };
@@ -7051,8 +7066,9 @@
         g2.ativa("garantia_fabrica");
       }
     } },
-    ilimitada: { name: "Nuvem Ilimitada", icon: "🌥️", cls: "hacker", text: "Comece cada luta com 3 Scripts Prontos a mais no baralho.", onBattleStart: (g2) => {
-      g2.shuffleIn("script", 3);
+    ilimitada: { name: "Nuvem Ilimitada", icon: "🌥️", cls: "hacker", text: "Comece cada luta com 2 Scripts Prontos a mais na mão.", onBattleStart: (g2) => {
+      g2.give("script");
+      g2.give("script");
       g2.ativa("ilimitada");
     } }
   };

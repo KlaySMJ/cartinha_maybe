@@ -10,10 +10,10 @@ export const cacador = {
   passive: 'reposicao',
   archetypes: { descartaveis: 'Descartáveis', brutamontes: 'Brutamontes', ligeiros: 'Ligeiros', equipados: 'Equipados', captura: 'Captura', safari: 'Safári' },
   power: {
-    name: 'Hora Extra', icon: '📣', text: 'Suas criaturas em campo recebem +1/+1.',
-    req: 5, reqEvent: 'criatura', reqText: 'criaturas suas que entraram em campo', cooldown: 3,
+    name: 'Hora Extra', icon: '📣', text: 'Suas criaturas em campo recebem +1/+1. Compre 1 carta.',
+    req: 5, reqEvent: 'criatura', reqText: 'criaturas suas que entraram em campo', cooldown: 4,
     whyNot: g => (g.mine().length ? '' : t('Precisa de uma criatura sua em campo.')),
-    use: g => g.mine().forEach(c => g.buff(c.uid, 1, 1)),
+    use: g => { g.mine().forEach(c => g.buff(c.uid, 1, 1)); g.draw(1); },
   },
   // Poderes alternativos: o jogador escolhe um antes da run. cond: como liberar (o mesmo formato de cards/descobertas.js)
   poderes: {

@@ -55,7 +55,7 @@ test('Meditação Guiada: só o primeiro ataque do herói sai sem troco', () => 
 });
 test('Equipados: Colecionador, Panela, Asa, Anão, Armadura e Achados', () => {
   let x = setup('cacador', { hand: ['panela', 'asa'], mine: ['colecionador'], foes: ['orc'], passives: ['boasvindas'] }), c = x.m[0];
-  x.joga(0, [c.uid]); assert.deepEqual([B.getAtk(x.b, c), c.hp, c.block], [4, 5, true]); // 2/2, +0/+1 da Panela, +1/+1 dele e +1/+1 da passiva
+  const mao = x.p.hand.length; x.joga(0, [c.uid]); assert.equal(x.p.hand.length, mao, 'jogou 1 e o Kit comprou 1'); assert.deepEqual([B.getAtk(x.b, c), c.hp, c.block], [4, 5, true]); // 2/2, +0/+1 da Panela, +1/+1 dele e +1/+1 da passiva
   x.joga(1, [c.uid]); assert.deepEqual([B.getAtk(x.b, c), c.hp], [6, 7]); assert.ok(B.attackTargets(x.b, c).includes('hero:enemy'));
   x = setup('cacador', { hand: ['anao'] }); x.joga(0); assert.deepEqual(x.p.hand.map(q => q.id), ['panela']);
   x = setup('cacador', { hand: ['emprestada'] }); x.p.deck.push({ uid: 700, id: 'asa' }); const n = x.p.deck.length; x.joga(0); c = x.p.board[0]; assert.equal(c.equips[0].id, 'asa'); assert.equal(x.p.deck.length, n - 1);
@@ -73,7 +73,8 @@ test('Cobrindo Folga só ativa quando a última criatura morre; Fila de Espera c
 test('Nuvem: Torrent, Sincronizando, Sonâmbula, Nuvenzinha, Zip e Dragão', () => {
   const conta = p => p.deck.filter(c => c.id === 'script').length;
   let x = setup('hacker', { hand: ['torrent', 'sincronizar', 'sincronizar'] }); assert.throws(() => x.joga(1), /baralho/); x.joga(0); assert.equal(conta(x.p) + x.p.hand.filter(c => c.id === 'script').length, 3);
-  x = setup('hacker', { hand: ['sincronizar'], passives: ['ilimitada'] }); const n = conta(x.p); x.joga(0); assert.equal(conta(x.p), n - 2); assert.equal(x.p.hand.length, 2);
+  x = setup('hacker', { hand: ['torrent', 'sincronizar'] }); x.joga(0); const n = conta(x.p), m = x.p.hand.length; x.joga(1); assert.equal(conta(x.p), Math.max(0, n - 2)); assert.equal(x.p.hand.length, m - 1 + Math.min(2, n));
+  x.b = B.createBattle({ cls: 'hacker', deck: Array(20).fill('ping'), enemyId: 'slime', passives: ['ilimitada'], seed: 7 }); B.mulligan(x.b, []); assert.equal(x.b.sides.player.hand.filter(c => c.id === 'script').length, 2, 'Nuvem Ilimitada: 2 na mão');
   x = setup('hacker', { hand: ['script', 'script', 'zip', 'dragao_dados'], mine: ['sonambula', 'nuvenzinha'], foes: ['trollpai'] }); const v = x.f[0].hp; assert.throws(() => x.joga(2), /Script/);
   x.joga(0, [x.f[0].uid]); x.joga(1, [x.f[0].uid]); assert.equal(x.f[0].hp, v - 4); assert.equal(x.p.hand.length, 3, 'só uma compra por turno'); x.p.scripts = 20; const t = x.e.hp + 99; x.f[0].hp = 99; x.joga(2); assert.equal(x.e.hp + x.f[0].hp, t - 8);
   x.joga(3); const d = x.p.board.find(c => c.id === 'dragao_dados'); assert.deepEqual([d.atk, d.hp], [8, 8]);

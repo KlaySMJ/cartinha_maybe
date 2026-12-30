@@ -52,7 +52,9 @@ test('Ctrl+V copia a próxima magia comum de custo até 3 e ignora as outras', (
   p.mana = 20;
   assert.match(B.whyNotPower(b), /0\/4/);
   p.power.progress = 4;
+  const mao = p.hand.length;
   B.usePower(b);
+  assert.equal(p.hand.length, mao + 1);
   B.playCard(b, 'player', h[0], { targets: [f[0].uid] });
   assert.equal(p.copyNext, true, 'custo 4 não gasta a cópia');
   assert.equal(e.board.length, 1);

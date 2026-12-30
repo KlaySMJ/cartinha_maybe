@@ -20,7 +20,7 @@ export const novosCacador = {
   ...iniciais('cacador', {
     minhoca: criatura('Isca de Peixe', '🪱', 1, 1, 1, { text: 'Ao morrer: cause 1 de dano a uma criatura inimiga aleatória.', fine: 'Aceitou ser isca. Pediu adicional de periculosidade.', onDeath: g => { const t = g.randomFoeCreature(); if (t !== undefined) g.damage(t, 1); } }),
     perdigueiro: criatura('Companheiro Fiel', '🐕', 2, 2, 1, { text: 'Ao entrar: cause 2 de dano a uma criatura inimiga aleatória.', fine: 'Perdeu o faro na terça. Desde então, vai no chute.', onEnter: g => { const t = g.randomFoeCreature(); if (t !== undefined) g.damage(t, 2); } }),
-    rede_borboleta: magia('Rede de Pesca', '🥅', 2, 'Capture uma criatura inimiga com até 2 de vida.', { target: ['captura2'], fine: 'Já pegou borboleta, goblin e um vizinho.', play: g => g.capture(g.targets[0]) }),
+    rede_borboleta: magia('Rede de Pesca', '🥅', 1, 'Capture uma criatura inimiga com até 2 de vida.', { target: ['captura2'], fine: 'Já pegou borboleta, goblin e um vizinho.', play: g => g.capture(g.targets[0]) }),
     pescador: criatura('Pescador Mentiroso', '🎣', 2, 1, 2, { text: 'Ao entrar: a próxima criatura que você jogar recebe +1/+1.', fine: 'Era desse tamanho! Não, desse. Agora está maior.', onEnter: g => g.buffNext(1, 1) }),
     estilingue: magia('Isca e Anzol', '🪝', 1, 'Cause 2 de dano a uma criatura inimiga. Se ela sobreviver, compre 1 carta.', { target: ['inimiga'], fine: 'Derrubou um gigante uma vez. Ele fala disso até hoje.', play: g => { g.damage(g.targets[0], 2); if (vivo(g, g.targets[0])) g.draw(1); } }),
     avestruz: criatura('Peixe-Espada', '🐟', 3, 2, 2, { kw: ['Ímpeto'], fine: 'Freio não tem. Volante, também não.' }),

@@ -34,7 +34,8 @@ export const NOTAS = [{
       'Criaturas de oito chefes ficaram mais fortes. Veja uma por uma na aba Chefes.',
     ]],
     ['Equilíbrio', [
-      'Mais força para o baralho original do Caçador, para dois baralhos do Hacker (o original e a Oficina de Garagem) e para oito passivas.',
+      'Mais força para o baralho original do Caçador, para dois baralhos do Hacker (o original e a Oficina de Garagem) e para dez passivas.',
+      'Os poderes Hora Extra e Ctrl+V agora também compram 1 carta, com 1 turno a mais de recarga.',
       'Menos força para a Fuga Planejada, do Shinobi, e para três cartas que venciam lutas demais.',
     ]],
     ['Correções', [
@@ -52,6 +53,7 @@ export const NOTAS = [{
     casa_assombrada: { text: 'Por 3 turnos: as cartas que você Revirar custam 2 a menos, e Revirar mostra 1 opção a menos.' },
     pacote_petisco: { text: 'Coloque 2 Petiscos no seu descarte. Ao ser removido, cada um dá +1/+1 a uma criatura sua aleatória.' },
     rescisao: { text: 'Destrua uma criatura sua. Cause 3 de dano a uma criatura inimiga.' },
+    rede_borboleta: { cost: 2 },
     aspirador: { hp: 2 },
     drone: { hp: 4 },
     suporte: { atk: 3 },
@@ -81,6 +83,8 @@ export const NOTAS = [{
   },
   contrato: {},
   passivas: {
+    boasvindas: { text: 'A primeira criatura que você equipar em cada luta recebe +1/+1 a mais.' },
+    ilimitada: { text: 'Comece cada luta com 3 Scripts Prontos a mais no baralho.' },
     segunda_chance: { text: 'Uma vez por luta, ao chegar a 0 de vida, volte com 1.' },
     capacete: { text: 'O primeiro dano que seu herói sofrer em cada luta é anulado.' },
     cupom: { text: 'Sua primeira carta de custo 4 ou mais em cada luta custa 1 a menos.' },

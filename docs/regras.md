@@ -234,7 +234,7 @@ Todas as cartas, passivas de classe e poderes desta seção são sugestões. **[
 Um chefe de equipe muquirana que contrata mercenários baratos e troca de pessoal no meio do serviço. **Troca criaturas por mais criaturas.**
 
 - **Passiva, Reposição:** na primeira vez em cada turno que uma criatura sua morre, sua próxima criatura custa 1 a menos. Não acumula e só vale para uma criatura por turno: depois de usar a redução, outra morte no mesmo turno não dá uma nova, mesmo que a primeira tenha vindo do turno do inimigo.
-- **Poder heroico, Hora Extra:** suas criaturas em campo recebem +1/+1. *Requisito:* 5 criaturas suas entraram em campo, contando fichas. *Recarga:* 3.
+- **Poder heroico, Hora Extra:** suas criaturas em campo recebem +1/+1 e você compra 1 carta. *Requisito:* 5 criaturas suas entraram em campo, contando fichas. *Recarga:* 4.
 
 | Qtd. | Carta | Tipo | Custo | Atributos e texto |
 |---|---|---|---|---|
@@ -292,7 +292,7 @@ Um ninja dramático de um clã que perdeu espaço para câmeras de segurança. *
 Um gênio de pijama que veio de outro mundo por engano. **Transforma várias magias baratas em um turno explosivo.**
 
 - **Passiva, Overclock:** a cada 2 magias que você jogar, cause 1 de dano a um inimigo aleatório. A conta passa de um turno para o outro, e o ícone mostra quantas faltam. (Até 30/12: só na segunda magia do turno.)
-- **Poder heroico, Ctrl+V:** sua próxima magia comum neste turno, de custo até 3, faz efeito duas vezes. *Requisito:* jogar 4 magias. *Recarga:* 3.
+- **Poder heroico, Ctrl+V:** compre 1 carta; sua próxima magia comum neste turno, de custo até 3, faz efeito duas vezes. *Requisito:* jogar 4 magias. *Recarga:* 4.
 
 | Qtd. | Carta | Tipo | Custo | Atributos e texto |
 |---|---|---|---|---|
@@ -351,7 +351,7 @@ Um gênio de pijama que veio de outro mundo por engano. **Transforma várias mag
 |---|---|---|---|---|
 | 2 | Isca de Peixe | Criatura | 1 | 1/1. Ao morrer: cause 1 de dano a uma criatura inimiga aleatória. |
 | 2 | Companheiro Fiel | Criatura | 2 | 2/1. Ao entrar: cause 2 de dano a uma criatura inimiga aleatória. |
-| 2 | Rede de Pesca | Magia comum | 2 | Capture uma criatura inimiga com até 2 de vida. |
+| 2 | Rede de Pesca | Magia comum | 1 | Capture uma criatura inimiga com até 2 de vida. |
 | 1 | Pescador Mentiroso | Criatura | 2 | 1/2. Ao entrar: a próxima criatura que você jogar recebe +1/+1. |
 | 1 | Isca e Anzol | Magia comum | 1 | Cause 2 de dano a uma criatura inimiga. Se ela sobreviver, compre 1 carta. |
 | 1 | Peixe-Espada | Criatura | 3 | 2/2. Ímpeto. |
@@ -1235,7 +1235,7 @@ Para as recompensas funcionarem, foi preciso criar cartas e passivas que não es
 | Frete Expresso | Caçador | Suas criaturas com Investida ou Ímpeto têm +1 de ataque. |
 | Cobrindo Folga | Caçador | Uma vez por luta, quando sua última criatura em campo morrer, invoque dois Substitutos 1/1. |
 | Fila de Espera | Caçador | Quando sua terceira criatura morrer em cada luta, compre 2 cartas. |
-| Kit de Boas-Vindas | Caçador | A primeira criatura que você equipar em cada luta recebe +1/+1 a mais. |
+| Kit de Boas-Vindas | Caçador | A primeira criatura que você equipar em cada luta recebe +1/+1 a mais, e você compra 1 carta. |
 | Colete Reforçado | Geral | Comece cada luta com 5 de vida a mais. |
 | Mochila Grande | Geral | Comece cada luta com 1 carta a mais. |
 | Café da Guilda | Geral | Comece cada luta com 1 de mana máxima a mais. O limite continua 7. |
@@ -1315,7 +1315,7 @@ Para as recompensas funcionarem, foi preciso criar cartas e passivas que não es
 | Antivírus Vencido | A primeira criatura que atacar você em cada turno causa 1 de dano a menos. |
 | Captcha | A primeira criatura que o inimigo jogar em cada luta perde o primeiro ataque. |
 | Assinatura Premium | Sua primeira magia de custo 4 ou mais em cada luta custa 2 a menos. |
-| Nuvem Ilimitada | Comece cada luta com 3 Scripts Prontos a mais no baralho. |
+| Nuvem Ilimitada | Comece cada luta com 2 Scripts Prontos a mais na mão. |
 
 ## Cartas de compra (rodada 7)
 
