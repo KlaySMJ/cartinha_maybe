@@ -565,7 +565,7 @@ Quarta classe. Por enquanto só existe o baralho 1; os outros dois, as recompens
 - **Descartar:** uma carta da sua mão vai para o descarte por efeito de outra, e você escolhe qual. Magia usada, criatura morta, troca inicial e mão cheia não contam.
 - **Revirar:** aparecem 3 cartas sorteadas do seu descarte, e uma vai para a sua mão. Com a mão cheia ou o descarte vazio, nada acontece.
 - **Ordem:** o Ao descartar da carta, depois as criaturas que reagem e, por último, a passiva.
-- As escolhas são obrigatórias. Se o turno acabar com uma aberta, ela sai ao acaso.
+- As escolhas são obrigatórias. Se o turno acabar com uma aberta, ela sai ao acaso. O alvo do Bloqueado descartado é escolhido na mesa, com a mira.
 - **Passiva, Contatos Antigos:** na primeira vez em cada turno que você descartar uma carta, Revirar. A carta recém-descartada não aparece.
 - **Poder, Oi, Sumido:** escolha uma criatura de custo 3 ou menos no seu descarte e invoque-a. Requisito: descartar 3 cartas. Recarga: 5. Ela não ativa Ao entrar e espera um turno. Criatura com Tributo não aparece.
 

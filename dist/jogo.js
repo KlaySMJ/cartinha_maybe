@@ -12383,10 +12383,10 @@ ${caixas}<path d="M88 288q14-26 24-6t24-4 26 0 30-4" fill="none" stroke="#3d4aa8
   var nomeDe = (k, chefe2) => k === "hero:player" ? t("Você") : k === "hero:enemy" ? chefe2 : k === "mao" ? t("carta escondida") : k[0] === "p" ? PASSIVES[k.slice(2)].name : CARDS[k.slice(2)].name;
   function novoDiario(salvo) {
     const linhas2 = salvo?.linhas ?? [], quem2 = /* @__PURE__ */ new Map();
-    let ativou = salvo?.ativou ?? null, passo = 0, visto = 0, atual = null, turno = 0;
+    let ativou = salvo?.ativou ?? null, passo2 = 0, visto = 0, atual = null, turno = 0;
     const arte = (u) => typeof u === "string" ? u : quem2.has(u) ? "c:" + quem2.get(u) : null;
     const abre3 = (k, l2, a) => {
-      atual = { t: turno, k, l: l2, a, r: [], n: passo };
+      atual = { t: turno, k, l: l2, a, r: [], n: passo2 };
       linhas2.push(atual);
       if (linhas2.length > MAX) linhas2.shift();
       return atual;
@@ -12397,7 +12397,7 @@ ${caixas}<path d="M88 288q14-26 24-6t24-4 26 0 30-4" fill="none" stroke="#3d4aa8
       const L7 = atual ?? abre3("outro", turno < 0 ? "enemy" : "player", null);
       let r2 = L7.r.find((x) => x.u === u);
       if (!r2) {
-        r2 = { u, q, n: passo };
+        r2 = { u, q, n: passo2 };
         L7.r.push(r2);
       }
       for (const [c, v2] of Object.entries(soma3)) if (c === "d" || c === "v") r2[c] = (r2[c] || 0) + v2;
@@ -12406,7 +12406,7 @@ ${caixas}<path d="M88 288q14-26 24-6t24-4 26 0 30-4" fill="none" stroke="#3d4aa8
     };
     const nota4 = (x) => {
       const L7 = atual ?? abre3("outro", turno < 0 ? "enemy" : "player", null);
-      (L7.x ??= []).push({ x, n: passo });
+      (L7.x ??= []).push({ x, n: passo2 });
     };
     const FAZ = {
       turn: () => {
@@ -12462,19 +12462,19 @@ ${caixas}<path d="M88 288q14-26 24-6t24-4 26 0 30-4" fill="none" stroke="#3d4aa8
         if (!atual || atual.k === "compra" && atual.l !== ev.side) abre3("compra", ev.side, "hero:" + ev.side);
         const r2 = atual.r.find((x) => x.q === q && x.c);
         if (r2 && dele) r2.c++;
-        else atual.r.push({ q, c: 1, n: passo });
+        else atual.r.push({ q, c: 1, n: passo2 });
       },
       discard: (ev) => {
-        (atual ?? abre3("outro", ev.side, null)).r.push({ q: "c:" + ev.id, x: [t("descartada")], n: passo });
+        (atual ?? abre3("outro", ev.side, null)).r.push({ q: "c:" + ev.id, x: [t("descartada")], n: passo2 });
       },
-      burn: (ev) => atual?.r.push({ q: ev.side === "player" ? "c:" + ev.id : "mao", x: [t("mão cheia")], n: passo })
+      burn: (ev) => atual?.r.push({ q: ev.side === "player" ? "c:" + ev.id : "mao", x: [t("mão cheia")], n: passo2 })
     };
     const MUDOS = /* @__PURE__ */ new Set(["turn", "end", "field", "arrow", "paw", "boom", "stress", "copy"]);
     return {
       // Anota um evento. Fica escondido até a animação dele acontecer (mostrou).
       anota(ev) {
         const { snap } = ev;
-        passo++;
+        passo2++;
         for (const s of LADOS) for (const l2 of [snap.sides[s].board, snap.sides[s].discard]) for (const c of l2) quem2.set(c.uid, c.id);
         const vez3 = snap.active === "enemy" ? -snap.sides.enemy.turns : snap.sides.player.turns;
         if (vez3 !== turno) {
@@ -12486,13 +12486,13 @@ ${caixas}<path d="M88 288q14-26 24-6t24-4 26 0 30-4" fill="none" stroke="#3d4aa8
           agora[s + id] = n;
           if (ativou && n > (ativou[s + id] || 0) && PASSIVES[id] && !(PASSIVES[id].secret && !snap.sides.enemy.once.rise)) {
             const L7 = atual ?? abre3("passiva", s, "p:" + id);
-            if (L7.a !== "p:" + id) L7.r.push({ q: "p:" + id, n: passo });
+            if (L7.a !== "p:" + id) L7.r.push({ q: "p:" + id, n: passo2 });
           }
         }
         ativou = agora;
         if (FAZ[ev.t]) FAZ[ev.t](ev);
         else if (!MUDOS.has(ev.t) && (ev.text || ev.text2)) nota4(ev.text || ev.text2);
-        ev.ate = passo;
+        ev.ate = passo2;
       },
       mostrou(ev) {
         if (ev.ate > visto) {
@@ -14836,13 +14836,15 @@ ${runs ? "" : `<p>${t("Sua ficha está em branco. Termine uma run e ela começa 
       insp(id, v2());
     });
     B.addEventListener("pointerenter", () => {
+      if (sel?.kind === "escolha") return;
       if (!sel || sel.kind !== "card" || sel.fixo) foco(id, v2());
     });
     B.addEventListener("pointerleave", () => {
+      if (sel?.kind === "escolha") return;
       if (!sel || sel.kind !== "card" || sel.fixo) foco(null);
     });
     B.addEventListener("focus", () => {
-      if (B.matches(":focus-visible")) foco(id, v2());
+      if (sel?.kind !== "escolha" && B.matches(":focus-visible")) foco(id, v2());
     });
     B.addEventListener("blur", () => {
       if (!sel) foco(null);
@@ -15047,7 +15049,7 @@ ${runs ? "" : `<p>${t("Sua ficha está em branco. Termine uma run e ela começa 
   }
   function marcas() {
     if (!V) return;
-    const on = vivo2(), step = on && sel && !(sel.kind === "card" && !sel.arr && !sel.fixo) ? nextStep(b, sel) : null;
+    const on = vivo2(), step = on && sel && !(sel.kind === "card" && !sel.arr && !sel.fixo) ? passo() : null;
     let algo = false;
     const alvos = new Set(step && step.kind !== "slot" ? step.valid : []), esc = new Set(sel ? [sel.uid, ...sel.tributes || [], ...sel.targets || []] : []);
     st2.classList.toggle("mirando", !!step && alvos.size > 0);
@@ -15193,6 +15195,23 @@ ${runs ? "" : `<p>${t("Sua ficha está em branco. Termine uma run e ela começa 
     hovMouse = !!c;
     mao();
   });
+  var alvoPendente = () => b?.escolha?.tipo === "alvo";
+  var passo = () => sel.kind === "escolha" ? { kind: "escolha", valid: b.escolha.cartas.map((c) => c.uid) } : nextStep(b, sel);
+  var ponta = null;
+  var fioEscolha = (p2) => {
+    const F2 = $2("#foco");
+    fio5({ x: F2.offsetLeft + F2.offsetWidth, y: F2.offsetTop + F2.offsetHeight * 0.4 }, p2);
+  };
+  var pedeAlvo = () => dica(t("Escolha a criatura que sofre 3 de dano."));
+  function miraEscolha() {
+    sel = { kind: "escolha", uid: "escolha", fixo: true };
+    hov = null;
+    marcas();
+    mao();
+    foco("bloqueado");
+    pedeAlvo();
+    fioEscolha(ponta ?? lugar2(b.escolha.cartas[0].uid));
+  }
   var xy = (e2) => {
     const r2 = st2.getBoundingClientRect();
     return DEITA ? { x: (e2.clientY - r2.top) / ESC, y: (r2.right - e2.clientX) / ESC } : { x: (e2.clientX - r2.left) / ESC, y: (e2.clientY - r2.top) / ESC };
@@ -15248,6 +15267,7 @@ ${runs ? "" : `<p>${t("Sua ficha está em branco. Termine uma run e ela começa 
     sel = null;
     hov = null;
     fio5();
+    if (alvoPendente() && vivo2()) return miraEscolha();
     marcas();
     mao();
     dica("");
@@ -15259,10 +15279,10 @@ ${runs ? "" : `<p>${t("Sua ficha está em branco. Termine uma run e ela começa 
   }
   var lugar2 = (k) => k === "hero:enemy" ? { x: 960, y: 170 } : k === "hero:player" ? { x: 200, y: 720 } : ((o4) => o4 ? { x: XS[o4.l][o4.slot], y: YS[o4.l] - (o4.l === "player" ? 130 : 105) } : { x: 960, y: 540 })(U.get(k));
   function avanca() {
-    let s = nextStep(b, sel);
+    let s = passo();
     if (s.kind === "slot" && (sel.tributes.length || s.valid.length === 1)) {
       sel.slot = sel.tributes.length ? find(b, sel.tributes.at(-1)).slot : s.valid[0];
-      s = nextStep(b, sel);
+      s = passo();
     }
     if (s.kind !== "confirm") {
       const c = M.get(sel.uid);
@@ -15279,7 +15299,7 @@ ${runs ? "" : `<p>${t("Sua ficha está em branco. Termine uma run e ela começa 
   }
   function solta3(o4) {
     if (!sel || !vivo2()) return;
-    const s = nextStep(b, sel);
+    const s = passo();
     if (s.kind === "attack" || s.kind === "heroAttack") {
       const k = o4.alvo;
       if (!s.valid.includes(k)) {
@@ -15289,6 +15309,10 @@ ${runs ? "" : `<p>${t("Sua ficha está em branco. Termine uma run e ela começa 
       }
       const u = sel.uid, h = s.kind === "heroAttack";
       return faz(() => h ? heroAttack(b, k) : attack(b, u, k));
+    }
+    if (s.kind === "escolha") {
+      if (s.valid.includes(o4.alvo)) faz(() => choose(b, o4.alvo));
+      return;
     }
     if (s.kind === "confirm") return o4.fora ? volta() : avanca();
     if (s.kind === "slot") {
@@ -15323,8 +15347,10 @@ ${runs ? "" : `<p>${t("Sua ficha está em branco. Termine uma run e ela começa 
     if (c) an2(c.el, [{ scale: "1.05" }, { scale: ".97" }, { scale: "1" }], { duration: 320 });
   }
   addEventListener("pointermove", (e2) => {
+    if (e2.pointerType === "mouse" && b) ponta = xy(e2);
     if (!sel || !vivo2()) return;
     const p2 = xy(e2);
+    if (sel.kind === "escolha") return fioEscolha(p2);
     if (sel.kind === "card") {
       const c = M.get(sel.uid);
       if (!sel.fixo) {
@@ -15341,7 +15367,7 @@ ${runs ? "" : `<p>${t("Sua ficha está em branco. Termine uma run e ela começa 
           c.el.style.zIndex = 99;
           c.el.style.transform = `translate(${p2.x}px,${p2.y}px) rotate(${Math.max(-10, Math.min(10, sel.r))}deg) scale(${p2.y < 790 ? 0.46 : 0.64})`;
         }
-      } else if (["tribute", "target"].includes(nextStep(b, sel).kind)) {
+      } else if (["tribute", "target"].includes(passo().kind)) {
         const m = new DOMMatrix(getComputedStyle(c.el).transform);
         fio5(sel.targets.length ? lugar2(sel.targets.at(-1)) : { x: m.e, y: m.f - 120 }, p2);
       } else fio5();
@@ -15359,6 +15385,7 @@ ${runs ? "" : `<p>${t("Sua ficha está em branco. Termine uma run e ela começa 
   addEventListener("pointerup", (e2) => {
     if (!sel || e2.button || !vivo2()) return;
     const p2 = xy(e2);
+    if (sel.kind === "escolha" && (!T_.hidden || e2.target.closest?.("#insp,#cartas,#historico,#abrehist,#ajustes,#sair"))) return;
     if (sel.kind === "card" && !sel.arr && !sel.fixo) {
       sel.fixo = true;
       return avanca();
@@ -15400,6 +15427,7 @@ ${runs ? "" : `<p>${t("Sua ficha está em branco. Termine uma run e ela começa 
   };
   $2("#sineta").onclick = () => {
     if (!vivo2()) return;
+    if (alvoPendente()) return pedeAlvo();
     som(...somDaSineta());
     cancela();
     an2($2("#sineta .campa"), [0, 10, -10, 6, -4, 0].map((r2) => ({ transform: `rotate(${r2}deg)` })), { duration: 520 });
@@ -15491,10 +15519,10 @@ ${runs ? "" : `<p>${t("Sua ficha está em branco. Termine uma run e ela começa 
   var ESCOLHAS = {
     descartar: () => [nomePalavra("Descartar"), t("Escolha uma carta da sua mão para descartar.")],
     revirar: () => [nomePalavra("Revirar"), t("Escolha uma carta do seu descarte. Ela vai para a sua mão.")],
-    invocar: () => [poderDe(b.cls, b.poder).name, t("Escolha quem volta do descarte. A criatura entra em campo e espera um turno para atacar.")],
-    alvo: () => [CARDS.bloqueado.name, t("Escolha a criatura que sofre 3 de dano.")]
+    invocar: () => [poderDe(b.cls, b.poder).name, t("Escolha quem volta do descarte. A criatura entra em campo e espera um turno para atacar.")]
   };
   function entrevista() {
+    if (alvoPendente()) return miraEscolha();
     const e2 = b.escolha;
     if (e2.tipo === "rastrear") {
       abre2(nomePalavra("Rastrear"), (e2.para === "campo" ? t("Escolha uma criatura. Ela entra direto em campo.") : t("Escolha uma criatura. Uma cópia dela vai para a sua mão.")) + (e2.menos ? " " + t("Ela custa {0} a menos.", e2.menos) : "") + (b.fila.length ? " " + t("Depois, você escolhe mais uma.") : ""), `<div class="grade rastro">${e2.cartas.map((c) => mini(c.id, 0.8, `data-a="contratado" data-v="${c.uid}"`)).join("")}</div>`);
@@ -15504,11 +15532,6 @@ ${runs ? "" : `<p>${t("Sua ficha está em branco. Termine uma run e ela começa 
     if (e2.tipo in ESCOLHAS) {
       const [tit, sub] = ESCOLHAS[e2.tipo](), n = e2.cartas.length, fila3 = b.fila.length ? " " + t("Depois, ainda falta uma escolha.") : "";
       abre2(tit, sub + (e2.menos ? " " + t("Ela custa {0} a menos neste turno.", e2.menos) : "") + (e2.compra ? " " + t("Depois, você compra {0} {0|carta|cartas}.", e2.compra) : "") + fila3, `<div class="grade rastro">${e2.cartas.map((c) => mini(c.id, n > 12 ? 0.5 : n > 5 ? 0.62 : 0.8, `data-a="contratado" data-v="${c.uid}"`)).join("")}</div>`);
-      if (e2.tipo === "alvo") for (const m of $2("#cartas").querySelectorAll(".mc")) {
-        const c = find(b, +m.dataset.v), v2 = m.querySelectorAll(".base .num");
-        v2[0].textContent = getAtk(b, c);
-        v2[1].textContent = c.hp;
-      }
       $2("#cartas .btn:last-child").hidden = true;
       return;
     }
@@ -16392,8 +16415,8 @@ ${runs ? "" : `<p>${t("Sua ficha está em branco. Termine uma run e ela começa 
   var costasMinhas = () => costas() || `<div class="costas azul">${us("cadeado")}</div>`;
   function deCostas(el, html, [i, f], op) {
     el.insertAdjacentHTML("beforeend", html);
-    const D2 = el.lastChild, e2 = 1e-4, passo = (a, z) => [{ opacity: a }, ...i > 0 ? [{ opacity: a, offset: i }, { opacity: z, offset: i + e2 }] : [{ opacity: z, offset: 0 }].slice(1), ...f < 1 ? [{ opacity: z, offset: f }, { opacity: a, offset: f + e2 }] : []];
-    const quadros = i > 0 ? [...passo(0, 1), { opacity: f < 1 ? 0 : 1 }] : [{ opacity: 1 }, { opacity: 1, offset: f < 1 ? f : 0.9999 }, { opacity: f < 1 ? 0 : 1, offset: f < 1 ? f + e2 : 1 }, { opacity: f < 1 ? 0 : 1 }];
+    const D2 = el.lastChild, e2 = 1e-4, passo2 = (a, z) => [{ opacity: a }, ...i > 0 ? [{ opacity: a, offset: i }, { opacity: z, offset: i + e2 }] : [{ opacity: z, offset: 0 }].slice(1), ...f < 1 ? [{ opacity: z, offset: f }, { opacity: a, offset: f + e2 }] : []];
+    const quadros = i > 0 ? [...passo2(0, 1), { opacity: f < 1 ? 0 : 1 }] : [{ opacity: 1 }, { opacity: 1, offset: f < 1 ? f : 0.9999 }, { opacity: f < 1 ? 0 : 1, offset: f < 1 ? f + e2 : 1 }, { opacity: f < 1 ? 0 : 1 }];
     const avesso = quadros.map((q) => ({ ...q, opacity: 1 - q.opacity }));
     D2.style.opacity = 0;
     D2.style.zIndex = 6;
@@ -16494,7 +16517,7 @@ ${runs ? "" : `<p>${t("Sua ficha está em branco. Termine uma run e ela começa 
         NOVAS[k] ? guardaImg(NOVAS[k]) : guardaImg(uri[p2][1]);
       })
     ];
-    const passo = async () => {
+    const passo2 = async () => {
       if (vez3 !== adianto) return;
       const f = passos2.shift();
       if (!f) return;
@@ -16502,9 +16525,9 @@ ${runs ? "" : `<p>${t("Sua ficha está em branco. Termine uma run e ela começa 
         await f();
       } catch {
       }
-      ocio(passo);
+      ocio(passo2);
     };
-    setTimeout(passo, seco() ? 200 : 2300);
+    setTimeout(passo2, seco() ? 200 : 2300);
   }
   function comeca() {
     adianto++;
@@ -17376,7 +17399,7 @@ ${liberou3 ? `<div class="liberou fim"><b>${t("Baralho liberado: {0}", CLASSES[r
     if (e2.key === "Escape") {
       if ($2("#insp").className) $2("#insp").className = "";
       else if ($2("#cartas").className) {
-        if (T_.hidden && b?.escolha && !$2("#cartas .ajustes")) return;
+        if (T_.hidden && b?.escolha && !alvoPendente() && !$2("#cartas .ajustes")) return;
         fechaCartas();
         if (T_.hidden && b?.escolha) entrevista();
       } else if (!T_.hidden && noJogar && T_.querySelector("[data-a=voltamenu]")) ACT.voltamenu();

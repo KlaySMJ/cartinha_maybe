@@ -152,8 +152,8 @@ function criaU(c) {
   B.addEventListener('pointerdown', ev => { if (!ev.button && !sel && l === 'player' && !busy) { ev.preventDefault(); mira({ kind: 'attack', uid: c.uid }, ev); } });
   B.addEventListener('click', ev => { if (ev.detail === 0) sel ? solta({ alvo: c.uid, vaga: l === 'player' ? c.slot : -1 }) : l === 'player' && mira({ kind: 'attack', uid: c.uid }); });
   B.addEventListener('contextmenu', ev => { ev.preventDefault(); insp(id, v()); });
-  B.addEventListener('pointerenter', () => { if (!sel || sel.kind !== 'card' || sel.fixo) foco(id, v()); }); B.addEventListener('pointerleave', () => { if (!sel || sel.kind !== 'card' || sel.fixo) foco(null); });
-  B.addEventListener('focus', () => { if (B.matches(':focus-visible')) foco(id, v()); }); B.addEventListener('blur', () => { if (!sel) foco(null); });
+  B.addEventListener('pointerenter', () => { if (sel?.kind === 'escolha') return; if (!sel || sel.kind !== 'card' || sel.fixo) foco(id, v()); }); B.addEventListener('pointerleave', () => { if (sel?.kind === 'escolha') return; if (!sel || sel.kind !== 'card' || sel.fixo) foco(null); });
+  B.addEventListener('focus', () => { if (sel?.kind !== 'escolha' && B.matches(':focus-visible')) foco(id, v()); }); B.addEventListener('blur', () => { if (!sel) foco(null); });
   const of = e.querySelector('.ofer'); if (of?.classList.contains('recuo')) { of.onpointerdown = ev => ev.stopPropagation(); of.onclick = () => { if (vivo()) { cancela(); faz(() => retreat(b, c.uid)); } }; dicaObj(of, () => [nomePalavra('Recuar'), PALAVRAS.Recuar.texto, XS.player[o.slot] - 170, 330]); } else if (of) { of.onpointerdown = ev => ev.stopPropagation(); of.onclick = () => { if (vivo()) { cancela(); faz(() => offer(b, c.uid)); } }; dicaObj(of, () => [nomePalavra('Oferenda'), CARDS[id].offer.completo ? t('Sacrifica esta criatura: {0}. Você compra 1 carta. Uma vez por turno.', CARDS[id].offer.text) : t('Sacrifica esta criatura: {0} para a sua arma. Você compra 1 carta. Uma vez por turno.', CARDS[id].offer.text), XS.player[o.slot] - 170, 330]); }
   st.append(e); U.set(c.uid, o); return o;
 }
@@ -216,7 +216,7 @@ function tchan(pw) {
   if (!pw || carregado) return; carregado = true; const P = $('#poder'); P.classList.remove('tchan'); void P.offsetWidth; P.classList.add('tchan'); an(P, [{ transform: 'scale(1)' }, { transform: 'scale(1.42) rotate(-10deg)', offset: .4 }, { transform: 'scale(.94) rotate(4deg)', offset: .7 }, { transform: 'none' }], { duration: 620, easing: 'ease-out' });
 }
 function marcas() {
-  if (!V) return; const on = vivo(), step = on && sel && !(sel.kind === 'card' && !sel.arr && !sel.fixo) ? nextStep(b, sel) : null; let algo = false;
+  if (!V) return; const on = vivo(), step = on && sel && !(sel.kind === 'card' && !sel.arr && !sel.fixo) ? passo() : null; let algo = false;
   const alvos = new Set(step && step.kind !== 'slot' ? step.valid : []), esc = new Set(sel ? [sel.uid, ...(sel.tributes || []), ...(sel.targets || [])] : []);
   st.classList.toggle('mirando', !!step && (alvos.size > 0));
   for (const [uid, o] of U) { const c = find(V, uid); if (!c) continue; const m = o.l === 'player', pode = on && m && canAttack(b, c), k = o.el.classList, of = o.el.querySelector('.ofer'); if (pode) algo = true;
@@ -257,6 +257,12 @@ addEventListener('pointermove', e => {
 });
 
 /* ---------- escolha e jogada ---------- */
+// Alvo pedido no meio de um efeito (Bloqueado descartado): a mira rosa sai da carta em foco, à esquerda. É obrigatória, então cancelar só mira de novo.
+const alvoPendente = () => b?.escolha?.tipo === 'alvo', passo = () => sel.kind === 'escolha' ? { kind: 'escolha', valid: b.escolha.cartas.map(c => c.uid) } : nextStep(b, sel);
+let ponta = null; // último lugar do mouse; no toque, a linha começa apontando para o primeiro alvo
+const fioEscolha = p => { const F = $('#foco'); fio({ x: F.offsetLeft + F.offsetWidth, y: F.offsetTop + F.offsetHeight * .4 }, p); };
+const pedeAlvo = () => dica(t('Escolha a criatura que sofre 3 de dano.'));
+function miraEscolha() { sel = { kind: 'escolha', uid: 'escolha', fixo: true }; hov = null; marcas(); mao(); foco('bloqueado'); pedeAlvo(); fioEscolha(ponta ?? lugar(b.escolha.cartas[0].uid)); }
 const xy = e => { const r = st.getBoundingClientRect(); return DEITA ? { x: (e.clientY - r.top) / ESC, y: (r.right - e.clientX) / ESC } : { x: (e.clientX - r.left) / ESC, y: (e.clientY - r.top) / ESC }; };
 const treme1 = el => an(el, [0, -7, 7, -5, 5, 0].map(x => ({ translate: x + 'px 0' })), { duration: 280 });
 // Por que nada responde agora. O aviso some quando a jogada termina.
@@ -273,18 +279,19 @@ function mira(s, e) {
 }
 // Só há o chefe para atacar: o clique já ataca.
 function direto() { const h = sel.kind === 'heroAttack', v = h ? heroAttackTargets(b, 'player') : attackTargets(b, find(b, sel.uid)); if (v.length === 1 && v[0] === 'hero:enemy') { const u = sel.uid; faz(() => h ? heroAttack(b, v[0]) : attack(b, u, v[0])); return true; } return false; }
-function cancela() { const c = sel && M.get(sel.uid); if (c) c.el.classList.remove('arr'); sel = null; hov = null; fio(); marcas(); mao(); dica(''); }
+function cancela() { const c = sel && M.get(sel.uid); if (c) c.el.classList.remove('arr'); sel = null; hov = null; fio(); if (alvoPendente() && vivo()) return miraEscolha(); marcas(); mao(); dica(''); }
 function fio(a, p) { const d = a ? `M${a.x} ${a.y}Q${(a.x + p.x) / 2} ${Math.min(a.y, p.y) - 90} ${p.x} ${p.y}` : ''; $('#fio').setAttribute('d', d); $('#fio0').setAttribute('d', d); }
 const lugar = k => k === 'hero:enemy' ? { x: 960, y: 170 } : k === 'hero:player' ? { x: 200, y: 720 } : (o => o ? { x: XS[o.l][o.slot], y: YS[o.l] - (o.l === 'player' ? 130 : 105) } : { x: 960, y: 540 })(U.get(k));
 function avanca() {
-  let s = nextStep(b, sel);
-  if (s.kind === 'slot' && (sel.tributes.length || s.valid.length === 1)) { sel.slot = sel.tributes.length ? find(b, sel.tributes.at(-1)).slot : s.valid[0]; s = nextStep(b, sel); }
+  let s = passo();
+  if (s.kind === 'slot' && (sel.tributes.length || s.valid.length === 1)) { sel.slot = sel.tributes.length ? find(b, sel.tributes.at(-1)).slot : s.valid[0]; s = passo(); }
   if (s.kind !== 'confirm') { const c = M.get(sel.uid); if (c) c.el.classList.remove('arr'); sel.arr = false; sel.fixo = true; marcas(); mao(); return; }
   const j = { tributes: sel.tributes, targets: sel.targets, slot: sel.slot }, u = sel.uid; vagaJogada = sel.slot; faz(() => playCard(b, 'player', u, j));
 }
 function solta(o) {
-  if (!sel || !vivo()) return; const s = nextStep(b, sel);
+  if (!sel || !vivo()) return; const s = passo();
   if (s.kind === 'attack' || s.kind === 'heroAttack') { const k = o.alvo; if (!s.valid.includes(k)) { cancela(); if (k === 'hero:enemy') dica(t('O chefe só pode ser atacado com a mesa vazia.')); return; } const u = sel.uid, h = s.kind === 'heroAttack'; return faz(() => h ? heroAttack(b, k) : attack(b, u, k)); }
+  if (s.kind === 'escolha') { if (s.valid.includes(o.alvo)) faz(() => choose(b, o.alvo)); return; }
   if (s.kind === 'confirm') return o.fora ? volta() : avanca();
   if (s.kind === 'slot') { if (s.valid.includes(o.vaga)) { sel.slot = o.vaga; return avanca(); } return volta(o.vaga >= 0 ? t('Essa coluna está ocupada.') : ''); }
   if (s.valid.includes(o.alvo)) { sel[s.kind === 'tribute' ? 'tributes' : 'targets'].push(o.alvo); return avanca(); }
@@ -294,8 +301,9 @@ function solta(o) {
 function escolhe(i) { const o = [...M.values()][i]; if (!o || !T_.hidden || !vivo() || document.querySelector('#cartas.on,#insp.on')) return; const mesma = sel?.uid === o.uid; if (sel) cancela(); if (mesma) return; som('caneta'); if (pega(o)) { sel.fixo = true; avanca(); } }
 function volta(txt) { const c = M.get(sel.uid); cancela(); if (txt) dica(txt); if (c) an(c.el, [{ scale: '1.05' }, { scale: '.97' }, { scale: '1' }], { duration: 320 }); }
 addEventListener('pointermove', e => {
-  if (!sel || !vivo()) return; const p = xy(e);
-  if (sel.kind === 'card') { const c = M.get(sel.uid); if (!sel.fixo) { if (!sel.arr && Math.hypot(p.x - sel.ini.x, p.y - sel.ini.y) > 9) { sel.arr = true; hov = null; c.el.classList.add('arr'); marcas(); mao(); } if (sel.arr) { sel.r += ((p.x - sel.lx) * 1.1 - sel.r) * .22; sel.lx = p.x; c.el.style.zIndex = 99; c.el.style.transform = `translate(${p.x}px,${p.y}px) rotate(${Math.max(-10, Math.min(10, sel.r))}deg) scale(${p.y < 790 ? .46 : .64})`; } } else if (['tribute', 'target'].includes(nextStep(b, sel).kind)) { const m = new DOMMatrix(getComputedStyle(c.el).transform); fio(sel.targets.length ? lugar(sel.targets.at(-1)) : { x: m.e, y: m.f - 120 }, p); } else fio(); return; }
+  if (e.pointerType === 'mouse' && b) ponta = xy(e);
+  if (!sel || !vivo()) return; const p = xy(e); if (sel.kind === 'escolha') return fioEscolha(p);
+  if (sel.kind === 'card') { const c = M.get(sel.uid); if (!sel.fixo) { if (!sel.arr && Math.hypot(p.x - sel.ini.x, p.y - sel.ini.y) > 9) { sel.arr = true; hov = null; c.el.classList.add('arr'); marcas(); mao(); } if (sel.arr) { sel.r += ((p.x - sel.lx) * 1.1 - sel.r) * .22; sel.lx = p.x; c.el.style.zIndex = 99; c.el.style.transform = `translate(${p.x}px,${p.y}px) rotate(${Math.max(-10, Math.min(10, sel.r))}deg) scale(${p.y < 790 ? .46 : .64})`; } } else if (['tribute', 'target'].includes(passo().kind)) { const m = new DOMMatrix(getComputedStyle(c.el).transform); fio(sel.targets.length ? lugar(sel.targets.at(-1)) : { x: m.e, y: m.f - 120 }, p); } else fio(); return; }
   fio(sel.kind === 'heroAttack' ? { x: 200, y: 640 } : lugar(sel.uid), p);
 });
 function sob(p) {
@@ -305,6 +313,7 @@ function sob(p) {
 }
 addEventListener('pointerup', e => {
   if (!sel || e.button || !vivo()) return; const p = xy(e);
+  if (sel.kind === 'escolha' && (!T_.hidden || e.target.closest?.('#insp,#cartas,#historico,#abrehist,#ajustes,#sair'))) return; // janela por cima da mira
   if (sel.kind === 'card' && !sel.arr && !sel.fixo) { sel.fixo = true; return avanca(); }
   if (sel.kind !== 'card' && !sel.fixo && Math.hypot(p.x - sel.ini.x, p.y - sel.ini.y) < 12) { if (!direto()) { sel.fixo = true; marcas(); } return; }
   if (e.target.closest?.('#sineta,#poder,.ofer')) return; solta(sob(p));
@@ -313,7 +322,7 @@ $('#rival').addEventListener('click', e => { if (e.detail === 0 && sel) solta({ 
 $('#eu').addEventListener('click', e => { if (e.detail === 0 && sel?.kind === 'card') solta({ alvo: 'hero:player' }); });
 for (const q of ['#eu', '#arma']) { $(q).addEventListener('pointerdown', e => { if (!e.button && !sel && b?.sides.player.weapon) { e.preventDefault(); mira({ kind: 'heroAttack', uid: 'hero:player' }, e); } }); $(q).addEventListener('click', e => { if (e.detail === 0 && !sel && b?.sides.player.weapon) mira({ kind: 'heroAttack', uid: 'hero:player' }); }); }
 $('#poder').onclick = () => { if (!b) return; if (busy) return espera(); const w = whyNotPower(b); cancela(); if (w) return dica(w); faz(() => usePower(b)); };
-$('#sineta').onclick = () => { if (!vivo()) return; som(...somDaSineta()); cancela(); an($('#sineta .campa'), [0, 10, -10, 6, -4, 0].map(r => ({ transform: `rotate(${r}deg)` })), { duration: 520 }); faz(() => endTurn(b)); };
+$('#sineta').onclick = () => { if (!vivo()) return; if (alvoPendente()) return pedeAlvo(); som(...somDaSineta()); cancela(); an($('#sineta .campa'), [0, 10, -10, 6, -4, 0].map(r => ({ transform: `rotate(${r}deg)` })), { duration: 520 }); faz(() => endTurn(b)); };
 
 /* ---------- eventos do motor viram animação ---------- */
 // Conta os eventos e salva a luta logo depois de cada ação, antes da animação: sair no meio dela não desfaz a jogada.
@@ -337,15 +346,15 @@ async function faz(fn) {
 }
 const ESCOLHAS = {
   descartar: () => [nomePalavra('Descartar'), t('Escolha uma carta da sua mão para descartar.')], revirar: () => [nomePalavra('Revirar'), t('Escolha uma carta do seu descarte. Ela vai para a sua mão.')],
-  invocar: () => [poderDe(b.cls, b.poder).name, t('Escolha quem volta do descarte. A criatura entra em campo e espera um turno para atacar.')], alvo: () => [CARDS.bloqueado.name, t('Escolha a criatura que sofre 3 de dano.')],
+  invocar: () => [poderDe(b.cls, b.poder).name, t('Escolha quem volta do descarte. A criatura entra em campo e espera um turno para atacar.')],
 };
 // Entrevista em Grupo: as cartas do topo aparecem e a escolha precisa ser feita. Esc não fecha.
 function entrevista() {
+  if (alvoPendente()) return miraEscolha();
   const e = b.escolha; if (e.tipo === 'rastrear') { abre(nomePalavra('Rastrear'), (e.para === 'campo' ? t('Escolha uma criatura. Ela entra direto em campo.') : t('Escolha uma criatura. Uma cópia dela vai para a sua mão.')) + (e.menos ? ' ' + t('Ela custa {0} a menos.', e.menos) : '') + (b.fila.length ? ' ' + t('Depois, você escolhe mais uma.') : ''), `<div class="grade rastro">${e.cartas.map(c => mini(c.id, .8, `data-a="contratado" data-v="${c.uid}"`)).join('')}</div>`); $('#cartas .btn:last-child').hidden = true; return; }
-  if (e.tipo in ESCOLHAS) { // Descartar, Revirar, poder e alvo da E-Ghoul
+  if (e.tipo in ESCOLHAS) { // Descartar, Revirar e poder da E-Ghoul
     const [tit, sub] = ESCOLHAS[e.tipo](), n = e.cartas.length, fila = b.fila.length ? ' ' + t('Depois, ainda falta uma escolha.') : '';
     abre(tit, sub + (e.menos ? ' ' + t('Ela custa {0} a menos neste turno.', e.menos) : '') + (e.compra ? ' ' + t('Depois, você compra {0} {0|carta|cartas}.', e.compra) : '') + fila, `<div class="grade rastro">${e.cartas.map(c => mini(c.id, n > 12 ? .5 : n > 5 ? .62 : .8, `data-a="contratado" data-v="${c.uid}"`)).join('')}</div>`);
-    if (e.tipo === 'alvo') for (const m of $('#cartas').querySelectorAll('.mc')) { const c = find(b, +m.dataset.v), v = m.querySelectorAll('.base .num'); v[0].textContent = getAtk(b, c); v[1].textContent = c.hp; } // números de agora, e não os da carta
     $('#cartas .btn:last-child').hidden = true; return;
   }
   abre(t('Entrevista em Grupo'), t('Clique na criatura que vai para a sua mão. As outras voltam para o fundo do baralho.'), `<div class="grade">${b.escolha.cartas.map(c => mini(c.id, .8, CARDS[c.id].type === 'criatura' ? `data-a="contratado" data-v="${c.uid}"` : 'disabled')).join('')}</div>`, t('Não levar ninguém')); $('#cartas .btn:last-child').dataset.a = 'ninguem'; }
@@ -883,7 +892,7 @@ for (const ev of ['pointerout', 'focusout']) $('#tela').addEventListener(ev, e =
 dicaObj($('#fumaca'), () => [nomePalavra('Fumaça'), PALAVRAS.Fumaça.texto, 40, 560]);
 for (const [q, f] of [['#arma', () => V.sides.player.weapon], ['#rarma', () => V.sides.enemy.weapon]]) { const E = $(q); E.addEventListener('pointerenter', () => { const c = f(); if (c && !sel) foco(c.id); }); E.addEventListener('pointerleave', () => { if (!sel) foco(null); }); E.addEventListener('contextmenu', e => { e.preventDefault(); const c = f(); if (c) insp(c.id); }); }
 if (TESTE) addEventListener('keydown', e => { if ('dlc'.includes(e.key.toLowerCase()) && !e.ctrlKey && !e.metaKey && !e.repeat && !T_.hidden && T_.querySelector('[data-a=debug]') && !$('#cartas').className) ACT[{ d: 'debug', l: 'testaLoja', c: 'testaCartas' }[e.key.toLowerCase()]](); });
-addEventListener('keydown', e => { if (e.key === 'Escape') { if ($('#insp').className) $('#insp').className = ''; else if ($('#cartas').className) { if (T_.hidden && b?.escolha && !$('#cartas .ajustes')) return; fechaCartas(); if (T_.hidden && b?.escolha) entrevista(); } else if (!T_.hidden && noJogar && T_.querySelector('[data-a=voltamenu]')) ACT.voltamenu(); else if (sel) cancela(); else if (!H_.hidden) abreDiario(false); else if (!$('#sair').hidden && !indo) $('#sair').click(); } if (e.key.toLowerCase() === 'e' && !e.ctrlKey && !e.metaKey && !e.repeat && T_.hidden) $('#sineta').click(); if (/^[1-7]$/.test(e.key) && !e.ctrlKey && !e.metaKey && !e.altKey && !e.repeat) escolhe(+e.key - 1); if (e.key.toLowerCase() === 'm' && !e.ctrlKey && !e.metaKey && !e.repeat && temSom) trocaSom(); if (e.key.toLowerCase() === 'h' && !e.ctrlKey && !e.metaKey && !e.repeat && T_.hidden && !$('#cartas').className && !$('#troca').className) abreDiario(H_.hidden); });
+addEventListener('keydown', e => { if (e.key === 'Escape') { if ($('#insp').className) $('#insp').className = ''; else if ($('#cartas').className) { if (T_.hidden && b?.escolha && !alvoPendente() && !$('#cartas .ajustes')) return; fechaCartas(); if (T_.hidden && b?.escolha) entrevista(); } else if (!T_.hidden && noJogar && T_.querySelector('[data-a=voltamenu]')) ACT.voltamenu(); else if (sel) cancela(); else if (!H_.hidden) abreDiario(false); else if (!$('#sair').hidden && !indo) $('#sair').click(); } if (e.key.toLowerCase() === 'e' && !e.ctrlKey && !e.metaKey && !e.repeat && T_.hidden) $('#sineta').click(); if (/^[1-7]$/.test(e.key) && !e.ctrlKey && !e.metaKey && !e.altKey && !e.repeat) escolhe(+e.key - 1); if (e.key.toLowerCase() === 'm' && !e.ctrlKey && !e.metaKey && !e.repeat && temSom) trocaSom(); if (e.key.toLowerCase() === 'h' && !e.ctrlKey && !e.metaKey && !e.repeat && T_.hidden && !$('#cartas').className && !$('#troca').className) abreDiario(H_.hidden); });
 addEventListener('contextmenu', e => { e.preventDefault(); if (sel) cancela(); });
 // No celular em pé, a mesa aparece deitada: basta girar o aparelho.
 function ajusta() { const { clientWidth: w, clientHeight: h } = document.documentElement; DEITA = h > w && w < 700; ESC = DEITA ? Math.min(h / 1920, w / 1080) : Math.min(w / 1920, h / 1080); const r = document.documentElement.style; r.setProperty('--giro', DEITA ? '90deg' : '0deg'); r.setProperty('--s', ESC); const cel = ESC < .6; document.documentElement.classList.toggle('cel', cel); r.setProperty('--t', Math.min(cel ? 1.55 : 1.3, Math.max(1, .86 / ESC))); if (V && T_.hidden) mao(); }
