@@ -15,10 +15,10 @@ export const terceiros = {
 
   // ---------- Hacker: Oficina de Garagem ----------
   ...iniciais('hacker', 'bots', {
-    robozinho: criatura('Robozinho', '🤖', 1, 1, 1, { text: 'Ao morrer: gere uma Peça na sua mão.', fine: 'Feito em casa. Dá para notar.', onDeath: g => g.give('peca') }),
+    robozinho: criatura('Robozinho', '🤖', 1, 2, 1, { text: 'Ao morrer: gere uma Peça na sua mão.', fine: 'Feito em casa. Dá para notar.', onDeath: g => g.give('peca') }),
     caixa_ferramentas: magia('Caixa de Ferramentas', '🧰', 1, 'Gere uma Peça na sua mão. Compre 1 carta.', { fine: 'Tem tudo, menos a chave que você precisa.', play: g => { g.give('peca'); g.draw(1); } }),
-    rc001: criatura('R.C. 001', '🏎️', 2, 2, 2, { text: 'Quando é equipado, cause 1 de dano a uma criatura inimiga aleatória.', fine: 'O 002 ainda está na caixa.', onEquipped: g => { const t = g.randomFoeCreature(); if (t !== undefined) g.damage(t, 1); } }),
-    monitoria: criatura('Monitoria', '🖥️', 2, 1, 4, { text: 'Ao entrar: gere uma Peça na sua mão.', fine: 'Explica tudo. Duas vezes, se precisar.', onEnter: g => g.give('peca') }),
+    rc001: criatura('R.C. 001', '🏎️', 2, 3, 2, { text: 'Quando é equipado, cause 1 de dano a uma criatura inimiga aleatória.', fine: 'O 002 ainda está na caixa.', onEquipped: g => { const t = g.randomFoeCreature(); if (t !== undefined) g.damage(t, 1); } }),
+    monitoria: criatura('Monitoria', '🖥️', 2, 2, 4, { text: 'Ao entrar: gere uma Peça na sua mão.', fine: 'Explica tudo. Duas vezes, se precisar.', onEnter: g => g.give('peca') }),
     chave_estrela: equipamento('Chave Estrela', '🔧', 2, '+2 de ataque.', { atk: 2, kw: ['Atropelar'], fine: 'Aperta parafuso e resolve discussão.' }),
     curto_circuito: magia('Curto-Circuito', '⚡', 2, 'Cause 2 de dano a uma criatura inimiga, mais 1 para cada equipamento nas suas criaturas, até 6.', { target: ['inimiga'], fine: 'O disjuntor avisou.', play: g => g.damage(g.targets[0], Math.min(6, 2 + g.equips())) }),
     robo_corda: criatura('Robô de Corda', '🗝️', 5, 2, 6, { text: 'Ao entrar: equipa em si uma Peça para cada Peça que você equipou nesta luta.', fine: 'Dê corda e saia de perto.', onEnter: g => g.equipPeca(g.self, g.side.pecas, false) }),

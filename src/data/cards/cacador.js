@@ -7,8 +7,8 @@ export const cacador = {
   entregadora: criatura('Entregadora Fantasma', '👻', 2, 2, 1, { fine: 'Já morreu uma vez em serviço. Não teve direito a nada.', arch: 'ligeiros', kw: ['Ímpeto'] }),
   capanga: criatura('Capanga Apressado', '🏃', 3, 3, 3, { fine: 'Atraso tolerado: nenhum. Atraso médio: todos.', arch: 'ligeiros', kw: ['Investida'] }),
   orc: criatura('Orc Segurança', '🕶️', 4, 6, 5, { fine: 'Seu nome não está na lista. O de ninguém está.', arch: 'brutamontes', tribute: 1, kw: ['Atropelar'] }),
-  rescisao: magia('Rescisão', '📄', 1, 'Destrua uma criatura sua. Cause 3 de dano a uma criatura inimiga.', { fine: 'Assine aqui, aqui e aqui. Agora corra.',
-    target: ['aliada', 'inimiga'], play: g => { g.destroy(g.targets[0]); g.damage(g.targets[1], 3); } }),
+  rescisao: magia('Rescisão', '📄', 1, 'Destrua uma criatura sua. Cause 3 de dano a uma criatura inimiga. Compre 1 carta.', { fine: 'Assine aqui, aqui e aqui. Agora corra.',
+    target: ['aliada', 'inimiga'], play: g => { g.destroy(g.targets[0]); g.damage(g.targets[1], 3); g.draw(1); } }),
   adicional: equipamento('Adicional de Risco', '🧨', 1, '+1/+1. Ao morrer: cause 2 de dano a um inimigo aleatório.', { fine: 'O capacete é obrigatório. A dinamite também.',
     atk: 1, hp: 1, onDeath: g => g.damage(g.randomFoe(), 2) }),
 

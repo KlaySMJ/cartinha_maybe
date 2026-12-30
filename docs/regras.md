@@ -243,7 +243,7 @@ Um chefe de equipe muquirana que contrata mercenários baratos e troca de pessoa
 | 2 | Entregadora Fantasma | Criatura | 2 | 2/1. Ímpeto. |
 | 1 | Capanga Apressado | Criatura | 3 | 3/3. Investida. |
 | 1 | Orc Segurança | Criatura | 4 | 6/5. Tributo 1. Atropelar. |
-| 1 | Rescisão | Magia comum | 1 | Destrua uma criatura sua. Cause 3 de dano a uma criatura inimiga. |
+| 1 | Rescisão | Magia comum | 1 | Destrua uma criatura sua. Cause 3 de dano a uma criatura inimiga. Compre 1 carta. |
 | 1 | Adicional de Risco | Equipamento | 1 | +1/+1. Ao morrer: cause 2 de dano a um inimigo aleatório. |
 
 **Arquétipos**
@@ -301,9 +301,9 @@ Um gênio de pijama que veio de outro mundo por engano. **Transforma várias mag
 | 1 | Baixar Mais RAM | Magia comum | 2 | Compre 1 carta. Gere um Script Pronto na sua mão e embaralhe 2 no seu baralho. |
 | 1 | Sobrecarga | Magia comum | 3 | Cause 6 de dano a um inimigo. |
 | 1 | Goblin do Marketing | Criatura | 2 | 2/3. Ao entrar: gere um Script Pronto na sua mão. |
-| 1 | Robô Aspirador | Criatura | 1 | 2/2 |
-| 2 | Drone de Café | Criatura | 2 | 2/4. Ao jogar uma magia, recebe +1 de ataque neste turno. |
-| 1 | Suporte Técnico | Criatura | 3 | 3/4. Ao entrar: sua próxima magia neste turno custa 2 a menos. |
+| 1 | Robô Aspirador | Criatura | 1 | 2/3 |
+| 2 | Drone de Café | Criatura | 2 | 2/5. Ao jogar uma magia, recebe +1 de ataque neste turno. |
+| 1 | Suporte Técnico | Criatura | 3 | 4/4. Ao entrar: sua próxima magia neste turno custa 2 a menos. |
 
 **Mudança [S43]:** com os números aprovados antes, a classe quase nunca vencia, porque ficava sem deck. A tabela acima já traz os valores novos.
 
@@ -535,10 +535,10 @@ Monte seus robôs peça por peça.
 
 | Qtd. | Carta | Tipo | Custo | Atributos e texto |
 |---|---|---|---|---|
-| 2 | Robozinho | Criatura | 1 | 1/1. Ao morrer: gere uma Peça na sua mão. |
+| 2 | Robozinho | Criatura | 1 | 2/1. Ao morrer: gere uma Peça na sua mão. |
 | 2 | Caixa de Ferramentas | Magia comum | 1 | Gere uma Peça na sua mão. Compre 1 carta. |
-| 2 | R.C. 001 | Criatura | 2 | 2/2. Quando é equipado, cause 1 de dano a uma criatura inimiga aleatória. |
-| 1 | Monitoria | Criatura | 2 | 1/4. Ao entrar: gere uma Peça na sua mão. |
+| 2 | R.C. 001 | Criatura | 2 | 3/2. Quando é equipado, cause 1 de dano a uma criatura inimiga aleatória. |
+| 1 | Monitoria | Criatura | 2 | 2/4. Ao entrar: gere uma Peça na sua mão. |
 | 1 | Chave Estrela | Equipamento | 2 | Atropelar. +2 de ataque. |
 | 1 | Curto-Circuito | Magia comum | 2 | Cause 2 de dano a uma criatura inimiga, mais 1 para cada equipamento nas suas criaturas, até 6. |
 | 1 | Robô de Corda | Criatura | 5 | 2/6. Ao entrar: equipa em si uma Peça para cada Peça que você equipou nesta luta. |
@@ -824,15 +824,15 @@ Todos são sugestões. **[S39]** Cada um ensina uma parte do jogo.
 | Qtd. | Carta | Custo | Texto |
 |---|---|---|---|
 | 3 | Bauzito | 1 | 1/3 |
-| 2 | Cadeira Mordedora | 2 | 2/2 |
+| 2 | Cadeira Mordedora | 2 | 3/3 |
 | 3 | Porta Falsa | 3 | 1/4. Ao entrar: bloqueia o primeiro dano que sofrer. |
 | 2 | Slime de Ácido | 3 | 1/1. Ao morrer: destrua uma criatura inimiga aleatória. |
-| 3 | Armário Faminto | 4 | 3/4. Ao entrar: invoque um Bauzinho 1/1. |
+| 3 | Armário Faminto | 4 | 4/5. Ao entrar: invoque um Bauzinho 1/1. |
 | 2 | Loot de Herói (equipamento) | 2 | +2 de ataque. Ao morrer: invoque uma Espada 3/2 com Investida. |
 | 3 | Tapete Engolidor (magia) | 2 | Cause 3 de dano a uma criatura. |
 | 3 | Tesouro Suspeito (magia) | 3 | Invoque dois Bauzinhos 1/1. |
 
-**Disco Voador (24 de vida).** *Abdução:* A cada 3 turnos dele, sua criatura com mais ataque volta para a sua mão.
+**Disco Voador (24 de vida).** *Clonagem:* A cada 3 turnos dele, sua criatura com mais ataque volta para a sua mão, e um clone 3/3 dela fica do lado dele. Com a mesa dele cheia, não há clone.
 
 | Qtd. | Carta | Custo | Texto |
 |---|---|---|---|

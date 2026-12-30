@@ -103,6 +103,7 @@ test('Disco Voador abduz a criatura com mais ataque no terceiro turno dele', () 
   for (let i = 1; i <= 3; i++) { assert.equal(x.p.board.length, 2, 'turno ' + i); B.endTurn(x.b); if (i < 3) B.endTurn(x.b); }
   assert.deepEqual(ids(x.p), ['cavaleiro']);
   assert.ok(x.p.hand.some(c => c.uid === x.m[1].uid));
+  const clone = x.e.board.find(c => c.id === 'orc'); assert.deepEqual([clone.atk, clone.hp, clone.token], [3, 3, true]);
 });
 test('Vampiro se cura com o dano que as criaturas dele causam ao herói', () => {
   const x = setup({ enemy: 'vampiro', foes: ['banhista'] });
@@ -130,8 +131,8 @@ test('Pata de Metal pode matar e ativa Ao morrer', () => {
 test('especiais do Caçador', () => {
   let x = setup({ hand: ['rescisao'], mine: ['fenix'], foes: ['trollpai'] });
   play(x, 0, { targets: [x.m[0].uid, x.f[0].uid] });
-  assert.deepEqual(x.p.hand.map(c => c.id), [], 'só volta no fim do turno'); B.endTurn(x.b);
-  assert.deepEqual(x.p.hand.map(c => c.id), ['fenix']); assert.ok(!x.p.discard.some(c => c.id === 'fenix'));
+  assert.ok(!x.p.hand.some(c => c.id === 'fenix'), 'só volta no fim do turno'); assert.equal(x.p.hand.length, 1, 'comprou 1'); B.endTurn(x.b);
+  assert.ok(x.p.hand.some(c => c.id === 'fenix')); assert.ok(!x.p.discard.some(c => c.id === 'fenix'));
   x = setup({ hand: ['botao'], mine: ['cavalo_troia'], foes: ['trollpai', 'rato'] }); play(x);
   assert.deepEqual(ids(x.p), ['substituto', 'substituto', 'substituto']); assert.equal(x.e.board.length, 0);
   x = setup({ hand: ['mutirao', 'botao'], mine: ['lich'] }); play(x); const n = x.p.hand.length;
@@ -240,7 +241,7 @@ const com = (id, o) => { const x = setup(o); x.p.passives.push(id); return x; };
 test('passivas de boss do Caçador e gerais', () => {
   let x = com('leve_dois', { hand: ['cavaleiro', 'cavaleiro'] }); play(x); play(x, 1); assert.deepEqual(x.p.board.map(c => c.atk), [2, 1, 2]);
   x = com('sem_descanso', { hand: ['capanga', 'cavaleiro', 'cavaleiro'] }); x.p.mana = 9; play(x, 1); play(x, 2); assert.deepEqual(x.p.board.map(c => B.canAttack(x.b, c)), [true, false]);
-  x = com('volta_amanha', { hand: ['rescisao', 'rescisao'], mine: ['cavaleiro', 'orc'], foes: ['ciclope'] }); play(x, 0, { targets: [x.m[0].uid, x.f[0].uid] }); play(x, 1, { targets: [x.m[1].uid, x.f[0].uid] }); assert.deepEqual(x.p.hand.map(c => c.id), ['cavaleiro']);
+  x = com('volta_amanha', { hand: ['rescisao', 'rescisao'], mine: ['cavaleiro', 'orc'], foes: ['ciclope'] }); play(x, 0, { targets: [x.m[0].uid, x.f[0].uid] }); play(x, 1, { targets: [x.m[1].uid, x.f[0].uid] }); assert.ok(x.p.hand.some(c => c.uid === x.m[0].uid), 'o Cavaleiro voltou'); assert.ok(!x.p.hand.some(c => c.uid === x.m[1].uid), 'só o primeiro');
   x = com('segunda_chance', { foes: ['ciclope'] }); x.p.hp = 3; B.endTurn(x.b); B.attack(x.b, x.f[0].uid, 'hero:player'); assert.equal(x.p.hp, 10); assert.equal(x.b.winner, null);
   x.p.hp = 1; x.f[0].attacks = 1; B.attack(x.b, x.f[0].uid, 'hero:player'); assert.equal(x.b.winner, 'enemy');
   const b = B.createBattle({ deck: Array(20).fill('cavaleiro'), enemyId: 'slime', passives: ['relogio'] }); B.mulligan(b, []); const m = []; for (let i = 0; i < 3; i++) { m.push(b.sides.player.mana); B.endTurn(b); B.endTurn(b); } assert.deepEqual(m, [2, 3, 4]);

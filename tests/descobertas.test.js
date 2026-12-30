@@ -74,7 +74,7 @@ test('Caçador: as sete fazem o que dizem', () => {
   x = luta('cacador', { meus: ['motoboy'], deles: ['orc'] }); const u = x.m[0].uid; B.attack(x.b, u, 'hero:enemy'); assert.equal(x.e.hp, 57); assert.deepEqual([x.p.board.length, x.p.hand[0].id], [0, 'motoboy']);
   x = luta('cacador', { meus: ['estilista', 'cavaleiro'], mao: ['capa', 'capa'] }); x.joga(0, [x.m[1].uid]); assert.equal(x.p.board[0].atk, 3); assert.equal(x.p.board[1].hp, 6); x.joga(0, [x.p.board[0].uid]); assert.equal(x.p.board[0].atk, 3); // só uma vez por turno
   x = luta('cacador', { mao: ['caminhao_zoo'], deles: ['filhote', 'orc'] }); x.joga(); x.volta(); assert.deepEqual(x.ids(x.e), ['orc']); assert.ok(x.p.hand.some(c => c.id === 'filhote' && c.cap));
-  x = luta('cacador', { meus: ['gerente', 'substituto', 'substituto'], mao: ['rescisao', 'rescisao'], deles: ['orc', 'orc'] }); x.joga(0, [x.m[1].uid, x.f[0].uid]); assert.equal(x.p.ativou.reposicao, 1); assert.equal(x.p.hand.length, 2); x.joga(0, [x.p.board[1].uid, x.f[0].uid]); assert.equal(x.p.hand.length, 1);
+  x = luta('cacador', { meus: ['gerente', 'substituto', 'substituto'], mao: ['rescisao', 'rescisao'], deles: ['orc', 'orc'] }); x.joga(0, [x.m[1].uid, x.f[0].uid]); assert.equal(x.p.ativou.reposicao, 1); assert.equal(x.p.hand.length, 3, 'uma da Rescisão, uma da passiva'); x.joga(0, [x.p.board[1].uid, x.f[0].uid]); assert.equal(x.p.hand.length, 3, 'só a da Rescisão');
   x = luta('cacador', { meus: ['cavaleiro'], mao: ['plano_carreira'], passivas: ['colete', 'frete'] }); x.joga(0, [x.m[0].uid]); assert.deepEqual([x.p.board[0].atk, x.p.board[0].hp], [5, 6]);
 });
 
@@ -91,7 +91,7 @@ test('Shinobi: as sete fazem o que dizem', () => {
 
 test('Hacker: as sete fazem o que dizem', () => {
   let x = luta('hacker', { mao: ['script', 'script', 'encaminhado'], deles: ['trex'] }); const vida = () => x.e.hp + x.e.board.reduce((n, c) => n + c.hp, 0); x.joga(0, [x.f[0].uid]); x.joga(0, [x.f[0].uid]); const antes = vida(); x.joga(); assert.equal(antes - vida(), 6);
-  x = luta('hacker', { meus: ['assembleia', 'drone'], mao: ['pocao', 'pocao'] }); x.joga(0, ['hero:player']); assert.deepEqual(x.p.board.map(c => c.hp), [6, 5]); x.joga(0, ['hero:player']); assert.deepEqual(x.p.board.map(c => c.hp), [6, 5]);
+  x = luta('hacker', { meus: ['assembleia', 'drone'], mao: ['pocao', 'pocao'] }); x.joga(0, ['hero:player']); assert.deepEqual(x.p.board.map(c => c.hp), [6, 6]); x.joga(0, ['hero:player']); assert.deepEqual(x.p.board.map(c => c.hp), [6, 6]);
   x = luta('hacker', { mao: ['virus_estimacao'], deles: ['filhote', 'orc'] }); x.joga(); assert.equal(x.e.board[1].equips[0].id, 'pendrive'); x.volta(); assert.equal(x.e.board.find(c => c.id === 'orc').hp, 3);
   x = luta('hacker', { mao: ['nuvem_particular'] }); x.joga(); x.volta(); assert.equal(x.p.hand.filter(c => c.id === 'script').length, 1);
   x = luta('hacker', { meus: ['editor'], mao: ['enquete'], deles: ['orc'], deck: 'cavaleiro' }); const n = x.p.deck.length; x.joga(); assert.ok(x.p.deck.length < n || x.p.deck.length > n); assert.equal(x.p.board[0].used, true);

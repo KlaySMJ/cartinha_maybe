@@ -59,12 +59,13 @@
     entregadora: criatura("Entregadora Fantasma", "👻", 2, 2, 1, { fine: "Já morreu uma vez em serviço. Não teve direito a nada.", arch: "ligeiros", kw: ["Ímpeto"] }),
     capanga: criatura("Capanga Apressado", "🏃", 3, 3, 3, { fine: "Atraso tolerado: nenhum. Atraso médio: todos.", arch: "ligeiros", kw: ["Investida"] }),
     orc: criatura("Orc Segurança", "🕶️", 4, 6, 5, { fine: "Seu nome não está na lista. O de ninguém está.", arch: "brutamontes", tribute: 1, kw: ["Atropelar"] }),
-    rescisao: magia("Rescisão", "📄", 1, "Destrua uma criatura sua. Cause 3 de dano a uma criatura inimiga.", {
+    rescisao: magia("Rescisão", "📄", 1, "Destrua uma criatura sua. Cause 3 de dano a uma criatura inimiga. Compre 1 carta.", {
       fine: "Assine aqui, aqui e aqui. Agora corra.",
       target: ["aliada", "inimiga"],
       play: (g2) => {
         g2.destroy(g2.targets[0]);
         g2.damage(g2.targets[1], 3);
+        g2.draw(1);
       }
     }),
     adicional: equipamento("Adicional de Risco", "🧨", 1, "+1/+1. Ao morrer: cause 2 de dano a um inimigo aleatório.", {
@@ -136,9 +137,9 @@
     } }),
     sobrecarga: magia("Sobrecarga", "🔌", 3, "Cause 6 de dano a um inimigo.", { fine: "Sete réguas em uma tomada só.", target: ["inimigo"], play: (g2) => g2.damage(g2.targets[0], 6) }),
     firewall: campo("Firewall", "🧱", 1, "Por 3 turnos: a primeira criatura inimiga que atacar em cada turno sofre 2 de dano. Se atacar você, causa 2 a menos.", { arch: "malware", fine: "É literalmente uma parede pegando fogo.", turns: 3, guard: 2, burn: 2 }),
-    aspirador: criatura("Robô Aspirador", "🤖", 1, 2, 2, { fine: "Já mapeou a casa. Está planejando algo." }),
-    drone: criatura("Drone de Café", "🚁", 2, 2, 4, { fine: "Entrega quente. Às vezes na cabeça.", text: "Ao jogar uma magia, recebe +1 de ataque neste turno.", onSpell: (g2) => g2.temp(g2.self, 1) }),
-    suporte: criatura("Suporte Técnico", "🎧", 3, 3, 4, { fine: "Já tentou desligar o dragão e ligar de novo?", text: "Ao entrar: sua próxima magia neste turno custa 2 a menos.", onEnter: (g2) => {
+    aspirador: criatura("Robô Aspirador", "🤖", 1, 2, 3, { fine: "Já mapeou a casa. Está planejando algo." }),
+    drone: criatura("Drone de Café", "🚁", 2, 2, 5, { fine: "Entrega quente. Às vezes na cabeça.", text: "Ao jogar uma magia, recebe +1 de ataque neste turno.", onSpell: (g2) => g2.temp(g2.self, 1) }),
+    suporte: criatura("Suporte Técnico", "🎧", 3, 4, 4, { fine: "Já tentou desligar o dragão e ligar de novo?", text: "Ao entrar: sua próxima magia neste turno custa 2 a menos.", onEnter: (g2) => {
       g2.side.spellDiscount += 2;
     } }),
     // Spam: muitas magias baratas em sequência
@@ -648,16 +649,16 @@
     antena_espia: arma("Antena Espiã", "📡", 0, 1, 3, { token: true, text: "Ao atacar: gere uma Peça na sua mão.", fine: "Pega três canais e uma conversa do vizinho.", onStrike: (g2) => g2.give("peca") }),
     // ---------- Hacker: Oficina de Garagem ----------
     ...iniciais2("hacker", "bots", {
-      robozinho: criatura("Robozinho", "🤖", 1, 1, 1, { text: "Ao morrer: gere uma Peça na sua mão.", fine: "Feito em casa. Dá para notar.", onDeath: (g2) => g2.give("peca") }),
+      robozinho: criatura("Robozinho", "🤖", 1, 2, 1, { text: "Ao morrer: gere uma Peça na sua mão.", fine: "Feito em casa. Dá para notar.", onDeath: (g2) => g2.give("peca") }),
       caixa_ferramentas: magia("Caixa de Ferramentas", "🧰", 1, "Gere uma Peça na sua mão. Compre 1 carta.", { fine: "Tem tudo, menos a chave que você precisa.", play: (g2) => {
         g2.give("peca");
         g2.draw(1);
       } }),
-      rc001: criatura("R.C. 001", "🏎️", 2, 2, 2, { text: "Quando é equipado, cause 1 de dano a uma criatura inimiga aleatória.", fine: "O 002 ainda está na caixa.", onEquipped: (g2) => {
+      rc001: criatura("R.C. 001", "🏎️", 2, 3, 2, { text: "Quando é equipado, cause 1 de dano a uma criatura inimiga aleatória.", fine: "O 002 ainda está na caixa.", onEquipped: (g2) => {
         const t2 = g2.randomFoeCreature();
         if (t2 !== void 0) g2.damage(t2, 1);
       } }),
-      monitoria: criatura("Monitoria", "🖥️", 2, 1, 4, { text: "Ao entrar: gere uma Peça na sua mão.", fine: "Explica tudo. Duas vezes, se precisar.", onEnter: (g2) => g2.give("peca") }),
+      monitoria: criatura("Monitoria", "🖥️", 2, 2, 4, { text: "Ao entrar: gere uma Peça na sua mão.", fine: "Explica tudo. Duas vezes, se precisar.", onEnter: (g2) => g2.give("peca") }),
       chave_estrela: equipamento("Chave Estrela", "🔧", 2, "+2 de ataque.", { atk: 2, kw: ["Atropelar"], fine: "Aperta parafuso e resolve discussão." }),
       curto_circuito: magia("Curto-Circuito", "⚡", 2, "Cause 2 de dano a uma criatura inimiga, mais 1 para cada equipamento nas suas criaturas, até 6.", { target: ["inimiga"], fine: "O disjuntor avisou.", play: (g2) => g2.damage(g2.targets[0], Math.min(6, 2 + g2.equips())) }),
       robo_corda: criatura("Robô de Corda", "🗝️", 5, 2, 6, { text: "Ao entrar: equipa em si uma Peça para cada Peça que você equipou nesta luta.", fine: "Dê corda e saia de perto.", onEnter: (g2) => g2.equipPeca(g2.self, g2.side.pecas, false) })
@@ -1234,11 +1235,11 @@
     // Mímico
     bau_ficha: criatura("Bauzinho", "🧰", 0, 1, 1, { token: true, fine: "Ainda não sabe fingir. Morde mesmo assim." }),
     baujr: criatura("Bauzito", "🧰", 1, 1, 3, { fine: "Contém: dentes. Só dentes." }),
-    cadeira: criatura("Cadeira Mordedora", "🪑", 2, 2, 2, { fine: "Ninguém senta duas vezes." }),
+    cadeira: criatura("Cadeira Mordedora", "🪑", 2, 3, 3, { fine: "Ninguém senta duas vezes." }),
     portafalsa: criatura("Porta Falsa", "🚪", 3, 1, 4, { text: "Ao entrar: bloqueia o primeiro dano que sofrer.", onEnter: (g2) => {
       g2.mine().find((c) => c.uid === g2.self).block = true;
     }, fine: "Leva a uma parede. A parede também é um mímico." }),
-    armario: criatura("Armário Faminto", "🗄️", 4, 3, 4, { text: "Ao entrar: invoque um Bauzinho 1/1.", onEnter: (g2) => g2.summon("bau_ficha"), fine: "Do outro lado havia neve, um leão e um lampião. Ele comeu os três." }),
+    armario: criatura("Armário Faminto", "🗄️", 4, 4, 5, { text: "Ao entrar: invoque um Bauzinho 1/1.", onEnter: (g2) => g2.summon("bau_ficha"), fine: "Do outro lado havia neve, um leão e um lampião. Ele comeu os três." }),
     slime_acido: criatura("Slime de Ácido", "🧪", 3, 1, 1, { text: "Ao morrer: destrua uma criatura inimiga aleatória.", fine: "Abraço grátis. A pele é por sua conta.", onDeath: (g2) => {
       if (g2.theirs().some((c) => c.hp > 0 && !c.doomed)) g2.destroy(g2.randomFoeCreature());
     } }),
@@ -1510,7 +1511,7 @@
       entregadora: ["Ghost Courier", ""],
       capanga: ["Hasty Henchman", ""],
       orc: ["Orc Bouncer", ""],
-      rescisao: ["Severance", "Destroy one of your creatures. Deal 3 damage to an enemy creature."],
+      rescisao: ["Severance", "Destroy one of your creatures. Deal 3 damage to an enemy creature. Draw 1 card."],
       adicional: ["Hazard Pay", "+1/+1. On death: deal 2 damage to a random enemy."],
       esqueleto_t: ["Outsourced Skeleton", "On death: deal 1 damage to a random enemy."],
       figurante: ["Movie Extra", "On play: summon a 1/1 Substitute."],
@@ -2098,7 +2099,7 @@
       troll: ["Regeneration", "When one of his Boulders kills a creature, restores 1 health."],
       alfa: ["Instinct", "Every 2 of his turns, the first creature he plays gains Charge."],
       mimico: ["Imitation", "The first creature you play each turn gets a 2/2 copy on its side."],
-      disco: ["Abduction", "Every 3 of its turns, your creature with the highest attack returns to your hand."],
+      disco: ["Cloning", "Every 3 of its turns, your creature with the highest attack returns to your hand, and a 3/3 clone of it stays on its side."],
       vampiro: ["Blood Tan", "When one of his creatures deals damage to you, he restores the same amount of health."],
       silverpawn: ["Metal Paw", "At the end of each of his turns, deals 1 damage to your creature with the highest health, or to you if your board is empty. Encore: once per battle, at half health or less, he calls two 2/2 Stage Crashers."],
       medusa: ["Who Turned On the Light?", "Every 2 turns, she takes off her glasses. On your next turn, whoever attacks turns to stone and can't attack on the following one, including your hero."],
@@ -3138,8 +3139,8 @@
       "A cada 2 turnos dele, a primeira criatura que joga ataca na hora.": "Every 2 of his turns, the first creature he plays attacks right away.",
       "Imitação": "Imitation",
       "Copia sua primeira criatura de cada turno, em versão 2/2.": "Copies your first creature each turn, as a 2/2.",
-      "Abdução": "Abduction",
-      "A cada 3 turnos, sua criatura com mais ataque volta para a sua mão.": "Every 3 turns, your creature with the highest attack returns to your hand.",
+      "Clonagem": "Cloning",
+      "A cada 3 turnos, leva sua criatura com mais ataque para a sua mão e fica com um clone 3/3.": "Every 3 turns, takes your highest-attack creature back to your hand and keeps a 3/3 clone.",
       "Bronzeado de Sangue": "Blood Tan",
       "Restaura a vida que as criaturas dele tiram de você.": "Restores the health his creatures take from you.",
       "Pata de Metal": "Metal Paw",
@@ -3452,6 +3453,8 @@
       "Ao entrar: gere uma Pedrinha na sua mão.": "On play: add a Pebble to your hand.",
       "A primeira criatura que você joga em cada turno ganha uma cópia 1/1 do lado dele.": "The first creature you play each turn gets a 1/1 copy on its side.",
       "A cada 2 turnos dele, no fim do turno, causa 1 de dano à sua criatura com mais vida, ou a você se a sua mesa estiver vazia. Depois de chegar à metade da vida, bate em todo turno. Bis: uma vez por luta, com metade da vida ou menos, ele chama dois Fãs Invasores 2/2.": "Every 2 of his turns, at the end of the turn, deals 1 damage to your creature with the highest health, or to you if your board is empty. After reaching half health, hits every turn. Encore: once per battle, at half health or less, he calls two 2/2 Stage Crashers.",
+      "A cada 3 turnos dele, sua criatura com mais ataque volta para a sua mão.": "Every 3 of its turns, your creature with the highest attack returns to your hand.",
+      "Destrua uma criatura sua. Cause 3 de dano a uma criatura inimiga.": "Destroy one of your creatures. Deal 3 damage to an enemy creature.",
       "Cause 1 de dano a um inimigo aleatório, duas vezes.": "Deal 1 damage to a random enemy, twice.",
       "Overclock também ativa na sua quarta magia do turno.": "Overclock also activates on your fourth spell each turn.",
       "A cada 3 turnos dele, rouba algo seu para sempre, ao acaso, e leva para a mão dele: a arma, uma criatura ou uma carta da mão.": "Every 3 of his turns, steals something of yours for good, at random, and takes it to his hand: your weapon, a creature or a card from your hand.",
@@ -3632,7 +3635,7 @@
       entregadora: ["Repartidora Fantasma", ""],
       capanga: ["Matón Apurado", ""],
       orc: ["Orco de Seguridad", ""],
-      rescisao: ["Finiquito", "Destruye una criatura tuya. Inflige 3 de daño a una criatura enemiga."],
+      rescisao: ["Finiquito", "Destruye una criatura tuya. Inflige 3 de daño a una criatura enemiga. Roba 1 carta."],
       adicional: ["Plus de Peligrosidad", "+1/+1. Al morir: inflige 2 de daño a un enemigo aleatorio."],
       esqueleto_t: ["Esqueleto Subcontratado", "Al morir: inflige 1 de daño a un enemigo aleatorio."],
       figurante: ["Extra de Película", "Al entrar: invoca un Suplente 1/1."],
@@ -4220,7 +4223,7 @@
       troll: ["Regeneración", "Cuando un Peñasco suyo mata a una criatura, restaura 1 de vida."],
       alfa: ["Instinto", "Cada 2 turnos suyos, la primera criatura que juega recibe Embestida."],
       mimico: ["Imitación", "La primera criatura que juegas en cada turno genera una copia 2/2 del lado de él."],
-      disco: ["Abducción", "Cada 3 turnos suyos, tu criatura con más ataque vuelve a tu mano."],
+      disco: ["Clonación", "Cada 3 turnos suyos, tu criatura con más ataque vuelve a tu mano y un clon 3/3 de ella se queda de su lado."],
       vampiro: ["Bronceado de Sangre", "Cuando una criatura suya te inflige daño, él restaura la misma cantidad de vida."],
       silverpawn: ["Pata de Metal", "Al final de cada turno suyo, inflige 1 de daño a tu criatura con más vida, o a ti si tu mesa está vacía. Bis: una vez por combate, con la mitad de la vida o menos, llama a dos Fans Invasores 2/2."],
       medusa: ["¿Quién Prendió la Luz?", "Cada 2 turnos, se quita los lentes. En tu turno siguiente, quien ataque se vuelve piedra y no ataca en el próximo, incluso tu héroe."],
@@ -5260,8 +5263,8 @@
       "A cada 2 turnos dele, a primeira criatura que joga ataca na hora.": "Cada 2 turnos suyos, la primera criatura que juega ataca al instante.",
       "Imitação": "Imitación",
       "Copia sua primeira criatura de cada turno, em versão 2/2.": "Copia tu primera criatura de cada turno, en versión 2/2.",
-      "Abdução": "Abducción",
-      "A cada 3 turnos, sua criatura com mais ataque volta para a sua mão.": "Cada 3 turnos, tu criatura con más ataque vuelve a tu mano.",
+      "Clonagem": "Clonación",
+      "A cada 3 turnos, leva sua criatura com mais ataque para a sua mão e fica com um clone 3/3.": "Cada 3 turnos, devuelve a tu mano tu criatura con más ataque y se queda con un clon 3/3.",
       "Bronzeado de Sangue": "Bronceado de Sangre",
       "Restaura a vida que as criaturas dele tiram de você.": "Restaura la vida que sus criaturas te quitan.",
       "Pata de Metal": "Pata de Metal",
@@ -5574,6 +5577,8 @@
       "Ao entrar: gere uma Pedrinha na sua mão.": "Al entrar: agrega una Piedrita a tu mano.",
       "A primeira criatura que você joga em cada turno ganha uma cópia 1/1 do lado dele.": "La primera criatura que juegas en cada turno genera una copia 1/1 del lado de él.",
       "A cada 2 turnos dele, no fim do turno, causa 1 de dano à sua criatura com mais vida, ou a você se a sua mesa estiver vazia. Depois de chegar à metade da vida, bate em todo turno. Bis: uma vez por luta, com metade da vida ou menos, ele chama dois Fãs Invasores 2/2.": "Cada 2 turnos suyos, al final del turno, inflige 1 de daño a tu criatura con más vida, o a ti si tu mesa está vacía. Después de llegar a la mitad de la vida, golpea todos los turnos. Bis: una vez por combate, con la mitad de la vida o menos, llama a dos Fans Invasores 2/2.",
+      "A cada 3 turnos dele, sua criatura com mais ataque volta para a sua mão.": "Cada 3 turnos suyos, tu criatura con más ataque vuelve a tu mano.",
+      "Destrua uma criatura sua. Cause 3 de dano a uma criatura inimiga.": "Destruye una criatura tuya. Inflige 3 de daño a una criatura enemiga.",
       "Cause 1 de dano a um inimigo aleatório, duas vezes.": "Inflige 1 de daño a un enemigo aleatorio, dos veces.",
       "Overclock também ativa na sua quarta magia do turno.": "Overclock también se activa con tu cuarto hechizo del turno.",
       "A cada 3 turnos dele, rouba algo seu para sempre, ao acaso, e leva para a mão dele: a arma, uma criatura ou uma carta da mão.": "Cada 3 turnos suyos, roba algo tuyo para siempre, al azar, y lo lleva a su mano: el arma, una criatura o una carta de la mano.",
@@ -6705,12 +6710,21 @@
       cerberuszinho: { text: "Ao ser removido do descarte: é invocado e causa 3 de dano a um inimigo aleatório, duas vezes. Ao morrer: coloque uma cópia dele no seu descarte. A cópia não deixa outra." },
       casa_assombrada: { text: "Por 3 turnos: as cartas que você Revirar custam 2 a menos, e Revirar mostra 1 opção a menos." },
       pacote_petisco: { text: "Coloque 2 Petiscos no seu descarte. Ao ser removido, cada um dá +1/+1 a uma criatura sua aleatória." },
+      rescisao: { text: "Destrua uma criatura sua. Cause 3 de dano a uma criatura inimiga." },
+      aspirador: { hp: 2 },
+      drone: { hp: 4 },
+      suporte: { atk: 3 },
+      robozinho: { atk: 1 },
+      rc001: { atk: 2 },
+      monitoria: { atk: 1 },
       churrasco: { cost: 4 },
       gosminha: { cost: 2 },
       slimemedio: { cost: 3, atk: 1, hp: 2 },
       slimegordo: { cost: 5, atk: 3 },
       esqueleto: { atk: 1 },
       troll_demolidor: { text: "Ao entrar: gere uma Pedrinha na sua mão." },
+      cadeira: { atk: 2, hp: 2 },
+      armario: { atk: 3, hp: 4 },
       homenzinho: { atk: 1 },
       vaca: { atk: 2 },
       ursopunk: { atk: 2, hp: 2 },
@@ -6734,6 +6748,7 @@
       lista_contatos: { text: "Revirar mostra 4 cartas em vez de 3." },
       treinamento: { text: "Criaturas com Tributo entram com +1/+1." },
       silverpawn: { text: "A cada 2 turnos dele, no fim do turno, causa 1 de dano à sua criatura com mais vida, ou a você se a sua mesa estiver vazia. Depois de chegar à metade da vida, bate em todo turno. Bis: uma vez por luta, com metade da vida ou menos, ele chama dois Fãs Invasores 2/2." },
+      disco: { text: "A cada 3 turnos dele, sua criatura com mais ataque volta para a sua mão." },
       mimico: { text: "A primeira criatura que você joga em cada turno ganha uma cópia 1/1 do lado dele." },
       relogio: { text: "Tenha 1 de mana a mais nos seus 2 primeiros turnos de cada luta." },
       overclock: { text: "Ao jogar sua segunda magia no mesmo turno, cause 1 de dano a um inimigo aleatório." },
@@ -7194,10 +7209,11 @@
     mimico: { name: "Imitação", icon: "🧰", text: "A primeira criatura que você joga em cada turno ganha uma cópia 2/2 do lado dele.", onFoeCreature: (g2, c, first) => {
       if (first) g2.copy(c, 2);
     } },
-    disco: { name: "Abdução", icon: "🛸", text: "A cada 3 turnos dele, sua criatura com mais ataque volta para a sua mão.", onTurnStart: (g2) => {
+    disco: { name: "Clonagem", icon: "🛸", text: "A cada 3 turnos dele, sua criatura com mais ataque volta para a sua mão, e um clone 3/3 dela fica do lado dele.", onTurnStart: (g2) => {
       const alvo2 = g2.theirs().sort((x, y) => g2.atk(y) - g2.atk(x) || y.hp - x.hp)[0];
       if (g2.side.turns % 3 === 0 && alvo2) {
         g2.announce(t("Abdução!"));
+        g2.copy(alvo2, 3);
         g2.bounce(alvo2.uid);
       }
     } },
@@ -18656,7 +18672,7 @@ ${runs ? "" : `<p>${t("Sua ficha está em branco. Termine uma run e ela começa 
     troll: ["trollzinho", t("Regeneração"), t("Restaura 1 de vida quando um Pedregulho mata uma criatura."), "ponte"],
     alfa: ["loboalfa", t("Instinto"), t("A cada 2 turnos dele, a primeira criatura que joga ataca na hora."), "bosque"],
     mimico: ["baujr", t("Imitação"), t("Copia sua primeira criatura de cada turno, em versão 2/2."), "masmorra"],
-    disco: ["trator", t("Abdução"), t("A cada 3 turnos, sua criatura com mais ataque volta para a sua mão."), "pasto"],
+    disco: ["trator", t("Clonagem"), t("A cada 3 turnos, leva sua criatura com mais ataque para a sua mão e fica com um clone 3/3."), "pasto"],
     vampiro: ["morcego", t("Bronzeado de Sangue"), t("Restaura a vida que as criaturas dele tiram de você."), "praia"],
     silverpawn: ["p_pata", t("Pata de Metal"), t("Bate em todo turno dele. Com metade da vida, chama a plateia."), "palco"],
     medusa: ["oculos", t("Quem Acendeu a Luz?"), t("A cada 2 turnos ela tira os óculos. No seu turno seguinte, quem atacar vira pedra e não ataca no próximo."), "festa", "cobrinha", t("Cobras no Cabelo"), t("Quem ataca a Medusa diretamente sofre 1 de dano.")],

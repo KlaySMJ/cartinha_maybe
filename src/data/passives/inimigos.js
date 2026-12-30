@@ -19,9 +19,9 @@ export const inimigos = {
   troll: { name: 'Regeneração', icon: '💚', text: 'Quando um Pedregulho dele mata uma criatura, restaura 1 de vida.', onCardKill: (g, id) => { if (id === 'pedregulho') g.heal(1); } },
   alfa: { name: 'Instinto', icon: '🐾', text: 'A cada 2 turnos dele, a primeira criatura que joga recebe Investida.', conta: side => String(2 - side.turns % 2), rushFirst: side => side.turns % 2 === 0, onPlayCreature: (g, c) => { if (g.side.turns % 2 === 0 && g.side.creaturesPlayed === 0) c.kw.push('Investida'); } },
   mimico: { name: 'Imitação', icon: '🧰', text: 'A primeira criatura que você joga em cada turno ganha uma cópia 2/2 do lado dele.', onFoeCreature: (g, c, first) => { if (first) g.copy(c, 2); } },
-  disco: { name: 'Abdução', icon: '🛸', text: 'A cada 3 turnos dele, sua criatura com mais ataque volta para a sua mão.', onTurnStart: g => {
+  disco: { name: 'Clonagem', icon: '🛸', text: 'A cada 3 turnos dele, sua criatura com mais ataque volta para a sua mão, e um clone 3/3 dela fica do lado dele.', onTurnStart: g => {
     const alvo = g.theirs().sort((x, y) => g.atk(y) - g.atk(x) || y.hp - x.hp)[0];
-    if (g.side.turns % 3 === 0 && alvo) { g.announce(t('Abdução!')); g.bounce(alvo.uid); }
+    if (g.side.turns % 3 === 0 && alvo) { g.announce(t('Abdução!')); g.copy(alvo, 3); g.bounce(alvo.uid); }
   } },
   vampiro: { name: 'Bronzeado de Sangue', icon: '🧛', text: 'Quando uma criatura dele causa dano a você, ele restaura a mesma quantidade de vida.', onHeroHit: (g, n) => g.heal(n) },
   silverpawn: { name: 'Pata de Metal', icon: '🦾', text: 'No fim de cada turno dele, causa 1 de dano à sua criatura com mais vida, ou a você se a sua mesa estiver vazia. Bis: uma vez por luta, com metade da vida ou menos, ele chama dois Fãs Invasores 2/2.',

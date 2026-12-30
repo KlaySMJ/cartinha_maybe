@@ -4,9 +4,9 @@ export const rodada4 = {
   // Mímico
   bau_ficha: criatura('Bauzinho', '🧰', 0, 1, 1, { token: true, fine: 'Ainda não sabe fingir. Morde mesmo assim.' }),
   baujr: criatura('Bauzito', '🧰', 1, 1, 3, { fine: 'Contém: dentes. Só dentes.' }),
-  cadeira: criatura('Cadeira Mordedora', '🪑', 2, 2, 2, { fine: 'Ninguém senta duas vezes.' }),
+  cadeira: criatura('Cadeira Mordedora', '🪑', 2, 3, 3, { fine: 'Ninguém senta duas vezes.' }),
   portafalsa: criatura('Porta Falsa', '🚪', 3, 1, 4, { text: 'Ao entrar: bloqueia o primeiro dano que sofrer.', onEnter: g => { g.mine().find(c => c.uid === g.self).block = true; }, fine: 'Leva a uma parede. A parede também é um mímico.' }),
-  armario: criatura('Armário Faminto', '🗄️', 4, 3, 4, { text: 'Ao entrar: invoque um Bauzinho 1/1.', onEnter: g => g.summon('bau_ficha'), fine: 'Do outro lado havia neve, um leão e um lampião. Ele comeu os três.' }),
+  armario: criatura('Armário Faminto', '🗄️', 4, 4, 5, { text: 'Ao entrar: invoque um Bauzinho 1/1.', onEnter: g => g.summon('bau_ficha'), fine: 'Do outro lado havia neve, um leão e um lampião. Ele comeu os três.' }),
   slime_acido: criatura('Slime de Ácido', '🧪', 3, 1, 1, { text: 'Ao morrer: destrua uma criatura inimiga aleatória.', fine: 'Abraço grátis. A pele é por sua conta.', onDeath: g => { if (g.theirs().some(c => c.hp > 0 && !c.doomed)) g.destroy(g.randomFoeCreature()); } }),
   loot: equipamento('Loot de Herói', '🎒', 2, '+2 de ataque. Ao morrer: invoque uma Espada 3/2 com Investida.', { atk: 2, ai: 'equipar', fine: 'Caiu do último herói. Ele também caiu.', onDeath: g => g.summon('espada_ficha') }),
   espada_ficha: criatura('Espada', '🗡️', 0, 3, 2, { token: true, kw: ['Investida'], fine: 'Procura dono novo. O antigo foi digerido.' }),
