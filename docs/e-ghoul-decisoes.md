@@ -7,7 +7,7 @@ Complementa `docs/fase-7-proposta.md`, do branch `prd-fases-0-1`, e vale no luga
 | 3. Baralho 3, Cemitério de Pets | Mudanças pedidas por K aplicadas |
 | Poderes alternativos | Números de K |
 | Passivas liberáveis dos baralhos 2 e 3 | Aprovadas por K |
-| 4. Recompensas de cada tipo | Ghosting, Recaída e Pets revistos por K. Falta escolher o tema dos dois tipos complementares |
+| 4. Recompensas de cada tipo | Ghosting, Recaída e Pets revistos por K. Exposed escolhido por K. Falta o tema do segundo tipo complementar |
 | 5. Outras passivas da classe | Falta |
 | 6. Cartas especiais | Falta |
 
@@ -87,10 +87,15 @@ K não citou Indireta e Deixou no Vácuo, que ficaram como estavam. O "uma vez p
 
 **Leituras nossas, a confirmar:** o descarte da Coelha substitui o efeito antigo (remover e invocar Coelhinhos), você escolhe a sua carta e a do inimigo é aleatória. O nome "Cria de Devorador de Mentes" é nosso, a partir da ideia de K, e o efeito ficou o do antigo Cérbero, porque ele não citou outro.
 
-## Tipos complementares (proposta, falta K escolher)
+## Tipos complementares
 
-| Tipo | Ideia |
+**Exposed**, escolhido por K: faz o inimigo descartar e aproveita o descarte dele. Sugestão nossa: também jogar no descarte cartas do topo do baralho do inimigo, porque a mão dele costuma ficar vazia.
+
+**Segundo tipo, falta K escolher.** Ele pediu outras opções no lugar de Na Fossa e Brechó.
+
+| Tema | Ideia |
 |---|---|
-| Na Fossa | Fica mais forte com 5 ou mais cartas no descarte |
-| Brechó | Equipamentos usados e cartas que voltam do descarte para a mão ou o baralho |
-| Exposed (reserva) | Faz o inimigo descartar e aproveita o descarte dele |
+| Red Flag | Cartas fortes e baratas que cobram descartes |
+| Carência | Fica mais forte com 2 cartas ou menos na mão |
+| Glow Up | Melhora cada vez que é descartada, até o fim da luta |
+| Vampirada | Rouba vida, mais ainda no turno em que você descarta |
