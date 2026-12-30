@@ -14,6 +14,7 @@
     "simular": "node tools/simular.mjs",
     "treinar": "node tools/treinar.mjs",
     "estrategias": "node tools/estrategias.mjs",
+    "passivas": "node tools/passivas.mjs",
     "classificar": "node tools/classificar.mjs"
   },
   "devDependencies": {
