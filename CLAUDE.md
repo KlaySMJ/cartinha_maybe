@@ -439,6 +439,10 @@ Pedido de K: o inimigo ficava parado diante de uma criatura grande. Agora ele a 
 
 - **Medição:** a dificuldade não mudou além da margem. `npm run referencia -- 60`, lutas vencidas antes e depois: Caçador 86/86 e 89/90, Shinobi 90/90 e 91/91 (original e novo). Hacker, 130 runs por baralho em outras sementes: 89/90 e 87/88; runs vencidas 32/33 e 25/28. `vitorias.js` não foi refeito.
 
+## Testar cartas novas em páginas (30/12)
+
+Pedido de K: a lista passava da tela. Agora são 18 cartas por página (`POR_PAG`, em `main.js`), com setas dos lados. As escolhidas continuam ao trocar de página e aparecem embaixo, em "Na mão"; clicar em uma tira da lista. Conferido em 1529x998, 1920x1080 e 844x390.
+
 ## Login (29/12)
 
 Pedido de K: login simples, com e-mail e senha, para levar o progresso a outro aparelho, de graça. **Ligado em 30/12** no projeto `guildforhire` do Firebase, criado por K (plano grátis). Funcionamento e código em `docs/login.md`.

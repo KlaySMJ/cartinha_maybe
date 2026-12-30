@@ -797,7 +797,9 @@ function gruposDe(aba) {
 }
 let sai = 0; // passiva que volta para a loja
 const testadas = k => { const C = CLASSES[k]; return [...new Set([...C.terceiro.deck, ...Object.keys(CARDS).filter(id => CARDS[id].terceiro && dono(id) === k), ...C.novo.deck, ...Object.keys(CARDS).filter(id => CARDS[id].novo && C.archetypes[CARDS[id].arch]), ...Object.keys(CARDS).filter(id => CARDS[id].special === k && !CARDS[id].token), ...Object.keys(CARDS).filter(id => [k, 'neutra'].includes(CARDS[id].descoberta)), ...(k === 'shinobi' ? ['espada_longa'] : [])])]; };
-const teste = { mao: [], ultimo: 'dvai', cls: 'cacador', bar: 'base', ini: 'silverpawn', half: false, loja: 5, ops: [], cheio: false };
+const POR_PAG = 18; // Testar cartas novas: duas fileiras de nove
+const escolhidas = () => teste.mao.length ? `<b>Na mão (${teste.mao.length} de 6):</b>${teste.mao.map(k => `<button class="btn men sec" data-a="cpeg" data-v="${k}" aria-label="Tirar ${CARDS[k].name}">${CARDS[k].name} ✕</button>`).join('')}` : '<b>Nenhuma carta escolhida</b>';
+const teste = { pag: 0, mao: [], ultimo: 'dvai', cls: 'cacador', bar: 'base', ini: 'silverpawn', half: false, loja: 5, ops: [], cheio: false };
 const outroBar = () => { teste.bar = BARALHOS[(BARALHOS.indexOf(teste.bar) + 1) % 3]; }, opTeste = () => ({ baralho: teste.bar, novas: teste.bar !== 'base' || liberado(teste.cls), terceiras: teste.bar === 'terceiro' || tem3(teste.cls) }), todos3 = () => Object.keys(CLASSES).every(k => liberado(k) && tem3(k));
 const rodaLoja = () => { debugShop(run, teste.ops, teste.cheio ? 7 : undefined); falaLoja = ''; };
 const botao = (a, v, x, on) => `<button class="btn men ${on ? '' : 'sec'}" data-a="${a}" data-v="${v}" aria-pressed="${on}">${x}</button>`;
@@ -838,10 +840,13 @@ const ACT = {
   dcls(v) { teste.cls = v; ACT.debug(); }, dini(v) { teste.ini = v; ACT.debug(); }, dmeia() { teste.half = !teste.half; ACT.debug(); }, denovo: () => ACT[teste.ultimo](),
   destranca() { baralho === 'terceiro' ? libera3(cls) : libera(cls); repinta('baralhos'); },
   testaCartas() {
-    abre('Testar cartas novas', 'Escolha até 6: elas já começam na sua mão, com 7 de mana. O resto do baralho é o terceiro da classe. Não mexe na run salva.', `<div class="debug"><div>${Object.keys(CLASSES).map(k => botao('ccls', k, CLASSES[k].name, k === teste.cls)).join('')}</div><div class="provas">${testadas(teste.cls).map(k => mini(k, .42, `data-a="cpeg" data-v="${k}" aria-pressed="${teste.mao.includes(k)}"`)).join('')}</div><div>${['slime', 'goblins', 'troll', 'silverpawn', 'medusa', 'rodolf'].map(k => botao('cini', k, ENEMIES[k].name, k === teste.ini)).join('')}</div><div><button class="btn gr" data-a="cvai">Lutar</button></div></div>`);
+    const todas = testadas(teste.cls), n = Math.ceil(todas.length / POR_PAG), p = teste.pag = Math.min(teste.pag, n - 1);
+    const seta = (d, x, nome) => `<button class="btn seta" data-a="cpag" data-v="${d}" aria-label="${nome}" ${todas[(p + d) * POR_PAG] ? '' : 'disabled'}>${x}</button>`;
+    abre('Testar cartas novas', 'Escolha até 6: elas já começam na sua mão, com 7 de mana. O resto do baralho é o terceiro da classe.', `<div class="debug cartas"><div>${Object.keys(CLASSES).map(k => botao('ccls', k, CLASSES[k].name, k === teste.cls)).join('')}<b class="pagina">Página ${p + 1} de ${n}</b></div><div class="folha">${seta(-1, '‹', 'Página anterior')}<div class="provas">${todas.slice(p * POR_PAG, (p + 1) * POR_PAG).map(k => mini(k, .54, `data-a="cpeg" data-v="${k}" aria-pressed="${teste.mao.includes(k)}"`)).join('')}</div>${seta(1, '›', 'Próxima página')}</div><div class="namao">${escolhidas()}</div><div>${['slime', 'goblins', 'troll', 'silverpawn', 'medusa', 'rodolf'].map(k => botao('cini', k, ENEMIES[k].name, k === teste.ini)).join('')}<button class="btn gr" data-a="cvai">Lutar</button></div></div>`);
   },
-  ccls(v) { teste.cls = v; teste.mao = []; ACT.testaCartas(); }, cini(v) { teste.ini = v; for (const e of document.querySelectorAll('#cartas [data-a=cini]')) { const on = e.dataset.v === v; e.classList.toggle('sec', !on); e.setAttribute('aria-pressed', on); } },
-  cpeg(v) { const m = teste.mao; teste.mao = m.includes(v) ? m.filter(x => x !== v) : [...m, v].slice(-6); for (const e of document.querySelectorAll('#cartas [data-a=cpeg]')) e.setAttribute('aria-pressed', teste.mao.includes(e.dataset.v)); },
+  cpag(d) { teste.pag += +d; ACT.testaCartas(); ($(`#cartas [data-a=cpag][data-v="${d}"]:enabled`) || $('#cartas [data-a=cpag]:enabled'))?.focus({ preventScroll: true }); },
+  ccls(v) { teste.cls = v; teste.pag = 0; teste.mao = []; ACT.testaCartas(); }, cini(v) { teste.ini = v; for (const e of document.querySelectorAll('#cartas [data-a=cini]')) { const on = e.dataset.v === v; e.classList.toggle('sec', !on); e.setAttribute('aria-pressed', on); } },
+  cpeg(v) { const m = teste.mao; teste.mao = m.includes(v) ? m.filter(x => x !== v) : [...m, v].slice(-6); $('#cartas .namao').innerHTML = escolhidas(); for (const e of document.querySelectorAll('#cartas .provas [data-a=cpeg]')) e.setAttribute('aria-pressed', teste.mao.includes(e.dataset.v)); },
   cvai() { teste.ultimo = 'cvai'; fechaCartas(); run = debugRun(Math.floor(Math.random() * 2 ** 31), teste.cls, teste.ini, false, 0, { baralho: 'terceiro', novas: true }); if (teste.mao.length) run.debug.mao = [...teste.mao]; vai('luta'); },
   dvai() { teste.ultimo = 'dvai'; fechaCartas(); run = debugRun(Math.floor(Math.random() * 2 ** 31), teste.cls, teste.ini, teste.half, 0, opTeste()); vai('luta'); },
   livro() {
