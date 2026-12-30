@@ -2068,7 +2068,7 @@
       cinto: ["Full Belt", "The first time your weapon breaks each battle, equip a 2/2 Kunai."],
       meditacao: ["Guided Meditation", "Each battle, your hero's first attack against a creature takes no damage back."],
       mira: ["Arcade Aim", "Your Throws deal +1 damage."],
-      overclock: ["Overclock", "When you play your second spell in the same turn, deal 1 damage to a random enemy."],
+      overclock: ["Overclock", "For every 2 spells you play, deal 1 damage to a random enemy."],
       turbinado: ["Ice Cooler", "Overclock deals 2 damage instead of 1."],
       madrugada: ["Night Owl Mode", "Your third spell each turn costs 2 less."],
       backup: ["Cloud Backup", "Start each battle with an extra Canned Script in hand."],
@@ -2092,7 +2092,7 @@
       heranca: ["Blade Inheritance", "When your weapon breaks, the next one enters with +1 attack."],
       contra_fumaca: ["Smoke Counterattack", "When Smoke negates damage, deal 1 damage to a random enemy."],
       eco: ["Echo", "Once per battle, your first common spell that costs 2 or less takes effect twice."],
-      superaquecimento: ["Overheating", "Overclock also activates on your fourth spell each turn."],
+      superaquecimento: ["Overheating", "Once per turn, Overclock activates twice."],
       combo: ["Infinite Combo", "When you play your third spell each turn, draw 1 card."],
       ninhada_furia: ["Furious Litter", "Once per battle, when his sixth rat dies, he gets the Royal Rat in hand, a 10/9 creature."],
       sozinho: ["Lone Wolf, Party of One", "At the start of his turn, if he has only one creature in play, it gains +1 health."],
@@ -3428,6 +3428,8 @@
       "Você começa cada luta com 2 de vida a menos.": "You start each battle with 2 less health.",
       "A primeira passiva oferece 2 opções.": "The first passive offers 2 options.",
       "O chefe da rodada 10 tem mais 10 de vida.": "The round 10 boss has 10 extra health.",
+      "Ao jogar sua segunda magia no mesmo turno, cause 1 de dano a um inimigo aleatório.": "When you play your second spell in the same turn, deal 1 damage to a random enemy.",
+      "Overclock também ativa na sua quarta magia do turno.": "Overclock also activates on your fourth spell each turn.",
       "A cada 3 turnos dele, rouba algo seu para sempre, ao acaso, e leva para a mão dele: a arma, uma criatura ou uma carta da mão.": "Every 3 of his turns, steals something of yours for good, at random, and takes it to his hand: your weapon, a creature or a card from your hand.",
       "Magias não podem afetar o Rodolf.": "Spells can't affect Rodolf.",
       "Enquanto o Rodolf tiver uma arma equipada, todos os orcs dele têm Investida.": "While Rodolf has a weapon equipped, all his orcs have Charge.",
@@ -4160,7 +4162,7 @@
       cinto: ["Cinturón Lleno", "La primera vez que tu arma se rompa en cada combate, equipa un Kunai 2/2."],
       meditacao: ["Meditación Guiada", "En cada combate, el primer ataque de tu héroe a una criatura no recibe daño de vuelta."],
       mira: ["Puntería de Arcade", "Tus Lanzamientos infligen +1 de daño."],
-      overclock: ["Overclock", "Al jugar tu segundo hechizo en el mismo turno, inflige 1 de daño a un enemigo aleatorio."],
+      overclock: ["Overclock", "Por cada 2 hechizos que juegues, inflige 1 de daño a un enemigo aleatorio."],
       turbinado: ["Cooler de Hielo", "Overclock inflige 2 de daño en vez de 1."],
       madrugada: ["Modo Madrugada", "Tu tercer hechizo en cada turno cuesta 2 menos."],
       backup: ["Copia en la Nube", "Empieza cada combate con un Script Listo más en la mano."],
@@ -4184,7 +4186,7 @@
       heranca: ["Herencia de Hoja", "Cuando tu arma se rompe, la próxima entra con +1 de ataque."],
       contra_fumaca: ["Contraataque de Humo", "Cuando el Humo anula un daño, inflige 1 de daño a un enemigo aleatorio."],
       eco: ["Eco", "Una vez por combate, tu primer hechizo común de costo hasta 2 hace efecto dos veces."],
-      superaquecimento: ["Sobrecalentamiento", "Overclock también se activa con tu cuarto hechizo del turno."],
+      superaquecimento: ["Sobrecalentamiento", "Una vez por turno, Overclock se activa dos veces."],
       combo: ["Combo Infinito", "Al jugar tu tercer hechizo en el turno, roba 1 carta."],
       ninhada_furia: ["Camada en Furia", "Una vez por combate, cuando muere su sexta rata, recibe en la mano la Rata Real, una criatura 10/9."],
       sozinho: ["Mesa para Uno", "Al inicio de su turno, si tiene una sola criatura en juego, esta recibe +1 de vida."],
@@ -5520,6 +5522,8 @@
       "Você começa cada luta com 2 de vida a menos.": "Empiezas cada combate con 2 de vida menos.",
       "A primeira passiva oferece 2 opções.": "La primera pasiva ofrece 2 opciones.",
       "O chefe da rodada 10 tem mais 10 de vida.": "El jefe de la ronda 10 tiene 10 de vida más.",
+      "Ao jogar sua segunda magia no mesmo turno, cause 1 de dano a um inimigo aleatório.": "Al jugar tu segundo hechizo en el mismo turno, inflige 1 de daño a un enemigo aleatorio.",
+      "Overclock também ativa na sua quarta magia do turno.": "Overclock también se activa con tu cuarto hechizo del turno.",
       "A cada 3 turnos dele, rouba algo seu para sempre, ao acaso, e leva para a mão dele: a arma, uma criatura ou uma carta da mão.": "Cada 3 turnos suyos, roba algo tuyo para siempre, al azar, y lo lleva a su mano: el arma, una criatura o una carta de la mano.",
       "Magias não podem afetar o Rodolf.": "Los hechizos no pueden afectar a Rodolf.",
       "Enquanto o Rodolf tiver uma arma equipada, todos os orcs dele têm Investida.": "Mientras Rodolf tenga un arma equipada, todos sus orcos tienen Embestida.",
@@ -6631,8 +6635,11 @@
       ]]
     ],
     cartas: {},
-    passivas: {},
-    contrato: {}
+    contrato: {},
+    passivas: {
+      overclock: { text: "Ao jogar sua segunda magia no mesmo turno, cause 1 de dano a um inimigo aleatório." },
+      superaquecimento: { text: "Overclock também ativa na sua quarta magia do turno." }
+    }
   }, {
     dia: "2026-12-29",
     novidades: [
@@ -6837,9 +6844,13 @@
       name: "Overclock",
       icon: "🔥",
       innate: true,
-      text: "Ao jogar sua segunda magia no mesmo turno, cause 1 de dano a um inimigo aleatório.",
+      text: "A cada 2 magias que você jogar, cause 1 de dano a um inimigo aleatório.",
+      conta: (side) => 2 - side.magias % 2,
       onSpell: (g2) => {
-        if (g2.side.spellsPlayed === 2 || g2.side.spellsPlayed === 4 && g2.side.passives.includes("superaquecimento")) {
+        if (g2.side.magias % 2) return;
+        const vezes = g2.side.passives.includes("superaquecimento") && !g2.side.turn.superaquecido ? 2 : 1;
+        if (vezes > 1) g2.side.turn.superaquecido = true;
+        for (let i = 0; i < vezes; i++) {
           g2.damage(g2.randomFoe(), g2.side.passives.includes("turbinado") ? 2 : 1);
           g2.ativa("overclock");
         }
@@ -6928,6 +6939,7 @@
       icon: "📇",
       innate: true,
       text: "A cada 2 turnos seus, no início do turno, uma carta aleatória do seu descarte volta para a mão. Ela conta como Revirada.",
+      conta: (side) => 2 - side.turns % 2,
       onTurnStart: (g2) => {
         if (g2.side.turns % 2 === 0 && g2.pileToHand()) g2.ativa("contatos_antigos");
       }
@@ -7026,7 +7038,7 @@
       g2.ativa("contra_fumaca");
     } },
     eco: { name: "Eco", icon: "🔊", boss: true, cls: "hacker", text: "Uma vez por luta, sua primeira magia comum de custo até 2 faz efeito duas vezes.", echo: 2 },
-    superaquecimento: { name: "Superaquecimento", icon: "🌋", boss: true, cls: "hacker", text: "Overclock também ativa na sua quarta magia do turno." },
+    superaquecimento: { name: "Superaquecimento", icon: "🌋", boss: true, cls: "hacker", text: "Uma vez por turno, Overclock ativa duas vezes." },
     combo: { name: "Combo Infinito", icon: "♾️", boss: true, cls: "hacker", text: "Ao jogar sua terceira magia no turno, compre 1 carta.", onSpell: (g2) => {
       if (g2.side.spellsPlayed === 3) {
         g2.draw(1);
@@ -16983,8 +16995,8 @@ ${runs ? "" : `<p>${t("Sua ficha está em branco. Termine uma run e ela começa 
       $2("#rival .figc").innerHTML = chefe(s.enemyId + jeito);
     }
     $2("#eu").classList.toggle("pedra", !!p2.heroStone);
-    for (const [i, B] of selos) {
-      const n2 = PASSIVES[i].conta ? PASSIVES[i].conta(e2) : PASSIVES[i].stressMax ? `${e2.stress}/${PASSIVES[i].stressMax}` : ["medusa", "flautista"].includes(i) ? 2 - e2.turns % 2 : "";
+    for (const [k, B] of selos) {
+      const i = B.passiva, n2 = PASSIVES[i].conta ? PASSIVES[i].conta(k === i ? e2 : p2) : PASSIVES[i].stressMax ? `${e2.stress}/${PASSIVES[i].stressMax}` : ["medusa", "flautista"].includes(i) ? 2 - e2.turns % 2 : "";
       if (B.textContent !== String(n2)) {
         B.textContent = n2;
         pulo(B);
@@ -18631,6 +18643,7 @@ ${runs ? "" : `<p>${t("Sua ficha está em branco. Termine uma run e ela começa 
     jaJogouCriatura = false;
     const P = $2("#passivas");
     P.innerHTML = "";
+    selos.clear();
     const add = (i, x, y, ri) => {
       const e2 = document.createElement("button");
       e2.className = ri ? "extra ri" : "extra";
@@ -18640,13 +18653,24 @@ ${runs ? "" : `<p>${t("Sua ficha está em branco. Termine uma run e ela começa 
       P.append(e2);
       dicaObj(e2, () => [segredo(i) ? "?" : PASSIVES[i].name, segredo(i) ? t("Ninguém voltou para contar.") : PASSIVES[i].text + explica(PASSIVES[i].text), ri ? 1560 : x, ri ? 206 : 740]);
     };
-    [CLASSES[run.cls].passive, ...run.passives].forEach((i, k) => add(i, 92 + k * 70, 886));
+    [CLASSES[run.cls].passive, ...run.passives].forEach((i, k) => {
+      add(i, 92 + k * 70, 886);
+      if (PASSIVES[i].conta) {
+        const s = document.createElement("b");
+        s.passiva = i;
+        s.icone = P.lastChild;
+        s.className = "num conta";
+        s.style.cssText = `left:${92 + k * 70 + 56}px;top:926px`;
+        P.append(s);
+        selos.set("minha " + i, s);
+      }
+    });
     figura = "";
-    selos.clear();
     b.sides.enemy.passives.forEach((i, k) => {
       const x = 1752 - k * 76;
       add(i, x, 100, iconeChefe(id, k, i));
       const s = document.createElement("b");
+      s.passiva = i;
       s.icone = P.lastChild;
       s.className = "num conta";
       s.style.cssText = `left:${x + 30}px;top:164px`;

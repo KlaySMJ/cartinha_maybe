@@ -291,7 +291,7 @@ Um ninja dramático de um clã que perdeu espaço para câmeras de segurança. *
 
 Um gênio de pijama que veio de outro mundo por engano. **Transforma várias magias baratas em um turno explosivo.**
 
-- **Passiva, Overclock:** ao jogar sua segunda magia no mesmo turno, cause 1 de dano a um inimigo aleatório.
+- **Passiva, Overclock:** a cada 2 magias que você jogar, cause 1 de dano a um inimigo aleatório. A conta passa de um turno para o outro, e o ícone mostra quantas faltam. (Até 30/12: só na segunda magia do turno.)
 - **Poder heroico, Ctrl+V:** sua próxima magia comum neste turno, de custo até 3, faz efeito duas vezes. *Requisito:* jogar 4 magias. *Recarga:* 3.
 
 | Qtd. | Carta | Tipo | Custo | Atributos e texto |
@@ -1348,7 +1348,7 @@ Depois do Silverpawn, a oferta mistura estas com as passivas normais que você a
 | Herança de Lâmina | Shinobi | Quando sua arma quebra, a próxima entra com +1 de ataque. |
 | Contra-ataque de Fumaça | Shinobi | Quando a Fumaça anula um dano, cause 1 de dano a um inimigo aleatório. |
 | Eco | Hacker | Uma vez por luta, sua primeira magia comum de custo até 2 faz efeito duas vezes. |
-| Superaquecimento | Hacker | Overclock também ativa na sua quarta magia do turno. |
+| Superaquecimento | Hacker | Uma vez por turno, Overclock ativa duas vezes. |
 | Combo Infinito | Hacker | Ao jogar sua terceira magia no turno, compre 1 carta. |
 
 ## Cartas especiais

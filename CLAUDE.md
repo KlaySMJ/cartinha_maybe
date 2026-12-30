@@ -423,6 +423,10 @@ Quarta classe, aprovada por K carta por carta. Três baralhos (Visualizou e Sumi
 - **Provisório:** classe liberada para todos. A linha dela em `vitorias.js` é a média das outras classes, e não uma medição.
 - **Falta:** K jogar; decidir se a classe começa trancada; `npm run treinar` e `npm run classificar`; vozes próprias; cartas de descoberta; tudo dela no brief de imagens.
 
+## Overclock mais forte (30/12)
+
+Pedido de K, no lugar de cartas novas para o No Ar: ativa a cada 2 magias, e não uma vez por turno. A conta passa de um turno para o outro (`side.magias`), escolha nossa a confirmar. O Superaquecimento ficaria sem efeito e virou "Uma vez por turno, Overclock ativa duas vezes", também a confirmar. Passiva do jogador com `conta` agora mostra o contador no ícone (Overclock e Contatos Antigos).
+
 ## Junção com a main e simulador (30/12)
 
 - **Junção:** a `main` (login, patch notes, luta mais leve, inimigo que desgasta) foi juntada no ramo da E-Ghoul. A `main` ainda não tem a E-Ghoul. Em 30/12 a `main` foi juntada de novo, a pedido de K, no ramo `claude/focused-maxwell-opr5tx`, com a tela Testar cartas novas em páginas, que inclui a E-Ghoul.

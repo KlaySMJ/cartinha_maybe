@@ -64,7 +64,7 @@ test('Peças: contam só as que você equipa, e o Robô de Corda entra com todas
   x.usa('caixa_ferramentas'); assert.equal(conta(x.mao(), 'peca'), 3); assert.ok(x.mao().includes('cavaleiro'));
   x.usa('peca', [x.m[0].uid]); assert.equal(x.f[0].hp, v - 2); assert.deepEqual([B.getAtk(x.b, x.m[0]), x.m[1].atk, x.p.pecas], [3, 4, 1]); // R.C. 001 causa 1 e o Overclock, 1; o MecaTraje ganha +1/+1
   x.usa('peca', [x.m[0].uid]); x.usa('robo_corda'); const r = x.acha('robo_corda'); assert.deepEqual([B.getAtk(x.b, r), r.hp, r.equips.length, x.p.pecas], [4, 8, 2, 2]);
-  x.usa('curto_circuito', [x.f[0].uid]); assert.equal(x.f[0].hp, v - 3 - 6); // 2 + 4 equipamentos
+  x.usa('curto_circuito', [x.f[0].uid]); assert.equal(x.f[0].hp, v - 3 - 6 - 1); // 2 + 4 equipamentos; é a quarta magia, e o Overclock ativa de novo
 });
 
 test('Peças geradas: Robozinho, Bateria, Ímã, Impressora 3D e Antena Espiã', () => {

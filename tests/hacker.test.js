@@ -28,12 +28,10 @@ test('hacker: deck de 10, 4 arquétipos do começo e 7 passivas', () => {
   assert.equal(makePacks(run).length, 3); assert.equal(new Set(makePassives(run)).size, 3);
 });
 
-test('Overclock: 1 de dano aleatório, só na segunda magia do turno', () => {
-  const { b, e, h, f } = setup({ hand: ['ping', 'ping', 'ping'], foes: ['trollpai'] });
-  const total = () => e.hp + f[0].hp, t0 = total();
-  B.playCard(b, 'player', h[0], { targets: [HERO] }); assert.equal(total(), t0 - 3);
-  B.playCard(b, 'player', h[1], { targets: [HERO] }); assert.equal(total(), t0 - 7);
-  B.playCard(b, 'player', h[2], { targets: [HERO] }); assert.equal(total(), t0 - 10);
+test('Overclock: 1 de dano aleatório a cada 2 magias, e a conta passa de um turno para o outro', () => {
+  const joga = passives => { const { b, e, p, h, f } = setup({ hand: ['ping', 'ping', 'ping', 'ping', 'ping'], foes: ['trollpai'], passives }); p.mana = 99; f[0].hp = f[0].maxHp = 40; const total = () => e.hp + f[0].hp, dif = []; e.hp = e.maxHp = 60; for (const uid of h) { const v = total(); B.playCard(b, 'player', uid, { targets: [HERO] }); dif.push(v - total()); } return dif; };
+  assert.deepEqual(joga(), [3, 4, 3, 4, 3]); assert.deepEqual(joga(['superaquecimento']), [3, 5, 3, 4, 3], 'Superaquecimento: uma vez por turno');
+  const { b, e, p, h } = setup({ hand: ['ping', 'ping'] }); p.mana = 99; e.hp = e.maxHp = 60; B.playCard(b, 'player', h[0], { targets: [HERO] }); assert.equal(PASSIVES.overclock.conta(p), 1); B.endTurn(b); e.hand = []; e.board = []; B.endTurn(b); p.mana = 99; const v = e.hp; B.playCard(b, 'player', h[1], { targets: [HERO] }); assert.equal(v - e.hp, 4);
 });
 
 test('Overclock sorteia entre herói e criaturas, e o Cooler de Gelo dobra o dano', () => {

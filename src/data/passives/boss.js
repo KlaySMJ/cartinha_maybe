@@ -20,6 +20,6 @@ export const boss = {
   contra_fumaca: { name: 'Contra-ataque de Fumaça', icon: '💨', boss: true, cls: 'shinobi', text: 'Quando a Fumaça anula um dano, cause 1 de dano a um inimigo aleatório.', onSmokeBlock: g => { g.damage(g.randomFoe(), 1); g.ativa('contra_fumaca'); } },
 
   eco: { name: 'Eco', icon: '🔊', boss: true, cls: 'hacker', text: 'Uma vez por luta, sua primeira magia comum de custo até 2 faz efeito duas vezes.', echo: 2 },
-  superaquecimento: { name: 'Superaquecimento', icon: '🌋', boss: true, cls: 'hacker', text: 'Overclock também ativa na sua quarta magia do turno.' },
+  superaquecimento: { name: 'Superaquecimento', icon: '🌋', boss: true, cls: 'hacker', text: 'Uma vez por turno, Overclock ativa duas vezes.' },
   combo: { name: 'Combo Infinito', icon: '♾️', boss: true, cls: 'hacker', text: 'Ao jogar sua terceira magia no turno, compre 1 carta.', onSpell: g => { if (g.side.spellsPlayed === 3) { g.draw(1); g.ativa('combo'); } } },
 };
