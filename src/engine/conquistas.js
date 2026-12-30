@@ -124,7 +124,7 @@ export function registra(ficha, run) {
   ficha.soma.lutas = (ficha.soma.lutas || 0) + 1;
   const tipos = {}; for (const id of run.deck) { const a = CARDS[id].arch; if (a && a !== 'neutra' && !CARDS[id].inicial) tipos[a] = (tipos[a] || 0) + 1; }
   for (const a in tipos) if (tipos[a] >= 8) ficha.estilos[a] = true; // Carteira Assinada. As iniciais do segundo baralho não contam: o do Shinobi já começa com 9 de Veneno
-  for (const s of run.stats) if (s.won) { const v = ficha.venceu[s.enemyId] ??= []; if (!v.includes(run.cls)) v.push(run.cls); }
+  for (const s of run.stats) if (s.won && !s.demo) { const v = ficha.venceu[s.enemyId] ??= []; if (!v.includes(run.cls)) v.push(run.cls); }
   if (run.stage === 'vitoria') ficha.runs[run.cls] = (ficha.runs[run.cls] || 0) + 1;
 }
 

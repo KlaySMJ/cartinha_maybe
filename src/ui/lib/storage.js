@@ -63,6 +63,10 @@ export function lembraPassivas(cls, ids) { try { localStorage.setItem(VISTAS, JS
 const FICHA = 'guild-for-hire.conquistas';
 export const carregaFicha = () => le(FICHA, f => f.v === 1);
 export function salvaFicha(f) { try { localStorage.setItem(FICHA, JSON.stringify(f)); } catch { /* sem salvamento */ } }
+// Convite do tutorial: aparece até o jogador responder, uma vez por aparelho.
+const TUTORIAL = 'guild-for-hire.tutorial';
+export const tutorialVisto = () => { try { return !!localStorage.getItem(TUTORIAL); } catch { return true; } };
+export function vistoTutorial() { try { localStorage.setItem(TUTORIAL, '1'); } catch { /* sem salvamento */ } }
 export function clearRun() { try { localStorage.removeItem(KEY); } catch { /* nada a limpar */ } }
 
 // ---------- conta ----------

@@ -31,12 +31,13 @@ export function fechaRun(ficha, run, agora = Date.now()) {
   if (run.round > P.rodada && (run.round > 1 || venceu)) { if (!venceu) novas.push(primeira ? t('Primeira run com o {0}: chegou à rodada {1}.', nome, run.round) : t('É a primeira vez que você chega à rodada {0} com o {1}.', run.round, nome)); }
   P.rodada = Math.max(P.rodada, run.round); P.runs++;
   for (const s of run.stats) {
+    if (s.demo) continue; // a demonstração do tutorial não é uma vitória do jogador
     const c = ficha.chefes[s.enemyId] ??= { v: 0, d: 0 }; s.won ? c.v++ : c.d++;
     if (s.won && c.v === 1) novas.push(t('Primeira vitória contra: {0}.', ENEMIES[s.enemyId].name));
   }
   if (venceu) {
     P.vitorias++;
-    if (!P.turnos || turnos < P.turnos) { if (P.turnos) novas.push(t('Novo recorde com o {0}: {1} turnos.', nome, turnos)); P.turnos = turnos; }
+    if (!run.tutorial && (!P.turnos || turnos < P.turnos)) { if (P.turnos) novas.push(t('Novo recorde com o {0}: {1} turnos.', nome, turnos)); P.turnos = turnos; }
     if (!run.dia && run.nivel >= (ficha.nivel[run.cls] || 0) && run.nivel < NIVEL_MAX) { ficha.nivel[run.cls] = run.nivel + 1; novas.unshift(t('Contratos de classe {0} liberados para o {1}.', CLASSES_CONTRATO[run.nivel + 1], nome)); }
     if (!run.dia) ficha.rec.contrato = Math.max(ficha.rec.contrato ?? -1, run.nivel);
   }

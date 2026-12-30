@@ -3561,7 +3561,28 @@
       "Senha": "Password",
       "um chefe a escolher": "a boss yet to be chosen",
       "Decidir depois": "Decide later",
-      "{0} {0|vitória|vitórias}, {1} cartas": "{0} {0|win|wins}, {1} cards"
+      "{0} {0|vitória|vitórias}, {1} cartas": "{0} {0|win|wins}, {1} cards",
+      "Primeiro dia? Só assista. Esta luta se joga sozinha, e a próxima é sua. Vence quem zerar a vida do outro.": "First day? Just watch. This battle plays itself, and the next one is yours. Whoever brings the other's health to zero wins.",
+      "Toda carta custa mana, o número no canto dela. A mana sobe 1 por turno, até 7, e o que sobra se perde.": "Every card costs mana, the number in its corner. Mana goes up by 1 per turn, up to 7, and whatever is left over is lost.",
+      "Criaturas ocupam uma das suas três colunas e esperam um turno para atacar. Enquanto houver uma na mesa, o chefe não ataca você.": "Creatures take one of your three columns and wait a turn to attack. While you have one on the board, the boss doesn't attack you.",
+      "Quando não houver mais o que fazer, toque a sineta. Aí é a vez do chefe.": "When there's nothing left to do, ring the bell. Then it's the boss's turn.",
+      "O chefe também se protege: enquanto houver criaturas na mesa dele, ataque elas primeiro. As duas causam dano ao mesmo tempo.": "The boss hides too: while there are creatures on its side, attack them first. Both deal damage at the same time.",
+      "O Goblin caiu e deixou um Substituto. O texto da carta diz o que ela faz ao entrar ou ao morrer.": "The Goblin fell and left a Substitute. A card's text says what it does when it's played or when it dies.",
+      "Esta é a sua passiva, que funciona sozinha. Uma criatura sua morreu, então a próxima custa 1 a menos.": "This is your passive, which works on its own. One of your creatures died, so the next one costs 1 less.",
+      "Equipamento fica preso em uma criatura. Este deu +1/+1.": "Equipment stays attached to a creature. This one gave +1/+1.",
+      "Com Investida, ele ataca no turno em que entra. E a mesa do chefe está vazia: caminho livre.": "With Charge, he attacks the turn he enters. And the boss's board is empty: the way is clear.",
+      "Magias fazem efeito e vão para o descarte. Rescisão troca uma criatura sua por 3 de dano em uma inimiga.": "Spells take effect and go to the discard pile. Severance trades one of your creatures for 3 damage to an enemy one.",
+      "Cinco criaturas suas em campo carregaram o poder heroico. Quando ele brilhar, use.": "Five of your creatures entering play charged your hero power. When it glows, use it.",
+      "Com Ímpeto, ela passa pelas criaturas e atinge o chefe. É o golpe final!": "With Momentum, she gets past the creatures and hits the boss. It's the final blow!",
+      "Missão cumprida! Depois de cada luta, você escolhe um pagamento para o seu baralho. Daqui em diante, quem joga é você.": "Mission complete! After each battle, you choose a payment for your deck. From here on, you're the one playing.",
+      "Primeiro dia na Guilda?": "First day at the Guild?",
+      "Uma luta curta mostra como o jogo funciona. Você assiste, e depois segue a run com o Caçador a partir do segundo chefe.": "A short battle shows how the game works. You watch, then continue the run with the Hunter from the second boss on.",
+      "Fazer o tutorial": "Take the tutorial",
+      "Já sei jogar": "I already know how to play",
+      "Pular tutorial": "Skip tutorial",
+      "Tutorial": "Tutorial",
+      "Ao continuar, a demonstração recomeça do início.": "When you continue, the demonstration starts over.",
+      "Tutorial para quem nunca jogou: uma luta curta que se joga sozinha e explica o básico. O controle passa para você no segundo chefe. É opcional.": "Tutorial for first-time players: a short battle that plays itself and explains the basics. You take control at the second boss. It's optional."
     }
   };
 
@@ -5705,7 +5726,28 @@
       "Senha": "Contraseña",
       "um chefe a escolher": "un jefe por elegir",
       "Decidir depois": "Decidir después",
-      "{0} {0|vitória|vitórias}, {1} cartas": "{0} {0|victoria|victorias}, {1} cartas"
+      "{0} {0|vitória|vitórias}, {1} cartas": "{0} {0|victoria|victorias}, {1} cartas",
+      "Primeiro dia? Só assista. Esta luta se joga sozinha, e a próxima é sua. Vence quem zerar a vida do outro.": "¿Primer día? Solo mira. Este combate se juega solo, y el próximo es tuyo. Gana quien deje al otro sin vida.",
+      "Toda carta custa mana, o número no canto dela. A mana sobe 1 por turno, até 7, e o que sobra se perde.": "Toda carta cuesta maná, el número de su esquina. El maná sube 1 por turno, hasta 7, y lo que sobra se pierde.",
+      "Criaturas ocupam uma das suas três colunas e esperam um turno para atacar. Enquanto houver uma na mesa, o chefe não ataca você.": "Las criaturas ocupan una de tus tres columnas y esperan un turno para atacar. Mientras tengas una en la mesa, el jefe no te ataca.",
+      "Quando não houver mais o que fazer, toque a sineta. Aí é a vez do chefe.": "Cuando no quede nada por hacer, toca la campanilla. Entonces le toca al jefe.",
+      "O chefe também se protege: enquanto houver criaturas na mesa dele, ataque elas primeiro. As duas causam dano ao mesmo tempo.": "El jefe también se protege: mientras haya criaturas en su mesa, atácalas primero. Las dos causan daño a la vez.",
+      "O Goblin caiu e deixou um Substituto. O texto da carta diz o que ela faz ao entrar ou ao morrer.": "El Goblin cayó y dejó un Suplente. El texto de la carta dice qué hace al entrar o al morir.",
+      "Esta é a sua passiva, que funciona sozinha. Uma criatura sua morreu, então a próxima custa 1 a menos.": "Esta es tu pasiva, que funciona sola. Murió una criatura tuya, así que la próxima cuesta 1 menos.",
+      "Equipamento fica preso em uma criatura. Este deu +1/+1.": "El equipamiento queda unido a una criatura. Este dio +1/+1.",
+      "Com Investida, ele ataca no turno em que entra. E a mesa do chefe está vazia: caminho livre.": "Con Embestida, ataca el turno en que entra. Y la mesa del jefe está vacía: camino libre.",
+      "Magias fazem efeito e vão para o descarte. Rescisão troca uma criatura sua por 3 de dano em uma inimiga.": "Los hechizos hacen efecto y van al descarte. Finiquito cambia una criatura tuya por 3 de daño a una enemiga.",
+      "Cinco criaturas suas em campo carregaram o poder heroico. Quando ele brilhar, use.": "Cinco criaturas tuyas que entraron en juego cargaron el poder heroico. Cuando brille, úsalo.",
+      "Com Ímpeto, ela passa pelas criaturas e atinge o chefe. É o golpe final!": "Con Ímpetu, pasa entre las criaturas y golpea al jefe. ¡Es el golpe final!",
+      "Missão cumprida! Depois de cada luta, você escolhe um pagamento para o seu baralho. Daqui em diante, quem joga é você.": "¡Misión cumplida! Después de cada combate, eliges un pago para tu mazo. De aquí en adelante, juegas tú.",
+      "Primeiro dia na Guilda?": "¿Primer día en el Gremio?",
+      "Uma luta curta mostra como o jogo funciona. Você assiste, e depois segue a run com o Caçador a partir do segundo chefe.": "Un combate corto muestra cómo funciona el juego. Tú miras y luego sigues la partida con el Cazador a partir del segundo jefe.",
+      "Fazer o tutorial": "Hacer el tutorial",
+      "Já sei jogar": "Ya sé jugar",
+      "Pular tutorial": "Saltar tutorial",
+      "Tutorial": "Tutorial",
+      "Ao continuar, a demonstração recomeça do início.": "Al continuar, la demostración empieza de nuevo.",
+      "Tutorial para quem nunca jogou: uma luta curta que se joga sozinha e explica o básico. O controle passa para você no segundo chefe. É opcional.": "Tutorial para quien nunca jugó: un combate corto que se juega solo y explica lo básico. Tomas el control en el segundo jefe. Es opcional."
     }
   };
 
@@ -6738,6 +6780,7 @@
         "Cinco tipos de carta (Ghosting, Exposed, Red Flag, Recaída e Pets), 8 cartas especiais, 9 passivas e 3 poderes heroicos."
       ]],
       ["Telas", [
+        "Tutorial para quem nunca jogou: uma luta curta que se joga sozinha e explica o básico. O controle passa para você no segundo chefe. É opcional.",
         "Conta opcional, no botão do topo do menu: entre com e-mail e senha e continue do mesmo ponto em outro aparelho.",
         "O ícone do Overclock mostra quantas magias faltam para ele ativar.",
         "O medidor de moedas mostra quanto há na bolsa em todas as telas entre as lutas.",
@@ -10571,6 +10614,79 @@
     return o4;
   }
 
+  // src/engine/run/tutorial.js
+  var CHEFE_TUTORIAL = "ratos";
+  var VIDA_CHEFE = 6;
+  var MINHAS = ["estagiario", "cavaleiro", "adicional", "entregadora", "capanga", "rescisao", "estagiario", "orc"];
+  var DELE = ["rato", "ratazana", "guardarato", "ninhada", "rato", "ratazana", "guardarato"];
+  function runTutorial(seed, op = {}) {
+    const run2 = newRun(seed, "cacador", op);
+    run2.enemies[0] = CHEFE_TUTORIAL;
+    run2.tutorial = true;
+    return run2;
+  }
+  var naDemonstracao = (run2) => !!run2?.tutorial && run2.round === 1 && run2.stage === "missao";
+  function ordena(side, ids2, naMao) {
+    const sobra = [...side.hand, ...side.deck], l2 = ids2.map((id) => sobra.splice(sobra.findIndex((c) => c.id === id), 1)[0]);
+    side.hand = l2.slice(0, naMao);
+    side.deck = [...l2.slice(naMao), ...sobra];
+  }
+  function lutaTutorial(run2) {
+    const b2 = createBattle({ ...lutaDe(run2), enemyId: CHEFE_TUTORIAL, seed: 1, record: true }), { player, enemy } = b2.sides;
+    ordena(enemy, DELE, 3);
+    mulligan(b2, []);
+    b2.events.length = 0;
+    ordena(player, MINHAS, 4);
+    enemy.hp = VIDA_CHEFE;
+    return b2;
+  }
+  var ROTEIRO = [
+    { diz: t("Primeiro dia? Só assista. Esta luta se joga sozinha, e a próxima é sua. Vence quem zerar a vida do outro."), aponta: "chefe" },
+    { diz: t("Toda carta custa mana, o número no canto dela. A mana sobe 1 por turno, até 7, e o que sobra se perde."), aponta: "mana" },
+    { joga: "estagiario", vaga: 1 },
+    { diz: t("Criaturas ocupam uma das suas três colunas e esperam um turno para atacar. Enquanto houver uma na mesa, o chefe não ataca você."), aponta: "meu:estagiario" },
+    { diz: t("Quando não houver mais o que fazer, toque a sineta. Aí é a vez do chefe."), aponta: "sineta" },
+    { fim: true },
+    { diz: t("O chefe também se protege: enquanto houver criaturas na mesa dele, ataque elas primeiro. As duas causam dano ao mesmo tempo."), aponta: "dele:ratazana" },
+    { ataca: "estagiario", alvo: "ratazana" },
+    { diz: t("O Goblin caiu e deixou um Substituto. O texto da carta diz o que ela faz ao entrar ou ao morrer."), aponta: "meu:substituto" },
+    { diz: t("Esta é a sua passiva, que funciona sozinha. Uma criatura sua morreu, então a próxima custa 1 a menos."), aponta: "passiva" },
+    { joga: "cavaleiro", vaga: 0 },
+    { joga: "adicional", meu: "cavaleiro" },
+    { diz: t("Equipamento fica preso em uma criatura. Este deu +1/+1."), aponta: "meu:cavaleiro" },
+    { fim: true },
+    { ataca: "substituto", alvo: "rato_ficha" },
+    { ataca: "cavaleiro", alvo: "rato_ficha" },
+    { joga: "capanga", vaga: 1 },
+    { diz: t("Com Investida, ele ataca no turno em que entra. E a mesa do chefe está vazia: caminho livre."), aponta: "meu:capanga" },
+    { ataca: "capanga", alvo: "chefe" },
+    { fim: true },
+    { diz: t("Magias fazem efeito e vão para o descarte. Rescisão troca uma criatura sua por 3 de dano em uma inimiga."), aponta: "dele:guardarato" },
+    { joga: "rescisao", meu: "capanga", dele: "guardarato" },
+    { joga: "entregadora", vaga: 1 },
+    { diz: t("Cinco criaturas suas em campo carregaram o poder heroico. Quando ele brilhar, use."), aponta: "poder" },
+    { poder: true },
+    { diz: t("Com Ímpeto, ela passa pelas criaturas e atinge o chefe. É o golpe final!"), aponta: "meu:entregadora" },
+    { ataca: "entregadora", alvo: "chefe" },
+    { diz: t("Missão cumprida! Depois de cada luta, você escolhe um pagamento para o seu baralho. Daqui em diante, quem joga é você.") }
+  ];
+  var naMesa = (b2, lado2, id) => b2.sides[lado2].board.find((c) => c.id === id);
+  function fazPasso(b2, p2) {
+    const uid = (lado2, id) => naMesa(b2, lado2, id).uid;
+    if (p2.joga) return playCard(b2, "player", b2.sides.player.hand.find((c) => c.id === p2.joga).uid, { slot: p2.vaga, targets: [p2.meu && uid("player", p2.meu), p2.dele && uid("enemy", p2.dele)].filter(Boolean) });
+    if (p2.ataca) return attack(b2, uid("player", p2.ataca), p2.alvo === "chefe" ? "hero:enemy" : uid("enemy", p2.alvo));
+    if (p2.poder) return usePower(b2);
+    if (p2.fim) return endTurn(b2);
+  }
+  function terminaRoteiro(b2, passos2 = ROTEIRO) {
+    for (const p2 of passos2) {
+      fazPasso(b2, p2);
+      for (let i = 0; i < 60 && b2.active === "enemy" && !b2.winner; i++) act(b2, enemyAction(b2));
+    }
+    return b2;
+  }
+  var pagaTutorial = (run2, turnos) => winBattle(run2, { enemyId: CHEFE_TUTORIAL, won: true, turns: turnos, hp: 0, reason: "", demo: true });
+
   // src/ui/quitado.js
   var caixas = Array.from({ length: 10 }, (_, i) => `<g transform="translate(${92 + i % 5 * 46} ${112 + (i / 5 | 0) * 46})"><rect width="30" height="30" rx="5" fill="#fffaf0" stroke="#1a1020" stroke-width="5"/><path d="M6 15l8 9 17-24" fill="none" stroke="#2f9e76" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></g>`).join("");
   var QUITADO = `<div class="quitado" role="img" aria-label="${t("Quitado")}"><svg viewBox="0 0 400 340">
@@ -14316,6 +14432,20 @@ ${caixas}<path d="M88 288q14-26 24-6t24-4 26 0 30-4" fill="none" stroke="#3d4aa8
     } catch {
     }
   }
+  var TUTORIAL = "guild-for-hire.tutorial";
+  var tutorialVisto = () => {
+    try {
+      return !!localStorage.getItem(TUTORIAL);
+    } catch {
+      return true;
+    }
+  };
+  function vistoTutorial() {
+    try {
+      localStorage.setItem(TUTORIAL, "1");
+    } catch {
+    }
+  }
   var poe = (k, v2) => v2 ? localStorage.setItem(k, JSON.stringify(v2)) : localStorage.removeItem(k);
   var comLuta = (k, l2) => {
     const run2 = le(k);
@@ -14357,6 +14487,41 @@ ${caixas}<path d="M88 288q14-26 24-6t24-4 26 0 30-4" fill="none" stroke="#3d4aa8
     } finally {
       vendo = false;
     }
+  }
+
+  // src/ui/tutorial.js
+  var tiraBalao = () => document.querySelectorAll(".tuto").forEach((e2) => e2.remove());
+  function balao3(st3, texto3, alvo2, { xy: xy2, rosto: rosto3, ultima = false }) {
+    tiraBalao();
+    const B = document.createElement("div");
+    B.className = "tuto recado";
+    B.setAttribute("role", "dialog");
+    B.setAttribute("aria-label", t("Tutorial"));
+    B.innerHTML = `<i><img src="${rosto3}" alt="" draggable="false"></i><div><p>${texto3}</p><div class="bts">${ultima ? "" : `<button class="btn sec men" data-t="pula">${t("Pular tutorial")}</button>`}<button class="btn men" data-t="segue">${ultima ? t("Receber pagamento") : t("Continuar")}</button></div></div>`;
+    st3.append(B);
+    const w = B.offsetWidth, h = B.offsetHeight;
+    let x = 960 - w / 2, y = 540 - h / 2;
+    if (alvo2) {
+      const r2 = alvo2.getBoundingClientRect(), a = xy2({ clientX: r2.left, clientY: r2.top }), c = xy2({ clientX: r2.right, clientY: r2.bottom }), F2 = 14;
+      const x0 = Math.min(a.x, c.x) - F2, x1 = Math.max(a.x, c.x) + F2, y0 = Math.min(a.y, c.y) - F2, y1 = Math.max(a.y, c.y) + F2;
+      const A2 = document.createElement("div");
+      A2.className = "tuto anel-tuto";
+      A2.style.cssText = `left:${x0}px;top:${y0}px;width:${x1 - x0}px;height:${y1 - y0}px`;
+      st3.append(A2);
+      x = Math.max(24, Math.min(1896 - w, (x0 + x1) / 2 - w / 2));
+      y = y0 - h - 22 > 16 ? y0 - h - 22 : Math.min(1064 - h, y1 + 22);
+      if (y0 > 780) y = Math.min(y, 780 - h);
+    }
+    B.style.left = x + "px";
+    B.style.top = y + "px";
+    B.querySelector("[data-t=segue]").focus({ preventScroll: true });
+    return new Promise((ok) => B.addEventListener("click", (e2) => {
+      const k = e2.target.closest("[data-t]")?.dataset.t;
+      if (k) {
+        tiraBalao();
+        ok(k === "pula");
+      }
+    }));
   }
 
   // src/ui/notas.js
@@ -14430,8 +14595,8 @@ ${caixas}<path d="M88 288q14-26 24-6t24-4 26 0 30-4" fill="none" stroke="#3d4aa8
   }
 
   // src/ui/lib/junta.js
-  var ordena = (x) => Array.isArray(x) ? x.map(ordena) : x && typeof x === "object" ? Object.fromEntries(Object.keys(x).filter((k) => x[k] !== void 0).sort().map((k) => [k, ordena(x[k])])) : x;
-  var igual = (x, y) => JSON.stringify(ordena(x ?? null)) === JSON.stringify(ordena(y ?? null));
+  var ordena2 = (x) => Array.isArray(x) ? x.map(ordena2) : x && typeof x === "object" ? Object.fromEntries(Object.keys(x).filter((k) => x[k] !== void 0).sort().map((k) => [k, ordena2(x[k])])) : x;
+  var igual = (x, y) => JSON.stringify(ordena2(x ?? null)) === JSON.stringify(ordena2(y ?? null));
   var vazio = () => ({ ficha: null, baralhos: {}, passivas: {}, run: null, dia: null });
   var chaves = (...l2) => [...new Set(l2.flatMap((x) => Object.keys(x || {})))];
   var cada = (f, b2, l2, r2) => Object.fromEntries(chaves(l2, r2).map((k) => [k, f(b2?.[k], l2?.[k], r2?.[k])]).filter(([, v2]) => v2 !== void 0));
@@ -14727,7 +14892,7 @@ ${caixas}<path d="M88 288q14-26 24-6t24-4 26 0 30-4" fill="none" stroke="#3d4aa8
       if (a && a !== "neutra" && !CARDS[id].inicial) tipos[a] = (tipos[a] || 0) + 1;
     }
     for (const a in tipos) if (tipos[a] >= 8) ficha2.estilos[a] = true;
-    for (const s of run2.stats) if (s.won) {
+    for (const s of run2.stats) if (s.won && !s.demo) {
       const v2 = ficha2.venceu[s.enemyId] ??= [];
       if (!v2.includes(run2.cls)) v2.push(run2.cls);
     }
@@ -14771,13 +14936,14 @@ ${caixas}<path d="M88 288q14-26 24-6t24-4 26 0 30-4" fill="none" stroke="#3d4aa8
     P.rodada = Math.max(P.rodada, run2.round);
     P.runs++;
     for (const s of run2.stats) {
+      if (s.demo) continue;
       const c = ficha2.chefes[s.enemyId] ??= { v: 0, d: 0 };
       s.won ? c.v++ : c.d++;
       if (s.won && c.v === 1) novas.push(t("Primeira vitória contra: {0}.", ENEMIES[s.enemyId].name));
     }
     if (venceu) {
       P.vitorias++;
-      if (!P.turnos || turnos < P.turnos) {
+      if (!run2.tutorial && (!P.turnos || turnos < P.turnos)) {
         if (P.turnos) novas.push(t("Novo recorde com o {0}: {1} turnos.", nome, turnos));
         P.turnos = turnos;
       }
@@ -16420,7 +16586,7 @@ ${runs ? "" : `<p>${t("Sua ficha está em branco. Termine uma run e ela começa 
     aviao: svg2('<path class="o" fill="#f3f0e6" d="M4 46 96 8 66 92 46 60z"/><path d="M46 60 96 8" stroke="#1a1020" stroke-width="4"/>')
   };
   var tecla = (x) => `<div class="tecla num">${x}</div>`;
-  var balao3 = (x) => `<div class="balao num">${x}</div>`;
+  var balao4 = (x) => `<div class="balao num">${x}</div>`;
   var voa = (h, a, b2, w, ms, delay = 0, giro = 0, fim2 = 0.7) => peca(h, a.x, a.y, w, [T4(0, 0, 0.3, 0, 0), { ...T4((b2.x - a.x) * 0.15, (b2.y - a.y) * 0.15, 1, giro * 0.15), offset: 0.15 }, T4(b2.x - a.x, b2.y - a.y, fim2, giro)], ms, { delay, easing: "cubic-bezier(.4,0,.8,.6)" });
   var ARMA = { x: 420, y: 800 };
   var MANA = { x: 220, y: 1010 };
@@ -16480,7 +16646,7 @@ ${runs ? "" : `<p>${t("Sua ficha está em branco. Termine uma run e ela começa 
       peca(D.espada, eu.x + 200, eu.y - 60, 90, [T4(0, 60, 0.4, -20, 0), { ...T4(0, 0, 1.1, 12), offset: 0.2 }, { ...T4(0, 0, 1.1, -10), offset: 0.4 }, { ...T4(0, 0, 1.1, 10), offset: 0.6 }, { ...T4(0, 0, 1.1, -8), offset: 0.8 }, T4(20, 120, 0.3, 0, 0)], 1080, { alto: 180 });
       await Promise.all(["?!", "...", "!!!"].map((x, i) => esp(i * 200).then(() => {
         som2("caneta", 1.3 + i * 0.2);
-        return peca(balao3(x), eu.x + 330 + i * 34, eu.y - 120 - i * 88, 150, [T4(-40, 30, 0.2, -10, 0), { ...T4(0, 0, 1.1, 4), offset: 0.25 }, { ...T4(0, 0, 1), offset: 0.8 }, T4(0, -20, 0.8, 0, 0)], 640, { alto: 80 });
+        return peca(balao4(x), eu.x + 330 + i * 34, eu.y - 120 - i * 88, 150, [T4(-40, 30, 0.2, -10, 0), { ...T4(0, 0, 1.1, 4), offset: 0.25 }, { ...T4(0, 0, 1), offset: 0.8 }, T4(0, -20, 0.8, 0, 0)], 640, { alto: 80 });
       })));
     },
     async lamina_laser({ eu }) {
@@ -16837,7 +17003,7 @@ ${runs ? "" : `<p>${t("Sua ficha está em branco. Termine uma run e ela começa 
       som2("maquina", 1.3);
       return peca(D.serra, p2.x, p2.y, 320, [T4(-190, 40, 1, -18, 0), { ...T4(-60, 10, 1, -14), offset: 0.3 }, { ...T4(40, -10, 1, -20), offset: 0.6 }, T4(200, -50, 1, -16, 0)], 420, { alto: 147, easing: "linear" });
     },
-    fala: (p2) => peca(balao3(FALAS[vez2++ % FALAS.length]), p2.x + 250, p2.y - 170, 130, [T4(-30, 30, 0.2, -10, 0), { ...T4(0, 0, 1.1, 4), offset: 0.25 }, { ...T4(), offset: 0.8 }, T4(0, -14, 0.8, 0, 0)], 460, { alto: 74 }),
+    fala: (p2) => peca(balao4(FALAS[vez2++ % FALAS.length]), p2.x + 250, p2.y - 170, 130, [T4(-30, 30, 0.2, -10, 0), { ...T4(0, 0, 1.1, 4), offset: 0.25 }, { ...T4(), offset: 0.8 }, T4(0, -14, 0.8, 0, 0)], 460, { alto: 74 }),
     naveta: (nave, p2) => peca('<div class="cone"></div>', p2.x, p2.y, 150, [{ transform: "scaleX(.1)", opacity: 0 }, { transform: "none", opacity: 0.9, offset: 0.3 }, { transform: "none", opacity: 0.7, offset: 0.7 }, { transform: "scaleX(.1)", opacity: 0 }], 440, { alto: 300, atras: true }) && voa('<div class="fagulha"></div>', nave, { x: p2.x, y: p2.y - 130 }, 24, 240),
     alma: (de, lich) => {
       som2("petrificar", 1.4);
@@ -16896,6 +17062,7 @@ ${runs ? "" : `<p>${t("Sua ficha está em branco. Termine uma run e ela começa 
   var run = null;
   var sel = null;
   var busy = false;
+  var demo = false;
   var hov = null;
   var ger = 0;
   var vagaJogada = null;
@@ -17450,7 +17617,7 @@ ${runs ? "" : `<p>${t("Sua ficha está em branco. Termine uma run e ela começa 
   };
   var treme1 = (el) => an2(el, [0, -7, 7, -5, 5, 0].map((x) => ({ translate: x + "px 0" })), { duration: 280 });
   var espera2 = () => {
-    if (b && !b.winner && b.phase === "main") dica(b.active === "enemy" || V.active === "enemy" ? t("Aguarde a vez do chefe terminar.") : t("Aguarde a jogada terminar."));
+    if (b && !demo && !b.winner && b.phase === "main") dica(b.active === "enemy" || V.active === "enemy" ? t("Aguarde a vez do chefe terminar.") : t("Aguarde a jogada terminar."));
   };
   function pega(o4, e2) {
     if (!vivo2()) {
@@ -17669,9 +17836,9 @@ ${runs ? "" : `<p>${t("Sua ficha está em branco. Termine uma run e ela começa 
     for (const ev of b.events) if (!ev.visto) {
       ev.visto = true;
       diario.anota(ev);
-      vigia(ev, !!run.debug);
+      if (!demo) vigia(ev, !!run.debug);
     }
-    if (!run.debug) {
+    if (!run.debug && !demo) {
       salvaLuta(run, b, contaAtual());
       salvaDiario(run, diario.salvo());
     }
@@ -17719,6 +17886,16 @@ ${runs ? "" : `<p>${t("Sua ficha está em branco. Termine uma run e ela começa 
     $2("#abrehist").focus({ preventScroll: true });
   };
   async function faz2(fn) {
+    const g2 = ger, erro2 = await jogada(fn);
+    if (g2 !== ger) return;
+    busy = false;
+    vagaJogada = null;
+    desenha(foto2());
+    dica(erro2);
+    if (b.winner) fim();
+    else if (b.escolha) entrevista();
+  }
+  async function jogada(fn) {
     const g2 = ger;
     sel = null;
     hov = null;
@@ -17740,13 +17917,7 @@ ${runs ? "" : `<p>${t("Sua ficha está em branco. Termine uma run e ela começa 
       guarda3();
       await toca(g2);
     }
-    if (g2 !== ger) return;
-    busy = false;
-    vagaJogada = null;
-    desenha(foto2());
-    dica(erro2);
-    if (b.winner) fim();
-    else if (b.escolha) entrevista();
+    return erro2;
   }
   var ESCOLHAS = {
     descartar: (e2) => [nomePalavra("Descartar"), e2.min < e2.n ? t("Escolha até {0} cartas da sua mão para descartar.", e2.n) : e2.n > 1 ? t("Escolha {0} cartas da sua mão para descartar.", e2.n) : t("Escolha 1 carta da sua mão para descartar.")],
@@ -17813,7 +17984,7 @@ ${runs ? "" : `<p>${t("Sua ficha está em branco. Termine uma run e ela começa 
       if (g2 === ger && diario.mostrou(ev)) pintaDiario();
     }
     if (golpe) recolhe();
-    if (g2 === ger && L8.length && !b.winner) {
+    if (g2 === ger && L8.length && !b.winner && !demo) {
       confereAgora(run);
       if (L8.some((x) => x.t === "power")) salva();
     }
@@ -18847,8 +19018,9 @@ ${runs ? "" : `<p>${t("Sua ficha está em branco. Termine uma run e ela começa 
   function comeca() {
     adianto++;
     ger++;
-    const g2 = ger, id = enemyOf(run), E2 = ENEMIES[id], volta2 = run.debug ? null : carregaLuta(run);
-    b = volta2?.luta ?? createBattle({ ...lutaDe(run), record: true });
+    const g2 = ger, id = enemyOf(run), E2 = ENEMIES[id], volta2 = run.debug || naDemonstracao(run) ? null : carregaLuta(run);
+    demo = naDemonstracao(run);
+    b = demo ? lutaTutorial(run) : volta2?.luta ?? createBattle({ ...lutaDe(run), record: true });
     b.sides.player.name = t("Você");
     b.sides.enemy.name = E2.name;
     novaConta(volta2?.conta);
@@ -18942,6 +19114,12 @@ ${runs ? "" : `<p>${t("Sua ficha está em branco. Termine uma run e ela começa 
     desenha(foto2());
     const troca3 = /* @__PURE__ */ new Set(), H = b.sides.player.hand, T5 = $2("#troca");
     preparaVozes(vozesDaLuta(H.map((c) => c.id)));
+    if (demo) {
+      T5.className = "";
+      T5.onclick = null;
+      demonstra();
+      return;
+    }
     if (volta2) {
       T5.className = "";
       T5.onclick = null;
@@ -18969,6 +19147,47 @@ ${runs ? "" : `<p>${t("Sua ficha está em branco. Termine uma run e ela começa 
       if (g2 === ger) faz2(() => mulligan(b, [...troca3]));
     };
   }
+  var apontado = (k) => {
+    if (!k) return null;
+    const [l2, id] = k.split(":");
+    return id ? U.get(naMesa(b, l2 === "meu" ? "player" : "enemy", id)?.uid)?.el.querySelector(".alvo") : $2({ chefe: "#rival .vida", mana: "#mana", sineta: "#sineta", poder: "#poder", passiva: "#passivas .extra:not(.ri)" }[k]);
+  };
+  async function demonstra() {
+    const g2 = ger;
+    await esp2(700);
+    for (let i = 0; i < ROTEIRO.length; i++) {
+      if (g2 !== ger) return;
+      const p2 = ROTEIRO[i];
+      if (p2.diz) {
+        const pula = await balao3(st2, p2.diz, apontado(p2.aponta), { xy, rosto: npc_atendente_default, ultima: i === ROTEIRO.length - 1 });
+        if (g2 !== ger) return;
+        if (pula) {
+          terminaRoteiro(b, ROTEIRO.slice(i));
+          break;
+        }
+        continue;
+      }
+      vagaJogada = p2.vaga ?? null;
+      if (p2.fim) {
+        som(...somDaSineta());
+        pulo($2("#sineta .campa"));
+      }
+      const erro2 = await jogada(() => fazPasso(b, p2));
+      if (g2 !== ger) return;
+      if (erro2) break;
+      desenha(foto2());
+      await esp2(260);
+    }
+    if (g2 !== ger) return;
+    ger++;
+    tiraBalao();
+    pagaTutorial(run, b.sides.player.turns);
+    novaConta();
+    salva();
+    sincroniza();
+    vai2("vitoria");
+  }
+  var novato = () => !jaJogou() && !tutorialVisto() && !Object.keys(ficha.dias).length && !Object.values(ficha.perfil).some((p2) => p2.runs);
   var liberou = false;
   function fim() {
     const g2 = ger, p2 = b.sides.player, won = b.winner === "player";
@@ -19038,7 +19257,7 @@ ${runs ? "" : `<p>${t("Sua ficha está em branco. Termine uma run e ela começa 
     menu: () => {
       const s = salvaRun();
       return `${fundo("guilda")}<img class="menu-fundo" src="${tela_menu_default}" alt="">${MENU_TRAS}<img class="heroi" src="${spr_entregadora_default}" alt="" style="animation-delay:-.7s;left:745px;top:170px;width:290px"><img class="menu-balcao" src="${menu_atendente_default}" alt="">${MENU_FRENTE}<div class="chao" style="left:1190px;top:905px;width:330px;height:66px"></div><img class="heroi" src="${HER.cacador}" alt="" style="left:1070px;top:130px;height:840px"><div class="chao" style="left:1540px;top:930px;width:300px;height:58px"></div><img class="heroi" src="${spr_estagiario_default}" alt="" style="animation-delay:-1.4s;left:1500px;top:575px;width:360px">
-<div class="logo">Guild<br><span>for</span> Hire</div>${botoesMenu(s)}${TESTE ? '<button class="btn sec men" data-a="debug" style="left:1500px;top:24px">Testar luta (D)</button><button class="btn sec men" data-a="testaLoja" style="left:1500px;top:104px">Testar loja (L)</button><button class="btn men" data-a="testaCartas" style="left:1500px;top:184px">Testar cartas novas (C)</button>' : ""}${botaoConta(TESTE)}`;
+<div class="logo">Guild<br><span>for</span> Hire</div>${botoesMenu(s)}${TESTE ? '<button class="btn sec men" data-a="debug" style="left:1500px;top:24px">Testar luta (D)</button><button class="btn sec men" data-a="testaLoja" style="left:1500px;top:104px">Testar loja (L)</button><button class="btn men" data-a="testaCartas" style="left:1500px;top:184px">Testar cartas novas (C)</button><button class="btn sec men" data-a="testaTutorial" style="left:1500px;top:264px">Testar tutorial</button>' : ""}${botaoConta(TESTE)}`;
     },
     heroi: () => {
       const h = CLASSES[cls], P = PASSIVES[h.passive];
@@ -19116,6 +19335,8 @@ ${liberou3 ? `<div class="liberou fim"><b>${t("Baralho liberado: {0}", CLASSES[r
   };
   function pinta(n) {
     const luta = n === "luta";
+    if (!luta) demo = false;
+    tiraBalao();
     T_.hidden = luta;
     st2.classList.toggle("fora", !luta);
     $2("#abrehist").hidden = !luta;
@@ -19267,7 +19488,36 @@ ${liberou3 ? `<div class="liberou fim"><b>${t("Baralho liberado: {0}", CLASSES[r
       T_.querySelector(`.pend [data-a=${foco2}]`).focus({ preventScroll: true });
       T_.querySelectorAll(".pend .btn").forEach((e2, i) => an2(e2, [{ transform: "translateX(-40px)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 200 + i * 60, easing: QUICA }));
     },
+    // Convite para quem nunca jogou. Fechar com Esc não responde: ele volta na próxima vez.
+    convite() {
+      abre2(t("Primeiro dia na Guilda?"), t("Uma luta curta mostra como o jogo funciona. Você assiste, e depois segue a run com o Caçador a partir do segundo chefe."), `<button class="btn" data-a="tutorial" style="position:static;margin:34px 24px 0 0">${t("Fazer o tutorial")}</button>`, t("Já sei jogar"));
+      const B = $2("#cartas .cx>.btn:last-child");
+      B.dataset.a = "semtutorial";
+      $2("#cartas [data-a=tutorial]").focus({ preventScroll: true });
+    },
+    testaTutorial() {
+      teste.ultimo = "testaTutorial";
+      run = runTutorial(Math.floor(Math.random() * 2 ** 31));
+      run.marcas = {};
+      run.debug = {};
+      vai2("luta");
+    },
+    // com #teste, para quem já jogou: não mexe na run salva
+    semtutorial() {
+      vistoTutorial();
+      ACT.nova();
+    },
+    tutorial() {
+      vistoTutorial();
+      fechaCartas();
+      run = runTutorial(Math.floor(Math.random() * 2 ** 31), { novas: liberado("cacador"), terceiras: tem3("cacador"), descobertas: Object.keys(ficha.achados).filter((k) => CARDS[k]) });
+      run.marcas = {};
+      run.evita = passivasVistas("cacador");
+      salva();
+      vai2("luta");
+    },
     nova(v2) {
+      if (!v2 && novato()) return ACT.convite();
       fechaCartas();
       cls = v2 || "cacador";
       baralho = "base";
@@ -19857,7 +20107,7 @@ ${liberou3 ? `<div class="liberou fim"><b>${t("Baralho liberado: {0}", CLASSES[r
     if (indo) return;
     if (!T_.hidden) return ACT.sair();
     if (sel) cancela();
-    abre2(t("Sair da luta?"), run.debug ? "É uma luta de teste. Nada se perde." : t("Sua luta fica salva. Ao continuar, ela volta deste ponto."), `<button class="btn" data-a="larga" style="position:static;margin:34px 24px 0 0">${t("Sair para o menu")}</button>`, t("Continuar lutando"));
+    abre2(t("Sair da luta?"), run.debug ? "É uma luta de teste. Nada se perde." : demo ? t("Ao continuar, a demonstração recomeça do início.") : t("Sua luta fica salva. Ao continuar, ela volta deste ponto."), `<button class="btn" data-a="larga" style="position:static;margin:34px 24px 0 0">${t("Sair para o menu")}</button>`, t("Continuar lutando"));
   };
   addEventListener("click", (e2) => {
     if (e2.target.closest(".btn,.nicho,.rel,#troca .mc")) som("caneta");

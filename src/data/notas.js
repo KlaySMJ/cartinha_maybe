@@ -13,6 +13,7 @@ export const NOTAS = [{
       'Cinco tipos de carta (Ghosting, Exposed, Red Flag, Recaída e Pets), 8 cartas especiais, 9 passivas e 3 poderes heroicos.',
     ]],
     ['Telas', [
+      'Tutorial para quem nunca jogou: uma luta curta que se joga sozinha e explica o básico. O controle passa para você no segundo chefe. É opcional.',
       'Conta opcional, no botão do topo do menu: entre com e-mail e senha e continue do mesmo ponto em outro aparelho.',
       'O ícone do Overclock mostra quantas magias faltam para ele ativar.',
       'O medidor de moedas mostra quanto há na bolsa em todas as telas entre as lutas.',

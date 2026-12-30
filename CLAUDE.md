@@ -526,6 +526,16 @@ Pedido de K: login simples, com e-mail e senha, para levar o progresso a outro a
 
 K viu o informativo do Rodolf e do Lince quebrado. A caixa roxa dos patch notes usava a classe `.par`, a mesma das habilidades na tela da missão, e estragava todo chefe com duas passivas ou mais. Agora ela só vale dentro de `.pares`. Classe nova no CSS: confira antes se o nome já existe. Conferido nos 24 chefes, em 1920x1080 e 844x390, nos três idiomas.
 
+## Tutorial (30/12)
+
+Pedido de K: uma luta simulada que apresenta os conceitos de forma resumida, com o controle do jogador a partir do segundo chefe. Só para jogador novo, e só se ele quiser.
+
+- **Quem vê:** quem nunca jogou (sem run salva, sem Ficha, também na conta) recebe o convite ao clicar em Nova run: Fazer o tutorial ou Já sei jogar. Uma resposta por aparelho (`guild-for-hire.tutorial`); fechar com Esc não conta como resposta.
+- **Como funciona:** começa uma run normal do Caçador, baralho original, contra o Rei dos Ratos. A luta se joga sozinha em 4 turnos, com 13 falas da atendente. Dá para pular a qualquer momento. Depois vêm o pagamento, a passiva e o quadro da rodada 2, já com o jogador.
+- **Escolhas nossas, a confirmar:** textos, Caçador fixo, chefe começando com 6 de vida para a luta ficar curta, e a vitória da demonstração pagar a recompensa normal. Ela não conta na Ficha nem nas conquistas (`demo` em `run.stats`). Sair no meio recomeça a demonstração.
+- **Para testar:** `index.html#teste`, botão Testar tutorial no menu. Não mexe na run salva.
+- **Código:** mesa e roteiro em `src/engine/run/tutorial.js`; balão em `src/ui/tutorial.js`; `demonstra`, em `main.js`. **Mudou uma carta do roteiro ou do Rei dos Ratos?** `tests/tutorial.test.js` acusa se a luta não fechar ou se uma fala deixar de ser verdade.
+
 ## Depois
 
 - **Ajustes pontuais:** feitos.

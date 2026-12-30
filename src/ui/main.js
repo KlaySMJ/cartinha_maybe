@@ -8,6 +8,7 @@ import { chooseMission, contrato, deckOf, lutaDe, newRun, enemyOf, quadroDe, win
 import { makeShop, SHOP, useShop, whyNotShop } from '../engine/run/shop.js';
 import { hoje, runDoDia, servicoDoDia } from '../engine/run/dia.js';
 import { debugRun, debugShop } from '../engine/run/debug.js';
+import { fazPasso, lutaTutorial, naDemonstracao, naMesa, pagaTutorial, ROTEIRO, runTutorial, terminaRoteiro } from '../engine/run/tutorial.js';
 import { CARDS } from '../data/cards/index.js';
 import { TYPE_NAMES } from '../data/cards/helpers.js';
 import { liberada, tipoLiberado } from '../data/liberada.js';
@@ -22,8 +23,9 @@ import { explica, glossario, ligaPalavras, marca } from './palavras.js';
 import { MIN_DECK, LAST_ROUND, DEBUG, SHOP_COINS, UNLOCK_ENEMY } from '../data/config.js';
 import { drawn, portrait } from './art/index.js';
 import { desenhaDiario, novoDiario } from './diario.js';
-import { apagaLuta, carregaDiario, carregaLuta, salvaDiario, lembraPassivas, libera, libera3, liberado, liberado3, loadRun, passivasVistas, salvaLuta, saveRun } from './lib/storage.js';
+import { apagaLuta, carregaDiario, carregaLuta, salvaDiario, lembraPassivas, libera, libera3, liberado, liberado3, loadRun, passivasVistas, salvaLuta, saveRun, tutorialVisto, vistoTutorial } from './lib/storage.js';
 import { atualiza } from './lib/versao.js';
+import { balao, tiraBalao } from './tutorial.js';
 import { daNota, mudaNota, preparaNotas, telaNotas } from './notas.js';
 import { FRASES, PIADAS, TITULOS } from './textos.js';
 import { ACOES as DA_CONTA, botaoConta, ligaNuvem, preparaConta, sincroniza, telaConta, telaPergunta } from './nuvem.js';
@@ -77,7 +79,7 @@ const semFiltro = k => qualidade() ? k : k.map(({ filter, ...q }) => q);
 const an = (el, k, o) => el ? el.animate(semFiltro(k), { fill: 'none', ...o, duration: calma ? 1 : o.duration }).finished.catch(() => {}) : Promise.resolve();
 const QUICA = 'cubic-bezier(.34,1.56,.64,1)', SAI = 'cubic-bezier(.2,.8,.2,1)';
 const XS = { player: [640, 960, 1280], enemy: [680, 960, 1240] }, YS = { player: 752, enemy: 480 };
-let ESC = 1, DEITA = false, b = null, V = null, run = null, sel = null, busy = false, hov = null, ger = 0, vagaJogada = null;
+let ESC = 1, DEITA = false, b = null, V = null, run = null, sel = null, busy = false, demo = false, hov = null, ger = 0, vagaJogada = null;
 const U = new Map(), M = new Map();
 
 /* ---------- cartas ---------- */
@@ -275,7 +277,7 @@ function miraEscolha() { sel = { kind: 'escolha', uid: 'escolha', fixo: true }; 
 const xy = e => { const r = st.getBoundingClientRect(); return DEITA ? { x: (e.clientY - r.top) / ESC, y: (r.right - e.clientX) / ESC } : { x: (e.clientX - r.left) / ESC, y: (e.clientY - r.top) / ESC }; };
 const treme1 = el => an(el, [0, -7, 7, -5, 5, 0].map(x => ({ translate: x + 'px 0' })), { duration: 280 });
 // Por que nada responde agora. O aviso some quando a jogada termina.
-const espera = () => { if (b && !b.winner && b.phase === 'main') dica(b.active === 'enemy' || V.active === 'enemy' ? t('Aguarde a vez do chefe terminar.') : t('Aguarde a jogada terminar.')); };
+const espera = () => { if (b && !demo && !b.winner && b.phase === 'main') dica(b.active === 'enemy' || V.active === 'enemy' ? t('Aguarde a vez do chefe terminar.') : t('Aguarde a jogada terminar.')); };
 function pega(o, e) {
   if (!vivo()) { espera(); return false; } if (sel) { cancela(); return false; }
   const why = whyNotPlay(b, 'player', o.uid); if (why) { dica(why); treme1(o.el); return false; }
@@ -335,7 +337,7 @@ $('#sineta').onclick = () => { if (!vivo()) return; if (alvoPendente()) return p
 
 /* ---------- eventos do motor viram animação ---------- */
 // Conta os eventos e salva a luta logo depois de cada ação, antes da animação: sair no meio dela não desfaz a jogada.
-function guarda() { for (const ev of b.events) if (!ev.visto) { ev.visto = true; diario.anota(ev); vigia(ev, !!run.debug); } if (!run.debug) { salvaLuta(run, b, contaAtual()); salvaDiario(run, diario.salvo()); } }
+function guarda() { for (const ev of b.events) if (!ev.visto) { ev.visto = true; diario.anota(ev); if (!demo) vigia(ev, !!run.debug); } if (!run.debug && !demo) { salvaLuta(run, b, contaAtual()); salvaDiario(run, diario.salvo()); } }
 // Histórico da luta: painel fechado por padrão, aberto pelo botão do topo ou pela tecla H. Não para a luta.
 let diario = novoDiario();
 const H_ = $('#historico');
@@ -348,10 +350,15 @@ H_.lastElementChild.addEventListener('pointerleave', () => { $('#tip').style.opa
 H_.lastElementChild.addEventListener('click', e => { const f = e.target.closest('[data-hc]'); if (f) insp(f.dataset.hc); });
 $('#abrehist').onclick = () => abreDiario(H_.hidden); H_.querySelector('button').onclick = () => { abreDiario(false); $('#abrehist').focus({ preventScroll: true }); };
 async function faz(fn) {
+  const g = ger, erro = await jogada(fn);
+  if (g !== ger) return; busy = false; vagaJogada = null; desenha(foto()); dica(erro); if (b.winner) fim(); else if (b.escolha) entrevista();
+}
+// Uma ação sua, animada, e o turno do chefe, se ela encerrou o seu.
+async function jogada(fn) {
   const g = ger; sel = null; hov = null; fio(); busy = true; dica(''); let erro = '';
   try { fn(); } catch (e) { erro = e.message; } guarda(); await toca(g);
   for (let i = 0; g === ger && b.active === 'enemy' && !b.winner; i++) { await esp(300); if (g !== ger) return; act(b, i < 60 ? enemyAction(b) : { t: 'end' }); guarda(); await toca(g); }
-  if (g !== ger) return; busy = false; vagaJogada = null; desenha(foto()); dica(erro); if (b.winner) fim(); else if (b.escolha) entrevista();
+  return erro;
 }
 const ESCOLHAS = {
   descartar: e => [nomePalavra('Descartar'), e.min < e.n ? t('Escolha até {0} cartas da sua mão para descartar.', e.n) : e.n > 1 ? t('Escolha {0} cartas da sua mão para descartar.', e.n) : t('Escolha 1 carta da sua mão para descartar.')],
@@ -381,7 +388,7 @@ function entrevista() {
   }
   abre(t('Entrevista em Grupo'), t('Clique na criatura que vai para a sua mão. As outras voltam para o fundo do baralho.'), `<div class="grade">${b.escolha.cartas.map(c => mini(c.id, .8, CARDS[c.id].type === 'criatura' ? `data-a="contratado" data-v="${c.uid}"` : 'disabled')).join('')}</div>`, t('Não levar ninguém')); $('#cartas .btn:last-child').dataset.a = 'ninguem'; }
 const foto = () => { const { events, ...r } = b; return structuredClone(r); };
-async function toca(g) { const L = b.events.splice(0); for (const [i, ev] of L.entries()) { if (g !== ger) return; if (b.enemyId === 'bruxa' && ev.t === 'damage' && !golpe && L[i + 1]?.t === 'turn' && L[i + 1].side === 'player') usaHab(); if (golpe && ev.t !== 'damage') recolhe(); await (MOSTRA[ev.t] || (async x => desenha(x.snap)))(ev); if (g === ger && diario.mostrou(ev)) pintaDiario(); } if (golpe) recolhe(); if (g === ger && L.length && !b.winner) { confereAgora(run); if (L.some(x => x.t === 'power')) salva(); } }
+async function toca(g) { const L = b.events.splice(0); for (const [i, ev] of L.entries()) { if (g !== ger) return; if (b.enemyId === 'bruxa' && ev.t === 'damage' && !golpe && L[i + 1]?.t === 'turn' && L[i + 1].side === 'player') usaHab(); if (golpe && ev.t !== 'damage') recolhe(); await (MOSTRA[ev.t] || (async x => desenha(x.snap)))(ev); if (g === ger && diario.mostrou(ev)) pintaDiario(); } if (golpe) recolhe(); if (g === ger && L.length && !b.winner && !demo) { confereAgora(run); if (L.some(x => x.t === 'power')) salva(); } }
 let golpe = null, jaJogouCriatura = false;
 // Acende a habilidade do chefe quando ela acontece: pisca o ícone da primeira passiva dele.
 function usaHab() { const h = $('#passivas .ri'); if (!h) return; h.classList.remove('usa'); void h.offsetWidth; h.classList.add('usa'); }
@@ -723,7 +730,7 @@ function adianta() {
 }
 function comeca() {
   adianto++; // a luta começou: o que falta carrega na hora
-  ger++; const g = ger, id = enemyOf(run), E = ENEMIES[id], volta = run.debug ? null : carregaLuta(run); b = volta?.luta ?? createBattle({ ...lutaDe(run), record: true }); b.sides.player.name = t('Você'); b.sides.enemy.name = E.name; /* luta salva em outro idioma */ novaConta(volta?.conta); diario = novoDiario(volta && carregaDiario(run)); abreDiario(false); if (run.debug?.half) b.sides.enemy.hp = Math.floor(b.sides.enemy.maxHp / 2);
+  ger++; const g = ger, id = enemyOf(run), E = ENEMIES[id], volta = run.debug || naDemonstracao(run) ? null : carregaLuta(run); demo = naDemonstracao(run); b = demo ? lutaTutorial(run) : volta?.luta ?? createBattle({ ...lutaDe(run), record: true }); b.sides.player.name = t('Você'); b.sides.enemy.name = E.name; /* luta salva em outro idioma */ novaConta(volta?.conta); diario = novoDiario(volta && carregaDiario(run)); abreDiario(false); if (run.debug?.half) b.sides.enemy.hp = Math.floor(b.sides.enemy.maxHp / 2);
   calaMusica(false); $('#rival').classList.remove('fera'); $('#cena').classList.remove('fera'); if (run.debug?.mao) { const { player: p, enemy: e } = b.sides; p.deck.push(...p.hand); p.hand = run.debug.mao.map(k => ({ uid: b.nextUid++, id: k })); p.maxMana = 6; e.maxMana = 3; } // Testar cartas: mão escolhida, 7 de mana e inimigo com 4
 
   golpe?.fim?.(); $('#eu').classList.remove('avanca'); $('#rival').classList.remove('avanca'); sel = null; golpe = null; vagaJogada = null; busy = true; foco(null); dica(''); for (const k of [...U.keys()]) tiraU(k); for (const c of M.values()) c.el.remove(); M.clear(); document.querySelectorAll('.salto,.pap,.vaga,.faixa,.corte-golpe,.pata-golpe,.holofotes,.notinha,.clarao,.mostra,.voa,.aponta,.falsa,.raios,.fxe').forEach(e => e.remove());
@@ -734,11 +741,28 @@ function comeca() {
   for (let i = 0; i < 3; i++) { const v = document.createElement('button'); v.className = 'vaga'; v.style.cssText = `left:${XS.player[i] - 125}px;top:${YS.player - 52}px`; v.setAttribute('aria-label', t('Coluna {0}', i + 1)); v.onclick = e => { if (e.detail === 0 && sel) solta({ vaga: i }); }; st.append(v); }
   desenha(foto()); const troca = new Set(), H = b.sides.player.hand, T = $('#troca');
   preparaVozes(vozesDaLuta(H.map(c => c.id)));
+  if (demo) { T.className = ''; T.onclick = null; demonstra(); return; }
   if (volta) { T.className = ''; T.onclick = null; for (const c of M.values()) c.novo = false; setTimeout(() => g === ger && faz(() => {}), 500); return; } // luta retomada: sem troca inicial
   T.innerHTML = `<div class="cx"><h2>${t('Sua mão inicial')}</h2><p>${t('Clique nas cartas que quer trocar. Só dá para trocar uma vez.')}</p><div class="grade">${H.map(c => mini(c.id, H.length > 4 ? .8 : .95, `data-u="${c.uid}" aria-pressed="false"`)).join('')}</div><button class="btn">${t('Começar a luta')}</button></div>`; T.className = 'on'; T.querySelector('.btn').focus({ preventScroll: true });
   T.onclick = async e => { const c = e.target.closest('.mc'); if (c) { const u = +c.dataset.u; troca.has(u) ? troca.delete(u) : troca.add(u); c.classList.toggle('vai'); c.setAttribute('aria-pressed', troca.has(u)); T.querySelector('.btn').textContent = troca.size ? t('Trocar {0} e começar', troca.size) : t('Começar a luta'); return; }
     if (!e.target.closest('.btn')) return; T.className = ''; T.onclick = null; if (g === ger) faz(() => mulligan(b, [...troca])); };
 }
+// ---------- tutorial ----------
+// O que a fala aponta, na mesa.
+const apontado = k => { if (!k) return null; const [l, id] = k.split(':'); return id ? U.get(naMesa(b, l === 'meu' ? 'player' : 'enemy', id)?.uid)?.el.querySelector('.alvo') : $({ chefe: '#rival .vida', mana: '#mana', sineta: '#sineta', poder: '#poder', passiva: '#passivas .extra:not(.ri)' }[k]); };
+// Joga o roteiro sozinho e para em cada fala. busy fica ligado o tempo todo: ninguém joga no lugar da demonstração.
+async function demonstra() {
+  const g = ger; await esp(700);
+  for (let i = 0; i < ROTEIRO.length; i++) {
+    if (g !== ger) return; const p = ROTEIRO[i];
+    if (p.diz) { const pula = await balao(st, p.diz, apontado(p.aponta), { xy, rosto: ATENDENTE, ultima: i === ROTEIRO.length - 1 }); if (g !== ger) return; if (pula) { terminaRoteiro(b, ROTEIRO.slice(i)); break; } continue; }
+    vagaJogada = p.vaga ?? null; if (p.fim) { som(...somDaSineta()); pulo($('#sineta .campa')); }
+    const erro = await jogada(() => fazPasso(b, p)); if (g !== ger) return; if (erro) break; desenha(foto()); await esp(260);
+  }
+  if (g !== ger) return; ger++; tiraBalao(); pagaTutorial(run, b.sides.player.turns); novaConta(); salva(); sincroniza(); vai('vitoria');
+}
+// Só quem nunca jogou, neste aparelho ou na conta, e ainda não respondeu.
+const novato = () => !jaJogou() && !tutorialVisto() && !Object.keys(ficha.dias).length && !Object.values(ficha.perfil).some(p => p.runs);
 let liberou = false; // a vitória que acabou de acontecer liberou o baralho novo da classe
 function fim() { const g = ger, p = b.sides.player, won = b.winner === 'player'; busy = true; marcas(); liberou = won && !!CLASSES[run.cls].novo && b.enemyId === UNLOCK_ENEMY && !run.debug && !liberado(run.cls); if (liberou) { libera(run.cls); if (!run.dia) run.novas = true; } liberou3 = won && !!CLASSES[run.cls].terceiro && run.round === LAST_ROUND && !run.debug && !tem3(run.cls); if (won && run.round === LAST_ROUND && !run.debug) libera3(run.cls); (won ? winBattle : loseBattle)(run, { enemyId: b.enemyId, won, turns: p.turns, hp: Math.max(0, p.hp), reason: b.endReason }); confereAgora(run, { b, venceu: won }); encerra(run); salva(); if (!run.debug) { apagaLuta(run); sincroniza(); } setTimeout(() => g === ger && vai(won ? (run.stage === 'vitoria' ? 'final' : 'vitoria') : 'derrota'), calma ? 50 : 700); }
 
@@ -772,7 +796,7 @@ let noJogar = false;
 const botoesMenu = s => { const bt = (a, x, cl = 'sec') => `<button class="btn ${cl}" data-a="${a}">${x}</button>`, dia = bt('dia', t('Serviço do Dia') + (ficha.dias[hoje()] ? ' ✓' : '')); return `<div class="pend" style="top:560px">${noJogar ? bt('nova', t('Nova run'), 'gr') + dia + bt('voltamenu', t('Voltar')) : `${s ? bt('continua', t('Continuar'), 'gr') + bt('jogar', t('Jogar')) : bt('jogar', t('Jogar'), 'gr')}${bt('guilda', t('Guilda'))}${bt('livro', t('Compêndio'))}${bt('notas', t('Patch notes'))}`}</div>`; };
 const TELA = {
   menu: () => { const s = salvaRun(); return `${fundo('guilda')}<img class="menu-fundo" src="${MENU}" alt="">${MENU_TRAS}<img class="heroi" src="${FANTASMA}" alt="" style="animation-delay:-.7s;left:745px;top:170px;width:290px"><img class="menu-balcao" src="${MENU_ATENDENTE}" alt="">${MENU_FRENTE}<div class="chao" style="left:1190px;top:905px;width:330px;height:66px"></div><img class="heroi" src="${HER.cacador}" alt="" style="left:1070px;top:130px;height:840px"><div class="chao" style="left:1540px;top:930px;width:300px;height:58px"></div><img class="heroi" src="${GOB}" alt="" style="animation-delay:-1.4s;left:1500px;top:575px;width:360px">
-<div class="logo">Guild<br><span>for</span> Hire</div>${botoesMenu(s)}${TESTE ? '<button class="btn sec men" data-a="debug" style="left:1500px;top:24px">Testar luta (D)</button><button class="btn sec men" data-a="testaLoja" style="left:1500px;top:104px">Testar loja (L)</button><button class="btn men" data-a="testaCartas" style="left:1500px;top:184px">Testar cartas novas (C)</button>' : ''}${botaoConta(TESTE)}`; },
+<div class="logo">Guild<br><span>for</span> Hire</div>${botoesMenu(s)}${TESTE ? '<button class="btn sec men" data-a="debug" style="left:1500px;top:24px">Testar luta (D)</button><button class="btn sec men" data-a="testaLoja" style="left:1500px;top:104px">Testar loja (L)</button><button class="btn men" data-a="testaCartas" style="left:1500px;top:184px">Testar cartas novas (C)</button><button class="btn sec men" data-a="testaTutorial" style="left:1500px;top:264px">Testar tutorial</button>' : ''}${botaoConta(TESTE)}`; },
   heroi: () => { const h = CLASSES[cls], P = PASSIVES[h.passive]; return `${fundo('guilda')}<h1 style="left:0;right:0;top:32px;text-align:center">${t('Quem aceita o serviço?')}</h1>${Object.keys(CLASSES).map((k, i) => `<button class="nicho ${k === cls ? 'sim' : ''}" aria-pressed="${k === cls}" data-a="ver" data-v="${k}" style="left:${60 + i * 456}px;--c:${{ cacador: '#2f6b57', shinobi: '#b8433a', hacker: '#2a8796', eghoul: '#6d3a86' }[k]}"><div class="quem"><img src="${HER[k]}" alt=""></div><div class="plaq">${CLASSES[k].name}</div></button>`).join('')}
 <div class="info" style="left:120px;top:832px;width:400px"><b>${h.name}</b>${h.pitch}</div><div class="info" style="left:560px;top:832px;width:430px"><b>${P.name}</b>${marca(P.text)}</div><div class="info" style="left:1030px;top:832px;width:430px"><b>${h.power.name}</b>${marca(h.power.text)}</div>
 <button class="btn" data-a="escolhido" style="left:1520px;top:844px;width:280px">${t('Contratar')}</button><button class="btn sec men" data-a="menu" style="left:1520px;top:946px;width:280px">${t('Voltar')}</button>`; },
@@ -815,7 +839,7 @@ const foca = (a, v) => $(`#cartas [data-a=${a}][data-v="${v}"]`)?.focus({ preven
 // Só recarrega com o menu na tela e nenhuma janela aberta por cima. A run e a luta já estão salvas.
 const noMenu = () => !T_.hidden && !!T_.querySelector('.logo') && !$('#cartas').classList.contains('on'), confereVersao = () => { if (noMenu()) atualiza(noMenu); };
 function pinta(n) {
-  const luta = n === 'luta'; T_.hidden = luta; st.classList.toggle('fora', !luta); $('#abrehist').hidden = !luta; if (!luta) abreDiario(false); $('#sair').hidden = !['luta', 'missao', 'quadro', 'pacotes', 'passiva'].includes(n); [...st.children].forEach(e => { if (!['tela', 'insp', 'cartas', 'pasta', 'sair', 'ajustes'].includes(e.id)) e.inert = !luta; }); const ganhou = n === 'vitoria' || n === 'final'; if (luta) { musica(musicaDaLuta()); return comeca(); } adianto++; musica(n === 'loja' ? 'musica_loja' : 'musica', ganhou || n === 'derrota' ? 3 : 0); ger++; T_.innerHTML = `<div class="pal">${TELA[n]()}${medidor(n)}</div>`;
+  const luta = n === 'luta'; if (!luta) demo = false; tiraBalao(); T_.hidden = luta; st.classList.toggle('fora', !luta); $('#abrehist').hidden = !luta; if (!luta) abreDiario(false); $('#sair').hidden = !['luta', 'missao', 'quadro', 'pacotes', 'passiva'].includes(n); [...st.children].forEach(e => { if (!['tela', 'insp', 'cartas', 'pasta', 'sair', 'ajustes'].includes(e.id)) e.inert = !luta; }); const ganhou = n === 'vitoria' || n === 'final'; if (luta) { musica(musicaDaLuta()); return comeca(); } adianto++; musica(n === 'loja' ? 'musica_loja' : 'musica', ganhou || n === 'derrota' ? 3 : 0); ger++; T_.innerHTML = `<div class="pal">${TELA[n]()}${medidor(n)}</div>`;
   const P = (q, k, o) => T_.querySelectorAll(q).forEach((e, i) => e.animate(k, { fill: 'backwards', duration: seco() ? 1 : 520, delay: seco() ? 0 : i * 130 + (o || 150), easing: 'cubic-bezier(.34,1.4,.64,1)' }));
   if (n === 'missao' || n === 'quadro') confereAgora(run); if (n === 'missao') adianta(); if (n === 'menu') { confereVersao(); sincroniza(); }
   const S = { vitoria: 'vitoria', final: 'vitoria', derrota: 'lampada', pacotes: 'maquina', passiva: 'maquina', especial: 'maquina', loja: 'sineta', quadro: 'papel' }[n]; if (S) setTimeout(som, 350, S);
@@ -868,7 +892,12 @@ preparaNotas({ mini, quadro, dono, invocadas, botao });
 const ACT = {
   jogar() { noJogar = true; ACT.trocamenu('nova'); }, voltamenu() { noJogar = false; ACT.trocamenu('jogar'); },
   trocamenu(foco) { T_.querySelector('.pend').outerHTML = botoesMenu(salvaRun()); T_.querySelector(`.pend [data-a=${foco}]`).focus({ preventScroll: true }); T_.querySelectorAll('.pend .btn').forEach((e, i) => an(e, [{ transform: 'translateX(-40px)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 200 + i * 60, easing: QUICA })); },
-  nova(v) { fechaCartas(); cls = v || 'cacador'; baralho = 'base'; vai('heroi'); }, escolhido() { baralho = 'base'; poder = null; nivel = 0; vai('baralhos'); }, deck(v) { baralho = v; repinta('baralhos'); T_.querySelector('.deck.sim').focus({ preventScroll: true }); T_.querySelectorAll('.lista .mc').forEach((e, i) => an(e, [{ transform: 'translateY(60px) scale(.8)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 260 + i * 40, easing: QUICA })); }, continua() { run = salvaRun(); carregaLuta(run) ? vai('luta') : segue(); }, menu() { noJogar = false; vai('menu'); }, ver(v) { cls = v; T_.innerHTML = `<div class="pal">${TELA.heroi()}</div>`; T_.querySelector('.nicho.sim').focus({ preventScroll: true }); },
+  // Convite para quem nunca jogou. Fechar com Esc não responde: ele volta na próxima vez.
+  convite() { abre(t('Primeiro dia na Guilda?'), t('Uma luta curta mostra como o jogo funciona. Você assiste, e depois segue a run com o Caçador a partir do segundo chefe.'), `<button class="btn" data-a="tutorial" style="position:static;margin:34px 24px 0 0">${t('Fazer o tutorial')}</button>`, t('Já sei jogar')); const B = $('#cartas .cx>.btn:last-child'); B.dataset.a = 'semtutorial'; $('#cartas [data-a=tutorial]').focus({ preventScroll: true }); },
+  testaTutorial() { teste.ultimo = 'testaTutorial'; run = runTutorial(Math.floor(Math.random() * 2 ** 31)); run.marcas = {}; run.debug = {}; vai('luta'); }, // com #teste, para quem já jogou: não mexe na run salva
+  semtutorial() { vistoTutorial(); ACT.nova(); },
+  tutorial() { vistoTutorial(); fechaCartas(); run = runTutorial(Math.floor(Math.random() * 2 ** 31), { novas: liberado('cacador'), terceiras: tem3('cacador'), descobertas: Object.keys(ficha.achados).filter(k => CARDS[k]) }); run.marcas = {}; run.evita = passivasVistas('cacador'); salva(); vai('luta'); },
+  nova(v) { if (!v && novato()) return ACT.convite(); fechaCartas(); cls = v || 'cacador'; baralho = 'base'; vai('heroi'); }, escolhido() { baralho = 'base'; poder = null; nivel = 0; vai('baralhos'); }, deck(v) { baralho = v; repinta('baralhos'); T_.querySelector('.deck.sim').focus({ preventScroll: true }); T_.querySelectorAll('.lista .mc').forEach((e, i) => an(e, [{ transform: 'translateY(60px) scale(.8)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 260 + i * 40, easing: QUICA })); }, continua() { run = salvaRun(); carregaLuta(run) ? vai('luta') : segue(); }, menu() { noJogar = false; vai('menu'); }, ver(v) { cls = v; T_.innerHTML = `<div class="pal">${TELA.heroi()}</div>`; T_.querySelector('.nicho.sim').focus({ preventScroll: true }); },
   contrata() { if (trancado(baralho) || !poderSolto(cls, poder)) return; const primeira = !jaJogou(); run = newRun(Math.floor(Math.random() * 2 ** 31), cls, { baralho, novas: liberado(cls), terceiras: tem3(cls), poder, nivel, descobertas: Object.keys(ficha.achados).filter(k => CARDS[k]) }); run.marcas = {}; if (primeira) run.enemies[0] = 'ratos'; run.evita = passivasVistas(cls); salva(); segue(); },
   larga() { ger++; busy = true; sel = null; fechaCartas(); noJogar = false; vai('menu'); }, luta: () => vai('luta'), segue, leva(i) { takePack(run, +i); salva(); segue(); }, recusa() { if (run.deck.length > MIN_DECK) abre(t('Remover 1 carta'), t('Clique na carta que sai do baralho até o fim da run.'), grade(run.deck, true), t('Voltar aos pagamentos')); else { refusePack(run, null); salva(); segue(); } },
   // Quadro, Serviço do Dia, Ficha da Guilda e ajustes
@@ -960,7 +989,7 @@ $('#historico header b').textContent = t('Histórico');
 function ajustes() { abre(t('Ajustes'), t('Valem para todas as runs.'), telaAjustes()); }
 $('#ajustes').onclick = () => { if (!indo) { if (sel) cancela(); ajustes(); } };
 $('#cartas').addEventListener('input', e => arrasta(e.target)); $('#cartas').addEventListener('change', e => { const k = arrasta(e.target); if (k === 'efeitos') som(...somDaSineta()); else if (k === 'velocidade') pulo(e.target.nextElementSibling); });
-$('#sair').onclick = () => { if (indo) return; if (!T_.hidden) return ACT.sair(); if (sel) cancela(); abre(t('Sair da luta?'), run.debug ? 'É uma luta de teste. Nada se perde.' : t('Sua luta fica salva. Ao continuar, ela volta deste ponto.'), `<button class="btn" data-a="larga" style="position:static;margin:34px 24px 0 0">${t('Sair para o menu')}</button>`, t('Continuar lutando')); };
+$('#sair').onclick = () => { if (indo) return; if (!T_.hidden) return ACT.sair(); if (sel) cancela(); abre(t('Sair da luta?'), run.debug ? 'É uma luta de teste. Nada se perde.' : demo ? t('Ao continuar, a demonstração recomeça do início.') : t('Sua luta fica salva. Ao continuar, ela volta deste ponto.'), `<button class="btn" data-a="larga" style="position:static;margin:34px 24px 0 0">${t('Sair para o menu')}</button>`, t('Continuar lutando')); };
 addEventListener('click', e => { if (e.target.closest('.btn,.nicho,.rel,#troca .mc')) som('caneta'); }, true);
 // Toques na sineta fora da vez, para a conquista secreta. Desligada, ela não recebe o clique: confere pela posição.
 addEventListener('pointerdown', e => { if (!T_.hidden || !b || b.active === 'player' || b.winner) return; const r = $('#sineta').getBoundingClientRect(); if (e.clientX > r.left && e.clientX < r.right && e.clientY > r.top && e.clientY < r.bottom) toqueNaSineta(); }, true);

@@ -501,3 +501,10 @@ dfn{font-style:normal}.pc{font-weight:700;cursor:help}.pcond{cursor:help}.carta 
 .duas-runs{display:flex;justify-content:center;gap:40px;margin:36px 0 40px}.duas-runs>div{display:flex;flex-direction:column;align-items:center;gap:12px;width:620px;padding:28px 24px 32px;border:6px solid var(--ink);border-radius:24px;background:#2f2a55;font-size:calc(24px*var(--t));line-height:1.25}.duas-runs b{font:800 calc(40px*var(--t))/1.1 Gra}.duas-runs small{font-size:calc(21px*var(--t));color:#f4be3f}.duas-runs .btn{position:static;margin-top:14px}
 /* Passiva que sai, na troca da loja: a medalha e o nome mostram o texto dela. */
 .dev{display:inline-flex;align-items:center;gap:10px;vertical-align:middle;padding:4px 16px 4px 6px;border:4px solid var(--ink);border-radius:32px;background:#3b2f4a;color:var(--manila);font:700 1em/1.1 Gra;cursor:help}.dev>:first-child{position:relative;display:block;width:46px;height:46px;border-radius:50%;overflow:hidden;flex:none}.dev:hover,.dev:focus-visible{filter:brightness(1.2)}
+/* Tutorial: balão da atendente e anel no assunto. Fica acima da mesa e abaixo das janelas. */
+.recado{width:min(1100px,calc(760px*var(--t)));display:flex;align-items:center;gap:22px;z-index:79;background:var(--papel);color:var(--ink);border:7px solid var(--ink);border-radius:20px 26px 18px 23px;padding:20px 26px 20px 20px}
+.recado>i{flex:none;width:130px;height:130px;border:6px solid var(--ink);border-radius:50%;overflow:hidden;background:var(--manila)}.recado>i img{width:100%;height:100%;object-fit:cover;object-position:50% 0;transform:scale(2.1);transform-origin:50% 14%}
+.recado>div{flex:1}.recado p{margin:0 0 16px;font:700 calc(25px*var(--t))/1.3 Atk}.recado .bts{display:flex;justify-content:flex-end;gap:14px}.recado .btn{position:static;white-space:nowrap;color:var(--papel)}
+.anel-tuto{z-index:78;border:7px solid var(--ceu);border-radius:26px;box-shadow:0 0 0 5px var(--ink),inset 0 0 0 5px var(--ink);pointer-events:none;animation:anel-tuto 1.1s infinite alternate ease-in-out}
+@keyframes anel-tuto{to{transform:scale(1.06)}}
+@media(prefers-reduced-motion:reduce){.anel-tuto{animation:none}}

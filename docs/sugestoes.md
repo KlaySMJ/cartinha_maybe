@@ -63,7 +63,7 @@ Só valem a pena quando os 15 atuais forem escolhas claras: cada tipo novo dilui
 ## Interface
 
 - **Prévia de dano** ao mirar (proposta 1 de `redesign/04_PROPOSTAS_NAO_APROVADAS.md`).
-- **Primeiro Dia:** a primeira luta ensina jogando, com até cinco avisos curtos.
+- **Primeiro Dia:** feito em 30/12 como tutorial opcional (veja `CLAUDE.md`).
 - Filtro de "só o que falta" nas conquistas, que agora são muitas.
 - Mostrar o progresso de uma descoberta durante a luta, quando ela anda.
 
