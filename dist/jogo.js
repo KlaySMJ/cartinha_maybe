@@ -3029,7 +3029,7 @@
       "Magia comum": "Common spell",
       "Calada:": "Silenced:",
       "perdeu os efeitos.": "lost its effects.",
-      "{0} equipamentos:": "{0} equipment:",
+      "Mais equipamentos": "More equipment",
       "Ocupa uma das suas três colunas.": "Takes up one of your three columns.",
       "Faz efeito e vai para o descarte.": "Takes effect and goes to the discard pile.",
       "Fica preso a uma criatura. Cada uma pode levar vários, e todos somam.": "Stays attached to a creature. Each one can carry several, and they all add up.",
@@ -3470,6 +3470,8 @@
       "O quadro da missão dos chefes com duas passivas ou mais voltou a aparecer inteiro.": "The mission board of bosses with two or more passives shows up whole again.",
       "Os poderes têm mais espaço na tela de escolha do baralho.": "Powers have more room on the deck selection screen.",
       "Toda rodada paga 1 moeda, menos a última, em qualquer classe. No Quadro de Missões, só um dos dois chefes paga: o mais difícil. Chefes mais difíceis pagam mais.": "Every round pays 1 coin, except the last one, for any class. On the Mission Board, only one of the two bosses pays: the harder one. Tougher bosses pay more.",
+      "O medidor de moedas mostra quanto há na bolsa em todas as telas entre as lutas.": "The coin counter shows what is in your purse on every screen between battles.",
+      "Pare o mouse no ícone de um equipamento para ver a carta dele. O texto dos equipamentos não aperta mais a carta da criatura.": "Hover an equipment icon to see its card. Equipment text no longer crowds the creature's card.",
       "Cause 1 de dano a um inimigo aleatório, duas vezes.": "Deal 1 damage to a random enemy, twice.",
       "Overclock também ativa na sua quarta magia do turno.": "Overclock also activates on your fourth spell each turn.",
       "A cada 3 turnos dele, rouba algo seu para sempre, ao acaso, e leva para a mão dele: a arma, uma criatura ou uma carta da mão.": "Every 3 of his turns, steals something of yours for good, at random, and takes it to his hand: your weapon, a creature or a card from your hand.",
@@ -5168,7 +5170,7 @@
       "Magia comum": "Hechizo común",
       "Calada:": "En silencio:",
       "perdeu os efeitos.": "perdió los efectos.",
-      "{0} equipamentos:": "{0} equipos:",
+      "Mais equipamentos": "Más equipos",
       "Ocupa uma das suas três colunas.": "Ocupa una de tus tres columnas.",
       "Faz efeito e vai para o descarte.": "Hace efecto y va al descarte.",
       "Fica preso a uma criatura. Cada uma pode levar vários, e todos somam.": "Queda unido a una criatura. Cada una puede llevar varios, y todos se suman.",
@@ -5609,6 +5611,8 @@
       "O quadro da missão dos chefes com duas passivas ou mais voltou a aparecer inteiro.": "El tablón de la misión de los jefes con dos pasivas o más vuelve a verse completo.",
       "Os poderes têm mais espaço na tela de escolha do baralho.": "Los poderes tienen más espacio en la pantalla de elección de mazo.",
       "Toda rodada paga 1 moeda, menos a última, em qualquer classe. No Quadro de Missões, só um dos dois chefes paga: o mais difícil. Chefes mais difíceis pagam mais.": "Cada ronda paga 1 moneda, menos la última, con cualquier clase. En el Tablón de Misiones, solo uno de los dos jefes paga: el más difícil. Los jefes más difíciles pagan más.",
+      "O medidor de moedas mostra quanto há na bolsa em todas as telas entre as lutas.": "El contador de monedas muestra cuánto hay en la bolsa en todas las pantallas entre combates.",
+      "Pare o mouse no ícone de um equipamento para ver a carta dele. O texto dos equipamentos não aperta mais a carta da criatura.": "Pasa el mouse por el ícono de un equipo para ver su carta. El texto de los equipos ya no aprieta la carta de la criatura.",
       "Cause 1 de dano a um inimigo aleatório, duas vezes.": "Inflige 1 de daño a un enemigo aleatorio, dos veces.",
       "Overclock também ativa na sua quarta magia do turno.": "Overclock también se activa con tu cuarto hechizo del turno.",
       "A cada 3 turnos dele, rouba algo seu para sempre, ao acaso, e leva para a mão dele: a arma, uma criatura ou uma carta da mão.": "Cada 3 turnos suyos, roba algo tuyo para siempre, al azar, y lo lleva a su mano: el arma, una criatura o una carta de la mano.",
@@ -6726,7 +6730,9 @@
       ]],
       ["Telas", [
         "Conta opcional, no botão do topo do menu: entre com e-mail e senha e continue do mesmo ponto em outro aparelho.",
-        "O ícone do Overclock mostra quantas magias faltam para ele ativar."
+        "O ícone do Overclock mostra quantas magias faltam para ele ativar.",
+        "O medidor de moedas mostra quanto há na bolsa em todas as telas entre as lutas.",
+        "Pare o mouse no ícone de um equipamento para ver a carta dele. O texto dos equipamentos não aperta mais a carta da criatura."
       ]],
       ["Regras da luta", [
         "O baralho não acaba mais: quando fica vazio, as cartas do descarte voltam embaralhadas. O Quebra-Galho saiu do jogo. Vale também para os chefes.",
@@ -16940,10 +16946,8 @@ ${runs ? "" : `<p>${t("Sua ficha está em branco. Termine uma run e ela começa 
       if (c.mute) e2.classList.add("calada");
       n[0].className = "num" + cor(a, d.atk);
       n[1].className = "num" + (c.hp < c.maxHp ? " ferida" : cor(c.maxHp, d.hp));
-      const ex = [.../* @__PURE__ */ new Set([...c.kw, ...c.tempKw])].filter((x) => !d.kw?.includes(x)), qs = c.equips.map((q) => CARDS[q.id]);
-      e2.querySelector(".texto").insertAdjacentHTML("afterbegin", (c.mute ? `<span class="cal"><b>${t("Calada:")}</b> ${t("perdeu os efeitos.")}</span>` : "") + (ex.length ? `<span><b>+ ${ex.map(nomePalavra).join(". ")}.</b></span>` : "") + (qs.length > 2 ? `<span class="eqt"><b>${t("{0} equipamentos:", qs.length)}</b> ${qs.map((q) => q.name).join(", ")}.</span>` : qs.map((q) => `<span class="eqt"><b>${q.name}.</b> ${texto2(q)}</span>`).join("")));
-      if (qs.length > 1) e2.querySelector(".texto").classList.add("mini");
-      if (qs.length) e2.querySelector(".texto em")?.remove();
+      const ex = [.../* @__PURE__ */ new Set([...c.kw, ...c.tempKw])].filter((x) => !d.kw?.includes(x));
+      e2.querySelector(".texto").insertAdjacentHTML("afterbegin", (c.mute ? `<span class="cal"><b>${t("Calada:")}</b> ${t("perdeu os efeitos.")}</span>` : "") + (ex.length ? `<span><b>+ ${ex.map(nomePalavra).join(". ")}.</b></span>` : ""));
     }
     F2.append(e2);
     F2.style.opacity = 1;
@@ -17023,6 +17027,38 @@ ${runs ? "" : `<p>${t("Sua ficha está em branco. Termine uma run e ela começa 
     B.addEventListener("pointerleave", () => {
       if (sel?.kind === "escolha") return;
       if (!sel || sel.kind !== "card" || sel.fixo) foco(null);
+    });
+    const S = e2.querySelector(".selos"), livre = () => !sel || sel.kind !== "escolha" && (sel.kind !== "card" || sel.fixo);
+    S.addEventListener("pointerover", (ev) => {
+      const q = ev.target.closest(".selo");
+      if (!q || !livre()) return;
+      const D2 = $2("#tip");
+      if (q.dataset.eq) {
+        D2.style.opacity = 0;
+        foco(q.dataset.eq);
+        return;
+      }
+      foco(null);
+      D2.innerHTML = `<b>${t("Mais equipamentos")}</b>${v2().equips.slice(0, -2).map((x) => CARDS[x.id].name).join(", ")}.`;
+      const p2 = perto(q, D2);
+      D2.style.left = p2.x + "px";
+      D2.style.top = p2.y + "px";
+      D2.style.opacity = 1;
+    });
+    S.addEventListener("pointerleave", () => {
+      $2("#tip").style.opacity = 0;
+      if (livre()) foco(null);
+    });
+    S.addEventListener("pointerdown", (ev) => {
+      if (ev.pointerType === "mouse") {
+        $2("#tip").style.opacity = 0;
+        B.dispatchEvent(new PointerEvent("pointerdown", ev));
+      }
+    });
+    S.addEventListener("contextmenu", (ev) => {
+      ev.preventDefault();
+      const q = ev.target.closest("[data-eq]");
+      q ? insp(q.dataset.eq) : insp(id, v2());
     });
     B.addEventListener("focus", () => {
       if (sel?.kind !== "escolha" && B.matches(":focus-visible")) foco(id, v2());
@@ -17121,7 +17157,7 @@ ${runs ? "" : `<p>${t("Sua ficha está em branco. Termine uma run e ela começa 
         const S = o4.el.querySelector(".selos"), n2 = c.equips.length, ganhou = n2 > S.dataset.n, vis = n2 > 3 ? c.equips.slice(-2) : c.equips;
         o4.eq = q;
         S.dataset.n = n2;
-        S.innerHTML = vis.map((x) => `<div class="selo ${x.by !== (c.home || c.owner) ? "mald" : ""}">${quadro2(x.id)}</div>`).join("") + (n2 > 3 ? `<div class="selo num resto">+${n2 - 2}</div>` : "");
+        S.innerHTML = vis.map((x) => `<div data-eq="${x.id}" class="selo ${x.by !== (c.home || c.owner) ? "mald" : ""}">${quadro2(x.id)}</div>`).join("") + (n2 > 3 ? `<div class="selo num resto">+${n2 - 2}</div>` : "");
         if (ganhou) an2(S.children[vis.length - 1], [{ transform: "scale(2.2) rotate(-40deg)" }, { transform: "none" }], { duration: 320, easing: QUICA });
       }
     }
@@ -19081,7 +19117,7 @@ ${liberou3 ? `<div class="liberou fim"><b>${t("Baralho liberado: {0}", CLASSES[r
     adianto++;
     musica(n === "loja" ? "musica_loja" : "musica", ganhou || n === "derrota" ? 3 : 0);
     ger++;
-    T_.innerHTML = `<div class="pal">${TELA[n]()}</div>`;
+    T_.innerHTML = `<div class="pal">${TELA[n]()}${medidor(n)}</div>`;
     const P = (q, k, o4) => T_.querySelectorAll(q).forEach((e2, i) => e2.animate(k, { fill: "backwards", duration: seco() ? 1 : 520, delay: seco() ? 0 : i * 130 + (o4 || 150), easing: "cubic-bezier(.34,1.4,.64,1)" }));
     if (n === "missao" || n === "quadro") confereAgora(run);
     if (n === "missao") adianta();
@@ -19116,8 +19152,9 @@ ${liberou3 ? `<div class="liberou fim"><b>${t("Baralho liberado: {0}", CLASSES[r
     if (["vitoria", "derrota", "final"].includes(n)) P("h1", [{ transform: "scale(2.6) rotate(14deg)", opacity: 0 }, { transform: "none", opacity: 1 }], 250);
     if (n === "menu") P(".logo", [{ transform: "scale(1.7) rotate(9deg)", opacity: 0 }, { transform: "rotate(-3deg)", opacity: 1 }], 60);
   }
+  var medidor = (n) => ["missao", "quadro", "pacotes", "passiva", "especial", "vitoria"].includes(n) ? `<div class="medidor" role="img" aria-label="${t("{0} {0|moeda|moedas} na bolsa.", run.moedas)}"><i class="moeda"></i><b class="num">${run.moedas}</b></div>` : "";
   var repinta = (n) => {
-    T_.innerHTML = `<div class="pal">${TELA[n]()}</div>`;
+    T_.innerHTML = `<div class="pal">${TELA[n]()}${medidor(n)}</div>`;
   };
   var indo = false;
   var janela3 = () => $2("#cartas").classList.contains("on");

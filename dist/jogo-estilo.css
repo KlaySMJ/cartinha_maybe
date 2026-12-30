@@ -616,6 +616,8 @@ svg .f {
   top: -234px;
   display: flex;
   flex-direction: column;
+}
+#stage.mirando .uni .selos {
   pointer-events: none;
 }
 .uni .selo {
@@ -1810,9 +1812,6 @@ svg .f {
 .carta .texto.mini {
   font-size: 14px;
   line-height: 1.2;
-}
-.carta .texto .eqt {
-  color: #2c6b50;
 }
 .menosn {
   color: #cdb0ff !important;
@@ -3108,7 +3107,7 @@ svg .f {
   pointer-events: none;
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60' stroke='%23241c3b' stroke-width='5' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath d='M12 8H48Q56 8 56 16V32Q56 40 48 40H32L22 52V40H12Q4 40 4 32V16Q4 8 12 8Z' fill='%23fff'/%3E%3Cpath d='M8 50L52 4' stroke-width='13'/%3E%3Cpath d='M8 50L52 4' stroke='%23e23b4e' stroke-width='6'/%3E%3C/svg%3E") center/contain no-repeat;
 }
-.carta.calada .texto > span:not(.cal):not(.eqt):last-of-type {
+.carta.calada .texto > span:not(.cal):last-of-type {
   opacity: .45;
   text-decoration: line-through;
 }
@@ -3848,6 +3847,23 @@ svg .f {
 }
 #tela .pedido h1 {
   padding-right: 60px;
+}
+.medidor {
+  position: absolute;
+  right: 180px;
+  top: 20px;
+  height: 60px;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 14px 0 9px;
+  background: var(--ink);
+  border-radius: 30px;
+  color: var(--papel);
+}
+.medidor .num {
+  font-size: 34px;
 }
 .paga {
   display: inline-flex;

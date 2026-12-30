@@ -112,6 +112,7 @@ function mk(id, cl = '', d = CARDS[id]) { const e = document.createElement('div'
 const mini = (id, s, at = '', q = 0, d = CARDS[id]) => { const e = mk(id, '', d); e.style.transform = `scale(${s})`; return `<button class="mc" ${at} data-c="${id}" aria-label="${d.name}" style="width:${300 * s}px;height:${450 * s}px">${e.outerHTML}${q > 1 ? `<div class="num qt">×${q}</div>` : ''}</button>`; };
 
 /* ---------- carta em foco, grande na esquerda ---------- */
+// Os equipamentos não entram no texto da criatura, que não teria espaço: cada um aparece ao passar o mouse no selo dele.
 let fk = '';
 function foco(id, c) {
   const F = $('#foco'), k = id ? id + (c ? JSON.stringify(c) : '') : ''; if (k === fk) return; fk = k;
@@ -120,10 +121,8 @@ function foco(id, c) {
   if (c && c.owner) {
     const n = e.querySelectorAll('.base .num'), a = getAtk(V, c); n[0].textContent = a; n[1].textContent = Math.max(0, c.hp); if (c.mute) e.classList.add('calada');
     n[0].className = 'num' + cor(a, d.atk); n[1].className = 'num' + (c.hp < c.maxHp ? ' ferida' : cor(c.maxHp, d.hp));
-    const ex = [...new Set([...c.kw, ...c.tempKw])].filter(x => !d.kw?.includes(x)), qs = c.equips.map(q => CARDS[q.id]);
-    e.querySelector('.texto').insertAdjacentHTML('afterbegin', (c.mute ? `<span class="cal"><b>${t('Calada:')}</b> ${t('perdeu os efeitos.')}</span>` : '') + (ex.length ? `<span><b>+ ${ex.map(nomePalavra).join('. ')}.</b></span>` : '') + (qs.length > 2 ? `<span class="eqt"><b>${t('{0} equipamentos:', qs.length)}</b> ${qs.map(q => q.name).join(', ')}.</span>` : qs.map(q => `<span class="eqt"><b>${q.name}.</b> ${texto(q)}</span>`).join('')));
-    if (qs.length > 1) e.querySelector('.texto').classList.add('mini');
-    if (qs.length) e.querySelector('.texto em')?.remove();
+    const ex = [...new Set([...c.kw, ...c.tempKw])].filter(x => !d.kw?.includes(x));
+    e.querySelector('.texto').insertAdjacentHTML('afterbegin', (c.mute ? `<span class="cal"><b>${t('Calada:')}</b> ${t('perdeu os efeitos.')}</span>` : '') + (ex.length ? `<span><b>+ ${ex.map(nomePalavra).join('. ')}.</b></span>` : ''));
   }
   F.append(e); F.style.opacity = 1; an(e, [{ transform: 'scale(1.04) translateX(-24px) rotate(-2deg)' }, { transform: 'scale(1.14)' }], { duration: 150, easing: SAI });
 }
@@ -157,6 +156,12 @@ function criaU(c) {
   B.addEventListener('click', ev => { if (ev.detail === 0) sel ? solta({ alvo: c.uid, vaga: l === 'player' ? c.slot : -1 }) : l === 'player' && mira({ kind: 'attack', uid: c.uid }); });
   B.addEventListener('contextmenu', ev => { ev.preventDefault(); insp(id, v()); });
   B.addEventListener('pointerenter', () => { if (sel?.kind === 'escolha') return; if (!sel || sel.kind !== 'card' || sel.fixo) foco(id, v()); }); B.addEventListener('pointerleave', () => { if (sel?.kind === 'escolha') return; if (!sel || sel.kind !== 'card' || sel.fixo) foco(null); });
+  // Selo de equipamento: mostra a carta dele à esquerda. O "+N" lista os que não couberam. Clicar nele vale como clicar na criatura.
+  const S = e.querySelector('.selos'), livre = () => !sel || (sel.kind !== 'escolha' && (sel.kind !== 'card' || sel.fixo));
+  S.addEventListener('pointerover', ev => { const q = ev.target.closest('.selo'); if (!q || !livre()) return; const D = $('#tip'); if (q.dataset.eq) { D.style.opacity = 0; foco(q.dataset.eq); return; } foco(null); D.innerHTML = `<b>${t('Mais equipamentos')}</b>${v().equips.slice(0, -2).map(x => CARDS[x.id].name).join(', ')}.`; const p = perto(q, D); D.style.left = p.x + 'px'; D.style.top = p.y + 'px'; D.style.opacity = 1; });
+  S.addEventListener('pointerleave', () => { $('#tip').style.opacity = 0; if (livre()) foco(null); });
+  S.addEventListener('pointerdown', ev => { if (ev.pointerType === 'mouse') { $('#tip').style.opacity = 0; B.dispatchEvent(new PointerEvent('pointerdown', ev)); } });
+  S.addEventListener('contextmenu', ev => { ev.preventDefault(); const q = ev.target.closest('[data-eq]'); q ? insp(q.dataset.eq) : insp(id, v()); });
   B.addEventListener('focus', () => { if (sel?.kind !== 'escolha' && B.matches(':focus-visible')) foco(id, v()); }); B.addEventListener('blur', () => { if (!sel) foco(null); });
   const of = e.querySelector('.ofer'); if (of?.classList.contains('recuo')) { of.onpointerdown = ev => ev.stopPropagation(); of.onclick = () => { if (vivo()) { cancela(); faz(() => retreat(b, c.uid)); } }; dicaObj(of, () => [nomePalavra('Recuar'), PALAVRAS.Recuar.texto, XS.player[o.slot] - 170, 330]); } else if (of) { of.onpointerdown = ev => ev.stopPropagation(); of.onclick = () => { if (vivo()) { cancela(); faz(() => offer(b, c.uid)); } }; dicaObj(of, () => [nomePalavra('Oferenda'), CARDS[id].offer.completo ? t('Sacrifica esta criatura: {0}. Você compra 1 carta. Uma vez por turno.', CARDS[id].offer.text) : t('Sacrifica esta criatura: {0} para a sua arma. Você compra 1 carta. Uma vez por turno.', CARDS[id].offer.text), XS.player[o.slot] - 170, 330]); }
   st.append(e); U.set(c.uid, o); return o;
@@ -184,7 +189,7 @@ function desenha(s) {
     const vn = o.el.querySelector('.ven'); vn.hidden = !c.poison; vn.querySelector('.num').textContent = c.poison || '';
     const q = c.equips.map(x => x.uid).join(); if (q !== o.eq) { // um selo por equipamento, até 3; acima disso, o último mostra quantos faltam
       const S = o.el.querySelector('.selos'), n = c.equips.length, ganhou = n > S.dataset.n, vis = n > 3 ? c.equips.slice(-2) : c.equips; o.eq = q; S.dataset.n = n;
-      S.innerHTML = vis.map(x => `<div class="selo ${x.by !== (c.home || c.owner) ? 'mald' : ''}">${quadro(x.id)}</div>`).join('') + (n > 3 ? `<div class="selo num resto">+${n - 2}</div>` : '');
+      S.innerHTML = vis.map(x => `<div data-eq="${x.id}" class="selo ${x.by !== (c.home || c.owner) ? 'mald' : ''}">${quadro(x.id)}</div>`).join('') + (n > 3 ? `<div class="selo num resto">+${n - 2}</div>` : '');
       if (ganhou) an(S.children[vis.length - 1], [{ transform: 'scale(2.2) rotate(-40deg)' }, { transform: 'none' }], { duration: 320, easing: QUICA });
     }
   }
@@ -810,7 +815,7 @@ const foca = (a, v) => $(`#cartas [data-a=${a}][data-v="${v}"]`)?.focus({ preven
 // Só recarrega com o menu na tela e nenhuma janela aberta por cima. A run e a luta já estão salvas.
 const noMenu = () => !T_.hidden && !!T_.querySelector('.logo') && !$('#cartas').classList.contains('on'), confereVersao = () => { if (noMenu()) atualiza(noMenu); };
 function pinta(n) {
-  const luta = n === 'luta'; T_.hidden = luta; st.classList.toggle('fora', !luta); $('#abrehist').hidden = !luta; if (!luta) abreDiario(false); $('#sair').hidden = !['luta', 'missao', 'quadro', 'pacotes', 'passiva'].includes(n); [...st.children].forEach(e => { if (!['tela', 'insp', 'cartas', 'pasta', 'sair', 'ajustes'].includes(e.id)) e.inert = !luta; }); const ganhou = n === 'vitoria' || n === 'final'; if (luta) { musica(musicaDaLuta()); return comeca(); } adianto++; musica(n === 'loja' ? 'musica_loja' : 'musica', ganhou || n === 'derrota' ? 3 : 0); ger++; T_.innerHTML = `<div class="pal">${TELA[n]()}</div>`;
+  const luta = n === 'luta'; T_.hidden = luta; st.classList.toggle('fora', !luta); $('#abrehist').hidden = !luta; if (!luta) abreDiario(false); $('#sair').hidden = !['luta', 'missao', 'quadro', 'pacotes', 'passiva'].includes(n); [...st.children].forEach(e => { if (!['tela', 'insp', 'cartas', 'pasta', 'sair', 'ajustes'].includes(e.id)) e.inert = !luta; }); const ganhou = n === 'vitoria' || n === 'final'; if (luta) { musica(musicaDaLuta()); return comeca(); } adianto++; musica(n === 'loja' ? 'musica_loja' : 'musica', ganhou || n === 'derrota' ? 3 : 0); ger++; T_.innerHTML = `<div class="pal">${TELA[n]()}${medidor(n)}</div>`;
   const P = (q, k, o) => T_.querySelectorAll(q).forEach((e, i) => e.animate(k, { fill: 'backwards', duration: seco() ? 1 : 520, delay: seco() ? 0 : i * 130 + (o || 150), easing: 'cubic-bezier(.34,1.4,.64,1)' }));
   if (n === 'missao' || n === 'quadro') confereAgora(run); if (n === 'missao') adianta(); if (n === 'menu') { confereVersao(); sincroniza(); }
   const S = { vitoria: 'vitoria', final: 'vitoria', derrota: 'lampada', pacotes: 'maquina', passiva: 'maquina', especial: 'maquina', loja: 'sineta', quadro: 'papel' }[n]; if (S) setTimeout(som, 350, S);
@@ -822,7 +827,9 @@ function pinta(n) {
   if (n === 'final') P('.quitado', [{ transform: 'rotate(-14deg) scale(3)', opacity: 0 }, { transform: 'rotate(-14deg)', opacity: 1 }], 900);
   if (['vitoria', 'derrota', 'final'].includes(n)) P('h1', [{ transform: 'scale(2.6) rotate(14deg)', opacity: 0 }, { transform: 'none', opacity: 1 }], 250); if (n === 'menu') P('.logo', [{ transform: 'scale(1.7) rotate(9deg)', opacity: 0 }, { transform: 'rotate(-3deg)', opacity: 1 }], 60);
 }
-const repinta = n => { T_.innerHTML = `<div class="pal">${TELA[n]()}</div>`; };
+// Medidor da bolsa: as moedas da run, em toda tela entre as lutas. A loja já mostra a bolsa dela.
+const medidor = n => (['missao', 'quadro', 'pacotes', 'passiva', 'especial', 'vitoria'].includes(n) ? `<div class="medidor" role="img" aria-label="${t('{0} {0|moeda|moedas} na bolsa.', run.moedas)}"><i class="moeda"></i><b class="num">${run.moedas}</b></div>` : '');
+const repinta = n => { T_.innerHTML = `<div class="pal">${TELA[n]()}${medidor(n)}</div>`; };
 let indo = false;
 // ---------- conta ----------
 const janela = () => $('#cartas').classList.contains('on'), naConta = () => janela() && !!$('#cartas .janela-conta');

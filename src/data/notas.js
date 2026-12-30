@@ -15,6 +15,8 @@ export const NOTAS = [{
     ['Telas', [
       'Conta opcional, no botão do topo do menu: entre com e-mail e senha e continue do mesmo ponto em outro aparelho.',
       'O ícone do Overclock mostra quantas magias faltam para ele ativar.',
+      'O medidor de moedas mostra quanto há na bolsa em todas as telas entre as lutas.',
+      'Pare o mouse no ícone de um equipamento para ver a carta dele. O texto dos equipamentos não aperta mais a carta da criatura.',
     ]],
     ['Regras da luta', [
       'O baralho não acaba mais: quando fica vazio, as cartas do descarte voltam embaralhadas. O Quebra-Galho saiu do jogo. Vale também para os chefes.',

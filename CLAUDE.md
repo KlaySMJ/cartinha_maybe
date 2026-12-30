@@ -465,6 +465,10 @@ Números de K, depois da listagem de cartas, passivas e chefes.
 - **Oficina de Garagem:** Caixa de Ferramentas embaralhando 2 Peças piorou de 43% para 18%: não usar.
 - **Luta arrastada:** do turno 30 em diante, os dois heróis sofrem 1 de dano por turno (`LONG_FIGHT` e `arrasta`, em `turns.js`). O Cemitério de Pets podia ficar sem baralho e sem descarte e a luta não acabava.
 
+## Medidor de moedas e selo de equipamento (30/12, só no ramo)
+
+Pedidos de K. **Medidor:** moedas da bolsa no canto de cima, à direita, em toda tela entre as lutas (`medidor`, em `main.js`); a loja mantém a bolsa dela. Não aparece durante a luta, escolha nossa. **Equipamento:** passar o mouse no selo mostra a carta dele à esquerda, e o "+N" lista os que não couberam. O texto dos equipamentos saiu da carta da criatura em foco, porque transbordava; continua na janela do botão direito.
+
 ## Junção com a main e simulador (30/12)
 
 - **Junção:** a `main` (login, patch notes, luta mais leve, inimigo que desgasta) foi juntada no ramo da E-Ghoul. A `main` ainda não tem a E-Ghoul. Em 30/12 a `main` foi juntada de novo, a pedido de K, no ramo `claude/focused-maxwell-opr5tx`, com a tela Testar cartas novas em páginas, que inclui a E-Ghoul.

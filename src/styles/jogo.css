@@ -89,7 +89,7 @@ svg .f{stroke:var(--ink);stroke-width:3;stroke-linejoin:round;stroke-linecap:rou
 .uni .num.mais{color:#a9f0c8}.uni .num.ferida{color:#ffc0b3}
 .uni .espera{position:absolute;left:-21px;top:-6px;width:42px;height:42px;display:none}
 .uni.dorme .espera{display:block}
-.uni .selos{position:absolute;left:56px;top:-234px;display:flex;flex-direction:column;pointer-events:none}.uni .selo{position:relative;flex:none}
+.uni .selos{position:absolute;left:56px;top:-234px;display:flex;flex-direction:column}#stage.mirando .uni .selos{pointer-events:none}.uni .selo{position:relative;flex:none}
 /* hud */
 #rival .plaq{top:-34px;background:var(--rosa)}
 #rival.valida .figc{filter:drop-shadow(5px 0 0 var(--coral)) drop-shadow(-5px 0 0 var(--coral)) drop-shadow(0 -5px 0 var(--coral))}
@@ -210,7 +210,7 @@ svg .f{stroke:var(--ink);stroke-width:3;stroke-linejoin:round;stroke-linecap:rou
 
 .sol{background:radial-gradient(circle at 34% 24%,#ffcf7a 0 26%,#d88a55 26.5% 48%,#8e5478 48.5% 74%,#5b3a78 74.5%)}
 .quadro .nova{inset:3% 0 auto;height:94%;object-fit:contain}.uni.nova-entregadora .fig img{width:204px;left:-102px;bottom:22px}.quadro .gob{object-position:50% 0;inset:2% 0 auto;height:122%;object-fit:contain}
-.carta .texto.med{font-size:15.5px}.carta .texto.mini{font-size:14px;line-height:1.2}.carta .texto .eqt{color:#2c6b50}
+.carta .texto.med{font-size:15.5px}.carta .texto.mini{font-size:14px;line-height:1.2}
 .menosn{color:#cdb0ff!important}.mais{color:#a9f0c8!important}.ferida{color:#ffc0b3!important}
 .carta.campo .aba{left:24px;right:24px;width:auto;top:-9px;height:20px;border-radius:5px}.carta.campo .aba::before,.carta.campo .aba::after{content:"";position:absolute;top:1px;width:12px;height:12px;border-radius:50%;background:var(--latao);border:3px solid var(--ink)}.carta.campo .aba::before{left:14px}.carta.campo .aba::after{right:14px}
 .carta.arma .aba{display:none}.carta.arma .corpo{border-radius:8px;box-shadow:inset 0 -10px 0 #1a102038,inset 0 0 0 7px #aeb7cc}.arma .texto{padding-bottom:30px}
@@ -314,7 +314,7 @@ svg .f{stroke:var(--ink);stroke-width:3;stroke-linejoin:round;stroke-linecap:rou
 .barra-teste{left:1300px;top:890px;width:600px;display:flex;flex-wrap:wrap;gap:12px 14px;z-index:5}.barra-teste .btn{position:static}
 /* rodada 9: criatura calada */
 .uni.calada .fig{filter:saturate(.55)}.uni.calada::before{content:"";position:absolute;left:44px;bottom:196px;width:58px;height:58px;z-index:3;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60' stroke='%23241c3b' stroke-width='5' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath d='M12 8H48Q56 8 56 16V32Q56 40 48 40H32L22 52V40H12Q4 40 4 32V16Q4 8 12 8Z' fill='%23fff'/%3E%3Cpath d='M8 50L52 4' stroke-width='13'/%3E%3Cpath d='M8 50L52 4' stroke='%23e23b4e' stroke-width='6'/%3E%3C/svg%3E") center/contain no-repeat}
-.carta.calada .texto>span:not(.cal):not(.eqt):last-of-type{opacity:.45;text-decoration:line-through}.carta .cal{color:#b8243c}
+.carta.calada .texto>span:not(.cal):last-of-type{opacity:.45;text-decoration:line-through}.carta .cal{color:#b8243c}
 /* baralhos novos: escolha na tela de classes, aviso de desbloqueio e marcas na luta */
 #tela .deck{top:142px;width:660px;height:150px;box-sizing:border-box;padding:11px 22px 8px 160px;text-align:left;background:#2f2a55;color:var(--papel);border:6px solid var(--ink);border-radius:16px 21px 15px 19px;box-shadow:inset 0 0 0 4px #77708f,0 8px 0 var(--ink);font-size:calc(21px*var(--t));line-height:1.28;cursor:pointer;transition:transform .15s}
 #tela .deck:hover{transform:translateY(-4px)}#tela .deck b{display:block;font:700 calc(33px*var(--t))/1.15 Gra;margin-bottom:4px}#tela .deck.sim{background:#4a4fb5;box-shadow:inset 0 0 0 5px var(--latao),0 8px 0 var(--ink),0 0 0 6px var(--ceu)}#tela .deck.sim b{color:var(--manila)}
@@ -375,6 +375,7 @@ svg .f{stroke:var(--ink);stroke-width:3;stroke-linejoin:round;stroke-linecap:rou
 .nota.n7::before,.nota.n8::before,.nota.n9::before,.nota.n10::before{content:"";position:absolute;inset:-.24em;z-index:-1;background:var(--ink);clip-path:polygon(50% 0,59% 14%,75% 7%,77% 23%,93% 25%,86% 41%,100% 50%,86% 59%,93% 75%,77% 77%,75% 93%,59% 86%,50% 100%,41% 86%,25% 93%,23% 77%,7% 75%,14% 59%,0 50%,14% 41%,7% 25%,23% 23%,25% 7%,41% 14%)}.nota.n7::before,.nota.n8::before{background:#8a5a10}.nota.n9::before{background:#7a1420}
 .nota.n10{background:conic-gradient(from 30deg,#ffd34d,#ff7a3a,#e23b4e,#a83fc9,#4468cc,#2f9e76,#ffd34d)}.nota.n10::before{background:var(--manila)}
 .pedido .nota{--n:148px;position:absolute;right:-34px;top:-78px}#tela .pedido h1{padding-right:60px}
+.medidor{position:absolute;right:180px;top:20px;height:60px;box-sizing:border-box;display:flex;align-items:center;gap:8px;padding:0 14px 0 9px;background:var(--ink);border-radius:30px;color:var(--papel)}.medidor .num{font-size:34px}
 .paga{display:inline-flex;align-items:center;gap:8px;font:700 calc(22px*var(--t))/1.1 Gra;white-space:nowrap}.mq{font-size:34px}.pedido .acoes{flex-wrap:nowrap}
 /* Quadro de Missões */
 .cartaz{top:176px;width:840px;height:800px;background:var(--papel);color:var(--ink);border:7px solid var(--ink);border-radius:10px 16px 12px 20px;box-shadow:12px 16px 0 #1a102088;transform:rotate(var(--g));padding:34px 40px 0 44px}
