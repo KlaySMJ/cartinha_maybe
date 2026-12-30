@@ -773,7 +773,7 @@ export const en = {
     "Remover do descarte": "Remove from the discard pile",
     "Escolha até {0} cartas.": "Choose up to {0} cards.",
     "Escolha {0} {0|carta|cartas}.": "Choose {0} {0|card|cards}.",
-    "Elas saem do descarte até o fim da luta.": "They leave the discard pile until the end of the battle.",
+    "{0|Ela sai|Elas saem} do descarte até o fim da luta.": "{0|It leaves|They leave} the discard pile until the end of the battle.",
     "Embaralhar": "Shuffle",
     "Escolha 1 carta da sua mão para embaralhar no baralho.": "Choose 1 card from your hand to shuffle into your deck.",
     "Escolha 1 carta do seu descarte. Ela vai para a sua mão.": "Choose 1 card from your discard pile. It goes to your hand.",

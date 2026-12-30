@@ -773,7 +773,7 @@ export const es = {
     "Remover do descarte": "Remover del descarte",
     "Escolha até {0} cartas.": "Elige hasta {0} cartas.",
     "Escolha {0} {0|carta|cartas}.": "Elige {0} {0|carta|cartas}.",
-    "Elas saem do descarte até o fim da luta.": "Salen del descarte hasta el final del combate.",
+    "{0|Ela sai|Elas saem} do descarte até o fim da luta.": "{0|Sale|Salen} del descarte hasta el final del combate.",
     "Embaralhar": "Barajar",
     "Escolha 1 carta da sua mão para embaralhar no baralho.": "Elige 1 carta de tu mano para barajar en tu mazo.",
     "Escolha 1 carta do seu descarte. Ela vai para a sua mão.": "Elige 1 carta de tu descarte. Va a tu mano.",

@@ -40,6 +40,7 @@ export function carregaLuta(run) {
     for (const x of Object.values(s.luta.sides)) for (const c of [...x.board, x.weapon]) for (const k of ['kw', 'tempKw']) if (c?.[k]) c[k] = c[k].map(p => (p === 'Esquivo' ? 'Ímpeto' : p)); // e quando o Ímpeto era Esquivo
     for (const x of Object.values(s.luta.sides)) if ([...x.hand, ...x.deck, ...x.discard, ...x.board, ...(s.luta.escolha?.cartas || []), ...(s.luta.fila || []).flatMap(e => e.cartas), ...x.board.flatMap(c => c.equips), x.weapon, ...x.fields].some(c => c && !CARDS[c.id]) || x.passives.some(id => !PASSIVES[id])) return null;
     for (const x of Object.values(s.luta.sides)) { x.ativou ??= {}; x.pecas ??= 0; x.rastreadas ??= 0; x.ultimaRast ??= null; x.rastNext ??= null; } // luta salva antes da contagem de passivas e do terceiro baralho
+    for (const e of [s.luta.escolha, ...(s.luta.fila || [])]) if (e) { e.n ??= 1; e.min ??= 1; if (e.tipo === 'alvo') e.efeito ??= 'dano'; } // escolha salva quando era sempre de uma carta
     return { luta: { poder: null, escolha: null, fila: [], regras: [], ...s.luta, events: [] }, conta: s.conta };
   } catch { return null; }
 }

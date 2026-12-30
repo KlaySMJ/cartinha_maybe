@@ -2197,7 +2197,7 @@
       "Remover do descarte": "Remove from the discard pile",
       "Escolha até {0} cartas.": "Choose up to {0} cards.",
       "Escolha {0} {0|carta|cartas}.": "Choose {0} {0|card|cards}.",
-      "Elas saem do descarte até o fim da luta.": "They leave the discard pile until the end of the battle.",
+      "{0|Ela sai|Elas saem} do descarte até o fim da luta.": "{0|It leaves|They leave} the discard pile until the end of the battle.",
       "Embaralhar": "Shuffle",
       "Escolha 1 carta da sua mão para embaralhar no baralho.": "Choose 1 card from your hand to shuffle into your deck.",
       "Escolha 1 carta do seu descarte. Ela vai para a sua mão.": "Choose 1 card from your discard pile. It goes to your hand.",
@@ -4121,7 +4121,7 @@
       "Remover do descarte": "Remover del descarte",
       "Escolha até {0} cartas.": "Elige hasta {0} cartas.",
       "Escolha {0} {0|carta|cartas}.": "Elige {0} {0|carta|cartas}.",
-      "Elas saem do descarte até o fim da luta.": "Salen del descarte hasta el final del combate.",
+      "{0|Ela sai|Elas saem} do descarte até o fim da luta.": "{0|Sale|Salen} del descarte hasta el final del combate.",
       "Embaralhar": "Barajar",
       "Escolha 1 carta da sua mão para embaralhar no baralho.": "Elige 1 carta de tu mano para barajar en tu mazo.",
       "Escolha 1 carta do seu descarte. Ela vai para a sua mão.": "Elige 1 carta de tu descarte. Va a tu mano.",
@@ -13436,6 +13436,11 @@ ${caixas}<path d="M88 288q14-26 24-6t24-4 26 0 30-4" fill="none" stroke="#3d4aa8
         x.ultimaRast ??= null;
         x.rastNext ??= null;
       }
+      for (const e2 of [s.luta.escolha, ...s.luta.fila || []]) if (e2) {
+        e2.n ??= 1;
+        e2.min ??= 1;
+        if (e2.tipo === "alvo") e2.efeito ??= "dano";
+      }
       return { luta: { poder: null, escolha: null, fila: [], regras: [], ...s.luta, events: [] }, conta: s.conta };
     } catch {
       return null;
@@ -15418,7 +15423,7 @@ ${runs ? "" : `<p>${t("Sua ficha está em branco. Termine uma run e ela começa 
       som2("petrificar");
       veu("radial-gradient(circle at 50% 40%,#8d6bff55,#1a1033cc)", [0, 1, 1, 0], 1200, { atras: true });
       vai(7, (i) => peca(D.alma, 760 + i * 66, 560, 90, [T4(0, 40, 0.3, 0, 0), { ...T4(ac(-40, 40), -90), offset: 0.45 }, T4(ac(-90, 90), -260, 0.5, 0, 0)], 900, { delay: 200 + i * 60 }));
-      await peca(D.casa, 960, 420, 400, [T4(0, 160, 0.5, 0, 0), { ...T4(0, 0, 1.05), offset: 0.3 }, { ...T4(), offset: 0.7 }, T4(C.x - 960, C.y - 420, 0.16, 0, 0)], 1150, { atras: true });
+      await peca(D.casa, 960, 420, 400, [T4(0, 160, 0.5, 0, 0), { ...T4(0, 0, 1.05), offset: 0.3 }, { ...T4(), offset: 0.7 }, T4(C.x - 960, C.y - 420, 0.16, 0, 0)], 1150);
     },
     async ex_vampiro({ em: em2 }) {
       som2("chefe_paladino", 1.3);
@@ -15627,9 +15632,9 @@ ${runs ? "" : `<p>${t("Sua ficha está em branco. Termine uma run e ela começa 
   function carta(id) {
     const d = CARDS[id], x = texto(d), n = x.replace(/<[^>]+>/g, "").length;
     const base2 = d.type === "criatura" ? ["losango", d.atk, "cera", d.hp] : d.type === "arma" ? ["losango", d.atk, "escudo", d.dur] : null;
-    return `<div class="aba"></div><div class="corpo"></div>${selo(id)}<div class="nome ${d.name.length > 17 ? "longo" : ""}">${d.name}</div>
+    return `<div class="aba"></div><div class="corpo"></div>${selo(id)}<div class="nome ${d.name.length > 16 ? "longo" : ""}">${d.name}</div>
 <div class="jan">${quadro2(id)}</div>
-<div class="tipo">${nomeTipo(d)}${d.special ? " ★" : ""}</div><div class="texto ${x ? "" : "so"} ${n > 92 ? "mini" : n > 66 ? "med" : ""}">${x ? `<span>${x}</span>` : ""}<em>${frase2(id)}</em></div>
+<div class="tipo">${nomeTipo(d)}${d.special ? " ★" : ""}</div><div class="texto ${x ? "" : "so"} ${n > 140 ? "mini micro" : n > 92 ? "mini" : n > 66 ? "med" : ""}">${x ? `<span>${x}</span>` : ""}<em>${frase2(id)}</em></div>
 <div class="custo">${us("tinteiro")}<div class="num">${d.cost}</div></div>${base2 ? `<div class="base"><div class="at">${us(base2[0])}<div class="num">${base2[1]}</div></div><div class="vi">${us(base2[2])}<div class="num">${base2[3]}</div></div></div>` : ""}`;
   }
   function mk(id, cl = "") {
@@ -16423,7 +16428,7 @@ ${runs ? "" : `<p>${t("Sua ficha está em branco. Termine uma run e ela começa 
   }
   var ESCOLHAS = {
     descartar: (e2) => [nomePalavra("Descartar"), e2.min < e2.n ? t("Escolha até {0} cartas da sua mão para descartar.", e2.n) : e2.n > 1 ? t("Escolha {0} cartas da sua mão para descartar.", e2.n) : t("Escolha 1 carta da sua mão para descartar.")],
-    remover: (e2) => [t("Remover do descarte"), (e2.min < e2.n ? t("Escolha até {0} cartas.", e2.n) : t("Escolha {0} {0|carta|cartas}.", e2.n)) + " " + t("Elas saem do descarte até o fim da luta.")],
+    remover: (e2) => [t("Remover do descarte"), (e2.min < e2.n ? t("Escolha até {0} cartas.", e2.n) : t("Escolha {0} {0|carta|cartas}.", e2.n)) + " " + t("{0|Ela sai|Elas saem} do descarte até o fim da luta.", e2.n)],
     embaralhar: () => [t("Embaralhar"), t("Escolha 1 carta da sua mão para embaralhar no baralho.")],
     revirar: () => [nomePalavra("Revirar"), t("Escolha 1 carta do seu descarte. Ela vai para a sua mão.")],
     invocar: (e2) => [e2.dele ? t("Descarte do inimigo") : t("Chamar de volta"), (e2.n > 1 ? t("Escolha {0} criaturas. Elas entram em campo.", e2.n) : t("Escolha uma criatura. Ela entra direto em campo.")) + " " + t("O Ao entrar não ativa.")],

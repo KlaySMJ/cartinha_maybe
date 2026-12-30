@@ -558,14 +558,16 @@ Monte seus robôs peça por peça.
 
 **Passivas:** Peça Sobrando: Comece cada luta com uma Peça na mão. Garantia de Fábrica: A cada 3 magias que você joga na luta, gere uma Peça na sua mão.
 
-## 2.6 E-Ghoul (em montagem)
+## 2.6 E-Ghoul
 
-Quarta classe. Por enquanto só existe o baralho 1; os outros dois, as recompensas, as passivas da classe e as cartas especiais estão em `docs/e-ghoul-decisoes.md`.
+Quarta classe, completa: três baralhos, cinco tipos de recompensa, 8 cartas especiais, 9 passivas e 3 poderes. O segundo baralho é liberado ao vencer o Silverpawn, e o terceiro, ao vencer a última rodada, como nas outras classes. Decisões de K e leituras nossas em `docs/e-ghoul-decisoes.md`.
 
 - **Descartar:** uma carta da sua mão vai para o descarte por efeito de outra, e você escolhe qual. Magia usada, criatura morta, troca inicial e mão cheia não contam.
 - **Revirar:** aparecem 3 cartas sorteadas do seu descarte, e uma vai para a sua mão. Com a mão cheia ou o descarte vazio, nada acontece.
 - **Ordem:** o Ao descartar da carta, depois as criaturas que reagem e, por último, a passiva.
-- As escolhas são obrigatórias. Se o turno acabar com uma aberta, ela sai ao acaso. O alvo do Bloqueado descartado é escolhido na mesa, com a mira.
+- **Remover do descarte:** a carta sai do descarte até o fim da luta. Não é descartar.
+- **Invocar do descarte:** a criatura entra em campo, não ativa Ao entrar e espera um turno para atacar.
+- As escolhas são obrigatórias, menos as que dizem "até". Se o turno acabar com uma aberta, ela sai ao acaso. No turno do inimigo, toda escolha é ao acaso. Alvo de carta descartada é escolhido na mesa, com a mira.
 - **Passiva, Contatos Antigos:** na primeira vez em cada turno que você descartar uma carta, Revirar. A carta recém-descartada não aparece.
 - **Poder, Oi, Sumido:** escolha uma criatura de custo 3 ou menos no seu descarte e invoque-a. Requisito: descartar 3 cartas. Recarga: 5. Ela não ativa Ao entrar e espera um turno. Criatura com Tributo não aparece.
 
@@ -583,7 +585,124 @@ Quarta classe. Por enquanto só existe o baralho 1; os outros dois, as recompens
 
 O Namorado Vampiro não pode ser rastreado, e o inimigo o trata como alvo preferido: remoção e ataques vão nele primeiro, mas o golpe que derrota o herói vem antes.
 
-**Provisório, até o resto da classe existir:** ela está liberada para todos; os 3 pacotes são de Ghosting; as passivas oferecidas são só as gerais; não há etapa de carta especial; ela fica fora do Serviço do Dia e das conquistas que pedem todas as classes.
+### Recaída (segundo baralho)
+
+| Qtd. | Carta | Tipo | Custo | Texto |
+|---|---|---|---|---|
+| 1 | Story Apagado | Magia | 1 | Descarte 1 carta. Compre 1 carta. |
+| 2 | Ex Nerd | Criatura | 1 | 1/2. Se for invocado do descarte, gere na sua mão uma magia aleatória da E-Ghoul. |
+| 2 | Amiga Falsa | Criatura | 2 | 2/3. Ao entrar: descarte 1 carta. Se for uma criatura, recebe +1/+1. |
+| 1 | Crush Zumbi | Criatura | 3 | 3/3. Se for invocado do descarte, recebe +1/+2. |
+| 2 | Saudade | Magia | 3 | Invoque do seu descarte uma criatura de custo 5 ou menos. |
+| 1 | Ex da Academia | Criatura | 5 | 5/6. Atropelar. Se for invocado do descarte, tem Investida. |
+| 1 | Ex Tóxico | Criatura | 5 | 5/5. Se for invocado do descarte, cause 2 de dano a todas as criaturas inimigas. |
+
+### Cemitério de Pets (terceiro baralho)
+
+| Qtd. | Carta | Tipo | Custo | Texto |
+|---|---|---|---|---|
+| 2 | Pega! | Magia | 1 | Descarte até 2 cartas. Compre a mesma quantidade. |
+| 2 | Cachorrinho | Criatura | 2 | 2/2. Ao entrar: descarte 1 carta. Ao ser removido do descarte: é invocado e causa 1 de dano a todos os inimigos. Uma vez por luta. |
+| 1 | Ursinho Suspeito | Criatura | 2 | 1/4. No início do seu turno, remova 1 carta do seu descarte. |
+| 1 | Hamster Imortal | Criatura | 2 | 2/3. Ao entrar: remova até 2 cartas do seu descarte. Recebe +1/+1 para cada uma. |
+| 1 | Uivo Solitário | Magia de campo | 2 | Por 3 turnos: no fim do seu turno, remova 1 carta do seu descarte e cause 1 de dano a todos os inimigos. |
+| 1 | Caramelo Desenterrado | Criatura | 3 | 3/3. Ao entrar: se você removeu uma carta do descarte neste turno, destrua uma criatura inimiga. |
+| 1 | Poodle do Inferno | Criatura | 4 | 3/4. Ao entrar: remova até 3 cartas do seu descarte. Cause 1 de dano a todas as criaturas inimigas para cada uma. |
+| 1 | Hora da Ração | Magia | 4 | Remova 2 cartas do seu descarte. Destrua 2 criaturas inimigas aleatórias. |
+
+### Recompensas
+
+**Ghosting**
+
+| Carta | Tipo | Custo | Texto |
+|---|---|---|---|
+| Indireta | Magia | 1 | Cause 2 de dano a uma criatura. Se você descartou uma carta neste turno, cause 4. |
+| Ex Insistente | Criatura | 1 | 1/2. Ao descartar: no fim do turno, volta para a sua mão. |
+| Mensagem Repetida | Magia | 3 | Descarte 1 carta. O Ao descartar dela ativa duas vezes. |
+| Deixou no Vácuo | Magia | 2 | Ao jogar ou descartar: uma criatura inimiga perde o próximo ataque. |
+| Fantasma Espião | Criatura | 3 | 2/4. Uma vez por turno, quando você descarta uma carta, cause 1 de dano a 2 criaturas inimigas aleatórias. |
+| Amiga Gótica | Criatura | 4 | 3/4. Ao entrar: descarte 1 carta. Invoque uma Aparição 2/2. |
+
+**Exposed**
+
+| Carta | Tipo | Custo | Texto |
+|---|---|---|---|
+| Print Vazado | Magia | 2 | O inimigo descarta 1 carta aleatória. Gere uma cópia dela na sua mão. |
+| Fofoqueira da Torre | Criatura | 2 | 2/3. Ao entrar: escolha 1 carta do descarte do inimigo. Ela vai para o seu descarte. |
+| Detetive Particular | Criatura | 3 | 2/4. No início do seu turno, a carta do topo do baralho do inimigo vai para o descarte dele. Se for uma criatura, recebe +1/+1. |
+| Dossiê Completo | Magia | 3 | Cause a um inimigo 1 de dano para cada 2 cartas no descarte do inimigo, até 6. |
+| Apedrejamento | Magia de campo | 3 | Por 3 turnos: no fim do turno do inimigo, ele descarta 1 carta aleatória. Se não tiver, sofre 2 de dano. |
+| Agora é Meu! | Magia | 4 | Invoque do seu lado uma criatura de custo 4 ou menos do descarte do inimigo. |
+
+**Red Flag**
+
+| Carta | Tipo | Custo | Texto |
+|---|---|---|---|
+| Eu Consigo Mudar Ele | Magia | 1 | Uma criatura sua recebe +3/+3. Embaralhe 1 carta da sua mão no baralho. |
+| Bad Boy de Dragão | Criatura | 2 | 4/5. Depois de causar dano, vai para o seu descarte. |
+| Amor à Primeira Mordida | Magia | 2 | Cause 5 de dano a uma criatura. Descarte 1 carta. |
+| Poeta Maldito | Criatura | 3 | 3/5. No fim do seu turno, a carta do topo do seu baralho vai para o descarte. |
+| Casamento Relâmpago | Magia | 3 | Descarte a sua mão. Compre 3 cartas. |
+| Dragão Possessivo | Criatura | 5 | 6/6. Ímpeto, Atropelar. Ao entrar: descarte a sua mão. |
+
+**Recaída**
+
+| Carta | Tipo | Custo | Texto |
+|---|---|---|---|
+| Cupido Demitido | Criatura | 2 | 2/3. Ao entrar: descarte sua carta de maior custo. Recebe +1/+1. |
+| Dar um Tempo | Magia | 3 | Uma criatura sua em campo vai para o descarte e é invocada de lá na hora, com a vida cheia. |
+| Liga dos Ex | Magia | 3 | Invoque do seu descarte duas criaturas de custo 2 ou menos. |
+| Ex Músico | Criatura | 4 | 4/4. Se for invocado do descarte, compre 1 carta. |
+| Ex Ciumento | Criatura | 4 | 3/5. Se for invocado do descarte, destrua a criatura inimiga com menos vida. |
+| Ex de Outra Cidade | Criatura | 2 | 2/2. Ao entrar: coloque no seu descarte duas criaturas aleatórias que tenham "Se for invocado do descarte". |
+
+**Pets**
+
+| Carta | Tipo | Custo | Texto |
+|---|---|---|---|
+| Peixinho da Descarga | Criatura | 1 | 1/2. Ao ser removido do descarte: compre 1 carta. |
+| Pacote de Petisco | Magia | 1 | Coloque 2 Petiscos no seu descarte. Ao ser removido, cada um dá +1/+1 a uma criatura sua aleatória. |
+| Fingir de Morto | Magia | 2 | Remova 1 carta do seu descarte. Cause a uma criatura dano igual ao custo dela mais 1. |
+| Jabuti Preguiçoso | Criatura | 3 | 1/6. Uma vez por turno, quando você remove uma carta do seu descarte, restaure 2 de vida. |
+| Coelha Zumbi | Criatura | 3 | 2/3. Ímpeto. Ao entrar: você e o inimigo descartam 1 carta. |
+| Cria de Devorador de Mentes | Criatura | 4 | 3/4. Ao entrar: remova até 2 cartas do seu descarte. O inimigo descarta 1 carta aleatória para cada uma. |
+
+**Cartas especiais.** Sumi da Sua Vida e Cerberuszinho só aparecem com o terceiro baralho liberado.
+
+| Carta | Tipo | Custo | Texto |
+|---|---|---|---|
+| Casa Assombrada ★ | Magia de campo | 3 | Por 3 turnos: as cartas que você Revirar custam 2 a menos, e Revirar mostra 1 opção a menos. |
+| Ex Vampiro ★ | Criatura | 3 | 4/2. Investida. Uma vez por luta, ao morrer, descarte 1 carta para invocá-lo de novo. |
+| Mais uma Vez! ★ | Magia | 3 | Escolha 2 cartas do seu descarte. Gere uma cópia de uma na sua mão e uma cópia da outra no descarte. |
+| Rainha do Drama ★ | Criatura | 4 | 3/5. Uma vez por turno, um Ao descartar seu ativa duas vezes. |
+| Sumi da Sua Vida ★ | Magia | 4 | Ao jogar ou ao ser removida do descarte: destrua uma criatura inimiga aleatória. |
+| Noiva Carniçal ★ | Criatura | 5 | 4/4. Ao entrar: invoque do seu descarte duas criaturas de custo 3 ou menos. |
+| Cerberuszinho ★ | Criatura | 5 | 5/5. Investida. Ao ser removido do descarte: é invocado e causa 3 de dano a um inimigo aleatório, duas vezes. Ao morrer: coloque uma cópia dele no seu descarte. A cópia não deixa outra. |
+| Baile dos Mortos ★ | Magia | 6 | Encha a sua mesa com criaturas aleatórias do seu descarte. |
+
+**Fichas**
+
+| Carta | Tipo | Custo | Texto |
+|---|---|---|---|
+| Fantasminha | Criatura | 0 | 1/1. |
+| Aparição | Criatura | 2 | 2/2. |
+| Petisco | Magia | 1 | Ao jogar ou ao ser removido do descarte: uma criatura sua aleatória recebe +1/+1. |
+| Furão | Criatura | 3 | 3/3. Investida. Ao ser removido do descarte: é invocado. |
+
+### Passivas e poderes
+
+- **Lista de Contatos**: Revirar mostra 4 cartas em vez de 3.
+- **Última Mensagem**: Em cada luta, o primeiro Ao descartar ativa duas vezes.
+- **Contato de Emergência**: Em cada luta, a primeira carta que você Revirar custa 2 a menos.
+- **Figurinha**: A cada 2 cartas que você descarta, restaure 1 de vida de um personagem aliado aleatório.
+- **Fantasma Grudento**: Comece cada luta com um Fantasminha 1/1 em campo.
+- **Contato Fixado** (com o segundo baralho): No começo de cada luta, uma criatura aleatória do seu baralho vai para o descarte.
+- **Dessa Vez é Diferente** (com o segundo baralho): Em cada luta, a primeira criatura invocada do seu descarte recebe +2/+2.
+- **Osso Enterrado** (com o terceiro baralho): Comece cada luta com um Cachorrinho no descarte.
+- **Barriga Cheia** (com o terceiro baralho): A cada 2 turnos, ao remover uma carta do seu descarte, restaure 2 de vida.
+
+- **Poder Ghosting:** Descarte 1 carta. Compre 1 carta. Para liberar: Descarte 60 cartas com a E-Ghoul.
+- **Poder Soltar o Furão:** Coloque um Furão 3/3 com Investida no seu descarte. Ao ser removido de lá, ele é invocado. Para liberar: Invoque 25 criaturas do descarte com a E-Ghoul.
 
 # 3. Inimigos das rodadas 1 a 7
 

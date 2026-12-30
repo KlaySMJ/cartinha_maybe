@@ -417,7 +417,7 @@ svg .f{stroke:var(--ink);stroke-width:3;stroke-linejoin:round;stroke-linecap:rou
 /* Celular (classe cel, posta por ajusta): a carta dá mais espaço ao texto e menos ao desenho, e a carta em foco cresce. As letras das telas crescem por --t. */
 .cel .carta .jan{height:146px}.cel .carta .tipo{top:188px;font-size:19px}
 .cel .carta .texto{top:202px;bottom:20px;padding:18px 6px 4px;font-size:32px;line-height:1.1}.cel .criatura .texto,.cel .arma .texto{padding-bottom:26px}
-.cel .carta .texto.med{font-size:26px}.cel .carta .texto.mini{font-size:24.5px}
+.cel .carta .texto.med{font-size:26px}.cel .carta .texto.mini{font-size:24.5px}.cel .carta .texto.micro{font-size:19.5px;line-height:1.06}
 .cel .carta .nome{font-size:25px;left:62px;right:10px}.cel .carta .nome.longo{font-size:21.5px}
 .cel #foco{width:450px;height:675px;top:60px}.cel #foco .carta{transform:scale(1.5)}
 .cel #tela .deck b{font-size:34px}.cel #tela .deck span{font-size:25px;line-height:1.15}

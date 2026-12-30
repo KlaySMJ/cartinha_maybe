@@ -408,17 +408,18 @@ Cartas revistas por K nas planilhas. **Sem medir no simulador, por ordem dele: p
 - **Leituras nossas, a confirmar:** a compra do Especialista em Cofres é automática; Curto-Circuito até 6 no total; o J.I.A.D. conta para o Robô de Corda; Rastrear não pode ser recusado e, com a mão cheia, perde a criatura; Chefe do Clã com alvos aleatórios; o Caminhão atira mesmo se morrer; a lista de quem não é rastreado; frases, traduções, desenhos, efeitos das especiais e vozes emprestadas.
 - **Falta:** as cartas novas no brief de imagens e as vozes próprias.
 
-## E-Ghoul no jogo: baralho 1 (30/12)
+## E-Ghoul no jogo, completa (30/12)
 
-Quarta classe, aprovada por K para montar uma parte por vez. Pronto: baralho Visualizou e Sumiu, passiva, poder, Descartar, Ao descartar e Revirar. Regras na seção 2.6 de `docs/regras.md`; o resto da classe, em `docs/e-ghoul-decisoes.md`.
+Quarta classe, aprovada por K carta por carta. Três baralhos (Visualizou e Sumiu, Recaída e Cemitério de Pets), cinco tipos (Ghosting, Exposed, Red Flag, Recaída e Pets), 8 especiais, 9 passivas e 3 poderes. Regras na seção 2.6 de `docs/regras.md`; decisões e leituras nossas a confirmar em `docs/e-ghoul-decisoes.md`.
 
-- **Arte da heroína:** de K. As 8 cartas têm desenhos provisórios nossos (`characters/eghoul.js`) e vozes emprestadas. Ideia de K: cada Ex pode ser uma criatura diferente (orc, vampiro, zumbi etc.).
-- **Código:** `eghoul.js` em `classes`, `cards` e `passives`; `discard`, `pede` e `escolhido` em `effects.js`; ganchos `onDiscard` e `onMyDiscard`; `ameaca` na carta é o que o inimigo soma ao valor dela. Janelas em `ESCOLHAS`, no `main.js`. Testes em `tests/eghoul.test.js`.
+- **Arte da heroína:** de K. As cartas têm desenhos provisórios nossos (`characters/eghoul.js` e `eghoul2.js`) e vozes emprestadas. Ideia de K, já seguida nos provisórios: cada Ex é uma criatura diferente (goblin, orc, múmia, esqueleto etc.).
+- **Código:** `eghoul.js` em `classes`, `cards` e `passives`. Em `effects.js`: `discard`, `removePile`, `fromPile`, `mill`, `bury`, `pede` e `escolhido`. Ganchos `onDiscard`, `onMyDiscard`, `onRemoved`, `onMyRemove` e `onRevive`, explicados em `helpers.js`. Janelas em `ESCOLHAS`, no `main.js`; a de várias cartas marca e confirma (`marcaEscolha`). Testes em `tests/eghoul.test.js` e `eghoul2.test.js`.
 - **Alvo no meio de um efeito, a pedido de K (30/12):** o Bloqueado descartado mira na mesa com a linha rosa, a partir da carta em foco (`miraEscolha`, em `main.js`). Janela é só para escolher cartas; pedido novo de alvo deve usar a mira.
-- **Classe em montagem:** `emMontagem` e `PRONTAS` (`classes/index.js`). Código que percorre classes e precisa dos três baralhos usa `PRONTAS`. Tirar `emMontagem` quando os baralhos 2 e 3 entrarem.
-- **Provisório:** classe liberada para todos, 3 pacotes de Ghosting, só passivas gerais, sem carta especial. A linha dela em `vitorias.js` é a média das outras classes, e não uma medição.
+- **Feiticeira:** usa também as magias dela, pela regra de K. Magia nova precisa de uma linha em `USOS`.
 - **Textão, a pedido de K (30/12):** perdeu o +1 por descarte e agora embaralha 5 cartas do descarte no baralho, além dos 3 de dano. As 5 serem aleatórias é escolha nossa, a confirmar. Medição (baralho inicial, 100 lutas por chefe, nível normal; antes, com 80): Ratos 85% → 97%, Lobo 93% → 96%, Goblins 73% → 92%, Esqueletos 61% → 82%, Slime 40% → 76%, Cogumelo 3% → 50%. As derrotas que sobram ainda são quase todas por fim de baralho. Testado e **não aplicado**: o Revirar devolver ao baralho as 2 cartas não escolhidas.
-- **Falta:** K jogar; decidir se a classe começa trancada; baralhos 2 e 3, recompensas, passivas, poderes e especiais.
+- **Medição rápida (30/12, baralho inicial, nível rápido, sem treino, margem de 10 a 15 pontos; Ratos/Lobo/Slime/Goblins/Esqueletos/Cogumelo):** Visualizou e Sumiu 91/92/75/86/80/31 (65 lutas por chefe), Recaída 95/96/85/91/65/41 (78), **Cemitério de Pets 56/92/10/46/33/0 (39), fraco demais**: compra muito, remove cartas e não devolve nenhuma ao baralho, então perde por fim de baralho. Nada foi mudado; falta K decidir. O jogador simulado não conhece a classe e pode jogar pior o Pets.
+- **Provisório:** classe liberada para todos. A linha dela em `vitorias.js` é a média das outras classes, e não uma medição.
+- **Falta:** K jogar; decidir se a classe começa trancada; `npm run treinar` e `npm run classificar`; vozes próprias; cartas de descoberta; tudo dela no brief de imagens.
 
 ## Depois
 

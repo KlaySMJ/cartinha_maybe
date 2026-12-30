@@ -99,9 +99,9 @@ const selo = id => dono(id) ? `<div class="brasao ${dono(id)}" title="${CLASSES[
 function carta(id) {
   const d = CARDS[id], x = texto(d), n = x.replace(/<[^>]+>/g, '').length;
   const base = d.type === 'criatura' ? ['losango', d.atk, 'cera', d.hp] : d.type === 'arma' ? ['losango', d.atk, 'escudo', d.dur] : null;
-  return `<div class="aba"></div><div class="corpo"></div>${selo(id)}<div class="nome ${d.name.length > 17 ? 'longo' : ''}">${d.name}</div>
+  return `<div class="aba"></div><div class="corpo"></div>${selo(id)}<div class="nome ${d.name.length > 16 ? 'longo' : ''}">${d.name}</div>
 <div class="jan">${quadro(id)}</div>
-<div class="tipo">${nomeTipo(d)}${d.special ? ' ★' : ''}</div><div class="texto ${x ? '' : 'so'} ${n > 92 ? 'mini' : n > 66 ? 'med' : ''}">${x ? `<span>${x}</span>` : ''}<em>${frase(id)}</em></div>
+<div class="tipo">${nomeTipo(d)}${d.special ? ' ★' : ''}</div><div class="texto ${x ? '' : 'so'} ${n > 140 ? 'mini micro' : n > 92 ? 'mini' : n > 66 ? 'med' : ''}">${x ? `<span>${x}</span>` : ''}<em>${frase(id)}</em></div>
 <div class="custo">${us('tinteiro')}<div class="num">${d.cost}</div></div>${base ? `<div class="base"><div class="at">${us(base[0])}<div class="num">${base[1]}</div></div><div class="vi">${us(base[2])}<div class="num">${base[3]}</div></div></div>` : ''}`;
 }
 function mk(id, cl = '') { const e = document.createElement('div'), d = CARDS[id]; e.className = `carta ${d.type} ${d.type === 'criatura' && (dono(id) || d.arch === 'neutra') ? 'minha' : ''} ${cl}`; if (dono(id)) e.dataset.dono = dono(id); e.style.setProperty('--via', `var(${VIA[d.type]})`); e.innerHTML = carta(id); return e; }
@@ -346,7 +346,7 @@ async function faz(fn) {
 }
 const ESCOLHAS = {
   descartar: e => [nomePalavra('Descartar'), e.min < e.n ? t('Escolha até {0} cartas da sua mão para descartar.', e.n) : e.n > 1 ? t('Escolha {0} cartas da sua mão para descartar.', e.n) : t('Escolha 1 carta da sua mão para descartar.')],
-  remover: e => [t('Remover do descarte'), (e.min < e.n ? t('Escolha até {0} cartas.', e.n) : t('Escolha {0} {0|carta|cartas}.', e.n)) + ' ' + t('Elas saem do descarte até o fim da luta.')],
+  remover: e => [t('Remover do descarte'), (e.min < e.n ? t('Escolha até {0} cartas.', e.n) : t('Escolha {0} {0|carta|cartas}.', e.n)) + ' ' + t('{0|Ela sai|Elas saem} do descarte até o fim da luta.', e.n)],
   embaralhar: () => [t('Embaralhar'), t('Escolha 1 carta da sua mão para embaralhar no baralho.')],
   revirar: () => [nomePalavra('Revirar'), t('Escolha 1 carta do seu descarte. Ela vai para a sua mão.')],
   invocar: e => [e.dele ? t('Descarte do inimigo') : t('Chamar de volta'), (e.n > 1 ? t('Escolha {0} criaturas. Elas entram em campo.', e.n) : t('Escolha uma criatura. Ela entra direto em campo.')) + ' ' + t('O Ao entrar não ativa.')],

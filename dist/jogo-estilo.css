@@ -4579,6 +4579,10 @@ svg .f {
 .cel .carta .texto.mini {
   font-size: 24.5px;
 }
+.cel .carta .texto.micro {
+  font-size: 19.5px;
+  line-height: 1.06;
+}
 .cel .carta .nome {
   font-size: 25px;
   left: 62px;

@@ -1,6 +1,6 @@
 # E-Ghoul (quarta classe): decisões de 29/12/2026
 
-Complementa `docs/fase-7-proposta.md`, do branch `prd-fases-0-1`, e vale no lugar da "Etapa 3" de lá. **Nada está no jogo nem foi medido.**
+Complementa `docs/fase-7-proposta.md`, do branch `prd-fases-0-1`, e vale no lugar da "Etapa 3" de lá. **Tudo está no jogo desde 30/12.** As tabelas do jogo ficam na seção 2.6 de `docs/regras.md`.
 
 | Etapa | Situação |
 |---|---|
@@ -12,6 +12,22 @@ Complementa `docs/fase-7-proposta.md`, do branch `prd-fases-0-1`, e vale no luga
 | 6. Cartas especiais | Revistas por K |
 
 A passiva da classe, Contatos Antigos, vale para os três baralhos.
+
+## Leituras nossas ao montar (30/12), a confirmar
+
+- **Petisco:** custa 1 e também pode ser jogado, se for parar na mão.
+- **Cachorrinho e Cerberuszinho:** se não houver espaço na mesa, o dano acontece assim mesmo. O Uivo causa o dano mesmo sem carta para remover.
+- **Invocados ao ser removidos** (Cachorrinho, Cerberuszinho e Furão) somem ao morrer, porque a carta já saiu da luta.
+- **Ex Vampiro:** o descarte é obrigatório. No turno do inimigo, a carta sai ao acaso.
+- **Escolhas no turno do inimigo** são sempre ao acaso.
+- **Cupido Demitido:** no empate de custo, sai a carta mais antiga da mão.
+- **Quando liberam:** Contato Fixado e Dessa Vez é Diferente com o segundo baralho; Osso Enterrado, Barriga Cheia, Sumi da Sua Vida e Cerberuszinho com o terceiro.
+- **Bad Boy de Dragão:** também vai para o descarte se causar dano se defendendo.
+- **Mais uma Vez!:** não copia a si mesma.
+- **Freela:** as outras classes podem receber pacotes de Ghosting, Exposed e Red Flag.
+- **Feiticeira:** usa também as magias da E-Ghoul, pela regra de K (as magias dela são todas as do jogo).
+- **Conquistas** que pedem todas as classes agora contam quatro.
+- **Desenhos, vozes e efeitos:** provisórios. Cada Ex é uma criatura: Nerd goblin, Academia orc, Tóxico gosma, Insistente múmia, Músico esqueleto, Ciumento demônio, Outra Cidade homem-peixe e Vampiro.
 
 ## Baralho 3: Cemitério de Pets
 
