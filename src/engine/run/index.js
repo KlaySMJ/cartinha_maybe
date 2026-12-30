@@ -5,7 +5,7 @@ import { CARDS } from '../../data/cards/index.js';
 import { ENEMIES } from '../../data/enemies/index.js';
 import { PASSIVES } from '../../data/passives/index.js';
 import { caracteristicasDe, chance, CLASSES_CONTRATO, nota, PAGA } from '../../data/contratos.js';
-import { BOSS_ROUNDS, LAST_ROUND, MIN_DECK, MOEDA_RODADA, PASSIVE_ROUNDS, PACK_SIZE, QUADRO_ROUNDS, SHOP_COINS, SPECIAL_ROUNDS } from '../../data/config.js';
+import { BEM_MAIS_DIFICIL, BOSS_ROUNDS, LAST_ROUND, MIN_DECK, MOEDA_RODADA, PASSIVE_ROUNDS, PACK_SIZE, QUADRO_ROUNDS, SHOP_COINS, SPECIAL_ROUNDS } from '../../data/config.js';
 import { pick, shuffle } from '../rng.js';
 import { makeBossPassives, makePacks, makePassives, makeSpecials } from './rewards.js';
 import { makeShop, SHOP } from './shop.js';
@@ -62,9 +62,9 @@ export const lutaDe = run => ({ cls: run.cls, deck: run.deck, enemyId: enemyOf(r
 export function contrato(run, id = enemyOf(run), extra = run.quadro?.[run.round] ? run.extra : MOEDA_RODADA) {
   return { nota: CLASSES_CONTRATO[run.nivel || 0], moedas: run.round === LAST_ROUND ? 0 : PAGA[nota(id, null, run.caracteristicas)] + extra };
 }
-// Os dois contratos do quadro. Paga a moeda o chefe mais difícil na média das classes, o mesmo para todas; no empate, o primeiro (a ordem já foi sorteada).
+// Os dois contratos do quadro. Se um chefe é bem mais difícil na média das classes, ele paga a moeda a todas. Se são parecidos, paga o mais difícil para a classe desta run; no empate, o primeiro (a ordem já foi sorteada).
 export function quadroDe(run) {
-  const ids = run.quadro[run.round], p = ids.map(id => chance(id, null, run.caracteristicas)), dono = p[0] <= p[1] ? 0 : 1;
+  const ids = run.quadro[run.round], dif = cls => chance(ids[0], cls, run.caracteristicas) - chance(ids[1], cls, run.caracteristicas), geral = dif(null), dono = (Math.abs(geral) >= BEM_MAIS_DIFICIL ? geral : dif(run.cls)) <= 0 ? 0 : 1;
   return ids.map((id, i) => { const extra = i === dono ? MOEDA_RODADA : 0; return { id, ...contrato(run, id, extra), extra }; });
 }
 export function chooseMission(run, i) { const q = quadroDe(run)[i]; if (!q) throw new Error(t('Escolha inválida.')); run.enemies[run.round - 1] = q.id; run.extra = q.extra; run.stage = 'missao'; }

@@ -21,6 +21,7 @@ export const SHOP_HP = 3; // vida máxima da Marmita
 export const PACK_SIZE = 3; // cartas por pacote, em todas as rodadas (era 2 a partir da 5; voltou a 3 com os inimigos de 30 de vida)
 
 export const QUADRO_ROUNDS = [2, 3, 4, 6, 7]; // Quadro de Missões: nestas rodadas aparecem dois chefes e o jogador escolhe um
+export const BEM_MAIS_DIFICIL = 5; // pontos de vitória, na média das classes, para um chefe do quadro pagar a moeda a todas elas
 export const MOEDA_RODADA = 1; // moeda que toda rodada paga, menos a última. No quadro, só o mais difícil dos dois chefes a paga
 export const FREELA_FROM = 6; // Freela: a partir do pagamento desta rodada, um dos pacotes pode ser de outra classe
 export const FREELA_CHANCE = 0.5;

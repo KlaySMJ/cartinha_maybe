@@ -38,7 +38,7 @@ test('Quadro: rodadas 2, 3, 4, 6 e 7, dois chefes diferentes, e sempre um deles,
   for (const cls in CLASSES) for (let s = 1; s < 40; s++) {
     const run = newRun(s, cls); assert.deepEqual(Object.keys(run.quadro).map(Number), [2, 3, 4, 6, 7]);
     for (const r of [2, 3, 4, 6, 7]) {
-      ate(run, r, 'quadro'); const q = quadroDe(run), [x, y] = q.map(m => chance(m.id, null)); assert.notEqual(q[0].id, q[1].id);
+      ate(run, r, 'quadro'); const q = quadroDe(run), geral = q.map(m => chance(m.id, null)), [x, y] = Math.abs(geral[0] - geral[1]) >= 5 ? geral : q.map(m => chance(m.id, cls)); assert.notEqual(q[0].id, q[1].id);
       assert.equal(q[0].extra + q[1].extra, 1); if (x !== y) assert.deepEqual(q.map(m => m.extra), x < y ? [1, 0] : [0, 1]); assert.equal(q[0].moedas, PAGA[nota(q[0].id, null)] + q[0].extra);
       const antes = run.moedas, i = s % 2; chooseMission(run, i); assert.equal(enemyOf(run), q[i].id); assert.equal(contrato(run).moedas, q[i].moedas);
       winBattle(run, stat(run)); assert.equal(run.moedas, antes + q[i].moedas);

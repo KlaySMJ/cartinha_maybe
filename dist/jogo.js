@@ -7640,6 +7640,7 @@
   var SHOP_HP = 3;
   var PACK_SIZE = 3;
   var QUADRO_ROUNDS = [2, 3, 4, 6, 7];
+  var BEM_MAIS_DIFICIL = 5;
   var MOEDA_RODADA = 1;
   var FREELA_FROM = 6;
   var FREELA_CHANCE = 0.5;
@@ -10409,7 +10410,7 @@
     return { nota: CLASSES_CONTRATO[run2.nivel || 0], moedas: run2.round === LAST_ROUND ? 0 : PAGA[nota(id, null, run2.caracteristicas)] + extra };
   }
   function quadroDe(run2) {
-    const ids2 = run2.quadro[run2.round], p2 = ids2.map((id) => chance(id, null, run2.caracteristicas)), dono2 = p2[0] <= p2[1] ? 0 : 1;
+    const ids2 = run2.quadro[run2.round], dif = (cls2) => chance(ids2[0], cls2, run2.caracteristicas) - chance(ids2[1], cls2, run2.caracteristicas), geral2 = dif(null), dono2 = (Math.abs(geral2) >= BEM_MAIS_DIFICIL ? geral2 : dif(run2.cls)) <= 0 ? 0 : 1;
     return ids2.map((id, i) => {
       const extra = i === dono2 ? MOEDA_RODADA : 0;
       return { id, ...contrato(run2, id, extra), extra };
