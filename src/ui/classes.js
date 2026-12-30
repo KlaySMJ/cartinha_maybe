@@ -7,7 +7,7 @@ import { marca } from './palavras.js';
 const PLANO = {
   cacador: { base: [t('Descartáveis e Ligeiros'), t('Encha a mesa cedo e ataque primeiro.')], novo: [t('Captura'), t('Enfraqueça, capture e jogue como sua.')], terceiro: [t('Safári'), t('Rastreie criaturas e ganhe bônus com elas.')] },
   shinobi: { base: [t('Forja'), t('Melhore a mesma arma a cada turno.')], novo: [t('Veneno'), t('Envenene as grandes e espere agir.')], terceiro: [t('Bate e Volta'), t('Recue as criaturas para repetir os efeitos.')] },
-  eghoul: { base: [t('Ghosting'), t('Descarte para ativar efeitos e traga as cartas de volta.')] },
+  eghoul: { base: [t('Ghosting'), t('Descarte para ativar efeitos e traga as cartas de volta.')], novo: [t('Recaída'), t('Descarte as grandes e invoque barato do descarte.')], terceiro: [t('Pets'), t('Encha o descarte e gaste as cartas dele em efeitos grandes.')] },
   hacker: { base: [t('Magias e bots'), t('Defenda com bots e junte magias no turno.')], novo: [t('Ao Vivo'), t('Gere magias aleatórias e guarde mana.')], terceiro: [t('Bots'), t('Junte Peças e monte um robô enorme.')] },
 };
 export const plano = (cls, k) => PLANO[cls][k];

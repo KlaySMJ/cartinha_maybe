@@ -108,8 +108,8 @@ test('Arqueira: cartas novas', () => {
   for (let seed = 1; seed < 30; seed++) { x = vez('arqueira', ['competicao'], { passives: p, seed, mine: ['substituto', 'substituto', 'substituto'] }); x.p.hp = 50; x.e.turns = 1; x.joga(0); B.endTurn(x.b); x.b.events = []; B.endTurn(x.b); const mortes = tipos(x, 'death').length; assert.equal(x.e.hand.length, mortes ? 2 : 1); comprou += !!mortes; } assert.ok(comprou > 5);
 });
 test('toda magia sorteada funciona nas mãos dos dois lados', () => {
-  for (const id of FEITICOS) for (const cls of ['cacador', 'shinobi', 'hacker']) {
-    const x = setup({ enemy: 'feiticeira', cls, hand: [id], mine: ['cavaleiro', 'orc'], foes: ['caldeirao'] }); x.p.smoke = 1; x.p.lastDead = -1; x.p.scripts = 3; x.p.caught = 'vassoura'; x.p.ultimaRast = 'orc'; x.p.fallenIds = ['orc', 'cavaleiro']; x.e.board[0].hp = 2; x.e.board[0].poison = 2; x.p.deck.push({ uid: 992, id: 'script' }); x.e.hand = [{ uid: 990, id: 'coruja' }];
+  for (const id of FEITICOS) for (const cls of ['cacador', 'shinobi', 'hacker', 'eghoul']) {
+    const x = setup({ enemy: 'feiticeira', cls, hand: [id], mine: ['cavaleiro', 'orc'], foes: ['caldeirao'] }); x.p.smoke = 1; x.p.lastDead = -1; x.p.scripts = 3; x.p.caught = 'vassoura'; x.p.ultimaRast = 'orc'; x.p.fallenIds = ['orc', 'cavaleiro']; x.e.board[0].hp = 2; x.e.board[0].poison = 2; x.p.deck.push({ uid: 992, id: 'script' }); x.e.hand = [{ uid: 990, id: 'coruja' }]; x.p.discard = ['orc', 'fantasminha', 'fantasminha', 'story_apagado'].map((k, i) => ({ uid: 970 + i, id: k })); x.e.discard = ['coruja', 'vassoura', 'coruja'].map((k, i) => ({ uid: 980 + i, id: k })); x.p.hand.push({ uid: 989, id: 'orc' });
     play(x, 0, { targets: (CARDS[id].target || []).map((t, i) => B.validTargets(x.b, 'player', t)[CARDS[id].distintos ? i : 0]) }); x.e.hp = x.p.hp = 60;
     for (let i = 0; i < 6 && !x.b.winner; i++) if (x.b.active === 'enemy') enemyTurn(x.b); else B.endTurn(x.b);
   }
@@ -122,5 +122,7 @@ test('toda magia sorteada funciona nas mãos dos dois lados', () => {
   // estas só saem na hora certa: matar algo de 1 de vida, ter Ímpeto em campo e ter carta cara na mão
   const sai = (id, o, mao = []) => { const x = setup({ enemy: 'feiticeira', ...o }); x.e.passives = []; B.endTurn(x.b); x.e.mana = 2; x.e.hand = [{ uid: 900, id }, ...mao]; enemyTurn(x.b); if (!x.e.hand.some(c => c.uid === 900)) usadas.add(id); };
   sai('script', { mine: ['substituto'] }); sai('bumerangue', { mine: ['substituto'] }); sai('acertou', { mine: ['substituto'] }); sai('disco_praia', { mine: ['substituto'] }); sai('bandeirada', { foes: ['coruja'], mine: ['orc'] }); sai('saida_emergencia', { foes: ['caldeirao', 'polvo'] }); sai('cheat', {}, [{ uid: 901, id: 'golem_rascunho' }]);
+  const mao = [901, 902].map(uid => ({ uid, id: 'coruja' })), cheio = { mine: ['orc', 'orc', 'caldeirao'], foes: ['urso_flechas'] };
+  for (const id of ['story_apagado', 'pega', 'hora_racao', 'mensagem_repetida', 'dar_um_tempo', 'dossie', 'mais_uma_vez']) { const x = setup({ enemy: 'feiticeira', ...cheio }); x.e.passives = []; x.f[0].hp = 1; for (const s of [x.p, x.e]) s.discard = Array.from({ length: 8 }, (_, i) => ({ uid: 950 + i + (s === x.p ? 20 : 0), id: 'coruja' })); B.endTurn(x.b); x.e.mana = 7; x.e.hand = [{ uid: 900, id }, ...mao, { uid: 903, id: 'contatinho' }]; enemyTurn(x.b); if (!x.e.hand.some(c => c.uid === 900)) usadas.add(id); }
   assert.deepEqual(FEITICOS.filter(id => !usadas.has(id)), []);
 });

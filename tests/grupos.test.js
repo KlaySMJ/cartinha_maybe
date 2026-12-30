@@ -88,7 +88,7 @@ test('passivas: 7 por classe e 6 gerais, com desenho, e a oferta evita as da úl
   const quais = c => Object.keys(PASSIVES).filter(id => PASSIVES[id].cls === c && !PASSIVES[id].boss && !PASSIVES[id].terceiro); assert.equal(quais('geral').length, 6);
   for (const cls of PRONTAS) {
     assert.equal(quais(cls).length, 7); let antes = []; const vistas = new Set();
-    for (let s = 1; s < 80; s++) { const run = newRun(s * 7, cls); run.evita = antes; const o = makePassives(run); assert.equal(new Set(o).size, 3); assert.ok(o.every(id => !antes.includes(id))); assert.deepEqual(o.map(id => PASSIVES[id].cls), [cls, cls, 'geral']); antes = o; o.forEach(id => vistas.add(id)); }
+    for (let s = 1; s < 80; s++) { const run = newRun(s * 7, cls, { novas: true }); run.evita = antes; const o = makePassives(run); assert.equal(new Set(o).size, 3); assert.ok(o.every(id => !antes.includes(id))); assert.deepEqual(o.map(id => PASSIVES[id].cls), [cls, cls, 'geral']); antes = o; o.forEach(id => vistas.add(id)); }
     assert.equal(vistas.size, 13);
   }
   for (const id of Object.keys(PASSIVES)) if (PASSIVES[id].cls) assert.ok(drawn().includes('p_' + id), id);

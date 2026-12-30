@@ -117,6 +117,12 @@ const USOS = {
   impressora3d: x => x.se(x.falta('impressora3d')), porta_fundos: x => x.se(x.falta('porta_fundos')), safari_ferias: x => x.se(x.falta('safari_ferias')),
   // E-Ghoul
   tres_manha: x => x.se(x.side.discard.length > 0 && x.side.hand.length <= 5), bloqueado: x => (x.compra ? x.um(x.mata(3) ?? x.foes[0]?.uid) : null), textao: x => x.se(true),
+  story_apagado: x => x.se(x.compra && x.side.hand.length >= 2), saudade: x => x.se(x.side.board.length <= 2), liga_ex: x => x.se(x.side.board.length <= 1), baile_mortos: x => x.se(x.side.board.length <= 1), agora_meu: x => x.se(x.side.board.length <= 2),
+  pega: x => x.se(x.compra && x.side.hand.length >= 2), casamento_relampago: x => x.se(x.side.deck.length > 6 && x.side.hand.length <= 2), mensagem_repetida: x => x.se(x.side.hand.length >= 6 || x.side.hand.some(c => def(c).onDiscard)), pacote_petisco: x => x.se(true), casa_assombrada: x => x.se(x.falta('casa_assombrada')),
+  petisco: x => x.se(x.side.board.length > 0), indireta: x => x.um(x.mata(x.side.turn.descartou ? 4 : 2)), primeira_mordida: x => x.um(x.mata(5) ?? x.foes.find(c => value(x.b, c) >= 7)?.uid), fingir_morto: x => x.um(x.mata(2)),
+  vacuo: x => x.um(x.foes.filter(c => !c.stone && getAtk(x.b, c) >= 2).sort((p, q) => getAtk(x.b, q) - getAtk(x.b, p))[0]?.uid), dossie: x => { const n = Math.min(6, Math.floor(x.b.sides[other(x.s)].discard.length / 2)); return n >= 3 ? [x.mata(n) ?? x.hero] : null; },
+  mudar_ele: x => x.um(x.pronto ?? x.side.board.find(c => !c.home)?.uid), dar_um_tempo: x => x.um(x.ferida(4)), print_vazado: x => x.se(x.side.hand.length <= 6), mais_uma_vez: x => x.se(x.side.hand.length <= 5),
+  hora_racao: x => x.se(x.soma(x.foes) >= 5), sumi_vida: x => x.se(x.soma(x.foes) >= 4), uivo_solitario: x => x.se(x.falta('uivo_solitario')), apedrejamento: x => x.se(x.falta('apedrejamento')),
   // Descobertas
   churrasco: x => x.se(x.side.board.length >= 2), formatar: x => x.se(x.foes.filter(c => !c.mute && (def(c).text || def(c).kw?.length)).length >= 2 || x.mata(1) !== undefined), mapa: x => x.se(x.compra),
   caminhao_zoo: x => x.se(x.falta('caminhao_zoo')), nuvem_particular: x => x.se(x.falta('nuvem_particular')), plano_carreira: x => x.um(x.pronto ?? x.side.board[0]?.uid), ultimo_capitulo: x => x.se(true), encaminhado: x => x.se(true), relatorio_erros: x => x.se(true),

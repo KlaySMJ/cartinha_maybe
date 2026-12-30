@@ -100,8 +100,8 @@ test('Ficha: cartas jogadas sem repetir, chefes vencidos e classes', () => {
   const t = luta({ mao: ['cavaleiro', 'cavaleiro'] }); t.ve(); t.joga(0); t.joga(0); t.ve();
   assert.deepEqual(t.f.cartas, ['cavaleiro']);
   t.f.cartas = Object.keys(CARDS).slice(0, 100); assert.ok(t.pega().includes('cem'));
-  for (const cls of ['cacador', 'shinobi', 'hacker']) registra(t.f, { cls, stage: 'pacote', deck: [], stats: [{ enemyId: 'silverpawn', won: true }, { enemyId: 'lobo', won: false }] });
-  assert.deepEqual(t.f.venceu, { silverpawn: ['cacador', 'shinobi', 'hacker'] });
+  for (const cls of ['cacador', 'shinobi', 'hacker', 'eghoul']) registra(t.f, { cls, stage: 'pacote', deck: [], stats: [{ enemyId: 'silverpawn', won: true }, { enemyId: 'lobo', won: false }] });
+  assert.deepEqual(t.f.venceu, { silverpawn: ['cacador', 'shinobi', 'hacker', 'eghoul'] });
   assert.ok(t.pega().includes('tresbis'));
 });
 

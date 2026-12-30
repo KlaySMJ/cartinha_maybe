@@ -95,7 +95,7 @@ test('Freela: só do pagamento da rodada 6 em diante, um pacote, de outra classe
     for (const f of freelas(newRun(1, cls))) { assert.notEqual(f.cls, cls); assert.notEqual(f.arch, CLASSES[f.cls].novo.arch); for (const id of f.pool) assert.ok(CARDS[id].type !== 'arma' && !/arma|arremesso/i.test(CARDS[id].text || ''), id); }
     for (let s = 1; s < 120; s++) { const run = newRun(s, cls); run.round = 5; assert.ok(makePacks(run).every(p => !p.freela)); run.round = 6; const l = makePacks(run).filter(p => p.freela); assert.ok(l.length <= 1); com += l.length; for (const p of l) assert.ok(p.arch in CLASSES[p.freela].archetypes && p.cards.length === 3); }
   }
-  assert.ok(com > 120 && com < 240, `${com} de 357`); // perto da metade
+  assert.ok(com > 160 && com < 320, `${com} de 476`); // perto da metade
 });
 
 test('Poderes alternativos: três por classe, com condição, e cada um faz o que diz', () => {

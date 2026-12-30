@@ -271,9 +271,17 @@
   };
 
   // src/data/cards/eghoul.js
+  var marca = (extra, cards) => Object.fromEntries(Object.entries(cards).map(([id, c]) => [id, { ...extra, ...c }]));
+  var inimigas = (g2) => g2.theirs().map((c) => c.uid);
   var eghoul = {
-    // Ficha
+    // ---------- Fichas ----------
     fantasminha: criatura("Fantasminha", "👻", 0, 1, 1, { token: true }),
+    aparicao: criatura("Aparição", "👻", 2, 2, 2, { token: true }),
+    petisco: magia("Petisco", "🦴", 1, "Ao jogar ou ao ser removido do descarte: uma criatura sua aleatória recebe +1/+1.", { token: true, needsAlly: 1, play: (g2) => g2.buff(g2.randomAlly(), 1, 1), onRemoved: (g2) => {
+      if (g2.mine().length) g2.buff(g2.randomAlly(), 1, 1);
+    } }),
+    furao: criatura("Furão", "🦦", 3, 3, 3, { token: true, kw: ["Investida"], text: "Ao ser removido do descarte: é invocado.", onRemoved: (g2) => g2.riseRemoved() }),
+    // ---------- Baralho 1: Visualizou e Sumiu ----------
     contatinho: criatura("Contatinho", "💬", 1, 2, 2, { arch: "ghosting", text: "Ao entrar: descarte 1 carta. Ao descartar: cause 1 de dano a um inimigo aleatório.", onEnter: (g2) => g2.discard(), onDiscard: (g2) => g2.damage(g2.randomFoe(), 1) }),
     // ameaca: quanto o inimigo simulado soma ao valor desta criatura na hora de escolher um alvo
     namorado_vampiro: criatura("Namorado Vampiro", "🧛", 1, 1, 2, { arch: "ghosting", ameaca: 4, text: "Uma vez por turno, quando você descarta uma carta, recebe +1/+1.", onMyDiscard: (g2) => {
@@ -283,21 +291,164 @@
     bloqueado: magia("Bloqueado", "🚫", 2, "Ao jogar ou descartar: cause 3 de dano a uma criatura e compre 1 carta.", { arch: "ghosting", target: ["criatura"], play: (g2) => {
       g2.damage(g2.targets[0], 3);
       g2.draw(1);
-    }, onDiscard: (g2) => g2.pickFoe() }),
+    }, onDiscard: (g2) => g2.pickFoe({ compra: 1 }) }),
     ex_ghost: criatura("Ex Ghost", "👻", 2, 2, 3, { arch: "ghosting", text: "Ao descartar: invoque um Fantasminha 1/1.", onDiscard: (g2) => g2.summon("fantasminha") }),
     bff: criatura("BFF", "💅", 3, 3, 3, { arch: "ghosting", text: "Ao entrar: descarte 1 carta. Compre 1 carta.", onEnter: (g2) => g2.discard({ compra: 1 }) }),
     textao: magia("Textão", "📝", 3, "Cause 3 de dano a um inimigo aleatório. Embaralhe no seu baralho 5 cartas aleatórias do seu descarte.", { arch: "ghosting", play: (g2) => {
       g2.damage(g2.randomFoe(), 3);
       g2.recycle(5);
-    } })
+    } }),
+    // ---------- Baralho 2: Recaída. onRevive: "Se for invocado do descarte" ----------
+    ...marca({ inicial: "eghoul", arch: "recaida" }, {
+      story_apagado: magia("Story Apagado", "🗑️", 1, "Descarte 1 carta. Compre 1 carta.", { play: (g2) => g2.discard({ compra: 1 }) }),
+      ex_nerd: criatura("Ex Nerd", "🤓", 1, 1, 2, { text: "Se for invocado do descarte, gere na sua mão uma magia aleatória da E-Ghoul.", onRevive: (g2) => g2.giveSpell(["eghoul"]) }),
+      amiga_falsa: criatura("Amiga Falsa", "🐍", 2, 2, 3, { text: "Ao entrar: descarte 1 carta. Se for uma criatura, recebe +1/+1.", onEnter: (g2) => g2.discard({ por: "amiga_falsa" }), fim: (g2, [c]) => {
+        if (c && g2.def(c).type === "criatura") g2.buff(g2.self, 1, 1);
+      } }),
+      crush_zumbi: criatura("Crush Zumbi", "🧟", 3, 3, 3, { text: "Se for invocado do descarte, recebe +1/+2.", onRevive: (g2) => g2.buff(g2.self, 1, 2) }),
+      saudade: magia("Saudade", "💌", 3, "Invoque do seu descarte uma criatura de custo 5 ou menos.", { needsSpace: true, needsPile: { criatura: true, max: 5 }, play: (g2) => g2.callBack({ max: 5 }) }),
+      ex_academia: criatura("Ex da Academia", "🏋️", 5, 5, 6, { kw: ["Atropelar"], text: "Se for invocado do descarte, tem Investida.", onRevive: (g2) => g2.temp(g2.self, 0, "Investida") }),
+      ex_toxico: criatura("Ex Tóxico", "☣️", 5, 5, 5, { text: "Se for invocado do descarte, cause 2 de dano a todas as criaturas inimigas.", onRevive: (g2) => g2.damageMany(inimigas(g2), 2) })
+    }),
+    // ---------- Baralho 3: Cemitério de Pets ----------
+    ...marca({ inicial: "eghoul", arch: "pets", terceiro: true }, {
+      pega: magia("Pega!", "🎾", 1, "Descarte até 2 cartas. Compre a mesma quantidade.", { play: (g2) => g2.discard({ n: 2, min: 0, por: "pega" }), fim: (g2, l2) => {
+        if (l2.length) g2.draw(l2.length);
+      } }),
+      cachorrinho: criatura("Cachorrinho", "🐶", 2, 2, 2, { text: "Ao entrar: descarte 1 carta. Ao ser removido do descarte: é invocado e causa 1 de dano a todos os inimigos. Uma vez por luta.", onEnter: (g2) => g2.discard(), onRemoved: (g2) => {
+        g2.riseRemoved();
+        g2.hitAll(1);
+      } }),
+      ursinho_suspeito: criatura("Ursinho Suspeito", "🧸", 2, 1, 4, { text: "No início do seu turno, remova 1 carta do seu descarte.", onTurnStart: (g2) => g2.removeCards({ n: 1 }) }),
+      hamster_imortal: criatura("Hamster Imortal", "🐹", 2, 2, 3, { text: "Ao entrar: remova até 2 cartas do seu descarte. Recebe +1/+1 para cada uma.", onEnter: (g2) => g2.removeCards({ n: 2, min: 0, por: "hamster_imortal" }), fim: (g2, l2) => {
+        if (l2.length) g2.buff(g2.self, l2.length, l2.length);
+      } }),
+      uivo_solitario: campo("Uivo Solitário", "🌕", 2, "Por 3 turnos: no fim do seu turno, remova 1 carta do seu descarte e cause 1 de dano a todos os inimigos.", { turns: 3, onClose: (g2) => g2.removeCards({ n: 1, por: "uivo_solitario" }), fim: (g2) => g2.hitAll(1) }),
+      caramelo: criatura("Caramelo Desenterrado", "🐕", 3, 3, 3, { text: "Ao entrar: se você removeu uma carta do descarte neste turno, destrua uma criatura inimiga.", onEnter: (g2) => {
+        if (g2.side.turn.removeu) g2.pickFoe({ efeito: "destruir", por: "caramelo" });
+      } }),
+      poodle_inferno: criatura("Poodle do Inferno", "🐩", 4, 3, 4, { text: "Ao entrar: remova até 3 cartas do seu descarte. Cause 1 de dano a todas as criaturas inimigas para cada uma.", onEnter: (g2) => g2.removeCards({ n: 3, min: 0, por: "poodle_inferno" }), fim: (g2, l2) => {
+        if (l2.length) g2.damageMany(inimigas(g2), l2.length);
+      } }),
+      hora_racao: magia("Hora da Ração", "🥣", 4, "Remova 2 cartas do seu descarte. Destrua 2 criaturas inimigas aleatórias.", { needsPile: { n: 2 }, needsFoeCreature: true, play: (g2) => g2.removeCards({ n: 2, por: "hora_racao" }), fim: (g2) => g2.destroyMany(g2.sampleCreatures(2)) })
+    }),
+    // ---------- Recompensas: Ghosting ----------
+    ...marca({ arch: "ghosting" }, {
+      indireta: magia("Indireta", "💅", 1, "Cause 2 de dano a uma criatura. Se você descartou uma carta neste turno, cause 4.", { target: ["criatura"], play: (g2) => g2.damage(g2.targets[0], g2.side.turn.descartou ? 4 : 2) }),
+      ex_insistente: criatura("Ex Insistente", "📲", 1, 1, 2, { text: "Ao descartar: no fim do turno, volta para a sua mão.", onDiscard: (g2) => g2.returnLater() }),
+      mensagem_repetida: magia("Mensagem Repetida", "🔁", 3, "Descarte 1 carta. O Ao descartar dela ativa duas vezes.", { play: (g2) => g2.discard({ dobra: true }) }),
+      vacuo: magia("Deixou no Vácuo", "🕳️", 2, "Ao jogar ou descartar: uma criatura inimiga perde o próximo ataque.", { target: ["inimiga"], play: (g2) => g2.distract(g2.targets[0]), onDiscard: (g2) => g2.pickFoe({ efeito: "vacuo" }) }),
+      fantasma_espiao: criatura("Fantasma Espião", "🕵️", 3, 2, 4, { text: "Uma vez por turno, quando você descarta uma carta, cause 1 de dano a 2 criaturas inimigas aleatórias.", onMyDiscard: (g2) => {
+        if (g2.theirs().length && g2.once()) g2.damageMany(g2.sampleCreatures(2), 1);
+      } }),
+      amiga_gotica: criatura("Amiga Gótica", "🖤", 4, 3, 4, { text: "Ao entrar: descarte 1 carta. Invoque uma Aparição 2/2.", onEnter: (g2) => {
+        g2.discard();
+        g2.summon("aparicao");
+      } })
+    }),
+    // ---------- Recompensas: Recaída ----------
+    ...marca({ arch: "recaida", novo: true }, {
+      cupido_demitido: criatura("Cupido Demitido", "💘", 2, 2, 3, { text: "Ao entrar: descarte sua carta de maior custo. Recebe +1/+1.", onEnter: (g2) => {
+        const c = [...g2.side.hand].sort((x, y) => g2.def(y).cost - g2.def(x).cost)[0];
+        if (c && g2.discardCard(c.uid)) g2.buff(g2.self, 1, 1);
+      } }),
+      dar_um_tempo: magia("Dar um Tempo", "⏳", 3, "Uma criatura sua em campo vai para o descarte e é invocada de lá na hora, com a vida cheia.", { target: ["aliada"], play: (g2) => g2.refresh(g2.targets[0]) }),
+      liga_ex: magia("Liga dos Ex", "🤝", 3, "Invoque do seu descarte duas criaturas de custo 2 ou menos.", { needsSpace: true, needsPile: { criatura: true, max: 2 }, play: (g2) => g2.callBack({ n: 2, max: 2 }) }),
+      ex_musico: criatura("Ex Músico", "🎸", 4, 4, 4, { text: "Se for invocado do descarte, compre 1 carta.", onRevive: (g2) => g2.draw(1) }),
+      ex_ciumento: criatura("Ex Ciumento", "😠", 4, 3, 5, { text: "Se for invocado do descarte, destrua a criatura inimiga com menos vida.", onRevive: (g2) => {
+        const c = g2.theirs().filter((x) => x.hp > 0).sort((x, y) => x.hp - y.hp)[0];
+        if (c) g2.destroy(c.uid);
+      } }),
+      ex_cidade: criatura("Ex de Outra Cidade", "🧳", 2, 2, 2, { text: 'Ao entrar: coloque no seu descarte duas criaturas aleatórias que tenham "Se for invocado do descarte".', onEnter: (g2) => {
+        const a = g2.oneOf(QUE_VOLTAM);
+        g2.bury([a, g2.oneOf(QUE_VOLTAM.filter((id) => id !== a))]);
+      } })
+    }),
+    // ---------- Recompensas: Pets ----------
+    ...marca({ arch: "pets", terceiro: true }, {
+      peixinho: criatura("Peixinho da Descarga", "🐟", 1, 1, 2, { text: "Ao ser removido do descarte: compre 1 carta.", onRemoved: (g2) => g2.draw(1) }),
+      pacote_petisco: magia("Pacote de Petisco", "🦴", 1, "Coloque 2 Petiscos no seu descarte. Ao ser removido, cada um dá +1/+1 a uma criatura sua aleatória.", { play: (g2) => g2.bury(["petisco", "petisco"]) }),
+      fingir_morto: magia("Fingir de Morto", "🙃", 2, "Remova 1 carta do seu descarte. Cause a uma criatura dano igual ao custo dela mais 1.", { target: ["criatura"], needsPile: { n: 1 }, play: (g2) => g2.removeCards({ n: 1, por: "fingir_morto", targets: g2.targets }), fim: (g2, [c]) => {
+        if (c) g2.damage(g2.targets[0], g2.def(c).cost + 1);
+      } }),
+      jabuti: criatura("Jabuti Preguiçoso", "🐢", 3, 1, 6, { text: "Uma vez por turno, quando você remove uma carta do seu descarte, restaure 2 de vida.", onMyRemove: (g2) => {
+        if (g2.once()) g2.heal(2);
+      } }),
+      coelha_zumbi: criatura("Coelha Zumbi", "🐰", 3, 2, 3, { kw: ["Ímpeto"], text: "Ao entrar: você e o inimigo descartam 1 carta.", onEnter: (g2) => {
+        g2.discard();
+        g2.foeDiscard(1);
+      } }),
+      cria_devorador: criatura("Cria de Devorador de Mentes", "🐙", 4, 3, 4, { text: "Ao entrar: remova até 2 cartas do seu descarte. O inimigo descarta 1 carta aleatória para cada uma.", onEnter: (g2) => g2.removeCards({ n: 2, min: 0, por: "cria_devorador" }), fim: (g2, l2) => {
+        g2.foeDiscard(l2.length);
+      } })
+    }),
+    // ---------- Recompensas: Red Flag ----------
+    ...marca({ arch: "redflag" }, {
+      mudar_ele: magia("Eu Consigo Mudar Ele", "🛠️", 1, "Uma criatura sua recebe +3/+3. Embaralhe 1 carta da sua mão no baralho.", { target: ["aliada"], play: (g2) => {
+        g2.buff(g2.targets[0], 3, 3);
+        g2.shuffleHand();
+      } }),
+      bad_boy: criatura("Bad Boy de Dragão", "🏍️", 2, 4, 5, { vaiEmbora: true, text: "Depois de causar dano, vai para o seu descarte." }),
+      primeira_mordida: magia("Amor à Primeira Mordida", "🫦", 2, "Cause 5 de dano a uma criatura. Descarte 1 carta.", { target: ["criatura"], play: (g2) => {
+        g2.damage(g2.targets[0], 5);
+        g2.discard();
+      } }),
+      poeta_maldito: criatura("Poeta Maldito", "🥀", 3, 3, 5, { text: "No fim do seu turno, a carta do topo do seu baralho vai para o descarte.", onTurnEnd: (g2) => g2.mill() }),
+      casamento_relampago: magia("Casamento Relâmpago", "💍", 3, "Descarte a sua mão. Compre 3 cartas.", { play: (g2) => {
+        g2.discardHand();
+        g2.draw(3);
+      } }),
+      dragao_possessivo: criatura("Dragão Possessivo", "🐉", 5, 6, 6, { kw: ["Ímpeto", "Atropelar"], text: "Ao entrar: descarte a sua mão.", onEnter: (g2) => g2.discardHand() })
+    }),
+    // ---------- Recompensas: Exposed ----------
+    ...marca({ arch: "exposed" }, {
+      print_vazado: magia("Print Vazado", "📸", 2, "O inimigo descarta 1 carta aleatória. Gere uma cópia dela na sua mão.", { needsFoeHand: true, play: (g2) => {
+        const [c] = g2.foeDiscard(1);
+        if (c) g2.give(c.id);
+      } }),
+      fofoqueira: criatura("Fofoqueira da Torre", "🗣️", 2, 2, 3, { text: "Ao entrar: escolha 1 carta do descarte do inimigo. Ela vai para o seu descarte.", onEnter: (g2) => g2.gossip() }),
+      detetive: criatura("Detetive Particular", "🔍", 3, 2, 4, { text: "No início do seu turno, a carta do topo do baralho do inimigo vai para o descarte dele. Se for uma criatura, recebe +1/+1.", onTurnStart: (g2) => {
+        const c = g2.millFoe();
+        if (c && g2.def(c).type === "criatura") g2.buff(g2.self, 1, 1);
+      } }),
+      dossie: magia("Dossiê Completo", "🗂️", 3, "Cause a um inimigo 1 de dano para cada 2 cartas no descarte do inimigo, até 6.", { target: ["inimigo"], needsPile: { n: 2, dele: true }, play: (g2) => g2.damage(g2.targets[0], Math.min(6, Math.floor(g2.foePile() / 2))) }),
+      apedrejamento: campo("Apedrejamento", "🪨", 3, "Por 3 turnos: no fim do turno do inimigo, ele descarta 1 carta aleatória. Se não tiver, sofre 2 de dano.", { turns: 3, onFoeEnd: (g2) => {
+        if (!g2.foeDiscard(1).length) g2.damage(g2.foeHero, 2);
+      } }),
+      agora_meu: magia("Agora é Meu!", "🫳", 4, "Invoque do seu lado uma criatura de custo 4 ou menos do descarte do inimigo.", { needsSpace: true, needsPile: { criatura: true, max: 4, dele: true }, play: (g2) => g2.callBack({ max: 4, dele: true }) })
+    }),
+    // ---------- Especiais ----------
+    ...marca({ special: "eghoul" }, {
+      casa_assombrada: campo("Casa Assombrada", "🏚️", 3, "Por 3 turnos: as cartas que você Revirar custam 2 a menos, e Revirar mostra 1 opção a menos.", { turns: 3, rummageSaving: 2, rummageLess: 1 }),
+      ex_vampiro: criatura("Ex Vampiro", "🧛", 3, 4, 2, { kw: ["Investida"], text: "Uma vez por luta, ao morrer, descarte 1 carta para invocá-lo de novo.", onDeath: (g2) => {
+        const k = "ex_vampiro" + g2.self;
+        if (g2.side.once[k] || !g2.side.hand.length || !g2.inDiscard()) return;
+        g2.side.once[k] = true;
+        g2.discard({ por: "ex_vampiro" });
+      }, fim: (g2, [c]) => {
+        if (c) g2.fromPile(g2.self);
+      } }),
+      mais_uma_vez: magia("Mais uma Vez!", "🎤", 3, "Escolha 2 cartas do seu descarte. Gere uma cópia de uma na sua mão e uma cópia da outra no descarte.", { needsPile: { n: 2 }, play: (g2) => g2.copyPile(["mao", "descarte"]) }),
+      rainha_drama: criatura("Rainha do Drama", "👑", 4, 3, 5, { dobraDescarte: true, text: "Uma vez por turno, um Ao descartar seu ativa duas vezes." }),
+      sumi_vida: magia("Sumi da Sua Vida", "💨", 4, "Ao jogar ou ao ser removida do descarte: destrua uma criatura inimiga aleatória.", { terceiro: true, needsFoeCreature: true, play: (g2) => g2.destroy(g2.randomFoeCreature()), onRemoved: (g2) => g2.destroy(g2.randomFoeCreature()) }),
+      noiva_carnical: criatura("Noiva Carniçal", "👰", 5, 4, 4, { text: "Ao entrar: invoque do seu descarte duas criaturas de custo 3 ou menos.", onEnter: (g2) => g2.callBack({ n: 2, max: 3 }) }),
+      cerberuszinho: criatura("Cerberuszinho", "🐕‍🦺", 5, 5, 5, { terceiro: true, kw: ["Investida"], text: "Ao ser removido do descarte: é invocado e causa 3 de dano a um inimigo aleatório, duas vezes. Ao morrer: coloque uma cópia dele no seu descarte. A cópia não deixa outra.", onRemoved: (g2) => {
+        g2.riseRemoved();
+        for (let i = 0; i < 2; i++) g2.damage(g2.randomFoe(), 3);
+      }, onDeath: (g2, c) => {
+        if (!c.copia) g2.bury(["cerberuszinho"], { copia: true });
+      } }),
+      baile_mortos: magia("Baile dos Mortos", "🪩", 6, "Encha a sua mesa com criaturas aleatórias do seu descarte.", { needsSpace: true, needsPile: { criatura: true }, play: (g2) => g2.fillFromPile() })
+    })
   };
+  var QUE_VOLTAM = Object.keys(eghoul).filter((id) => eghoul[id].onRevive);
 
   // src/data/cards/novos.js
-  var marca = (extra, cards) => Object.fromEntries(Object.entries(cards).map(([id, c]) => [id, { ...c, ...extra }]));
+  var marca2 = (extra, cards) => Object.fromEntries(Object.entries(cards).map(([id, c]) => [id, { ...c, ...extra }]));
   var TIPO = { minhoca: "descartaveis", avestruz: "ligeiros", mamute: "brutamontes", vapor: "sombras", reacao: "spam", moderador: "malware" };
   var QUINTO = { cacador: "captura", shinobi: "veneno", hacker: "aovivo" };
   var iniciais = (cls2, cards) => Object.fromEntries(Object.entries(cards).map(([id, c]) => [id, { ...c, inicial: cls2, arch: TIPO[id] ?? QUINTO[cls2] }]));
-  var recompensas = (cards) => marca({ novo: true }, cards);
+  var recompensas = (cards) => marca2({ novo: true }, cards);
   var TODAS = ["cacador", "shinobi", "hacker"];
   var vivo = (g2, uid) => g2.theirs().some((c) => c.uid === uid && c.hp > 0);
   var novosCacador = {
@@ -488,10 +639,10 @@
   };
 
   // src/data/cards/terceiros.js
-  var marca2 = (extra, cards) => Object.fromEntries(Object.entries(cards).map(([id, c]) => [id, { ...c, terceiro: true, ...extra }]));
-  var iniciais2 = (cls2, arch, cards) => marca2({ inicial: cls2, arch }, cards);
-  var recompensas2 = (arch, cards) => marca2({ arch }, cards);
-  var especiais = (cls2, cards) => marca2({ special: cls2 }, cards);
+  var marca3 = (extra, cards) => Object.fromEntries(Object.entries(cards).map(([id, c]) => [id, { ...c, terceiro: true, ...extra }]));
+  var iniciais2 = (cls2, arch, cards) => marca3({ inicial: cls2, arch }, cards);
+  var recompensas2 = (arch, cards) => marca3({ arch }, cards);
+  var especiais = (cls2, cards) => marca3({ special: cls2 }, cards);
   var R = ["Recuar"];
   var terceiros = {
     // ---------- Fichas do Hacker ----------
@@ -1276,6 +1427,62 @@
   // src/idiomas/en.js
   var en = {
     cartas: {
+      aparicao: ["Apparition"],
+      petisco: ["Treat", "When played or removed from the discard pile: a random creature of yours gains +1/+1."],
+      furao: ["Ferret", "When removed from the discard pile: it is summoned."],
+      story_apagado: ["Deleted Story", "Discard 1 card. Draw 1 card."],
+      ex_nerd: ["Nerdy Ex", "If summoned from the discard pile, add a random E-Ghoul spell to your hand."],
+      amiga_falsa: ["Frenemy", "On play: discard 1 card. If it is a creature, gains +1/+1."],
+      crush_zumbi: ["Zombie Crush", "If summoned from the discard pile, gains +1/+2."],
+      saudade: ["Miss You", "Summon a creature that costs 5 or less from your discard pile."],
+      ex_academia: ["Gym Bro Ex", "If summoned from the discard pile, has Charge."],
+      ex_toxico: ["Toxic Ex", "If summoned from the discard pile, deal 2 damage to all enemy creatures."],
+      pega: ["Fetch!", "Discard up to 2 cards. Draw the same number."],
+      cachorrinho: ["Puppy", "On play: discard 1 card. When removed from the discard pile: it is summoned and deals 1 damage to all enemies. Once per battle."],
+      ursinho_suspeito: ["Suspicious Teddy", "At the start of your turn, remove 1 card from your discard pile."],
+      hamster_imortal: ["Immortal Hamster", "On play: remove up to 2 cards from your discard pile. Gains +1/+1 for each one."],
+      uivo_solitario: ["Lonely Howl", "For 3 turns: at the end of your turn, remove 1 card from your discard pile and deal 1 damage to all enemies."],
+      caramelo: ["Unearthed Mutt", "On play: if you removed a card from the discard pile this turn, destroy an enemy creature."],
+      poodle_inferno: ["Hellpoodle", "On play: remove up to 3 cards from your discard pile. Deal 1 damage to all enemy creatures for each one."],
+      hora_racao: ["Feeding Time", "Remove 2 cards from your discard pile. Destroy 2 random enemy creatures."],
+      indireta: ["Subtweet", "Deal 2 damage to a creature. If you discarded a card this turn, deal 4."],
+      ex_insistente: ["Clingy Ex", "On discard: at the end of the turn, returns to your hand."],
+      mensagem_repetida: ["Double Text", "Discard 1 card. Its On discard activates twice."],
+      vacuo: ["Left on Read", "On playing or discarding this: an enemy creature loses its next attack."],
+      fantasma_espiao: ["Spy Ghost", "Once per turn, when you discard a card, deal 1 damage to 2 random enemy creatures."],
+      amiga_gotica: ["Goth Friend", "On play: discard 1 card. Summon a 2/2 Apparition."],
+      cupido_demitido: ["Fired Cupid", "On play: discard your highest-cost card. Gains +1/+1."],
+      dar_um_tempo: ["Taking a Break", "A creature of yours in play goes to the discard pile and is summoned from there right away, at full health."],
+      liga_ex: ["League of Exes", "Summon two creatures that cost 2 or less from your discard pile."],
+      ex_musico: ["Musician Ex", "If summoned from the discard pile, draw 1 card."],
+      ex_ciumento: ["Jealous Ex", "If summoned from the discard pile, destroy the enemy creature with the least health."],
+      ex_cidade: ["Long-Distance Ex", 'On play: put two random creatures with "If summoned from the discard pile" into your discard pile.'],
+      peixinho: ["Flushed Goldfish", "When removed from the discard pile: draw 1 card."],
+      pacote_petisco: ["Bag of Treats", "Put 2 Treats into your discard pile. When removed, each gives +1/+1 to a random creature of yours."],
+      fingir_morto: ["Play Dead", "Remove 1 card from your discard pile. Deal to a creature damage equal to its cost plus 1."],
+      jabuti: ["Lazy Tortoise", "Once per turn, when you remove a card from your discard pile, restore 2 health."],
+      coelha_zumbi: ["Zombie Bunny", "On play: you and the enemy discard 1 card."],
+      cria_devorador: ["Baby Mind Eater", "On play: remove up to 2 cards from your discard pile. The enemy discards 1 random card for each one."],
+      mudar_ele: ["I Can Fix Him", "A creature of yours gains +3/+3. Shuffle 1 card from your hand into your deck."],
+      bad_boy: ["Dragon Bad Boy", "After dealing damage, goes to your discard pile."],
+      primeira_mordida: ["Love at First Bite", "Deal 5 damage to a creature. Discard 1 card."],
+      poeta_maldito: ["Cursed Poet", "At the end of your turn, the top card of your deck goes to the discard pile."],
+      casamento_relampago: ["Shotgun Wedding", "Discard your hand. Draw 3 cards."],
+      dragao_possessivo: ["Possessive Dragon", "On play: discard your hand."],
+      print_vazado: ["Leaked Screenshot", "The enemy discards 1 random card. Add a copy of it to your hand."],
+      fofoqueira: ["Tower Gossip", "On play: choose 1 card from the enemy's discard pile. It goes to your discard pile."],
+      detetive: ["Private Detective", "At the start of your turn, the top card of the enemy's deck goes to their discard pile. If it is a creature, gains +1/+1."],
+      dossie: ["Full Dossier", "Deal to an enemy 1 damage for every 2 cards in the enemy's discard pile, up to 6."],
+      apedrejamento: ["Public Stoning", "For 3 turns: at the end of the enemy's turn, they discard 1 random card. If they have none, they take 2 damage."],
+      agora_meu: ["Mine Now!", "Summon on your side a creature that costs 4 or less from the enemy's discard pile."],
+      casa_assombrada: ["Haunted House", "For 3 turns: the cards you Rummage cost 2 less, and Rummage shows 1 fewer option."],
+      ex_vampiro: ["Vampire Ex", "Once per battle, on dying, discard 1 card to summon it again."],
+      mais_uma_vez: ["One More Time!", "Choose 2 cards from your discard pile. Add a copy of one to your hand and a copy of the other to the discard pile."],
+      rainha_drama: ["Drama Queen", "Once per turn, an On discard of yours activates twice."],
+      sumi_vida: ["Out of Your Life", "When played or removed from the discard pile: destroy a random enemy creature."],
+      noiva_carnical: ["Ghoul Bride", "On play: summon two creatures that cost 3 or less from your discard pile."],
+      cerberuszinho: ["Lil' Cerberus", "When removed from the discard pile: it is summoned and deals 3 damage to a random enemy, twice. On death: put a copy of it into your discard pile. The copy leaves no other."],
+      baile_mortos: ["Dead Man's Ball", "Fill your board with random creatures from your discard pile."],
       fantasminha: ["Lil' Ghost"],
       contatinho: ["Side Chat", "On play: discard 1 card. On discard: deal 1 damage to a random enemy."],
       namorado_vampiro: ["Vampire Boyfriend", "Once per turn, when you discard a card, gains +1/+1."],
@@ -1835,6 +2042,15 @@
       parque: ["Mostly Safe Park", "Track two creatures that cost 5 or less. The chosen ones enter play directly, without activating On play."]
     },
     passivas: {
+      lista_contatos: ["Contact List", "Rummage shows 4 cards instead of 3."],
+      ultima_mensagem: ["Last Message", "In each battle, the first On discard activates twice."],
+      contato_emergencia: ["Emergency Contact", "In each battle, the first card you Rummage costs 2 less."],
+      figurinha: ["Sticker", "For every 2 cards you discard, restore 1 health to a random allied character."],
+      fantasma_grudento: ["Clingy Ghost", "Start each battle with a 1/1 Lil' Ghost in play."],
+      contato_fixado: ["Pinned Contact", "At the start of each battle, a random creature from your deck goes to the discard pile."],
+      dessa_vez: ["This Time It's Different", "In each battle, the first creature summoned from your discard pile gains +2/+2."],
+      osso_enterrado: ["Buried Bone", "Start each battle with a Puppy in the discard pile."],
+      barriga_cheia: ["Full Belly", "Every 2 turns, on removing a card from your discard pile, restore 2 health."],
       contatos_antigos: ["Old Contacts", "The first time you discard a card each turn, Rummage."],
       reposicao: ["Replacement Hire", "The first time each turn one of your creatures dies, your next creature costs 1 less. Only applies to one creature per turn."],
       equipe: ["Full Team", "Start each battle with a 1/1 Substitute in play."],
@@ -1946,6 +2162,55 @@
       "Rastrear": { nome: "Track", forma: "[Tt]rack(?:ed)?", texto: "3 creatures from the game appear, one of them from the boss of the battle, if there is one. Choose one: a copy goes to your hand. It is a tracked creature." }
     },
     textos: {
+      "Recaída": "Relapse",
+      "Suma com o ex, sinta falta e chame de volta.": "Ghost your ex, miss them and call them back.",
+      "Cemitério de Pets": "Pet Cemetery",
+      "Eles voltaram, e voltaram com fome.": "They came back, and they came back hungry.",
+      "Exposed": "Exposed",
+      "Red Flag": "Red Flag",
+      "Pets": "Pets",
+      "Descarte 1 carta. Compre 1 carta.": "Discard 1 card. Draw 1 card.",
+      "Descarte 60 cartas com a E-Ghoul.": "Discard 60 cards with the E-Ghoul.",
+      "Soltar o Furão": "Release the Ferret",
+      "Coloque um Furão 3/3 com Investida no seu descarte. Ao ser removido de lá, ele é invocado.": "Put a 3/3 Ferret with Charge into your discard pile. When removed from there, it is summoned.",
+      "Invoque 25 criaturas do descarte com a E-Ghoul.": "Summon 25 creatures from the discard pile with the E-Ghoul.",
+      "Nenhuma criatura de custo {0} ou menos no seu descarte.": "No creature that costs {0} or less in your discard pile.",
+      "Sua mão está vazia.": "Your hand is empty.",
+      "{0}: removeu do descarte: {1}.": "{0}: removed from the discard pile: {1}.",
+      "{0}: {1} foi do baralho para o descarte.": "{0}: {1} went from the deck to the discard pile.",
+      "{0}: entrou no descarte: {1}.": "{0}: entered the discard pile: {1}.",
+      "{0}: {1} veio do descarte do inimigo.": "{0}: {1} came from the enemy's discard pile.",
+      "Nenhuma criatura de custo {0} ou menos no descarte do inimigo.": "No creature that costs {0} or less in the enemy's discard pile.",
+      "Nenhuma criatura no seu descarte.": "No creature in your discard pile.",
+      "Precisa de {0} {0|carta|cartas} no descarte do inimigo.": "Needs {0} {0|card|cards} in the enemy's discard pile.",
+      "Precisa de {0} {0|carta|cartas} no seu descarte.": "Needs {0} {0|card|cards} in your discard pile.",
+      "Descarte as grandes e invoque barato do descarte.": "Discard the big ones and summon them cheaply from the discard pile.",
+      "Encha o descarte e gaste as cartas dele em efeitos grandes.": "Fill the discard pile and spend its cards on big effects.",
+      "removida do descarte": "removed from the discard pile",
+      "do baralho para o descarte": "from the deck to the discard pile",
+      "entrou no descarte": "entered the discard pile",
+      "voltou do descarte": "came back from the discard pile",
+      "Escolha a criatura que perde o próximo ataque.": "Choose the creature that loses its next attack.",
+      "Escolha até {0} cartas da sua mão para descartar.": "Choose up to {0} cards from your hand to discard.",
+      "Escolha {0} cartas da sua mão para descartar.": "Choose {0} cards from your hand to discard.",
+      "Escolha 1 carta da sua mão para descartar.": "Choose 1 card from your hand to discard.",
+      "Remover do descarte": "Remove from the discard pile",
+      "Escolha até {0} cartas.": "Choose up to {0} cards.",
+      "Escolha {0} {0|carta|cartas}.": "Choose {0} {0|card|cards}.",
+      "Elas saem do descarte até o fim da luta.": "They leave the discard pile until the end of the battle.",
+      "Embaralhar": "Shuffle",
+      "Escolha 1 carta da sua mão para embaralhar no baralho.": "Choose 1 card from your hand to shuffle into your deck.",
+      "Escolha 1 carta do seu descarte. Ela vai para a sua mão.": "Choose 1 card from your discard pile. It goes to your hand.",
+      "Descarte do inimigo": "Enemy's discard pile",
+      "Chamar de volta": "Call back",
+      "Escolha {0} criaturas. Elas entram em campo.": "Choose {0} creatures. They enter play.",
+      "O Ao entrar não ativa.": "On play does not activate.",
+      "Escolha 1 carta. Ela vai para o seu descarte.": "Choose 1 card. It goes to your discard pile.",
+      "Copiar": "Copy",
+      "Escolha 2 cartas. A cópia da primeira vai para a sua mão, e a da segunda, para o descarte.": "Choose 2 cards. The copy of the first goes to your hand, and the copy of the second, to the discard pile.",
+      "Mão": "Hand",
+      "Confirmar {0} de {1}": "Confirm {0} of {1}",
+      "Nenhuma": "None",
       "E-Ghoul": "E-Ghoul",
       "Fala com os mortos. Eles visualizam e não respondem.": "She texts the dead. They leave her on read.",
       "Visualizou e Sumiu": "Left on Read",
@@ -1953,16 +2218,12 @@
       "Oi, Sumido": "Hey, Stranger",
       "Escolha uma criatura de custo 3 ou menos no seu descarte e invoque-a.": "Choose a creature that costs 3 or less in your discard pile and summon it.",
       "cartas descartadas": "cards discarded",
-      "Nenhuma criatura de custo 3 ou menos no seu descarte.": "No creature that costs 3 or less in your discard pile.",
       "{0}: descartou {1}.": "{0}: discarded {1}.",
       "descartada": "discarded",
       "Descarte para ativar efeitos e traga as cartas de volta.": "Discard to trigger effects, then bring the cards back.",
       "Depois, ainda falta uma escolha.": "After this, there is one more choice.",
       "Ela custa {0} a menos neste turno.": "It costs {0} less this turn.",
       "Depois, você compra {0} {0|carta|cartas}.": "Then you draw {0} {0|card|cards}.",
-      "Escolha uma carta da sua mão para descartar.": "Choose a card from your hand to discard.",
-      "Escolha uma carta do seu descarte. Ela vai para a sua mão.": "Choose a card from your discard pile. It goes to your hand.",
-      "Escolha quem volta do descarte. A criatura entra em campo e espera um turno para atacar.": "Choose who comes back from the discard pile. The creature enters play and waits a turn to attack.",
       "Escolha a criatura que sofre 3 de dano.": "Choose the creature that takes 3 damage.",
       "−{0} no próximo turno": "−{0} next turn",
       "1 de dano no fim de cada turno do oponente. Ainda dura {0} {0|turno|turnos}.": "1 damage at the end of each of the opponent's turns. {0} {0|turn|turns} left.",
@@ -3090,6 +3351,62 @@
   // src/idiomas/es.js
   var es = {
     cartas: {
+      aparicao: ["Aparición"],
+      petisco: ["Premio", "Al jugarla o al ser removida del descarte: una criatura tuya aleatoria recibe +1/+1."],
+      furao: ["Hurón", "Al ser removido del descarte: es invocado."],
+      story_apagado: ["Historia Borrada", "Descarta 1 carta. Roba 1 carta."],
+      ex_nerd: ["Ex Nerd", "Si es invocado del descarte, genera en tu mano un hechizo aleatorio de la E-Ghoul."],
+      amiga_falsa: ["Amiga Falsa", "Al entrar: descarta 1 carta. Si es una criatura, recibe +1/+1."],
+      crush_zumbi: ["Crush Zombi", "Si es invocado del descarte, recibe +1/+2."],
+      saudade: ["Te Extraño", "Invoca de tu descarte una criatura de costo 5 o menos."],
+      ex_academia: ["Ex del Gimnasio", "Si es invocado del descarte, tiene Embestida."],
+      ex_toxico: ["Ex Tóxico", "Si es invocado del descarte, inflige 2 de daño a todas las criaturas enemigas."],
+      pega: ["¡Ve por Ella!", "Descarta hasta 2 cartas. Roba la misma cantidad."],
+      cachorrinho: ["Cachorrito", "Al entrar: descarta 1 carta. Al ser removido del descarte: es invocado e inflige 1 de daño a todos los enemigos. Una vez por combate."],
+      ursinho_suspeito: ["Osito Sospechoso", "Al inicio de tu turno, remueve 1 carta de tu descarte."],
+      hamster_imortal: ["Hámster Inmortal", "Al entrar: remueve hasta 2 cartas de tu descarte. Recibe +1/+1 por cada una."],
+      uivo_solitario: ["Aullido Solitario", "Por 3 turnos: al final de tu turno, remueve 1 carta de tu descarte e inflige 1 de daño a todos los enemigos."],
+      caramelo: ["Firulais Desenterrado", "Al entrar: si removiste una carta del descarte este turno, destruye una criatura enemiga."],
+      poodle_inferno: ["Caniche del Infierno", "Al entrar: remueve hasta 3 cartas de tu descarte. Inflige 1 de daño a todas las criaturas enemigas por cada una."],
+      hora_racao: ["Hora de las Croquetas", "Remueve 2 cartas de tu descarte. Destruye 2 criaturas enemigas aleatorias."],
+      indireta: ["Indirecta", "Inflige 2 de daño a una criatura. Si descartaste una carta este turno, inflige 4."],
+      ex_insistente: ["Ex Insistente", "Al descartar: al final del turno, vuelve a tu mano."],
+      mensagem_repetida: ["Mensaje Repetido", "Descarta 1 carta. Su Al descartar se activa dos veces."],
+      vacuo: ["Me Dejó en Visto", "Al jugarla o descartarla: una criatura enemiga pierde el próximo ataque."],
+      fantasma_espiao: ["Fantasma Espía", "Una vez por turno, cuando descartas una carta, inflige 1 de daño a 2 criaturas enemigas aleatorias."],
+      amiga_gotica: ["Amiga Gótica", "Al entrar: descarta 1 carta. Invoca una Aparición 2/2."],
+      cupido_demitido: ["Cupido Despedido", "Al entrar: descarta tu carta de mayor costo. Recibe +1/+1."],
+      dar_um_tempo: ["Darnos un Tiempo", "Una criatura tuya en juego va al descarte y es invocada de ahí en el acto, con la vida completa."],
+      liga_ex: ["Liga de los Ex", "Invoca de tu descarte dos criaturas de costo 2 o menos."],
+      ex_musico: ["Ex Músico", "Si es invocado del descarte, roba 1 carta."],
+      ex_ciumento: ["Ex Celoso", "Si es invocado del descarte, destruye la criatura enemiga con menos vida."],
+      ex_cidade: ["Ex a Distancia", 'Al entrar: pon en tu descarte dos criaturas aleatorias que tengan "Si es invocado del descarte".'],
+      peixinho: ["Pececito del Inodoro", "Al ser removido del descarte: roba 1 carta."],
+      pacote_petisco: ["Bolsa de Premios", "Pon 2 Premios en tu descarte. Al ser removido, cada uno da +1/+1 a una criatura tuya aleatoria."],
+      fingir_morto: ["Hacerse el Muerto", "Remueve 1 carta de tu descarte. Inflige a una criatura daño igual al costo de la carta más 1."],
+      jabuti: ["Tortuga Perezosa", "Una vez por turno, cuando remueves una carta de tu descarte, restaura 2 de vida."],
+      coelha_zumbi: ["Coneja Zombi", "Al entrar: tú y el enemigo descartan 1 carta."],
+      cria_devorador: ["Cría de Devoramentes", "Al entrar: remueve hasta 2 cartas de tu descarte. El enemigo descarta 1 carta aleatoria por cada una."],
+      mudar_ele: ["Yo lo Puedo Cambiar", "Una criatura tuya recibe +3/+3. Baraja 1 carta de tu mano en tu mazo."],
+      bad_boy: ["Dragón Chico Malo", "Después de infligir daño, va a tu descarte."],
+      primeira_mordida: ["Amor a Primera Mordida", "Inflige 5 de daño a una criatura. Descarta 1 carta."],
+      poeta_maldito: ["Poeta Maldito", "Al final de tu turno, la carta de arriba de tu mazo va al descarte."],
+      casamento_relampago: ["Boda Exprés", "Descarta tu mano. Roba 3 cartas."],
+      dragao_possessivo: ["Dragón Posesivo", "Al entrar: descarta tu mano."],
+      print_vazado: ["Captura Filtrada", "El enemigo descarta 1 carta aleatoria. Genera una copia de ella en tu mano."],
+      fofoqueira: ["Chismosa de la Torre", "Al entrar: elige 1 carta del descarte del enemigo. Va a tu descarte."],
+      detetive: ["Detective Privado", "Al inicio de tu turno, la carta de arriba del mazo del enemigo va a su descarte. Si es una criatura, recibe +1/+1."],
+      dossie: ["Expediente Completo", "Inflige a un enemigo 1 de daño por cada 2 cartas en el descarte del enemigo, hasta 6."],
+      apedrejamento: ["Apedreo", "Por 3 turnos: al final del turno del enemigo, este descarta 1 carta aleatoria. Si no tiene, sufre 2 de daño."],
+      agora_meu: ["¡Ahora es Mío!", "Invoca de tu lado una criatura de costo 4 o menos del descarte del enemigo."],
+      casa_assombrada: ["Casa Embrujada", "Por 3 turnos: las cartas que elijas al Rebuscar cuestan 2 menos, y Rebuscar muestra 1 opción menos."],
+      ex_vampiro: ["Ex Vampiro", "Una vez por combate, cuando muere, descarta 1 carta para invocarlo de nuevo."],
+      mais_uma_vez: ["¡Una Vez Más!", "Elige 2 cartas de tu descarte. Genera una copia de una en tu mano y una copia de la otra en el descarte."],
+      rainha_drama: ["Reina del Drama", "Una vez por turno, un Al descartar tuyo se activa dos veces."],
+      sumi_vida: ["Fuera de tu Vida", "Al jugarla o al ser removida del descarte: destruye una criatura enemiga aleatoria."],
+      noiva_carnical: ["Novia Necrófaga", "Al entrar: invoca de tu descarte dos criaturas de costo 3 o menos."],
+      cerberuszinho: ["Cerberito", "Al ser removido del descarte: es invocado e inflige 3 de daño a un enemigo aleatorio, dos veces. Al morir: pon una copia de él en tu descarte. La copia no deja otra."],
+      baile_mortos: ["Baile de los Muertos", "Llena tu mesa con criaturas aleatorias de tu descarte."],
       fantasminha: ["Fantasmita"],
       contatinho: ["Ligue", "Al entrar: descarta 1 carta. Al descartar: inflige 1 de daño a un enemigo aleatorio."],
       namorado_vampiro: ["Novio Vampiro", "Una vez por turno, cuando descartas una carta, recibe +1/+1."],
@@ -3649,6 +3966,15 @@
       parque: ["Parque Casi Seguro", "Rastrea dos criaturas de coste 5 o menos. Las elegidas entran directo en juego, sin activar Al entrar."]
     },
     passivas: {
+      lista_contatos: ["Lista de Contactos", "Rebuscar muestra 4 cartas en vez de 3."],
+      ultima_mensagem: ["Último Mensaje", "En cada combate, el primer Al descartar se activa dos veces."],
+      contato_emergencia: ["Contacto de Emergencia", "En cada combate, la primera carta que elijas al Rebuscar cuesta 2 menos."],
+      figurinha: ["Sticker", "Por cada 2 cartas que descartas, restaura 1 de vida de un personaje aliado aleatorio."],
+      fantasma_grudento: ["Fantasma Pegajoso", "Empieza cada combate con un Fantasmita 1/1 en juego."],
+      contato_fixado: ["Contacto Fijado", "Al comienzo de cada combate, una criatura aleatoria de tu mazo va al descarte."],
+      dessa_vez: ["Esta Vez es Diferente", "En cada combate, la primera criatura invocada de tu descarte recibe +2/+2."],
+      osso_enterrado: ["Hueso Enterrado", "Empieza cada combate con un Cachorrito en el descarte."],
+      barriga_cheia: ["Barriga Llena", "Cada 2 turnos, al remover una carta de tu descarte, restaura 2 de vida."],
       contatos_antigos: ["Contactos Antiguos", "La primera vez que descartes una carta en cada turno, Rebuscar."],
       reposicao: ["Reemplazo", "La primera vez en cada turno que una criatura tuya muere, tu próxima criatura cuesta 1 menos. Solo vale para una criatura por turno."],
       equipe: ["Equipo Completo", "Empieza cada combate con un Suplente 1/1 en juego."],
@@ -3738,7 +4064,7 @@
     },
     // forma: como a palavra aparece nos textos, quando não é só o próprio nome
     palavras: {
-      "Descartar": { nome: "Descartar", forma: "[Dd]escart(?:ar|arla|as?|es|aste|adas?)", texto: "Una carta de tu mano va al descarte por efecto de otra. Tú eliges cuál. Usar un hechizo o perder una criatura no cuenta." },
+      "Descartar": { nome: "Descartar", forma: "[Dd]escart(?:ar|arla|as?|an|es|aste|adas?)", texto: "Una carta de tu mano va al descarte por efecto de otra. Tú eliges cuál. Usar un hechizo o perder una criatura no cuenta." },
       "Revirar": { nome: "Rebuscar", texto: "Aparecen 3 cartas aleatorias de tu descarte. Elige una: va a tu mano." },
       "Ao descartar": { nome: "Al descartar", texto: "Se activa cuando la carta es descartada de tu mano por un efecto." },
       "Investida": { nome: "Embestida", texto: "Puede atacar en el turno en que entra." },
@@ -3760,6 +4086,55 @@
       "Rastrear": { nome: "Rastrear", forma: "[Rr]astre(?:ad[ao]s?|ar?)", texto: "Aparecen 3 criaturas del juego, una de ellas del jefe del combate, si hay. Elige una: una copia va a tu mano. Es una criatura rastreada." }
     },
     textos: {
+      "Recaída": "Recaída",
+      "Suma com o ex, sinta falta e chame de volta.": "Haz ghosting a tu ex, extráñalo y llámalo de vuelta.",
+      "Cemitério de Pets": "Cementerio de Mascotas",
+      "Eles voltaram, e voltaram com fome.": "Volvieron, y volvieron con hambre.",
+      "Exposed": "Exposed",
+      "Red Flag": "Red Flag",
+      "Pets": "Mascotas",
+      "Descarte 1 carta. Compre 1 carta.": "Descarta 1 carta. Roba 1 carta.",
+      "Descarte 60 cartas com a E-Ghoul.": "Descarta 60 cartas con la E-Ghoul.",
+      "Soltar o Furão": "Soltar al Hurón",
+      "Coloque um Furão 3/3 com Investida no seu descarte. Ao ser removido de lá, ele é invocado.": "Pon un Hurón 3/3 con Embestida en tu descarte. Al ser removido de ahí, es invocado.",
+      "Invoque 25 criaturas do descarte com a E-Ghoul.": "Invoca 25 criaturas del descarte con la E-Ghoul.",
+      "Nenhuma criatura de custo {0} ou menos no seu descarte.": "No hay criaturas de costo {0} o menos en tu descarte.",
+      "Sua mão está vazia.": "Tu mano está vacía.",
+      "{0}: removeu do descarte: {1}.": "{0}: removió del descarte: {1}.",
+      "{0}: {1} foi do baralho para o descarte.": "{0}: {1} fue del mazo al descarte.",
+      "{0}: entrou no descarte: {1}.": "{0}: entró al descarte: {1}.",
+      "{0}: {1} veio do descarte do inimigo.": "{0}: {1} vino del descarte del enemigo.",
+      "Nenhuma criatura de custo {0} ou menos no descarte do inimigo.": "No hay criaturas de costo {0} o menos en el descarte del enemigo.",
+      "Nenhuma criatura no seu descarte.": "No hay criaturas en tu descarte.",
+      "Precisa de {0} {0|carta|cartas} no descarte do inimigo.": "Necesita {0} {0|carta|cartas} en el descarte del enemigo.",
+      "Precisa de {0} {0|carta|cartas} no seu descarte.": "Necesita {0} {0|carta|cartas} en tu descarte.",
+      "Descarte as grandes e invoque barato do descarte.": "Descarta las grandes e invócalas barato del descarte.",
+      "Encha o descarte e gaste as cartas dele em efeitos grandes.": "Llena el descarte y gasta sus cartas en efectos grandes.",
+      "removida do descarte": "removida del descarte",
+      "do baralho para o descarte": "del mazo al descarte",
+      "entrou no descarte": "entró al descarte",
+      "voltou do descarte": "volvió del descarte",
+      "Escolha a criatura que perde o próximo ataque.": "Elige la criatura que pierde el próximo ataque.",
+      "Escolha até {0} cartas da sua mão para descartar.": "Elige hasta {0} cartas de tu mano para descartar.",
+      "Escolha {0} cartas da sua mão para descartar.": "Elige {0} cartas de tu mano para descartar.",
+      "Escolha 1 carta da sua mão para descartar.": "Elige 1 carta de tu mano para descartar.",
+      "Remover do descarte": "Remover del descarte",
+      "Escolha até {0} cartas.": "Elige hasta {0} cartas.",
+      "Escolha {0} {0|carta|cartas}.": "Elige {0} {0|carta|cartas}.",
+      "Elas saem do descarte até o fim da luta.": "Salen del descarte hasta el final del combate.",
+      "Embaralhar": "Barajar",
+      "Escolha 1 carta da sua mão para embaralhar no baralho.": "Elige 1 carta de tu mano para barajar en tu mazo.",
+      "Escolha 1 carta do seu descarte. Ela vai para a sua mão.": "Elige 1 carta de tu descarte. Va a tu mano.",
+      "Descarte do inimigo": "Descarte del enemigo",
+      "Chamar de volta": "Llamar de vuelta",
+      "Escolha {0} criaturas. Elas entram em campo.": "Elige {0} criaturas. Entran en juego.",
+      "O Ao entrar não ativa.": "El Al entrar no se activa.",
+      "Escolha 1 carta. Ela vai para o seu descarte.": "Elige 1 carta. Va a tu descarte.",
+      "Copiar": "Copiar",
+      "Escolha 2 cartas. A cópia da primeira vai para a sua mão, e a da segunda, para o descarte.": "Elige 2 cartas. La copia de la primera va a tu mano, y la de la segunda, al descarte.",
+      "Mão": "Mano",
+      "Confirmar {0} de {1}": "Confirmar {0} de {1}",
+      "Nenhuma": "Ninguna",
       "E-Ghoul": "E-Ghoul",
       "Fala com os mortos. Eles visualizam e não respondem.": "Les escribe a los muertos. La dejan en visto.",
       "Visualizou e Sumiu": "Me Dejó en Visto",
@@ -3767,16 +4142,12 @@
       "Oi, Sumido": "Hola, Perdido",
       "Escolha uma criatura de custo 3 ou menos no seu descarte e invoque-a.": "Elige una criatura de coste 3 o menos de tu descarte e invócala.",
       "cartas descartadas": "cartas descartadas",
-      "Nenhuma criatura de custo 3 ou menos no seu descarte.": "No hay criaturas de coste 3 o menos en tu descarte.",
       "{0}: descartou {1}.": "{0}: descartó {1}.",
       "descartada": "descartada",
       "Descarte para ativar efeitos e traga as cartas de volta.": "Descarta para activar efectos y trae las cartas de vuelta.",
       "Depois, ainda falta uma escolha.": "Después queda otra elección.",
       "Ela custa {0} a menos neste turno.": "Cuesta {0} menos este turno.",
       "Depois, você compra {0} {0|carta|cartas}.": "Después robas {0} {0|carta|cartas}.",
-      "Escolha uma carta da sua mão para descartar.": "Elige una carta de tu mano para descartar.",
-      "Escolha uma carta do seu descarte. Ela vai para a sua mão.": "Elige una carta de tu descarte. Va a tu mano.",
-      "Escolha quem volta do descarte. A criatura entra em campo e espera um turno para atacar.": "Elige quién vuelve del descarte. La criatura entra en juego y espera un turno para atacar.",
       "Escolha a criatura que sofre 3 de dano.": "Elige la criatura que sufre 3 de daño.",
       "−{0} no próximo turno": "−{0} el próximo turno",
       "1 de dano no fim de cada turno do oponente. Ainda dura {0} {0|turno|turnos}.": "1 de daño al final de cada turno del oponente. {0|Queda|Quedan} {0} {0|turno|turnos}.",
@@ -5271,21 +5642,21 @@
   };
 
   // src/data/classes/eghoul.js
-  var VOLTA = 3;
-  var voltavel = (c) => {
+  var voltavel = (c, max = 99) => {
     const d = CARDS[c.id];
-    return d.type === "criatura" && d.cost <= VOLTA && !d.tribute;
+    return d.type === "criatura" && d.cost <= max && !d.tribute;
   };
+  var VOLTA = 3;
   var eghoul2 = {
     name: "E-Ghoul",
     pitch: "Fala com os mortos. Eles visualizam e não respondem.",
     icon: "💀",
     deck: ["contatinho", "contatinho", "namorado_vampiro", "tres_manha", "bloqueado", "bloqueado", "ex_ghost", "ex_ghost", "bff", "textao"],
     deckName: "Visualizou e Sumiu",
-    emMontagem: true,
-    // tirar quando os baralhos 2 e 3 entrarem: a conferência dos dados volta a cobrar os três
+    novo: { name: "Recaída", pitch: "Suma com o ex, sinta falta e chame de volta.", arch: "recaida", deck: ["story_apagado", "ex_nerd", "ex_nerd", "amiga_falsa", "amiga_falsa", "crush_zumbi", "saudade", "saudade", "ex_academia", "ex_toxico"] },
+    terceiro: { name: "Cemitério de Pets", pitch: "Eles voltaram, e voltaram com fome.", arch: "pets", tipoNovo: "pets", deck: ["pega", "pega", "cachorrinho", "cachorrinho", "ursinho_suspeito", "hamster_imortal", "uivo_solitario", "caramelo", "poodle_inferno", "hora_racao"] },
     passive: "contatos_antigos",
-    archetypes: { ghosting: "Ghosting" },
+    archetypes: { ghosting: "Ghosting", exposed: "Exposed", redflag: "Red Flag", recaida: "Recaída", pets: "Pets" },
     power: {
       name: "Oi, Sumido",
       icon: "📱",
@@ -5294,10 +5665,34 @@
       reqEvent: "descarte",
       reqText: "cartas descartadas",
       cooldown: 5,
-      whyNot: (g2) => !g2.livres() ? t("Sua mesa está cheia.") : g2.side.discard.some(voltavel) ? "" : t("Nenhuma criatura de custo 3 ou menos no seu descarte."),
-      use: (g2) => g2.callBack()
+      whyNot: (g2) => !g2.livres() ? t("Sua mesa está cheia.") : g2.side.discard.some((c) => voltavel(c, VOLTA)) ? "" : t("Nenhuma criatura de custo {0} ou menos no seu descarte.", VOLTA),
+      use: (g2) => g2.callBack({ max: VOLTA })
     },
-    poderes: {}
+    poderes: {
+      ghosting: {
+        name: "Ghosting",
+        icon: "🙈",
+        text: "Descarte 1 carta. Compre 1 carta.",
+        req: 2,
+        reqEvent: "descarte",
+        reqText: "cartas descartadas",
+        cooldown: 2,
+        whyNot: (g2) => g2.side.hand.length ? "" : t("Sua mão está vazia."),
+        use: (g2) => g2.discard({ compra: 1 }),
+        cond: { de: "soma", chave: "descartes.eghoul", meta: 60, texto: "Descarte 60 cartas com a E-Ghoul." }
+      },
+      soltar_furao: {
+        name: "Soltar o Furão",
+        icon: "🦦",
+        text: "Coloque um Furão 3/3 com Investida no seu descarte. Ao ser removido de lá, ele é invocado.",
+        req: 3,
+        reqEvent: "descarte",
+        reqText: "cartas descartadas",
+        cooldown: 3,
+        use: (g2) => g2.bury(["furao"]),
+        cond: { de: "soma", chave: "doDescarte.eghoul", meta: 25, texto: "Invoque 25 criaturas do descarte com a E-Ghoul." }
+      }
+    }
   };
 
   // src/data/classes/hacker.js
@@ -6003,7 +6398,36 @@
         g2.side.turn.contatos = true;
         if (g2.rummage({ fora: card.uid })) g2.ativa("contatos_antigos");
       }
-    }
+    },
+    lista_contatos: { name: "Lista de Contatos", icon: "📒", cls: "eghoul", text: "Revirar mostra 4 cartas em vez de 3.", rummageMore: 1 },
+    ultima_mensagem: { name: "Última Mensagem", icon: "✉️", cls: "eghoul", text: "Em cada luta, o primeiro Ao descartar ativa duas vezes.", dobraPrimeiro: true },
+    contato_emergencia: { name: "Contato de Emergência", icon: "🆘", cls: "eghoul", text: "Em cada luta, a primeira carta que você Revirar custa 2 a menos.", rummageCoupon: 2 },
+    figurinha: { name: "Figurinha", icon: "🧷", cls: "eghoul", text: "A cada 2 cartas que você descarta, restaure 1 de vida de um personagem aliado aleatório.", onDiscard: (g2) => {
+      if (g2.side.descartadas % 2 === 0 && g2.healAny(1)) g2.ativa("figurinha");
+    } },
+    fantasma_grudento: { name: "Fantasma Grudento", icon: "👻", cls: "eghoul", text: "Comece cada luta com um Fantasminha 1/1 em campo.", onBattleStart: (g2) => {
+      if (g2.summon("fantasminha")) g2.ativa("fantasma_grudento");
+    } },
+    contato_fixado: { name: "Contato Fixado", icon: "📌", cls: "eghoul", inicial: "eghoul", text: "No começo de cada luta, uma criatura aleatória do seu baralho vai para o descarte.", onBattleStart: (g2) => {
+      if (g2.deckToPile()) g2.ativa("contato_fixado");
+    } },
+    dessa_vez: { name: "Dessa Vez é Diferente", icon: "💞", cls: "eghoul", inicial: "eghoul", text: "Em cada luta, a primeira criatura invocada do seu descarte recebe +2/+2.", onRevive: (g2, c) => {
+      if (g2.side.once.dessa_vez) return;
+      g2.side.once.dessa_vez = true;
+      g2.buff(c.uid, 2, 2);
+      g2.ativa("dessa_vez");
+    } },
+    osso_enterrado: { name: "Osso Enterrado", icon: "🦴", cls: "eghoul", terceiro: true, text: "Comece cada luta com um Cachorrinho no descarte.", onBattleStart: (g2) => {
+      g2.bury(["cachorrinho"]);
+      g2.ativa("osso_enterrado");
+    } },
+    barriga_cheia: { name: "Barriga Cheia", icon: "😋", cls: "eghoul", terceiro: true, text: "A cada 2 turnos, ao remover uma carta do seu descarte, restaure 2 de vida.", onRemove: (g2) => {
+      const { once: once2, turns } = g2.side;
+      if (once2.barriga !== void 0 && turns - once2.barriga < 2) return;
+      once2.barriga = turns;
+      g2.heal(2);
+      g2.ativa("barriga_cheia");
+    } }
   };
 
   // src/data/passives/gerais.js
@@ -6524,7 +6948,7 @@
     Calar: { forma: "Calar|Cale|calada", texto: "A criatura perde os efeitos escritos na carta até sair de campo. Ficam só o ataque e a vida." },
     Inverter: { forma: "Inverter|[Ii]nvert[ae]", texto: "Troca o ataque pela vida. A vida nunca fica abaixo de 1. Bônus de equipamento e de campo ficam por cima." },
     Maldição: { forma: "Maldição(?=:)", texto: "Equipamento que você prende a uma criatura inimiga. A mesma maldição não acumula: a nova toma o lugar da igual. Maldições diferentes somam." },
-    Descartar: { forma: "[Dd]escart(?:ar?|ou|adas?|e(?= \\d))", texto: "Uma carta da sua mão vai para o descarte por efeito de outra. Você escolhe qual. Usar uma magia ou perder uma criatura não conta." },
+    Descartar: { forma: "[Dd]escart(?:a[rm]?|ou|adas?|e(?= (?:até )?\\d| (?:a )?sua ))", texto: "Uma carta da sua mão vai para o descarte por efeito de outra. Você escolhe qual. Usar uma magia ou perder uma criatura não conta." },
     Revirar: { texto: "Aparecem 3 cartas sorteadas do seu descarte. Escolha uma: ela vai para a sua mão." },
     "Ao entrar": { cond: true, texto: "Ativa quando a criatura é jogada da mão. Não ativa se outra carta a invocar." },
     "Ao morrer": { cond: true, texto: "Ativa quando a criatura morre, inclusive por tributo." },
@@ -6551,7 +6975,7 @@
   };
 
   // src/data/rastro.js
-  var FORA_DO_RASTRO = new Set("fagrade ursopunk estrela_palco elfo_pe centauro urso_flechas morcego_abobora guarda_distraido guarda_noite irma_bela namorado_vampiro".split(" "));
+  var FORA_DO_RASTRO = new Set("fagrade ursopunk estrela_palco elfo_pe centauro urso_flechas morcego_abobora guarda_distraido guarda_noite irma_bela namorado_vampiro ex_nerd crush_zumbi ex_toxico ex_musico ex_ciumento ex_insistente ursinho_suspeito fantasma_espiao jabuti rainha_drama peixinho".split(" "));
   var ARMA_DEMAIS = new Set("aprendiz ferreira clone_malfeito sapo_burocrata discipulo raposa afiador cosplay colecionadora malabarista rival bigorna_estima cao_busca baiacu garcom sushiman tartaruga origami batedora_carteiras mestre_woo fadinha guardiao_pedra armeiro cavaleiro_javali".split(" "));
 
   // src/data/liberada.js
@@ -6631,6 +7055,11 @@
     if (spec === "inimigo") return ["magia", "campo"].includes(d?.type) && spellProof(b2, other(s)) ? foes : [...foes, "hero:" + other(s)];
     return spec === "aliada" ? mine : spec === "inimiga" ? foes : [...mine, ...foes];
   }
+  var pilhaServe = (b2, s, d) => {
+    const q = d.needsPile;
+    return !q || b2.sides[q.dele ? other(s) : s].discard.filter((c) => !q.criatura || voltavel(c, q.max)).length >= (q.n || 1);
+  };
+  var faltaPilha = ({ n = 1, criatura: criatura2, max, dele }) => criatura2 ? max ? dele ? t("Nenhuma criatura de custo {0} ou menos no descarte do inimigo.", max) : t("Nenhuma criatura de custo {0} ou menos no seu descarte.", max) : t("Nenhuma criatura no seu descarte.") : dele ? t("Precisa de {0} {0|carta|cartas} no descarte do inimigo.", n) : t("Precisa de {0} {0|carta|cartas} no seu descarte.", n);
   function whyNotPlay(b2, s, uid) {
     const side = b2.sides[s], card = side.hand.find((c) => c.uid === uid);
     if (b2.phase !== "main" || b2.winner || b2.active !== s) return t("Não é a sua vez.");
@@ -6654,6 +7083,7 @@
       if (d.needsCaught && !side.caught) return t("Você ainda não capturou ninguém nesta luta.");
       if (d.needsTracked && !side.ultimaRast) return t("Você ainda não jogou uma criatura rastreada nesta luta.");
       if (d.needsAlly && side.board.length < d.needsAlly) return d.needsAlly > 1 ? t("Precisa de {0} criaturas suas em campo.", d.needsAlly) : t("Precisa de uma criatura sua em campo.");
+      if (!pilhaServe(b2, s, d)) return faltaPilha(d.needsPile);
       if (d.needsDead && !side.lastDead) return t("Nenhuma criatura morreu ainda.");
     }
     return "";
@@ -6684,7 +7114,7 @@
   function startTurn(b2, s) {
     const side = b2.sides[s];
     b2.active = s;
-    b2.cut = false;
+    b2.cut = b2.encerrando = false;
     side.immune = false;
     side.turns++;
     side.maxMana = Math.min(MAX_MANA, side.maxMana + 1);
@@ -6737,12 +7167,20 @@
     if (b2.phase !== "main" || b2.winner) return;
     const s = b2.active, side = b2.sides[s];
     while (ESCOLHA_DE_CARTA.includes(b2.escolha?.tipo)) {
-      choose(b2, pick(b2, b2.escolha.cartas).uid);
+      choose(b2, aoAcaso(b2));
       if (b2.winner || b2.active !== s) return;
     }
     if (b2.escolha && !b2.escolha.tipo) side.deck.push(...b2.escolha.cartas);
     b2.escolha = null;
     b2.fila = [];
+    if (!b2.fechando) {
+      b2.fechando = true;
+      for (const f of [...side.fields]) def(f).onClose?.(ctx(b2, s, { field: true }));
+      resolveDeaths(b2);
+      if (b2.escolha || b2.winner) return;
+    }
+    b2.fechando = false;
+    b2.encerrando = true;
     for (const c of side.hand) delete c.menosTurno;
     side.spellDiscount = 0;
     side.copyNext = false;
@@ -6915,7 +7353,7 @@
     endTurn(b2);
   }
   function cutTurn(b2) {
-    if (b2.cut && !b2.escolha && !b2.winner && b2.active === "player") endTurn(b2);
+    if ((b2.cut || b2.fechando) && !b2.escolha && !b2.winner && b2.active === "player") endTurn(b2);
   }
   function afterSpell(b2, s, uid, spell) {
     const side = b2.sides[s];
@@ -6962,6 +7400,7 @@
     const uid = c.uid, a = getAtk(b2, c), foe = other(c.owner);
     emit(b2, "attack", { uid, target }, target === "hero:player" ? t("{0} atacou você.", def(c).name) : t("{0} atacou {1}.", def(c).name, typeof target === "string" ? b2.sides[foe].name : def(find(b2, target)).name));
     const feriu = (n) => {
+      if (n > 0) c.causou = true;
       heroHit(b2, c.owner, n);
       if (n > 0) def(c).onHeroHit?.(ctx(b2, c.owner, { self: uid }));
     };
@@ -6970,8 +7409,8 @@
       const t2 = find(b2, target), back = soak(b2, c, combatDamage(c, getAtk(b2, t2))), dado = soak(b2, t2, combatDamage(t2, a)), excess = Math.floor((dado - t2.hp) / combatDamage(t2, 1));
       t2.hp -= dado;
       c.hp -= back;
-      if (dado > 0) t2.hurt = true;
-      if (back > 0) c.hurt = true;
+      if (dado > 0) t2.hurt = c.causou = true;
+      if (back > 0) c.hurt = t2.causou = true;
       const hits = dado ? [{ target, n: dado }] : [];
       if (back) hits.push({ target: uid, n: back });
       if (hits.length) emit(b2, "damage", { hits });
@@ -6991,6 +7430,7 @@
     }
     foeAttacked(b2, c.owner, uid, target);
     resolveDeaths(b2);
+    embora(b2);
   }
   function usePower(b2) {
     const why = whyNotPower(b2);
@@ -7016,14 +7456,15 @@
   function choose(b2, uid = null) {
     const e2 = b2.escolha, s = b2.active, side = b2.sides[s];
     if (!e2) throw new Error(t("Não há nada para escolher."));
-    const card = uid === null ? null : e2.cartas.find((c) => c.uid === uid);
     if (ESCOLHA_DE_CARTA.includes(e2.tipo)) {
-      if (!card) throw new Error(t("Escolha inválida."));
-      escolhido2(b2, "player", e2, uid);
+      const uids2 = uid === null ? [] : [uid].flat(), { n = 1, min = 1 } = e2;
+      if (uids2.length < min || uids2.length > n || new Set(uids2).size < uids2.length || uids2.some((u) => !e2.cartas.some((c) => c.uid === u))) throw new Error(t("Escolha inválida."));
+      escolhido2(b2, "player", e2, uids2);
       b2.escolha = null;
       proximaEscolha(b2);
       return cutTurn(b2);
     }
+    const card = uid === null ? null : e2.cartas.find((c) => c.uid === uid);
     if ((uid !== null || e2.tipo === "rastrear") && (!card || def(card).type !== "criatura")) throw new Error(t("Escolha uma criatura."));
     b2.escolha = null;
     if (e2.tipo === "rastrear") {
@@ -7172,7 +7613,7 @@
       t2.hp -= dado;
       if (dado > 0) t2.hurt = true;
       if (dado) emit(b2, "damage", { hits: [{ target, n: dado }] });
-      damageHero(b2, s, back);
+      if (damageHero(b2, s, back) > 0) t2.causou = true;
       if (excess > 0 && weaponKw(w, "Atropelar")) damageHero(b2, foe, excess);
     }
     const volta2 = side.passives.reduce((n, p2) => n + (PASSIVES[p2].sweep || 0), 0);
@@ -7185,6 +7626,7 @@
     }
     if (side.weapon === w) wear(b2, s);
     resolveDeaths(b2);
+    embora(b2);
     cutTurn(b2);
   }
   function offer(b2, uid) {
@@ -7299,7 +7741,7 @@
           def(c).offer.use(g2);
           g2.draw(1);
         }
-        def(c).onDeath?.(ctx(b2, s, { self: c.uid, near: c.slot }));
+        def(c).onDeath?.(ctx(b2, s, { self: c.uid, near: c.slot }), c);
         for (const eq of equips.get(c)) def(eq).onDeath?.(ctx(b2, s, { self: c.uid, near: c.slot, equip: eq }));
         for (const ally of [...side.board]) if (!dead.includes(ally)) def(ally).onAllyDeath?.(ctx(b2, s, { self: ally.uid, near: c.slot }), c);
         const rival = b2.sides[other(s)];
@@ -7748,7 +8190,7 @@
     const alvos = { inimigo: ["hero:" + other(s), ...foes], criatura: foes, inimiga: foes, aliada: mine, aliado: ["hero:" + s, ...mine], ...Object.fromEntries(["captura2", "captura4", "envenenada"].map((t2) => [t2, validTargets(b2, s, t2)])) };
     const pode = lista.filter((id2) => {
       const d = CARDS[id2];
-      return (d.target || []).every((t2) => alvos[t2].length) && !(d.needsSpace && !openSlots(b2, s).length) && !(d.needsSmoke && !b2.sides[s].smoke) && !(d.needsDead && !b2.sides[s].lastDead) && !(d.needsFoeCreature && !foes.length) && !(d.needsFoeHand && !b2.sides[other(s)].hand.length) && !(d.needsDeck && !b2.sides[s].deck.some((c) => c.id === d.needsDeck)) && !(d.needsScripts && !b2.sides[s].scripts) && !(d.needsFallen && !b2.sides[s].fallenIds.length) && !(d.needsCaught && !b2.sides[s].caught) && !(d.needsTracked && !b2.sides[s].ultimaRast) && !(d.needsAlly && mine.length < d.needsAlly);
+      return (d.target || []).every((t2) => alvos[t2].length) && !(d.needsSpace && !openSlots(b2, s).length) && !(d.needsSmoke && !b2.sides[s].smoke) && !(d.needsDead && !b2.sides[s].lastDead) && !(d.needsFoeCreature && !foes.length) && !(d.needsFoeHand && !b2.sides[other(s)].hand.length) && !(d.needsDeck && !b2.sides[s].deck.some((c) => c.id === d.needsDeck)) && !(d.needsScripts && !b2.sides[s].scripts) && !(d.needsFallen && !b2.sides[s].fallenIds.length) && !(d.needsCaught && !b2.sides[s].caught) && !(d.needsTracked && !b2.sides[s].ultimaRast) && !(d.needsAlly && mine.length < d.needsAlly) && pilhaServe(b2, s, d);
     });
     if (!pode.length) return;
     const id = pick(b2, pode), targets = CARDS[id].distintos ? shuffle(b2, mine).slice(0, CARDS[id].target.length) : (CARDS[id].target || []).map((t2) => pick(b2, alvos[t2]));
@@ -7799,61 +8241,192 @@
     b2.fila.push({ tipo: "rastrear", para, menos, cartas: ids2.map((id) => ({ uid: b2.nextUid++, id })) });
     if (!b2.escolha) proximaEscolha(b2);
   }
-  function discard(b2, s, uid) {
+  function emDobro(b2, s, dobra) {
+    const side = b2.sides[s];
+    if (dobra) return true;
+    const c = side.board.find((x) => x.hp > 0 && !x.doomed && !x.used && def(x).dobraDescarte);
+    if (c) return c.used = true;
+    const id = side.passives.find((x) => PASSIVES[x].dobraPrimeiro && !side.once[x]);
+    if (!id) return false;
+    side.once[id] = true;
+    ativa(b2, s, id);
+    return true;
+  }
+  function discard(b2, s, uid, { dobra = false } = {}) {
     const side = b2.sides[s], i = side.hand.findIndex((c) => c.uid === uid);
-    if (i < 0) return;
+    if (i < 0) return null;
     const [card] = side.hand.splice(i, 1), d = def(card);
     delete card.menosTurno;
     side.discard.push(card);
     side.descartadas++;
+    side.turn.descartou = (side.turn.descartou || 0) + 1;
     countForPower(b2, s, "descarte");
     emit(b2, "discard", { side: s, uid, id: card.id }, t("{0}: descartou {1}.", side.name, d.name));
-    d.onDiscard?.(ctx(b2, s, { spell: d.type === "magia", card: uid }));
-    resolveDeaths(b2);
+    if (d.onDiscard) for (let n = emDobro(b2, s, dobra) ? 2 : 1; n > 0 && !b2.winner; n--) {
+      d.onDiscard(ctx(b2, s, { spell: d.type === "magia", card: uid }));
+      resolveDeaths(b2);
+    }
     for (const c of [...side.board]) if (!b2.winner && c.hp > 0 && side.board.includes(c)) def(c).onMyDiscard?.(ctx(b2, s, { self: c.uid }), card);
     resolveDeaths(b2);
     if (!b2.winner) for (const id of side.passives) PASSIVES[id].onDiscard?.(ctx(b2, s), card);
+    return card;
   }
-  function pede(b2, s, e2) {
+  function removePile(b2, s, uids2) {
+    const side = b2.sides[s], fora = uids2.map((u) => side.discard.find((c) => c.uid === u)).filter(Boolean);
+    if (!fora.length) return [];
+    side.discard = side.discard.filter((c) => !fora.includes(c));
+    side.turn.removeu = (side.turn.removeu || 0) + fora.length;
+    emit(b2, "remove", { side: s, ids: fora.map((c) => c.id) }, t("{0}: removeu do descarte: {1}.", side.name, fora.map((c) => def(c).name).join(", ")));
+    for (const card of fora) {
+      if (b2.winner) break;
+      def(card).onRemoved?.(ctx(b2, s, { carta: card, card: card.uid }));
+      resolveDeaths(b2);
+      for (const c of [...side.board]) if (!b2.winner && c.hp > 0 && side.board.includes(c)) def(c).onMyRemove?.(ctx(b2, s, { self: c.uid }), card);
+      if (!b2.winner) for (const id of side.passives) PASSIVES[id].onRemove?.(ctx(b2, s), card);
+    }
+    return fora;
+  }
+  function fromPile(b2, s, uid, { near = null, dono: dono2 = s } = {}) {
+    const pilha2 = b2.sides[dono2].discard, i = pilha2.findIndex((c2) => c2.uid === uid);
+    if (i < 0 || b2.winner || !openSlots(b2, s).length) return false;
+    const [card] = pilha2.splice(i, 1);
+    summon(b2, s, card.id, { card, near });
+    resolveDeaths(b2);
+    const c = find(b2, uid);
+    if (dono2 !== s || !c || c.owner !== s || c.hp <= 0 || b2.winner) return true;
+    emit(b2, "revive", { side: s, uid });
+    def(c).onRevive?.(ctx(b2, s, { self: uid }));
+    resolveDeaths(b2);
+    if (find(b2, uid) && !b2.winner) for (const id of b2.sides[s].passives) PASSIVES[id].onRevive?.(ctx(b2, s), c);
+    return true;
+  }
+  function mill(b2, s) {
+    const side = b2.sides[s], card = side.deck.shift();
+    if (!card) return null;
+    if (!def(card).token) side.discard.push(card);
+    emit(b2, "mill", { side: s, id: card.id }, t("{0}: {1} foi do baralho para o descarte.", side.name, def(card).name));
+    return card;
+  }
+  function bury(b2, s, ids2, mais = {}) {
+    for (const id of ids2) b2.sides[s].discard.push({ uid: b2.nextUid++, id, ...mais });
+    emit(b2, "bury", { side: s, ids: ids2 }, t("{0}: entrou no descarte: {1}.", b2.sides[s].name, ids2.map((id) => CARDS[id].name).join(", ")));
+  }
+  function embora(b2) {
+    for (const s of ["player", "enemy"]) for (const c of [...b2.sides[s].board]) {
+      if (!c.causou) continue;
+      delete c.causou;
+      if (!def(c).vaiEmbora || c.hp <= 0 || c.doomed || b2.winner) continue;
+      paraDescarte(b2, c);
+    }
+  }
+  function paraDescarte(b2, c) {
+    removeEquip(b2, c);
+    b2.sides[c.owner].board = b2.sides[c.owner].board.filter((x) => x !== c);
+    syncHorda(b2);
+    if (!isToken(c)) b2.sides[c.home || c.owner].discard.push({ uid: c.uid, id: c.id });
+    emit(b2, "bounce", { uid: c.uid, para: isToken(c) ? "some" : "descarte", side: c.home || c.owner }, t("{0} saiu de campo.", def(c).name));
+  }
+  function refresh(b2, uid) {
+    const c = find(b2, uid);
+    if (!c) return;
+    if (c.home) return sendBack(b2, uid);
+    const s = c.owner, near = c.slot, ficha2 = isToken(c);
+    paraDescarte(b2, c);
+    if (ficha2) b2.sides[s].discard.push({ uid: c.uid, id: c.id });
+    if (fromPile(b2, s, uid, { near }) && ficha2 && find(b2, uid)) find(b2, uid).token = true;
+  }
+  function pede(b2, s, op) {
     if (b2.winner) return;
-    if (s === "player") {
+    const e2 = { n: 1, min: op.n || 1, ...op };
+    if (s === "player" && b2.active === "player" && !b2.encerrando) {
       b2.fila.push(e2);
       proximaEscolha(b2);
       return;
     }
     const l2 = opcoes(b2, s, e2);
     if (!l2.length) return semOpcao(b2, s, e2);
-    const c = e2.tipo === "alvo" ? find(b2, (l2.find((x) => find(b2, x.uid).hp <= 3) ?? pick(b2, l2)).uid) : pick(b2, l2);
-    escolhido2(b2, s, e2, c.uid);
+    if (e2.tipo === "alvo") return escolhido2(b2, s, e2, [(e2.efeito === "dano" && l2.find((x) => find(b2, x.uid).hp <= 3) || pick(b2, l2)).uid]);
+    escolhido2(b2, s, e2, shuffle(b2, l2).slice(0, quantas(b2, s, e2, l2)).map((c) => c.uid));
   }
+  var quantas = (b2, s, e2, l2) => Math.min(e2.n, l2.length, e2.tipo === "invocar" ? openSlots(b2, s).length : 99);
   var REVIRA = 3;
-  function opcoes(b2, s, e2) {
+  var descontoRevirar = (b2, s) => {
     const side = b2.sides[s];
-    if (e2.tipo === "descartar") return side.hand;
-    if (e2.tipo === "revirar") return side.hand.length >= HAND_LIMIT ? [] : shuffle(b2, side.discard.filter((c) => c.uid !== e2.fora)).slice(0, REVIRA);
-    if (e2.tipo === "invocar") return openSlots(b2, s).length ? side.discard.filter(voltavel) : [];
-    return b2.sides[other(s)].board.filter((c) => c.hp > 0).map((c) => ({ uid: c.uid, id: c.id }));
+    return side.fields.reduce((n, f) => n + (def(f).rummageSaving || 0), 0) + side.passives.reduce((n, id) => n + (side.once[id] ? 0 : PASSIVES[id].rummageCoupon || 0), 0);
+  };
+  function opcoes(b2, s, e2) {
+    const side = b2.sides[s], foe = b2.sides[other(s)];
+    if (e2.tipo === "descartar" || e2.tipo === "embaralhar") return side.hand;
+    if (e2.tipo === "remover" || e2.tipo === "copiar") return side.discard.filter((c) => c.uid !== e2.fora);
+    if (e2.tipo === "fofoca") return foe.discard;
+    if (e2.tipo === "revirar") return side.hand.length >= HAND_LIMIT ? [] : shuffle(b2, side.discard.filter((c) => c.uid !== e2.fora)).slice(0, Math.max(1, REVIRA + side.passives.reduce((n, id) => n + (PASSIVES[id].rummageMore || 0), 0) - side.fields.reduce((n, f) => n + (def(f).rummageLess || 0), 0)));
+    if (e2.tipo === "invocar") return openSlots(b2, s).length ? (e2.dele ? foe : side).discard.filter((c) => voltavel(c, e2.max)) : [];
+    return foe.board.filter((c) => c.hp > 0).map((c) => ({ uid: c.uid, id: c.id }));
+  }
+  function fimDe(b2, s, e2, cartas) {
+    if (e2.por && !b2.winner) {
+      CARDS[e2.por].fim?.(ctx(b2, s, { self: e2.self ?? null, targets: e2.targets || [], spell: CARDS[e2.por].type === "magia", field: CARDS[e2.por].type === "campo" }), cartas);
+      resolveDeaths(b2);
+    }
   }
   function semOpcao(b2, s, e2) {
     if (e2.compra) draw(b2, s, e2.compra);
+    fimDe(b2, s, e2, []);
   }
-  function escolhido2(b2, s, e2, uid) {
-    const side = b2.sides[s], tira = () => side.discard.splice(side.discard.findIndex((c) => c.uid === uid), 1)[0];
-    if (e2.tipo === "descartar") discard(b2, s, uid);
-    else if (e2.tipo === "alvo") ctx(b2, s, { spell: true }).damage(uid, 3);
-    else if (e2.tipo === "invocar") {
-      const card = tira();
-      summon(b2, s, card.id, { card });
-    } else {
-      const card = tira();
-      if (e2.menos) card.menosTurno = (card.menosTurno || 0) + e2.menos;
-      side.hand.push(card);
-      emit(b2, "draw", { side: s, uid, de: "descarte" }, t("{0} voltou para a mão.", def(card).name));
+  function escolhido2(b2, s, e2, uids2) {
+    const side = b2.sides[s], foe = b2.sides[other(s)], acha = (l2, u) => l2.find((c) => c.uid === u), tira = (x, k, u) => {
+      const c = acha(x[k], u);
+      if (c) x[k] = x[k].filter((y) => y !== c);
+      return c;
+    };
+    let cartas = [];
+    if (e2.tipo === "remover") cartas = removePile(b2, s, uids2);
+    else for (const [i, uid] of uids2.entries()) {
+      if (b2.winner) return;
+      let c = null;
+      if (e2.tipo === "descartar") c = discard(b2, s, uid, e2);
+      else if (e2.tipo === "alvo") {
+        const g2 = ctx(b2, s, { spell: !e2.por || CARDS[e2.por].type === "magia" });
+        e2.efeito === "destruir" ? g2.destroy(uid) : e2.efeito === "vacuo" ? g2.distract(uid) : g2.damage(uid, 3);
+      } else if (e2.tipo === "invocar") {
+        c = acha((e2.dele ? foe : side).discard, uid);
+        if (c) fromPile(b2, s, uid, { dono: e2.dele ? other(s) : s });
+      } else if (e2.tipo === "embaralhar") {
+        c = tira(side, "hand", uid);
+        if (c) {
+          delete c.menosTurno;
+          intoDeck(b2, s, [c], "mao");
+        }
+      } else if (e2.tipo === "fofoca") {
+        c = tira(foe, "discard", uid);
+        if (c) {
+          side.discard.push({ uid: c.uid, id: c.id });
+          emit(b2, "gossip", { side: s, id: c.id }, t("{0}: {1} veio do descarte do inimigo.", side.name, def(c).name));
+        }
+      } else if (e2.tipo === "copiar") {
+        c = acha(side.discard, uid);
+        if (c) e2.para[i] === "mao" ? give(b2, s, c.id, false, 0, "copia") : bury(b2, s, [c.id]);
+      } else {
+        const menos = descontoRevirar(b2, s);
+        c = tira(side, "discard", uid);
+        if (!c) continue;
+        if (e2.menos) c.menosTurno = (c.menosTurno || 0) + e2.menos;
+        if (menos) c.menos = (c.menos || 0) + menos;
+        side.hand.push(c);
+        emit(b2, "draw", { side: s, uid, de: "descarte" }, t("{0} voltou para a mão.", def(c).name));
+        for (const id of side.passives) if (PASSIVES[id].rummageCoupon && !side.once[id]) {
+          side.once[id] = true;
+          ativa(b2, s, id);
+        }
+      }
+      if (c) cartas.push(c);
+      resolveDeaths(b2);
     }
     resolveDeaths(b2);
     if (e2.compra && !b2.winner) draw(b2, s, e2.compra);
+    fimDe(b2, s, e2, cartas);
   }
-  var ESCOLHA_DE_CARTA = ["descartar", "revirar", "invocar", "alvo"];
+  var ESCOLHA_DE_CARTA = ["descartar", "revirar", "invocar", "alvo", "remover", "embaralhar", "fofoca", "copiar"];
   function proximaEscolha(b2) {
     while (!b2.escolha && b2.fila?.length && !b2.winner) {
       const e2 = b2.fila.shift();
@@ -7862,10 +8435,18 @@
         return;
       }
       const l2 = opcoes(b2, "player", e2);
-      if (l2.length) b2.escolha = { ...e2, cartas: l2.map((c) => ({ ...c })) };
-      else semOpcao(b2, "player", e2);
+      if (!l2.length) {
+        semOpcao(b2, "player", e2);
+        continue;
+      }
+      const n = quantas(b2, "player", { n: 1, ...e2 }, l2), desconto = e2.tipo === "revirar" && descontoRevirar(b2, "player");
+      b2.escolha = { ...e2, n, min: Math.min(e2.min ?? 1, n), ...desconto && { desconto }, cartas: l2.map((c) => ({ ...c })) };
     }
   }
+  var aoAcaso = (b2) => {
+    const { cartas, min = 1 } = b2.escolha;
+    return shuffle(b2, cartas).slice(0, min).map((c) => c.uid);
+  };
   var magiasDe = (b2, cls2) => {
     const { deck, archetypes } = CLASSES[cls2];
     return Object.keys(CARDS).filter((id) => {
@@ -7948,6 +8529,7 @@
     const barra2 = (k) => (extra.spell || extra.field) && typeof k === "string" && k !== "hero:" + s && spellProof(b2, foe) && (emit(b2, "immune", { side: foe }, t("{0}: magias não o afetam.", b2.sides[foe].name)), true);
     const g2 = {
       self: null,
+      carta: null,
       targets: [],
       hero: "hero:" + s,
       foeHero: "hero:" + foe,
@@ -8215,16 +8797,73 @@
         returned(b2, s);
         return true;
       },
-      // Descartar 1 carta; compra: cartas compradas depois, mesmo sem ter o que descartar
-      discard: ({ compra: compra2 = 0 } = {}) => pede(b2, s, { tipo: "descartar", compra: compra2 }),
+      // Descartar. n, min, compra e por: ver pede. compra: cartas compradas depois, mesmo sem ter o que descartar
+      discard: (op = {}) => pede(b2, s, { tipo: "descartar", compra: 0, self: g2.self, ...op }),
+      discardHand: () => {
+        for (const c of [...b2.sides[s].hand]) if (!b2.winner) discard(b2, s, c.uid);
+      },
+      discardCard: (uid) => discard(b2, s, uid),
+      // o oponente descarta n cartas ao acaso; devolve as cartas
+      foeDiscard: (n) => {
+        const l2 = [];
+        for (let i = 0; i < n && !b2.winner; i++) {
+          const c = pick(b2, b2.sides[foe].hand), d = c && discard(b2, foe, c.uid);
+          if (d) l2.push(d);
+        }
+        return l2;
+      },
+      removeCards: (op) => pede(b2, s, { tipo: "remover", self: g2.self, ...op }),
+      shuffleHand: () => pede(b2, s, { tipo: "embaralhar" }),
+      gossip: () => pede(b2, s, { tipo: "fofoca" }),
+      copyPile: (para) => pede(b2, s, { tipo: "copiar", para, n: para.length }),
+      fromPile: (uid) => fromPile(b2, s, uid),
+      // a carta que acabou de ser removida do descarte é invocada. Some ao morrer: ela já saiu da luta.
+      riseRemoved: () => summon(b2, s, g2.carta.id, g2.carta.copia ? { card: { uid: b2.nextUid++, id: g2.carta.id, copia: true } } : {}),
+      // todos os inimigos: as criaturas e o herói
+      hitAll: (n) => {
+        g2.damageMany(g2.theirs().map((c) => c.uid), n);
+        if (!b2.winner) g2.damage(g2.foeHero, n);
+      },
+      foePile: () => b2.sides[foe].discard.length,
+      // a carta descartada volta para a mão no fim do turno
+      returnLater: () => {
+        b2.sides[s].returning.push(extra.card);
+      },
+      minhaVez: () => b2.active === s,
+      // restaura n de um personagem ferido aliado, ao acaso: o herói ou uma criatura
+      healAny: (n) => {
+        const side = b2.sides[s], l2 = [...side.hp < side.maxHp ? ["hero"] : [], ...side.board.filter((c) => c.hp > 0 && c.hp < c.maxHp).map((c) => c.uid)];
+        if (!l2.length) return false;
+        const q = pick(b2, l2);
+        g2.heal(n, q);
+        return true;
+      },
+      // enche a mesa com criaturas do descarte, ao acaso
+      fillFromPile: () => {
+        for (const c of shuffle(b2, b2.sides[s].discard.filter((x) => voltavel(x, 99))).slice(0, openSlots(b2, s).length)) fromPile(b2, s, c.uid);
+      },
+      refresh: (t2) => refresh(b2, t2),
+      mill: () => mill(b2, s),
+      millFoe: () => mill(b2, foe),
+      bury: (ids2, mais) => bury(b2, s, ids2, mais),
+      // uma criatura aleatória do baralho vai para o descarte
+      deckToPile: () => {
+        const side = b2.sides[s], c = pick(b2, side.deck.filter((x) => def(x).type === "criatura"));
+        if (!c) return false;
+        side.deck = side.deck.filter((x) => x !== c);
+        side.discard.push(c);
+        emit(b2, "mill", { side: s, id: c.id }, t("{0}: {1} foi do baralho para o descarte.", side.name, def(c).name));
+        return true;
+      },
+      sampleCreatures: (n) => shuffle(b2, b2.sides[foe].board.filter((c) => c.hp > 0 && !c.doomed)).slice(0, n).map((c) => c.uid),
       // Revirar. menos: desconto da escolhida, só neste turno. fora: carta que não aparece. Devolve false se não há o que revirar.
       rummage: ({ menos = 0, fora = null } = {}) => {
         const e2 = { tipo: "revirar", menos, fora }, tem2 = b2.sides[s].discard.some((c) => c.uid !== fora);
         if (tem2) pede(b2, s, e2);
         return tem2;
       },
-      callBack: () => pede(b2, s, { tipo: "invocar" }),
-      pickFoe: () => pede(b2, s, { tipo: "alvo", compra: 1 }),
+      callBack: (op = {}) => pede(b2, s, { tipo: "invocar", max: 3, ...op }),
+      pickFoe: (op = {}) => pede(b2, s, { tipo: "alvo", efeito: "dano", ...op }),
       // o mesmo, mas só no fim do turno em que ela morreu
       recallLater: () => {
         b2.sides[s].returning.push(g2.self);
@@ -8267,9 +8906,9 @@
       revive: () => {
         const side = b2.sides[s], i = side.discard.findIndex((c) => c.uid === side.lastDead);
         if (i >= 0 && side.board.length < SLOTS) {
-          const [card] = side.discard.splice(i, 1);
+          const u = side.lastDead;
           side.lastDead = null;
-          summon(b2, s, card.id, { card });
+          fromPile(b2, s, u);
         }
       },
       // ---------- Terceiros baralhos ----------
@@ -8424,7 +9063,7 @@
   function createBattle({ deck, enemyId, passives = [], cls: cls2 = "cacador", seed = 1, bonusHp = 0, novas = false, terceiras = false, descobertas: descobertas2 = [], poder: poder2 = null, caracteristicas = [], record = false }) {
     exige(ENEMIES, "Inimigo", enemyId, "criação da luta");
     exige(CLASSES, "Classe", cls2, "criação da luta");
-    const b2 = { rng: seed | 0, nextUid: 1, entered: 0, phase: "mulligan", active: "player", winner: null, endReason: "", enemyId, cls: cls2, novas, terceiras, descobertas: descobertas2, poder: poder2, escolha: null, fila: [], regras: caracteristicas, record, events: [], sides: {} };
+    const b2 = { rng: seed | 0, nextUid: 1, entered: 0, phase: "mulligan", active: "player", winner: null, endReason: "", enemyId, cls: cls2, novas, terceiras, descobertas: descobertas2, poder: poder2, escolha: null, fila: [], fechando: false, encerrando: false, regras: caracteristicas, record, events: [], sides: {} };
     const e2 = ENEMIES[enemyId], regra = (k) => caracteristicas.includes(k);
     const enemyDeck = Object.entries(e2.deck).flatMap(([id, n]) => Array(n).fill(id));
     b2.sides.player = makeSide(b2, "player", t("Você"), playerHp(e2.round) + bonusHp - (regra("fragil") ? 3 : 0), deck, [CLASSES[cls2].passive, ...passives]);
@@ -8440,7 +9079,7 @@
   }
   function newCreature(card, owner) {
     const d = CARDS[card.id];
-    return { uid: card.uid, id: card.id, owner, slot: null, atk: d.atk, hp: d.hp, maxHp: d.hp, tempAtk: 0, kw: [], tempKw: [], equips: [], sick: true, attacks: 1, ...card.rast && { rast: true } };
+    return { uid: card.uid, id: card.id, owner, slot: null, atk: d.atk, hp: d.hp, maxHp: d.hp, tempAtk: 0, kw: [], tempKw: [], equips: [], sick: true, attacks: 1, ...card.rast && { rast: true }, ...card.copia && { copia: true, token: true } };
   }
   function mulligan(b2, uids2) {
     if (b2.phase !== "mulligan") throw new Error(t("A troca inicial já aconteceu."));
@@ -8650,6 +9289,33 @@
     tres_manha: (x) => x.se(x.side.discard.length > 0 && x.side.hand.length <= 5),
     bloqueado: (x) => x.compra ? x.um(x.mata(3) ?? x.foes[0]?.uid) : null,
     textao: (x) => x.se(true),
+    story_apagado: (x) => x.se(x.compra && x.side.hand.length >= 2),
+    saudade: (x) => x.se(x.side.board.length <= 2),
+    liga_ex: (x) => x.se(x.side.board.length <= 1),
+    baile_mortos: (x) => x.se(x.side.board.length <= 1),
+    agora_meu: (x) => x.se(x.side.board.length <= 2),
+    pega: (x) => x.se(x.compra && x.side.hand.length >= 2),
+    casamento_relampago: (x) => x.se(x.side.deck.length > 6 && x.side.hand.length <= 2),
+    mensagem_repetida: (x) => x.se(x.side.hand.length >= 6 || x.side.hand.some((c) => def(c).onDiscard)),
+    pacote_petisco: (x) => x.se(true),
+    casa_assombrada: (x) => x.se(x.falta("casa_assombrada")),
+    petisco: (x) => x.se(x.side.board.length > 0),
+    indireta: (x) => x.um(x.mata(x.side.turn.descartou ? 4 : 2)),
+    primeira_mordida: (x) => x.um(x.mata(5) ?? x.foes.find((c) => value(x.b, c) >= 7)?.uid),
+    fingir_morto: (x) => x.um(x.mata(2)),
+    vacuo: (x) => x.um(x.foes.filter((c) => !c.stone && getAtk(x.b, c) >= 2).sort((p2, q) => getAtk(x.b, q) - getAtk(x.b, p2))[0]?.uid),
+    dossie: (x) => {
+      const n = Math.min(6, Math.floor(x.b.sides[other(x.s)].discard.length / 2));
+      return n >= 3 ? [x.mata(n) ?? x.hero] : null;
+    },
+    mudar_ele: (x) => x.um(x.pronto ?? x.side.board.find((c) => !c.home)?.uid),
+    dar_um_tempo: (x) => x.um(x.ferida(4)),
+    print_vazado: (x) => x.se(x.side.hand.length <= 6),
+    mais_uma_vez: (x) => x.se(x.side.hand.length <= 5),
+    hora_racao: (x) => x.se(x.soma(x.foes) >= 5),
+    sumi_vida: (x) => x.se(x.soma(x.foes) >= 4),
+    uivo_solitario: (x) => x.se(x.falta("uivo_solitario")),
+    apedrejamento: (x) => x.se(x.falta("apedrejamento")),
     // Descobertas
     churrasco: (x) => x.se(x.side.board.length >= 2),
     formatar: (x) => x.se(x.foes.filter((c) => !c.mute && (def(c).text || def(c).kw?.length)).length >= 2 || x.mata(1) !== void 0),
@@ -8804,7 +9470,15 @@
     formatar: ["malware"],
     robo_sucata: ["spam", "nuvem"],
     caminhao_brinquedo: ["bots"],
-    jiad: ["bots", "spam"]
+    jiad: ["bots", "spam"],
+    casa_assombrada: ["ghosting", "redflag"],
+    ex_vampiro: ["ghosting", "recaida"],
+    mais_uma_vez: ["recaida", "exposed"],
+    rainha_drama: ["ghosting"],
+    sumi_vida: ["pets"],
+    noiva_carnical: ["recaida", "redflag"],
+    cerberuszinho: ["pets"],
+    baile_mortos: ["recaida", "redflag"]
   };
   var estilosDe = (id) => AFINIDADE[id] || [];
   function contaTipos(deck, cls2) {
@@ -8881,8 +9555,8 @@
     };
     const free = Object.keys(PASSIVES).filter((id) => PASSIVES[id].cls && !PASSIVES[id].boss && liberada(run2, PASSIVES[id]) && !run2.passives.includes(id));
     const own = novas(free.filter((id) => PASSIVES[id].cls === run2.cls)).slice(0, !run2.passives.length && run2.caracteristicas?.includes("passiva") ? 1 : 2);
-    const quantas = !run2.passives.length && run2.caracteristicas?.includes("passiva") ? 2 : 3;
-    return run2.evita = [...own, ...novas(free.filter((id) => PASSIVES[id].cls === "geral")).slice(0, own.length ? 1 : quantas)];
+    const quantas2 = !run2.passives.length && run2.caracteristicas?.includes("passiva") ? 2 : 3;
+    return run2.evita = [...own, ...novas(free.filter((id) => PASSIVES[id].cls === "geral")).slice(0, own.length ? 1 : quantas2)];
   }
 
   // src/engine/run/shop.js
@@ -8926,9 +9600,9 @@
     especial: { cost: 4, name: t("Debaixo do balcão"), text: t("Escolha 1 entre 3 cartas especiais da sua classe."), pode: (run2) => makeSpecials({ ...run2 }).length > 0, sorteia: makeSpecials, usa: (run2, i, mostra) => leva(run2, da3(mostra, i)) }
   };
   function makeShop(run2) {
-    const max = Math.max(1, run2.moedas), quantas = run2.caracteristicas?.includes("loja") ? SHOP_OPTIONS - 1 : SHOP_OPTIONS;
+    const max = Math.max(1, run2.moedas), quantas2 = run2.caracteristicas?.includes("loja") ? SHOP_OPTIONS - 1 : SHOP_OPTIONS;
     const ids2 = shuffle(run2, Object.keys(SHOP).filter((id) => SHOP[id].cost <= max && (SHOP[id].pode?.(run2) ?? true))), barata = ids2.find((id) => SHOP[id].cost === 1);
-    const options = shuffle(run2, [barata, ...ids2.filter((id) => id !== barata).slice(0, quantas - 1)]);
+    const options = shuffle(run2, [barata, ...ids2.filter((id) => id !== barata).slice(0, quantas2 - 1)]);
     return { options, used: [], bought: [], show: Object.fromEntries(options.filter((id) => SHOP[id].sorteia).map((id) => [id, SHOP[id].sorteia(run2)])) };
   }
   function whyNotShop(run2, id) {
@@ -9166,7 +9840,7 @@ ${caixas}<path d="M88 288q14-26 24-6t24-4 26 0 30-4" fill="none" stroke="#3d4aa8
     "Em campo": '<path class="c" d="M8 24h24v7H8z"/><path d="M20 24V6M20 7l12 4-12 5"/>'
   };
   var icone = (k) => `<svg class="pcic" viewBox="0 0 40 40" aria-hidden="true">${DES[k]}</svg>`;
-  var marca3 = (x) => trocaPalavras(x, (m, k) => `<dfn class="${PALAVRAS[k].cond ? "pcond" : "pc"}" data-pc="${k}">${m}</dfn>`);
+  var marca4 = (x) => trocaPalavras(x, (m, k) => `<dfn class="${PALAVRAS[k].cond ? "pcond" : "pc"}" data-pc="${k}">${m}</dfn>`);
   var explica = (x) => palavrasDe(x).filter((k) => !PALAVRAS[k].cond).map((k) => `<small class="expl"><b>${nomePalavra(k)}:</b> ${PALAVRAS[k].texto}</small>`).join("");
   var glossario = () => {
     const l2 = (c) => Object.keys(PALAVRAS).filter((k) => !!PALAVRAS[k].cond === c).map((k) => `<div>${icone(k)}<p><b>${nomePalavra(k)}</b>${PALAVRAS[k].texto}</p></div>`).join("");
@@ -10090,13 +10764,13 @@ ${caixas}<path d="M88 288q14-26 24-6t24-4 26 0 30-4" fill="none" stroke="#3d4aa8
   var barrilDe = () => p("M26 18 H94 Q110 62 94 110 H26 Q10 62 26 18Z", BA.c) + flat("M92 20 Q107 62 92 108 H70 Q86 62 72 20Z", BA.s) + risco2("M44 20 Q36 62 44 108 M60 20 V108 M76 20 Q84 62 76 108", 2.6) + p("M21 32 H99 L101 42 H19Z M19 86 H101 L98 96 H22Z", BA.aro);
   var fresta = (y = 58) => p(`M34 ${y - 9} H86 V${y + 9} H34Z`, "#241a2e") + eyes(dot(47, y, 7, "#ffe46b") + dot(73, y, 7, "#ffe46b") + dot(49, y, 3) + dot(75, y, 3));
   var exclama = (x, y, s = 1) => g(`translate(${x} ${y}) scale(${s})`, p("M-6 -26 H6 L4 -4 H-4Z", "#ff4f5f") + e(0, 5, 5, 5, "#ff4f5f"));
-  var guarda = ({ pele: pele3 = "#e8b48a", dark = "#c58c62", roupa = "#4a6a9a", roupaS = "#365080", elmo = "#a9b2c2", olhos: olhos5, boca = "M50 82 Q60 78 70 82", extra = "", baixo = "" }) => [
+  var guarda = ({ pele: pele3 = "#e8b48a", dark = "#c58c62", roupa = "#4a6a9a", roupaS = "#365080", elmo = "#a9b2c2", olhos: olhos6, boca = "M50 82 Q60 78 70 82", extra = "", baixo = "" }) => [
     p("M10 124 Q14 98 42 92 H78 Q106 98 110 124Z", roupa),
     flat("M108 124 Q104 100 80 94 L72 124Z", roupaS),
     baixo,
     p("M34 48 Q34 92 60 94 Q86 92 86 48Z", pele3),
     flat("M84 50 Q84 88 62 92 Q78 74 74 48Z", dark),
-    olhos5,
+    olhos6,
     p("M60 62 L56 72 L62 73", L2, 'stroke-width="2.8"'),
     risco2(boca, 3.2),
     p("M30 46 Q28 14 60 12 Q92 14 90 46Z", elmo),
@@ -10106,7 +10780,7 @@ ${caixas}<path d="M88 288q14-26 24-6t24-4 26 0 30-4" fill="none" stroke="#3d4aa8
   ].join("");
   var olhar = (dx = 0, dy = 0) => eyes(e(48, 60, 7, 7.5, "#fff") + e(72, 60, 7, 7.5, "#fff") + dot(48 + dx, 60 + dy, 3) + dot(72 + dx, 60 + dy, 3));
   var folha = (x, y, rot, s = 1, c = "#4f9a4a") => g(`translate(${x} ${y}) rotate(${rot}) scale(${s})`, p("M0 0 Q-14 -14 0 -30 Q14 -14 0 0Z", c, 'stroke-width="2.8"') + risco2("M0 -2 V-20", 2));
-  var minibarril = (x, y, s, olho = false) => g(`translate(${x} ${y}) scale(${s}) translate(-60 -62)`, barrilDe() + (olho ? fresta() : ""));
+  var minibarril = (x, y, s, olho2 = false) => g(`translate(${x} ${y}) scale(${s}) translate(-60 -62)`, barrilDe() + (olho2 ? fresta() : ""));
   var cabecaCobra = (c = "#5a9a7a", s = "#3f7a5e") => p("M34 62 Q14 34 34 18 Q60 2 86 18 Q106 34 86 62 Q80 84 60 86 Q40 84 34 62Z", c) + flat("M86 20 Q102 34 84 61 Q78 80 64 84 Q86 50 74 13Z", s) + flat("M44 64 Q60 54 76 64 Q74 82 60 83 Q46 82 44 64Z", "#e8e0a8");
   var cobraArte = {
     heroi_cobra: () => mugshot("#4a5a7a", "#5a6c8e", [
@@ -10155,7 +10829,7 @@ ${caixas}<path d="M88 288q14-26 24-6t24-4 26 0 30-4" fill="none" stroke="#3d4aa8
   var risco3 = (d, w = 3) => p(d, L3, `stroke-width="${w}"`);
   var luz3 = (d, c = "#fff3c8", w = 4) => p(d, L3, `stroke="${c}" stroke-width="${w}"`);
   var letra2 = (x, y, s, t2, c = "#fff") => text(x, y, s, t2, c, `style="paint-order:stroke;stroke:${INK};stroke-width:5px"`);
-  var cavalo = ({ pelo = "#a8653c", sombra = "#7e4828", focinho = "#e8c49c", crina = "#3a2a3e", olhos: olhos5 } = {}) => [
+  var cavalo = ({ pelo = "#a8653c", sombra = "#7e4828", focinho = "#e8c49c", crina = "#3a2a3e", olhos: olhos6 } = {}) => [
     p("M42 26 L34 -2 L56 16Z M78 26 L86 -2 L64 16Z", pelo),
     flat("M43 20 L39 6 L51 16Z M77 20 L81 6 L69 16Z", "#f2b8a0"),
     p("M36 42 Q34 14 60 14 Q86 14 84 42 L79 66 Q86 82 80 94 Q60 108 40 94 Q34 82 41 66Z", pelo),
@@ -10164,7 +10838,7 @@ ${caixas}<path d="M88 288q14-26 24-6t24-4 26 0 30-4" fill="none" stroke="#3d4aa8
     e(50, 80, 3.4, 4.4, INK, 'stroke="none"'),
     e(70, 80, 3.4, 4.4, INK, 'stroke="none"'),
     risco3("M48 93 Q60 88 72 93", 3.2),
-    olhos5 ?? eyes(e(45, 46, 8, 8.5, "#fff") + e(75, 46, 8, 8.5, "#fff") + dot(47, 48, 3.4) + dot(73, 48, 3.4)) + p("M35 40 Q45 36 54 43 M85 40 Q75 36 66 43", L3, 'stroke-width="5"'),
+    olhos6 ?? eyes(e(45, 46, 8, 8.5, "#fff") + e(75, 46, 8, 8.5, "#fff") + dot(47, 48, 3.4) + dot(73, 48, 3.4)) + p("M35 40 Q45 36 54 43 M85 40 Q75 36 66 43", L3, 'stroke-width="5"'),
     p("M46 20 Q44 2 60 -2 Q78 2 76 20 Q70 34 62 46 Q62 30 56 24 Q52 30 46 20Z", crina)
   ].join("");
   var ferro = (c = "#c8d0dd") => p("M-20 -18 Q-26 18 0 22 Q26 18 20 -18 L9 -18 Q14 8 0 10 Q-14 8 -9 -18Z", c, 'stroke-width="3"') + dot(-15, -4, 1.8) + dot(15, -4, 1.8) + dot(-9, 12, 1.8) + dot(9, 12, 1.8);
@@ -10241,7 +10915,7 @@ ${caixas}<path d="M88 288q14-26 24-6t24-4 26 0 30-4" fill="none" stroke="#3d4aa8
   var risco4 = (d, w = 3) => p(d, L4, `stroke-width="${w}"`);
   var luz4 = (d, c = "#fff3c8", w = 4) => p(d, L4, `stroke="${c}" stroke-width="${w}"`);
   var brilho = (x, y, s = 1, c = "#fff3c8") => g(`translate(${x} ${y}) scale(${s})`, p("M0 -12 L3 -3 L12 0 L3 3 L0 12 L-3 3 L-12 0 L-3 -3Z", c, 'stroke-width="2.6"'));
-  var lince = ({ pelo = "#e0a35c", claro = "#fff0d6", olho = "#7fd08a", bravo = false } = {}) => [
+  var lince = ({ pelo = "#e0a35c", claro = "#fff0d6", olho: olho2 = "#7fd08a", bravo: bravo2 = false } = {}) => [
     p("M32 48 L24 10 L54 30Z", pelo),
     flat("M33 40 L29 20 L45 31Z", "#f2b8a0"),
     p("M88 48 L96 10 L66 30Z", pelo),
@@ -10258,8 +10932,8 @@ ${caixas}<path d="M88 288q14-26 24-6t24-4 26 0 30-4" fill="none" stroke="#3d4aa8
     dot(72, 78, 1.6),
     dot(44, 74, 1.6),
     dot(76, 74, 1.6),
-    eyes(e(45, 55, 8.5, 8.5, olho) + e(75, 55, 8.5, 8.5, olho) + e(45, 55, 2.4, 6, INK) + e(75, 55, 2.4, 6, INK)),
-    bravo ? risco4("M34 44 L54 49 M86 44 L66 49", 4.5) : risco4("M35 45 H54 M66 45 H85", 4.2)
+    eyes(e(45, 55, 8.5, 8.5, olho2) + e(75, 55, 8.5, 8.5, olho2) + e(45, 55, 2.4, 6, INK) + e(75, 55, 2.4, 6, INK)),
+    bravo2 ? risco4("M34 44 L54 49 M86 44 L66 49", 4.5) : risco4("M35 45 H54 M66 45 H85", 4.2)
   ].join("");
   var vasoBase = (c = "#c8683c", s = "#9c4a28") => p("M40 34 H80 L76 46 Q104 60 98 92 Q94 116 78 118 H42 Q26 116 22 92 Q16 60 44 46Z", c) + flat("M96 92 Q92 114 78 116 H64 Q88 92 78 48 Q102 62 96 92Z", s) + p("M36 26 H84 V37 H36Z", c);
   var caco = (x, y, rot, s = 1, c = "#c8683c") => g(`translate(${x} ${y}) rotate(${rot}) scale(${s})`, p("M-10 -8 L6 -11 L12 4 L-2 11Z", c, 'stroke-width="2.8"'));
@@ -10619,6 +11293,121 @@ ${caixas}<path d="M88 288q14-26 24-6t24-4 26 0 30-4" fill="none" stroke="#3d4aa8
     bff: () => quarto([p("M20 104 Q12 12 60 12 Q108 12 100 104Z", "#ffb84d"), corpo2("#3d8f8a", 96), human({ skin: "#c98d6a", dark: "#a56d4c", mouth: "M48 78 Q60 90 72 76 Z" }), p("M34 58 Q32 22 60 22 Q88 22 86 58 Q76 34 58 40 Q42 40 34 58Z", "#ffb84d"), p("M40 50 H57 V62 Q48 68 40 62Z M63 50 H80 V62 Q72 68 63 62Z", preto), p("M57 54 H63"), risco6("M44 54 L50 54 M67 54 L73 54", "#fff", 3), e(92, 100, 13, 10, "#c98d6a"), linha3("M84 94 L78 78 M92 92 L92 74 M100 96 L106 80", "#c98d6a", 5), dot(78, 77, 4, cereja), dot(92, 73, 4, cereja), dot(106, 79, 4, cereja)]),
     textao: () => tela([r(26, 4, 68, 112, preto, 9), r(33, 14, 54, 92, "#ffd9e2", 3), balao2(37, 18, 46, 74, papel, -1), risco6("M43 28 H77 M43 37 H75 M43 46 H78 M43 55 H72 M43 64 H77 M43 73 H76 M43 82 H64", INK, 3.4), g("rotate(8 92 34)", p("M84 12 H102 L98 40 H88Z", cereja) + e(93, 50, 6, 6, cereja))]),
     p_contatos_antigos: () => tela([r(28, 14, 70, 92, cereja, 5), r(28, 14, 14, 92, cerEsc, 3), [28, 50, 72, 94].map((y) => linha3(`M20 ${y - 4} H34`, osso, 3)).join(""), r(50, 26, 40, 50, papel, 3), caveira(70, 58, 0.72), risco6("M52 88 H88", papel, 4), [["#ffd34d", 30], [ceu2, 52], ["#c6f27a", 74]].map(([c, y]) => r(96, y, 12, 15, c, 2)).join("")])
+  };
+
+  // src/ui/art/characters/eghoul2.js
+  var cereja2 = "#C2183F";
+  var preto2 = "#2a2433";
+  var papel2 = "#fff8e6";
+  var osso2 = "#f3ead3";
+  var fanta2 = "#eef6ff";
+  var ceu3 = "#8fe3ff";
+  var ouro2 = "#ffd34d";
+  var verde2 = "#7bd15a";
+  var terra = "#6b4a36";
+  var rosa = "#ff8ab8";
+  var pedra = "#9a96ad";
+  var pedraE = "#77738c";
+  var quintal = (b2) => idPhoto("#1f2b45", "#3b5575", p("M-4 104 Q60 92 124 104 V124 H-4Z", "#3f6b45") + J2(b2));
+  var noite2 = (b2) => prop("#1f2b45", "#2b3b5c", J2(b2));
+  var festa = (b2) => idPhoto("#4a1030", "#a02a50", J2(b2));
+  var arquivo = (b2) => idPhoto("#23364a", "#3f6580", J2(b2));
+  var prova = (b2) => prop("#23364a", "#2f4a63", J2(b2));
+  var alerta = (b2) => prop("#5a1024", "#7a1a34", J2(b2));
+  var coracao = (x, y, s, c = "#ff5a7d") => g(`translate(${x} ${y}) scale(${s})`, p("M0 16 Q-28 -4 -15 -16 Q-5 -22 0 -10 Q5 -22 15 -16 Q28 -4 0 16Z", c));
+  var ossinho = (x, y, s = 1, a = 0, c = osso2) => g(`translate(${x} ${y}) rotate(${a}) scale(${s})`, p("M-16 -5 Q-20 -16 -27 -10 Q-34 -4 -28 0 Q-34 4 -27 10 Q-20 16 -16 5 H16 Q20 16 27 10 Q34 4 28 0 Q34 -4 27 -10 Q20 -16 16 -5Z", c));
+  var lapide = (x, y, s = 1, t2 = "RIP") => g(`translate(${x} ${y}) scale(${s})`, p("M-24 34 V-10 Q-24 -34 0 -34 Q24 -34 24 -10 V34Z", pedra) + flat("M22 32 V-10 Q22 -30 8 -32 Q14 -10 12 32Z", pedraE) + text(-2, 0, 17, t2, INK));
+  var olho = (x, y, s = 1, c = "#fff") => e(x, y, 7 * s, 8 * s, c) + dot(x + 1, y + 1, 3.2 * s);
+  var olhos2 = (y, d = 12, c = "#fff", s = 1) => eyes(olho(60 - d, y, s, c) + olho(60 + d, y, s, c));
+  var costura = (x, y, a = 0) => g(`translate(${x} ${y}) rotate(${a})`, risco6("M-10 0 H10 M-6 -4 V4 M0 -4 V4 M6 -4 V4", INK, 2.6));
+  var bravo = p("M40 44 L54 50 M80 44 L66 50", "none", 'stroke-width="4.5"');
+  var coleira = (y, c = cereja2, m = ouro2) => p(`M36 ${y} Q60 ${y + 12} 84 ${y} V${y + 9} Q60 ${y + 21} 36 ${y + 9}Z`, c) + e(60, y + 18, 6, 6, m);
+  var cao = ({ c, esc, foc = "#f3dcc0", orelha: orelha2 = "cai", iris = "#fff", lingua = true }) => [
+    corpo2(c, 96),
+    orelha2 === "cai" ? p("M34 32 Q14 30 14 62 Q18 76 32 66Z M86 32 Q106 30 106 62 Q102 76 88 66Z", esc) : p("M32 44 L26 10 L52 28Z M88 44 L94 10 L68 28Z", esc),
+    p("M30 52 Q30 22 60 22 Q90 22 90 52 Q92 92 60 94 Q28 92 30 52Z", c),
+    e(60, 74, 20, 15, foc),
+    eyes(olho(47, 52, 1, iris) + olho(73, 52, 1, iris)),
+    p("M52 66 H68 Q66 74 60 74 Q54 74 52 66Z", INK),
+    p("M60 74 V80 M48 80 Q54 86 60 80 Q66 86 72 80"),
+    lingua ? p("M55 84 H66 V92 Q60 98 55 92Z", rosa) : ""
+  ].join("");
+  var eghoul2Arte = {
+    // ---------- Fichas ----------
+    aparicao: () => quarto([fantasma(60, 64, 1.85, "#e3dcff"), eyes(e(48, 50, 6.5, 10, INK) + e(74, 50, 6.5, 10, INK)), p("M48 72 Q60 64 72 72 Q70 86 60 86 Q50 86 48 72Z", INK), p("M34 22 L44 6 L60 16 L76 6 L86 22Z", "#5a4a86")]),
+    petisco: () => noite2([p("M30 44 H90 L84 104 H36Z", cereja2), p("M26 36 H94 V50 H26Z", "#e8506f"), ossinho(60, 78, 0.95, -14), ossinho(46, 30, 0.7, -60), ossinho(74, 28, 0.7, 62)]),
+    furao: () => quintal([p("M16 122 Q20 92 52 88 H78 Q106 92 106 122Z", "#8a6248"), p("M30 34 Q22 18 36 16 Q46 18 44 30Z M90 34 Q98 18 84 16 Q74 18 76 30Z", "#5c3f30"), p("M28 56 Q28 24 60 24 Q92 24 92 56 Q86 88 60 92 Q34 88 28 56Z", "#c79b74"), p("M30 50 Q44 40 60 54 Q76 40 90 50 Q88 68 72 64 L60 58 L48 64 Q32 68 30 50Z", "#5c3f30"), olhos2(54, 14, ouro2, 0.9), p("M55 70 H65 L60 77Z", INK), p("M60 77 V81 M50 82 Q60 90 70 82"), flat("M53 83 L56 91 L58 85Z M67 83 L64 91 L62 85Z", "#fff"), costura(84, 34, 40)]),
+    // ---------- Recaída ----------
+    story_apagado: () => tela([celular(60, 60, 1.28, -6, p("M-12 -22 H12 L9 14 H-9Z", cereja2) + r(-15, -29, 30, 6, cereja2, 2) + risco6("M-5 -15 V7 M0 -15 V7 M5 -15 V7", papel2, 2.4)), e(60, 14, 8, 3, "none"), risco6("M22 24 L32 34 M98 24 L88 34 M18 60 H30 M102 60 H90", ceu3, 5)]),
+    ex_nerd: () => quarto([corpo2("#4d79b8", 98), goblin2({ mood: "calmo", look: false, mouth: "M46 80 Q60 88 74 80" }), e(45, 58, 13, 13, "#e9fbff", 'stroke-width="5"') + e(75, 58, 13, 13, "#e9fbff", 'stroke-width="5"') + p("M58 58 H62", "none", 'stroke-width="5"'), eyes(dot(47, 60, 4) + dot(73, 60, 4)), flat("M55 82 H65 V89 H55Z", "#fff"), r(78, 90, 30, 28, "#8d6bff", 3), text(93, 110, 18, "π", "#fff")]),
+    amiga_falsa: () => quarto([p("M24 104 Q16 14 60 14 Q104 14 96 104Z", "#5b2a6e"), corpo2("#e58ab0", 98), human({ skin: "#f0c7a8", dark: "#d9a282", mouth: "M46 78 Q62 90 76 74 Q66 80 46 78Z" }), p("M32 58 Q32 22 60 22 Q90 22 88 58 Q80 36 60 40 Q44 38 32 58Z", "#5b2a6e"), risco6("M40 48 L54 52 M80 46 L66 52", INK, 4), p("M88 124 Q70 104 92 96 Q112 88 100 74 Q92 66 86 74", "none", `stroke="${INK}" stroke-width="15"`), p("M88 124 Q70 104 92 96 Q112 88 100 74 Q92 66 86 74", "none", `stroke="${verde2}" stroke-width="9"`), dot(87, 72, 2.4), risco6("M84 78 L78 82", cereja2, 3)]),
+    crush_zumbi: () => quarto([corpo2("#c7493f", 98), human({ skin: "#9cc78e", dark: "#74a56c", mouth: "M46 78 Q60 88 74 78" }), p("M32 54 Q28 18 62 16 Q92 18 88 54 L82 38 L70 44 L60 32 L48 44 L40 36Z", "#4a3326"), costura(76, 34, -24), costura(38, 74, 20), flat("M52 79 H58 V85 H52Z M64 79 H69 V84 H64Z", "#fff"), coracao(98, 26, 0.62), coracao(20, 40, 0.42), p("M88 124 V98 L94 88 L99 98 L106 90 L108 124Z", "#9cc78e")]),
+    saudade: () => tela([r(16, 34, 88, 60, papel2, 4), p("M16 38 L60 72 L104 38", "none", 'stroke-width="5"'), coracao(60, 74, 1.1, cereja2), p("M60 60 L55 70 L64 74 L58 84", "none", 'stroke-width="4"'), fantasma(98, 26, 0.5)]),
+    ex_academia: () => quarto([p("M2 124 Q4 88 36 86 H84 Q116 88 118 124Z", "#6fa05a"), p("M38 88 L44 124 H76 L82 88 L72 94 H48Z", "#e8503a"), human({ skin: "#8bbd6e", dark: "#669850", mouth: "M46 82 H74" }), p("M50 82 L48 70 L55 82Z M70 82 L72 70 L65 82Z", "#fff"), p("M34 48 Q34 22 60 22 Q86 22 86 48Z", "#2f2a45"), r(32, 40, 56, 9, cereja2, 3), risco6("M40 53 L54 56 M80 53 L66 56", INK, 5), linha3("M6 104 H48", "#c8d0dd", 5), r(2, 90, 12, 28, preto2, 3), r(38, 90, 12, 28, preto2, 3)]),
+    ex_toxico: () => quarto([slime({ c: "#a6d43a", dark: "#7da524", light: "#e6ff9a", mood: "bravo", mouth: "M44 92 Q60 82 76 92" }), p("M40 44 Q42 14 62 16 Q88 18 80 44 L68 34 L58 42 L50 34Z", "#5a2a6e"), g("translate(94 96) scale(.8)", p("M0 -20 L20 14 H-20Z", ouro2) + text(0, 10, 22, "!", INK)), e(20, 40, 6, 6, "#a6d43a"), e(100, 26, 8, 8, "#a6d43a"), e(28, 20, 4, 4, "#a6d43a")]),
+    // ---------- Cemitério de Pets ----------
+    pega: () => noite2([p("M18 108 Q30 70 60 40", "none", `stroke="${ceu3}" stroke-width="4" stroke-dasharray="3 11"`), e(74, 42, 27, 27, "#c6f27a"), risco6("M52 28 Q70 40 56 62 M96 26 Q80 44 98 56", "#fff", 5), risco6("M94 78 L106 90 M78 84 L84 100", ceu3, 5), ossinho(32, 98, 0.7, -30)]),
+    cachorrinho: () => quintal([cao({ c: "#e6d3b8", esc: "#a8794f" }), p("M66 40 Q68 60 86 60 Q92 40 80 28 Q68 28 66 40Z", "#a8794f"), eyes(olho(73, 52)), coleira(94), costura(42, 32, -20), fantasma(104, 26, 0.4)]),
+    ursinho_suspeito: () => quintal([e(32, 26, 14, 14, "#9b6a44"), e(88, 26, 14, 14, "#9b6a44"), corpo2("#9b6a44", 92), p("M24 56 Q24 20 60 20 Q96 20 96 56 Q96 92 60 92 Q24 92 24 56Z", "#b9855a"), e(60, 70, 18, 14, "#efd2ab"), e(44, 50, 9, 9, INK), dot(46, 47, 2.6, "#fff"), risco6("M70 42 L84 56 M84 42 L70 56", INK, 5), p("M54 62 H66 L60 70Z", INK), costura(60, 80), e(60, 112, 13, 12, "#efd2ab"), risco6("M98 124 L104 84", "#c8d0dd", 8), risco6("M95 108 L110 111", INK, 5)]),
+    hamster_imortal: () => quintal([e(30, 34, 13, 13, "#d98f4a"), e(90, 34, 13, 13, "#d98f4a"), corpo2("#d98f4a", 94), p("M18 66 Q22 24 60 24 Q98 24 102 66 Q100 96 60 96 Q20 96 18 66Z", "#f0b06a"), e(36, 74, 15, 12, papel2), e(84, 74, 15, 12, papel2), olhos2(54, 17, "#ffb3b3"), p("M55 64 H65 L60 70Z", rosa), r(54, 74, 12, 11, "#fff", 1), p("M60 74 V85"), e(60, 12, 22, 6, "none", `stroke="${INK}" stroke-width="10"`), e(60, 12, 22, 6, "none", `stroke="${ouro2}" stroke-width="5"`)]),
+    uivo_solitario: () => noite2([e(64, 44, 38, 38, "#fff1b8"), flat("M84 30 a6 5 0 1 0 .1 0Z M44 58 a8 7 0 1 0 .1 0Z", "#e6d08a"), p("M-4 124 V104 Q40 86 124 108 V124Z", "#3f6b45"), p("M40 108 Q16 104 22 82 Q28 78 32 92", "#4a4458"), p("M36 112 Q32 76 60 74 Q88 76 84 112Z", "#4a4458"), p("M38 62 L36 32 L52 46 H68 L84 32 L82 62 Q80 82 60 82 Q40 82 38 62Z", "#4a4458"), risco6("M96 60 Q104 54 104 44 M106 66 Q118 58 118 42", ceu3, 4), lapide(102, 98, 0.5)]),
+    caramelo: () => quintal([cao({ c: "#e0a050", esc: "#b9762f", foc: "#ffe2b0" }), p("M14 124 Q22 104 40 110 Q60 96 80 110 Q98 104 106 124Z", terra), p("M36 24 L46 14 L54 22 L64 12 L74 24Z", terra), ossinho(60, 88, 0.85, -6), dot(30, 114, 3, "#8f6a4c"), dot(84, 118, 3, "#8f6a4c")]),
+    poodle_inferno: () => quintal([p("M20 124 Q24 96 60 96 Q96 96 100 124Z", "#d8405a"), e(20, 58, 15, 20, cereja2), e(100, 58, 15, 20, cereja2), p("M30 56 Q30 30 60 30 Q90 30 90 56 Q92 92 60 94 Q28 92 30 56Z", "#f08aa0"), p("M30 38 Q18 20 36 14 Q46 -2 62 8 Q82 0 88 16 Q104 24 88 40 Q60 28 30 38Z", cereja2), p("M34 20 L26 2 L46 10Z M86 20 L94 2 L74 10Z", preto2), olhos2(56, 13, ouro2), risco6("M38 44 L52 50 M82 44 L68 50", INK, 5), p("M53 68 H67 L60 76Z", INK), p("M46 80 H74 L70 88 L66 81 L60 88 L54 81 L50 88Z", "#fff"), coleira(94, preto2, "#ff7a3a")]),
+    hora_racao: () => noite2([p("M30 66 Q30 40 60 38 Q90 40 90 66Z", "#a8673c"), e(46, 54, 7, 6, "#7a4636"), e(64, 48, 7, 6, "#7a4636"), e(76, 58, 7, 6, "#7a4636"), ossinho(58, 38, 0.8, -20), p("M16 64 H104 L94 102 H26Z", cereja2), text(60, 92, 22, "REX", papel2), risco6("M34 24 Q40 16 34 8 M60 20 Q66 12 60 4 M86 24 Q92 16 86 8", ceu3, 4)]),
+    // ---------- Ghosting ----------
+    indireta: () => tela([balao2(18, 18, 84, 50, papel2), text(60, 52, 28, "“ela”", cereja2), g("translate(74 92) rotate(-18)", p("M-34 0 H24", "none", 'stroke-width="12"') + p("M-34 0 H24", "none", `stroke="${ceu3}" stroke-width="5"`) + p("M20 -11 L42 0 L20 11Z", ceu3)), dot(30, 100, 4, rosa)]),
+    ex_insistente: () => quarto([corpo2("#d9cfb4", 98), p("M32 56 Q32 18 60 18 Q88 18 88 56 Q88 92 60 94 Q32 92 32 56Z", "#e9e0c6"), p("M34 34 Q60 44 86 28 M32 50 L46 46 M74 46 L88 52 M34 74 Q60 66 86 78 M40 86 Q60 78 80 88 M46 22 Q60 30 78 22", "none", 'stroke-width="3"'), p("M42 48 H78 V64 H42Z", INK), dot(51, 56, 4.4, ouro2), dot(69, 56, 4.4, ouro2), p("M88 74 Q104 72 100 56", "none", `stroke="${INK}" stroke-width="10"`), p("M88 74 Q104 72 100 56", "none", 'stroke="#e9e0c6" stroke-width="5"'), celular(96, 96, 0.56, 14, text(0, 7, 24, "99", cereja2)), celular(22, 98, 0.5, -16, coracao(0, -2, 0.8))]),
+    mensagem_repetida: () => tela([celular(60, 60, 1.3, 0, ""), ...[24, 48, 72].map((y) => balao2(38 + (y === 48 ? 6 : 0), y, 40, 13, y === 48 ? ouro2 : papel2) + text(58 + (y === 48 ? 6 : 0), y + 11, 12, "OI", cereja2)), risco6("M12 42 Q4 60 14 78 M14 78 L4 76 M14 78 L18 68 M108 78 Q116 60 106 42 M106 42 L116 44 M106 42 L102 52", ceu3, 5)]),
+    vacuo: () => tela([e(60, 62, 46, 40, "#16101f"), e(60, 62, 33, 28, "#2b1d45", 'stroke="#5a4a86"'), e(60, 62, 19, 16, "#0c0812", 'stroke="#8d6bff"'), balao2(22, 16, 34, 22, papel2), risco6("M88 34 L93 39 L104 26 M96 39 L108 27", ceu3, 4), dot(60, 62, 5, "#fff")]),
+    fantasma_espiao: () => quarto([fantasma(60, 74, 1.75), p("M24 38 Q60 26 96 38 L90 46 Q60 36 30 46Z", "#5a4636"), p("M36 34 Q38 8 60 10 Q82 8 84 34 Q60 26 36 34Z", "#8a6a4c"), flat("M37 29 Q60 21 83 29 V34 Q60 26 37 34Z", cereja2), eyes(e(47, 58, 5.5, 8, INK) + dot(74, 58, 5)), e(74, 58, 14, 14, "none", 'stroke-width="9"') + e(74, 58, 14, 14, "#8fe3ff55", `stroke="${ouro2}" stroke-width="4"`), linha3("M84 69 L98 86", "#8a6a4c", 5), p("M50 78 Q58 82 64 78")]),
+    amiga_gotica: () => quarto([p("M22 110 Q12 12 60 12 Q108 12 98 110Z", "#1c1826"), corpo2("#3a2a4a", 98), human({ skin: "#efe6f2", dark: "#cfc0d8", mouth: "M52 80 Q60 78 68 80" }), flat("M52 78 H68 Q66 85 60 85 Q54 85 52 78Z", "#6a1a4a"), p("M32 60 Q32 20 60 20 Q88 20 88 60 L82 46 H38Z", "#1c1826"), risco6("M40 66 L42 74 M80 66 L78 74", INK, 3), p("M42 94 H78 V101 H42Z", preto2), p("M60 98 V114 M54 104 H66", "none", `stroke="${ouro2}" stroke-width="4"`), p("M94 30 Q104 20 114 30 Q108 30 104 36 Q100 30 94 30Z", preto2)]),
+    // ---------- Recaída, recompensas ----------
+    cupido_demitido: () => festa([p("M26 88 Q0 74 6 46 Q20 50 34 74Z M94 88 Q120 74 114 46 Q100 50 86 74Z", "#fff"), corpo2("#f0c7a8", 98), human({ skin: "#f6cdb0", dark: "#dca486", mouth: "M50 84 Q60 76 70 84" }), p("M34 50 Q26 34 38 28 Q42 14 58 20 Q74 10 82 26 Q96 34 86 50 Q76 36 60 38 Q44 36 34 50Z", ouro2), risco6("M42 48 L54 44 M78 48 L66 44", INK, 4), r(22, 98, 76, 26, "#b9793f", 3), r(22, 98, 76, 7, "#8f5a2c", 2), coracao(40, 98, 0.56), risco6("M66 100 L88 78", INK, 5), p("M84 72 L95 70 L92 82Z", cereja2)]),
+    dar_um_tempo: () => tela([p("M34 14 H86 V24 Q86 46 66 60 Q86 74 86 96 V106 H34 V96 Q34 74 54 60 Q34 46 34 24Z", "#d9f4ff"), flat("M42 34 H78 Q74 46 60 56 Q46 46 42 34Z", rosa), flat("M40 102 Q44 82 60 78 Q76 82 80 102Z", rosa), risco6("M60 56 V80", rosa, 3), r(28, 8, 64, 11, cereja2, 3), r(28, 101, 64, 11, cereja2, 3), coracao(100, 40, 0.5), coracao(20, 76, 0.44)]),
+    liga_ex: () => tela([p("M60 10 L104 26 V58 Q102 92 60 112 Q18 92 16 58 V26Z", cereja2), p("M60 22 L92 34 V58 Q90 84 60 98 Q30 84 28 58 V34Z", "#e8506f"), text(60, 78, 42, "EX", papel2, `stroke="${INK}" stroke-width="4" paint-order="stroke"`), caveira(34, 24, 0.5, ouro2), caveira(86, 24, 0.5, ouro2)]),
+    ex_musico: () => festa([corpo2(preto2, 98), skull({ glow: rosa }), p("M28 42 Q24 6 60 10 Q96 6 92 42 L82 28 L72 36 L60 22 L48 36 L38 28Z", "#5a2a6e"), g("translate(66 104) rotate(-24)", p("M-30 -6 Q-36 -22 -18 -20 Q-8 -14 2 -18 Q14 -18 12 -2 Q14 16 0 16 Q-10 12 -20 17 Q-38 14 -30 -6Z", cereja2) + r(8, -7, 46, 9, "#8a5a34", 1) + r(50, -10, 13, 15, preto2, 2) + e(-8, -1, 6, 6, INK) + risco6("M-18 -3 H50 M-18 1 H50", "#e8eefb", 1.4))]),
+    ex_ciumento: () => festa([corpo2("#2f2a45", 98), p("M34 32 Q16 26 18 4 Q32 8 46 24Z M86 32 Q104 26 102 4 Q88 8 74 24Z", osso2), human({ skin: "#e2503f", dark: "#b4362e", look: false, mouth: "M46 84 Q60 74 74 84" }), olhos2(58, 12, ouro2), p("M38 46 L56 54 M82 46 L64 54", "none", 'stroke-width="6"'), p("M34 44 Q36 22 60 22 Q84 22 86 44 L60 34Z", preto2), risco6("M22 70 Q14 60 22 52 M98 70 Q106 60 98 52", "#fff", 4), celular(94, 100, 0.52, 12, olho(0, -4, 1.4)), flat("M50 81 L53 88 L56 80Z M70 81 L67 88 L64 80Z", "#fff")]),
+    ex_cidade: () => festa([corpo2("#ffd34d", 98), p("M34 46 L10 34 L18 56 L8 70 L34 70Z M86 46 L110 34 L102 56 L112 70 L86 70Z", "#2f8fa8"), human({ skin: "#6fc7cf", dark: "#4aa2b0", mouth: "M48 80 Q60 88 72 80" }), p("M36 40 L42 12 L52 24 L60 4 L68 24 L78 12 L84 40 Q60 26 36 40Z", "#2f8fa8"), risco6("M40 72 L46 74 M40 78 L46 78 M80 72 L74 74 M80 78 L74 78", "#2f8fa8", 3), r(70, 92, 44, 30, "#a8673c", 4), p("M84 92 V84 H100 V92"), r(78, 100, 14, 9, ceu3, 1), r(97, 107, 11, 8, rosa, 1), risco6("M22 104 L34 112 M34 104 L22 112", cereja2, 4)]),
+    // ---------- Pets, recompensas ----------
+    peixinho: () => quintal([p("M14 74 H106 L96 112 Q60 122 24 112Z", "#f3f0e6"), e(60, 74, 47, 13, "#f3f0e6"), e(60, 74, 37, 8, ceu3), p("M38 50 Q46 28 70 32 L88 18 L88 44 L82 66 Q58 78 38 50Z", "#ff9a3c"), flat("M60 40 Q58 54 66 66 L72 64 Q66 52 68 38Z", "#fff"), olho(50, 48, 0.9), risco6("M40 60 L46 58", INK, 3), e(36, 26, 4, 4, ceu3), e(26, 40, 3, 3, ceu3), e(60, 10, 16, 5, "none", `stroke="${INK}" stroke-width="8"`), e(60, 10, 16, 5, "none", `stroke="${ouro2}" stroke-width="4"`)]),
+    pacote_petisco: () => noite2([p("M28 26 L34 18 L42 26 L50 18 L60 26 L70 18 L78 26 L86 18 L92 26 L96 110 H24Z", "#3d8f8a"), r(34, 44, 52, 46, papel2, 4), ossinho(60, 60, 0.8, -12), text(60, 86, 15, "x2", cereja2), ossinho(98, 100, 0.6, 40), ossinho(20, 98, 0.6, -40)]),
+    fingir_morto: () => noite2([p("M-4 124 V98 Q60 86 124 98 V124Z", "#3f6b45"), g("rotate(180 60 62)", cao({ c: "#e0a050", esc: "#b9762f", foc: "#ffe2b0", lingua: false }).replace(/<g class="eyes">.*?<\/g>/, risco6("M41 46 L53 58 M53 46 L41 58 M67 46 L79 58 M79 46 L67 58", INK, 5)) + p("M55 82 H66 V100 Q60 106 55 100Z", rosa)), balao2(82, 78, 34, 22, papel2), text(99, 95, 15, "shh", cereja2)]),
+    jabuti: () => quintal([e(26, 112, 13, 9, "#8fae5a"), e(94, 112, 13, 9, "#8fae5a"), p("M10 104 Q10 44 62 40 Q112 44 110 104Z", "#7a5a34"), p("M34 60 L54 50 L66 66 L52 82 L32 78Z M70 48 L92 60 L94 78 L74 82 L68 66Z M20 84 L30 82 L38 98 H16Z M96 84 L104 98 H82 L78 88Z", "#c99a4a"), p("M36 76 Q34 52 56 52 Q78 52 76 76 Q76 98 56 98 Q36 98 36 76Z", "#a9c46a"), eyes(e(48, 72, 7, 7, "#fff") + e(66, 72, 7, 7, "#fff") + dot(48, 75, 3) + dot(66, 75, 3)), p("M40 70 H56 V65 Q48 62 40 66Z M58 70 H74 V66 Q66 62 58 65Z", "#8fae5a"), p("M50 88 H64"), text(94, 34, 20, "z", ceu3), text(106, 20, 14, "z", ceu3)]),
+    coelha_zumbi: () => quintal([p("M40 40 Q22 2 38 2 Q52 4 54 36Z M80 40 Q100 16 92 6 Q74 2 66 36Z", "#b9d6b0"), p("M42 32 Q32 10 38 8 Q46 10 48 32Z", rosa), corpo2("#8a5a9e", 98), p("M30 60 Q30 30 60 30 Q90 30 90 60 Q90 94 60 94 Q30 94 30 60Z", "#cfe6c4"), eyes(e(46, 56, 8, 9, "#fff") + e(74, 56, 6, 6, "#ffd9d9") + dot(47, 57, 3) + dot(74, 56, 2)), p("M55 68 H65 L60 74Z", rosa), r(54, 76, 12, 10, "#fff", 1), p("M60 76 V86"), costura(80, 38, 40), costura(40, 80, -20), risco6("M28 70 L16 66 M28 76 L16 78 M92 70 L104 66 M92 76 L104 78", INK, 2.6), p("M28 102 Q34 92 42 100 L38 116Z", "#ff9a3c")]),
+    cria_devorador: () => quintal([p("M18 124 Q22 92 60 92 Q98 92 102 124Z", "#3a2a5a"), p("M22 56 Q18 14 60 14 Q102 14 98 56 Q96 76 84 80 H36 Q24 76 22 56Z", "#b48ad0"), flat("M94 54 Q96 24 70 17 Q86 40 80 78 Q94 74 94 54Z", "#8f66b0"), olhos2(50, 16, ouro2, 1.15), ...[[40, 104, -8], [53, 112, -3], [67, 112, 3], [80, 104, 8]].map(([x, y, k]) => linha3(`M${x} 78 Q${x + k} ${y - 14} ${x + k / 2} ${y} Q${x - k} ${y + 6} ${x + k * 1.4} ${y + 8}`, "#b48ad0", 7)), risco6("M40 28 Q50 22 56 30 M66 24 Q76 20 82 30", "#8f66b0", 4), coleira(108, cereja2)]),
+    // ---------- Red Flag ----------
+    mudar_ele: () => alerta([p("M28 112 V14", "none", `stroke="${INK}" stroke-width="14"`), p("M28 112 V14", "none", 'stroke="#c8d0dd" stroke-width="7"'), p("M30 18 Q56 6 74 20 Q90 30 106 20 V66 Q90 78 72 66 Q54 54 30 66Z", "#e2293b"), coracao(66, 42, 0.9, rosa), g("translate(76 92) rotate(-38)", p("M-34 -6 H12 Q12 -18 26 -18 L20 -6 L26 6 L36 2 Q34 16 20 14 Q12 14 12 6 H-34Z", "#c8d0dd"))]),
+    bad_boy: () => alerta([p("M18 36 Q4 30 6 10 L28 24Z M102 36 Q116 30 114 10 L92 24Z", osso2), p("M4 124 Q10 94 40 90 H80 Q110 94 116 124Z", preto2), p("M42 92 L60 118 L78 92 L70 90 H50Z", "#f3f0e6"), p("M26 48 Q26 18 60 18 Q94 18 94 48 L88 70 Q86 94 60 96 Q34 94 32 70Z", "#4fae5e"), p("M36 68 Q60 60 84 68 L80 88 Q60 100 40 88Z", "#7fd08a"), dot(50, 74, 2.6), dot(70, 74, 2.6), p("M34 44 H57 V56 Q46 62 36 56Z M63 44 H86 L84 56 Q74 62 63 56Z", INK), p("M56 47 H64"), risco6("M40 49 L48 49 M69 49 L77 49", "#fff", 3), p("M46 85 Q60 92 76 82"), flat("M64 87 L68 95 L71 85Z", "#fff"), p("M40 24 L46 6 L54 18 L62 2 L70 18 L80 8 L82 26Z", "#2f7a3e")]),
+    primeira_mordida: () => alerta([coracao(60, 66, 2.6, "#ff5a7d"), p("M30 34 Q60 20 90 34 L84 58 L77 38 H43 L36 58Z", "#fff"), p("M43 38 L47 46 L53 38 M55 38 L60 45 L65 38 M67 38 L73 46 L77 38", "none", 'stroke-width="3"'), p("M36 66 Q30 76 36 80 Q42 76 36 66Z M84 66 Q78 76 84 80 Q90 76 84 66Z", cereja2)]),
+    poeta_maldito: () => alerta([p("M24 104 Q14 16 60 14 Q106 16 96 104Z", "#241c33"), corpo2("#4a1030", 98), human({ skin: "#e2e6ea", dark: "#b7c0c9", mouth: "M50 83 Q60 77 70 83" }), p("M32 64 Q30 20 62 20 Q92 22 88 64 Q82 42 66 36 Q60 54 32 64Z", "#241c33"), risco6("M72 70 V78", ceu3, 4), p("M44 94 Q60 104 76 94 L74 112 Q60 104 46 112Z", "#fff"), r(4, 90, 34, 30, papel2, 2), risco6("M10 98 H32 M10 105 H28 M10 112 H31", INK, 2.6), p("M36 92 Q52 66 62 62 Q58 84 38 98Z", "#8d6bff"), g("translate(100 100)", p("M0 24 V-2", "none", `stroke="${verde2}" stroke-width="4"`) + e(0, -8, 9, 9, cereja2))]),
+    casamento_relampago: () => alerta([p("M66 4 L34 60 H56 L46 112 L92 46 H68 L82 4Z", ouro2), e(34, 82, 20, 20, "none", `stroke="${INK}" stroke-width="13"`), e(34, 82, 20, 20, "none", `stroke="${ouro2}" stroke-width="7"`), p("M26 58 L34 48 L42 58 L34 68Z", ceu3), e(88, 84, 20, 20, "none", `stroke="${INK}" stroke-width="13"`), e(88, 84, 20, 20, "none", 'stroke="#e8eefb" stroke-width="7"')]),
+    dragao_possessivo: () => alerta([p("M20 34 Q-2 22 8 2 L40 24Z M100 34 Q122 22 112 2 L80 24Z", osso2), corpo2("#8f1530", 96), p("M22 48 Q22 14 60 14 Q98 14 98 48 L90 72 Q88 98 60 100 Q32 98 30 72Z", "#d8304a"), flat("M94 48 L86 72 Q84 94 62 98 Q78 70 74 18 Q94 24 94 48Z", "#a81f38"), p("M34 72 Q60 62 86 72 L80 92 Q60 104 40 92Z", "#f0707f"), olhos2(50, 15, ouro2, 1.1), p("M36 36 L56 46 M84 36 L64 46", "none", 'stroke-width="6"'), dot(50, 78, 3), dot(70, 78, 3), p("M44 88 H76 L72 96 L67 89 L60 96 L53 89 L48 96Z", "#fff"), coracao(60, 114, 0.9, rosa), p("M42 112 Q50 100 60 104 Q70 100 78 112", "none", 'stroke-width="7"')]),
+    // ---------- Exposed ----------
+    print_vazado: () => prova([celular(56, 62, 1.22, -8, balao2(-14, -26, 26, 14, ceu3) + balao2(-10, -4, 24, 14, papel2, -1)), p("M84 12 H110 V38 M110 82 V108 H84 M36 108 H10 V82 M10 38 V12 H36", "none", `stroke="${INK}" stroke-width="10"`), p("M84 12 H110 V38 M110 82 V108 H84 M36 108 H10 V82 M10 38 V12 H36", "none", `stroke="${ouro2}" stroke-width="5"`)]),
+    fofoqueira: () => arquivo([p("M0 124 V88 H18 V98 H36 V88 H84 V98 H102 V88 H120 V124Z", pedra), p("M28 84 Q22 14 60 14 Q98 14 92 84Z", "#a98fc0"), p("M42 18 Q60 -4 78 18 Q60 26 42 18Z", "#a98fc0"), human({ skin: "#eab690", dark: "#cb9069", look: false, mouth: "M50 76 Q60 72 70 76 Q68 90 60 90 Q52 90 50 76Z" }), p("M34 48 Q36 24 60 24 Q84 24 86 48 Q60 34 34 48Z", "#a98fc0"), linha3("M36 56 H54 M66 56 H84", preto2, 12), eyes(e(41, 56, 6, 7, ceu3) + e(79, 56, 6, 7, ceu3)), balao2(82, 6, 34, 24, papel2, 1), text(99, 24, 17, "?!", cereja2)]),
+    detetive: () => arquivo([corpo2("#8a6a4c", 94), p("M40 94 L60 118 L80 94 L70 88 H50Z", "#6b5038"), human({ skin: "#c98d6a", dark: "#a56d4c", mood: "bravo", mouth: "M50 82 H68" }), p("M16 42 Q60 28 104 42 L96 50 Q60 38 24 50Z", "#6b5038"), p("M34 38 Q34 10 60 14 Q86 10 86 38 Q60 30 34 38Z", "#8a6a4c"), flat("M35 32 Q60 24 85 32 V38 Q60 30 35 38Z", preto2), linha3("M92 98 L106 118", "#6b5038", 6), e(84, 86, 16, 16, "none", 'stroke-width="10"') + e(84, 86, 16, 16, "#c9f2ff", 'stroke="#c8d0dd" stroke-width="5"'), dot(84, 87, 5)]),
+    dossie: () => prova([p("M14 30 H50 L58 40 H106 V104 H14Z", "#c99a4a"), r(26, 18, 62, 70, papel2, 2), r(32, 26, 22, 24, ceu3, 1), p("M34 50 Q34 40 43 40 Q52 40 52 50Z", preto2), e(43, 34, 5, 5, preto2), risco6("M60 30 H82 M60 38 H78 M60 46 H82 M34 60 H80 M34 68 H74", INK, 3), p("M14 58 H106 V104 H14Z", "#e0b45e"), g("rotate(-10 60 82)", r(24, 70, 72, 22, "none", 2, `stroke="${cereja2}" stroke-width="5"`) + text(60, 88, 18, "EXPOSED", cereja2, "", 62))]),
+    apedrejamento: () => prova([p("M-4 124 V104 H124 V124Z", "#4a5a3a"), ...[[34, 34, 17, -14], [78, 24, 13, 20], [96, 58, 18, 8], [54, 66, 15, 30], [22, 76, 12, 0]].map(([x, y, s, a]) => g(`translate(${x} ${y}) rotate(${a}) scale(${s / 16})`, p("M-16 4 L-10 -13 L6 -15 L17 -3 L11 13 L-7 15Z", pedra) + flat("M16 -3 L11 12 L-4 14 Q8 4 6 -13Z", pedraE))), risco6("M46 16 L52 24 M88 10 L93 17 M110 42 L114 48 M66 50 L70 56", ceu3, 4), p("M44 112 Q60 88 76 112Z", cereja2)]),
+    agora_meu: () => prova([caveira(60, 86, 1.05, ouro2), p("M18 -4 H52 V22 L58 46 L50 50 L42 34 L44 54 L34 56 L30 36 L26 52 L17 50 L18 26Z M52 14 L78 34 L72 42 L52 32Z", "#efe0ee"), r(12, -8, 46, 16, "#4a3d63", 3), risco6("M96 28 L106 18 M100 44 H114 M88 16 L90 4", ouro2, 5)]),
+    // ---------- Especiais ----------
+    casa_assombrada: () => quintal([e(92, 24, 14, 14, "#fff1b8"), p("M22 112 V54 H46 V30 H74 V54 H98 V112Z", "#5a4a86"), p("M14 58 L34 34 L48 54Z M72 54 L86 34 L106 58Z M38 34 L60 4 L82 34Z", "#332748"), r(28, 66, 14, 16, ouro2, 1), r(78, 66, 14, 16, ouro2, 1), r(53, 38, 14, 15, ouro2, 1), p("M50 112 V84 Q60 72 70 84 V112Z", INK), dot(57, 92, 2.4, cereja2), dot(64, 92, 2.4, cereja2), p("M35 66 V82 M28 74 H42 M85 66 V82 M78 74 H92", "none", 'stroke-width="2.6"'), fantasma(20, 32, 0.5), fantasma(106, 90, 0.42)]),
+    ex_vampiro: () => quarto([p("M2 124 L10 62 Q32 74 60 100 Q88 74 110 62 L118 124Z", "#2a1438"), flat("M14 68 Q34 80 56 104 L40 120 L10 120Z M106 68 Q86 80 64 104 L80 120 L110 120Z", cereja2), human({ skin: "#dfe4ee", dark: "#b3bbcf", mood: "bravo", mouth: "M46 80 Q60 86 74 78" }), p("M32 60 Q26 16 60 16 Q94 16 88 60 L82 40 Q70 34 60 48 Q50 34 38 40Z", "#e8e4f2"), flat("M50 82 L53 91 L56 83Z M64 83 L67 91 L70 81Z", "#fff"), flat("M66 91 q3 6 0 9 q-3 -3 0 -9Z", cereja2), p("M34 62 L24 50 L34 50Z M86 62 L96 50 L86 50Z", "#dfe4ee"), p("M8 26 Q18 14 28 26 Q22 26 18 32 Q14 26 8 26Z M92 16 Q102 4 112 16 Q106 16 102 22 Q98 16 92 16Z", preto2)]),
+    mais_uma_vez: () => tela([p("M60 58 L36 110 H84Z", "#ffe6a344", 'stroke="none"'), g("rotate(24 60 50)", r(50, 50, 20, 56, preto2, 6) + p("M44 30 Q44 10 60 10 Q76 10 76 30 Q76 50 60 50 Q44 50 44 30Z", "#c8d0dd") + risco6("M46 24 H74 M45 34 H75 M54 12 V48 M66 12 V48", INK, 2.4) + r(43, 46, 34, 9, cereja2, 3)), g("translate(28 34) rotate(-16)", r(-15, -21, 30, 42, papel2, 3) + caveira(0, 3, 0.52)), g("translate(96 82) rotate(14)", r(-15, -21, 30, 42, papel2, 3) + caveira(0, 3, 0.52))]),
+    rainha_drama: () => quarto([p("M18 108 Q8 24 60 20 Q112 24 102 108Z", cereja2), p("M8 124 Q16 92 46 92 H74 Q104 92 112 124Z", "#6a2a8a"), e(60, 98, 31, 10, "#fff"), human({ skin: "#f0d6c4", dark: "#d5ae98", look: false, mouth: "M50 78 Q60 72 70 78 Q70 90 60 90 Q50 90 50 78Z" }), eyes(risco6("M41 58 Q48 52 55 58 M65 58 Q72 52 79 58", INK, 4.5)), flat("M44 62 Q38 76 43 79 Q50 76 46 62Z M76 62 Q82 76 77 79 Q70 76 74 62Z", ceu3), p("M34 46 Q36 26 60 26 Q84 26 86 46 Q60 34 34 46Z", cereja2), p("M34 28 L28 2 L44 14 L60 -2 L76 14 L92 2 L86 28 Q60 20 34 28Z", ouro2), dot(60, 14, 4, cereja2), linha3("M96 106 L84 40", "#f0d6c4", 8)]),
+    sumi_vida: () => tela([p("M20 84 Q6 84 10 68 Q4 52 22 48 Q26 28 48 34 Q62 18 78 32 Q100 28 100 50 Q116 56 108 72 Q108 88 92 86Z", "#d8d3e3"), text(56, 74, 30, "PUF", cereja2, `stroke="${INK}" stroke-width="4" paint-order="stroke"`), p("M34 92 V108 H46 M60 92 V108 H72 M88 92 L92 106 L102 102", "none", 'stroke-width="7"'), risco6("M14 26 L22 34 M104 14 L96 24 M56 6 V16", ceu3, 5)]),
+    noiva_carnical: () => festa([p("M14 124 Q4 18 60 10 Q116 18 106 124Z", "#f3f0f6"), p("M22 124 Q26 98 60 96 Q94 98 98 124Z", "#fff"), human({ skin: "#b9cfb4", dark: "#8fab8c", mouth: "M48 78 Q60 88 72 78" }), p("M34 60 Q32 24 60 24 Q88 24 86 60 Q80 40 60 38 Q42 40 34 60Z", "#241c33"), [36, 48, 60, 72, 84].map((x, i) => e(x, [28, 20, 17, 20, 28][i], 7, 7, i % 2 ? cereja2 : rosa)).join(""), costura(76, 72, -30), flat("M52 80 L55 87 L58 81Z", "#fff"), e(60, 112, 17, 11, verde2), dot(50, 108, 6, cereja2), dot(62, 104, 6, rosa), dot(71, 110, 6, cereja2)]),
+    cerberuszinho: () => quintal([g("translate(-26 26) scale(.72)", cao({ c: "#5a4a6e", esc: "#3a2e4a", foc: "#a896bd", orelha: "pe", iris: "#ff9a3c" })), g("translate(60 26) scale(.72)", cao({ c: "#5a4a6e", esc: "#3a2e4a", foc: "#a896bd", orelha: "pe", iris: "#ff9a3c" })), g("translate(6 4) scale(.9)", cao({ c: "#6d5a86", esc: "#3a2e4a", foc: "#c4b2d8", orelha: "pe", iris: ouro2 })), coleira(94, cereja2, ouro2)]),
+    baile_mortos: () => tela([risco6("M60 0 V16", "#fff", 4), e(60, 38, 25, 25, "#c8d0dd"), risco6("M36 32 H84 M35 42 H85 M48 16 Q42 38 48 61 M60 13 V63 M72 16 Q78 38 72 61", INK, 2.4), flat("M46 26 h9 v8 h-9z", "#fff"), flat("M62 34 h9 v7 h-9z", rosa), flat("M50 44 h8 v7 h-8z", ceu3), risco6("M20 14 L10 6 M100 14 L110 6 M16 44 H4 M104 44 H116", ouro2, 5), caveira(28, 90, 0.84), fantasma(62, 94, 0.72), caveira(96, 92, 0.84, "#8d6bff")]),
+    // ---------- Passivas ----------
+    p_lista_contatos: () => tela([celular(60, 60, 1.34, 0, ""), ...[26, 46, 66, 86].map((y, i) => r(39, y - 5, 42, 15, papel2, 3) + e(47, y + 2.5, 4.6, 4.6, [cereja2, "#8d6bff", "#4fb286", "#ff9a3c"][i], 'stroke-width="2"') + risco6(`M55 ${y + 3} H75`, INK, 3))]),
+    p_ultima_mensagem: () => tela([r(18, 40, 84, 56, papel2, 4), p("M18 44 L60 74 L102 44", "none", 'stroke-width="5"'), e(60, 78, 13, 13, cereja2), text(60, 86, 21, "2", "#fff"), risco6("M30 26 L36 14 M60 24 V10 M90 26 L84 14", ceu3, 5)]),
+    p_contato_emergencia: () => tela([e(60, 62, 44, 44, cereja2), e(60, 62, 32, 32, "#e8506f"), text(60, 74, 34, "SOS", "#fff", `stroke="${INK}" stroke-width="4" paint-order="stroke"`), risco6("M14 20 Q4 32 10 46 M106 20 Q116 32 110 46", ouro2, 6)]),
+    p_figurinha: () => tela([p("M22 22 H98 V78 L78 98 H22Z", "#fff"), p("M98 78 H78 V98Z", "#d8d3e3"), coracao(58, 60, 1.6), eyes(dot(49, 55, 4) + dot(67, 55, 4)), p("M51 66 Q58 73 65 66"), text(94, 26, 24, "+1", verde2, `stroke="${INK}" stroke-width="4" paint-order="stroke"`)]),
+    p_fantasma_grudento: () => quarto([fantasma(56, 60, 1.6), eyes(e(46, 50, 5.5, 8, INK) + e(66, 50, 5.5, 8, INK)), p("M46 66 Q56 76 66 66"), linha3("M24 74 Q44 92 60 84 Q80 94 92 72", fanta2, 9), coracao(98, 30, 0.7), coracao(20, 24, 0.5)]),
+    p_contato_fixado: () => tela([r(24, 36, 72, 70, papel2, 4), e(60, 64, 13, 13, "#b9cfb4"), p("M36 98 Q38 80 60 80 Q82 80 84 98Z", cereja2), g("rotate(18 72 24)", p("M72 34 V54", "none", 'stroke-width="5"') + p("M58 34 H86 L80 24 V10 H64 V24Z", "#e2293b")), costura(66, 58, -20)]),
+    p_dessa_vez: () => tela([coracao(60, 58, 2.5), p("M62 24 L52 44 L68 56 L54 76 L62 96", "none", 'stroke-width="5"'), g("rotate(-24 60 62)", r(30, 54, 60, 17, "#ffd9b0", 8) + dot(54, 62, 2) + dot(60, 62, 2) + dot(66, 62, 2)), text(96, 28, 24, "+2", "#c6f27a", `stroke="${INK}" stroke-width="4" paint-order="stroke"`)]),
+    p_osso_enterrado: () => noite2([lapide(60, 44, 1.05, "REX"), p("M-4 124 V92 Q60 72 124 92 V124Z", terra), ossinho(60, 100, 1.2, -14), dot(24, 108, 3, "#8f6a4c"), dot(98, 106, 3, "#8f6a4c")]),
+    p_barriga_cheia: () => quintal([cao({ c: "#e6d3b8", esc: "#a8794f" }), e(60, 112, 32, 17, papel2), text(60, 119, 19, "+2", cereja2), ossinho(98, 34, 0.6, 40), risco6("M22 90 Q14 84 20 76 M98 90 Q106 84 100 76", "#fff", 4)])
   };
 
   // src/ui/art/characters/especiais.js
@@ -11320,73 +12109,73 @@ ${caixas}<path d="M88 288q14-26 24-6t24-4 26 0 30-4" fill="none" stroke="#3d4aa8
   var aco3 = "#dfe5ee";
   var acoEsc3 = "#a3adc0";
   var rubro3 = "#e23b4e";
-  var ouro2 = "#ffd34d";
+  var ouro3 = "#ffd34d";
   var madeira3 = "#b9793f";
   var madEsc = "#8f5a2c";
-  var verde2 = "#7bd15a";
+  var verde3 = "#7bd15a";
   var NSo = 'stroke="none"';
   var linha4 = (d, c, w) => p(d, "none", `stroke-width="${w + 6}"`) + p(d, "none", `stroke="${c}" stroke-width="${w}"`);
   var risco7 = (d, c, w = 4) => p(d, "none", `stroke="${c}" stroke-width="${w}"`);
   var placa2 = (x, y, w, h, t2, s, rot = 0, cor2 = "#fff", tinta = INK) => g(`rotate(${rot} ${x + w / 2} ${y + h / 2})`, r(x, y, w, h, cor2, 3) + text(x + w / 2, y + h / 2 + s * 0.36, s, t2, tinta, "", w - 10));
-  var olhos2 = (x1, x2, y, R3 = 7, dx = 1) => eyes(e(x1, y, R3, R3 + 1, "#fff") + e(x2, y, R3, R3 + 1, "#fff") + dot(x1 + dx, y + 1, R3 * 0.45) + dot(x2 + dx, y + 1, R3 * 0.45));
+  var olhos3 = (x1, x2, y, R3 = 7, dx = 1) => eyes(e(x1, y, R3, R3 + 1, "#fff") + e(x2, y, R3, R3 + 1, "#fff") + dot(x1 + dx, y + 1, R3 * 0.45) + dot(x2 + dx, y + 1, R3 * 0.45));
   var bravas = (x1, x2, y) => p(`M${x1 - 9} ${y - 4} L${x1 + 8} ${y + 3} M${x2 + 9} ${y - 4} L${x2 - 8} ${y + 3}`, "none", 'stroke-width="5"');
-  var bolha = (x, y, R3 = 5, c = verde2) => e(x, y, R3, R3, c, 'stroke-width="2.6"');
+  var bolha = (x, y, R3 = 5, c = verde3) => e(x, y, R3, R3, c, 'stroke-width="2.6"');
   var corpo3 = (cor2, y = 92) => p(`M12 124 Q16 ${y + 8} 44 ${y} H76 Q104 ${y + 8} 108 124Z`, cor2);
-  var caveirinha = (x, y, s = 1, c = verde2) => g(`translate(${x} ${y}) scale(${s})`, p("M-11 -2 Q-11 -14 0 -14 Q11 -14 11 -2 L6 4 V10 H-6 V4Z", c, 'stroke-width="2.8"') + dot(-4.5, -3, 3) + dot(4.5, -3, 3) + p("M0 5 V10", "none", 'stroke-width="2"'));
-  var coracao = (x, y, s = 1, c = "#ff5f8f") => g(`translate(${x} ${y}) scale(${s})`, p("M0 11 Q-16 0 -11 -9 Q-5 -14 0 -6 Q5 -14 11 -9 Q16 0 0 11Z", c, 'stroke-width="3"'));
+  var caveirinha = (x, y, s = 1, c = verde3) => g(`translate(${x} ${y}) scale(${s})`, p("M-11 -2 Q-11 -14 0 -14 Q11 -14 11 -2 L6 4 V10 H-6 V4Z", c, 'stroke-width="2.8"') + dot(-4.5, -3, 3) + dot(4.5, -3, 3) + p("M0 5 V10", "none", 'stroke-width="2"'));
+  var coracao2 = (x, y, s = 1, c = "#ff5f8f") => g(`translate(${x} ${y}) scale(${s})`, p("M0 11 Q-16 0 -11 -9 Q-5 -14 0 -6 Q5 -14 11 -9 Q16 0 0 11Z", c, 'stroke-width="3"'));
   var J3 = (b2) => b2.join("");
   var mato = (b2) => prop("#3f7a4a", "#4f9259", J3(b2));
   var mesa = (b2) => prop("#8f2436", "#a93347", J3(b2));
   var palco = (b2) => prop("#4a2a7a", "#5e3a96", J3(b2));
-  var noite2 = (b2) => prop("#2a2f5a", "#363d70", J3(b2));
+  var noite3 = (b2) => prop("#2a2f5a", "#363d70", J3(b2));
   var campoVerde = (b2) => idPhoto("#4c8a4f", "#8fc46a", J3(b2));
   var estudio = (b2) => idPhoto("#3a2468", "#8a4fc4", J3(b2));
   var aoVivo = (x, y) => r(x, y, 34, 14, rubro3, 3, 'stroke-width="2.6"') + dot(x + 7, y + 7, 2.6, "#fff") + text(x + 21, y + 11, 9.5, "VIVO", "#fff", "", 20);
   var peixe = (x, y, s, c, rot = 0) => g(`translate(${x} ${y}) rotate(${rot}) scale(${s})`, p("M-24 0 Q-6 -18 18 0 Q-6 18 -24 0Z M16 0 L32 -12 V12Z", c) + dot(-12, -3, 2.8));
   var cacador5 = {
-    pescador: () => campoVerde([linha4("M104 122 Q112 50 70 2", madeira3, 4), risco7("M70 2 V36", "#fff", 2.4), corpo3("#e0a63a"), p("M44 92 L60 110 L76 92", "#5f7fc4"), human({ skin: "#e8ab84", dark: "#c98a62", look: false, mouth: "M44 76 Q60 92 78 74 Q74 88 60 88 Q48 88 44 76Z" }), olhos2(48, 72, 57, 6.5, 2), p("M38 48 Q47 42 55 48 M65 44 Q74 38 83 46", "none", 'stroke-width="4"'), p("M34 68 Q34 98 60 100 Q86 98 86 68 Q80 90 60 91 Q40 90 34 68Z", "#fff"), p("M32 42 Q34 14 60 14 Q86 14 88 42Z", "#c9a24a"), p("M22 42 Q60 28 98 42 Q96 52 60 45 Q24 52 22 42Z", "#c9a24a"), g("translate(20 104)", p("M-22 4 H-6 M6 4 H22", "none", 'stroke-width="3"') + placa2(-19, -30, 54, 18, "DESSE TAMANHO", 11, -5)), peixe(34, 112, 0.55, "#8fd6ff")]),
-    figurinhas: () => campoVerde([corpo3("#e23b4e"), human({ skin: "#c98a5c", dark: "#a86c42", look: false, mouth: "M46 76 Q60 88 74 76 Q70 90 60 90 Q50 90 46 76Z" }), eyes(e(48, 57, 9, 10, "#fff") + e(72, 57, 9, 10, "#fff") + p("M48 49 L50 55 L56 56 L51 60 L52 66 L48 62 L43 66 L45 60 L40 56 L46 55Z M72 49 L74 55 L80 56 L75 60 L76 66 L72 62 L67 66 L69 60 L64 56 L70 55Z", ouro2, 'stroke-width="2"')), p("M32 46 Q32 18 60 18 Q88 18 88 46 Q74 34 60 36 Q46 34 32 46Z", "#2f6b57"), p("M56 32 Q84 26 106 40 Q92 48 60 42Z", "#2f6b57"), [[4, 92, -22, "#8fd6ff"], [22, 84, -8, "#ffe46b"], [72, 84, 8, "#9be37a"], [90, 92, 22, "#ffb0c8"]].map(([x, y, a, c]) => g(`rotate(${a} ${x + 13} ${y + 17})`, r(x, y, 26, 34, "#fff", 2) + r(x + 4, y + 4, 18, 20, c, 1, 'stroke-width="2"') + dot(x + 10, y + 13, 2) + dot(x + 16, y + 13, 2) + p(`M${x + 9} ${y + 18} H${x + 17}`, "none", 'stroke-width="2"')))]),
-    atalho: () => mato([g("rotate(-7 60 60)", p("M12 22 L40 12 L72 24 L108 14 V96 L72 108 L40 96 L12 106Z", "#f3dfb6") + flat("M72 25 L106 16 V94 L72 106Z", "#dcc18c") + p("M40 12 V96 M72 24 V108", "none", 'stroke-width="2.6"') + p("M22 88 Q30 60 52 68 Q74 78 66 50 Q62 32 92 36", "none", `stroke="${rubro3}" stroke-width="5" stroke-dasharray="8 7"`) + p("M86 28 L98 42 M98 28 L86 42", "none", `stroke="${rubro3}" stroke-width="6"`) + caveirinha(54, 44, 0.8, "#fff") + p("M20 44 L28 30 L36 44Z M82 74 L90 60 L98 74Z", "#7bbf5f", 'stroke-width="2.6"')), placa2(58, 92, 56, 18, "CONFIA", 13, 6, ouro2)]),
+    pescador: () => campoVerde([linha4("M104 122 Q112 50 70 2", madeira3, 4), risco7("M70 2 V36", "#fff", 2.4), corpo3("#e0a63a"), p("M44 92 L60 110 L76 92", "#5f7fc4"), human({ skin: "#e8ab84", dark: "#c98a62", look: false, mouth: "M44 76 Q60 92 78 74 Q74 88 60 88 Q48 88 44 76Z" }), olhos3(48, 72, 57, 6.5, 2), p("M38 48 Q47 42 55 48 M65 44 Q74 38 83 46", "none", 'stroke-width="4"'), p("M34 68 Q34 98 60 100 Q86 98 86 68 Q80 90 60 91 Q40 90 34 68Z", "#fff"), p("M32 42 Q34 14 60 14 Q86 14 88 42Z", "#c9a24a"), p("M22 42 Q60 28 98 42 Q96 52 60 45 Q24 52 22 42Z", "#c9a24a"), g("translate(20 104)", p("M-22 4 H-6 M6 4 H22", "none", 'stroke-width="3"') + placa2(-19, -30, 54, 18, "DESSE TAMANHO", 11, -5)), peixe(34, 112, 0.55, "#8fd6ff")]),
+    figurinhas: () => campoVerde([corpo3("#e23b4e"), human({ skin: "#c98a5c", dark: "#a86c42", look: false, mouth: "M46 76 Q60 88 74 76 Q70 90 60 90 Q50 90 46 76Z" }), eyes(e(48, 57, 9, 10, "#fff") + e(72, 57, 9, 10, "#fff") + p("M48 49 L50 55 L56 56 L51 60 L52 66 L48 62 L43 66 L45 60 L40 56 L46 55Z M72 49 L74 55 L80 56 L75 60 L76 66 L72 62 L67 66 L69 60 L64 56 L70 55Z", ouro3, 'stroke-width="2"')), p("M32 46 Q32 18 60 18 Q88 18 88 46 Q74 34 60 36 Q46 34 32 46Z", "#2f6b57"), p("M56 32 Q84 26 106 40 Q92 48 60 42Z", "#2f6b57"), [[4, 92, -22, "#8fd6ff"], [22, 84, -8, "#ffe46b"], [72, 84, 8, "#9be37a"], [90, 92, 22, "#ffb0c8"]].map(([x, y, a, c]) => g(`rotate(${a} ${x + 13} ${y + 17})`, r(x, y, 26, 34, "#fff", 2) + r(x + 4, y + 4, 18, 20, c, 1, 'stroke-width="2"') + dot(x + 10, y + 13, 2) + dot(x + 16, y + 13, 2) + p(`M${x + 9} ${y + 18} H${x + 17}`, "none", 'stroke-width="2"')))]),
+    atalho: () => mato([g("rotate(-7 60 60)", p("M12 22 L40 12 L72 24 L108 14 V96 L72 108 L40 96 L12 106Z", "#f3dfb6") + flat("M72 25 L106 16 V94 L72 106Z", "#dcc18c") + p("M40 12 V96 M72 24 V108", "none", 'stroke-width="2.6"') + p("M22 88 Q30 60 52 68 Q74 78 66 50 Q62 32 92 36", "none", `stroke="${rubro3}" stroke-width="5" stroke-dasharray="8 7"`) + p("M86 28 L98 42 M98 28 L86 42", "none", `stroke="${rubro3}" stroke-width="6"`) + caveirinha(54, 44, 0.8, "#fff") + p("M20 44 L28 30 L36 44Z M82 74 L90 60 L98 74Z", "#7bbf5f", 'stroke-width="2.6"')), placa2(58, 92, 56, 18, "CONFIA", 13, 6, ouro3)]),
     espada_espuma: () => prop("#7a3f8f", "#9152a8", J3([g("rotate(34 60 60)", p("M48 76 V8 Q60 -10 72 8 V76Z", "#ff8ab8") + flat("M64 0 Q70 4 70 9 V74 H62Z", "#d95f94") + p("M53 14 V66", "none", 'stroke="#fff" stroke-width="4"') + r(34, 74, 52, 13, "#59c9b0", 6) + r(52, 86, 16, 28, "#4a6fd0", 6) + e(60, 34, 3, 3, "#d95f94", NSo) + e(56, 52, 2.4, 2.4, "#d95f94", NSo)), g("translate(22 30)", text(12, 0, 17, "BOING", "#fff", `stroke="${INK}" stroke-width="4" paint-order="stroke"`)), risco7("M92 84 Q102 88 100 98 M100 74 Q114 80 112 96", "#fff")]))
   };
   var kunai2 = (x, y, rot, s = 1, cor2 = rubro3) => g(`translate(${x} ${y}) rotate(${rot}) scale(${s})`, p("M0 -34 L11 -8 L0 8 L-11 -8Z", aco3) + flat("M1 -29 L9 -8 L1 5Z", acoEsc3) + r(-4, 6, 8, 16, cor2, 1) + e(0, 27, 5, 5, "none", 'stroke-width="7"') + e(0, 27, 5, 5, "none", `stroke="${acoEsc3}" stroke-width="2.4"`));
   var mascara = (cor2, esc) => p("M33 58 Q60 70 87 58 L84 82 Q74 96 60 96 Q46 96 36 82Z", cor2) + flat("M85 60 L82 81 Q74 94 62 94 Q74 80 76 64Z", esc);
   var shinobi4 = {
-    faca_sashimi: () => mesa([g("rotate(38 60 58)", p("M50 82 V4 Q74 14 74 82Z", aco3) + flat("M66 14 Q72 30 72 80 H64Z", acoEsc3) + r(46, 80, 32, 7, ouro2, 2) + r(52, 86, 20, 34, madEsc, 4) + dot(62, 96, 2.4, ouro2) + dot(62, 108, 2.4, ouro2) + p("M50 26 Q58 32 58 40 Q58 48 64 50 Q74 50 73 64 V82 H50Z", verde2, 'stroke-width="2.6"')), p("M26 92 Q22 104 28 108 Q36 104 30 92Z", verde2, 'stroke-width="2.6"'), bolha(18, 30, 6), bolha(34, 18, 4), caveirinha(98, 26, 1)]),
-    wasabi: () => mesa([p("M8 86 Q60 70 112 86 Q108 114 60 114 Q12 114 8 86Z", "#2f3b52"), p("M16 86 Q60 74 104 86 Q60 98 16 86Z", "#4a5a78"), p("M28 88 Q26 58 44 52 Q46 32 62 34 Q66 22 74 30 Q86 38 80 54 Q96 62 92 88 Q60 98 28 88Z", "#9be36a"), flat("M90 87 Q94 64 78 55 Q84 38 73 31 Q80 60 66 92 Q82 92 90 87Z", "#6fb545"), olhos2(50, 70, 66, 7), bravas(50, 70, 56), p("M46 80 Q60 74 76 80", "none", 'stroke-width="3.6"'), risco7("M34 34 Q28 24 36 16 Q42 8 36 0 M92 36 Q86 26 94 18 Q100 10 94 2", "#ff8a5c", 5)]),
-    intoxicacao: () => idPhoto("#24452f", "#7bbf5a", J3([corpo3("#2f3f5a"), p("M44 92 L60 112 L76 92", "#1d2230"), human({ skin: "#e8ab84", dark: "#c98a62", look: false, mouth: "" }), mascara("#2f3f5a", "#1f2b40"), olhos2(48, 72, 50, 6.5, 0), bravas(48, 72, 42), p("M30 46 Q28 16 60 14 Q92 16 90 46 Q60 30 30 46Z", "#2f3f5a"), p("M32 42 Q60 28 88 42 L88 34 Q60 20 32 34Z", verde2), linha4("M22 124 L48 104", "#2f3f5a", 11), linha4("M98 124 L72 104", "#2f3f5a", 11), p("M50 114 Q46 98 54 96 L55 78 Q58 73 61 78 L61 94 L63 78 Q66 73 69 78 L67 97 Q75 100 70 114Z", "#e8ab84"), g("translate(18 52)", p("M0 20 Q-16 10 -6 -2 Q6 -12 -4 -22", "none", 'stroke-width="13"') + p("M0 20 Q-16 10 -6 -2 Q6 -12 -4 -22", "none", `stroke="${verde2}" stroke-width="7"`) + e(-4, -26, 8, 7, verde2) + dot(-7, -28, 1.8) + dot(0, -28, 1.8) + risco7("M-4 -33 V-41", rubro3, 3)), g("translate(102 52) scale(-1 1)", p("M0 20 Q-16 10 -6 -2 Q6 -12 -4 -22", "none", 'stroke-width="13"') + p("M0 20 Q-16 10 -6 -2 Q6 -12 -4 -22", "none", `stroke="${verde2}" stroke-width="7"`) + e(-4, -26, 8, 7, verde2) + dot(-7, -28, 1.8) + dot(0, -28, 1.8) + risco7("M-4 -33 V-41", rubro3, 3)), text(100, 112, 24, "x2", ouro2, `stroke="${INK}" stroke-width="5" paint-order="stroke"`)])),
+    faca_sashimi: () => mesa([g("rotate(38 60 58)", p("M50 82 V4 Q74 14 74 82Z", aco3) + flat("M66 14 Q72 30 72 80 H64Z", acoEsc3) + r(46, 80, 32, 7, ouro3, 2) + r(52, 86, 20, 34, madEsc, 4) + dot(62, 96, 2.4, ouro3) + dot(62, 108, 2.4, ouro3) + p("M50 26 Q58 32 58 40 Q58 48 64 50 Q74 50 73 64 V82 H50Z", verde3, 'stroke-width="2.6"')), p("M26 92 Q22 104 28 108 Q36 104 30 92Z", verde3, 'stroke-width="2.6"'), bolha(18, 30, 6), bolha(34, 18, 4), caveirinha(98, 26, 1)]),
+    wasabi: () => mesa([p("M8 86 Q60 70 112 86 Q108 114 60 114 Q12 114 8 86Z", "#2f3b52"), p("M16 86 Q60 74 104 86 Q60 98 16 86Z", "#4a5a78"), p("M28 88 Q26 58 44 52 Q46 32 62 34 Q66 22 74 30 Q86 38 80 54 Q96 62 92 88 Q60 98 28 88Z", "#9be36a"), flat("M90 87 Q94 64 78 55 Q84 38 73 31 Q80 60 66 92 Q82 92 90 87Z", "#6fb545"), olhos3(50, 70, 66, 7), bravas(50, 70, 56), p("M46 80 Q60 74 76 80", "none", 'stroke-width="3.6"'), risco7("M34 34 Q28 24 36 16 Q42 8 36 0 M92 36 Q86 26 94 18 Q100 10 94 2", "#ff8a5c", 5)]),
+    intoxicacao: () => idPhoto("#24452f", "#7bbf5a", J3([corpo3("#2f3f5a"), p("M44 92 L60 112 L76 92", "#1d2230"), human({ skin: "#e8ab84", dark: "#c98a62", look: false, mouth: "" }), mascara("#2f3f5a", "#1f2b40"), olhos3(48, 72, 50, 6.5, 0), bravas(48, 72, 42), p("M30 46 Q28 16 60 14 Q92 16 90 46 Q60 30 30 46Z", "#2f3f5a"), p("M32 42 Q60 28 88 42 L88 34 Q60 20 32 34Z", verde3), linha4("M22 124 L48 104", "#2f3f5a", 11), linha4("M98 124 L72 104", "#2f3f5a", 11), p("M50 114 Q46 98 54 96 L55 78 Q58 73 61 78 L61 94 L63 78 Q66 73 69 78 L67 97 Q75 100 70 114Z", "#e8ab84"), g("translate(18 52)", p("M0 20 Q-16 10 -6 -2 Q6 -12 -4 -22", "none", 'stroke-width="13"') + p("M0 20 Q-16 10 -6 -2 Q6 -12 -4 -22", "none", `stroke="${verde3}" stroke-width="7"`) + e(-4, -26, 8, 7, verde3) + dot(-7, -28, 1.8) + dot(0, -28, 1.8) + risco7("M-4 -33 V-41", rubro3, 3)), g("translate(102 52) scale(-1 1)", p("M0 20 Q-16 10 -6 -2 Q6 -12 -4 -22", "none", 'stroke-width="13"') + p("M0 20 Q-16 10 -6 -2 Q6 -12 -4 -22", "none", `stroke="${verde3}" stroke-width="7"`) + e(-4, -26, 8, 7, verde3) + dot(-7, -28, 1.8) + dot(0, -28, 1.8) + risco7("M-4 -33 V-41", rubro3, 3)), text(100, 112, 24, "x2", ouro3, `stroke="${INK}" stroke-width="5" paint-order="stroke"`)])),
     tres_episodios: () => idPhoto("#2f5f7a", "#a8dcf0", J3([p("M0 0 H34 L26 124 H0Z M120 0 H86 L94 124 H120Z", "#6a7a6f"), p("M4 30 L24 38 M2 70 L22 64 M116 26 L96 36 M118 74 L98 68", "none", 'stroke-width="3"'), p("M34 -4 H86 L90 40 Q60 24 30 40Z", "#d9f3ff"), risco7("M44 0 V26 M60 -2 V20 M76 0 V26", "#8fd0ea", 4), p("M16 124 Q18 98 44 92 H76 Q102 98 104 124Z", "#e8ab84"), p("M44 104 Q60 112 76 104 M60 108 V124", "none", 'stroke-width="3"'), human({ skin: "#e8ab84", dark: "#c98a62", look: false, mouth: "M44 76 H76 V86 H44Z" }), p("M44 81 H76 M52 76 V86 M60 76 V86 M68 76 V86", "#fff", 'stroke-width="2.2"'), eyes(p("M40 56 L54 61 L40 66 M80 56 L66 61 L80 66", "none", 'stroke-width="4.5"')), p("M30 52 Q30 18 60 18 Q90 18 90 52 L82 42 L74 54 L66 40 L58 54 L50 40 L40 54Z", "#2c2440"), p("M32 38 Q60 24 88 38 L88 30 Q60 16 32 30Z", rubro3), p("M34 40 Q8 32 14 60 Q22 52 30 58 M86 40 Q112 32 106 60 Q98 52 90 58", "#d9f3ff"), bolha(22, 18, 4, "#d9f3ff"), bolha(98, 14, 5, "#d9f3ff"), bolha(20, 84, 5, "#d9f3ff"), bolha(102, 88, 4, "#d9f3ff"), p("M0 124 V112 Q15 104 30 112 Q45 120 60 112 Q75 104 90 112 Q105 120 120 112 V124Z", "#8fd0ea")])),
     rival: () => idPhoto("#24355f", "#5f8fd0", J3([corpo3("#2f3f7a"), p("M44 92 L60 104 L76 92 L80 86 H40Z", "#fff"), human({ skin: "#f3cba8", dark: "#d8a57e", look: false, mouth: "M50 80 Q58 76 72 77" }), eyes(p("M38 54 L56 56 Q54 66 46 66 Q39 64 38 54Z M82 54 L64 56 Q66 66 74 66 Q81 64 82 54Z", "#fff") + dot(49, 60, 3) + dot(71, 60, 3)), bravas(47, 73, 49), p("M30 62 Q20 22 44 16 L40 2 L58 12 L70 -2 L74 14 L94 8 L88 26 Q98 40 90 62 L82 44 L74 54 L70 38 L58 52 L52 38 L40 56 L38 44Z", "#1f2440"), g("rotate(-18 76 72)", r(66, 68, 18, 8, "#f5d0a8", 4, 'stroke-width="2.4"') + r(72, 68.5, 6, 7, "#fff", 1, 'stroke-width="1.4"')), linha4("M14 122 L30 104 L88 104 L106 122", "#f3cba8", 7), placa2(6, 82, 26, 18, "Nº 2", 11, -10)])),
-    bigorna_estima: () => idPhoto("#8a5a2f", "#e8b86a", J3([p("M10 44 H88 Q100 44 114 36 Q112 62 84 66 L78 84 H92 V104 H28 V84 H42 L36 66 Q14 64 10 44Z", "#7d86a3"), flat("M112 39 Q109 60 83 65 L76 85 H90 V102 H76 L70 84 L76 62 Q92 56 94 45Z", "#555d78"), p("M16 49 H84", "none", 'stroke="#c8d0dd" stroke-width="4"'), eyes(e(46, 58, 8, 9, "#fff") + e(68, 58, 8, 9, "#fff") + dot(48, 60, 4) + dot(66, 60, 4) + dot(49, 58, 1.4, "#fff") + dot(67, 58, 1.4, "#fff")), p("M52 73 Q57 78 62 73", "none", 'stroke-width="3"'), p("M57 76 Q55 88 61 88 Q66 86 62 75", "#ff7a8f", 'stroke-width="2.4"'), linha4("M40 84 Q58 94 78 84", rubro3, 6), e(59, 95, 6, 6, ouro2, 'stroke-width="2.6"'), risco7("M104 78 Q114 74 110 64 M112 88 Q122 82 118 70", "#fff"), p("M24 112 Q30 104 36 112 Q42 104 48 112 L44 122 H28Z", "#fff3d8", 'stroke-width="2.6"')])),
-    garantia: () => prop("#2f6b8a", "#3f82a4", J3([g("rotate(-5 60 60)", p("M22 4 H98 V108 L90 114 L82 108 L74 114 L66 108 L58 114 L50 108 L42 114 L34 108 L26 114 L22 108Z", "#fff") + text(60, 24, 15, "GARANTIA", INK, "", 60) + p("M32 34 H88 M32 44 H78 M32 54 H84", "none", 'stroke="#a8a3b8" stroke-width="3.6"') + text(60, 100, 7, "*não cobre nada", "#8a8598", "", 56) + e(74, 76, 19, 19, "none", `stroke="${rubro3}" stroke-width="4"`) + g("rotate(-16 74 76)", text(74, 80, 11, "ETERNA", rubro3, "", 30))), g("rotate(40 30 78)", p("M24 84 V44 L31 34 L38 44 V84Z", aco3) + r(18, 82, 26, 6, ouro2, 2) + r(26, 88, 10, 16, madEsc, 2) + p("M24 62 L30 66 L28 70 L38 74", "none", 'stroke-width="2.6"'))])),
-    primo: () => idPhoto("#1f1c34", "#4a4478", J3([e(96, 20, 13, 13, "#fff3c8"), p("M0 70 H26 V124 H0Z M94 78 H120 V124 H94Z", "#2c2748"), r(6, 80, 12, 14, ouro2, 1), p("M12 124 Q16 98 44 92 H76 Q104 98 108 124Z", "#2f2a45"), p("M30 60 Q24 14 60 12 Q96 14 90 60 L87 84 Q60 104 33 84Z", "#2f2a45"), flat("M88 60 Q92 24 72 15 Q84 44 78 92 L85 83Z", "#211d33"), p("M36 46 Q60 38 84 46 L82 64 Q60 70 38 64Z", "#c98a5c"), olhos2(49, 71, 54, 6.5, 3), p("M39 47 L54 48 M66 48 L81 47", "none", 'stroke-width="4"'), p("M88 38 L112 30 L106 42 L116 50 L90 46Z", rubro3), p("M31 36 Q60 24 89 36 L88 28 Q60 14 32 28Z", rubro3), p("M54 74 L60 78 L66 74", "none", 'stroke-width="2.6"'), linha4("M34 124 L56 98", "#2f2a45", 11), p("M52 102 Q50 92 58 90 L58 74 Q61 69 65 74 L65 92 Q72 96 66 106Z", "#c98a5c"), p("M2 116 Q14 100 30 110 Q44 100 52 114 Q62 124 40 126 H4Z", "#d8d3e3"), p("M74 118 Q84 104 98 112 Q114 104 118 118 V126 H76Z", "#d8d3e3")])),
-    alibi: () => noite2([p("M4 124 V60 L30 40 L56 60 V124Z", "#6d4a80"), r(16, 72, 26, 26, ouro2, 2), p("M29 72 V98 M16 85 H42", "none", 'stroke-width="3"'), g("translate(78 66)", p("M-30 58 Q-26 26 0 26 Q26 26 30 58Z", "#2f2a40") + e(0, 4, 25, 26, "#2f2a40") + p("M-21 -4 H21 V10 Q0 18 -21 10Z", "#eab690") + eyes(dot(-9, 3, 3.4) + dot(9, 3, 3.4)) + p("M-15 -5 L-5 -3 M15 -7 L5 -4", "none", 'stroke-width="3.4"') + p("M-22 -10 Q0 -20 22 -10", "none", `stroke="${rubro3}" stroke-width="6"`) + linha4("M-28 52 Q-34 26 -16 14", "#eab690", 6) + linha4("M28 52 Q34 26 16 14", "#eab690", 6)), placa2(58, 4, 58, 20, "EU TAVA EM CASA", 12, 5), e(100, 112, 14, 8, "#d8d3e3"), e(84, 116, 12, 7, "#d8d3e3")]),
-    disco_praia: () => prop("#2f3560", "#3d4478", J3([p("M4 26 Q-2 6 24 8 Q36 -10 58 2 Q80 -12 94 8 Q120 4 116 26 Q110 38 92 32 Q60 42 28 32 Q10 38 4 26Z", "#8d95b5"), flat("M114 26 Q109 36 92 30 Q76 35 60 36 Q92 24 92 9 Q117 7 114 26Z", "#6a7292"), kunai2(22, 66, 172, 0.82), kunai2(48, 58, 184, 0.9, "#59c9b0"), kunai2(76, 68, 176, 0.86, ouro2), kunai2(102, 56, 188, 0.8), risco7("M22 38 V42 M50 36 V32 M78 38 V42 M34 92 V102 M62 88 V98 M90 92 V102", "#cfd6f0", 4), p("M36 118 Q38 100 60 98 Q82 100 84 118Z", rubro3), p("M60 98 V122", "none", 'stroke-width="3"'), p("M42 117 Q48 111 54 117 Q60 111 66 117 Q72 111 78 117", "none", 'stroke-width="3"'), risco7("M50 94 L46 88 M72 94 L77 88", ouro2, 4)])),
+    bigorna_estima: () => idPhoto("#8a5a2f", "#e8b86a", J3([p("M10 44 H88 Q100 44 114 36 Q112 62 84 66 L78 84 H92 V104 H28 V84 H42 L36 66 Q14 64 10 44Z", "#7d86a3"), flat("M112 39 Q109 60 83 65 L76 85 H90 V102 H76 L70 84 L76 62 Q92 56 94 45Z", "#555d78"), p("M16 49 H84", "none", 'stroke="#c8d0dd" stroke-width="4"'), eyes(e(46, 58, 8, 9, "#fff") + e(68, 58, 8, 9, "#fff") + dot(48, 60, 4) + dot(66, 60, 4) + dot(49, 58, 1.4, "#fff") + dot(67, 58, 1.4, "#fff")), p("M52 73 Q57 78 62 73", "none", 'stroke-width="3"'), p("M57 76 Q55 88 61 88 Q66 86 62 75", "#ff7a8f", 'stroke-width="2.4"'), linha4("M40 84 Q58 94 78 84", rubro3, 6), e(59, 95, 6, 6, ouro3, 'stroke-width="2.6"'), risco7("M104 78 Q114 74 110 64 M112 88 Q122 82 118 70", "#fff"), p("M24 112 Q30 104 36 112 Q42 104 48 112 L44 122 H28Z", "#fff3d8", 'stroke-width="2.6"')])),
+    garantia: () => prop("#2f6b8a", "#3f82a4", J3([g("rotate(-5 60 60)", p("M22 4 H98 V108 L90 114 L82 108 L74 114 L66 108 L58 114 L50 108 L42 114 L34 108 L26 114 L22 108Z", "#fff") + text(60, 24, 15, "GARANTIA", INK, "", 60) + p("M32 34 H88 M32 44 H78 M32 54 H84", "none", 'stroke="#a8a3b8" stroke-width="3.6"') + text(60, 100, 7, "*não cobre nada", "#8a8598", "", 56) + e(74, 76, 19, 19, "none", `stroke="${rubro3}" stroke-width="4"`) + g("rotate(-16 74 76)", text(74, 80, 11, "ETERNA", rubro3, "", 30))), g("rotate(40 30 78)", p("M24 84 V44 L31 34 L38 44 V84Z", aco3) + r(18, 82, 26, 6, ouro3, 2) + r(26, 88, 10, 16, madEsc, 2) + p("M24 62 L30 66 L28 70 L38 74", "none", 'stroke-width="2.6"'))])),
+    primo: () => idPhoto("#1f1c34", "#4a4478", J3([e(96, 20, 13, 13, "#fff3c8"), p("M0 70 H26 V124 H0Z M94 78 H120 V124 H94Z", "#2c2748"), r(6, 80, 12, 14, ouro3, 1), p("M12 124 Q16 98 44 92 H76 Q104 98 108 124Z", "#2f2a45"), p("M30 60 Q24 14 60 12 Q96 14 90 60 L87 84 Q60 104 33 84Z", "#2f2a45"), flat("M88 60 Q92 24 72 15 Q84 44 78 92 L85 83Z", "#211d33"), p("M36 46 Q60 38 84 46 L82 64 Q60 70 38 64Z", "#c98a5c"), olhos3(49, 71, 54, 6.5, 3), p("M39 47 L54 48 M66 48 L81 47", "none", 'stroke-width="4"'), p("M88 38 L112 30 L106 42 L116 50 L90 46Z", rubro3), p("M31 36 Q60 24 89 36 L88 28 Q60 14 32 28Z", rubro3), p("M54 74 L60 78 L66 74", "none", 'stroke-width="2.6"'), linha4("M34 124 L56 98", "#2f2a45", 11), p("M52 102 Q50 92 58 90 L58 74 Q61 69 65 74 L65 92 Q72 96 66 106Z", "#c98a5c"), p("M2 116 Q14 100 30 110 Q44 100 52 114 Q62 124 40 126 H4Z", "#d8d3e3"), p("M74 118 Q84 104 98 112 Q114 104 118 118 V126 H76Z", "#d8d3e3")])),
+    alibi: () => noite3([p("M4 124 V60 L30 40 L56 60 V124Z", "#6d4a80"), r(16, 72, 26, 26, ouro3, 2), p("M29 72 V98 M16 85 H42", "none", 'stroke-width="3"'), g("translate(78 66)", p("M-30 58 Q-26 26 0 26 Q26 26 30 58Z", "#2f2a40") + e(0, 4, 25, 26, "#2f2a40") + p("M-21 -4 H21 V10 Q0 18 -21 10Z", "#eab690") + eyes(dot(-9, 3, 3.4) + dot(9, 3, 3.4)) + p("M-15 -5 L-5 -3 M15 -7 L5 -4", "none", 'stroke-width="3.4"') + p("M-22 -10 Q0 -20 22 -10", "none", `stroke="${rubro3}" stroke-width="6"`) + linha4("M-28 52 Q-34 26 -16 14", "#eab690", 6) + linha4("M28 52 Q34 26 16 14", "#eab690", 6)), placa2(58, 4, 58, 20, "EU TAVA EM CASA", 12, 5), e(100, 112, 14, 8, "#d8d3e3"), e(84, 116, 12, 7, "#d8d3e3")]),
+    disco_praia: () => prop("#2f3560", "#3d4478", J3([p("M4 26 Q-2 6 24 8 Q36 -10 58 2 Q80 -12 94 8 Q120 4 116 26 Q110 38 92 32 Q60 42 28 32 Q10 38 4 26Z", "#8d95b5"), flat("M114 26 Q109 36 92 30 Q76 35 60 36 Q92 24 92 9 Q117 7 114 26Z", "#6a7292"), kunai2(22, 66, 172, 0.82), kunai2(48, 58, 184, 0.9, "#59c9b0"), kunai2(76, 68, 176, 0.86, ouro3), kunai2(102, 56, 188, 0.8), risco7("M22 38 V42 M50 36 V32 M78 38 V42 M34 92 V102 M62 88 V98 M90 92 V102", "#cfd6f0", 4), p("M36 118 Q38 100 60 98 Q82 100 84 118Z", rubro3), p("M60 98 V122", "none", 'stroke-width="3"'), p("M42 117 Q48 111 54 117 Q60 111 66 117 Q72 111 78 117", "none", 'stroke-width="3"'), risco7("M50 94 L46 88 M72 94 L77 88", ouro3, 4)])),
     cao_busca: () => idPhoto("#2f6b8a", "#8fd6e8", J3([p("M26 44 L16 8 L46 26Z M94 44 L104 8 L74 26Z", "#e8a04a"), corpo3("#e8a04a", 98), p("M26 54 Q26 20 60 20 Q94 20 94 54 L98 72 Q92 98 60 98 Q28 98 22 72Z", "#f2b45f"), flat("M92 54 L96 72 Q90 96 64 96 Q86 74 76 24 Q92 32 92 54Z", "#d18a35"), p("M34 60 Q60 48 86 60 Q92 94 60 96 Q28 94 34 60Z", "#fff3d8"), e(60, 63, 9, 7, INK), dot(57, 61, 2, "#fff"), eyes(e(43, 48, 7, 8, "#fff") + e(77, 48, 7, 8, "#fff") + dot(45, 49, 3.8) + dot(75, 49, 3.8)), p("M36 37 Q43 32 50 37 M84 37 Q77 32 70 37", "none", 'stroke-width="3.4"'), p("M60 70 V76", "none", 'stroke-width="3"'), p("M27 40 Q60 24 93 40 L92 28 Q60 12 29 28Z", "#2f2a45"), r(47, 19, 26, 12, aco3, 3, 'stroke-width="2.8"'), p("M60 21.500 L63 25 L60 28.500 L57 25Z", rubro3, 'stroke-width="1.6"'), p("M92 32 L114 24 L108 35 L117 43 L92 39Z", "#2f2a45"), g("rotate(-8 60 82)", p("M34 76 L2 82 L34 90Z", aco3) + r(34, 77, 56, 11, rubro3, 3) + e(98, 83, 8, 8, "none", 'stroke-width="8"') + e(98, 83, 8, 8, "none", `stroke="${acoEsc3}" stroke-width="3"`)), p("M46 78 Q60 72 74 78 L72 84 H48Z", "#fff3d8"), p("M72 90 Q76 100 72 106 Q66 102 72 90Z", "#8fd6ff", 'stroke-width="2.4"')]))
   };
   var hacker5 = {
-    encerrar: () => palco([r(8, 14, 104, 70, "#2f2a40", 6), r(14, 20, 92, 58, "#14101c", 4), g("translate(60 44) scale(.5)", p("M-30 30 Q-26 6 0 6 Q26 6 30 30Z", "#e23b4e") + e(0, -14, 22, 24, "#f0c09a") + olhos2(-9, 9, -16, 7) + p("M-8 0 Q0 6 8 0", "none") + p("M-26 -14 Q-26 -44 0 -44 Q26 -44 26 -14 Q0 -30 -26 -14Z", "#3a2418")), placa2(8, 66, 60, 15, "só mais uma!", 10, 0, "#ffe46b"), p("M44 84 V94 H30 M76 84 V94 H90", "none", 'stroke-width="5"'), e(92, 79, 19, 15, "#8a1f33"), e(92, 74, 19, 15, "#ff3b55"), r(85, 67, 14, 14, "#fff", 3)]),
-    boa_noite: () => palco([r(6, 16, 80, 62, "#2f2a40", 6), r(12, 22, 68, 50, "#ffd98a", 4), e(66, 36, 9, 9, "#ffb03a", 'stroke-width="2.6"'), g("translate(42 58) scale(.52)", p("M-34 28 Q-28 4 0 4 Q28 4 34 28Z", "#e23b4e") + e(0, -18, 24, 26, "#f0c09a") + olhos2(-9, 9, -20, 7) + p("M-10 -4 Q0 8 10 -4Z", "#7a1f33", 'stroke-width="4"') + p("M-26 -20 Q-26 -50 0 -50 Q26 -50 26 -20 Q0 -36 -26 -20Z", "#3a2418") + p("M-30 -18 Q-32 -54 0 -54 Q32 -54 30 -18", "none", 'stroke-width="7"') + e(-29, -14, 7, 10, "#59d8ff") + e(29, -14, 7, 10, "#59d8ff")), aoVivo(14, 24), p("M36 78 V90 H20 M56 78 V90 H72", "none", 'stroke-width="5"'), [[72, 60, "boa noite!", "#fff"], [66, 78, "são 10h", "#ffe46b"], [76, 96, "BOM DIA", "#8fe3ff"]].map(([x, y, t2, c]) => placa2(x, y, 46, 15, t2, 10, 0, c)).join("")]),
-    fa_um: () => estudio([corpo3("#ff5f8f"), g("translate(0 26)", coracao(60, 84, 1.1, "#fff")), human({ skin: "#8f5a3c", dark: "#6e412a", look: false, mouth: "M42 72 Q60 96 78 72 Q74 90 60 90 Q46 90 42 72Z" }), eyes(coracao(47, 57, 0.85) + coracao(73, 57, 0.85)), p("M30 50 Q26 12 60 14 Q94 12 90 50 Q84 34 60 34 Q36 34 30 50Z", "#2c1a14"), e(26, 34, 13, 14, "#2c1a14"), e(94, 34, 13, 14, "#2c1a14"), linha4("M12 124 L18 86", "#8f5a3c", 7), linha4("M108 124 L102 86", "#8f5a3c", 7), placa2(2, 62, 40, 24, "Nº 1", 17, -10, ouro2), p("M96 86 Q92 64 98 58 L104 60 L103 72 H112 Q116 74 112 88Z", ouro2)]),
+    encerrar: () => palco([r(8, 14, 104, 70, "#2f2a40", 6), r(14, 20, 92, 58, "#14101c", 4), g("translate(60 44) scale(.5)", p("M-30 30 Q-26 6 0 6 Q26 6 30 30Z", "#e23b4e") + e(0, -14, 22, 24, "#f0c09a") + olhos3(-9, 9, -16, 7) + p("M-8 0 Q0 6 8 0", "none") + p("M-26 -14 Q-26 -44 0 -44 Q26 -44 26 -14 Q0 -30 -26 -14Z", "#3a2418")), placa2(8, 66, 60, 15, "só mais uma!", 10, 0, "#ffe46b"), p("M44 84 V94 H30 M76 84 V94 H90", "none", 'stroke-width="5"'), e(92, 79, 19, 15, "#8a1f33"), e(92, 74, 19, 15, "#ff3b55"), r(85, 67, 14, 14, "#fff", 3)]),
+    boa_noite: () => palco([r(6, 16, 80, 62, "#2f2a40", 6), r(12, 22, 68, 50, "#ffd98a", 4), e(66, 36, 9, 9, "#ffb03a", 'stroke-width="2.6"'), g("translate(42 58) scale(.52)", p("M-34 28 Q-28 4 0 4 Q28 4 34 28Z", "#e23b4e") + e(0, -18, 24, 26, "#f0c09a") + olhos3(-9, 9, -20, 7) + p("M-10 -4 Q0 8 10 -4Z", "#7a1f33", 'stroke-width="4"') + p("M-26 -20 Q-26 -50 0 -50 Q26 -50 26 -20 Q0 -36 -26 -20Z", "#3a2418") + p("M-30 -18 Q-32 -54 0 -54 Q32 -54 30 -18", "none", 'stroke-width="7"') + e(-29, -14, 7, 10, "#59d8ff") + e(29, -14, 7, 10, "#59d8ff")), aoVivo(14, 24), p("M36 78 V90 H20 M56 78 V90 H72", "none", 'stroke-width="5"'), [[72, 60, "boa noite!", "#fff"], [66, 78, "são 10h", "#ffe46b"], [76, 96, "BOM DIA", "#8fe3ff"]].map(([x, y, t2, c]) => placa2(x, y, 46, 15, t2, 10, 0, c)).join("")]),
+    fa_um: () => estudio([corpo3("#ff5f8f"), g("translate(0 26)", coracao2(60, 84, 1.1, "#fff")), human({ skin: "#8f5a3c", dark: "#6e412a", look: false, mouth: "M42 72 Q60 96 78 72 Q74 90 60 90 Q46 90 42 72Z" }), eyes(coracao2(47, 57, 0.85) + coracao2(73, 57, 0.85)), p("M30 50 Q26 12 60 14 Q94 12 90 50 Q84 34 60 34 Q36 34 30 50Z", "#2c1a14"), e(26, 34, 13, 14, "#2c1a14"), e(94, 34, 13, 14, "#2c1a14"), linha4("M12 124 L18 86", "#8f5a3c", 7), linha4("M108 124 L102 86", "#8f5a3c", 7), placa2(2, 62, 40, 24, "Nº 1", 17, -10, ouro3), p("M96 86 Q92 64 98 58 L104 60 L103 72 H112 Q116 74 112 88Z", ouro3)]),
     camera_capacete: () => estudio([p("M20 124 V60 Q20 14 60 14 Q100 14 100 60 V124 L88 112 L76 124 L64 112 L52 124 L40 112 L30 124Z", "#f3f0ff"), flat("M98 60 V120 L88 110 L78 120 Q90 70 74 18 Q98 28 98 60Z", "#cfc8ec"), eyes(e(46, 56, 9, 12, INK) + e(74, 56, 9, 12, INK) + dot(49, 52, 3.4, "#fff") + dot(77, 52, 3.4, "#fff")), p("M52 78 H68", "none", 'stroke-width="4"'), e(34, 72, 6, 4, "#ff9fc0", NSo), e(86, 72, 6, 4, "#ff9fc0", NSo), p("M24 50 Q20 10 60 10 Q100 10 96 50", "none", 'stroke-width="9"'), risco7("M24 50 Q20 10 60 10 Q100 10 96 50", "#59d8ff", 4), r(16, 42, 13, 24, "#4a6fd0", 6), r(91, 42, 13, 24, "#4a6fd0", 6), g("translate(60 100)", p("M-24 -12 H24 V10 H-24Z", "#2f2a40") + r(-20, -8, 40, 14, "#ffd98a", 2, 'stroke-width="2.4"') + text(0, 4, 11, "0 msgs", INK, "", 32)), aoVivo(2, 4)]),
-    doacao: () => palco([g("translate(60 74)", p("M-48 -22 L-34 -40 H34 L48 -22 V38 H-48Z", "#ff5f8f") + flat("M46 -21 V36 H26 L30 -38 H33Z", "#d13f70") + p("M-48 -22 H48", "none", 'stroke-width="4"') + r(-10, -40, 20, 78, ouro2, 0) + p("M0 -40 Q-34 -72 -30 -46 Q-24 -36 0 -40 Q34 -72 30 -46 Q24 -36 0 -40Z", ouro2)), [[16, 24, 9], [100, 20, 11], [108, 48, 8], [10, 56, 7]].map(([x, y, R3]) => e(x, y, R3, R3, "#ffc93a") + text(x, y + R3 * 0.45, R3 * 1.3, "$", "#a86a12")).join(""), placa2(18, 88, 84, 20, "ANÔNIMO DOOU 5", 12, -4)]),
-    reacao: () => estudio([p("M60 60 L-10 20 M60 60 L-10 100 M60 60 L130 20 M60 60 L130 100 M60 60 V-10", "none", 'stroke="#fff" stroke-width="5" stroke-opacity=".55"'), corpo3("#4a6fd0", 98), p("M32 46 Q30 100 60 108 Q90 100 88 46 Q86 18 60 18 Q34 18 32 46Z", "#f0c09a"), flat("M86 46 Q88 96 62 106 Q80 82 74 22 Q84 28 86 46Z", "#d59a72"), eyes(e(46, 46, 11, 13, "#fff") + e(74, 46, 11, 13, "#fff") + dot(46, 47, 3) + dot(74, 47, 3)), p("M36 28 Q46 20 54 28 M66 28 Q74 20 84 28", "none", 'stroke-width="4"'), e(60, 84, 13, 18, "#7a1f33"), p("M50 92 Q60 84 70 92 Q68 102 60 102 Q52 102 50 92Z", "#ff7a8f", 'stroke-width="2"'), p("M32 40 Q30 6 60 6 Q92 6 88 40 L80 24 L70 30 L60 20 L48 30 L40 24Z", "#c9502a"), linha4("M12 122 Q8 84 30 74", "#f0c09a", 9), linha4("M108 122 Q112 84 90 74", "#f0c09a", 9), text(16, 34, 30, "!", ouro2, `stroke="${INK}" stroke-width="5" paint-order="stroke"`), text(104, 34, 30, "?", ouro2, `stroke="${INK}" stroke-width="5" paint-order="stroke"`)]),
-    moderador: () => estudio([corpo3("#24203a"), p("M44 92 L60 120 L76 92", "#59c9b0"), human({ skin: "#e8ab84", dark: "#c98a62", look: false, mouth: "M48 82 H72" }), p("M34 50 H86 L80 66 H64 L60 58 L56 66 H40Z", "#1d2230"), risco7("M42 54 L50 60 M68 54 L76 60", "#8fe3ff", 3), p("M32 48 Q30 18 60 18 Q90 18 88 48 L84 34 H36Z", "#5a3a24"), p("M36 72 Q40 96 60 97 Q80 96 84 72 Q74 90 60 90 Q46 90 36 72Z", "#5a3a24"), g("rotate(28 92 66)", linha4("M92 66 V120", madeira3, 7) + r(68, 40, 48, 28, "#8a5fc4", 5) + r(66, 46, 8, 16, ouro2, 2) + r(110, 46, 8, 16, ouro2, 2) + text(92, 60, 16, "BAN", "#fff", "", 28))]),
-    doze_horas: () => noite2([e(60, 62, 48, 48, "#fff"), e(60, 62, 48, 48, "none", `stroke="${rubro3}" stroke-width="6"`), risco7("M60 22 V30 M60 94 V102 M20 62 H28 M92 62 H100", INK, 4), g("translate(60 66)", olhos2(-15, 15, -8, 10, 0) + p("M-24 -17 Q-15 -14 -6 -15 M24 -17 Q15 -14 6 -15", "none", 'stroke-width="5"') + p("M-24 6 Q-15 11 -7 6 M24 6 Q15 11 7 6", "none", 'stroke="#a98ad0" stroke-width="4"') + p("M-10 20 Q0 15 10 20", "none", 'stroke-width="4"')), aoVivo(2, 4), g("translate(98 100)", p("M-13 -14 H11 V12 Q-1 18 -13 12Z", "#fff") + p("M11 -8 Q24 -6 20 4 Q18 8 11 7", "none", 'stroke-width="4"') + risco7("M-6 -20 Q-11 -28 -5 -34 M4 -20 Q-1 -28 5 -34", "#fff", 3)), text(102, 20, 17, "24h", ouro2, `stroke="${INK}" stroke-width="4" paint-order="stroke"`)]),
+    doacao: () => palco([g("translate(60 74)", p("M-48 -22 L-34 -40 H34 L48 -22 V38 H-48Z", "#ff5f8f") + flat("M46 -21 V36 H26 L30 -38 H33Z", "#d13f70") + p("M-48 -22 H48", "none", 'stroke-width="4"') + r(-10, -40, 20, 78, ouro3, 0) + p("M0 -40 Q-34 -72 -30 -46 Q-24 -36 0 -40 Q34 -72 30 -46 Q24 -36 0 -40Z", ouro3)), [[16, 24, 9], [100, 20, 11], [108, 48, 8], [10, 56, 7]].map(([x, y, R3]) => e(x, y, R3, R3, "#ffc93a") + text(x, y + R3 * 0.45, R3 * 1.3, "$", "#a86a12")).join(""), placa2(18, 88, 84, 20, "ANÔNIMO DOOU 5", 12, -4)]),
+    reacao: () => estudio([p("M60 60 L-10 20 M60 60 L-10 100 M60 60 L130 20 M60 60 L130 100 M60 60 V-10", "none", 'stroke="#fff" stroke-width="5" stroke-opacity=".55"'), corpo3("#4a6fd0", 98), p("M32 46 Q30 100 60 108 Q90 100 88 46 Q86 18 60 18 Q34 18 32 46Z", "#f0c09a"), flat("M86 46 Q88 96 62 106 Q80 82 74 22 Q84 28 86 46Z", "#d59a72"), eyes(e(46, 46, 11, 13, "#fff") + e(74, 46, 11, 13, "#fff") + dot(46, 47, 3) + dot(74, 47, 3)), p("M36 28 Q46 20 54 28 M66 28 Q74 20 84 28", "none", 'stroke-width="4"'), e(60, 84, 13, 18, "#7a1f33"), p("M50 92 Q60 84 70 92 Q68 102 60 102 Q52 102 50 92Z", "#ff7a8f", 'stroke-width="2"'), p("M32 40 Q30 6 60 6 Q92 6 88 40 L80 24 L70 30 L60 20 L48 30 L40 24Z", "#c9502a"), linha4("M12 122 Q8 84 30 74", "#f0c09a", 9), linha4("M108 122 Q112 84 90 74", "#f0c09a", 9), text(16, 34, 30, "!", ouro3, `stroke="${INK}" stroke-width="5" paint-order="stroke"`), text(104, 34, 30, "?", ouro3, `stroke="${INK}" stroke-width="5" paint-order="stroke"`)]),
+    moderador: () => estudio([corpo3("#24203a"), p("M44 92 L60 120 L76 92", "#59c9b0"), human({ skin: "#e8ab84", dark: "#c98a62", look: false, mouth: "M48 82 H72" }), p("M34 50 H86 L80 66 H64 L60 58 L56 66 H40Z", "#1d2230"), risco7("M42 54 L50 60 M68 54 L76 60", "#8fe3ff", 3), p("M32 48 Q30 18 60 18 Q90 18 88 48 L84 34 H36Z", "#5a3a24"), p("M36 72 Q40 96 60 97 Q80 96 84 72 Q74 90 60 90 Q46 90 36 72Z", "#5a3a24"), g("rotate(28 92 66)", linha4("M92 66 V120", madeira3, 7) + r(68, 40, 48, 28, "#8a5fc4", 5) + r(66, 46, 8, 16, ouro3, 2) + r(110, 46, 8, 16, ouro3, 2) + text(92, 60, 16, "BAN", "#fff", "", 28))]),
+    doze_horas: () => noite3([e(60, 62, 48, 48, "#fff"), e(60, 62, 48, 48, "none", `stroke="${rubro3}" stroke-width="6"`), risco7("M60 22 V30 M60 94 V102 M20 62 H28 M92 62 H100", INK, 4), g("translate(60 66)", olhos3(-15, 15, -8, 10, 0) + p("M-24 -17 Q-15 -14 -6 -15 M24 -17 Q15 -14 6 -15", "none", 'stroke-width="5"') + p("M-24 6 Q-15 11 -7 6 M24 6 Q15 11 7 6", "none", 'stroke="#a98ad0" stroke-width="4"') + p("M-10 20 Q0 15 10 20", "none", 'stroke-width="4"')), aoVivo(2, 4), g("translate(98 100)", p("M-13 -14 H11 V12 Q-1 18 -13 12Z", "#fff") + p("M11 -8 Q24 -6 20 4 Q18 8 11 7", "none", 'stroke-width="4"') + risco7("M-6 -20 Q-11 -28 -5 -34 M4 -20 Q-1 -28 5 -34", "#fff", 3)), text(102, 20, 17, "24h", ouro3, `stroke="${INK}" stroke-width="4" paint-order="stroke"`)]),
     enquete: () => palco([r(8, 10, 104, 100, "#fff", 8), text(60, 30, 15, "O QUE ELE FAZ?", INK, "", 80), [[40, "ATACA", 58, "#59c9b0"], [62, "CURA", 40, "#8fb8ff"], [84, "C", 88, "#ff5f8f"]].map(([y, t2, w, c]) => r(16, y, 88, 16, "#ece8f5", 4, 'stroke-width="2.6"') + flat(`M18 ${y + 2} H${18 + w * 0.95} V${y + 14} H18Z`, c) + text(20 + t2.length * 4.4, y + 12.5, 12, t2, INK)).join(""), g("translate(100 96) rotate(-24)", p("M-6 24 V4 L-14 8 Q-20 4 -14 -2 L-4 -8 V-26 Q0 -32 5 -26 V-8 L18 -4 Q22 2 18 24Z", "#f0c09a"))]),
-    raid: () => palco([[[18, 48, "#59c9b0"], [102, 48, "#ffb03a"], [60, 34, "#ff5f8f"], [36, 78, "#8fb8ff"], [84, 78, "#9be37a"]].map(([x, y, c]) => p(`M${x - 24} ${y + 50} Q${x - 22} ${y + 18} ${x} ${y + 16} Q${x + 22} ${y + 18} ${x + 24} ${y + 50}Z`, c) + e(x, y, 17, 18, c === "#ff5f8f" || c === "#8fb8ff" ? "#c98a5c" : "#f0c09a") + olhos2(x - 6, x + 6, y - 2, 4.4) + p(`M${x - 7} ${y + 7} Q${x} ${y + 15} ${x + 7} ${y + 7}Z`, "#7a1f33", 'stroke-width="2.4"')).join(""), placa2(26, -2, 68, 18, "OI OI OI OI", 13, -3, ouro2), coracao(10, 14, 0.8), coracao(110, 16, 0.8)]),
-    patrocinador: () => estudio([corpo3("#d9628f"), p("M44 92 Q60 108 76 92 L80 104 Q60 118 40 104Z", "#fff"), [[34, 108], [86, 108], [24, 118], [96, 118]].map(([x, y]) => e(x, y, 4, 4, ouro2, 'stroke-width="2"')).join(""), human({ skin: "#f3cba8", dark: "#d8a57e", look: false, mouth: "M48 78 Q60 88 72 78" }), p("M40 68 Q44 72 42 78 M80 68 Q76 72 78 78 M50 40 Q60 37 70 40", "none", 'stroke-width="2.4"'), e(40, 74, 6, 4, "#ff9fb0", NSo), e(80, 74, 6, 4, "#ff9fb0", NSo), eyes(e(47, 58, 11, 11, "#d9f3ff") + e(73, 58, 11, 11, "#d9f3ff") + dot(48, 60, 4.5) + dot(72, 60, 4.5) + dot(50, 58, 1.5, "#fff") + dot(74, 58, 1.5, "#fff")), p("M58 57 H62", "none", 'stroke-width="4"'), [[34, 40, 12], [44, 24, 13], [62, 17, 14], [80, 26, 13], [88, 42, 11]].map(([x, y, R3]) => e(x, y, R3, R3, "#d8d3e3")).join(""), flat("M40 34 Q60 22 82 34 L80 42 Q60 32 42 42Z", "#d8d3e3"), linha4("M24 124 L36 108", "#f3cba8", 8), g("rotate(-12 40 96)", r(28, 78, 24, 38, "#2f2a40", 4) + r(31, 82, 18, 26, "#59d8ff", 1, 'stroke-width="2.2"') + coracao(40, 95, 0.55)), placa2(74, 78, 44, 18, "OI NETO", 12, 6), coracao(102, 18, 0.8), coracao(14, 26, 0.65)]),
-    avatar_dragao: () => estudio([p("M34 34 L18 -4 L52 20Z M86 34 L102 -4 L68 20Z", ouro2), corpo3("#7a4fd0"), p("M28 44 Q10 80 26 112 Q42 104 38 64Z M92 44 Q110 80 94 112 Q78 104 82 64Z", "#59d8c4"), human({ skin: "#ffe0cc", dark: "#f0bfa8", look: false, mouth: "M50 80 Q60 90 70 80Z" }), p("M62 82 L65 87 L68 81Z", "#fff", 'stroke-width="1.6"'), eyes(e(46, 60, 10, 13, "#fff") + e(74, 60, 10, 13, "#fff") + e(46, 62, 7, 10, "#b34fd8", 'stroke-width="2"') + e(74, 62, 7, 10, "#b34fd8", 'stroke-width="2"') + dot(48, 57, 3.4, "#fff") + dot(76, 57, 3.4, "#fff") + dot(43, 67, 1.8, "#fff") + dot(71, 67, 1.8, "#fff")), e(34, 75, 5, 3, "#ff9fb0", 'stroke="none"'), e(86, 75, 5, 3, "#ff9fb0", 'stroke="none"'), p("M28 54 Q24 16 60 16 Q96 16 92 54 L82 38 L72 50 L64 34 L52 50 L44 36Z", "#59d8c4"), flat("M90 50 Q92 22 70 18 Q82 28 82 38Z", "#34ab98"), p("M100 122 Q122 110 114 88 L122 78 L104 82 Q110 102 92 112Z", "#7bd15a"), aoVivo(2, 104)]),
-    clipe: () => palco([r(6, 22, 84, 72, "#2f2a40", 6), r(12, 28, 72, 52, "#8fd6ff", 3), p("M12 74 H84 V80 H12Z", "#7bbf5f", 'stroke-width="2.6"'), g("translate(48 56) rotate(62) scale(.62)", p("M-8 8 L-16 34 M8 8 L22 26 M-14 -4 L-32 6 M14 -4 L30 -14", "none", 'stroke-width="8"') + r(-14, -10, 28, 24, rubro3, 6) + e(0, -26, 15, 16, "#f0c09a") + p("M-8 -30 L-2 -26 M8 -30 L2 -26 M-5 -18 Q0 -24 5 -18", "none", 'stroke-width="3"')), risco7("M18 86 H50", rubro3, 5), risco7("M54 86 H82", "#7d86a3", 5), e(50, 86, 4.5, 4.5, "#fff", 'stroke-width="2.4"'), linha4("M60 112 L82 90 L94 100 L112 66", "#59f0a0", 7), p("M100 62 L118 52 L118 74Z", "#59f0a0"), placa2(56, 4, 60, 20, "9 MILHÕES", 13, 6, ouro2)]),
-    cookies: () => prop("#6a4a2f", "#7f5b3b", J3([e(56, 60, 46, 46, "#d9a05a"), flat("M100 60 Q98 102 58 104 Q92 84 78 22 Q100 34 100 60Z", "#b57a36"), p("M92 14 Q78 20 84 32 Q74 40 90 48 Q88 58 106 58 L118 40 L108 14Z", "#6a4a2f", 'stroke-width="3.4"'), [[36, 40], [58, 30], [30, 66], [80, 72], [60, 90], [42, 88]].map(([x, y]) => e(x, y, 6.5, 5.5, "#4b2a1c", 'stroke-width="2"')).join(""), olhos2(46, 68, 56, 8), p("M44 74 Q57 82 70 74", "none", 'stroke-width="3.6"'), g("rotate(-5 60 104)", r(12, 92, 96, 24, "#fff", 6) + r(18, 97, 58, 14, "#4a9f5a", 4, 'stroke-width="2.4"') + text(47, 108, 11, "ACEITAR TUDO", "#fff", "", 50) + text(91, 107, 7, "recusar", "#a8a3b8", "", 22))])),
+    raid: () => palco([[[18, 48, "#59c9b0"], [102, 48, "#ffb03a"], [60, 34, "#ff5f8f"], [36, 78, "#8fb8ff"], [84, 78, "#9be37a"]].map(([x, y, c]) => p(`M${x - 24} ${y + 50} Q${x - 22} ${y + 18} ${x} ${y + 16} Q${x + 22} ${y + 18} ${x + 24} ${y + 50}Z`, c) + e(x, y, 17, 18, c === "#ff5f8f" || c === "#8fb8ff" ? "#c98a5c" : "#f0c09a") + olhos3(x - 6, x + 6, y - 2, 4.4) + p(`M${x - 7} ${y + 7} Q${x} ${y + 15} ${x + 7} ${y + 7}Z`, "#7a1f33", 'stroke-width="2.4"')).join(""), placa2(26, -2, 68, 18, "OI OI OI OI", 13, -3, ouro3), coracao2(10, 14, 0.8), coracao2(110, 16, 0.8)]),
+    patrocinador: () => estudio([corpo3("#d9628f"), p("M44 92 Q60 108 76 92 L80 104 Q60 118 40 104Z", "#fff"), [[34, 108], [86, 108], [24, 118], [96, 118]].map(([x, y]) => e(x, y, 4, 4, ouro3, 'stroke-width="2"')).join(""), human({ skin: "#f3cba8", dark: "#d8a57e", look: false, mouth: "M48 78 Q60 88 72 78" }), p("M40 68 Q44 72 42 78 M80 68 Q76 72 78 78 M50 40 Q60 37 70 40", "none", 'stroke-width="2.4"'), e(40, 74, 6, 4, "#ff9fb0", NSo), e(80, 74, 6, 4, "#ff9fb0", NSo), eyes(e(47, 58, 11, 11, "#d9f3ff") + e(73, 58, 11, 11, "#d9f3ff") + dot(48, 60, 4.5) + dot(72, 60, 4.5) + dot(50, 58, 1.5, "#fff") + dot(74, 58, 1.5, "#fff")), p("M58 57 H62", "none", 'stroke-width="4"'), [[34, 40, 12], [44, 24, 13], [62, 17, 14], [80, 26, 13], [88, 42, 11]].map(([x, y, R3]) => e(x, y, R3, R3, "#d8d3e3")).join(""), flat("M40 34 Q60 22 82 34 L80 42 Q60 32 42 42Z", "#d8d3e3"), linha4("M24 124 L36 108", "#f3cba8", 8), g("rotate(-12 40 96)", r(28, 78, 24, 38, "#2f2a40", 4) + r(31, 82, 18, 26, "#59d8ff", 1, 'stroke-width="2.2"') + coracao2(40, 95, 0.55)), placa2(74, 78, 44, 18, "OI NETO", 12, 6), coracao2(102, 18, 0.8), coracao2(14, 26, 0.65)]),
+    avatar_dragao: () => estudio([p("M34 34 L18 -4 L52 20Z M86 34 L102 -4 L68 20Z", ouro3), corpo3("#7a4fd0"), p("M28 44 Q10 80 26 112 Q42 104 38 64Z M92 44 Q110 80 94 112 Q78 104 82 64Z", "#59d8c4"), human({ skin: "#ffe0cc", dark: "#f0bfa8", look: false, mouth: "M50 80 Q60 90 70 80Z" }), p("M62 82 L65 87 L68 81Z", "#fff", 'stroke-width="1.6"'), eyes(e(46, 60, 10, 13, "#fff") + e(74, 60, 10, 13, "#fff") + e(46, 62, 7, 10, "#b34fd8", 'stroke-width="2"') + e(74, 62, 7, 10, "#b34fd8", 'stroke-width="2"') + dot(48, 57, 3.4, "#fff") + dot(76, 57, 3.4, "#fff") + dot(43, 67, 1.8, "#fff") + dot(71, 67, 1.8, "#fff")), e(34, 75, 5, 3, "#ff9fb0", 'stroke="none"'), e(86, 75, 5, 3, "#ff9fb0", 'stroke="none"'), p("M28 54 Q24 16 60 16 Q96 16 92 54 L82 38 L72 50 L64 34 L52 50 L44 36Z", "#59d8c4"), flat("M90 50 Q92 22 70 18 Q82 28 82 38Z", "#34ab98"), p("M100 122 Q122 110 114 88 L122 78 L104 82 Q110 102 92 112Z", "#7bd15a"), aoVivo(2, 104)]),
+    clipe: () => palco([r(6, 22, 84, 72, "#2f2a40", 6), r(12, 28, 72, 52, "#8fd6ff", 3), p("M12 74 H84 V80 H12Z", "#7bbf5f", 'stroke-width="2.6"'), g("translate(48 56) rotate(62) scale(.62)", p("M-8 8 L-16 34 M8 8 L22 26 M-14 -4 L-32 6 M14 -4 L30 -14", "none", 'stroke-width="8"') + r(-14, -10, 28, 24, rubro3, 6) + e(0, -26, 15, 16, "#f0c09a") + p("M-8 -30 L-2 -26 M8 -30 L2 -26 M-5 -18 Q0 -24 5 -18", "none", 'stroke-width="3"')), risco7("M18 86 H50", rubro3, 5), risco7("M54 86 H82", "#7d86a3", 5), e(50, 86, 4.5, 4.5, "#fff", 'stroke-width="2.4"'), linha4("M60 112 L82 90 L94 100 L112 66", "#59f0a0", 7), p("M100 62 L118 52 L118 74Z", "#59f0a0"), placa2(56, 4, 60, 20, "9 MILHÕES", 13, 6, ouro3)]),
+    cookies: () => prop("#6a4a2f", "#7f5b3b", J3([e(56, 60, 46, 46, "#d9a05a"), flat("M100 60 Q98 102 58 104 Q92 84 78 22 Q100 34 100 60Z", "#b57a36"), p("M92 14 Q78 20 84 32 Q74 40 90 48 Q88 58 106 58 L118 40 L108 14Z", "#6a4a2f", 'stroke-width="3.4"'), [[36, 40], [58, 30], [30, 66], [80, 72], [60, 90], [42, 88]].map(([x, y]) => e(x, y, 6.5, 5.5, "#4b2a1c", 'stroke-width="2"')).join(""), olhos3(46, 68, 56, 8), p("M44 74 Q57 82 70 74", "none", 'stroke-width="3.6"'), g("rotate(-5 60 104)", r(12, 92, 96, 24, "#fff", 6) + r(18, 97, 58, 14, "#4a9f5a", 4, 'stroke-width="2.4"') + text(47, 108, 11, "ACEITAR TUDO", "#fff", "", 50) + text(91, 107, 7, "recusar", "#a8a3b8", "", 22))])),
     telemarketing: () => idPhoto("#7a4a1f", "#ffc46a", J3([corpo3("#8b93ad"), r(48, 100, 24, 14, "#59c9b0", 2), p("M60 14 V-2", "none", 'stroke-width="5"'), e(60, -2, 6, 6, rubro3), r(28, 16, 64, 72, "#aeb7cc", 12), flat("M90 26 V78 Q90 86 80 86 H70 Q84 60 78 18 Q90 18 90 26Z", "#848da6"), r(35, 32, 50, 26, "#1d2230", 6), eyes(p("M42 47 Q48 38 54 47 M66 47 Q72 38 78 47", "none", 'stroke="#59f0a0" stroke-width="5"')), p("M42 68 H78 V78 H42Z", "#fff"), p("M51 68 V78 M60 68 V78 M69 68 V78", "none", 'stroke-width="2.4"'), p("M24 50 Q18 6 60 6 Q102 6 96 50", "none", 'stroke-width="9"'), risco7("M24 50 Q18 6 60 6 Q102 6 96 50", "#59d8ff", 4), r(16, 42, 15, 26, "#4a6fd0", 6), r(89, 42, 15, 26, "#4a6fd0", 6), linha4("M22 68 Q24 88 46 84", "#4a6fd0", 3), placa2(66, 94, 52, 22, "SENHOR?", 13, 6)])),
     geladeira: () => idPhoto("#2f5a7a", "#a8dcf0", J3([r(24, -6, 72, 126, "#e8f2f8", 8), flat("M94 0 V112 Q94 118 88 118 H76 Q84 60 80 -4 Q94 -6 94 0Z", "#b9cddb"), p("M24 44 H96", "none", 'stroke-width="4"'), r(30, 12, 7, 24, acoEsc3, 3), r(30, 54, 7, 34, acoEsc3, 3), r(44, 6, 44, 32, "#1d2230", 5), eyes(e(56, 20, 7, 7, "#59f0a0", NSo) + e(76, 20, 7, 7, "#59f0a0", NSo) + dot(57, 21, 3) + dot(75, 21, 3)), risco7("M58 32 H74", "#59f0a0", 3), g("rotate(-6 70 68)", r(52, 52, 34, 30, "#ffe46b", 1) + text(69, 65, 9, "FOI VOCÊ", INK, "", 26) + text(69, 76, 9, "02:14", rubro3, "", 22)), e(50, 100, 6, 6, rubro3, 'stroke-width="2.4"'), e(84, 98, 6, 6, "#59c9b0", 'stroke-width="2.4"'), linha4("M22 78 Q4 82 8 102", "#b9cddb", 6), p("M0 100 H18 L15 120 H3Z", "#fff"), linha4("M98 74 Q114 66 110 48", "#b9cddb", 6)])),
-    torradeira: () => idPhoto("#8a2f2f", "#ffb06a", J3([g("rotate(-12 40 22)", p("M24 34 V10 Q20 -4 40 -4 Q60 -4 56 10 V34Z", "#d9984a") + r(30, 6, 20, 22, "#f5d49a", 4, 'stroke-width="2.4"')), g("rotate(12 82 18)", p("M66 30 V6 Q62 -8 82 -8 Q102 -8 98 6 V30Z", "#d9984a") + r(72, 2, 20, 22, "#f5d49a", 4, 'stroke-width="2.4"')), p("M14 58 Q14 38 36 38 H84 Q106 38 106 58 V104 Q106 112 98 112 H22 Q14 112 14 104Z", "#c8d0dd"), flat("M104 58 V104 Q104 110 98 110 H78 Q92 80 84 40 Q104 42 104 58Z", "#949eb5"), p("M28 46 H92", "none", 'stroke-width="7"'), eyes(e(44, 68, 9, 9, "#ffe46b") + e(76, 68, 9, 9, "#ffe46b") + dot(46, 69, 4) + dot(74, 69, 4)), bravas(44, 76, 57), p("M40 88 H80 L74 98 H46Z", "#1d2230"), risco7("M46 92 H74", "#ff8a3a", 3), p("M20 74 L32 82 M100 74 L88 82", "none", `stroke="${rubro3}" stroke-width="5"`), r(104, 62, 14, 9, INK, 3), r(20, 110, 16, 9, INK, 2), r(84, 110, 16, 9, INK, 2), risco7("M8 30 L16 38 M112 26 L104 34", ouro2, 5)])),
+    torradeira: () => idPhoto("#8a2f2f", "#ffb06a", J3([g("rotate(-12 40 22)", p("M24 34 V10 Q20 -4 40 -4 Q60 -4 56 10 V34Z", "#d9984a") + r(30, 6, 20, 22, "#f5d49a", 4, 'stroke-width="2.4"')), g("rotate(12 82 18)", p("M66 30 V6 Q62 -8 82 -8 Q102 -8 98 6 V30Z", "#d9984a") + r(72, 2, 20, 22, "#f5d49a", 4, 'stroke-width="2.4"')), p("M14 58 Q14 38 36 38 H84 Q106 38 106 58 V104 Q106 112 98 112 H22 Q14 112 14 104Z", "#c8d0dd"), flat("M104 58 V104 Q104 110 98 110 H78 Q92 80 84 40 Q104 42 104 58Z", "#949eb5"), p("M28 46 H92", "none", 'stroke-width="7"'), eyes(e(44, 68, 9, 9, "#ffe46b") + e(76, 68, 9, 9, "#ffe46b") + dot(46, 69, 4) + dot(74, 69, 4)), bravas(44, 76, 57), p("M40 88 H80 L74 98 H46Z", "#1d2230"), risco7("M46 92 H74", "#ff8a3a", 3), p("M20 74 L32 82 M100 74 L88 82", "none", `stroke="${rubro3}" stroke-width="5"`), r(104, 62, 14, 9, INK, 3), r(20, 110, 16, 9, INK, 2), r(84, 110, 16, 9, INK, 2), risco7("M8 30 L16 38 M112 26 L104 34", ouro3, 5)])),
     termos: () => prop("#4a2438", "#5f3049", J3([p("M22 8 H90 Q104 8 104 20 Q104 28 94 28 H84 V104 Q84 116 72 116 H14 Q2 116 2 104 H22Z", "#fff3d8"), p("M22 104 H72", "none", 'stroke-width="3"'), text(53, 26, 11, "TERMOS DE USO", INK, "", 50), risco7("M32 36 H76 M32 43 H72 M32 50 H76 M32 57 H68 M32 64 H76 M32 71 H74 M32 78 H76 M32 85 H64", "#a89a88", 2.4), g("rotate(-8 74 92)", r(44, 82, 62, 22, "#fff", 4) + r(50, 86, 14, 14, "#4a9f5a", 3, 'stroke-width="2.6"') + risco7("M53 93 L57 97 L62 89", "#fff", 3) + text(85, 97, 11, "EU LI TUDO", INK, "", 34)), linha4("M84 40 Q106 44 100 60 Q96 72 112 70", "#8f98a8", 4), e(112, 72, 6, 6, rubro3, 'stroke-width="2.6"')])),
-    antivirus: () => estudio([risco7("M8 20 L16 26 L8 32 M20 32 H30 M94 14 L102 20 L94 26 M106 26 H116 M6 52 H18 M102 50 H114", "#59f0a0", 3), p("M10 124 Q12 98 40 92 H80 Q108 98 110 124Z", "#2f2440"), p("M40 92 L60 124 L80 92", "#e23b4e"), p("M30 42 L22 4 L52 22Z M90 42 L98 4 L68 22Z", "#e8a04a"), flat("M31 32 L28 14 L42 24Z M89 32 L92 14 L78 24Z", "#ffb0a8"), p("M24 54 Q24 20 60 20 Q96 20 96 54 Q98 92 60 94 Q22 92 24 54Z", "#f2b45f"), flat("M94 54 Q95 90 64 92 Q86 74 76 24 Q94 32 94 54Z", "#d18a35"), p("M52 21 L55 34 M60 20 V36 M68 21 L65 34", "none", 'stroke-width="4"'), p("M28 46 H92 L88 62 Q74 70 63 58 H57 Q46 70 32 62Z", "#1d2230"), risco7("M36 52 L41 56 L36 60 M45 60 H51 M70 52 L75 56 L70 60 M79 60 H84", "#59f0a0", 2.8), p("M55 68 H65 L60 74Z", "#ff8a9a", 'stroke-width="2.6"'), p("M60 74 V78 M48 78 Q54 86 60 78 Q66 86 74 76", "none", 'stroke-width="3.2"'), p("M66 80 L69 87 L72 78Z", ouro2, 'stroke-width="2"'), p("M18 66 L38 70 M16 78 L38 77 M102 66 L82 70 M104 78 L82 77", "none", 'stroke-width="2.6"'), p("M36 94 Q60 118 84 94", "none", 'stroke-width="9"'), risco7("M36 94 Q60 118 84 94", ouro2, 4.5), e(60, 111, 10, 9, ouro2), text(60, 115, 10, "&lt;/&gt;", INK, "", 13)]),
-    acesso_remoto: () => prop("#3a2468", "#4a3080", [linha4("M60 16 L26 58 M60 16 L94 58 M60 16 V34", "#fff3d8", 2), g("translate(60 74)", p("M-34 48 Q-34 20 -18 14 H18 Q34 20 34 48Z", "#4f7a45") + linha4("M-24 26 L-34 -14", "#7bbf5f", 9) + linha4("M24 26 L34 -14", "#7bbf5f", 9) + p("M-22 -12 L-32 -30 L-10 -24Z M22 -12 L32 -30 L10 -24Z", "#f3ead3") + p("M-26 -4 Q-26 -32 0 -32 Q26 -32 26 -4 Q24 22 0 22 Q-24 22 -26 -4Z", "#7bbf5f") + olhos2(-10, 10, -8, 8, 0) + p("M-20 -20 L-6 -17 M20 -20 L6 -17", "none", 'stroke-width="4"') + p("M-12 9 Q0 2 12 9", "none", 'stroke-width="3.6"') + p("M-8 7 L-5 0 L-2 6Z M8 7 L5 0 L2 6Z", "#fff", 'stroke-width="2"')), p("M46 -6 L52 32 L61 24 L71 38 L78 33 L69 19 L80 15Z", "#fff"), g("rotate(-5 60 106)", r(14, 96, 92, 22, "#2f2a40", 4) + r(18, 100, 84, 14, "#59f0a0", 2, 'stroke-width="2.2"') + text(60, 111, 11, "CONECTADO", INK, "", 58))].join("")),
+    antivirus: () => estudio([risco7("M8 20 L16 26 L8 32 M20 32 H30 M94 14 L102 20 L94 26 M106 26 H116 M6 52 H18 M102 50 H114", "#59f0a0", 3), p("M10 124 Q12 98 40 92 H80 Q108 98 110 124Z", "#2f2440"), p("M40 92 L60 124 L80 92", "#e23b4e"), p("M30 42 L22 4 L52 22Z M90 42 L98 4 L68 22Z", "#e8a04a"), flat("M31 32 L28 14 L42 24Z M89 32 L92 14 L78 24Z", "#ffb0a8"), p("M24 54 Q24 20 60 20 Q96 20 96 54 Q98 92 60 94 Q22 92 24 54Z", "#f2b45f"), flat("M94 54 Q95 90 64 92 Q86 74 76 24 Q94 32 94 54Z", "#d18a35"), p("M52 21 L55 34 M60 20 V36 M68 21 L65 34", "none", 'stroke-width="4"'), p("M28 46 H92 L88 62 Q74 70 63 58 H57 Q46 70 32 62Z", "#1d2230"), risco7("M36 52 L41 56 L36 60 M45 60 H51 M70 52 L75 56 L70 60 M79 60 H84", "#59f0a0", 2.8), p("M55 68 H65 L60 74Z", "#ff8a9a", 'stroke-width="2.6"'), p("M60 74 V78 M48 78 Q54 86 60 78 Q66 86 74 76", "none", 'stroke-width="3.2"'), p("M66 80 L69 87 L72 78Z", ouro3, 'stroke-width="2"'), p("M18 66 L38 70 M16 78 L38 77 M102 66 L82 70 M104 78 L82 77", "none", 'stroke-width="2.6"'), p("M36 94 Q60 118 84 94", "none", 'stroke-width="9"'), risco7("M36 94 Q60 118 84 94", ouro3, 4.5), e(60, 111, 10, 9, ouro3), text(60, 115, 10, "&lt;/&gt;", INK, "", 13)]),
+    acesso_remoto: () => prop("#3a2468", "#4a3080", [linha4("M60 16 L26 58 M60 16 L94 58 M60 16 V34", "#fff3d8", 2), g("translate(60 74)", p("M-34 48 Q-34 20 -18 14 H18 Q34 20 34 48Z", "#4f7a45") + linha4("M-24 26 L-34 -14", "#7bbf5f", 9) + linha4("M24 26 L34 -14", "#7bbf5f", 9) + p("M-22 -12 L-32 -30 L-10 -24Z M22 -12 L32 -30 L10 -24Z", "#f3ead3") + p("M-26 -4 Q-26 -32 0 -32 Q26 -32 26 -4 Q24 22 0 22 Q-24 22 -26 -4Z", "#7bbf5f") + olhos3(-10, 10, -8, 8, 0) + p("M-20 -20 L-6 -17 M20 -20 L6 -17", "none", 'stroke-width="4"') + p("M-12 9 Q0 2 12 9", "none", 'stroke-width="3.6"') + p("M-8 7 L-5 0 L-2 6Z M8 7 L5 0 L2 6Z", "#fff", 'stroke-width="2"')), p("M46 -6 L52 32 L61 24 L71 38 L78 33 L69 19 L80 15Z", "#fff"), g("rotate(-5 60 106)", r(14, 96, 92, 22, "#2f2a40", 4) + r(18, 100, 84, 14, "#59f0a0", 2, 'stroke-width="2.2"') + text(60, 111, 11, "CONECTADO", INK, "", 58))].join("")),
     restaurar: () => prop("#1f4a7a", "#2a5c94", J3([linha4("M96 34 A46 46 0 1 0 106 66", "#59d8ff", 9), p("M76 34 H104 V6Z", "#59d8ff"), r(32, 36, 56, 52, "#ece8f5", 5), r(32, 36, 56, 15, rubro3, 4), p("M44 30 V42 M76 30 V42", "none", 'stroke-width="5"'), text(60, 67, 12, "TERÇA", INK, "", 38), text(60, 82, 12, "PASSADA", INK, "", 44), g("rotate(14 96 100)", r(80, 90, 34, 24, "#c6f27a", 2) + risco7("M86 98 H106 M86 105 H100", INK, 2.6)), g("rotate(-14 20 104)", r(4, 92, 34, 24, "#c6f27a", 2) + risco7("M10 100 H30 M10 107 H24", INK, 2.6))])),
-    ovelha: () => idPhoto("#2a3f6a", "#8fb8e8", J3([risco7("M8 90 L16 78 L10 76 L20 60 M112 90 L104 78 L110 76 L100 60", ouro2, 4), [[30, 100], [90, 100], [16, 114], [104, 114], [60, 108], [28, 34], [92, 34], [44, 18], [76, 18], [20, 58], [100, 58], [60, 12]].map(([x, y]) => e(x, y, 19, 17, "#fff")).join(""), e(60, 60, 40, 44, "#fff", NSo), p("M22 58 Q2 52 2 66 Q12 80 28 70Z M98 58 Q118 52 118 66 Q108 80 92 70Z", "#7d86a3"), p("M34 48 Q36 34 60 34 Q84 34 86 48 L82 82 Q74 98 60 98 Q46 98 38 82Z", "#aeb7cc"), flat("M84 48 L80 82 Q74 96 62 96 Q78 70 72 36 Q82 39 84 48Z", "#848da6"), eyes(r(42, 54, 14, 12, "#1d2230", 3) + r(64, 54, 14, 12, "#1d2230", 3) + r(46, 57, 6, 6, "#59f0d0", 1, NSo) + r(68, 57, 6, 6, "#59f0d0", 1, NSo)), p("M54 80 H66 M60 80 V86", "none", 'stroke-width="3.4"'), dot(40, 42, 2), dot(80, 42, 2), linha4("M100 116 Q116 116 116 102", "#3e4452", 3), p("M110 92 H122 V102 H110Z", "#3e4452", 'stroke-width="2.6"'), p("M113 92 V84 M119 92 V84", "none", 'stroke-width="3"')]))
+    ovelha: () => idPhoto("#2a3f6a", "#8fb8e8", J3([risco7("M8 90 L16 78 L10 76 L20 60 M112 90 L104 78 L110 76 L100 60", ouro3, 4), [[30, 100], [90, 100], [16, 114], [104, 114], [60, 108], [28, 34], [92, 34], [44, 18], [76, 18], [20, 58], [100, 58], [60, 12]].map(([x, y]) => e(x, y, 19, 17, "#fff")).join(""), e(60, 60, 40, 44, "#fff", NSo), p("M22 58 Q2 52 2 66 Q12 80 28 70Z M98 58 Q118 52 118 66 Q108 80 92 70Z", "#7d86a3"), p("M34 48 Q36 34 60 34 Q84 34 86 48 L82 82 Q74 98 60 98 Q46 98 38 82Z", "#aeb7cc"), flat("M84 48 L80 82 Q74 96 62 96 Q78 70 72 36 Q82 39 84 48Z", "#848da6"), eyes(r(42, 54, 14, 12, "#1d2230", 3) + r(64, 54, 14, 12, "#1d2230", 3) + r(46, 57, 6, 6, "#59f0d0", 1, NSo) + r(68, 57, 6, 6, "#59f0d0", 1, NSo)), p("M54 80 H66 M60 80 V86", "none", 'stroke-width="3.4"'), dot(40, 42, 2), dot(80, 42, 2), linha4("M100 116 Q116 116 116 102", "#3e4452", 3), p("M110 92 H122 V102 H110Z", "#3e4452", 'stroke-width="2.6"'), p("M113 92 V84 M119 92 V84", "none", 'stroke-width="3"')]))
   };
   var novosArte = { ...cacador5, ...shinobi4, ...hacker5 };
 
@@ -11420,17 +12209,17 @@ ${caixas}<path d="M88 288q14-26 24-6t24-4 26 0 30-4" fill="none" stroke="#3d4aa8
   };
 
   // src/ui/art/characters/passivas_boss.js
-  var ouro3 = (b2) => prop("#8a2f5a", "#a8406f", b2);
+  var ouro4 = (b2) => prop("#8a2f5a", "#a8406f", b2);
   var rosto = (x, y, s, c = "#d9b07c") => g(`translate(${x} ${y}) scale(${s})`, p("M-26 60 Q-24 34 -8 30 H8 Q24 34 26 60Z", "#59c9b0") + p("M-18 -24 H18 L20 30 Q0 36 -20 30Z", c) + dot(-7, -2, 3.6) + dot(7, -2, 3.6) + p("M-8 12 Q0 20 8 12", "none", 'stroke="#d8344a" stroke-width="4"'));
   var lamina = (c = "#e6ecf7") => p("M54 78 V10 L60 -2 L66 10 V78Z", c) + r(42, 76, 36, 9, "#ffd34d", 4) + r(55, 85, 10, 24, "#7a3fb0", 2);
   var estrela2 = "M60 4 L68 40 L104 30 L80 58 L112 80 L74 78 L70 116 L54 82 L18 104 L38 70 L4 54 L42 48 L30 12 L54 36Z";
   var passivasBoss = {
-    p_pata_reserva: () => ouro3([p("M34 118 V60 Q34 44 60 44 Q86 44 86 60 V118Z", "#c8d0dd"), flat("M84 60 V118 H70 Q76 76 68 46 Q84 48 84 60Z", "#8d98b0"), [38, 52, 67, 82].map((x, i) => p(`M${x - 7} ${52 - (i % 3 ? 7 : 0)} Q${x - 5} ${24 - (i % 3 ? 7 : 0)} ${x + 1} ${18 - (i % 3 ? 7 : 0)} Q${x + 7} ${30 - (i % 3 ? 7 : 0)} ${x + 7} ${54 - (i % 3 ? 7 : 0)}Z`, "#eef2fa")).join(""), p("M34 88 H86 M34 102 H86", "none", 'stroke-width="3"'), e(60, 68, 11, 11, "#8dffb8"), dot(60, 68, 4, "#fff"), g("rotate(-9 34 104)", r(4, 92, 58, 20, "#ffe46b", 2) + text(33, 107, 13, "RESERVA", INK, "", 48))].join("")),
-    p_segunda_chance: () => ouro3([p("M60 108 L18 64 Q8 40 28 28 Q48 20 60 42 Q72 20 92 28 Q112 40 102 64Z", "#ff4f6b"), flat("M100 62 L62 104 Q88 70 80 27 Q110 34 100 62Z", "#c2314f"), p("M60 42 L50 58 L66 70 L54 84 L60 106", "none", 'stroke-width="4"'), g("rotate(20 60 72)", r(36, 63, 50, 17, "#ffe6c8", 8) + r(52, 63, 18, 17, "#f0c6a0", 1) + dot(43, 71, 1.8) + dot(79, 71, 1.8)), p("M30 44 Q34 36 42 36", "none", 'stroke="#ffb0c0" stroke-width="5"')].join("")),
-    p_relogio: () => ouro3([p("M28 100 L18 114 M92 100 L102 114", "none", 'stroke-width="8"'), e(60, 64, 44, 44, "#ffd34d"), e(60, 64, 33, 33, "#fff8e6"), p("M60 40 V64 L78 72", "none", 'stroke-width="6"'), dot(60, 64, 4.5, "#e23b4e"), p("M60 34 V38 M60 90 V94 M30 64 H34 M86 64 H90", "none"), p("M84 30 A40 40 0 0 1 100 52", "none", 'stroke="#59f0d0" stroke-width="6"'), p("M108 46 L101 62 L90 50Z", "#59f0d0"), g("rotate(-8 92 100)", p("M92 74 Q106 94 106 102 A14 14 0 0 1 78 102 Q78 94 92 74Z", "#3fb6c9") + text(92, 108, 14, "+1", "#fff", "", 18))].join("")),
-    p_leve_dois: () => ouro3([rosto(38, 54, 1.05), rosto(84, 62, 0.86, "#cfa36c"), g("rotate(-7 60 104)", r(12, 90, 96, 25, "#ffe46b", 3) + text(60, 109, 18, "LEVE 2", "#e23b4e", "", 66))].join("")),
-    p_sem_descanso: () => ouro3([p("M2 40 H26 M-4 60 H20 M4 80 H24", "none", 'stroke="#fff" stroke-width="5"'), p("M24 84 Q22 66 40 64 L56 50 L60 32 H84 L86 56 Q108 66 112 84 L110 98 H28Z", "#e23b4e"), flat("M84 34 L85 57 Q106 67 110 84 L109 90 H88 Q90 58 76 34Z", "#a8243a"), r(24, 94, 90, 13, "#fffaf0", 6), p("M56 52 L70 60 M50 58 L64 66", "none", 'stroke="#fff" stroke-width="5"'), p("M62 38 Q46 26 48 10 Q60 20 74 34Z", "#fffaf0"), p("M52 16 L64 30", "none", 'stroke-width="2.400"')].join("")),
-    p_volta_amanha: () => ouro3([r(18, 22, 84, 88, "#fffaf0", 6), r(18, 22, 84, 24, "#e23b4e", 6), p("M38 14 V32 M82 14 V32", "none", 'stroke-width="8"'), rosto(60, 74, 0.74), p("M92 62 Q104 82 88 98", "none", 'stroke-width="12"'), p("M92 62 Q104 82 88 98", "none", 'stroke="#59f0d0" stroke-width="5.500"'), p("M98 100 L78 108 L84 86Z", "#59f0d0")].join("")),
+    p_pata_reserva: () => ouro4([p("M34 118 V60 Q34 44 60 44 Q86 44 86 60 V118Z", "#c8d0dd"), flat("M84 60 V118 H70 Q76 76 68 46 Q84 48 84 60Z", "#8d98b0"), [38, 52, 67, 82].map((x, i) => p(`M${x - 7} ${52 - (i % 3 ? 7 : 0)} Q${x - 5} ${24 - (i % 3 ? 7 : 0)} ${x + 1} ${18 - (i % 3 ? 7 : 0)} Q${x + 7} ${30 - (i % 3 ? 7 : 0)} ${x + 7} ${54 - (i % 3 ? 7 : 0)}Z`, "#eef2fa")).join(""), p("M34 88 H86 M34 102 H86", "none", 'stroke-width="3"'), e(60, 68, 11, 11, "#8dffb8"), dot(60, 68, 4, "#fff"), g("rotate(-9 34 104)", r(4, 92, 58, 20, "#ffe46b", 2) + text(33, 107, 13, "RESERVA", INK, "", 48))].join("")),
+    p_segunda_chance: () => ouro4([p("M60 108 L18 64 Q8 40 28 28 Q48 20 60 42 Q72 20 92 28 Q112 40 102 64Z", "#ff4f6b"), flat("M100 62 L62 104 Q88 70 80 27 Q110 34 100 62Z", "#c2314f"), p("M60 42 L50 58 L66 70 L54 84 L60 106", "none", 'stroke-width="4"'), g("rotate(20 60 72)", r(36, 63, 50, 17, "#ffe6c8", 8) + r(52, 63, 18, 17, "#f0c6a0", 1) + dot(43, 71, 1.8) + dot(79, 71, 1.8)), p("M30 44 Q34 36 42 36", "none", 'stroke="#ffb0c0" stroke-width="5"')].join("")),
+    p_relogio: () => ouro4([p("M28 100 L18 114 M92 100 L102 114", "none", 'stroke-width="8"'), e(60, 64, 44, 44, "#ffd34d"), e(60, 64, 33, 33, "#fff8e6"), p("M60 40 V64 L78 72", "none", 'stroke-width="6"'), dot(60, 64, 4.5, "#e23b4e"), p("M60 34 V38 M60 90 V94 M30 64 H34 M86 64 H90", "none"), p("M84 30 A40 40 0 0 1 100 52", "none", 'stroke="#59f0d0" stroke-width="6"'), p("M108 46 L101 62 L90 50Z", "#59f0d0"), g("rotate(-8 92 100)", p("M92 74 Q106 94 106 102 A14 14 0 0 1 78 102 Q78 94 92 74Z", "#3fb6c9") + text(92, 108, 14, "+1", "#fff", "", 18))].join("")),
+    p_leve_dois: () => ouro4([rosto(38, 54, 1.05), rosto(84, 62, 0.86, "#cfa36c"), g("rotate(-7 60 104)", r(12, 90, 96, 25, "#ffe46b", 3) + text(60, 109, 18, "LEVE 2", "#e23b4e", "", 66))].join("")),
+    p_sem_descanso: () => ouro4([p("M2 40 H26 M-4 60 H20 M4 80 H24", "none", 'stroke="#fff" stroke-width="5"'), p("M24 84 Q22 66 40 64 L56 50 L60 32 H84 L86 56 Q108 66 112 84 L110 98 H28Z", "#e23b4e"), flat("M84 34 L85 57 Q106 67 110 84 L109 90 H88 Q90 58 76 34Z", "#a8243a"), r(24, 94, 90, 13, "#fffaf0", 6), p("M56 52 L70 60 M50 58 L64 66", "none", 'stroke="#fff" stroke-width="5"'), p("M62 38 Q46 26 48 10 Q60 20 74 34Z", "#fffaf0"), p("M52 16 L64 30", "none", 'stroke-width="2.400"')].join("")),
+    p_volta_amanha: () => ouro4([r(18, 22, 84, 88, "#fffaf0", 6), r(18, 22, 84, 24, "#e23b4e", 6), p("M38 14 V32 M82 14 V32", "none", 'stroke-width="8"'), rosto(60, 74, 0.74), p("M92 62 Q104 82 88 98", "none", 'stroke-width="12"'), p("M92 62 Q104 82 88 98", "none", 'stroke="#59f0d0" stroke-width="5.500"'), p("M98 100 L78 108 L84 86Z", "#59f0d0")].join("")),
     p_mao_dupla: () => prop("#2f3a6a", "#40508c", [g("rotate(-38 60 62) translate(0 6)", lamina()), g("rotate(38 60 62) translate(0 6)", lamina("#cfd8ea")), p("M60 34 L64 46 L76 50 L64 54 L60 66 L56 54 L44 50 L56 46Z", "#ffe46b")].join("")),
     p_heranca: () => prop("#2f3a6a", "#40508c", [g("translate(-22 14) rotate(-14 60 60)", p("M54 78 V48 L58 40 L62 50 L66 42 V78Z", "#aeb7cc") + r(42, 76, 36, 9, "#b8894f", 4) + r(55, 85, 10, 24, "#5a3f7a", 2)), g("translate(24 4) rotate(10 60 60)", lamina()), p("M42 34 Q56 14 74 26", "none", 'stroke-width="12"'), p("M42 34 Q56 14 74 26", "none", 'stroke="#ffd34d" stroke-width="5.500"'), p("M70 14 L86 34 L64 36Z", "#ffd34d")].join("")),
     p_contra_fumaca: () => prop("#2f3a6a", "#40508c", [p("M20 88 Q2 88 6 68 Q8 54 24 56 Q22 32 46 32 Q62 30 68 46 Q92 40 94 62 Q108 68 100 82 Q94 92 80 88Z", "#d8d3e3"), flat("M99 80 Q93 90 80 86 H56 Q84 78 74 46 Q90 44 92 63 Q105 69 99 80Z", "#b3acc6"), eyes(e(42, 62, 6, 7, "#fff") + e(62, 62, 6, 7, "#fff") + dot(44, 63, 3) + dot(60, 63, 3)), p("M34 52 L48 57 M70 52 L56 57", "none", 'stroke-width="4"'), g("translate(84 88) rotate(24)", p("M-30 -5 H8 V-12 L32 0 L8 12 V5 H-30Z", "#ff7a3a"))].join("")),
@@ -11574,19 +12363,19 @@ ${caixas}<path d="M88 288q14-26 24-6t24-4 26 0 30-4" fill="none" stroke="#3d4aa8
   var aco4 = "#dfe5ee";
   var acoEsc4 = "#a3adc0";
   var rubro4 = "#e23b4e";
-  var ouro4 = "#ffd34d";
+  var ouro5 = "#ffd34d";
   var madeira4 = "#b9793f";
   var madEsc2 = "#8f5a2c";
-  var verde3 = "#7bd15a";
+  var verde4 = "#7bd15a";
   var verdeEsc = "#4f9a3a";
   var noiteC = "#2f2a45";
   var noiteE = "#211d33";
   var linha5 = (d, c, w) => p(d, "none", `stroke-width="${w + 6}"`) + p(d, "none", `stroke="${c}" stroke-width="${w}"`);
   var risco8 = (d, c, w = 4) => p(d, "none", `stroke="${c}" stroke-width="${w}"`);
-  var olhos3 = (x1, x2, y, R3 = 7, dx = 0) => eyes(e(x1, y, R3, R3 + 1, "#fff") + e(x2, y, R3, R3 + 1, "#fff") + dot(x1 + dx, y + 1, R3 * 0.45) + dot(x2 + dx, y + 1, R3 * 0.45));
+  var olhos4 = (x1, x2, y, R3 = 7, dx = 0) => eyes(e(x1, y, R3, R3 + 1, "#fff") + e(x2, y, R3, R3 + 1, "#fff") + dot(x1 + dx, y + 1, R3 * 0.45) + dot(x2 + dx, y + 1, R3 * 0.45));
   var bravas2 = (x1, x2, y, c = INK) => p(`M${x1 - 9} ${y - 4} L${x1 + 8} ${y + 3} M${x2 + 9} ${y - 4} L${x2 - 8} ${y + 3}`, "none", `stroke="${c}" stroke-width="5"`);
   var corpo4 = (cor2, y = 92) => p(`M12 124 Q16 ${y + 8} 44 ${y} H76 Q104 ${y + 8} 108 124Z`, cor2);
-  var caveira2 = (x, y, s = 1, c = verde3) => g(`translate(${x} ${y}) scale(${s})`, p("M-11 -2 Q-11 -14 0 -14 Q11 -14 11 -2 L6 4 V10 H-6 V4Z", c, 'stroke-width="2.8"') + dot(-4.5, -3, 3) + dot(4.5, -3, 3) + p("M0 5 V10", "none", 'stroke-width="2"'));
+  var caveira2 = (x, y, s = 1, c = verde4) => g(`translate(${x} ${y}) scale(${s})`, p("M-11 -2 Q-11 -14 0 -14 Q11 -14 11 -2 L6 4 V10 H-6 V4Z", c, 'stroke-width="2.8"') + dot(-4.5, -3, 3) + dot(4.5, -3, 3) + p("M0 5 V10", "none", 'stroke-width="2"'));
   var bolha2 = (x, y, R3 = 4, c = "#d9f4ff") => e(x, y, R3, R3, c, 'stroke-width="2.4"');
   var peixe2 = (x, y, s, c, rot = 0) => g(`translate(${x} ${y}) rotate(${rot}) scale(${s})`, p("M16 0 L34 -13 V13Z", c) + p("M-24 0 Q-6 -20 20 0 Q-6 20 -24 0Z", c) + p("M-6 -9 Q0 0 -6 9", "none", 'stroke-width="2.4"') + dot(-14, -3, 2.8));
   var anzol = (x, y, s = 1, c = aco4) => g(`translate(${x} ${y}) scale(${s})`, e(0, 4, 4, 4, "none", 'stroke-width="7"') + p("M0 8 V34 Q0 48 -12 48 Q-24 48 -24 34 L-18 38 M-24 34 L-28 41", "none", 'stroke-width="10"') + e(0, 4, 4, 4, "none", `stroke="${c}" stroke-width="2.6"`) + risco8("M0 8 V34 Q0 48 -12 48 Q-24 48 -24 34 L-18 38 M-24 34 L-28 41", c, 4.4));
@@ -11602,53 +12391,53 @@ ${caixas}<path d="M88 288q14-26 24-6t24-4 26 0 30-4" fill="none" stroke="#3d4aa8
   var capuz = (c, esc, pele3 = "#eab690") => p("M30 60 Q24 14 60 12 Q96 14 90 60 L87 84 Q60 104 33 84Z", c) + flat("M88 60 Q92 24 72 15 Q84 44 78 92 L85 83Z", esc) + p("M36 46 Q60 38 84 46 L82 64 Q60 70 38 64Z", pele3);
   var troncoN = (c, faixa2) => corpo4(c) + p("M44 92 L70 124 M76 92 L50 124", "none", `stroke="${faixa2}" stroke-width="6"`);
   var rosto2 = (pele3, esc) => human({ skin: pele3, dark: esc, look: false, mouth: "M0 0" });
-  var cabecaH = (x, y, rot, s = 1) => g(`translate(${x} ${y}) rotate(${rot}) scale(${s})`, p("M-9 44 Q-16 10 -12 -8 L12 -8 Q16 10 9 44Z", "#5fae6a") + p("M-18 -8 Q-20 -32 0 -34 Q20 -32 18 -8 Q14 4 0 4 Q-14 4 -18 -8Z", "#6fc27a") + p("M-10 -32 L-14 -44 L-3 -35 M10 -32 L14 -44 L3 -35", ouro4) + olhos3(-7, 7, -18, 4.6) + p("M-13 -5 Q0 2 13 -5 M-7 -3 V3 M7 -3 V3", "none", 'stroke-width="2.8"'));
+  var cabecaH = (x, y, rot, s = 1) => g(`translate(${x} ${y}) rotate(${rot}) scale(${s})`, p("M-9 44 Q-16 10 -12 -8 L12 -8 Q16 10 9 44Z", "#5fae6a") + p("M-18 -8 Q-20 -32 0 -34 Q20 -32 18 -8 Q14 4 0 4 Q-14 4 -18 -8Z", "#6fc27a") + p("M-10 -32 L-14 -44 L-3 -35 M10 -32 L14 -44 L3 -35", ouro5) + olhos4(-7, 7, -18, 4.6) + p("M-13 -5 Q0 2 13 -5 M-7 -3 V3 M7 -3 V3", "none", 'stroke-width="2.8"'));
   var cacador6 = {
-    minhoca: () => lago([risco8("M62 -4 V8", "#fff", 2.4), g("translate(4 0)", anzol(62, 4, 1.7)), linha5("M22 76 Q30 56 46 72 T70 74 Q86 60 82 42", "#f08aa0", 13), p("M31 66 L36 74 M44 70 L42 79 M58 76 L59 84 M70 72 L75 79 M80 60 L88 62", "none", 'stroke-width="2.4"'), e(82, 34, 15, 16, "#f08aa0"), olhos3(77, 89, 32, 5.4), p("M77 42 Q83 47 89 42", "none", 'stroke-width="2.8"'), p("M68 24 Q82 14 96 24 L92 14 Q82 4 72 14Z", ouro4), bolha2(16, 36, 5), bolha2(26, 22, 3.4), ondas(108)]),
-    perdigueiro: () => margem([corpo4("#c98a4b", 96), p("M22 32 Q4 40 10 76 Q22 88 32 70Z M98 32 Q116 40 110 76 Q98 88 88 70Z", "#8a552b"), p("M26 56 Q24 18 60 18 Q96 18 94 56 L92 76 Q84 98 60 98 Q36 98 28 76Z", "#d99a58"), flat("M93 54 L91 76 Q84 94 64 96 Q86 76 76 24 Q92 32 93 54Z", "#b97a3c"), p("M36 74 Q40 58 60 58 Q80 58 84 74 Q82 92 60 92 Q38 92 36 74Z", "#fff0d4"), p("M52 80 Q60 86 68 80 V92 Q60 104 52 92Z", "#f0708a"), p("M60 68 V80 M46 78 Q54 86 60 80 Q66 86 74 78", "none", 'stroke-width="3"'), e(60, 64, 9, 6.5, INK), dot(57, 62, 2, "#fff"), olhos3(44, 76, 48, 7.5), dot(41, 45, 1.8, "#fff"), risco8("M34 34 Q42 28 50 33 M86 34 Q78 28 70 33", "#8a552b", 4), risco8("M34 104 Q60 116 86 104", rubro4, 8), e(60, 113, 7, 7, ouro4)]),
+    minhoca: () => lago([risco8("M62 -4 V8", "#fff", 2.4), g("translate(4 0)", anzol(62, 4, 1.7)), linha5("M22 76 Q30 56 46 72 T70 74 Q86 60 82 42", "#f08aa0", 13), p("M31 66 L36 74 M44 70 L42 79 M58 76 L59 84 M70 72 L75 79 M80 60 L88 62", "none", 'stroke-width="2.4"'), e(82, 34, 15, 16, "#f08aa0"), olhos4(77, 89, 32, 5.4), p("M77 42 Q83 47 89 42", "none", 'stroke-width="2.8"'), p("M68 24 Q82 14 96 24 L92 14 Q82 4 72 14Z", ouro5), bolha2(16, 36, 5), bolha2(26, 22, 3.4), ondas(108)]),
+    perdigueiro: () => margem([corpo4("#c98a4b", 96), p("M22 32 Q4 40 10 76 Q22 88 32 70Z M98 32 Q116 40 110 76 Q98 88 88 70Z", "#8a552b"), p("M26 56 Q24 18 60 18 Q96 18 94 56 L92 76 Q84 98 60 98 Q36 98 28 76Z", "#d99a58"), flat("M93 54 L91 76 Q84 94 64 96 Q86 76 76 24 Q92 32 93 54Z", "#b97a3c"), p("M36 74 Q40 58 60 58 Q80 58 84 74 Q82 92 60 92 Q38 92 36 74Z", "#fff0d4"), p("M52 80 Q60 86 68 80 V92 Q60 104 52 92Z", "#f0708a"), p("M60 68 V80 M46 78 Q54 86 60 80 Q66 86 74 78", "none", 'stroke-width="3"'), e(60, 64, 9, 6.5, INK), dot(57, 62, 2, "#fff"), olhos4(44, 76, 48, 7.5), dot(41, 45, 1.8, "#fff"), risco8("M34 34 Q42 28 50 33 M86 34 Q78 28 70 33", "#8a552b", 4), risco8("M34 104 Q60 116 86 104", rubro4, 8), e(60, 113, 7, 7, ouro5)]),
     rede_borboleta: () => agua([linha5("M74 74 L114 114", madeira4, 7), g("translate(50 40) rotate(-38)", p("M-36 0 Q-40 52 0 66 Q40 52 36 0Z", "#e9f3f6", 'fill-opacity=".45"') + peixe2(-2, 28, 0.95, "#ff9f45", 48) + p("M-24 4 Q-20 40 0 62 M0 6 V64 M24 4 Q20 40 0 62 M-36 18 Q0 30 36 18 M-30 40 Q0 50 30 40", "none", 'stroke="#fff" stroke-width="2.2"') + e(0, 0, 37, 12, "none", 'stroke-width="10"') + e(0, 0, 37, 12, "none", `stroke="${acoEsc4}" stroke-width="4.6"`)), risco8("M14 92 L8 104 M28 100 L26 112 M100 26 L110 16 M92 18 L96 6", "#d9f4ff", 4)]),
     estilingue: () => agua([risco8("M66 -4 V16", "#fff", 2.6), e(66, 22, 12, 13, rubro4), flat("M54 22 A12 13 0 0 0 78 22Z", "#fff"), e(66, 22, 12, 13, "none"), risco8("M66 36 V44", "#fff", 2.6), anzol(70, 42, 1.36), linha5("M38 100 Q30 84 44 78 Q58 74 56 90 Q56 104 70 98", "#f08aa0", 9), p("M37 88 L45 91 M48 78 L51 86", "none", 'stroke-width="2.2"'), dot(70, 96, 2.2), bolha2(20, 40, 5), bolha2(30, 24, 3.4), bolha2(98, 74, 5), bolha2(106, 58, 3.2)]),
     avestruz: () => lago([risco8("M-4 34 H20 M-4 52 H12 M-4 70 H18", "#d9f4ff", 4.4), p("M8 40 L30 56 L6 84 Q24 80 38 70Z", "#3f6fb8"), p("M54 40 Q58 10 78 14 Q74 28 82 40Z M58 78 L52 104 L78 82Z", "#3f6fb8"), p("M26 62 Q52 30 86 46 L118 40 L92 64 Q56 94 26 62Z", "#5d92dc"), flat("M30 63 Q56 88 90 64 L94 62 Q62 72 30 63Z", "#d3e6f7"), p("M84 47 L122 38 L93 62", aco4), eyes(e(78, 54, 6.4, 7, "#fff") + dot(80, 55, 3)), p("M70 45 L86 49", "none", 'stroke-width="4"'), p("M60 50 Q54 60 60 72", "none", 'stroke-width="2.8"'), ondas(108)]),
-    mamute: () => lago([r(56, 4, 6, 52, madeira4, 1), p("M62 8 Q96 14 98 44 H62Z", "#fff"), flat("M84 18 Q96 28 97 43 H86Z", "#cfd8e6"), p("M56 12 L30 18 L56 26Z", rubro4), p("M4 58 H116 L102 100 Q60 112 18 100Z", "#c9583a"), flat("M114 60 L101 99 Q86 105 70 106 Q92 84 94 59Z", "#a04029"), p("M2 52 H118 V62 H2Z", madeira4), olhos3(44, 74, 76, 7.5), bravas2(44, 74, 67), p("M44 92 Q60 100 76 92", "none", 'stroke-width="3.6"'), g("translate(102 34)", risco8("M-2 26 L14 -8 L18 22", "#fff", 2)), ondas(104), ondas(114, "#2f86ad")]),
-    balao: () => lago([J4([-120, -90, -60, -30, 0, 30, 60, 90, 120, 150, 180].map((a) => g(`rotate(${a} 60 62)`, p("M53 20 L60 2 L67 20Z", "#ffe08a")))), p("M100 50 L118 40 V84 L100 74Z", "#e09a34"), e(60, 62, 43, 41, "#f2b84d"), flat("M101 62 Q99 98 62 102 Q92 84 80 27 Q101 40 101 62Z", "#d1902a"), p("M20 74 Q60 106 100 74 Q92 103 60 103 Q28 103 20 74Z", "#fff3d6"), olhos3(43, 77, 54, 9.5), e(60, 74, 7, 8, "#a83a4a"), e(29, 70, 6, 4, "#f08a6a", 'stroke="none"'), e(91, 70, 6, 4, "#f08a6a", 'stroke="none"'), bolha2(12, 24, 4.4), bolha2(22, 12, 3)]),
+    mamute: () => lago([r(56, 4, 6, 52, madeira4, 1), p("M62 8 Q96 14 98 44 H62Z", "#fff"), flat("M84 18 Q96 28 97 43 H86Z", "#cfd8e6"), p("M56 12 L30 18 L56 26Z", rubro4), p("M4 58 H116 L102 100 Q60 112 18 100Z", "#c9583a"), flat("M114 60 L101 99 Q86 105 70 106 Q92 84 94 59Z", "#a04029"), p("M2 52 H118 V62 H2Z", madeira4), olhos4(44, 74, 76, 7.5), bravas2(44, 74, 67), p("M44 92 Q60 100 76 92", "none", 'stroke-width="3.6"'), g("translate(102 34)", risco8("M-2 26 L14 -8 L18 22", "#fff", 2)), ondas(104), ondas(114, "#2f86ad")]),
+    balao: () => lago([J4([-120, -90, -60, -30, 0, 30, 60, 90, 120, 150, 180].map((a) => g(`rotate(${a} 60 62)`, p("M53 20 L60 2 L67 20Z", "#ffe08a")))), p("M100 50 L118 40 V84 L100 74Z", "#e09a34"), e(60, 62, 43, 41, "#f2b84d"), flat("M101 62 Q99 98 62 102 Q92 84 80 27 Q101 40 101 62Z", "#d1902a"), p("M20 74 Q60 106 100 74 Q92 103 60 103 Q28 103 20 74Z", "#fff3d6"), olhos4(43, 77, 54, 9.5), e(60, 74, 7, 8, "#a83a4a"), e(29, 70, 6, 4, "#f08a6a", 'stroke="none"'), e(91, 70, 6, 4, "#f08a6a", 'stroke="none"'), bolha2(12, 24, 4.4), bolha2(22, 12, 3)]),
     reprise: () => prop("#3f5a7a", "#4d6c90", J4([r(16, 8, 88, 86, "#8a94ad", 7), flat("M92 9 Q103 9 103 16 V86 Q103 93 92 93Z", "#6a7390"), e(60, 40, 26, 26, "#fff"), p("M60 40 V22 M60 40 L74 46", "none", 'stroke-width="4.4"'), dot(60, 40, 3.4, rubro4), p("M60 17 V20 M60 60 V63 M37 40 H40 M80 40 H83", "none", 'stroke-width="3"'), r(34, 74, 52, 9, INK, 2), r(40, 76, 40, 42, "#fff6dc", 2), text(60, 100, 17, "2º", rubro4), p("M46 107 H74 M46 112 H66", "none", 'stroke-width="2.4"'), p("M4 118 Q2 96 14 96 Q26 96 24 118 L18 113 L14 118 L9 113Z M96 118 Q94 96 106 96 Q118 96 116 118 L110 113 L106 118 L101 113Z", "#dff3ff"), dot(11, 104, 2), dot(18, 104, 2), dot(103, 104, 2), dot(110, 104, 2)])),
     elefante: () => idPhoto("#7a2418", "#e0703a", J4([corpo4("#7a4a2c", 94), p("M20 54 L4 44 L22 70Z M100 54 L116 44 L98 70Z", "#8fae4a"), p("M22 58 Q18 14 60 14 Q102 14 98 58 L100 82 Q92 104 60 104 Q28 104 20 82Z", "#a8c65a"), flat("M97 58 L99 82 Q92 101 64 103 Q92 78 78 18 Q98 28 97 58Z", "#82a040"), p("M24 40 Q60 24 96 40 L94 50 Q60 36 26 50Z", "#82a040"), eyes(e(44, 56, 8, 7, "#fff") + e(76, 56, 8, 7, "#fff") + dot(46, 57, 3, rubro4) + dot(74, 57, 3, rubro4)), bravas2(44, 76, 47), p("M52 68 Q60 60 68 68 Q66 74 60 73 Q54 74 52 68Z", "#82a040"), p("M34 80 Q60 72 86 80 L82 95 Q60 90 38 95Z", "#4a1520"), p("M40 95 L42 76 L50 91Z M80 95 L78 76 L70 91Z", "#fff"), p("M50 14 Q46 0 60 4 Q74 0 70 14Z", "#3a2418"), risco8("M12 22 L4 12 M24 12 L20 0 M108 22 L116 12 M96 12 L100 0", "#ffd9a0", 4.4)])),
-    campeao: () => idPhoto("#8f2436", "#ffb74a", J4([corpo4(ouro4, 94), risco8("M24 124 Q26 108 38 99 M96 124 Q94 108 82 99", INK, 7), p("M48 94 L60 108 L72 94", "#d99a58"), p("M20 44 Q8 52 14 78 Q24 82 30 66Z M100 44 Q112 52 106 78 Q96 82 90 66Z", "#8a552b"), p("M27 56 Q26 20 60 20 Q94 20 93 56 L90 76 Q84 96 60 96 Q36 96 30 76Z", "#d99a58"), flat("M92 56 L89 76 Q84 92 64 94 Q84 74 76 25 Q92 34 92 56Z", "#b97a3c"), p("M38 74 Q42 62 60 62 Q78 62 82 74 Q80 91 60 91 Q40 91 38 74Z", "#fff0d4"), e(60, 67, 8, 5.6, INK), p("M60 73 V79 M50 81 Q60 76 70 81", "none", 'stroke-width="3"'), p("M20 54 Q14 6 60 6 Q106 6 100 54 L88 46 L80 36 L68 42 L58 34 L46 42 L36 38 L30 48Z", INK), eyes(e(44, 55, 7, 5, "#fff") + e(76, 55, 7, 5, "#fff") + dot(46, 55, 2.8) + dot(74, 55, 2.8)), risco8("M82 72 L92 68 M82 78 L93 77", rubro4, 3), linha5("M98 118 L112 88", madeira4, 6), risco8("M112 86 Q106 70 98 68", acoEsc4, 3)])),
-    skatista: () => margem([risco8("M-4 40 H22 M-4 58 H14 M-4 76 H20", "#fff", 4.6), corpo4("#d9843c"), p("M24 54 L4 32 Q18 28 32 42Z M98 54 L118 36 Q106 28 92 42Z", "#7dbb4c"), e(62, 60, 36, 33, "#8fd05a"), flat("M97 58 Q97 91 64 93 Q86 78 82 34 Q97 42 97 58Z", "#6aa53f"), p("M26 48 Q62 34 98 46 L98 36 Q62 20 28 38Z", rubro4), p("M28 40 L4 50 L12 58 L28 48Z", rubro4), olhos3(50, 80, 60, 9, 2), dot(50, 60, 1.4, "#fff"), p("M50 78 Q66 90 84 74 Q82 88 66 88 Q54 88 50 78Z", "#4a1f2a"), p("M58 82 L61 87 L65 83", "#fff", 'stroke-width="2"'), g("translate(16 22)", p("M0 -10 Q8 0 0 9 Q-8 0 0 -10Z", "#8fe3ff", 'stroke-width="2.6"')), g("translate(92 104)", e(0, 0, 15, 15, "#fff") + p("M0 -8 V0 L7 4", "none", 'stroke-width="3.4"') + p("M-4 -18 H4", "none", 'stroke-width="5"'))]),
-    costureira: () => idPhoto("#5a3a6a", "#d9a0c8", J4([p("M-2 124 Q4 60 30 44 L44 124Z", rubro4), flat("M20 124 Q18 80 30 48 L42 124Z", "#b02a3e"), p("M34 124 Q36 98 54 92 H78 Q104 98 108 124Z", "#3f7a6a"), p("M54 92 L66 106 L78 92", "#f0c39a"), p("M38 58 Q34 24 66 24 Q96 24 94 58 L88 80 Q66 98 44 80Z", "#f0c39a"), flat("M93 58 L87 80 Q78 90 68 91 Q88 74 80 28 Q94 38 93 58Z", "#d49e74"), p("M34 62 Q26 14 66 12 Q106 14 98 62 Q92 40 74 36 Q48 36 34 62Z", "#8a3f22"), e(84, 14, 13, 12, "#8a3f22"), risco8("M74 4 L98 24", acoEsc4, 3.4), olhos3(54, 80, 60, 7), p("M45 48 Q54 43 61 48 M73 48 Q81 43 88 48", "none", 'stroke-width="3.4"'), p("M56 78 Q67 86 78 77", "none", 'stroke-width="3.4"'), risco8("M46 104 Q66 120 86 104", ouro4, 5), p("M50 106 L52 111 M58 111 L59 116 M67 113 V118 M76 110 L78 115", "none", 'stroke-width="2"'), linha5("M12 96 L26 62", aco4, 3), risco8("M12 96 Q0 108 14 114 Q26 116 28 104", "#fff", 2.8)])),
-    caixote: () => agua([linha5("M112 122 L92 66 Q82 26 42 14", madeira4, 6), e(97, 82, 9, 9, acoEsc4), dot(97, 82, 3), risco8("M42 14 L34 60", "#fff", 2.6), g("translate(34 66) rotate(68)", peixe2(4, 0, 1.3, "#ff8a4a")), ondas(98), p("M10 98 Q16 80 6 74 M56 98 Q50 82 62 74 M32 104 Q34 96 28 90", "none", 'stroke="#d9f4ff" stroke-width="4.4"'), risco8("M62 34 L74 48 M54 42 L62 56", ouro4, 4)]),
-    safari: () => margem([corpo4("#5f7a4a"), r(24, 102, 20, 17, "#7a9660", 2), r(76, 102, 20, 17, "#7a9660", 2), p("M46 92 L60 108 L74 92", "#fff"), rosto2("#8a5a3a", "#6a4028"), p("M40 76 Q60 66 80 76 Q80 94 60 95 Q40 94 40 76Z", "#e8e6f0"), p("M50 82 Q60 88 70 82", "none", 'stroke-width="3"'), olhos3(48, 72, 57, 6.6), p("M34 42 Q36 14 60 14 Q84 14 86 42Z", "#d9c06a"), p("M16 48 Q60 26 104 48 L98 54 Q60 38 22 54Z", "#d9c06a"), risco8("M37 38 Q60 30 83 38", rubro4, 5), g("translate(80 27) rotate(-20)", peixe2(0, 0, 0.46, "#5fbfdc")), anzol(46, 22, 0.34), linha5("M108 124 L100 40", madeira4, 4), risco8("M100 40 Q112 52 110 72", "#fff", 2.2), peixe2(108, 82, 0.5, "#ff9f45", 80)]),
-    domadora: () => idPhoto("#24507a", "#6fb0e0", J4([corpo4("#2f3560"), p("M44 92 L60 120 L76 92", "#fff"), p("M56 102 h8 l4 20 h-16Z", rubro4), rosto2("#eab690", "#cb9069"), p("M32 52 Q26 16 60 16 Q94 16 88 52 L82 38 Q60 26 38 38Z", "#4a2f20"), p("M32 52 L36 34 L42 48Z M88 52 L84 34 L78 48Z", "#4a2f20"), olhos3(48, 72, 57, 7), p("M39 46 Q48 40 56 46 M64 46 Q72 40 81 46", "none", 'stroke-width="3.6"'), p("M44 74 Q60 90 76 74 Q74 88 60 88 Q46 88 44 74Z", "#fff"), g("rotate(10 92 98)", r(74, 78, 36, 44, madeira4, 3) + r(79, 84, 26, 34, "#fff6dc", 1) + r(84, 74, 16, 8, acoEsc4, 2) + text(92, 97, 9.5, "VAGAS", rubro4, "", 24) + p("M83 103 H101 M83 109 H97", "none", 'stroke-width="2.4"')), linha5("M4 124 Q8 96 22 88", "#eab690", 9), p("M14 92 Q12 78 24 74 Q34 78 30 92Z", "#eab690"), p("M22 76 L20 62", "none", 'stroke="#241a2e" stroke-width="11"'), risco8("M22 78 L20 63", "#eab690", 5)])),
+    campeao: () => idPhoto("#8f2436", "#ffb74a", J4([corpo4(ouro5, 94), risco8("M24 124 Q26 108 38 99 M96 124 Q94 108 82 99", INK, 7), p("M48 94 L60 108 L72 94", "#d99a58"), p("M20 44 Q8 52 14 78 Q24 82 30 66Z M100 44 Q112 52 106 78 Q96 82 90 66Z", "#8a552b"), p("M27 56 Q26 20 60 20 Q94 20 93 56 L90 76 Q84 96 60 96 Q36 96 30 76Z", "#d99a58"), flat("M92 56 L89 76 Q84 92 64 94 Q84 74 76 25 Q92 34 92 56Z", "#b97a3c"), p("M38 74 Q42 62 60 62 Q78 62 82 74 Q80 91 60 91 Q40 91 38 74Z", "#fff0d4"), e(60, 67, 8, 5.6, INK), p("M60 73 V79 M50 81 Q60 76 70 81", "none", 'stroke-width="3"'), p("M20 54 Q14 6 60 6 Q106 6 100 54 L88 46 L80 36 L68 42 L58 34 L46 42 L36 38 L30 48Z", INK), eyes(e(44, 55, 7, 5, "#fff") + e(76, 55, 7, 5, "#fff") + dot(46, 55, 2.8) + dot(74, 55, 2.8)), risco8("M82 72 L92 68 M82 78 L93 77", rubro4, 3), linha5("M98 118 L112 88", madeira4, 6), risco8("M112 86 Q106 70 98 68", acoEsc4, 3)])),
+    skatista: () => margem([risco8("M-4 40 H22 M-4 58 H14 M-4 76 H20", "#fff", 4.6), corpo4("#d9843c"), p("M24 54 L4 32 Q18 28 32 42Z M98 54 L118 36 Q106 28 92 42Z", "#7dbb4c"), e(62, 60, 36, 33, "#8fd05a"), flat("M97 58 Q97 91 64 93 Q86 78 82 34 Q97 42 97 58Z", "#6aa53f"), p("M26 48 Q62 34 98 46 L98 36 Q62 20 28 38Z", rubro4), p("M28 40 L4 50 L12 58 L28 48Z", rubro4), olhos4(50, 80, 60, 9, 2), dot(50, 60, 1.4, "#fff"), p("M50 78 Q66 90 84 74 Q82 88 66 88 Q54 88 50 78Z", "#4a1f2a"), p("M58 82 L61 87 L65 83", "#fff", 'stroke-width="2"'), g("translate(16 22)", p("M0 -10 Q8 0 0 9 Q-8 0 0 -10Z", "#8fe3ff", 'stroke-width="2.6"')), g("translate(92 104)", e(0, 0, 15, 15, "#fff") + p("M0 -8 V0 L7 4", "none", 'stroke-width="3.4"') + p("M-4 -18 H4", "none", 'stroke-width="5"'))]),
+    costureira: () => idPhoto("#5a3a6a", "#d9a0c8", J4([p("M-2 124 Q4 60 30 44 L44 124Z", rubro4), flat("M20 124 Q18 80 30 48 L42 124Z", "#b02a3e"), p("M34 124 Q36 98 54 92 H78 Q104 98 108 124Z", "#3f7a6a"), p("M54 92 L66 106 L78 92", "#f0c39a"), p("M38 58 Q34 24 66 24 Q96 24 94 58 L88 80 Q66 98 44 80Z", "#f0c39a"), flat("M93 58 L87 80 Q78 90 68 91 Q88 74 80 28 Q94 38 93 58Z", "#d49e74"), p("M34 62 Q26 14 66 12 Q106 14 98 62 Q92 40 74 36 Q48 36 34 62Z", "#8a3f22"), e(84, 14, 13, 12, "#8a3f22"), risco8("M74 4 L98 24", acoEsc4, 3.4), olhos4(54, 80, 60, 7), p("M45 48 Q54 43 61 48 M73 48 Q81 43 88 48", "none", 'stroke-width="3.4"'), p("M56 78 Q67 86 78 77", "none", 'stroke-width="3.4"'), risco8("M46 104 Q66 120 86 104", ouro5, 5), p("M50 106 L52 111 M58 111 L59 116 M67 113 V118 M76 110 L78 115", "none", 'stroke-width="2"'), linha5("M12 96 L26 62", aco4, 3), risco8("M12 96 Q0 108 14 114 Q26 116 28 104", "#fff", 2.8)])),
+    caixote: () => agua([linha5("M112 122 L92 66 Q82 26 42 14", madeira4, 6), e(97, 82, 9, 9, acoEsc4), dot(97, 82, 3), risco8("M42 14 L34 60", "#fff", 2.6), g("translate(34 66) rotate(68)", peixe2(4, 0, 1.3, "#ff8a4a")), ondas(98), p("M10 98 Q16 80 6 74 M56 98 Q50 82 62 74 M32 104 Q34 96 28 90", "none", 'stroke="#d9f4ff" stroke-width="4.4"'), risco8("M62 34 L74 48 M54 42 L62 56", ouro5, 4)]),
+    safari: () => margem([corpo4("#5f7a4a"), r(24, 102, 20, 17, "#7a9660", 2), r(76, 102, 20, 17, "#7a9660", 2), p("M46 92 L60 108 L74 92", "#fff"), rosto2("#8a5a3a", "#6a4028"), p("M40 76 Q60 66 80 76 Q80 94 60 95 Q40 94 40 76Z", "#e8e6f0"), p("M50 82 Q60 88 70 82", "none", 'stroke-width="3"'), olhos4(48, 72, 57, 6.6), p("M34 42 Q36 14 60 14 Q84 14 86 42Z", "#d9c06a"), p("M16 48 Q60 26 104 48 L98 54 Q60 38 22 54Z", "#d9c06a"), risco8("M37 38 Q60 30 83 38", rubro4, 5), g("translate(80 27) rotate(-20)", peixe2(0, 0, 0.46, "#5fbfdc")), anzol(46, 22, 0.34), linha5("M108 124 L100 40", madeira4, 4), risco8("M100 40 Q112 52 110 72", "#fff", 2.2), peixe2(108, 82, 0.5, "#ff9f45", 80)]),
+    domadora: () => idPhoto("#24507a", "#6fb0e0", J4([corpo4("#2f3560"), p("M44 92 L60 120 L76 92", "#fff"), p("M56 102 h8 l4 20 h-16Z", rubro4), rosto2("#eab690", "#cb9069"), p("M32 52 Q26 16 60 16 Q94 16 88 52 L82 38 Q60 26 38 38Z", "#4a2f20"), p("M32 52 L36 34 L42 48Z M88 52 L84 34 L78 48Z", "#4a2f20"), olhos4(48, 72, 57, 7), p("M39 46 Q48 40 56 46 M64 46 Q72 40 81 46", "none", 'stroke-width="3.6"'), p("M44 74 Q60 90 76 74 Q74 88 60 88 Q46 88 44 74Z", "#fff"), g("rotate(10 92 98)", r(74, 78, 36, 44, madeira4, 3) + r(79, 84, 26, 34, "#fff6dc", 1) + r(84, 74, 16, 8, acoEsc4, 2) + text(92, 97, 9.5, "VAGAS", rubro4, "", 24) + p("M83 103 H101 M83 109 H97", "none", 'stroke-width="2.4"')), linha5("M4 124 Q8 96 22 88", "#eab690", 9), p("M14 92 Q12 78 24 74 Q34 78 30 92Z", "#eab690"), p("M22 76 L20 62", "none", 'stroke="#241a2e" stroke-width="11"'), risco8("M22 78 L20 63", "#eab690", 5)])),
     arrastao: () => agua([linha5("M12 112 L78 40", madeira4, 7), g("translate(82 36) rotate(42)", p("M-6 6 V-10 H6 V6Z", acoEsc4) + p("M0 -46 L13 -14 L6 -10 H-6 L-13 -14Z", aco4) + flat("M1 -40 L11 -15 L1 -12Z", acoEsc4) + p("M-13 -14 L-20 -2 L-8 -8 M13 -14 L20 -2 L8 -8", aco4)), risco8("M20 102 Q44 124 62 104 Q76 88 94 106 Q104 114 118 104", "#fff6dc", 4), risco8("M28 92 L36 100 M36 84 L44 92", "#fff6dc", 4), bolha2(22, 40, 6), bolha2(36, 24, 4), bolha2(16, 22, 3), risco8("M96 60 L108 68 M88 72 L98 82", "#d9f4ff", 4)]),
     toto: () => agua([p("M8 58 Q4 8 60 6 Q118 8 114 56 Q110 82 62 82 L42 98 L44 80 Q12 78 8 58Z", "#fff"), g("translate(60 44)", p("M34 -4 Q44 -26 54 -22 Q50 -12 44 -4 Q54 -2 56 8 Q42 12 34 4Z", "#4a6fd0") + p("M-42 6 Q-40 -26 -4 -26 Q30 -24 40 0 Q28 26 -8 26 Q-40 26 -42 6Z", "#4a6fd0") + p("M-42 8 Q-20 18 14 12 Q6 26 -10 26 Q-38 26 -42 8Z", "#d3e6f7") + dot(-26, -2, 3.4) + p("M-4 -26 Q-8 -38 -16 -36 M-4 -26 Q0 -38 8 -36", "none", 'stroke="#5fbfdc" stroke-width="4"')), risco8("M96 122 V100", "#fff", 2.4), peixe2(92, 110, 0.56, "#ff9f45", -8), e(24, 110, 13, 13, "#eab690"), p("M8 106 Q24 88 40 106 L44 110 H4Z", "#d9c06a"), dot(20, 112, 1.8), dot(29, 112, 1.8)]),
-    sindicalista: () => margem([linha5("M100 124 Q108 96 100 58", "#8fd05a", 13), corpo4("#c43550"), p("M44 92 L60 116 L76 92", "#fff"), p("M22 60 L2 44 Q14 36 30 48Z M88 60 L108 78 Q106 60 92 48Z", "#7dbb4c"), e(56, 60, 35, 32, "#8fd05a"), flat("M90 58 Q90 90 58 92 Q80 76 76 34 Q90 42 90 58Z", "#6aa53f"), olhos3(43, 69, 58, 8.4), bravas2(43, 69, 46), p("M36 74 Q56 64 76 74 L72 88 Q56 80 40 88Z", "#4a1f2a"), p("M44 73 L47 80 L51 71 M62 71 L65 80 L69 73", "#fff", 'stroke-width="2.4"'), p("M26 38 Q26 14 56 14 Q86 14 88 36 Q56 24 26 38Z", "#c43550"), p("M24 40 Q50 26 80 34 L78 42 Q50 36 28 48Z", "#96233b"), p("M84 48 Q80 22 98 20 Q118 20 117 40 Q116 58 100 60 Q88 60 84 48Z", "#8fd05a"), p("M92 23 V38 M101 21 V37 M110 24 V38 M86 40 Q100 34 104 46", "none", 'stroke-width="3"'), risco8("M80 14 L74 6 M98 10 V0 M116 14 L122 6", ouro4, 4.4)]),
+    sindicalista: () => margem([linha5("M100 124 Q108 96 100 58", "#8fd05a", 13), corpo4("#c43550"), p("M44 92 L60 116 L76 92", "#fff"), p("M22 60 L2 44 Q14 36 30 48Z M88 60 L108 78 Q106 60 92 48Z", "#7dbb4c"), e(56, 60, 35, 32, "#8fd05a"), flat("M90 58 Q90 90 58 92 Q80 76 76 34 Q90 42 90 58Z", "#6aa53f"), olhos4(43, 69, 58, 8.4), bravas2(43, 69, 46), p("M36 74 Q56 64 76 74 L72 88 Q56 80 40 88Z", "#4a1f2a"), p("M44 73 L47 80 L51 71 M62 71 L65 80 L69 73", "#fff", 'stroke-width="2.4"'), p("M26 38 Q26 14 56 14 Q86 14 88 36 Q56 24 26 38Z", "#c43550"), p("M24 40 Q50 26 80 34 L78 42 Q50 36 28 48Z", "#96233b"), p("M84 48 Q80 22 98 20 Q118 20 117 40 Q116 58 100 60 Q88 60 84 48Z", "#8fd05a"), p("M92 23 V38 M101 21 V37 M110 24 V38 M86 40 Q100 34 104 46", "none", 'stroke-width="3"'), risco8("M80 14 L74 6 M98 10 V0 M116 14 L122 6", ouro5, 4.4)]),
     hipopotamo: () => idPhoto("#2f6b5a", "#ffd98a", J4([corpo4("#8a5a3a", 96), p("M20 58 L4 50 L20 74Z M100 58 L116 50 L100 74Z", "#5f86ac"), p("M24 56 Q20 18 60 18 Q100 18 96 56 L98 78 Q90 102 60 102 Q30 102 22 78Z", "#7ba4cc"), flat("M95 56 L97 78 Q90 99 64 101 Q90 78 78 22 Q96 32 95 56Z", "#5f86ac"), p("M34 24 L26 4 L46 16 L54 -2 L64 14 L80 0 L82 18 L98 10 L88 30 Q60 12 34 24Z", "#e8783a"), eyes(p("M36 54 Q45 42 54 54 M66 54 Q75 42 84 54", "none", 'stroke-width="4.4"')), e(60, 64, 11, 9, "#5f86ac"), p("M34 74 Q60 84 86 74 Q82 98 60 98 Q38 98 34 74Z", "#7a1f33"), p("M44 78 V88 L52 80Z M76 78 V88 L68 80Z", "#fff", 'stroke-width="2.6"'), e(31, 68, 6, 4, "#f0a0a0", 'stroke="none"'), e(89, 68, 6, 4, "#f0a0a0", 'stroke="none"'), p("M2 124 V104 Q4 96 14 98 L18 84 Q26 80 27 90 L26 100 H34 Q40 106 36 124Z", "#7ba4cc"), p("M26 107 H36 M27 115 H36", "none", 'stroke-width="2.6"')])),
-    estilista: () => idPhoto("#4a1f4a", "#e08ac0", J4([p("M88 124 V72 Q88 60 101 60 Q114 60 114 72 V124Z", acoEsc4), p("M90 78 H112 M101 62 V124", "none", 'stroke-width="3"'), risco8("M94 88 L99 94 M107 88 L112 94", ouro4, 3.4), corpo4("#241f38"), p("M42 92 Q60 84 76 92 L68 108 Q60 112 50 108Z", "#ff8ac0"), p("M30 58 Q26 24 56 22 Q84 24 82 58 L76 80 Q56 96 36 80Z", "#a86c42"), flat("M81 58 L75 80 Q66 90 58 90 Q78 72 72 27 Q83 38 81 58Z", "#864f2c"), p("M24 42 Q22 8 58 8 Q80 8 84 24 Q98 16 100 28 Q92 40 74 34 Q46 28 24 42Z", "#7a2f8a"), eyes(p("M28 52 H54 L50 68 Q40 72 32 66Z M60 52 H86 L80 67 Q70 72 62 67Z", "#ffb3dc") + p("M52 54 H62", "none")), dot(43, 60, 3.4), dot(71, 60, 3.4), p("M47 80 Q56 76 66 81", "none", 'stroke-width="3.6"'), p("M44 76 Q52 71 56 75 Q61 71 68 76", "none", 'stroke-width="3"'), risco8("M32 98 Q22 112 30 124 M80 98 Q86 110 80 124", "#ffe46b", 5), p("M29 106 L24 107 M28 114 L23 115 M83 106 L88 106 M84 114 L89 115", "none", 'stroke-width="2"')])),
+    estilista: () => idPhoto("#4a1f4a", "#e08ac0", J4([p("M88 124 V72 Q88 60 101 60 Q114 60 114 72 V124Z", acoEsc4), p("M90 78 H112 M101 62 V124", "none", 'stroke-width="3"'), risco8("M94 88 L99 94 M107 88 L112 94", ouro5, 3.4), corpo4("#241f38"), p("M42 92 Q60 84 76 92 L68 108 Q60 112 50 108Z", "#ff8ac0"), p("M30 58 Q26 24 56 22 Q84 24 82 58 L76 80 Q56 96 36 80Z", "#a86c42"), flat("M81 58 L75 80 Q66 90 58 90 Q78 72 72 27 Q83 38 81 58Z", "#864f2c"), p("M24 42 Q22 8 58 8 Q80 8 84 24 Q98 16 100 28 Q92 40 74 34 Q46 28 24 42Z", "#7a2f8a"), eyes(p("M28 52 H54 L50 68 Q40 72 32 66Z M60 52 H86 L80 67 Q70 72 62 67Z", "#ffb3dc") + p("M52 54 H62", "none")), dot(43, 60, 3.4), dot(71, 60, 3.4), p("M47 80 Q56 76 66 81", "none", 'stroke-width="3.6"'), p("M44 76 Q52 71 56 75 Q61 71 68 76", "none", 'stroke-width="3"'), risco8("M32 98 Q22 112 30 124 M80 98 Q86 110 80 124", "#ffe46b", 5), p("M29 106 L24 107 M28 114 L23 115 M83 106 L88 106 M84 114 L89 115", "none", 'stroke-width="2"')])),
     caminhao_zoo: () => agua([p("M-4 0 H124 V20 Q92 30 60 20 T-4 20Z", "#8fd6f0"), p("M4 24 H116 L106 104 Q60 118 14 104Z", "#e9f3f6", 'fill-opacity=".22"'), peixe2(44, 58, 0.8, "#ff9f45", 14), peixe2(82, 80, 0.66, "#7bd15a", -16), risco8("M4 24 L14 104 M20 24 L30 108 M36 24 L44 110 M52 24 L56 111 M68 24 L66 111 M84 24 L78 110 M100 24 L92 108 M116 24 L106 104 M6 40 H114 M8 56 H112 M10 72 H110 M12 88 H108", "#fff", 2.2), p("M14 104 Q60 118 106 104", "none", 'stroke-width="7"'), J4([6, 28, 50, 72, 94, 114].map((x, i) => e(x, 24, 8, 7, i % 2 ? "#fff" : rubro4))), J4([16, 44, 76, 104].map((x, i) => e(x, 106 + [0, 5, 5, 0][i], 5, 5, "#6a7390")))]),
     gerente: () => idPhoto("#2f4a5a", "#ffcf7a", J4([p("M84 0 H120 V46 H84Z", "#2a2f5a"), e(101, 18, 9, 9, "#fff3c8", 'stroke-width="2.6"'), p("M84 46 H120", "none", 'stroke-width="5"'), corpo4("#e8ecf5"), p("M46 92 L60 106 L74 92", "#d99a70"), p("M56 100 h8 l5 24 h-18Z", "#3b5aa8"), p("M30 60 Q28 26 60 26 Q92 26 90 60 L84 80 Q60 98 36 80Z", "#d99a70"), flat("M89 60 L83 80 Q74 91 62 92 Q84 74 76 30 Q91 40 89 60Z", "#b87850"), p("M26 62 Q18 14 60 14 Q102 14 94 62 L86 42 Q74 34 60 40 Q44 34 34 44Z", "#2c1a14"), eyes(e(46, 60, 8, 7, "#fff") + e(74, 60, 8, 7, "#fff") + dot(46, 62, 3) + dot(74, 62, 3) + p("M37 57 H55 M65 57 H83", "none", 'stroke-width="3.4"')), risco8("M39 71 Q46 75 53 71 M67 71 Q74 75 81 71", "#8a5a7a", 3), p("M52 83 Q60 80 68 83", "none", 'stroke-width="3.4"'), risco8("M24 60 Q18 18 60 12 Q102 18 96 60", "#59617a", 5), r(17, 54, 13, 20, "#3b3560", 5), risco8("M23 74 Q26 90 44 88", "#59617a", 3.4), dot(46, 88, 3.4), p("M82 98 H108 V118 Q95 126 82 118Z", "#fff"), p("M108 102 Q118 104 108 114", "none", 'stroke-width="4"'), risco8("M89 92 Q86 86 90 80 M100 92 Q97 86 101 80", "#fff", 3)])),
     hidra_ficha: () => margem([cabecaH(56, 74, -6, 1.55), risco8("M20 34 L10 26 M98 30 L108 22", "#d8ffb8", 4)])
   };
   var shinobi5 = {
-    baiacu: () => dojo([p("M88 30 Q112 34 108 62 Q100 56 94 58 Q98 44 86 40Z", "#241a2e"), troncoN("#c4456a", "#7a2445"), p("M32 58 Q28 24 60 22 Q92 24 88 58 L82 80 Q60 96 38 80Z", "#f0c39a"), flat("M87 58 L81 80 Q72 90 62 90 Q82 72 77 28 Q89 38 87 58Z", "#d49e74"), p("M35 66 Q60 76 85 66 L81 82 Q60 97 39 82Z", "#c4456a"), p("M28 60 Q20 14 60 12 Q100 14 92 60 L84 44 Q70 30 58 42 Q44 34 36 46Z", "#2c1a2e"), p("M28 40 Q60 26 92 40 L91 49 Q60 35 29 49Z", "#7bd15a"), r(50, 32, 20, 12, aco4, 2), olhos3(47, 73, 57, 7.6), p("M37 52 L34 47 M84 52 L87 47", "none", 'stroke-width="3"'), linha5("M98 122 L108 94", "#7a2445", 5), p("M108 96 L104 82 L114 66 L118 84Z", aco4), flat("M112 74 L117 84 L110 95Z", verde3)]),
+    baiacu: () => dojo([p("M88 30 Q112 34 108 62 Q100 56 94 58 Q98 44 86 40Z", "#241a2e"), troncoN("#c4456a", "#7a2445"), p("M32 58 Q28 24 60 22 Q92 24 88 58 L82 80 Q60 96 38 80Z", "#f0c39a"), flat("M87 58 L81 80 Q72 90 62 90 Q82 72 77 28 Q89 38 87 58Z", "#d49e74"), p("M35 66 Q60 76 85 66 L81 82 Q60 97 39 82Z", "#c4456a"), p("M28 60 Q20 14 60 12 Q100 14 92 60 L84 44 Q70 30 58 42 Q44 34 36 46Z", "#2c1a2e"), p("M28 40 Q60 26 92 40 L91 49 Q60 35 29 49Z", "#7bd15a"), r(50, 32, 20, 12, aco4, 2), olhos4(47, 73, 57, 7.6), p("M37 52 L34 47 M84 52 L87 47", "none", 'stroke-width="3"'), linha5("M98 122 L108 94", "#7a2445", 5), p("M108 96 L104 82 L114 66 L118 84Z", aco4), flat("M112 74 L117 84 L110 95Z", verde4)]),
     garcom: () => dojo([p("M-2 -2 H40 Q36 60 44 126 H-2Z", "#1c1730"), risco8("M12 -2 Q8 60 14 126 M27 -2 Q22 60 30 126", "#352c58", 3.4), g("translate(10 2)", p("M34 124 Q34 96 58 92 H78 Q104 98 108 124Z", noiteC) + capuz(noiteC, noiteE, "#c98a5c")), eyes(e(62, 56, 8, 8, "#d8ffb8") + e(84, 56, 8, 8, "#d8ffb8") + dot(58, 57, 3.4) + dot(80, 57, 3.4)), p("M52 48 L70 50 M94 46 L78 50", "none", 'stroke-width="4"'), p("M-2 -2 H40 Q38 28 39 60 Q41 96 44 126 H-2Z", "#1c1730", 'fill-opacity=".001"'), J4([72, 82, 92, 102].map((y) => linha5(`M30 ${y} H46`, noiteC, 6))), caveira2(100, 106, 0.9)]),
-    sushiman: () => dojo([troncoN("#3f5a4a", "#24382e"), p("M32 58 Q28 24 60 22 Q92 24 88 58 L82 80 Q60 96 38 80Z", "#d9a07a"), flat("M87 58 L81 80 Q72 90 62 90 Q82 72 77 28 Q89 38 87 58Z", "#b87c58"), p("M30 54 Q20 12 60 10 Q100 12 90 54 L80 38 L68 44 L56 34 L44 44 L38 40Z", "#4a4058"), p("M60 12 Q58 -4 74 0 Q70 6 68 13Z", "#4a4058"), olhos3(48, 72, 57, 7, 3), p("M38 48 L56 50 M66 44 Q74 40 82 45", "none", 'stroke-width="4.4"'), p("M46 78 Q62 84 76 70", "none", 'stroke-width="3.8"'), risco8("M76 60 L84 74 M72 68 L84 64", "#a8505a", 2.8), g("translate(20 86) rotate(-28)", p("M-6 0 L0 -50 L8 -40 L6 0Z", aco4) + flat("M1 -44 L7 -38 L5 0 H1Z", verde3) + r(-10, 0, 20, 6, ouro4, 1) + r(-5, 6, 11, 24, "#24382e", 2)), p("M10 -2 Q16 8 10 16", "none", `stroke="${verde3}" stroke-width="3.6"`)]),
+    sushiman: () => dojo([troncoN("#3f5a4a", "#24382e"), p("M32 58 Q28 24 60 22 Q92 24 88 58 L82 80 Q60 96 38 80Z", "#d9a07a"), flat("M87 58 L81 80 Q72 90 62 90 Q82 72 77 28 Q89 38 87 58Z", "#b87c58"), p("M30 54 Q20 12 60 10 Q100 12 90 54 L80 38 L68 44 L56 34 L44 44 L38 40Z", "#4a4058"), p("M60 12 Q58 -4 74 0 Q70 6 68 13Z", "#4a4058"), olhos4(48, 72, 57, 7, 3), p("M38 48 L56 50 M66 44 Q74 40 82 45", "none", 'stroke-width="4.4"'), p("M46 78 Q62 84 76 70", "none", 'stroke-width="3.8"'), risco8("M76 60 L84 74 M72 68 L84 64", "#a8505a", 2.8), g("translate(20 86) rotate(-28)", p("M-6 0 L0 -50 L8 -40 L6 0Z", aco4) + flat("M1 -44 L7 -38 L5 0 H1Z", verde4) + r(-10, 0, 20, 6, ouro5, 1) + r(-5, 6, 11, 24, "#24382e", 2)), p("M10 -2 Q16 8 10 16", "none", `stroke="${verde4}" stroke-width="3.6"`)]),
     espeto: () => sangue([e(60, 60, 40, 40, "#4a1226", 'stroke="none"'), g("rotate(40 60 60)", p("M53 78 Q46 24 60 -12 Q70 26 67 78Z", aco4) + flat("M61 -4 Q69 28 66 78 H60 Q64 30 61 -4Z", "#b48ad8") + p("M57 60 L63 52 L57 42 L63 32 L58 20", "none", 'stroke="#7a2fb8" stroke-width="3.4"') + e(60, 80, 18, 6, INK) + r(54, 85, 12, 34, "#5a2a7a", 2) + p("M54 92 L66 100 M54 102 L66 110 M66 90 L54 98 M66 102 L54 110", "none", 'stroke="#e8ecf5" stroke-width="2.2"')), risco8("M20 40 Q10 28 20 18 Q28 10 22 0 M100 96 Q112 86 104 74 Q98 64 106 56 M38 20 Q32 14 38 6", "#b06ae0", 5), eyes(p("M14 82 Q24 70 34 82 Q24 92 14 82Z", "#fff") + dot(24, 82, 3.6, "#7a2fb8"))]),
-    molho_vencido: () => peconha([p("M46 14 H74 V34 Q96 48 96 76 Q96 110 60 110 Q24 110 24 76 Q24 48 46 34Z", "#d9f0e4", 'fill-opacity=".85"'), p("M27 66 Q44 58 60 66 T93 64 Q98 106 60 107 Q22 106 27 66Z", verde3), flat("M92 66 Q97 104 62 106 Q84 92 80 68Z", verdeEsc), r(44, 6, 32, 14, madeira4, 3), r(40, 68, 40, 32, "#fff6dc", 2), caveira2(60, 81, 0.8, "#fff"), text(60, 98, 8, "VENCIDO", rubro4, "", 34), risco8("M34 56 Q38 46 46 42", "#fff", 4.4), p("M6 108 Q14 92 8 80 M110 104 Q104 92 112 82", "none", `stroke="${verde3}" stroke-width="4.4"`), bolha2(14, 40, 5, verde3), bolha2(106, 34, 4, verde3), bolha2(100, 20, 3, verde3)]),
-    vapor: () => lua([linha5("M30 122 V22", madeira4, 4), p("M32 20 H62 L54 34 L62 48 H32Z", rubro4), linha5("M92 122 V34", madeira4, 4), p("M90 32 H66 L72 44 L66 56 H90Z", "#4a6fd0"), g("translate(60 82)", p("M-52 26 Q-66 6 -46 -4 Q-46 -28 -22 -24 Q-8 -46 14 -30 Q38 -38 42 -14 Q64 -8 56 14 Q58 34 36 34 Q18 46 0 36 Q-24 46 -52 26Z", "#c9d8c0") + flat("M56 14 Q56 32 36 33 Q18 44 2 35 Q36 24 40 -14 Q62 -8 56 14Z", "#93b884") + eyes(p("M-26 -2 L-8 6 L-24 12Z M24 -2 L6 6 L22 12Z", INK)) + p("M-16 22 Q0 14 16 22", "none", 'stroke-width="4"')), risco8("M8 34 L16 26 M106 24 L114 32", "#fff", 3.6), bolha2(14, 60, 4, verde3), bolha2(108, 58, 4, verde3)]),
+    molho_vencido: () => peconha([p("M46 14 H74 V34 Q96 48 96 76 Q96 110 60 110 Q24 110 24 76 Q24 48 46 34Z", "#d9f0e4", 'fill-opacity=".85"'), p("M27 66 Q44 58 60 66 T93 64 Q98 106 60 107 Q22 106 27 66Z", verde4), flat("M92 66 Q97 104 62 106 Q84 92 80 68Z", verdeEsc), r(44, 6, 32, 14, madeira4, 3), r(40, 68, 40, 32, "#fff6dc", 2), caveira2(60, 81, 0.8, "#fff"), text(60, 98, 8, "VENCIDO", rubro4, "", 34), risco8("M34 56 Q38 46 46 42", "#fff", 4.4), p("M6 108 Q14 92 8 80 M110 104 Q104 92 112 82", "none", `stroke="${verde4}" stroke-width="4.4"`), bolha2(14, 40, 5, verde4), bolha2(106, 34, 4, verde4), bolha2(100, 20, 3, verde4)]),
+    vapor: () => lua([linha5("M30 122 V22", madeira4, 4), p("M32 20 H62 L54 34 L62 48 H32Z", rubro4), linha5("M92 122 V34", madeira4, 4), p("M90 32 H66 L72 44 L66 56 H90Z", "#4a6fd0"), g("translate(60 82)", p("M-52 26 Q-66 6 -46 -4 Q-46 -28 -22 -24 Q-8 -46 14 -30 Q38 -38 42 -14 Q64 -8 56 14 Q58 34 36 34 Q18 46 0 36 Q-24 46 -52 26Z", "#c9d8c0") + flat("M56 14 Q56 32 36 33 Q18 44 2 35 Q36 24 40 -14 Q62 -8 56 14Z", "#93b884") + eyes(p("M-26 -2 L-8 6 L-24 12Z M24 -2 L6 6 L22 12Z", INK)) + p("M-16 22 Q0 14 16 22", "none", 'stroke-width="4"')), risco8("M8 34 L16 26 M106 24 L114 32", "#fff", 3.6), bolha2(14, 60, 4, verde4), bolha2(108, 58, 4, verde4)]),
     rodizio: () => peconha([e(60, 78, 56, 32, madEsc2), e(60, 72, 56, 32, madeira4), e(60, 72, 45, 24, "#d9a45c", 'stroke-width="2.6"'), J4([[26, 62, "#b06ae0", 0.72], [60, 48, "#7bd15a", 0.8], [94, 62, "#ff8a4a", 0.72], [80, 88, "#5fbfdc", 0.86], [40, 88, "#e23b4e", 0.86]].map(([x, y, c, s]) => g(`translate(${x} ${y}) scale(${s})`, p("M-7 -24 H7 V-10 Q18 -4 18 8 Q18 20 0 20 Q-18 20 -18 8 Q-18 -4 -7 -10Z", "#e4f2ee") + p("M-17 4 Q0 -2 17 4 Q19 19 0 19 Q-19 19 -17 4Z", c) + r(-9, -31, 18, 9, madEsc2, 2)))), risco8("M14 26 Q6 40 12 52 M106 26 Q114 40 108 52", "#fff", 4), p("M6 42 L12 54 L20 44 M100 44 L108 54 L115 42", "none", 'stroke="#fff" stroke-width="4"'), caveira2(60, 16, 0.95)]),
-    critica: () => dojo([g("rotate(9 98 40)", r(80, 8, 36, 50, "#f3dfae", 2) + text(98, 20, 9, "VIVO?", rubro4, "", 30) + e(98, 34, 9, 9, "#8fd05a", 'stroke-width="2.4"') + dot(95, 33, 1.6) + dot(101, 33, 1.6) + text(98, 54, 9.5, "$ 50")), troncoN("#7a4a2c", "#4f2c18"), p("M30 58 Q26 24 58 22 Q90 24 86 58 L80 80 Q58 96 36 80Z", "#c98a5c"), flat("M85 58 L79 80 Q70 90 60 90 Q80 72 75 28 Q87 38 85 58Z", "#a86c42"), p("M26 72 Q14 16 58 14 Q100 16 90 72 L82 48 Q64 36 34 48Z", "#2c1a14"), olhos3(46, 70, 58, 6.8), p("M37 49 L54 51 M80 47 L64 51", "none", 'stroke-width="4"'), p("M48 79 Q58 83 70 76", "none", 'stroke-width="3.6"'), risco8("M34 64 L42 76", "#8a4a3a", 3), p("M2 40 Q58 -26 112 40 Q58 22 2 40Z", "#d9b45c"), risco8("M58 2 L40 30 M58 2 L76 30 M58 2 L20 34 M58 2 L96 34", "#b08a34", 2.4), p("M2 40 Q58 22 112 40", "none"), risco8("M40 100 L76 122", ouro4, 5)]),
+    critica: () => dojo([g("rotate(9 98 40)", r(80, 8, 36, 50, "#f3dfae", 2) + text(98, 20, 9, "VIVO?", rubro4, "", 30) + e(98, 34, 9, 9, "#8fd05a", 'stroke-width="2.4"') + dot(95, 33, 1.6) + dot(101, 33, 1.6) + text(98, 54, 9.5, "$ 50")), troncoN("#7a4a2c", "#4f2c18"), p("M30 58 Q26 24 58 22 Q90 24 86 58 L80 80 Q58 96 36 80Z", "#c98a5c"), flat("M85 58 L79 80 Q70 90 60 90 Q80 72 75 28 Q87 38 85 58Z", "#a86c42"), p("M26 72 Q14 16 58 14 Q100 16 90 72 L82 48 Q64 36 34 48Z", "#2c1a14"), olhos4(46, 70, 58, 6.8), p("M37 49 L54 51 M80 47 L64 51", "none", 'stroke-width="4"'), p("M48 79 Q58 83 70 76", "none", 'stroke-width="3.6"'), risco8("M34 64 L42 76", "#8a4a3a", 3), p("M2 40 Q58 -26 112 40 Q58 22 2 40Z", "#d9b45c"), risco8("M58 2 L40 30 M58 2 L76 30 M58 2 L20 34 M58 2 L96 34", "#b08a34", 2.4), p("M2 40 Q58 22 112 40", "none"), risco8("M40 100 L76 122", ouro5, 5)]),
     vigilancia: () => idPhoto("#1a1626", "#7a2f45", J4([p("M4 124 Q10 86 34 80 H86 Q110 86 116 124Z", "#2a2436"), p("M20 124 Q8 40 60 6 Q112 40 100 124 L84 96 Q60 110 36 96Z", "#3a3048"), flat("M99 122 Q110 44 62 8 Q90 44 82 96Z", "#282034"), p("M34 60 Q36 30 60 28 Q84 30 86 60 L80 84 Q60 98 40 84Z", "#120e1c"), p("M38 60 Q40 36 60 36 Q80 36 82 60 L78 80 Q60 92 42 80Z", "#f3ead3"), flat("M81 60 L77 80 Q70 88 62 88 Q78 70 74 40 Q82 46 81 60Z", "#cdbf9f"), eyes(p("M44 58 Q51 50 58 60 Q50 64 44 58Z M76 58 Q69 50 62 60 Q70 64 76 58Z", INK) + dot(52, 58, 1.8, rubro4) + dot(68, 58, 1.8, rubro4)), risco8("M49 66 V74 M71 66 V74", rubro4, 3), p("M50 79 H70", "none", 'stroke-width="3"'), linha5("M66 122 L61 88", "#d9a07a", 7), p("M54 124 Q50 104 62 104 Q78 104 78 124Z", "#d9a07a"), g("translate(98 78) rotate(16)", r(-4, -20, 8, 68, madEsc2, 1) + p("M4 -46 Q34 -40 24 -4 Q14 -14 4 -12Z", aco4) + flat("M18 -36 Q30 -28 23 -8 Q19 -12 15 -13 Q24 -24 18 -36Z", acoEsc4))])),
     esteira_sushi: () => peconha([e(86, 26, 14, 14, "#e8f7c8"), linha5("M30 112 V38 M90 112 V38", rubro4, 8), p("M10 28 Q60 40 110 28 L106 42 Q60 50 14 42Z", rubro4), linha5("M24 58 H96", rubro4, 5), g("translate(60 92)", p("M-70 34 Q-76 6 -48 10 Q-42 -10 -20 2 Q-4 -14 14 2 Q34 -12 44 8 Q70 2 70 34Z", "#8fd47a", 'fill-opacity=".92"') + risco8("M-46 24 Q-34 14 -22 24 M-6 20 Q6 10 18 20 M34 26 Q44 18 54 26", "#d8ffb8", 3.6)), g("translate(18 72)", p("M-26 10 Q-28 -6 -12 -6 Q-2 -16 10 -6 Q26 -8 24 10Z", "#a9e08f", 'fill-opacity=".9"')), caveira2(60, 80, 1.5, "#e8f7c8")]),
-    espada_marinada: () => peconha([g("rotate(-34 60 60)", r(-14, 50, 126, 17, "#c9a24a", 7) + flat("M-10 60 H108 V65 H-8Z", "#a07a2c") + p("M20 50 V67 M56 50 V67 M88 50 V67", "none", 'stroke-width="4"') + r(100, 46, 14, 25, "#7a3a2a", 4) + risco8("M30 58 H46", "#ecd08a", 3)), g("translate(97 20) rotate(-34)", p("M0 -3 L20 0 L0 3Z", aco4, 'stroke-width="2.4"')), g("translate(34 32) rotate(-34)", p("M-20 -6 Q-10 -12 -4 0 Q-10 12 -20 6 L-14 0Z", rubro4, 'stroke-width="2.6"') + p("M-4 -2.6 L26 0 L-4 2.6Z", aco4, 'stroke-width="2.4"') + dot(24, 0, 3.4, verde3)), g("translate(76 92) rotate(-34)", p("M-20 -6 Q-10 -12 -4 0 Q-10 12 -20 6 L-14 0Z", "#4a6fd0", 'stroke-width="2.6"') + p("M-4 -2.6 L26 0 L-4 2.6Z", aco4, 'stroke-width="2.4"') + dot(24, 0, 3.4, verde3)), caveira2(20, 100, 1.1), bolha2(106, 62, 4, verde3), bolha2(98, 74, 3, verde3)]),
-    espada_longa: () => prop("#8a3f1f", "#a9522b", J4([linha5("M4 116 L78 42", "#8a2f3a", 7), risco8("M16 104 L22 110 M28 92 L34 98", ouro4, 3), g("translate(80 40) rotate(45)", p("M0 -56 L10 -26 L7 0 H-7 L-10 -26Z", aco4) + flat("M1 -50 L9 -26 L6 -1 H1Z", acoEsc4) + r(-9, -2, 18, 9, ouro4, 2) + p("M-8 8 Q-20 18 -14 30 L-6 22 L0 32 L6 22 L14 30 Q20 18 8 8Z", rubro4)), risco8("M84 74 L98 80 M66 88 L76 100 M96 62 L110 62", "#ffe08a", 4.4), risco8("M30 22 Q50 14 66 20 M22 40 Q34 32 46 34", "#ffd9b8", 4)])),
+    espada_marinada: () => peconha([g("rotate(-34 60 60)", r(-14, 50, 126, 17, "#c9a24a", 7) + flat("M-10 60 H108 V65 H-8Z", "#a07a2c") + p("M20 50 V67 M56 50 V67 M88 50 V67", "none", 'stroke-width="4"') + r(100, 46, 14, 25, "#7a3a2a", 4) + risco8("M30 58 H46", "#ecd08a", 3)), g("translate(97 20) rotate(-34)", p("M0 -3 L20 0 L0 3Z", aco4, 'stroke-width="2.4"')), g("translate(34 32) rotate(-34)", p("M-20 -6 Q-10 -12 -4 0 Q-10 12 -20 6 L-14 0Z", rubro4, 'stroke-width="2.6"') + p("M-4 -2.6 L26 0 L-4 2.6Z", aco4, 'stroke-width="2.4"') + dot(24, 0, 3.4, verde4)), g("translate(76 92) rotate(-34)", p("M-20 -6 Q-10 -12 -4 0 Q-10 12 -20 6 L-14 0Z", "#4a6fd0", 'stroke-width="2.6"') + p("M-4 -2.6 L26 0 L-4 2.6Z", aco4, 'stroke-width="2.4"') + dot(24, 0, 3.4, verde4)), caveira2(20, 100, 1.1), bolha2(106, 62, 4, verde4), bolha2(98, 74, 3, verde4)]),
+    espada_longa: () => prop("#8a3f1f", "#a9522b", J4([linha5("M4 116 L78 42", "#8a2f3a", 7), risco8("M16 104 L22 110 M28 92 L34 98", ouro5, 3), g("translate(80 40) rotate(45)", p("M0 -56 L10 -26 L7 0 H-7 L-10 -26Z", aco4) + flat("M1 -50 L9 -26 L6 -1 H1Z", acoEsc4) + r(-9, -2, 18, 9, ouro5, 2) + p("M-8 8 Q-20 18 -14 30 L-6 22 L0 32 L6 22 L14 30 Q20 18 8 8Z", rubro4)), risco8("M84 74 L98 80 M66 88 L76 100 M96 62 L110 62", "#ffe08a", 4.4), risco8("M30 22 Q50 14 66 20 M22 40 Q34 32 46 34", "#ffd9b8", 4)])),
     espada_reforma: () => lua([risco8("M50 88 Q20 112 10 84 Q2 56 26 50 Q50 46 46 26", INK, 11), p("M50 88 Q20 112 10 84 Q2 56 26 50 Q50 46 46 26", "none", `stroke="${aco4}" stroke-width="5" stroke-dasharray="1 9"`), e(46, 18, 12, 12, "#6a7390"), J4([0, 60, 120, 180, 240, 300].map((a) => g(`translate(46 18) rotate(${a})`, p("M-4 -11 L0 -19 L4 -11Z", acoEsc4, 'stroke-width="2.4"')))), g("rotate(30 74 74)", r(68, 44, 12, 74, madeira4, 3) + p("M68 92 H80 M68 102 H80", "none", 'stroke-width="3"') + r(65, 40, 18, 12, "#6a7390", 2) + p("M82 38 Q118 34 112 84 Q100 58 82 54Z", aco4) + flat("M96 42 Q112 48 111 78 Q104 60 92 54Z", acoEsc4) + p("M66 38 H84", "none")), risco8("M100 104 L110 110 M108 92 L118 94", "#d9e4ff", 4)]),
-    ultimo_capitulo: () => sangue([p("M8 18 Q36 6 60 20 Q84 6 112 18 V104 Q84 94 60 108 Q36 94 8 104Z", "#8a2436"), p("M14 14 Q38 4 60 18 V100 Q38 88 14 98Z M106 14 Q82 4 60 18 V100 Q82 88 106 98Z", "#fdf3d8"), e(83, 40, 14, 14, rubro4, 'stroke-width="2.6"'), p("M68 88 L73 62 Q70 54 77 50 Q86 52 82 62 L96 90 Q82 84 68 88Z", INK, 'stroke-width="1.6"'), linha5("M78 66 L102 50", aco4, 1.6), p("M46 90 L43 66 Q46 56 38 54 Q30 56 34 66 L22 90 Q34 84 46 90Z", INK, 'stroke-width="1.6"'), linha5("M38 68 L20 48", aco4, 1.6), risco8("M22 24 Q36 18 50 26 M22 34 Q36 28 50 36", "#c9b48a", 3), p("M60 18 V104", "none", 'stroke-width="3"'), p("M88 96 V120 L94 113 L100 120 V94Z", ouro4, 'stroke-width="2.8"')]),
-    chef_madrugada: () => toxico([troncoN("#4a3a6a", "#2f2448"), capuz("#4a3a6a", "#352850", "#eab690"), p("M34 44 Q60 34 86 44 L85 64 Q60 74 35 64Z", "#2a2436"), e(47, 55, 11, 11, "#c8f7a0"), e(73, 55, 11, 11, "#c8f7a0"), dot(47, 56, 3.8), dot(73, 56, 3.8), risco8("M40 49 L45 45 M66 49 L71 45", "#fff", 3), p("M48 72 Q60 66 72 72 L70 88 Q60 94 50 88Z", "#6a7390"), e(60, 81, 6, 6, "#3b3560"), g("translate(98 96)", p("M-6 -28 H6 V-12 L18 12 Q18 20 10 20 H-10 Q-18 20 -18 12 L-6 -12Z", "#e4f2ee") + p("M-12 2 Q0 -4 12 2 L17 13 Q16 19 10 19 H-10 Q-16 19 -17 13Z", "#b06ae0") + p("M-9 -28 H9", "none", 'stroke-width="5"')), risco8("M94 58 Q88 50 95 44 Q101 38 95 30 M104 58 Q110 50 104 42", "#c78af0", 3.8), J4([20, 32, 44].map((x, i) => r(x - 4, 106, 8, 14, [verde3, rubro4, "#5fbfdc"][i], 2, 'stroke-width="2.6"')))])
+    ultimo_capitulo: () => sangue([p("M8 18 Q36 6 60 20 Q84 6 112 18 V104 Q84 94 60 108 Q36 94 8 104Z", "#8a2436"), p("M14 14 Q38 4 60 18 V100 Q38 88 14 98Z M106 14 Q82 4 60 18 V100 Q82 88 106 98Z", "#fdf3d8"), e(83, 40, 14, 14, rubro4, 'stroke-width="2.6"'), p("M68 88 L73 62 Q70 54 77 50 Q86 52 82 62 L96 90 Q82 84 68 88Z", INK, 'stroke-width="1.6"'), linha5("M78 66 L102 50", aco4, 1.6), p("M46 90 L43 66 Q46 56 38 54 Q30 56 34 66 L22 90 Q34 84 46 90Z", INK, 'stroke-width="1.6"'), linha5("M38 68 L20 48", aco4, 1.6), risco8("M22 24 Q36 18 50 26 M22 34 Q36 28 50 36", "#c9b48a", 3), p("M60 18 V104", "none", 'stroke-width="3"'), p("M88 96 V120 L94 113 L100 120 V94Z", ouro5, 'stroke-width="2.8"')]),
+    chef_madrugada: () => toxico([troncoN("#4a3a6a", "#2f2448"), capuz("#4a3a6a", "#352850", "#eab690"), p("M34 44 Q60 34 86 44 L85 64 Q60 74 35 64Z", "#2a2436"), e(47, 55, 11, 11, "#c8f7a0"), e(73, 55, 11, 11, "#c8f7a0"), dot(47, 56, 3.8), dot(73, 56, 3.8), risco8("M40 49 L45 45 M66 49 L71 45", "#fff", 3), p("M48 72 Q60 66 72 72 L70 88 Q60 94 50 88Z", "#6a7390"), e(60, 81, 6, 6, "#3b3560"), g("translate(98 96)", p("M-6 -28 H6 V-12 L18 12 Q18 20 10 20 H-10 Q-18 20 -18 12 L-6 -12Z", "#e4f2ee") + p("M-12 2 Q0 -4 12 2 L17 13 Q16 19 10 19 H-10 Q-16 19 -17 13Z", "#b06ae0") + p("M-9 -28 H9", "none", 'stroke-width="5"')), risco8("M94 58 Q88 50 95 44 Q101 38 95 30 M104 58 Q110 50 104 42", "#c78af0", 3.8), J4([20, 32, 44].map((x, i) => r(x - 4, 106, 8, 14, [verde4, rubro4, "#5fbfdc"][i], 2, 'stroke-width="2.6"')))])
   };
   var outros = {
-    robo_sucata: () => idPhoto("#14283f", "#3f8fc4", J4([r(4, 14, 26, 108, "#3a4664", 3), r(90, 14, 26, 108, "#3a4664", 3), J4([24, 38, 52, 66, 80, 94].map((y, i) => r(8, y, 18, 8, "#1c2438", 1, 'stroke-width="2"') + r(94, y, 18, 8, "#1c2438", 1, 'stroke-width="2"') + dot(12, y + 4, 2, i % 2 ? verde3 : ouro4) + dot(98, y + 4, 2, i % 3 ? verde3 : rubro4))), r(22, 20, 76, 62, "#c3cbdc", 7), flat("M88 21 Q97 21 97 28 V75 Q97 81 88 81Z", "#919cb5"), r(29, 27, 58, 46, "#0f2233", 4), eyes(r(38, 38, 12, 14, "#6ff0c8", 2, 'stroke="none"') + r(66, 38, 12, 14, "#6ff0c8", 2, 'stroke="none"')), risco8("M42 62 H50 L54 57 L60 67 L64 62 H74", "#6ff0c8", 3.6), p("M48 82 H72 L76 96 H44Z", "#919cb5"), r(26, 95, 68, 20, "#c3cbdc", 4), J4([0, 1, 2, 3, 4, 5].map((i) => r(32 + i * 9.6, 100, 6, 4, i === 2 ? rubro4 : "#59617a", 1, 'stroke="none"') + r(32 + i * 9.6, 107, 6, 4, "#59617a", 1, 'stroke="none"'))), p("M60 20 V8", "none", 'stroke-width="4"'), e(60, 6, 5, 5, rubro4)])),
+    robo_sucata: () => idPhoto("#14283f", "#3f8fc4", J4([r(4, 14, 26, 108, "#3a4664", 3), r(90, 14, 26, 108, "#3a4664", 3), J4([24, 38, 52, 66, 80, 94].map((y, i) => r(8, y, 18, 8, "#1c2438", 1, 'stroke-width="2"') + r(94, y, 18, 8, "#1c2438", 1, 'stroke-width="2"') + dot(12, y + 4, 2, i % 2 ? verde4 : ouro5) + dot(98, y + 4, 2, i % 3 ? verde4 : rubro4))), r(22, 20, 76, 62, "#c3cbdc", 7), flat("M88 21 Q97 21 97 28 V75 Q97 81 88 81Z", "#919cb5"), r(29, 27, 58, 46, "#0f2233", 4), eyes(r(38, 38, 12, 14, "#6ff0c8", 2, 'stroke="none"') + r(66, 38, 12, 14, "#6ff0c8", 2, 'stroke="none"')), risco8("M42 62 H50 L54 57 L60 67 L64 62 H74", "#6ff0c8", 3.6), p("M48 82 H72 L76 96 H44Z", "#919cb5"), r(26, 95, 68, 20, "#c3cbdc", 4), J4([0, 1, 2, 3, 4, 5].map((i) => r(32 + i * 9.6, 100, 6, 4, i === 2 ? rubro4 : "#59617a", 1, 'stroke="none"') + r(32 + i * 9.6, 107, 6, 4, "#59617a", 1, 'stroke="none"'))), p("M60 20 V8", "none", 'stroke-width="4"'), e(60, 6, 5, 5, rubro4)])),
     mapa: () => lua([g("rotate(-5 60 60)", r(6, 22, 108, 76, "#8fd0e8", 3) + flat("M7 23 H113 V30 H7Z", "#a9dff2") + p("M16 34 Q30 28 42 34 Q46 42 38 46 Q34 54 28 50 Q18 46 16 34Z M32 56 Q44 56 46 66 Q42 78 36 88 Q30 76 32 56Z", "#8fc46a", 'stroke-width="2.6"') + p("M56 36 Q64 28 72 34 L70 42 Q60 46 56 36Z M58 48 Q72 46 74 56 Q72 72 64 80 Q58 66 58 48Z", "#ffcf6a", 'stroke-width="2.6"') + p("M76 34 Q92 26 106 34 Q106 48 94 54 Q82 54 76 34Z M92 70 Q102 64 107 72 Q104 82 94 80Z", "#f0a08a", 'stroke-width="2.6"') + p("M44 72 Q56 88 74 84 T96 62", "none", 'stroke="#241a2e" stroke-width="3" stroke-dasharray="3 7"') + r(1, 16, 9, 88, madeira4, 4) + r(110, 16, 9, 88, madeira4, 4) + p("M92 56 L102 66 M102 56 L92 66", "none", `stroke="${rubro4}" stroke-width="5"`))]),
-    pessoa_amada: () => prop("#7a2a5e", "#94386f", J4([p("M46 24 H74 V42 Q100 52 96 78 Q92 108 60 108 Q28 108 24 78 Q20 52 46 42Z", "#f7e4f0", 'fill-opacity=".85"'), p("M26 70 Q44 60 60 70 T95 68 Q96 105 60 105 Q24 105 26 70Z", "#ff5f8f"), flat("M94 70 Q95 102 62 104 Q84 90 82 68Z", "#d93a70"), r(43, 14, 34, 13, madeira4, 3), p("M60 98 Q34 82 44 70 Q53 64 60 76 Q67 64 76 70 Q86 82 60 98Z", "#fff"), risco8("M34 60 Q36 50 46 47", "#fff", 4.4), J4([[18, 28, 0.7], [100, 24, 0.9], [108, 50, 0.55], [12, 56, 0.5]].map(([x, y, s]) => g(`translate(${x} ${y}) scale(${s})`, p("M0 11 Q-16 0 -11 -9 Q-5 -14 0 -6 Q5 -14 11 -9 Q16 0 0 11Z", "#ff8ab0", 'stroke-width="3"')))), risco8("M44 38 L36 32 M76 38 L86 34", ouro4, 4)]))
+    pessoa_amada: () => prop("#7a2a5e", "#94386f", J4([p("M46 24 H74 V42 Q100 52 96 78 Q92 108 60 108 Q28 108 24 78 Q20 52 46 42Z", "#f7e4f0", 'fill-opacity=".85"'), p("M26 70 Q44 60 60 70 T95 68 Q96 105 60 105 Q24 105 26 70Z", "#ff5f8f"), flat("M94 70 Q95 102 62 104 Q84 90 82 68Z", "#d93a70"), r(43, 14, 34, 13, madeira4, 3), p("M60 98 Q34 82 44 70 Q53 64 60 76 Q67 64 76 70 Q86 82 60 98Z", "#fff"), risco8("M34 60 Q36 50 46 47", "#fff", 4.4), J4([[18, 28, 0.7], [100, 24, 0.9], [108, 50, 0.55], [12, 56, 0.5]].map(([x, y, s]) => g(`translate(${x} ${y}) scale(${s})`, p("M0 11 Q-16 0 -11 -9 Q-5 -14 0 -6 Q5 -14 11 -9 Q16 0 0 11Z", "#ff8ab0", 'stroke-width="3"')))), risco8("M44 38 L36 32 M76 38 L86 34", ouro5, 4)]))
   };
   var planilha = { ...cacador6, ...shinobi5, ...outros };
 
@@ -11750,11 +12539,11 @@ ${caixas}<path d="M88 288q14-26 24-6t24-4 26 0 30-4" fill="none" stroke="#3d4aa8
     const FERRO = "#4a4a66", FERRO2 = "#33334c", OURO = "#d9a53a", OURO2 = "#a8752a", SANGUE = "#8f2436", SANGUE2 = "#651a2c", PRESA = "#f3e6c8";
     const fundo2 = (body3) => mugshot("#2e2438", "#3a2e46", body3), fogo = (body3) => prop("#3a2030", "#4c2a3a", body3);
     const espelha = (d) => d + g("translate(120 0) scale(-1 1)", d);
-    const orc = ({ pele: pele3 = "#74845a", escura = "#53633f", focinho = "#a08c68", olho = "#ffb02e", presa = 1, orelha: orelha2 = true, cicatriz = "" } = {}) => [
+    const orc = ({ pele: pele3 = "#74845a", escura = "#53633f", focinho = "#a08c68", olho: olho2 = "#ffb02e", presa = 1, orelha: orelha2 = true, cicatriz = "" } = {}) => [
       orelha2 ? espelha(p("M32 44 L6 30 L12 56 L30 64Z", pele3) + flat("M28 48 L13 38 L17 53 L28 58Z", escura)) : "",
       p("M28 50 Q28 22 60 20 Q92 22 92 50 L97 72 Q92 96 60 98 Q28 96 23 72Z", pele3),
       flat("M90 50 L95 72 Q90 93 64 96 Q86 76 78 25 Q90 32 90 50Z", escura),
-      eyes(espelha(p("M34 48 L56 56 L51 63 Q38 62 34 48Z", INK) + e(46, 57, 3.6, 3.2, olho, 'stroke="none"'))),
+      eyes(espelha(p("M34 48 L56 56 L51 63 Q38 62 34 48Z", INK) + e(46, 57, 3.6, 3.2, olho2, 'stroke="none"'))),
       espelha(p("M29 42 L58 54 L57 45 L35 32Z", escura)),
       p("M42 68 Q44 58 60 58 Q76 58 78 68 Q79 82 60 83 Q41 82 42 68Z", focinho),
       e(53, 71, 3.6, 5, INK, 'stroke="none"'),
@@ -12208,16 +12997,16 @@ ${caixas}<path d="M88 288q14-26 24-6t24-4 26 0 30-4" fill="none" stroke="#3d4aa8
   var aco5 = "#dfe5ee";
   var acoEsc5 = "#a3adc0";
   var rubro5 = "#e23b4e";
-  var ouro5 = "#ffd34d";
+  var ouro6 = "#ffd34d";
   var madeira5 = "#b9793f";
   var madEsc3 = "#8f5a2c";
-  var verde4 = "#7bd15a";
+  var verde5 = "#7bd15a";
   var agua2 = "#59f0d0";
-  var noite3 = "#2f2a45";
+  var noite4 = "#2f2a45";
   var noiteE2 = "#211d33";
   var linha6 = (d, c, w) => p(d, "none", `stroke-width="${w + 6}"`) + p(d, "none", `stroke="${c}" stroke-width="${w}"`);
   var risco9 = (d, c, w = 4) => p(d, "none", `stroke="${c}" stroke-width="${w}"`);
-  var olhos4 = (x1, x2, y, R3 = 7, dx = 0) => eyes(e(x1, y, R3, R3 + 1, "#fff") + e(x2, y, R3, R3 + 1, "#fff") + dot(x1 + dx, y + 1, R3 * 0.45) + dot(x2 + dx, y + 1, R3 * 0.45));
+  var olhos5 = (x1, x2, y, R3 = 7, dx = 0) => eyes(e(x1, y, R3, R3 + 1, "#fff") + e(x2, y, R3, R3 + 1, "#fff") + dot(x1 + dx, y + 1, R3 * 0.45) + dot(x2 + dx, y + 1, R3 * 0.45));
   var bravas3 = (x1, x2, y) => p(`M${x1 - 9} ${y - 4} L${x1 + 8} ${y + 3} M${x2 + 9} ${y - 4} L${x2 - 8} ${y + 3}`, "none", 'stroke-width="5"');
   var corpo5 = (cor2, y = 92) => p(`M12 124 Q16 ${y + 8} 44 ${y} H76 Q104 ${y + 8} 108 124Z`, cor2);
   var garagem = (b2) => idPhoto("#245a63", "#4fa3a8", J5(b2));
@@ -12226,78 +13015,78 @@ ${caixas}<path d="M88 288q14-26 24-6t24-4 26 0 30-4" fill="none" stroke="#3d4aa8
   var fuga = (b2) => prop("#3a2f63", "#46397a", J5(b2));
   var savana = (b2) => idPhoto("#c98a3a", "#ffd98a", J5(b2));
   var trilha = (b2) => prop("#5f7f3a", "#708f47", J5(b2));
-  var porca = (x, y, s = 1, c = ouro5) => g(`translate(${x} ${y}) scale(${s})`, p("M-16 0 L-8 -14 H8 L16 0 L8 14 H-8Z", c) + e(0, 0, 6.5, 6.5, noite3));
-  var raio = (x, y, s = 1, c = ouro5) => g(`translate(${x} ${y}) scale(${s})`, p("M4 -22 L-12 4 H-1 L-5 22 L13 -5 H2Z", c));
+  var porca = (x, y, s = 1, c = ouro6) => g(`translate(${x} ${y}) scale(${s})`, p("M-16 0 L-8 -14 H8 L16 0 L8 14 H-8Z", c) + e(0, 0, 6.5, 6.5, noite4));
+  var raio = (x, y, s = 1, c = ouro6) => g(`translate(${x} ${y}) scale(${s})`, p("M4 -22 L-12 4 H-1 L-5 22 L13 -5 H2Z", c));
   var nota3 = (x, y, w, h, rot = 0, cor2 = "#fff8e6") => g(`rotate(${rot} ${x + w / 2} ${y + h / 2})`, r(x, y, w, h, cor2, 3));
   var luzes = (x1, x2, y, c = agua2) => eyes(e(x1, y, 7.5, 7.5, c) + e(x2, y, 7.5, 7.5, c) + dot(x1 - 2, y - 2, 2.2, "#fff") + dot(x2 - 2, y - 2, 2.2, "#fff"));
   var capuz2 = (c, esc, pele3 = "#eab690") => p("M30 60 Q24 14 60 12 Q96 14 90 60 L87 84 Q60 104 33 84Z", c) + flat("M88 60 Q92 24 72 15 Q84 44 78 92 L85 83Z", esc) + p("M36 46 Q60 38 84 46 L82 64 Q60 70 38 64Z", pele3);
   var troncoN2 = (c, faixa2) => corpo5(c) + p("M44 92 L70 124 M76 92 L50 124", "none", `stroke="${faixa2}" stroke-width="6"`);
   var fumo = (x, y, s = 1, c = "#d8d3e3") => g(`translate(${x} ${y}) scale(${s})`, p("M-22 10 Q-34 8 -28 -4 Q-26 -18 -10 -14 Q0 -28 14 -14 Q30 -14 26 0 Q32 12 18 12Z", c));
-  var seta = (x, y, s = 1, c = verde4, rot = 0) => g(`translate(${x} ${y}) rotate(${rot}) scale(${s})`, p("M-18 0 L0 -16 V-7 H18 V7 H0 V16Z", c));
+  var seta = (x, y, s = 1, c = verde5, rot = 0) => g(`translate(${x} ${y}) rotate(${rot}) scale(${s})`, p("M-18 0 L0 -16 V-7 H18 V7 H0 V16Z", c));
   var pata = (x, y, s = 1, c = madEsc3, rot = 0) => g(`translate(${x} ${y}) rotate(${rot}) scale(${s})`, e(0, 5, 9, 7.5, c) + e(-10, -5, 3.6, 4.8, c) + e(-3.6, -10, 3.6, 5, c) + e(3.6, -10, 3.6, 5, c) + e(10, -5, 3.6, 4.8, c));
   var chapeuSafari = (y = 30, c = "#e5cf9a", f = "#8f5a2c") => p(`M34 ${y} Q36 ${y - 26} 60 ${y - 26} Q84 ${y - 26} 86 ${y}Z`, c) + p(`M35 ${y - 4} H85`, "none", `stroke="${f}" stroke-width="6"`) + p(`M14 ${y + 4} Q60 ${y - 10} 106 ${y + 4} Q60 ${y + 14} 14 ${y + 4}Z`, c);
   var macaco = (pelo, pele3) => p("M26 56 Q22 16 60 16 Q98 16 94 56 Q100 92 60 96 Q20 92 26 56Z", pelo) + p("M36 52 Q38 38 60 44 Q82 38 84 52 Q92 88 60 90 Q28 88 36 52Z", pele3);
   var hacker6 = {
-    peca: () => bancada([g("rotate(-14 60 60)", p("M18 60 L38 24 H82 L102 60 L82 96 H38Z", ouro5) + flat("M102 60 L82 96 H38 L30 82 H74 L92 50Z", "#d99c22") + e(60, 60, 19, 19, noite3) + risco9("M46 54 Q60 44 74 54 M46 64 Q60 54 74 64 M48 73 Q60 64 72 73", acoEsc5, 3)), risco9("M34 34 L42 28", "#fff", 5)]),
-    antena_espia: () => bancada([linha6("M60 118 V62", acoEsc5, 7), p("M22 30 Q28 74 76 74 Q84 74 92 68 Z", aco5), flat("M38 58 Q54 70 88 68 L76 74 Q50 74 38 58Z", acoEsc5), linha6("M54 50 L80 24", acoEsc5, 4), e(83, 21, 6.5, 6.5, rubro5), risco9("M94 32 Q100 22 94 10 M106 36 Q114 22 106 4", agua2, 4.5), eyes(e(47, 54, 6, 6.5, "#fff") + dot(49, 55, 2.8)), r(46, 94, 28, 14, noite3, 3)]),
-    robozinho: () => garagem([r(28, 86, 64, 42, "#e8a13a", 8), porca(60, 106, 0.8), linha6("M60 26 V12", acoEsc5, 4), e(60, 9, 6, 6, rubro5), r(26, 26, 68, 56, "#f0b95a", 14), flat("M88 32 V74 Q88 80 82 80 H60 Q82 70 80 28Z", "#cf8f2c"), r(35, 38, 50, 26, noite3, 10), luzes(48, 72, 51), risco9("M50 72 H70", INK, 4), r(14, 44, 10, 20, acoEsc5, 4), r(96, 44, 10, 20, acoEsc5, 4), p("M34 30 L44 40", "none", 'stroke-width="3"')]),
-    caixa_ferramentas: () => bancada([linha6("M36 52 L24 14", acoEsc5, 7), e(22, 13, 9, 9, aco5), dot(20, 9, 4, "#1f4f58"), linha6("M82 52 L94 18", "#e8a13a", 8), linha6("M60 52 V20", aco5, 5), porca(60, 18, 0.7), p("M40 60 V44 H80 V60", "none", 'stroke-width="9"'), r(12, 54, 96, 50, rubro5, 6), flat("M106 58 V98 Q106 102 102 102 H50 Q92 92 96 56Z", "#b32538"), r(10, 60, 100, 9, "#c22c40", 3), r(50, 62, 20, 16, ouro5, 3)]),
-    rc001: () => garagem([linha6("M86 46 L102 8", acoEsc5, 3), e(103, 8, 5, 5, ouro5), p("M8 80 Q8 62 28 60 L42 42 H80 L94 60 Q112 62 112 82 V90 H8Z", rubro5), flat("M10 82 H110 V88 H10Z", "#a81f35"), p("M38 58 L48 47 H60 V58Z M65 47 H77 L86 58 H65Z", "#c9f2ff"), text(60, 77, 14, "001", "#fff"), e(20, 72, 6, 5, ouro5), [30, 90].map((x) => e(x, 92, 16, 16, noite3) + e(x, 92, 7, 7, aco5)).join(""), risco9("M2 40 H18 M0 52 H12", "#fff", 4)]),
+    peca: () => bancada([g("rotate(-14 60 60)", p("M18 60 L38 24 H82 L102 60 L82 96 H38Z", ouro6) + flat("M102 60 L82 96 H38 L30 82 H74 L92 50Z", "#d99c22") + e(60, 60, 19, 19, noite4) + risco9("M46 54 Q60 44 74 54 M46 64 Q60 54 74 64 M48 73 Q60 64 72 73", acoEsc5, 3)), risco9("M34 34 L42 28", "#fff", 5)]),
+    antena_espia: () => bancada([linha6("M60 118 V62", acoEsc5, 7), p("M22 30 Q28 74 76 74 Q84 74 92 68 Z", aco5), flat("M38 58 Q54 70 88 68 L76 74 Q50 74 38 58Z", acoEsc5), linha6("M54 50 L80 24", acoEsc5, 4), e(83, 21, 6.5, 6.5, rubro5), risco9("M94 32 Q100 22 94 10 M106 36 Q114 22 106 4", agua2, 4.5), eyes(e(47, 54, 6, 6.5, "#fff") + dot(49, 55, 2.8)), r(46, 94, 28, 14, noite4, 3)]),
+    robozinho: () => garagem([r(28, 86, 64, 42, "#e8a13a", 8), porca(60, 106, 0.8), linha6("M60 26 V12", acoEsc5, 4), e(60, 9, 6, 6, rubro5), r(26, 26, 68, 56, "#f0b95a", 14), flat("M88 32 V74 Q88 80 82 80 H60 Q82 70 80 28Z", "#cf8f2c"), r(35, 38, 50, 26, noite4, 10), luzes(48, 72, 51), risco9("M50 72 H70", INK, 4), r(14, 44, 10, 20, acoEsc5, 4), r(96, 44, 10, 20, acoEsc5, 4), p("M34 30 L44 40", "none", 'stroke-width="3"')]),
+    caixa_ferramentas: () => bancada([linha6("M36 52 L24 14", acoEsc5, 7), e(22, 13, 9, 9, aco5), dot(20, 9, 4, "#1f4f58"), linha6("M82 52 L94 18", "#e8a13a", 8), linha6("M60 52 V20", aco5, 5), porca(60, 18, 0.7), p("M40 60 V44 H80 V60", "none", 'stroke-width="9"'), r(12, 54, 96, 50, rubro5, 6), flat("M106 58 V98 Q106 102 102 102 H50 Q92 92 96 56Z", "#b32538"), r(10, 60, 100, 9, "#c22c40", 3), r(50, 62, 20, 16, ouro6, 3)]),
+    rc001: () => garagem([linha6("M86 46 L102 8", acoEsc5, 3), e(103, 8, 5, 5, ouro6), p("M8 80 Q8 62 28 60 L42 42 H80 L94 60 Q112 62 112 82 V90 H8Z", rubro5), flat("M10 82 H110 V88 H10Z", "#a81f35"), p("M38 58 L48 47 H60 V58Z M65 47 H77 L86 58 H65Z", "#c9f2ff"), text(60, 77, 14, "001", "#fff"), e(20, 72, 6, 5, ouro6), [30, 90].map((x) => e(x, 92, 16, 16, noite4) + e(x, 92, 7, 7, aco5)).join(""), risco9("M2 40 H18 M0 52 H12", "#fff", 4)]),
     monitoria: () => garagem([corpo5("#4a5fb8", 96), r(50, 78, 20, 20, acoEsc5, 2), r(16, 20, 88, 62, "#e9e4d4", 9), r(24, 28, 72, 46, "#1f3d5c", 5), eyes(e(46, 48, 9, 10, agua2) + e(74, 48, 9, 10, agua2)), p("M34 48 A12 12 0 1 0 58 48 A12 12 0 1 0 34 48 M62 48 A12 12 0 1 0 86 48 A12 12 0 1 0 62 48 M58 48 H62", "none", 'stroke="#fff" stroke-width="3.4"'), risco9("M50 66 Q60 71 70 66", agua2, 4), p("M24 20 Q36 2 60 6 Q88 4 96 20Z", "#7a4a2a"), nota3(82, 92, 26, 24, 8), risco9("M88 100 L102 102 M87 108 L98 110", INK, 2.6)]),
-    chave_estrela: () => bancada([g("rotate(40 60 60)", linha6("M60 38 V104", aco5, 13) + p("M60 4 L69 14 L82 12 L81 25 L90 34 L80 42 L78 55 L65 51 H55 L42 55 L40 42 L30 34 L39 25 L38 12 L51 14Z", acoEsc5) + p("M60 20 L64 28 L73 29 L66 35 L68 44 L60 39 L52 44 L54 35 L47 29 L56 28Z", noite3) + risco9("M57 62 V98", "#fff", 3.4) + p("M50 96 H70 V112 H50Z", rubro5))]),
-    curto_circuito: () => bancada([linha6("M-4 88 Q22 92 34 68", "#e8a13a", 8), linha6("M124 34 Q98 30 86 52", "#4a8fe0", 8), risco9("M36 64 L42 54 M40 70 L49 62 M84 56 L77 66 M80 50 L70 56", ouro5, 3.4), p("M66 14 L40 62 H56 L46 108 L88 50 H70 L82 18Z", ouro5), flat("M72 22 L48 60 H60 L56 84 L78 54 H64Z", "#fff3b8"), risco9("M18 26 L26 36 M100 82 L108 92 M96 104 L98 114 M22 108 L28 100", "#fff", 4)]),
-    robo_corda: () => garagem([linha6("M96 64 H112", acoEsc5, 6), p("M110 42 Q126 40 124 54 Q122 62 112 64 Q122 66 124 76 Q126 88 110 86 Q102 78 110 64 Q102 52 110 42Z", ouro5), r(22, 78, 72, 50, "#8a93ad", 8), e(58, 104, 15, 15, noite3), p("M58 104 L64 94 M58 104 H50", "none", `stroke="${ouro5}" stroke-width="4"`), r(26, 20, 64, 54, "#b6bfd4", 8), flat("M84 24 V68 Q84 72 80 72 H54 Q76 60 76 22Z", "#8a93ad"), luzes(44, 70, 42, rubro5), bravas3(44, 70, 30), r(40, 56, 34, 10, noite3, 2), risco9("M48 57 V65 M57 57 V65 M66 57 V65", aco5, 3), [[31, 26], [85, 26], [31, 68], [85, 68]].map(([x, y]) => dot(x, y, 2.6)).join("")]),
+    chave_estrela: () => bancada([g("rotate(40 60 60)", linha6("M60 38 V104", aco5, 13) + p("M60 4 L69 14 L82 12 L81 25 L90 34 L80 42 L78 55 L65 51 H55 L42 55 L40 42 L30 34 L39 25 L38 12 L51 14Z", acoEsc5) + p("M60 20 L64 28 L73 29 L66 35 L68 44 L60 39 L52 44 L54 35 L47 29 L56 28Z", noite4) + risco9("M57 62 V98", "#fff", 3.4) + p("M50 96 H70 V112 H50Z", rubro5))]),
+    curto_circuito: () => bancada([linha6("M-4 88 Q22 92 34 68", "#e8a13a", 8), linha6("M124 34 Q98 30 86 52", "#4a8fe0", 8), risco9("M36 64 L42 54 M40 70 L49 62 M84 56 L77 66 M80 50 L70 56", ouro6, 3.4), p("M66 14 L40 62 H56 L46 108 L88 50 H70 L82 18Z", ouro6), flat("M72 22 L48 60 H60 L56 84 L78 54 H64Z", "#fff3b8"), risco9("M18 26 L26 36 M100 82 L108 92 M96 104 L98 114 M22 108 L28 100", "#fff", 4)]),
+    robo_corda: () => garagem([linha6("M96 64 H112", acoEsc5, 6), p("M110 42 Q126 40 124 54 Q122 62 112 64 Q122 66 124 76 Q126 88 110 86 Q102 78 110 64 Q102 52 110 42Z", ouro6), r(22, 78, 72, 50, "#8a93ad", 8), e(58, 104, 15, 15, noite4), p("M58 104 L64 94 M58 104 H50", "none", `stroke="${ouro6}" stroke-width="4"`), r(26, 20, 64, 54, "#b6bfd4", 8), flat("M84 24 V68 Q84 72 80 72 H54 Q76 60 76 22Z", "#8a93ad"), luzes(44, 70, 42, rubro5), bravas3(44, 70, 30), r(40, 56, 34, 10, noite4, 2), risco9("M48 57 V65 M57 57 V65 M66 57 V65", aco5, 3), [[31, 26], [85, 26], [31, 68], [85, 68]].map(([x, y]) => dot(x, y, 2.6)).join("")]),
     bateria: () => bancada([r(44, 10, 32, 14, acoEsc5, 3), r(26, 22, 68, 86, "#3a4a66", 10), flat("M92 32 V98 Q92 106 84 106 H56 Q84 92 84 24Z", "#27334a"), r(34, 78, 52, 22, rubro5, 4), r(34, 32, 52, 40, "#e9f3d8", 4), eyes(e(48, 48, 6, 4, "#fff") + e(72, 48, 6, 4, "#fff") + dot(48, 49, 2.6) + dot(72, 49, 2.6)), risco9("M40 42 H56 M64 42 H80", INK, 4), risco9("M50 63 Q60 57 70 63", INK, 3.4), text(60, 95, 15, "40%", "#fff"), raio(102, 28, 0.8)]),
-    ima: () => garagem([p("M18 24 H44 V62 Q44 78 60 78 Q76 78 76 62 V24 H102 V64 Q102 106 60 106 Q18 106 18 64Z", rubro5), flat("M100 44 V64 Q100 104 60 104 Q90 94 88 44Z", "#a81f35"), r(18, 14, 26, 22, aco5, 2), r(76, 14, 26, 22, aco5, 2), olhos4(32, 88, 58, 7.5), risco9("M50 92 Q60 98 70 92", INK, 4), porca(60, 28, 0.85), risco9("M48 12 L52 18 M72 12 L68 18 M60 6 V12", agua2, 3.6), nota3(4, 88, 28, 24, -12), text(18, 104, 9, "PIZZA", rubro5)]),
-    drone_espiao: () => garagem([linha6("M20 38 L100 38", acoEsc5, 6), [16, 104].map((x) => e(x, 30, 19, 5, "#c9f2ff") + r(x - 4, 30, 8, 14, noite3, 2)).join(""), p("M26 58 Q28 32 60 32 Q92 32 94 58 Q92 84 60 84 Q28 84 26 58Z", "#3d4a63"), flat("M92 58 Q90 82 60 82 Q82 72 80 36 Q92 42 92 58Z", "#2a344a"), e(60, 60, 17, 17, "#fff"), eyes(e(60, 60, 10, 10, rubro5) + dot(60, 60, 4.6) + dot(56, 55, 2.4, "#fff")), p("M24 30 Q40 6 60 14 Q80 6 96 30 Q60 20 24 30Z", madeira5), risco9("M34 25 Q60 14 86 25", INK, 4), linha6("M46 84 L40 104 M74 84 L80 104", acoEsc5, 4)]),
-    impressora3d: () => bancada([r(14, 12, 92, 96, "#3d4a63", 8), r(24, 24, 72, 66, "#12222c", 3), risco9("M24 38 H96", acoEsc5, 6), r(50, 30, 20, 18, "#e8a13a", 3), p("M55 48 H65 L60 56Z", aco5), porca(60, 72, 1.1, agua2), risco9("M60 56 V60", agua2, 4), r(28, 84, 64, 6, acoEsc5, 1), dot(86, 99, 4, verde4), dot(74, 99, 4, rubro5), risco9("M26 99 H56", aco5, 4)]),
-    juntar_sucatas: () => bancada([g("rotate(-9 32 62)", r(6, 40, 44, 46, "#e8a13a", 7) + eyes(dot(20, 60, 5, "#fff") + dot(20, 60, 2.4)) + risco9("M14 76 H28", INK, 3.6)), g("rotate(9 88 62)", r(70, 40, 44, 46, "#4a8fe0", 7) + eyes(dot(100, 60, 5, "#fff") + dot(100, 60, 2.4)) + risco9("M92 76 H106", INK, 3.6)), p("M60 20 L66 44 L82 32 L74 52 L92 62 L73 68 L80 90 L62 77 L60 102 L54 78 L38 90 L46 68 L28 62 L46 52 L38 32 L54 44Z", ouro5), flat("M60 42 L68 56 L78 62 L68 68 L60 82 L53 68 L43 62 L53 56Z", "#fff8d8"), porca(18, 18, 0.7, aco5), porca(102, 104, 0.7, aco5)]),
-    mecatraje: () => garagem([p("M4 124 Q2 84 32 82 H88 Q118 84 116 124Z", rubro5), e(60, 106, 13, 13, noite3), e(60, 106, 7.5, 7.5, agua2), p("M28 52 Q26 14 60 14 Q94 14 92 52 L86 80 L70 90 H50 L34 80Z", rubro5), p("M36 48 L46 34 H74 L84 48 L80 74 L68 84 H52 L40 74Z", ouro5), flat("M82 50 L78 73 L67 82 H58 Q74 68 73 36Z", "#d99c22"), eyes(p("M42 55 L56 59 V64 L44 62Z M78 55 L64 59 V64 L76 62Z", "#e8fffb")), risco9("M52 76 H68", INK, 3.4), p("M4 92 L16 76 L30 86 M116 92 L104 76 L90 86", "#c22c40")]),
-    caminhao_brinquedo: () => garagem([p("M10 120 V86 H40 V120Z M80 120 V86 H110 V120Z", "#4a8fe0"), r(26, 66, 68, 48, rubro5, 5), p("M40 74 H56 L60 84 H40Z M80 74 H64 L60 84 H80Z", "#c9f2ff"), e(16, 82, 14, 14, noite3), e(16, 82, 5, 5, aco5), e(104, 82, 14, 14, noite3), e(104, 82, 5, 5, aco5), p("M36 60 V28 L46 14 H74 L84 28 V60 L72 68 H48Z", "#4a8fe0"), p("M36 34 L24 12 L42 20Z M84 34 L96 12 L78 20Z", ouro5), r(43, 32, 34, 12, noite3, 3), luzes(51, 69, 38, ouro5), p("M46 50 H74 V62 L60 66 L46 62Z", aco5), risco9("M60 92 V108 M46 98 H74", ouro5, 4)]),
-    jiad: () => bancada([r(30, 44, 60, 60, "#3d4a63", 8), flat("M88 50 V96 Q88 102 82 102 H56 Q80 92 80 46Z", "#2a344a"), [[42, 14], [60, 6], [78, 14]].map(([x, y]) => linha6(`M${x} 44 V${y}`, acoEsc5, 5) + e(x, y, 5.5, 5.5, rubro5)).join(""), luzes(48, 72, 64, rubro5), p("M42 82 L48 76 L54 84 L60 76 L66 84 L72 76 L78 82", "none", `stroke="${agua2}" stroke-width="4"`), risco9("M22 34 Q12 50 22 66 M10 26 Q-4 50 10 74 M98 34 Q108 50 98 66 M110 26 Q124 50 110 74", ouro5, 4.6), porca(46, 96, 0.5), porca(60, 96, 0.5), porca(74, 96, 0.5)])
+    ima: () => garagem([p("M18 24 H44 V62 Q44 78 60 78 Q76 78 76 62 V24 H102 V64 Q102 106 60 106 Q18 106 18 64Z", rubro5), flat("M100 44 V64 Q100 104 60 104 Q90 94 88 44Z", "#a81f35"), r(18, 14, 26, 22, aco5, 2), r(76, 14, 26, 22, aco5, 2), olhos5(32, 88, 58, 7.5), risco9("M50 92 Q60 98 70 92", INK, 4), porca(60, 28, 0.85), risco9("M48 12 L52 18 M72 12 L68 18 M60 6 V12", agua2, 3.6), nota3(4, 88, 28, 24, -12), text(18, 104, 9, "PIZZA", rubro5)]),
+    drone_espiao: () => garagem([linha6("M20 38 L100 38", acoEsc5, 6), [16, 104].map((x) => e(x, 30, 19, 5, "#c9f2ff") + r(x - 4, 30, 8, 14, noite4, 2)).join(""), p("M26 58 Q28 32 60 32 Q92 32 94 58 Q92 84 60 84 Q28 84 26 58Z", "#3d4a63"), flat("M92 58 Q90 82 60 82 Q82 72 80 36 Q92 42 92 58Z", "#2a344a"), e(60, 60, 17, 17, "#fff"), eyes(e(60, 60, 10, 10, rubro5) + dot(60, 60, 4.6) + dot(56, 55, 2.4, "#fff")), p("M24 30 Q40 6 60 14 Q80 6 96 30 Q60 20 24 30Z", madeira5), risco9("M34 25 Q60 14 86 25", INK, 4), linha6("M46 84 L40 104 M74 84 L80 104", acoEsc5, 4)]),
+    impressora3d: () => bancada([r(14, 12, 92, 96, "#3d4a63", 8), r(24, 24, 72, 66, "#12222c", 3), risco9("M24 38 H96", acoEsc5, 6), r(50, 30, 20, 18, "#e8a13a", 3), p("M55 48 H65 L60 56Z", aco5), porca(60, 72, 1.1, agua2), risco9("M60 56 V60", agua2, 4), r(28, 84, 64, 6, acoEsc5, 1), dot(86, 99, 4, verde5), dot(74, 99, 4, rubro5), risco9("M26 99 H56", aco5, 4)]),
+    juntar_sucatas: () => bancada([g("rotate(-9 32 62)", r(6, 40, 44, 46, "#e8a13a", 7) + eyes(dot(20, 60, 5, "#fff") + dot(20, 60, 2.4)) + risco9("M14 76 H28", INK, 3.6)), g("rotate(9 88 62)", r(70, 40, 44, 46, "#4a8fe0", 7) + eyes(dot(100, 60, 5, "#fff") + dot(100, 60, 2.4)) + risco9("M92 76 H106", INK, 3.6)), p("M60 20 L66 44 L82 32 L74 52 L92 62 L73 68 L80 90 L62 77 L60 102 L54 78 L38 90 L46 68 L28 62 L46 52 L38 32 L54 44Z", ouro6), flat("M60 42 L68 56 L78 62 L68 68 L60 82 L53 68 L43 62 L53 56Z", "#fff8d8"), porca(18, 18, 0.7, aco5), porca(102, 104, 0.7, aco5)]),
+    mecatraje: () => garagem([p("M4 124 Q2 84 32 82 H88 Q118 84 116 124Z", rubro5), e(60, 106, 13, 13, noite4), e(60, 106, 7.5, 7.5, agua2), p("M28 52 Q26 14 60 14 Q94 14 92 52 L86 80 L70 90 H50 L34 80Z", rubro5), p("M36 48 L46 34 H74 L84 48 L80 74 L68 84 H52 L40 74Z", ouro6), flat("M82 50 L78 73 L67 82 H58 Q74 68 73 36Z", "#d99c22"), eyes(p("M42 55 L56 59 V64 L44 62Z M78 55 L64 59 V64 L76 62Z", "#e8fffb")), risco9("M52 76 H68", INK, 3.4), p("M4 92 L16 76 L30 86 M116 92 L104 76 L90 86", "#c22c40")]),
+    caminhao_brinquedo: () => garagem([p("M10 120 V86 H40 V120Z M80 120 V86 H110 V120Z", "#4a8fe0"), r(26, 66, 68, 48, rubro5, 5), p("M40 74 H56 L60 84 H40Z M80 74 H64 L60 84 H80Z", "#c9f2ff"), e(16, 82, 14, 14, noite4), e(16, 82, 5, 5, aco5), e(104, 82, 14, 14, noite4), e(104, 82, 5, 5, aco5), p("M36 60 V28 L46 14 H74 L84 28 V60 L72 68 H48Z", "#4a8fe0"), p("M36 34 L24 12 L42 20Z M84 34 L96 12 L78 20Z", ouro6), r(43, 32, 34, 12, noite4, 3), luzes(51, 69, 38, ouro6), p("M46 50 H74 V62 L60 66 L46 62Z", aco5), risco9("M60 92 V108 M46 98 H74", ouro6, 4)]),
+    jiad: () => bancada([r(30, 44, 60, 60, "#3d4a63", 8), flat("M88 50 V96 Q88 102 82 102 H56 Q80 92 80 46Z", "#2a344a"), [[42, 14], [60, 6], [78, 14]].map(([x, y]) => linha6(`M${x} 44 V${y}`, acoEsc5, 5) + e(x, y, 5.5, 5.5, rubro5)).join(""), luzes(48, 72, 64, rubro5), p("M42 82 L48 76 L54 84 L60 76 L66 84 L72 76 L78 82", "none", `stroke="${agua2}" stroke-width="4"`), risco9("M22 34 Q12 50 22 66 M10 26 Q-4 50 10 74 M98 34 Q108 50 98 66 M110 26 Q124 50 110 74", ouro6, 4.6), porca(46, 96, 0.5), porca(60, 96, 0.5), porca(74, 96, 0.5)])
   };
   var shinobi7 = {
-    ninja_meio: () => dojo2([troncoN2("#3b4f8f", "#eab690"), capuz2("#4a64b0", "#35488a"), olhos4(48, 72, 55, 6.4), risco9("M40 45 L54 47 M80 45 L66 47", INK, 4), p("M30 34 Q60 22 90 34 V24 Q60 12 30 24Z", rubro5), nota3(74, 88, 34, 24, 6), text(92, 99, 9, "CRACHÁ", INK, "", 26), risco9("M80 106 H100", INK, 2.6), e(20, 96, 13, 13, "#fff"), p("M20 88 V96 L26 100", "none", 'stroke-width="3"')]),
-    batedora_carteiras: () => dojo2([corpo5("#7a3f6f", 94), p("M22 70 Q14 16 60 12 Q106 16 98 70 Q104 88 92 96 H28 Q16 88 22 70Z", "#5a2f1c"), human({ mouth: "M48 78 Q62 88 74 76" }), p("M34 48 Q60 40 86 48 L84 66 Q74 72 63 62 H57 Q46 72 36 66Z", noite3), olhos4(48, 72, 57, 6, 2), p("M34 40 Q46 20 86 38 Q72 20 58 22 Q38 22 34 40Z", "#7a4326"), g("rotate(-10 92 100)", r(72, 86, 40, 28, "#a5632f", 4) + p("M72 96 H112", "none", 'stroke-width="3"') + e(94, 96, 5, 5, ouro5)), nota3(80, 74, 20, 14, -16, "#a8e08a")]),
+    ninja_meio: () => dojo2([troncoN2("#3b4f8f", "#eab690"), capuz2("#4a64b0", "#35488a"), olhos5(48, 72, 55, 6.4), risco9("M40 45 L54 47 M80 45 L66 47", INK, 4), p("M30 34 Q60 22 90 34 V24 Q60 12 30 24Z", rubro5), nota3(74, 88, 34, 24, 6), text(92, 99, 9, "CRACHÁ", INK, "", 26), risco9("M80 106 H100", INK, 2.6), e(20, 96, 13, 13, "#fff"), p("M20 88 V96 L26 100", "none", 'stroke-width="3"')]),
+    batedora_carteiras: () => dojo2([corpo5("#7a3f6f", 94), p("M22 70 Q14 16 60 12 Q106 16 98 70 Q104 88 92 96 H28 Q16 88 22 70Z", "#5a2f1c"), human({ mouth: "M48 78 Q62 88 74 76" }), p("M34 48 Q60 40 86 48 L84 66 Q74 72 63 62 H57 Q46 72 36 66Z", noite4), olhos5(48, 72, 57, 6, 2), p("M34 40 Q46 20 86 38 Q72 20 58 22 Q38 22 34 40Z", "#7a4326"), g("rotate(-10 92 100)", r(72, 86, 40, 28, "#a5632f", 4) + p("M72 96 H112", "none", 'stroke-width="3"') + e(94, 96, 5, 5, ouro6)), nota3(80, 74, 20, 14, -16, "#a8e08a")]),
     mestre_ji: () => dojo2([corpo5("#e8e4d8", 92), p("M46 92 L60 118 L74 92", "#c9b98a"), human({ skin: "#e3b184", dark: "#c4905f", look: false, mouth: "M52 80 H68" }), p("M42 58 Q48 63 55 58 M65 58 Q72 63 78 58", "none", 'stroke-width="4"'), p("M38 50 Q46 42 56 49 M82 50 Q74 42 64 49", "none", 'stroke="#fff" stroke-width="7"'), p("M44 72 Q60 66 76 72 Q80 104 60 116 Q40 104 44 72Z", "#fff"), risco9("M52 80 Q60 84 68 80", INK, 3), risco9("M52 92 V104 M60 90 V110 M68 92 V104", "#c9c4d6", 3), e(60, 20, 13, 9, "#fff"), risco9("M50 28 H70", rubro5, 5), risco9("M8 46 Q16 40 8 32 M112 46 Q104 40 112 32", "#d9ccff", 4)]),
     shadow: () => idPhoto("#171326", "#4a3a80", J5([fumo(20, 104, 1.1, "#3a3160"), fumo(100, 106, 1.1, "#3a3160"), p("M14 124 Q18 84 44 88 L30 60 Q22 12 60 8 Q98 12 90 60 L76 88 Q102 84 106 124Z", "#211a3a"), flat("M88 60 Q94 18 70 11 Q84 44 76 88 Q96 88 104 122 H84 Q82 96 70 88Z", "#120e22"), eyes(p("M36 50 L56 57 L54 64 Q42 64 36 50Z M84 50 L64 57 L66 64 Q78 64 84 50Z", "#c9a6ff") + dot(49, 58, 2.6) + dot(71, 58, 2.6)), risco9("M4 30 H22 M0 44 H16 M98 30 H116 M104 44 H120", "#8f74e0", 4), p("M84 96 L114 70 L118 74 L92 104Z", aco5)])),
-    mestra_disfarces: () => dojo2([corpo5("#b83a5a", 94), p("M24 60 Q18 14 60 12 Q102 14 96 60 L92 88 H28Z", "#2a2233"), human({ mouth: "M48 78 Q60 88 72 78" }), p("M34 46 Q40 22 62 26 Q84 24 86 46 Q70 34 60 36 Q48 34 34 46Z", "#2a2233"), g("translate(34 0)", p("M28 34 Q46 26 64 36 L60 74 Q46 84 34 70Z", "#fff") + p("M36 50 Q41 45 46 51 M52 52 Q56 48 60 54", "none", 'stroke-width="3.6"') + p("M39 62 Q47 70 55 64", rubro5) + dot(37, 60, 3, "#ff9ec4")), linha6("M92 80 L98 112", madeira5, 5), p("M12 40 L4 58 L20 60Z", ouro5), e(14, 84, 9, 11, "#7bd15a"), dot(11, 82, 2), dot(17, 82, 2)]),
-    nunchaku: () => fuga([g("rotate(-32 34 66)", r(24, 34, 18, 66, rubro5, 6) + r(24, 42, 18, 7, ouro5, 1) + r(24, 84, 18, 7, ouro5, 1)), g("rotate(38 86 62)", r(78, 28, 18, 66, rubro5, 6) + r(78, 36, 18, 7, ouro5, 1) + r(78, 78, 18, 7, ouro5, 1)), p("M20 36 Q50 4 104 34", "none", 'stroke-width="9"'), p("M20 36 Q50 4 104 34", "none", `stroke="${aco5}" stroke-width="4" stroke-dasharray="7 4"`), risco9("M52 104 Q62 112 74 106 M56 92 Q62 98 70 94", "#d9ccff", 4)]),
-    saida_emergencia: () => fuga([r(16, 14, 88, 96, "#1f7a4a", 5), r(24, 38, 40, 72, "#e8fff0", 2), r(20, 16, 80, 18, "#2fae6a", 3), text(60, 30, 14, "SAÍDA", "#fff", "", 62), e(72, 54, 7.5, 7.5, noite3), p("M70 62 L56 76 L66 84 L58 102 M68 72 L82 82 M66 66 L52 62 M66 84 L78 98", "none", 'stroke-width="8"'), seta(92, 66, 0.8, ouro5)]),
-    golpe_costas: () => fuga([p("M22 124 Q24 70 46 62 Q36 24 60 20 Q84 24 74 62 Q96 70 98 124Z", "#5a6a8f"), flat("M96 122 Q94 74 74 64 Q82 30 64 22 Q74 60 78 122Z", "#43507a"), p("M60 70 V122", "none", 'stroke-width="3"'), g("rotate(28 74 72)", p("M68 78 V28 L74 14 L80 28 V78Z", aco5) + r(60, 26, 28, 0, aco5, 0) + r(60, -2, 28, 8, ouro5, 2) + r(69, -24, 10, 24, madeira5, 3)), p("M58 84 L48 74 M72 92 L82 102 M50 96 L38 98", "none", `stroke="${rubro5}" stroke-width="5"`)]),
-    dupla_assalto: () => dojo2([g("translate(-22 14) scale(.82)", troncoN2("#8f3a3a", "#eab690") + capuz2("#b84a4a", "#8a3030") + olhos4(48, 72, 55, 6.4, 3)), g("translate(42 14) scale(.82)", troncoN2("#2f6b57", "#c98a5c") + capuz2("#3f8a70", "#2c6552", "#c98a5c") + olhos4(48, 72, 55, 6.4, -3) + bravas3(48, 72, 45)), p("M50 104 L60 92 L70 104 L60 116Z", ouro5)]),
-    especialista_cofres: () => dojo2([r(70, 34, 52, 74, "#7a859c", 6), e(96, 70, 15, 15, aco5), p("M96 58 V82 M84 70 H108", "none", 'stroke-width="4"'), g("translate(-14 6)", corpo5("#3a3f5c", 94) + human({ skin: "#c98a5c", dark: "#a86d42", look: false, mouth: "M50 80 Q58 84 68 78" }) + p("M32 46 Q34 18 60 18 Q86 18 88 46 Q60 36 32 46Z", noite3) + olhos4(48, 72, 58, 6.4, 3) + p("M28 60 Q22 80 40 100 M92 60 Q104 76 104 74", "none", `stroke="${acoEsc5}" stroke-width="5"`) + e(107, 72, 8, 8, ouro5))]),
-    chefe_cla: () => dojo2([corpo5("#2a2233", 90), p("M40 92 L60 122 L80 92", rubro5), p("M26 60 Q20 18 60 16 Q100 18 94 60 L90 84 H30Z", noiteE2), human({ skin: "#d9a577", dark: "#b88252", mood: "bravo", mouth: "M50 82 Q60 78 70 82" }), p("M33 44 Q60 26 87 44 L88 30 Q60 12 32 30Z", noiteE2), p("M36 24 L30 0 L46 12 L60 -4 L74 12 L90 0 L84 24 Q60 16 36 24Z", ouro5), dot(60, 12, 4, rubro5), risco9("M70 50 L78 72", rubro5, 4), p("M48 72 Q60 66 72 72 Q66 76 60 74 Q54 76 48 72Z", noiteE2), p("M54 88 Q60 104 66 88Z", noiteE2)]),
-    porta_fundos: () => fuga([r(0, 0, 120, 122, "#6b5a72", 0), risco9("M0 22 H26 M94 22 H120 M0 46 H24 M96 46 H120 M0 70 H24 M96 70 H120", "#54465c", 4), r(26, 16, 68, 106, noiteE2, 3), p("M26 16 L66 28 V122 H26Z", "#4f8a5a"), r(34, 40, 22, 26, "#3d6e47", 2), dot(58, 78, 4.5, ouro5), eyes(e(76, 58, 5, 6, "#fff") + e(88, 58, 5, 6, "#fff") + dot(76, 59, 2.4) + dot(88, 59, 2.4)), e(60, 8, 14, 8, ouro5), fumo(80, 112, 0.8)]),
-    adaga_cerimonial: () => fuga([g("rotate(38 60 60)", p("M52 66 Q44 34 60 4 Q76 34 68 66Z", aco5) + flat("M60 6 Q74 34 67 65 H60Z", acoEsc5) + p("M60 18 V62", "none", `stroke="${rubro5}" stroke-width="3"`) + p("M34 66 Q60 58 86 66 L82 76 Q60 70 38 76Z", ouro5) + r(53, 75, 14, 30, "#7a2f4a", 4) + e(60, 109, 8, 8, ouro5) + dot(60, 109, 3.6, rubro5)), risco9("M94 84 Q108 88 104 104 M88 90 Q98 100 90 112", rubro5, 5)]),
-    lista_suspeitos: () => fuga([r(18, 8, 84, 106, madeira5, 5), r(25, 20, 70, 88, "#fff8e6", 2), r(44, 4, 32, 14, acoEsc5, 4), [34, 58, 82].map((y, i) => r(31, y, 18, 18, ["#ffd9a0", "#c9e8ff", "#e0c9ff"][i], 2) + dot(40, y + 7, 4.4, noite3) + flat(`M32 ${y + 17} Q40 ${y + 8} 48 ${y + 17}Z`, noite3) + risco9(`M55 ${y + 6} H86 M55 ${y + 13} H76`, INK, 3)).join(""), e(41, 67, 15, 14, "none", `stroke="${rubro5}" stroke-width="4.6"`), text(83, 78, 20, "?", rubro5)]),
-    mestre_woo: () => dojo2([corpo5("#c22c40", 92), p("M44 92 L60 120 L76 92", noiteE2), human({ skin: "#e3b184", dark: "#c4905f", mood: "bravo", mouth: "M50 82 H70" }), p("M34 44 Q36 22 60 22 Q84 22 86 44 Q60 34 34 44Z", noiteE2), e(60, 14, 11, 9, noiteE2), risco9("M32 38 H88", ouro5, 6), p("M50 75 Q38 76 34 100 M70 75 Q82 76 86 100", "none", 'stroke-width="5"'), p("M58 88 Q60 108 62 88Z", noiteE2), g("translate(102 84)", p("M-12 8 Q-16 -10 -4 -12 L-4 -24 Q0 -28 4 -24 V-12 L10 -18 Q16 -16 12 -6 L8 12Z", "#e3b184")), risco9("M106 44 Q118 54 110 66 M92 48 Q100 54 96 62", ouro5, 4)]),
-    crime_perfeito: () => fuga([p("M34 84 Q32 40 52 34 Q48 14 60 14 Q74 14 70 34 Q90 40 86 84 L78 112 H66 L60 90 L54 112 H42Z", "none", 'stroke="#fff" stroke-width="6" stroke-dasharray="10 6"'), g("rotate(-9 60 62)", r(-10, 54, 140, 16, ouro5, 0) + text(60, 67, 13, "NADA PARA VER", INK, "", 112)), nota3(8, 92, 22, 20, -8, ouro5), text(19, 107, 14, "1"), e(92, 96, 15, 15, "#c9f2ff", 'fill-opacity=".6"'), linha6("M103 107 L116 120", madeira5, 6)])
+    mestra_disfarces: () => dojo2([corpo5("#b83a5a", 94), p("M24 60 Q18 14 60 12 Q102 14 96 60 L92 88 H28Z", "#2a2233"), human({ mouth: "M48 78 Q60 88 72 78" }), p("M34 46 Q40 22 62 26 Q84 24 86 46 Q70 34 60 36 Q48 34 34 46Z", "#2a2233"), g("translate(34 0)", p("M28 34 Q46 26 64 36 L60 74 Q46 84 34 70Z", "#fff") + p("M36 50 Q41 45 46 51 M52 52 Q56 48 60 54", "none", 'stroke-width="3.6"') + p("M39 62 Q47 70 55 64", rubro5) + dot(37, 60, 3, "#ff9ec4")), linha6("M92 80 L98 112", madeira5, 5), p("M12 40 L4 58 L20 60Z", ouro6), e(14, 84, 9, 11, "#7bd15a"), dot(11, 82, 2), dot(17, 82, 2)]),
+    nunchaku: () => fuga([g("rotate(-32 34 66)", r(24, 34, 18, 66, rubro5, 6) + r(24, 42, 18, 7, ouro6, 1) + r(24, 84, 18, 7, ouro6, 1)), g("rotate(38 86 62)", r(78, 28, 18, 66, rubro5, 6) + r(78, 36, 18, 7, ouro6, 1) + r(78, 78, 18, 7, ouro6, 1)), p("M20 36 Q50 4 104 34", "none", 'stroke-width="9"'), p("M20 36 Q50 4 104 34", "none", `stroke="${aco5}" stroke-width="4" stroke-dasharray="7 4"`), risco9("M52 104 Q62 112 74 106 M56 92 Q62 98 70 94", "#d9ccff", 4)]),
+    saida_emergencia: () => fuga([r(16, 14, 88, 96, "#1f7a4a", 5), r(24, 38, 40, 72, "#e8fff0", 2), r(20, 16, 80, 18, "#2fae6a", 3), text(60, 30, 14, "SAÍDA", "#fff", "", 62), e(72, 54, 7.5, 7.5, noite4), p("M70 62 L56 76 L66 84 L58 102 M68 72 L82 82 M66 66 L52 62 M66 84 L78 98", "none", 'stroke-width="8"'), seta(92, 66, 0.8, ouro6)]),
+    golpe_costas: () => fuga([p("M22 124 Q24 70 46 62 Q36 24 60 20 Q84 24 74 62 Q96 70 98 124Z", "#5a6a8f"), flat("M96 122 Q94 74 74 64 Q82 30 64 22 Q74 60 78 122Z", "#43507a"), p("M60 70 V122", "none", 'stroke-width="3"'), g("rotate(28 74 72)", p("M68 78 V28 L74 14 L80 28 V78Z", aco5) + r(60, 26, 28, 0, aco5, 0) + r(60, -2, 28, 8, ouro6, 2) + r(69, -24, 10, 24, madeira5, 3)), p("M58 84 L48 74 M72 92 L82 102 M50 96 L38 98", "none", `stroke="${rubro5}" stroke-width="5"`)]),
+    dupla_assalto: () => dojo2([g("translate(-22 14) scale(.82)", troncoN2("#8f3a3a", "#eab690") + capuz2("#b84a4a", "#8a3030") + olhos5(48, 72, 55, 6.4, 3)), g("translate(42 14) scale(.82)", troncoN2("#2f6b57", "#c98a5c") + capuz2("#3f8a70", "#2c6552", "#c98a5c") + olhos5(48, 72, 55, 6.4, -3) + bravas3(48, 72, 45)), p("M50 104 L60 92 L70 104 L60 116Z", ouro6)]),
+    especialista_cofres: () => dojo2([r(70, 34, 52, 74, "#7a859c", 6), e(96, 70, 15, 15, aco5), p("M96 58 V82 M84 70 H108", "none", 'stroke-width="4"'), g("translate(-14 6)", corpo5("#3a3f5c", 94) + human({ skin: "#c98a5c", dark: "#a86d42", look: false, mouth: "M50 80 Q58 84 68 78" }) + p("M32 46 Q34 18 60 18 Q86 18 88 46 Q60 36 32 46Z", noite4) + olhos5(48, 72, 58, 6.4, 3) + p("M28 60 Q22 80 40 100 M92 60 Q104 76 104 74", "none", `stroke="${acoEsc5}" stroke-width="5"`) + e(107, 72, 8, 8, ouro6))]),
+    chefe_cla: () => dojo2([corpo5("#2a2233", 90), p("M40 92 L60 122 L80 92", rubro5), p("M26 60 Q20 18 60 16 Q100 18 94 60 L90 84 H30Z", noiteE2), human({ skin: "#d9a577", dark: "#b88252", mood: "bravo", mouth: "M50 82 Q60 78 70 82" }), p("M33 44 Q60 26 87 44 L88 30 Q60 12 32 30Z", noiteE2), p("M36 24 L30 0 L46 12 L60 -4 L74 12 L90 0 L84 24 Q60 16 36 24Z", ouro6), dot(60, 12, 4, rubro5), risco9("M70 50 L78 72", rubro5, 4), p("M48 72 Q60 66 72 72 Q66 76 60 74 Q54 76 48 72Z", noiteE2), p("M54 88 Q60 104 66 88Z", noiteE2)]),
+    porta_fundos: () => fuga([r(0, 0, 120, 122, "#6b5a72", 0), risco9("M0 22 H26 M94 22 H120 M0 46 H24 M96 46 H120 M0 70 H24 M96 70 H120", "#54465c", 4), r(26, 16, 68, 106, noiteE2, 3), p("M26 16 L66 28 V122 H26Z", "#4f8a5a"), r(34, 40, 22, 26, "#3d6e47", 2), dot(58, 78, 4.5, ouro6), eyes(e(76, 58, 5, 6, "#fff") + e(88, 58, 5, 6, "#fff") + dot(76, 59, 2.4) + dot(88, 59, 2.4)), e(60, 8, 14, 8, ouro6), fumo(80, 112, 0.8)]),
+    adaga_cerimonial: () => fuga([g("rotate(38 60 60)", p("M52 66 Q44 34 60 4 Q76 34 68 66Z", aco5) + flat("M60 6 Q74 34 67 65 H60Z", acoEsc5) + p("M60 18 V62", "none", `stroke="${rubro5}" stroke-width="3"`) + p("M34 66 Q60 58 86 66 L82 76 Q60 70 38 76Z", ouro6) + r(53, 75, 14, 30, "#7a2f4a", 4) + e(60, 109, 8, 8, ouro6) + dot(60, 109, 3.6, rubro5)), risco9("M94 84 Q108 88 104 104 M88 90 Q98 100 90 112", rubro5, 5)]),
+    lista_suspeitos: () => fuga([r(18, 8, 84, 106, madeira5, 5), r(25, 20, 70, 88, "#fff8e6", 2), r(44, 4, 32, 14, acoEsc5, 4), [34, 58, 82].map((y, i) => r(31, y, 18, 18, ["#ffd9a0", "#c9e8ff", "#e0c9ff"][i], 2) + dot(40, y + 7, 4.4, noite4) + flat(`M32 ${y + 17} Q40 ${y + 8} 48 ${y + 17}Z`, noite4) + risco9(`M55 ${y + 6} H86 M55 ${y + 13} H76`, INK, 3)).join(""), e(41, 67, 15, 14, "none", `stroke="${rubro5}" stroke-width="4.6"`), text(83, 78, 20, "?", rubro5)]),
+    mestre_woo: () => dojo2([corpo5("#c22c40", 92), p("M44 92 L60 120 L76 92", noiteE2), human({ skin: "#e3b184", dark: "#c4905f", mood: "bravo", mouth: "M50 82 H70" }), p("M34 44 Q36 22 60 22 Q84 22 86 44 Q60 34 34 44Z", noiteE2), e(60, 14, 11, 9, noiteE2), risco9("M32 38 H88", ouro6, 6), p("M50 75 Q38 76 34 100 M70 75 Q82 76 86 100", "none", 'stroke-width="5"'), p("M58 88 Q60 108 62 88Z", noiteE2), g("translate(102 84)", p("M-12 8 Q-16 -10 -4 -12 L-4 -24 Q0 -28 4 -24 V-12 L10 -18 Q16 -16 12 -6 L8 12Z", "#e3b184")), risco9("M106 44 Q118 54 110 66 M92 48 Q100 54 96 62", ouro6, 4)]),
+    crime_perfeito: () => fuga([p("M34 84 Q32 40 52 34 Q48 14 60 14 Q74 14 70 34 Q90 40 86 84 L78 112 H66 L60 90 L54 112 H42Z", "none", 'stroke="#fff" stroke-width="6" stroke-dasharray="10 6"'), g("rotate(-9 60 62)", r(-10, 54, 140, 16, ouro6, 0) + text(60, 67, 13, "NADA PARA VER", INK, "", 112)), nota3(8, 92, 22, 20, -8, ouro6), text(19, 107, 14, "1"), e(92, 96, 15, 15, "#c9f2ff", 'fill-opacity=".6"'), linha6("M103 107 L116 120", madeira5, 6)])
   };
   var cacador7 = {
-    binoculo: () => trilha([p("M10 88 Q8 36 36 30 H50 V92 Q44 108 28 106 Q12 104 10 88Z", "#f08a3a"), p("M110 88 Q112 36 84 30 H70 V92 Q76 108 92 106 Q108 104 110 88Z", "#f08a3a"), r(48, 44, 24, 22, "#c4621f", 3), r(30, 18, 22, 16, noite3, 3), r(68, 18, 22, 16, noite3, 3), e(30, 86, 17, 17, "#c9f2ff"), e(90, 86, 17, 17, "#c9f2ff"), pata(30, 87, 0.75), pata(90, 87, 0.75), risco9("M20 60 Q22 46 32 42", "#ffd0a0", 5)]),
+    binoculo: () => trilha([p("M10 88 Q8 36 36 30 H50 V92 Q44 108 28 106 Q12 104 10 88Z", "#f08a3a"), p("M110 88 Q112 36 84 30 H70 V92 Q76 108 92 106 Q108 104 110 88Z", "#f08a3a"), r(48, 44, 24, 22, "#c4621f", 3), r(30, 18, 22, 16, noite4, 3), r(68, 18, 22, 16, noite4, 3), e(30, 86, 17, 17, "#c9f2ff"), e(90, 86, 17, 17, "#c9f2ff"), pata(30, 87, 0.75), pata(90, 87, 0.75), risco9("M20 60 Q22 46 32 42", "#ffd0a0", 5)]),
     mochileiro: () => savana([p("M12 124 V54 Q14 34 34 36 H86 Q106 34 108 54 V124Z", "#3f7a5a"), r(26, 14, 68, 18, "#4a8fe0", 9), risco9("M42 15 V31 M78 15 V31", INK, 3), corpo5("#e8a13a", 98), human({ skin: "#d9a577", dark: "#b88252", mouth: "M46 76 Q60 92 74 76Z" }), p("M33 50 Q30 22 60 24 Q90 22 87 50 Q80 36 60 38 Q40 36 33 50Z", "#7a4326"), risco9("M34 70 Q36 90 60 95 Q84 90 86 70", "#7a4326", 5), risco9("M30 98 V124 M90 98 V124", "#2c5a42", 8)]),
     turista: () => savana([corpo5("#4a8fe0", 94), [[26, 112], [44, 104], [78, 106], [96, 114]].map(([x, y]) => e(x, y, 6, 6, "#ff9ec4")).join(""), human({ mouth: "M50 82 Q60 76 70 82" }), p("M35 46 Q38 26 60 26 Q82 26 85 46 Q60 38 35 46Z", "#d9a03a"), p("M30 34 Q34 8 60 8 Q86 8 90 34Z", "#fff"), p("M22 36 Q60 24 98 36 L92 42 Q60 32 28 42Z", "#fff"), text(84, 22, 22, "?", rubro5), g("rotate(172 60 104)", r(26, 88, 68, 34, "#f3e6bd", 2) + p("M48 88 V122 M72 88 V122", "none", 'stroke-width="2.4"') + risco9("M32 112 Q44 92 56 108 T84 96", rubro5, 3.4))]),
-    lanche_trilha: () => trilha([p("M10 84 L60 26 L110 84Z", "#e8b566"), flat("M18 82 L60 34 L102 82Z", "#fff0c9"), p("M8 82 Q18 74 28 82 T48 82 T68 82 T88 82 T112 82 L106 94 H14Z", verde4), p("M12 92 H108 V98 H12Z", rubro5), p("M10 98 H110 V108 Q60 114 10 108Z", "#e8b566"), dot(46, 62, 3), dot(72, 66, 3), risco9("M72 50 L80 42 M46 74 L40 80", madEsc3, 3), p("M60 26 V8 M60 8 L76 13 L60 19", rubro5)]),
+    lanche_trilha: () => trilha([p("M10 84 L60 26 L110 84Z", "#e8b566"), flat("M18 82 L60 34 L102 82Z", "#fff0c9"), p("M8 82 Q18 74 28 82 T48 82 T68 82 T88 82 T112 82 L106 94 H14Z", verde5), p("M12 92 H108 V98 H12Z", rubro5), p("M10 98 H110 V108 Q60 114 10 108Z", "#e8b566"), dot(46, 62, 3), dot(72, 66, 3), risco9("M72 50 L80 42 M46 74 L40 80", madEsc3, 3), p("M60 26 V8 M60 8 L76 13 L60 19", rubro5)]),
     dardo_tranquilizante: () => trilha([g("rotate(-38 60 60)", r(34, 48, 48, 24, "#c9f2ff", 5) + r(36, 51, 28, 18, "#7bd15a", 3, 'stroke="none"') + p("M82 54 H92 V66 H82Z", acoEsc5) + linha6("M92 60 H116", aco5, 2) + r(26, 44, 10, 32, acoEsc5, 3) + p("M26 60 L4 42 L10 60 L4 78Z", rubro5)), text(86, 100, 26, "Z", "#fff"), text(104, 84, 18, "z", "#fff"), text(26, 28, 20, "z", "#fff")]),
-    jipe: () => savana([r(20, 14, 80, 10, noite3, 4), linha6("M28 22 V48 M92 22 V48", acoEsc5, 4), p("M26 50 L34 28 H86 L94 50Z", "#c9f2ff"), p("M10 96 V60 Q12 48 28 48 H92 Q108 48 110 60 V96Z", "#6f8f4a"), flat("M108 62 V94 H70 Q98 84 98 50 Q108 52 108 62Z", "#557236"), eyes(e(28, 68, 10, 10, "#fff3b8") + e(92, 68, 10, 10, "#fff3b8") + dot(29, 69, 4) + dot(91, 69, 4)), r(44, 58, 32, 22, noite3, 3), risco9("M52 59 V79 M60 59 V79 M68 59 V79", aco5, 3), r(8, 84, 104, 10, acoEsc5, 3), r(36, 86, 48, 15, "#fff8e6", 2), text(60, 97, 10, "ALUGADO"), r(12, 94, 20, 24, noite3, 5), r(88, 94, 20, 24, noite3, 5)]),
-    gorila: () => savana([p("M2 124 Q4 74 40 76 H80 Q116 74 118 124Z", "#3d3a4a"), macaco("#4a4658", "#8a8296"), olhos4(47, 73, 54, 6.4, -2), p("M36 44 Q48 38 58 46 M84 44 Q72 38 62 46", "none", 'stroke-width="6"'), p("M52 66 Q60 60 68 66 Q66 72 60 71 Q54 72 52 66Z", noiteE2), p("M46 78 Q58 92 76 74 Q64 82 46 78Z", "#fff"), p("M80 16 L98 6 L96 24 L110 28 L96 34 L92 24Z", rubro5), risco9("M10 14 L20 24 M4 32 H16 M26 6 L30 16", "#fff", 4)]),
-    ja_vi: () => trilha([p("M24 34 Q6 40 12 76 Q24 86 34 66Z M96 34 Q114 40 108 76 Q96 86 86 66Z", "#8a552b"), p("M28 56 Q26 20 60 20 Q94 20 92 56 L90 78 Q82 98 60 98 Q38 98 30 78Z", "#d99a58"), p("M38 74 Q42 60 60 60 Q78 60 82 74 Q80 90 60 90 Q40 90 38 74Z", "#fff0d4"), olhos4(46, 74, 48, 7.5, 3), e(60, 67, 9, 6.5, INK), risco9("M50 80 Q60 87 70 80", INK, 3.4), risco9("M34 32 Q44 26 52 34 M86 38 Q78 34 70 38", INK, 4), text(20, 26, 26, "?", "#fff"), text(102, 26, 26, "?", "#fff")]),
-    safari_ferias: () => trilha([e(96, 24, 14, 14, ouro5), p("M8 104 L54 28 L100 104Z", "#e8a13a"), flat("M54 30 L98 102 H70Z", "#c47a22"), p("M38 104 L54 56 L70 104Z", noite3), p("M54 28 V10 L72 16 L54 22", rubro5), risco9("M-2 106 H122", "#3f5a24", 7), p("M92 104 L100 86 L108 104Z", "#ff7a3a"), flat("M97 104 L100 94 L104 104Z", ouro5), pata(22, 24, 0.8, "#3f5a24", -18), pata(36, 48, 0.7, "#3f5a24", 14)]),
-    papagaio_tradutor: () => savana([p("M30 124 Q18 80 34 56 Q36 18 66 18 Q98 20 94 58 Q104 90 90 124Z", "#2fae6a"), flat("M88 122 Q100 90 90 58 Q92 32 72 20 Q84 60 72 122Z", "#1f8a50"), p("M44 26 Q48 6 66 8 Q58 14 62 20Z", rubro5), p("M74 50 Q104 48 102 70 Q98 84 84 78 Q90 68 74 66Z", ouro5), eyes(e(62, 48, 12, 12, "#fff") + dot(65, 49, 5)), p("M34 78 Q46 96 40 122", rubro5), risco9("M50 34 Q50 20 66 20 M48 50 Q40 50 42 40", noite3, 4.6), r(38, 42, 13, 18, noite3, 5), p("M4 14 H36 V34 H22 L14 44 V34 H4Z", "#fff"), text(20, 30, 14, "AU?")]),
-    fotografa: () => savana([corpo5("#7a8f4a", 94), p("M26 62 Q22 22 60 20 Q98 22 94 62 L96 92 H24Z", "#a8482a"), human({ skin: "#c98a5c", dark: "#a86d42", look: false, mouth: "M50 84 Q60 90 70 84" }), chapeuSafari(34), r(30, 46, 60, 34, noite3, 6), r(48, 40, 24, 9, noite3, 2), e(60, 63, 14, 14, acoEsc5), e(60, 63, 9, 9, "#4a8fe0"), dot(56, 59, 3, "#fff"), dot(82, 53, 3.4, rubro5), risco9("M102 30 L112 20 M106 42 H118 M96 20 L98 8", "#fff", 5)]),
-    zoologico: () => trilha([r(6, 10, 108, 100, "#8a6a4a", 5), r(16, 20, 88, 80, "#20301a", 2), p("M22 98 Q20 52 48 50 Q78 50 76 98Z", "#8f9bb0"), p("M44 70 Q40 96 50 100 Q58 96 54 74Z", "#a7b2c6"), eyes(e(40, 68, 5, 5.5, "#fff") + dot(41, 69, 2.4) + e(58, 68, 5, 5.5, "#fff") + dot(59, 69, 2.4)), p("M82 98 V52 Q84 40 96 42 V98Z", ouro5), dot(88, 62, 3, madEsc3), dot(92, 76, 3.4, madEsc3), eyes(dot(90, 50, 2.6)), [16, 34, 52, 70, 88, 104].map((x) => linha6(`M${x} 18 V102`, acoEsc5, 3.4)).join(""), g("rotate(-5 60 32)", r(30, 20, 60, 20, "#fff8e6", 2) + text(60, 35, 13, "PSIU!", rubro5))]),
+    jipe: () => savana([r(20, 14, 80, 10, noite4, 4), linha6("M28 22 V48 M92 22 V48", acoEsc5, 4), p("M26 50 L34 28 H86 L94 50Z", "#c9f2ff"), p("M10 96 V60 Q12 48 28 48 H92 Q108 48 110 60 V96Z", "#6f8f4a"), flat("M108 62 V94 H70 Q98 84 98 50 Q108 52 108 62Z", "#557236"), eyes(e(28, 68, 10, 10, "#fff3b8") + e(92, 68, 10, 10, "#fff3b8") + dot(29, 69, 4) + dot(91, 69, 4)), r(44, 58, 32, 22, noite4, 3), risco9("M52 59 V79 M60 59 V79 M68 59 V79", aco5, 3), r(8, 84, 104, 10, acoEsc5, 3), r(36, 86, 48, 15, "#fff8e6", 2), text(60, 97, 10, "ALUGADO"), r(12, 94, 20, 24, noite4, 5), r(88, 94, 20, 24, noite4, 5)]),
+    gorila: () => savana([p("M2 124 Q4 74 40 76 H80 Q116 74 118 124Z", "#3d3a4a"), macaco("#4a4658", "#8a8296"), olhos5(47, 73, 54, 6.4, -2), p("M36 44 Q48 38 58 46 M84 44 Q72 38 62 46", "none", 'stroke-width="6"'), p("M52 66 Q60 60 68 66 Q66 72 60 71 Q54 72 52 66Z", noiteE2), p("M46 78 Q58 92 76 74 Q64 82 46 78Z", "#fff"), p("M80 16 L98 6 L96 24 L110 28 L96 34 L92 24Z", rubro5), risco9("M10 14 L20 24 M4 32 H16 M26 6 L30 16", "#fff", 4)]),
+    ja_vi: () => trilha([p("M24 34 Q6 40 12 76 Q24 86 34 66Z M96 34 Q114 40 108 76 Q96 86 86 66Z", "#8a552b"), p("M28 56 Q26 20 60 20 Q94 20 92 56 L90 78 Q82 98 60 98 Q38 98 30 78Z", "#d99a58"), p("M38 74 Q42 60 60 60 Q78 60 82 74 Q80 90 60 90 Q40 90 38 74Z", "#fff0d4"), olhos5(46, 74, 48, 7.5, 3), e(60, 67, 9, 6.5, INK), risco9("M50 80 Q60 87 70 80", INK, 3.4), risco9("M34 32 Q44 26 52 34 M86 38 Q78 34 70 38", INK, 4), text(20, 26, 26, "?", "#fff"), text(102, 26, 26, "?", "#fff")]),
+    safari_ferias: () => trilha([e(96, 24, 14, 14, ouro6), p("M8 104 L54 28 L100 104Z", "#e8a13a"), flat("M54 30 L98 102 H70Z", "#c47a22"), p("M38 104 L54 56 L70 104Z", noite4), p("M54 28 V10 L72 16 L54 22", rubro5), risco9("M-2 106 H122", "#3f5a24", 7), p("M92 104 L100 86 L108 104Z", "#ff7a3a"), flat("M97 104 L100 94 L104 104Z", ouro6), pata(22, 24, 0.8, "#3f5a24", -18), pata(36, 48, 0.7, "#3f5a24", 14)]),
+    papagaio_tradutor: () => savana([p("M30 124 Q18 80 34 56 Q36 18 66 18 Q98 20 94 58 Q104 90 90 124Z", "#2fae6a"), flat("M88 122 Q100 90 90 58 Q92 32 72 20 Q84 60 72 122Z", "#1f8a50"), p("M44 26 Q48 6 66 8 Q58 14 62 20Z", rubro5), p("M74 50 Q104 48 102 70 Q98 84 84 78 Q90 68 74 66Z", ouro6), eyes(e(62, 48, 12, 12, "#fff") + dot(65, 49, 5)), p("M34 78 Q46 96 40 122", rubro5), risco9("M50 34 Q50 20 66 20 M48 50 Q40 50 42 40", noite4, 4.6), r(38, 42, 13, 18, noite4, 5), p("M4 14 H36 V34 H22 L14 44 V34 H4Z", "#fff"), text(20, 30, 14, "AU?")]),
+    fotografa: () => savana([corpo5("#7a8f4a", 94), p("M26 62 Q22 22 60 20 Q98 22 94 62 L96 92 H24Z", "#a8482a"), human({ skin: "#c98a5c", dark: "#a86d42", look: false, mouth: "M50 84 Q60 90 70 84" }), chapeuSafari(34), r(30, 46, 60, 34, noite4, 6), r(48, 40, 24, 9, noite4, 2), e(60, 63, 14, 14, acoEsc5), e(60, 63, 9, 9, "#4a8fe0"), dot(56, 59, 3, "#fff"), dot(82, 53, 3.4, rubro5), risco9("M102 30 L112 20 M106 42 H118 M96 20 L98 8", "#fff", 5)]),
+    zoologico: () => trilha([r(6, 10, 108, 100, "#8a6a4a", 5), r(16, 20, 88, 80, "#20301a", 2), p("M22 98 Q20 52 48 50 Q78 50 76 98Z", "#8f9bb0"), p("M44 70 Q40 96 50 100 Q58 96 54 74Z", "#a7b2c6"), eyes(e(40, 68, 5, 5.5, "#fff") + dot(41, 69, 2.4) + e(58, 68, 5, 5.5, "#fff") + dot(59, 69, 2.4)), p("M82 98 V52 Q84 40 96 42 V98Z", ouro6), dot(88, 62, 3, madEsc3), dot(92, 76, 3.4, madEsc3), eyes(dot(90, 50, 2.6)), [16, 34, 52, 70, 88, 104].map((x) => linha6(`M${x} 18 V102`, acoEsc5, 3.4)).join(""), g("rotate(-5 60 32)", r(30, 20, 60, 20, "#fff8e6", 2) + text(60, 35, 13, "PSIU!", rubro5))]),
     empregado: () => savana([corpo5("#c9a85a", 96), human({ skin: "#f3c9a8", dark: "#d9a27c", look: false, mouth: "M0 0" }), chapeuSafari(34, "#7a8f4a", "#4f5f2c"), eyes(e(46, 58, 11, 12, "#fff") + e(74, 58, 11, 12, "#fff") + dot(46, 58, 2.6) + dot(74, 58, 2.6)), p("M60 72 Q74 72 72 86 Q60 96 48 86 Q46 72 60 72Z", "#4b1c22"), p("M22 96 Q14 74 32 70 L40 82 Q32 90 36 104Z M98 96 Q106 74 88 70 L80 82 Q88 90 84 104Z", "#f3c9a8"), p("M98 40 Q106 50 98 54 Q90 50 98 40Z M18 46 Q26 56 18 60 Q10 56 18 46Z", "#8fe3ff"), e(100, 112, 7, 7, "none", 'stroke-width="4"')]),
-    cacadora_lendas: () => savana([corpo5("#5a3f7a", 92), p("M24 60 Q18 16 60 16 Q102 16 96 60 L104 100 H88 L84 70 H36 L32 100 H16Z", "#e8e4f0"), human({ skin: "#a86d42", dark: "#8a552f", mood: "bravo", mouth: "M48 78 Q62 86 74 76" }), p("M34 46 Q40 22 60 24 Q80 22 86 46 Q74 34 60 38 Q46 34 34 46Z", "#e8e4f0"), risco9("M34 40 Q60 28 86 40", ouro5, 5), p("M56 32 L60 20 L64 32 L60 38Z", agua2), risco9("M70 66 L80 74 M74 62 L84 70", "#fff", 3), p("M10 18 Q-6 64 14 112", "none", 'stroke-width="9"'), p("M10 18 Q-6 64 14 112", "none", `stroke="${madeira5}" stroke-width="4"`), risco9("M10 18 L14 112", "#fff", 2.4), g("translate(102 98) rotate(8)", r(-15, -14, 30, 26, "#fff", 2) + r(-11, -10, 22, 16, "#4a8fe0", 1) + p("M-8 5 Q0 -12 8 5", noite3))]),
-    parque: () => prop("#3a4f6a", "#46607f", J5([p("M30 122 Q24 84 40 66 Q34 30 64 24 Q100 22 106 44 L104 60 L74 62 Q82 90 78 122Z", "#6fae57"), flat("M76 120 Q80 90 70 62 L102 58 L104 50 L66 52 Q58 84 64 120Z", "#4f8a3a"), p("M70 52 L75 60 L80 52 M84 52 L89 60 L94 51", "#fff"), eyes(e(72, 38, 7, 7, ouro5) + dot(74, 39, 3)), p("M62 29 L80 32", "none", 'stroke-width="5"'), p("M34 74 L22 70 L30 86 L20 88 L30 100", "#4f8a3a"), risco9("M-2 84 H122 M-2 102 H122", ouro5, 3.4), [8, 112].map((x) => linha6(`M${x} 64 V122`, acoEsc5, 7)).join(""), raio(96, 92, 0.7), g("rotate(-6 26 26)", r(4, 12, 44, 26, "#ffd34d", 3) + text(26, 30, 12, "QUASE"))]))
+    cacadora_lendas: () => savana([corpo5("#5a3f7a", 92), p("M24 60 Q18 16 60 16 Q102 16 96 60 L104 100 H88 L84 70 H36 L32 100 H16Z", "#e8e4f0"), human({ skin: "#a86d42", dark: "#8a552f", mood: "bravo", mouth: "M48 78 Q62 86 74 76" }), p("M34 46 Q40 22 60 24 Q80 22 86 46 Q74 34 60 38 Q46 34 34 46Z", "#e8e4f0"), risco9("M34 40 Q60 28 86 40", ouro6, 5), p("M56 32 L60 20 L64 32 L60 38Z", agua2), risco9("M70 66 L80 74 M74 62 L84 70", "#fff", 3), p("M10 18 Q-6 64 14 112", "none", 'stroke-width="9"'), p("M10 18 Q-6 64 14 112", "none", `stroke="${madeira5}" stroke-width="4"`), risco9("M10 18 L14 112", "#fff", 2.4), g("translate(102 98) rotate(8)", r(-15, -14, 30, 26, "#fff", 2) + r(-11, -10, 22, 16, "#4a8fe0", 1) + p("M-8 5 Q0 -12 8 5", noite4))]),
+    parque: () => prop("#3a4f6a", "#46607f", J5([p("M30 122 Q24 84 40 66 Q34 30 64 24 Q100 22 106 44 L104 60 L74 62 Q82 90 78 122Z", "#6fae57"), flat("M76 120 Q80 90 70 62 L102 58 L104 50 L66 52 Q58 84 64 120Z", "#4f8a3a"), p("M70 52 L75 60 L80 52 M84 52 L89 60 L94 51", "#fff"), eyes(e(72, 38, 7, 7, ouro6) + dot(74, 39, 3)), p("M62 29 L80 32", "none", 'stroke-width="5"'), p("M34 74 L22 70 L30 86 L20 88 L30 100", "#4f8a3a"), risco9("M-2 84 H122 M-2 102 H122", ouro6, 3.4), [8, 112].map((x) => linha6(`M${x} 64 V122`, acoEsc5, 7)).join(""), raio(96, 92, 0.7), g("rotate(-6 26 26)", r(4, 12, 44, 26, "#ffd34d", 3) + text(26, 30, 12, "QUASE"))]))
   };
   var passivas2 = {
-    p_peca_sobrando: () => bancada([g("rotate(12 60 60)", p("M20 60 L40 26 H80 L100 60 L80 94 H40Z", ouro5) + e(60, 60, 17, 17, noite3)), text(60, 68, 24, "+1", "#fff")]),
+    p_peca_sobrando: () => bancada([g("rotate(12 60 60)", p("M20 60 L40 26 H80 L100 60 L80 94 H40Z", ouro6) + e(60, 60, 17, 17, noite4)), text(60, 68, 24, "+1", "#fff")]),
     p_garantia_fabrica: () => bancada([p("M28 14 H92 V104 L82 96 L71 104 L60 96 L49 104 L38 96 L28 104Z", "#fff8e6"), risco9("M38 30 H82 M38 42 H70 M38 54 H76", INK, 4), porca(76, 74, 1), text(46, 82, 20, "3x", rubro5)]),
     p_cortina_saida: () => fuga([fumo(60, 82, 2.1), fumo(30, 56, 1.1, "#b9b2cc"), fumo(90, 52, 1.1, "#b9b2cc"), seta(58, 38, 1.5)]),
     p_plano_b: () => fuga([r(24, 18, 72, 84, "#4a8fe0", 4), risco9("M24 36 H96 M24 54 H96 M24 72 H96 M42 18 V102 M60 18 V102 M78 18 V102", "#7fb4f0", 2), text(60, 82, 60, "B", "#fff", 'stroke-width="5"')]),
     p_faro_fino: () => trilha([p("M22 74 Q18 34 60 30 Q102 34 98 74 Q92 96 60 96 Q28 96 22 74Z", "#d99a58"), p("M34 56 Q36 42 60 42 Q84 42 86 56 Q80 76 60 76 Q40 76 34 56Z", INK), dot(48, 60, 6, "#4a3a2a"), dot(72, 60, 6, "#4a3a2a"), e(50, 49, 7, 3.4, "#fff", 'stroke="none"'), risco9("M60 76 V88 M46 88 Q60 96 74 88", INK, 4), risco9("M22 18 Q30 10 26 0 M60 20 Q68 12 62 2 M96 18 Q104 10 98 0", "#fff", 4.6)]),
-    p_carteirinha: () => trilha([g("rotate(-8 60 60)", r(10, 28, 100, 64, "#2fae6a", 7) + r(10, 34, 100, 14, "#1f7a4a", 0) + text(60, 46, 11, "PARQUE", "#fff") + r(20, 54, 26, 30, "#fff", 3) + pata(33, 70, 0.8) + risco9("M54 60 H100 M54 70 H92", "#fff", 4) + text(92, 87, 15, "-2", ouro5))])
+    p_carteirinha: () => trilha([g("rotate(-8 60 60)", r(10, 28, 100, 64, "#2fae6a", 7) + r(10, 34, 100, 14, "#1f7a4a", 0) + text(60, 46, 11, "PARQUE", "#fff") + r(20, 54, 26, 30, "#fff", 3) + pata(33, 70, 0.8) + risco9("M54 60 H100 M54 70 H92", "#fff", 4) + text(92, 87, 15, "-2", ouro6))])
   };
   var terceirosArte = { ...hacker6, ...shinobi7, ...cacador7, ...passivas2 };
 
@@ -12365,7 +13154,7 @@ ${caixas}<path d="M88 288q14-26 24-6t24-4 26 0 30-4" fill="none" stroke="#3d4aa8
   };
 
   // src/ui/art/index.js
-  var ART = { ...eghoulArte, ...terceirosArte, ...cacador4, ...cacadorRecompensas, ...neutras2, ...ratos, ...lobos, ...gosmas, ...goblins, ...esqueletos, ...cogumelos, ...brejo, ...trolls, ...passivas, ...shinobi6, ...hacker4, ...mimico, ...disco, ...vampiro, ...silverpawn, ...especiais4, ...medusa, ...flautista, ...abobora, ...passivasBoss, ...compra, ...paladino, ...feiticeira, ...arqueira, ...loja, ...grupos, ...linceArte, ...cobraArte, ...contrarioArte, ...blablaArte, ...novosArte, ...descobertasArte, ...rodolfArte, ...planilha };
+  var ART = { ...eghoulArte, ...eghoul2Arte, ...terceirosArte, ...cacador4, ...cacadorRecompensas, ...neutras2, ...ratos, ...lobos, ...gosmas, ...goblins, ...esqueletos, ...cogumelos, ...brejo, ...trolls, ...passivas, ...shinobi6, ...hacker4, ...mimico, ...disco, ...vampiro, ...silverpawn, ...especiais4, ...medusa, ...flautista, ...abobora, ...passivasBoss, ...compra, ...paladino, ...feiticeira, ...arqueira, ...loja, ...grupos, ...linceArte, ...cobraArte, ...contrarioArte, ...blablaArte, ...novosArte, ...descobertasArte, ...rodolfArte, ...planilha };
   var portrait = (id, icon) => ART[id]?.() ?? `<span class="emoji">${icon}</span>`;
   var drawn = () => Object.keys(ART);
 
@@ -12467,6 +13256,19 @@ ${caixas}<path d="M88 288q14-26 24-6t24-4 26 0 30-4" fill="none" stroke="#3d4aa8
       discard: (ev) => {
         (atual ?? abre3("outro", ev.side, null)).r.push({ q: "c:" + ev.id, x: [t("descartada")], n: passo2 });
       },
+      remove: (ev) => {
+        for (const id of ev.ids) (atual ?? abre3("outro", ev.side, null)).r.push({ q: "c:" + id, x: [t("removida do descarte")], n: passo2 });
+      },
+      mill: (ev) => {
+        (atual ?? abre3("outro", ev.side, null)).r.push({ q: "c:" + ev.id, x: [t("do baralho para o descarte")], n: passo2 });
+      },
+      bury: (ev) => {
+        for (const id of ev.ids) (atual ?? abre3("outro", ev.side, null)).r.push({ q: "c:" + id, x: [t("entrou no descarte")], n: passo2 });
+      },
+      gossip: (ev) => {
+        (atual ?? abre3("outro", ev.side, null)).r.push({ q: "c:" + ev.id, x: [t("entrou no descarte")], n: passo2 });
+      },
+      revive: (ev) => em2(ev.uid, { x: t("voltou do descarte") }),
       burn: (ev) => atual?.r.push({ q: ev.side === "player" ? "c:" + ev.id : "mao", x: [t("mão cheia")], n: passo2 })
     };
     const MUDOS = /* @__PURE__ */ new Set(["turn", "end", "field", "arrow", "paw", "boom", "stress", "copy"]);
@@ -12793,7 +13595,7 @@ ${moeda(796, 922)}${moeda(768, 934)}${moeda(806, 942)}</g>`);
   var em = (x, y, s, h, vira = 1) => `<g transform="translate(${x} ${y}) scale(${s * vira} ${s})">${h}</g>`;
   var rep = (n, f) => Array.from({ length: n }, (_, i) => f(i)).join("");
   var sorte = (s) => () => (s = Math.imul(s, 48271) % 2147483647, (s & 65535) / 65536);
-  var ceu3 = (a, b2) => `<rect x="-960" y="-540" width="3840" height="800" fill="${b2}"/><rect x="-960" y="-540" width="3840" height="560" fill="${a}"/><path d="M-960 20Q-700 60-420 24T120 30T660 22T1200 34T1760 20T2300 34T2880 22V-20H-960z" fill="${a}"/>`;
+  var ceu4 = (a, b2) => `<rect x="-960" y="-540" width="3840" height="800" fill="${b2}"/><rect x="-960" y="-540" width="3840" height="560" fill="${a}"/><path d="M-960 20Q-700 60-420 24T120 30T660 22T1200 34T1760 20T2300 34T2880 22V-20H-960z" fill="${a}"/>`;
   var estrelas = (n, s, c = "#ffe9d0") => {
     const r2 = sorte(s);
     return rep(n, () => `<circle cx="${(r2() * 3840 - 960).toFixed(0)}" cy="${(r2() * 700 - 530).toFixed(0)}" r="${(2 + r2() * 3).toFixed(1)}" fill="${c}" opacity="${(0.4 + r2() * 0.5).toFixed(2)}"/>`);
@@ -12822,7 +13624,7 @@ ${moeda(796, 922)}${moeda(768, 934)}${moeda(806, 942)}</g>`);
   };
   var tufo = (c) => `<path d="M-20 2Q-20-14-28-22Q-12-18-8-6Q-8-26-2-36Q6-22 6-6Q12-20 26-22Q18-12 18 2z" fill="${c}" ${o2(4)}/>`;
   var flor = (c, h) => `<path d="M0 4V-22" stroke="${h}" stroke-width="5" stroke-linecap="round"/><path d="M0-40q9-6 10 4q10 5 1 11q-3 10-11 4q-9 6-11-4q-9-6 1-11q1-10 10-4z" fill="${c}" ${o2(3.5)}/><circle cy="-29" r="4" fill="#f4be3f"/>`;
-  var pedra = (c) => `<path d="M-34 4Q-40-16-20-26Q2-36 22-22Q38-12 34 4z" fill="${c}" ${o2(5)}/><path d="M-20-12Q-8-24 8-20" fill="none" stroke="#ffffff" stroke-opacity=".28" stroke-width="5" stroke-linecap="round"/>`;
+  var pedra2 = (c) => `<path d="M-34 4Q-40-16-20-26Q2-36 22-22Q38-12 34 4z" fill="${c}" ${o2(5)}/><path d="M-20-12Q-8-24 8-20" fill="none" stroke="#ffffff" stroke-opacity=".28" stroke-width="5" stroke-linecap="round"/>`;
   var vinheta = (k, f = 0.8) => `<defs><radialGradient id="vg${k}" cx=".5" cy=".49" r=".42"><stop offset=".45" stop-color="${K}" stop-opacity="0"/><stop offset="1" stop-color="${K}" stop-opacity="${f}"/></radialGradient><linearGradient id="vb${k}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${K}" stop-opacity="0"/><stop offset="1" stop-color="${K}" stop-opacity=".62"/></linearGradient></defs><rect x="-960" y="-540" width="3840" height="2160" fill="url(#vg${k})"/><rect x="-960" y="800" width="3840" height="280" fill="url(#vb${k})"/><rect x="-960" y="1079" width="3840" height="541" fill="${K}" opacity=".62"/>`;
   var FY = [252, 284, 324, 376, 444, 530, 640, 780, 960, 1190, 1620];
   var px = (u, y) => (960 + u * (y + 90) / 340).toFixed(0);
@@ -12846,7 +13648,7 @@ ${moeda(796, 922)}${moeda(768, 934)}${moeda(806, 942)}</g>`);
   var moita = (c, d) => `<path d="M-74 4C-104-4-96-46-64-46C-58-84-8-88 4-62C26-84 70-70 66-40C98-40 100 0 74 4z" fill="${c}" ${o2()}/><path d="M-74 4C-90 0-94-12-90-24C-50-8 40-8 90-26C96-10 88 2 74 4z" fill="${d}"/>`;
   var cerca = (n, c) => `<path d="M0-52H${n * 60}M0-26H${n * 60}" stroke="${K}" stroke-width="20"/><path d="M0-52H${n * 60}M0-26H${n * 60}" stroke="${c}" stroke-width="9"/>` + rep(n + 1, (i) => `<path d="M${i * 60 - 10} 4V-64L${i * 60}-76L${i * 60 + 10}-64V4z" fill="${c}" ${o2(5)}/>`);
   var casa = (p2, t2, luz5) => `<path d="M-70 4V-90H70V4z" fill="${p2}" ${o2()}/><path d="M-92-84L0-168L92-84z" fill="${t2}" ${o2()}/><path d="M38-134V-176H58V-116" fill="${p2}" ${o2()}/><path d="M-50-66H-14V-30H-50zM16 4V-54Q34-70 52-54V4z" fill="${luz5}" ${o2(5)}/><path d="M-32-66V-30M-50-48H-14" stroke="${K}" stroke-width="4"/>`;
-  var lapide = (c, t2 = 0) => `<path d="M-46 6Q0-8 46 6z" fill="${K}" opacity=".35"/>` + (t2 % 3 === 1 ? `<path d="M-11 4V-52H-38V-76H-11V-108H11V-76H38V-52H11V4z" fill="${c}" ${o2()}/>` : `<path d="M-36 4V-66Q-34-104 0-106Q34-104 36-66V4z" fill="${c}" ${o2()}/><path d="M20 4V-70Q18-92 4-105Q34-102 36-66V4z" fill="${K}" opacity=".16"/>` + (t2 % 3 ? `<path d="M-14-66L4-50L-8-38L6-20" fill="none" ${o2(4)}/>` : `<path d="M-16-66H14M-16-48H8" ${o2(4)} opacity=".6"/>`));
+  var lapide2 = (c, t2 = 0) => `<path d="M-46 6Q0-8 46 6z" fill="${K}" opacity=".35"/>` + (t2 % 3 === 1 ? `<path d="M-11 4V-52H-38V-76H-11V-108H11V-76H38V-52H11V4z" fill="${c}" ${o2()}/>` : `<path d="M-36 4V-66Q-34-104 0-106Q34-104 36-66V4z" fill="${c}" ${o2()}/><path d="M20 4V-70Q18-92 4-105Q34-102 36-66V4z" fill="${K}" opacity=".16"/>` + (t2 % 3 ? `<path d="M-14-66L4-50L-8-38L6-20" fill="none" ${o2(4)}/>` : `<path d="M-16-66H14M-16-48H8" ${o2(4)} opacity=".6"/>`));
   var abob = (c, d, cara) => `<path d="M-6-52Q-8-72 8-80L16-72Q6-66 8-52z" fill="#5a7a4a" ${o2(5)}/><path d="M0-56C40-70 66-48 62-22C58 6 30 8 0 6C-30 8-58 6-62-22C-66-48-40-70 0-56z" fill="${c}" ${o2()}/><path d="M-22-56Q-42-24-22 4M22-56Q42-24 22 4M0-54V4" fill="none" stroke="${d}" stroke-width="5"/>` + (cara ? `<path d="M-34-30L-14-36L-18-20zM34-30L14-36L18-20zM-32-12L-16-8L-8-14L0-6L8-14L16-8L32-12Q20 4 0 4T-32-12z" fill="#ffe08a" ${o2(4)}/>` : "");
   var tocha = `<path d="M-9 0L-6-62H6L9 0z" fill="#8a5638" ${o2(5)}/><path d="M-16-58H16L12-76H-12z" fill="#5a5878" ${o2(5)}/><circle cy="-104" r="78" fill="#ffb347" opacity=".13"/><circle cy="-104" r="48" fill="#ffb347" opacity=".2"/><path d="M0-146Q26-116 20-94Q14-76 0-76Q-16-76-20-94Q-22-110-8-122Q-4-130 0-146z" fill="#f08a3c" ${o2(5)}/><path d="M2-116Q14-98 8-86Q0-78-7-86Q-10-98 2-116z" fill="#ffe08a"/>`;
   var barril = (c) => `<path d="M-36 4Q-48-44-36-92H36Q48-44 36 4z" fill="${c}" ${o2()}/><path d="M-41-66H41M-41-22H41" stroke="${K}" stroke-width="13"/><path d="M-40-66H40M-40-22H40" stroke="#8b92ab" stroke-width="5"/>`;
@@ -12873,42 +13675,42 @@ ${moeda(796, 922)}${moeda(768, 934)}${moeda(806, 942)}</g>`);
   var estatua = (x, y, q, b2) => `<g transform="translate(${x} ${y}) scale(${q},1)" fill="#8f89ad" stroke="#1a1020" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"><path d="M-62 0h124v26h-124z" fill="#766f96"/><path d="M-34 0q-8-92 4-150q30-16 60 0q12 58 4 150z"/><path d="M-30-60L30-128M-32-20L32-90" stroke-width="4" opacity=".6"/><path d="${b2}" fill="none" stroke-width="30"/><path d="${b2}" fill="none" stroke="#8f89ad" stroke-width="17"/><circle cy="-186" r="33"/><path d="M-12-190h6M10-190h6" stroke-width="6"/><circle cy="-170" r="7" fill="#4b4566"/><path d="M-20-212L2-268L24-210z" fill="#c76a92"/></g>`;
   var L6 = {
     // Lobo Solitário: campo à noite, com o condomínio que reclama do barulho lá no fundo.
-    patio: () => ceu3("#2b3068", "#454a86") + estrelas(70, 11) + lua2(1500, 92, 62) + nuvem2(180, 170, 1, "#565b98") + nuvem2(1240, 40, 0.8, "#3a3f7a") + nuvem2(2200, 80, 1.3, "#3a3f7a") + morro(236, 34, "#3a4a78", 1) + [[-520, 0.8], [96, 0.62], [300, 0.74], [1360, 0.6], [1700, 0.7], [2260, 0.9]].map(([x, s], i) => em(x, 252, s, casa(["#6d6a9c", "#7d6a8e"][i % 2], ["#8a4a62", "#5a4a82"][i % 2], i % 3 ? "#ffd88f" : "#4a4a78"))).join("") + chao("#3f6a68", "#548478", "#335a5e") + em(-960, 306, 0.9, cerca(24, "#8a6a72")) + em(1420, 306, 0.9, cerca(28, "#8a6a72")) + espalha(46, 5, (r2, i) => i % 6 === 0 ? pedra("#6b7098") : i % 5 === 0 ? flor("#c9bcf0", "#335a5e") : tufo("#5f9a84")) + em(1800, 470, 1.15, arvore("#6a4a5a", "#3f7a72", "#326460")) + em(70, 440, 1, moita("#3f7a72", "#326460")),
+    patio: () => ceu4("#2b3068", "#454a86") + estrelas(70, 11) + lua2(1500, 92, 62) + nuvem2(180, 170, 1, "#565b98") + nuvem2(1240, 40, 0.8, "#3a3f7a") + nuvem2(2200, 80, 1.3, "#3a3f7a") + morro(236, 34, "#3a4a78", 1) + [[-520, 0.8], [96, 0.62], [300, 0.74], [1360, 0.6], [1700, 0.7], [2260, 0.9]].map(([x, s], i) => em(x, 252, s, casa(["#6d6a9c", "#7d6a8e"][i % 2], ["#8a4a62", "#5a4a82"][i % 2], i % 3 ? "#ffd88f" : "#4a4a78"))).join("") + chao("#3f6a68", "#548478", "#335a5e") + em(-960, 306, 0.9, cerca(24, "#8a6a72")) + em(1420, 306, 0.9, cerca(28, "#8a6a72")) + espalha(46, 5, (r2, i) => i % 6 === 0 ? pedra2("#6b7098") : i % 5 === 0 ? flor("#c9bcf0", "#335a5e") : tufo("#5f9a84")) + em(1800, 470, 1.15, arvore("#6a4a5a", "#3f7a72", "#326460")) + em(70, 440, 1, moita("#3f7a72", "#326460")),
     // Slime: galeria do esgoto, com canos e poças verdes.
     esgoto: () => blocos("#2f6064", "#37696b") + `<path d="M-960 40h3840" stroke="${K}" stroke-width="58"/><path d="M-960 40h3840" stroke="#7a8a5a" stroke-width="44"/><path d="M-960 30h3840" stroke="#a3b574" stroke-width="8" opacity=".7"/>` + [-700, 60, 1210, 1900, 2500].map((x) => `<rect x="${x}" y="6" width="34" height="68" rx="6" fill="#93a468" ${o2()}/>`).join("") + [-420, 210, 1500, 2240].map((x) => em(x, 250, 1, `<path d="M-104 0V-70Q-100-160 0-162Q100-160 104-70V0z" fill="#4f8080" ${o2(7)}/><path d="M-78 0V-66Q-74-134 0-136Q74-134 78-66V0z" fill="#12282c" ${o2()}/><path d="M-40-128V0M0-136V0M40-128V0" ${o2(9)}/><path d="M-60 6Q-50-34-20-28Q0-46 24-26Q52-32 60 6z" fill="#86d86a" ${o2()}/>`)).join("") + piso("#3f7a72", "#47857b") + [[210, 372, 190, 40], [1580, 384, 220, 44], [-440, 420, 260, 50], [2330, 420, 260, 50], [1760, 700, 180, 44], [70, 560, 120, 30], [960, 860, 280, 34]].map(([x, y, a, b2]) => `<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b2}" fill="#6cc05a" ${o2()}/><ellipse cx="${x - a * 0.1}" cy="${y - b2 * 0.16}" rx="${a * 0.78}" ry="${b2 * 0.62}" fill="#8fe070"/><ellipse cx="${x - a * 0.4}" cy="${y - b2 * 0.3}" rx="${a * 0.16}" ry="${b2 * 0.16}" fill="#d6ffb0"/>`).join("") + em(1880, 520, 1, barril("#6a7a4a")),
     // Goblins: a loja de penhores, cheia de coisa dos outros.
     penhor: () => `<rect x="-960" y="-540" width="3840" height="792" fill="#5c4030"/>` + rep(20, (i) => `<rect x="${-960 + i * 192}" y="-540" width="96" height="792" fill="#664836"/>`) + [-700, 180, 1530, 2380].map((x, q) => em(x, 0, 1, `<path d="M-190 130H190V152H-190zM-190 14H190V36H-190z" fill="#8a5a3a" ${o2()}/>` + em(-130, 128, 0.6, barril("#a8673c")) + em(-40, 128, 0.6, `<path d="M-30 2Q-60-30-30-62V-84H30V-62Q60-30 30 2z" fill="#5aa89a" ${o2(8)}/>`) + em(50, 128, 0.55, bau2) + em(136, 128, 0.6, `<path d="M-26 2H26L12-20V-52H44V-108H-44V-52H-12V-20z" fill="#e0a63a" ${o2(8)}/>`) + em(-120, 12, 0.55, caixote("#a8673c")) + em(110, 12, 0.6, `<circle cy="-46" r="46" fill="#d8c8a0" ${o2(8)}/><path d="M0-76V-46L20-34" fill="none" ${o2(7)}/>`))).join("") + `<path d="M-960 214h3840v40h-3840z" fill="#7a4a30" ${o2()}/>` + piso("#7f6046", "#8a6a4e") + `<ellipse cx="960" cy="618" rx="600" ry="232" fill="#8a3f4e" ${o2()}/><ellipse cx="960" cy="618" rx="556" ry="208" fill="none" stroke="#e0a63a" stroke-width="7" opacity=".7"/><ellipse cx="960" cy="618" rx="520" ry="190" fill="#9c4c58"/>` + em(1780, 440, 1.1, bau2) + em(1890, 540, 1.1, caixote("#a8673c")) + em(100, 420, 1.1, barril("#a8673c")) + em(10, 470, 1.1, caixote("#b57a4a")) + [[1650, 450], [1690, 470], [1640, 478], [200, 452], [230, 470], [1720, 640], [1700, 660]].map(([x, y]) => `<ellipse cx="${x}" cy="${y}" rx="17" ry="9" fill="#f4be3f" ${o2(4)}/>`).join(""),
     // Esqueletos: o cemitério da festa.
-    cemiterio: () => ceu3("#2a2a5e", "#4c4580") + estrelas(50, 23) + lua2(1560, 84, 70, "#dfe6c8") + nuvem2(1420, 130, 1, "#3d3a72") + nuvem2(260, 60, 1.1, "#3d3a72") + morro(240, 30, "#3a3a68", 2) + em(150, 250, 0.95, `<path d="M-90 4V-110H90V4z" fill="#6a688e" ${o2()}/><path d="M-112-104L0-176L112-104z" fill="#565478" ${o2()}/><path d="M-28 4V-56Q0-86 28-56V4z" fill="#221e3c" ${o2()}/><path d="M0-176V-214M-14-200H14" ${o2(9)}/><path d="M-70 4V-100M70 4V-100" ${o2(8)}/>`) + [-640, 1700, 2400].map((x, i) => em(x, 254, 0.9 + i * 0.1, seca("#3a3050"))).join("") + `<path d="M-960 236h3840M-960 176h3840" stroke="${K}" stroke-width="7"/>` + rep(96, (i) => `<path d="M${-950 + i * 40} 252V${166 - i % 2 * 8}" stroke="${K}" stroke-width="7" stroke-linecap="round"/>`) + chao("#456a62", "#587f70", "#385852", 9) + [[60, 330, 0.8, 0], [230, 350, 0.85, 1], [400, 322, 0.7, 2], [1500, 330, 0.75, 1], [1660, 356, 0.9, 0], [1830, 336, 0.8, 2], [40, 480, 1.15, 2], [1850, 500, 1.25, 0], [1880, 790, 1.4, 0], [-160, 420, 1, 1], [-340, 350, 0.9, 0], [-420, 560, 1.3, 2], [2080, 400, 1, 1], [2260, 350, 0.9, 2], [2300, 580, 1.4, 0]].map(([x, y, s, t2]) => em(x, y, s, lapide(t2 % 2 ? "#8f93ae" : "#a3a6bc", t2))).join("") + espalha(40, 8, (r2, i) => i % 7 === 0 ? `<path d="M-26-4L22-18" stroke="${K}" stroke-width="17" stroke-linecap="round"/><path d="M-26-4L22-18" stroke="#e8e2d0" stroke-width="8" stroke-linecap="round"/><g fill="#e8e2d0" ${o2(3.5)}><circle cx="-29" cy="-9" r="6"/><circle cx="-26" cy="2" r="6"/><circle cx="22" cy="-24" r="6"/><circle cx="26" cy="-13" r="6"/></g>` : tufo("#6a9a80")),
+    cemiterio: () => ceu4("#2a2a5e", "#4c4580") + estrelas(50, 23) + lua2(1560, 84, 70, "#dfe6c8") + nuvem2(1420, 130, 1, "#3d3a72") + nuvem2(260, 60, 1.1, "#3d3a72") + morro(240, 30, "#3a3a68", 2) + em(150, 250, 0.95, `<path d="M-90 4V-110H90V4z" fill="#6a688e" ${o2()}/><path d="M-112-104L0-176L112-104z" fill="#565478" ${o2()}/><path d="M-28 4V-56Q0-86 28-56V4z" fill="#221e3c" ${o2()}/><path d="M0-176V-214M-14-200H14" ${o2(9)}/><path d="M-70 4V-100M70 4V-100" ${o2(8)}/>`) + [-640, 1700, 2400].map((x, i) => em(x, 254, 0.9 + i * 0.1, seca("#3a3050"))).join("") + `<path d="M-960 236h3840M-960 176h3840" stroke="${K}" stroke-width="7"/>` + rep(96, (i) => `<path d="M${-950 + i * 40} 252V${166 - i % 2 * 8}" stroke="${K}" stroke-width="7" stroke-linecap="round"/>`) + chao("#456a62", "#587f70", "#385852", 9) + [[60, 330, 0.8, 0], [230, 350, 0.85, 1], [400, 322, 0.7, 2], [1500, 330, 0.75, 1], [1660, 356, 0.9, 0], [1830, 336, 0.8, 2], [40, 480, 1.15, 2], [1850, 500, 1.25, 0], [1880, 790, 1.4, 0], [-160, 420, 1, 1], [-340, 350, 0.9, 0], [-420, 560, 1.3, 2], [2080, 400, 1, 1], [2260, 350, 0.9, 2], [2300, 580, 1.4, 0]].map(([x, y, s, t2]) => em(x, y, s, lapide2(t2 % 2 ? "#8f93ae" : "#a3a6bc", t2))).join("") + espalha(40, 8, (r2, i) => i % 7 === 0 ? `<path d="M-26-4L22-18" stroke="${K}" stroke-width="17" stroke-linecap="round"/><path d="M-26-4L22-18" stroke="#e8e2d0" stroke-width="8" stroke-linecap="round"/><g fill="#e8e2d0" ${o2(3.5)}><circle cx="-29" cy="-9" r="6"/><circle cx="-26" cy="2" r="6"/><circle cx="22" cy="-24" r="6"/><circle cx="26" cy="-13" r="6"/></g>` : tufo("#6a9a80")),
     // Cogumelo: a horta suspeita, no fim da tarde.
-    horta: () => ceu3("#8a5a78", "#d08a72") + `<circle cx="1530" cy="190" r="84" fill="#ffd88f" ${o2()}/>` + nuvem2(240, 40, 1.2, "#a86f80") + nuvem2(1240, 60, 0.9, "#a86f80") + nuvem2(2300, 40, 1.2, "#a86f80") + morro(238, 36, "#7a5a6a", 0) + em(180, 252, 0.9, casa("#c98a6a", "#7a4a5a", "#ffe08a")) + em(1720, 256, 0.8, arvore("#6a4a4a", "#8a8a4a", "#74743e")) + em(-420, 256, 1, arvore("#6a4a4a", "#8a8a4a", "#74743e")) + em(2300, 256, 1, arvore("#6a4a4a", "#8a8a4a", "#74743e")) + chao("#7a7a4c", "#92905c", "#66683e", 13) + em(-960, 300, 0.85, cerca(26, "#b58a62")) + em(1390, 300, 0.85, cerca(30, "#b58a62")) + [[190, 390, 1], [150, 450, 1.25], [1690, 392, 1], [1760, 452, 1.25], [-420, 400, 1.2], [2360, 400, 1.2]].map(([x, y, s]) => em(x, y, s, `<ellipse rx="170" ry="22" fill="#5a4038" ${o2()}/>` + rep(5, (i) => em(-124 + i * 62, 2, 0.62, i % 3 === 1 ? `<path d="M0-12Q-34-60-14-84Q-4-60 0-46Q2-72 18-90Q32-60 0-12z" fill="#7aa85a" ${o2(7)}/><path d="M-17-12Q0-26 17-12L4 12H-4z" fill="#f08a3c" ${o2(7)}/>` : `<path d="M-46 4Q-60-40-22-46Q0-70 24-46Q60-38 46 4z" fill="#8fbf6a" ${o2(7)}/><path d="M0 0V-40M0-14L-22-30M0-14L22-30" fill="none" ${o2(4)}/>`)))).join("") + em(1830, 640, 1.25, cogu("#9a5ab0")) + em(1896, 668, 0.9, cogu("#c76a92")) + em(64, 330, 0.7, cogu("#c76a92")) + em(1560, 330, 0.62, cogu("#9a5ab0")) + em(1610, 326, 0.45, cogu("#c76a92")) + espalha(38, 15, (r2, i) => i % 6 === 0 ? em(0, 0, 0.45, cogu(i % 4 ? "#c76a92" : "#9a5ab0")) : i % 7 === 0 ? pedra("#9a8a80") : tufo("#a3a862")),
+    horta: () => ceu4("#8a5a78", "#d08a72") + `<circle cx="1530" cy="190" r="84" fill="#ffd88f" ${o2()}/>` + nuvem2(240, 40, 1.2, "#a86f80") + nuvem2(1240, 60, 0.9, "#a86f80") + nuvem2(2300, 40, 1.2, "#a86f80") + morro(238, 36, "#7a5a6a", 0) + em(180, 252, 0.9, casa("#c98a6a", "#7a4a5a", "#ffe08a")) + em(1720, 256, 0.8, arvore("#6a4a4a", "#8a8a4a", "#74743e")) + em(-420, 256, 1, arvore("#6a4a4a", "#8a8a4a", "#74743e")) + em(2300, 256, 1, arvore("#6a4a4a", "#8a8a4a", "#74743e")) + chao("#7a7a4c", "#92905c", "#66683e", 13) + em(-960, 300, 0.85, cerca(26, "#b58a62")) + em(1390, 300, 0.85, cerca(30, "#b58a62")) + [[190, 390, 1], [150, 450, 1.25], [1690, 392, 1], [1760, 452, 1.25], [-420, 400, 1.2], [2360, 400, 1.2]].map(([x, y, s]) => em(x, y, s, `<ellipse rx="170" ry="22" fill="#5a4038" ${o2()}/>` + rep(5, (i) => em(-124 + i * 62, 2, 0.62, i % 3 === 1 ? `<path d="M0-12Q-34-60-14-84Q-4-60 0-46Q2-72 18-90Q32-60 0-12z" fill="#7aa85a" ${o2(7)}/><path d="M-17-12Q0-26 17-12L4 12H-4z" fill="#f08a3c" ${o2(7)}/>` : `<path d="M-46 4Q-60-40-22-46Q0-70 24-46Q60-38 46 4z" fill="#8fbf6a" ${o2(7)}/><path d="M0 0V-40M0-14L-22-30M0-14L22-30" fill="none" ${o2(4)}/>`)))).join("") + em(1830, 640, 1.25, cogu("#9a5ab0")) + em(1896, 668, 0.9, cogu("#c76a92")) + em(64, 330, 0.7, cogu("#c76a92")) + em(1560, 330, 0.62, cogu("#9a5ab0")) + em(1610, 326, 0.45, cogu("#c76a92")) + espalha(38, 15, (r2, i) => i % 6 === 0 ? em(0, 0, 0.45, cogu(i % 4 ? "#c76a92" : "#9a5ab0")) : i % 7 === 0 ? pedra2("#9a8a80") : tufo("#a3a862")),
     // Bruxa: brejo com água, tábuas e a cabana torta.
-    brejo: () => ceu3("#2c4a68", "#4a7480") + lua2(1540, 70, 48, "#e6f0c0") + nuvem2(1700, 130, 1.2, "#3a5c74") + nuvem2(220, 50, 1, "#3a5c74") + morro(240, 30, "#345f68", 1.4) + [-760, -420, 340, 1420, 1840, 2300, 2620].map((x, i) => em(x, 256, 0.8 + i % 3 * 0.18, seca("#2c3f48"))).join("") + em(170, 262, 0.95, `<path d="M-60 10L-70 50M60 10L72 50M0 10V46" ${o2(12)}/><path d="M-80 12L-70-84H64L84 12z" fill="#7a5a4a" ${o2()}/><path d="M-104-74Q-20-104-14-196Q50-150 104-82z" fill="#4a3f5e" ${o2()}/><path d="M-50-56H-12V-18H-50z" fill="#c6f27a" ${o2(5)}/><path d="M18 12V-50H50V12z" fill="#4a342e" ${o2(5)}/><path d="M-31-56V-18M-50-37H-12" stroke="${K}" stroke-width="4"/>`) + chao("#417a6a", "#56917a", "#33645c", 21) + [[170, 392, 230, 44], [1700, 380, 260, 46], [1830, 640, 200, 52], [-520, 460, 330, 70], [2460, 470, 330, 70], [20, 560, 110, 26]].map(([x, y, a, b2]) => `<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b2}" fill="#2c5f6e" ${o2()}/><ellipse cx="${x}" cy="${y + b2 * 0.12}" rx="${a * 0.84}" ry="${b2 * 0.66}" fill="#3a7684"/><path d="M${x - a * 0.5} ${y}h${a * 0.34}M${x + a * 0.1} ${y + b2 * 0.3}h${a * 0.4}" stroke="#8fd0c8" stroke-width="5" stroke-linecap="round" opacity=".6"/>` + em(x + a * 0.3, y - b2 * 0.2, 0.8, `<path d="M0 0L30-9A36 13 0 1 1 26-13z" fill="#7ab860" ${o2(5)}/>`) + em(x - a * 0.3, y + b2 * 0.3, 0.9, `<path d="M0 0L-30-9A36 13 0 1 0-26-13z" fill="#8fc86a" ${o2(5)}/>`)).join("") + em(1610, 356, 0.8, taboa("#7ab860")) + em(1850, 380, 1, taboa("#7ab860")) + em(40, 390, 1, taboa("#7ab860")) + em(1890, 690, 1, taboa("#7ab860")) + espalha(38, 17, (r2, i) => i % 7 === 0 ? pedra("#5a7f80") : i % 9 === 0 ? em(0, 0, 0.5, cogu("#8f79c0")) : tufo("#6fae80")),
+    brejo: () => ceu4("#2c4a68", "#4a7480") + lua2(1540, 70, 48, "#e6f0c0") + nuvem2(1700, 130, 1.2, "#3a5c74") + nuvem2(220, 50, 1, "#3a5c74") + morro(240, 30, "#345f68", 1.4) + [-760, -420, 340, 1420, 1840, 2300, 2620].map((x, i) => em(x, 256, 0.8 + i % 3 * 0.18, seca("#2c3f48"))).join("") + em(170, 262, 0.95, `<path d="M-60 10L-70 50M60 10L72 50M0 10V46" ${o2(12)}/><path d="M-80 12L-70-84H64L84 12z" fill="#7a5a4a" ${o2()}/><path d="M-104-74Q-20-104-14-196Q50-150 104-82z" fill="#4a3f5e" ${o2()}/><path d="M-50-56H-12V-18H-50z" fill="#c6f27a" ${o2(5)}/><path d="M18 12V-50H50V12z" fill="#4a342e" ${o2(5)}/><path d="M-31-56V-18M-50-37H-12" stroke="${K}" stroke-width="4"/>`) + chao("#417a6a", "#56917a", "#33645c", 21) + [[170, 392, 230, 44], [1700, 380, 260, 46], [1830, 640, 200, 52], [-520, 460, 330, 70], [2460, 470, 330, 70], [20, 560, 110, 26]].map(([x, y, a, b2]) => `<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b2}" fill="#2c5f6e" ${o2()}/><ellipse cx="${x}" cy="${y + b2 * 0.12}" rx="${a * 0.84}" ry="${b2 * 0.66}" fill="#3a7684"/><path d="M${x - a * 0.5} ${y}h${a * 0.34}M${x + a * 0.1} ${y + b2 * 0.3}h${a * 0.4}" stroke="#8fd0c8" stroke-width="5" stroke-linecap="round" opacity=".6"/>` + em(x + a * 0.3, y - b2 * 0.2, 0.8, `<path d="M0 0L30-9A36 13 0 1 1 26-13z" fill="#7ab860" ${o2(5)}/>`) + em(x - a * 0.3, y + b2 * 0.3, 0.9, `<path d="M0 0L-30-9A36 13 0 1 0-26-13z" fill="#8fc86a" ${o2(5)}/>`)).join("") + em(1610, 356, 0.8, taboa("#7ab860")) + em(1850, 380, 1, taboa("#7ab860")) + em(40, 390, 1, taboa("#7ab860")) + em(1890, 690, 1, taboa("#7ab860")) + espalha(38, 17, (r2, i) => i % 7 === 0 ? pedra2("#5a7f80") : i % 9 === 0 ? em(0, 0, 0.5, cogu("#8f79c0")) : tufo("#6fae80")),
     // Troll: a ponte de pedra atravessa o fundo; a luta é na margem.
-    ponte: () => ceu3("#5a6c98", "#93a4bc") + nuvem2(240, 70, 1.3, "#a9b6cc") + nuvem2(1500, 60, 1.5, "#a9b6cc") + nuvem2(2400, 60, 1.6, "#a9b6cc") + nuvem2(-560, 60, 1.5, "#a9b6cc") + `<path d="M-960 200L-600 60L-300 190L40 30L420 200L800 90L1200 200L1620 20L1960 190L2360 60L2880 210V260H-960z" fill="#74819f" ${o2()}/><path d="M-20 62L40 30L100 58L70 74L44 60L14 80zM1556 50L1620 20L1690 56L1654 74L1624 56L1590 76z" fill="#eef2f6" ${o2(5)}/><rect x="-960" y="226" width="3840" height="150" fill="#4f8fae" ${o2()}/><path d="${rep(30, (i) => `M${-920 + i * 128} ${262 + i % 3 * 26}q26-10 52 0`)}" fill="none" stroke="#a9dcea" stroke-width="6" stroke-linecap="round"/><path d="M-960 150H2880V214H2820${rep(8, (i) => {
+    ponte: () => ceu4("#5a6c98", "#93a4bc") + nuvem2(240, 70, 1.3, "#a9b6cc") + nuvem2(1500, 60, 1.5, "#a9b6cc") + nuvem2(2400, 60, 1.6, "#a9b6cc") + nuvem2(-560, 60, 1.5, "#a9b6cc") + `<path d="M-960 200L-600 60L-300 190L40 30L420 200L800 90L1200 200L1620 20L1960 190L2360 60L2880 210V260H-960z" fill="#74819f" ${o2()}/><path d="M-20 62L40 30L100 58L70 74L44 60L14 80zM1556 50L1620 20L1690 56L1654 74L1624 56L1590 76z" fill="#eef2f6" ${o2(5)}/><rect x="-960" y="226" width="3840" height="150" fill="#4f8fae" ${o2()}/><path d="${rep(30, (i) => `M${-920 + i * 128} ${262 + i % 3 * 26}q26-10 52 0`)}" fill="none" stroke="#a9dcea" stroke-width="6" stroke-linecap="round"/><path d="M-960 150H2880V214H2820${rep(8, (i) => {
       const x = 2820 - i * 480;
       return `V330H${x - 90}V300Q${x - 260} 170 ${x - 420} 300V330H${x - 480}V214`;
-    })}z" fill="#8b90a6" ${o2(7)}/><path d="M-960 150H2880V178H-960z" fill="#a9aec0" ${o2()}/>` + rep(40, (i) => `<rect x="${-950 + i * 98}" y="112" width="58" height="40" fill="#a0a5b9" ${o2()}/>`) + `<path d="${rep(34, (i) => `M${-930 + i * 114} ${196 + i % 2 * 14}h36`)}" ${o2(4)} opacity=".45"/><g transform="translate(0 96)">` + chao("#6f8a6c", "#86a07a", "#5c765e", 25) + `</g>` + em(1660, 440, 1.1, `<path d="M-9 4V-120H9V4z" fill="#8a5a3c" ${o2()}/><path d="M-84-140H70L96-108L70-76H-84z" fill="#c08a54" ${o2()}/><path d="M-58-116H40M-58-98H14" ${o2(6)} opacity=".7"/>`) + em(60, 446, 1.4, pedra("#8b92ab")) + em(150, 462, 0.9, pedra("#a0a6ba")) + em(1840, 480, 1.7, pedra("#8b92ab")) + em(1860, 700, 1.3, moita("#6a9464", "#567c54")) + em(-300, 480, 1.6, moita("#6a9464", "#567c54")) + em(2240, 480, 1.6, moita("#6a9464", "#567c54")) + espalha(44, 27, (r2, i, m) => i < 11 ? "" : i % 6 === 0 ? pedra("#9aa0b4") : i % 7 === 0 ? flor("#f3e2a0", "#567c54") : tufo("#8fb07c")),
+    })}z" fill="#8b90a6" ${o2(7)}/><path d="M-960 150H2880V178H-960z" fill="#a9aec0" ${o2()}/>` + rep(40, (i) => `<rect x="${-950 + i * 98}" y="112" width="58" height="40" fill="#a0a5b9" ${o2()}/>`) + `<path d="${rep(34, (i) => `M${-930 + i * 114} ${196 + i % 2 * 14}h36`)}" ${o2(4)} opacity=".45"/><g transform="translate(0 96)">` + chao("#6f8a6c", "#86a07a", "#5c765e", 25) + `</g>` + em(1660, 440, 1.1, `<path d="M-9 4V-120H9V4z" fill="#8a5a3c" ${o2()}/><path d="M-84-140H70L96-108L70-76H-84z" fill="#c08a54" ${o2()}/><path d="M-58-116H40M-58-98H14" ${o2(6)} opacity=".7"/>`) + em(60, 446, 1.4, pedra2("#8b92ab")) + em(150, 462, 0.9, pedra2("#a0a6ba")) + em(1840, 480, 1.7, pedra2("#8b92ab")) + em(1860, 700, 1.3, moita("#6a9464", "#567c54")) + em(-300, 480, 1.6, moita("#6a9464", "#567c54")) + em(2240, 480, 1.6, moita("#6a9464", "#567c54")) + espalha(44, 27, (r2, i, m) => i < 11 ? "" : i % 6 === 0 ? pedra2("#9aa0b4") : i % 7 === 0 ? flor("#f3e2a0", "#567c54") : tufo("#8fb07c")),
     // Alfa: bosque fechado, com neblina.
-    bosque: () => ceu3("#6a5f92", "#9a90b8") + rep(26, (i) => em(-920 + i * 150, 246, 0.8 + i * 7 % 5 * 0.1, pinheiro("#5a4a6a", "#6f6a98", "#655f8c"))) + `<rect x="-960" y="150" width="3840" height="110" fill="#c9c4e2" opacity=".28"/>` + rep(20, (i) => {
+    bosque: () => ceu4("#6a5f92", "#9a90b8") + rep(26, (i) => em(-920 + i * 150, 246, 0.8 + i * 7 % 5 * 0.1, pinheiro("#5a4a6a", "#6f6a98", "#655f8c"))) + `<rect x="-960" y="150" width="3840" height="110" fill="#c9c4e2" opacity=".28"/>` + rep(20, (i) => {
       const x = -900 + i * 200 + i * 37 % 60;
       return x > 700 && x < 1120 ? "" : em(x, 262, 1 + i * 3 % 4 * 0.12, pinheiro("#4a3a52", "#4f6a7a", "#435b6c"));
-    }) + chao("#6f8698", "#8aa0ac", "#5c7286", 31) + em(1790, 480, 1.7, pinheiro("#4a3a52", "#476472", "#3b5564")) + em(70, 440, 1.4, pinheiro("#4a3a52", "#476472", "#3b5564")) + em(-260, 520, 2, pinheiro("#4a3a52", "#476472", "#3b5564")) + em(2180, 540, 2, pinheiro("#4a3a52", "#476472", "#3b5564")) + em(1610, 420, 1.1, `<path d="M-50 4L-44-44H44L52 4z" fill="#7a5a5e" ${o2()}/><ellipse cy="-44" rx="44" ry="14" fill="#d8b890" ${o2()}/><ellipse cy="-44" rx="24" ry="7" fill="none" ${o2(3.5)}/>`) + espalha(44, 33, (r2, i, m) => i % 5 === 0 ? pedra("#8f97b0") : i % 7 === 0 && !m ? em(0, 0, 0.5, cogu("#c76a7a")) : i % 6 === 0 ? `<g fill="#4a4a6a" opacity=".55"><ellipse rx="13" ry="7"/><circle cx="-15" cy="-9" r="5"/><circle cx="-5" cy="-13" r="5"/><circle cx="6" cy="-13" r="5"/><circle cx="16" cy="-9" r="5"/></g>` : tufo("#93b0ac")),
+    }) + chao("#6f8698", "#8aa0ac", "#5c7286", 31) + em(1790, 480, 1.7, pinheiro("#4a3a52", "#476472", "#3b5564")) + em(70, 440, 1.4, pinheiro("#4a3a52", "#476472", "#3b5564")) + em(-260, 520, 2, pinheiro("#4a3a52", "#476472", "#3b5564")) + em(2180, 540, 2, pinheiro("#4a3a52", "#476472", "#3b5564")) + em(1610, 420, 1.1, `<path d="M-50 4L-44-44H44L52 4z" fill="#7a5a5e" ${o2()}/><ellipse cy="-44" rx="44" ry="14" fill="#d8b890" ${o2()}/><ellipse cy="-44" rx="24" ry="7" fill="none" ${o2(3.5)}/>`) + espalha(44, 33, (r2, i, m) => i % 5 === 0 ? pedra2("#8f97b0") : i % 7 === 0 && !m ? em(0, 0, 0.5, cogu("#c76a7a")) : i % 6 === 0 ? `<g fill="#4a4a6a" opacity=".55"><ellipse rx="13" ry="7"/><circle cx="-15" cy="-9" r="5"/><circle cx="-5" cy="-13" r="5"/><circle cx="6" cy="-13" r="5"/><circle cx="16" cy="-9" r="5"/></g>` : tufo("#93b0ac")),
     // Mímico: masmorra com tochas e baús (um deles, quem sabe).
     // Rodolf: a sala do trono. Lua vermelha nas janelas, estandartes e brasas.
     trono: () => blocos("#2c2438", "#352b44", 13) + [-700, 330, 1590, 2400].map((x) => em(x, 214, 1.15, janela2("#4a1a2c", "#7a2434") + `<circle cx="6" cy="-150" r="24" fill="#e0523a" opacity=".85"/><path d="M0-232V0M-60-72H60M-60-146H60" ${o2(6)}/>`)).join("") + [-420, 130, 560, 1360, 1800, 2160].map((x) => em(x, 0, 1, `<path d="M-50-540H50V150L0 108L-50 150z" fill="#6a1c30" ${o2()}/><path d="M18-540H50V150L18 122z" fill="#4a1424"/><path d="M-26 40Q-38 4-24-30Q-8-8-6 32zM26 40Q38 4 24-30Q8-8 6 32z" fill="#d8c8a0" ${o2(5)}/>`)).join("") + `<path d="M760 256L786 40Q800-60 836-96L872-20L960-150L1048-20L1084-96Q1120-60 1134 40L1160 256z" fill="#3a3450" ${o2(8)}/><path d="M826 256L842 40Q960-20 1078 40L1094 256z" fill="#6a1c30" ${o2()}/><path d="M700 262H1220L1250 300H670z" fill="#4a4262" ${o2()}/><path d="M640 300H1280L1320 346H600z" fill="#3e3756" ${o2()}/>` + piso("#3a3248", "#433a54") + `<path d="M640 300H1280L1320 346H600z" fill="#4a4262" ${o2()}/><path d="M700 258H1220L1250 300H670z" fill="#574e72" ${o2()}/><path d="M850 258H1070L1330 1620H590z" fill="#5a1828" opacity=".9" ${o2()}/><path d="M872 258L650 1620M1048 258L1270 1620" stroke="#a8752a" stroke-width="8"/>` + [[90, 420, 1.3], [1800, 420, 1.3], [-280, 490, 1.5], [2200, 490, 1.5]].map(([x, y, s]) => em(x, y, s, coluna(250, "#4a4262", "#383050"))).join("") + [[250, 372, 1], [1668, 372, 1], [-90, 420, 1.2], [2010, 420, 1.2]].map(([x, y, s]) => em(x, y, s, `<path d="M-44-54L-26 4H26L44-54z" fill="#33334c" ${o2()}/>` + em(0, -40, 1.2, tocha.slice(tocha.indexOf("<circle"))))).join(""),
     masmorra: () => blocos("#454266", "#504c74", 5) + [-560, 250, 1470, 2300].map((x) => em(x, 250, 1, `<path d="M-84 0V-110Q-80-186 0-190Q80-186 84-110V0z" fill="#6a678c" ${o2(7)}/><path d="M-60 0V-104Q-56-160 0-164Q56-160 60-104V0z" fill="#17142a" ${o2()}/><path d="M-30-154V0M0-164V0M30-154V0M-60-70H60" ${o2(8)}/>`)).join("") + [-300, 90, 420, 1330, 1640, 2060].map((x) => em(x, 190, 0.9, tocha)).join("") + piso("#625f82", "#6c698e") + em(1800, 420, 1.2, bau2) + em(1660, 372, 0.9, bau2) + em(110, 400, 1.15, bau2) + em(1860, 650, 1.4, bau2) + em(-240, 480, 1.4, bau2) + em(2180, 500, 1.5, bau2) + [[1590, 400], [1620, 420], [1690, 446], [1720, 430], [220, 420], [250, 402], [190, 440], [1730, 670], [1700, 690], [1760, 700]].map(([x, y]) => `<ellipse cx="${x}" cy="${y}" rx="16" ry="8" fill="#f4be3f" ${o2(4)}/>`).join("") + em(40, 520, 0.8, `<path d="M-30-14Q-44-66 0-68Q44-66 30-14V2H-30z" fill="#e8e2d0" ${o2()}/><circle cx="-14" cy="-34" r="9" fill="${K}"/><circle cx="14" cy="-34" r="9" fill="${K}"/><path d="M-10 0V-12M0 0V-12M10 0V-12" ${o2(4)}/>`),
     // Disco Voador: pasto de noite, com o celeiro e o desenho no trigo.
-    pasto: () => ceu3("#1f2456", "#37407c") + estrelas(110, 41) + lua2(240, 160, 34) + morro(238, 32, "#2c4a5c", 2.2) + em(1560, 254, 1.15, `<path d="M-90 4V-84L-60-130L0-160L60-130L90-84V4z" fill="#a34a4a" ${o2()}/><path d="M-102-78L-66-136L0-170L66-136L102-78" fill="none" stroke="#5a3040" stroke-width="16" stroke-linejoin="round"/><path d="M-34 4V-60H34V4z" fill="#d8b8a0" ${o2()}/><path d="M-34-60L34 4M34-60L-34 4" ${o2(5)}/><rect x="-16" y="-116" width="32" height="28" fill="#ffd88f" ${o2(5)}/>`) + em(1740, 254, 1.1, `<path d="M-32 4V-150Q0-184 32-150V4z" fill="#8b92ab" ${o2()}/><path d="M-32-110H32M-32-64H32M-32-20H32" ${o2(4)}/>`) + chao("#3c6a50", "#4f8260", "#2f5642", 43) + `<g fill="none" stroke="#b8c878" opacity=".5"><ellipse cx="960" cy="616" rx="500" ry="188" stroke-width="20"/><ellipse cx="960" cy="616" rx="300" ry="108" stroke-width="13"/></g><g fill="#b8c878" opacity=".45"><ellipse cx="350" cy="616" rx="64" ry="23"/><ellipse cx="1570" cy="616" rx="64" ry="23"/><ellipse cx="960" cy="616" rx="84" ry="30"/></g>` + em(-960, 312, 0.9, cerca(23, "#8a7a72")) + em(1440, 312, 0.9, cerca(28, "#8a7a72")) + em(120, 440, 1.2, `<ellipse cy="4" rx="82" ry="12" fill="${K}" opacity=".3"/><rect x="-78" y="-86" width="156" height="90" rx="40" fill="#d9b45a" ${o2()}/><path d="M-50-60H20M-30-34H54M-54-14H10" stroke="#a8803a" stroke-width="6" stroke-linecap="round"/><circle cx="44" cy="-41" r="42" fill="#e6c872" ${o2()}/><path d="M44-41m-24 0a24 24 0 1 1 24 24a14 14 0 1 1 12-14" fill="none" ${o2(5)}/>`) + em(1790, 420, 1, `<ellipse cy="4" rx="80" ry="10" fill="${K}" opacity=".3"/><path d="M-46-30V4M-26-30V4M34-30V4M52-30V4" ${o2(13)}/><path d="M-62-84Q0-100 60-82Q74-40 58-24H-54Q-74-50-62-84z" fill="#f3f0e6" ${o2()}/><path d="M-20-91Q6-70 28-91zM30-50Q48-62 64-50Q60-28 40-26zM-60-60Q-40-56-44-34L-58-28z" fill="#3a3350"/><path d="M-62-92Q-96-104-104-76Q-104-52-82-52Q-60-54-58-78z" fill="#f3f0e6" ${o2()}/><path d="M-104-70Q-110-52-92-50Q-82-52-82-64z" fill="#ee9aa8" ${o2(4)}/><circle cx="-82" cy="-80" r="4" fill="${K}"/>`) + espalha(44, 45, (r2, i) => i % 8 === 0 ? flor("#e8e2d0", "#2f5642") : tufo("#6a9e6c")),
+    pasto: () => ceu4("#1f2456", "#37407c") + estrelas(110, 41) + lua2(240, 160, 34) + morro(238, 32, "#2c4a5c", 2.2) + em(1560, 254, 1.15, `<path d="M-90 4V-84L-60-130L0-160L60-130L90-84V4z" fill="#a34a4a" ${o2()}/><path d="M-102-78L-66-136L0-170L66-136L102-78" fill="none" stroke="#5a3040" stroke-width="16" stroke-linejoin="round"/><path d="M-34 4V-60H34V4z" fill="#d8b8a0" ${o2()}/><path d="M-34-60L34 4M34-60L-34 4" ${o2(5)}/><rect x="-16" y="-116" width="32" height="28" fill="#ffd88f" ${o2(5)}/>`) + em(1740, 254, 1.1, `<path d="M-32 4V-150Q0-184 32-150V4z" fill="#8b92ab" ${o2()}/><path d="M-32-110H32M-32-64H32M-32-20H32" ${o2(4)}/>`) + chao("#3c6a50", "#4f8260", "#2f5642", 43) + `<g fill="none" stroke="#b8c878" opacity=".5"><ellipse cx="960" cy="616" rx="500" ry="188" stroke-width="20"/><ellipse cx="960" cy="616" rx="300" ry="108" stroke-width="13"/></g><g fill="#b8c878" opacity=".45"><ellipse cx="350" cy="616" rx="64" ry="23"/><ellipse cx="1570" cy="616" rx="64" ry="23"/><ellipse cx="960" cy="616" rx="84" ry="30"/></g>` + em(-960, 312, 0.9, cerca(23, "#8a7a72")) + em(1440, 312, 0.9, cerca(28, "#8a7a72")) + em(120, 440, 1.2, `<ellipse cy="4" rx="82" ry="12" fill="${K}" opacity=".3"/><rect x="-78" y="-86" width="156" height="90" rx="40" fill="#d9b45a" ${o2()}/><path d="M-50-60H20M-30-34H54M-54-14H10" stroke="#a8803a" stroke-width="6" stroke-linecap="round"/><circle cx="44" cy="-41" r="42" fill="#e6c872" ${o2()}/><path d="M44-41m-24 0a24 24 0 1 1 24 24a14 14 0 1 1 12-14" fill="none" ${o2(5)}/>`) + em(1790, 420, 1, `<ellipse cy="4" rx="80" ry="10" fill="${K}" opacity=".3"/><path d="M-46-30V4M-26-30V4M34-30V4M52-30V4" ${o2(13)}/><path d="M-62-84Q0-100 60-82Q74-40 58-24H-54Q-74-50-62-84z" fill="#f3f0e6" ${o2()}/><path d="M-20-91Q6-70 28-91zM30-50Q48-62 64-50Q60-28 40-26zM-60-60Q-40-56-44-34L-58-28z" fill="#3a3350"/><path d="M-62-92Q-96-104-104-76Q-104-52-82-52Q-60-54-58-78z" fill="#f3f0e6" ${o2()}/><path d="M-104-70Q-110-52-92-50Q-82-52-82-64z" fill="#ee9aa8" ${o2(4)}/><circle cx="-82" cy="-80" r="4" fill="${K}"/>`) + espalha(44, 45, (r2, i) => i % 8 === 0 ? flor("#e8e2d0", "#2f5642") : tufo("#6a9e6c")),
     // Vampiro: a praia dele, ao pôr do sol.
-    praia: () => ceu3("#e8845a", "#f6b06a") + nuvem2(250, 60, 1.3, "#f6a878") + nuvem2(1720, 40, 1.2, "#f6a878") + nuvem2(-500, 60, 1.5, "#f6a878") + nuvem2(2500, 60, 1.5, "#f6a878") + `<rect x="-960" y="180" width="3840" height="140" fill="#3f93a8" ${o2()}/><path d="M1120 200h150M1150 218h200M660 206h110M600 224h150" stroke="#ffe08a" stroke-width="7" stroke-linecap="round" opacity=".8"/><path d="${rep(28, (i) => `M${-900 + i * 138} ${200 + i % 3 * 16}q22-9 44 0`)}" fill="none" stroke="#a9e4e4" stroke-width="5" stroke-linecap="round" opacity=".7"/>` + em(300, 190, 0.8, `<path d="M-60 0H64L44 26H-44z" fill="#a8583c" ${o2()}/><path d="M0-4V-110L62-14zM-8-10V-92L-50-14z" fill="#fff3dc" ${o2()}/>`) + `<path d="M-960 282Q-800 258-640 280T-320 278T0 282T320 276T640 282T960 276T1280 282T1600 276T1920 282T2240 276T2560 282T2880 278V1620H-960z" fill="#fff3dc" ${o2()}/><g transform="translate(0 46)">` + chao("#e0b878", "#efcd92", "#cfa466", 47) + `</g>` + em(1780, 470, 1.25, `<path d="M-6 6L-22-190H-10L6 6z" fill="#fff3dc" ${o2()}/><path d="M-150-150Q-120-250-20-256Q90-246 124-172z" fill="#d9505a" ${o2()}/><path d="M-90-157Q-70-236-20-256Q-24-206-32-163zM30-168Q20-226-20-256Q56-240 80-171z" fill="#fff3dc" ${o2(5)}/><path d="M-120 24L60 12L86 40L-104 54z" fill="#4a3f78" ${o2()}/><path d="M-60 20L-46 50M0 16L18 46" stroke="#d9505a" stroke-width="10"/>`) + em(90, 430, 1.25, `<path d="M-24 4Q20-90-14-220L10-226Q46-100 16 4z" fill="#a8704a" ${o2()}/><path d="M-12-40H24M-2-84H30M-2-130H26M-10-176H16" ${o2(5)} opacity=".6"/><g fill="#5aa070" ${o2()}><path d="M0-222Q-60-280-130-222Q-60-240 0-222zM0-222Q-90-220-104-140Q-60-206 0-222zM0-222Q60-290 132-234Q60-246 0-222zM0-222Q86-216 100-136Q60-200 0-222zM0-222Q-20-300 40-320Q20-270 0-222z"/></g>`) + em(1840, 690, 1, `<circle cy="-40" r="44" fill="#fff3dc" ${o2()}/><path d="M0-40L-34-68A44 44 0 0 1 4-84zM0-40L42-52A44 44 0 0 1 28-6zM0-40L-10 3A44 44 0 0 1-43-32z" fill="#3fb6c9" ${o2(4)}/>`) + espalha(30, 49, (r2, i, m) => i < 5 ? "" : i % 3 === 0 ? `<path d="M0-34L9-14L31-12L14 2L20 22L0 11L-20 22L-14 2L-31-12L-9-14z" transform="scale(.8 .5)" fill="#f08a5a" ${o2(6)}/>` : i % 3 === 1 ? `<path d="M-20 0Q-22-22 0-24Q22-22 20 0L0 7z" fill="#f6d8d0" ${o2(4)}/><path d="M0 4V-20M-6 2L-13-16M6 2L13-16" ${o2(3)} opacity=".6"/>` : `<path d="M-30 0q15-8 30 0t30 0" fill="none" stroke="#b88a50" stroke-width="5" stroke-linecap="round"/>`),
+    praia: () => ceu4("#e8845a", "#f6b06a") + nuvem2(250, 60, 1.3, "#f6a878") + nuvem2(1720, 40, 1.2, "#f6a878") + nuvem2(-500, 60, 1.5, "#f6a878") + nuvem2(2500, 60, 1.5, "#f6a878") + `<rect x="-960" y="180" width="3840" height="140" fill="#3f93a8" ${o2()}/><path d="M1120 200h150M1150 218h200M660 206h110M600 224h150" stroke="#ffe08a" stroke-width="7" stroke-linecap="round" opacity=".8"/><path d="${rep(28, (i) => `M${-900 + i * 138} ${200 + i % 3 * 16}q22-9 44 0`)}" fill="none" stroke="#a9e4e4" stroke-width="5" stroke-linecap="round" opacity=".7"/>` + em(300, 190, 0.8, `<path d="M-60 0H64L44 26H-44z" fill="#a8583c" ${o2()}/><path d="M0-4V-110L62-14zM-8-10V-92L-50-14z" fill="#fff3dc" ${o2()}/>`) + `<path d="M-960 282Q-800 258-640 280T-320 278T0 282T320 276T640 282T960 276T1280 282T1600 276T1920 282T2240 276T2560 282T2880 278V1620H-960z" fill="#fff3dc" ${o2()}/><g transform="translate(0 46)">` + chao("#e0b878", "#efcd92", "#cfa466", 47) + `</g>` + em(1780, 470, 1.25, `<path d="M-6 6L-22-190H-10L6 6z" fill="#fff3dc" ${o2()}/><path d="M-150-150Q-120-250-20-256Q90-246 124-172z" fill="#d9505a" ${o2()}/><path d="M-90-157Q-70-236-20-256Q-24-206-32-163zM30-168Q20-226-20-256Q56-240 80-171z" fill="#fff3dc" ${o2(5)}/><path d="M-120 24L60 12L86 40L-104 54z" fill="#4a3f78" ${o2()}/><path d="M-60 20L-46 50M0 16L18 46" stroke="#d9505a" stroke-width="10"/>`) + em(90, 430, 1.25, `<path d="M-24 4Q20-90-14-220L10-226Q46-100 16 4z" fill="#a8704a" ${o2()}/><path d="M-12-40H24M-2-84H30M-2-130H26M-10-176H16" ${o2(5)} opacity=".6"/><g fill="#5aa070" ${o2()}><path d="M0-222Q-60-280-130-222Q-60-240 0-222zM0-222Q-90-220-104-140Q-60-206 0-222zM0-222Q60-290 132-234Q60-246 0-222zM0-222Q86-216 100-136Q60-200 0-222zM0-222Q-20-300 40-320Q20-270 0-222z"/></g>`) + em(1840, 690, 1, `<circle cy="-40" r="44" fill="#fff3dc" ${o2()}/><path d="M0-40L-34-68A44 44 0 0 1 4-84zM0-40L42-52A44 44 0 0 1 28-6zM0-40L-10 3A44 44 0 0 1-43-32z" fill="#3fb6c9" ${o2(4)}/>`) + espalha(30, 49, (r2, i, m) => i < 5 ? "" : i % 3 === 0 ? `<path d="M0-34L9-14L31-12L14 2L20 22L0 11L-20 22L-14 2L-31-12L-9-14z" transform="scale(.8 .5)" fill="#f08a5a" ${o2(6)}/>` : i % 3 === 1 ? `<path d="M-20 0Q-22-22 0-24Q22-22 20 0L0 7z" fill="#f6d8d0" ${o2(4)}/><path d="M0 4V-20M-6 2L-13-16M6 2L13-16" ${o2(3)} opacity=".6"/>` : `<path d="M-30 0q15-8 30 0t30 0" fill="none" stroke="#b88a50" stroke-width="5" stroke-linecap="round"/>`),
     // Silverpawn: o palco do show.
     palco: () => `<rect x="-960" y="-540" width="3840" height="800" fill="#2a1a3c"/>` + rep(16, (i) => {
       const x = -960 + i * 240;
       return `<path d="M${x} -540H${x + 240}V230Q${x + 120} 262 ${x} 230z" fill="${i % 2 ? "#7a2f58" : "#8a3864"}" ${o2()}/><path d="M${x + 70} -540V228M${x + 160} -540V232" stroke="${K}" stroke-opacity=".25" stroke-width="9"/>`;
     }) + `<path d="M-960-40H2880M-960-84H2880" stroke="${K}" stroke-width="18"/><path d="M-960-40H2880M-960-84H2880" stroke="#8b92ab" stroke-width="8"/><path d="M-960 252H2880V1620H-960z" fill="#4a4168" ${o2(7)}/><ellipse cx="960" cy="612" rx="720" ry="262" fill="#5c5180"/><ellipse cx="960" cy="612" rx="560" ry="200" fill="#6e6296"/><ellipse cx="960" cy="612" rx="360" ry="126" fill="#8074a8"/>` + holofote(180, "#8fe3ff", 480) + holofote(1740, "#ff8ac0", -480) + holofote(560, "#ffe08a", 160) + holofote(1400, "#ffe08a", -160) + [[90, 330, 1.05], [250, 316, 0.9], [1560, 316, 0.9], [1720, 330, 1.05], [1880, 360, 1.2], [-90, 360, 1.2], [-300, 400, 1.4], [2090, 400, 1.4]].map(([x, y, s]) => em(x, y, s, caixaSom)).join("") + `<path d="M260 316Q330 420 210 470T60 560M1560 316Q1500 400 1640 440T1900 560" fill="none" stroke="${K}" stroke-width="9" stroke-linecap="round"/>` + em(1840, 690, 1.1, `<path d="M-46 4L0-24L46 4M0-24V-190" ${o2(10)} fill="none"/><path d="M0-190L-40-206" ${o2(10)}/><ellipse cx="-50" cy="-210" rx="20" ry="14" fill="#a9b2c8" ${o2()}/>`) + [[60, 760], [1860, 780]].map(([x, y]) => em(x, y, 1, `<path d="M0-26L9-8L29-6L14 8L18 27L0 17L-18 27L-14 8L-29-6L-9-8z" fill="#f4be3f" ${o2(5)}/>`)).join(""),
     // Flautista: a praça da vila, com o chafariz e os ratos na plateia.
-    praca: () => ceu3("#6f8cc0", "#a9c0d8") + nuvem2(300, 40, 1.2, "#cddbe8") + nuvem2(1560, 50, 1.3, "#cddbe8") + nuvem2(-420, 30, 1.5, "#cddbe8") + nuvem2(2400, 30, 1.5, "#cddbe8") + rep(18, (i) => em(-880 + i * 214, 252, 1.05 + i * 5 % 3 * 0.12, casa(["#d8b890", "#c98a7a", "#b8a8c0", "#e0c8a0"][i % 4], ["#a34a4a", "#5a5a88", "#8a5a3c"][i % 3], i % 2 ? "#ffe08a" : "#4a5a88"))) + `<path d="M-960 30Q-600 110-240 34T480 30M1360 30Q1700 110 2060 34T2880 30" fill="none" ${o2(5)}/>` + rep(34, (i) => {
+    praca: () => ceu4("#6f8cc0", "#a9c0d8") + nuvem2(300, 40, 1.2, "#cddbe8") + nuvem2(1560, 50, 1.3, "#cddbe8") + nuvem2(-420, 30, 1.5, "#cddbe8") + nuvem2(2400, 30, 1.5, "#cddbe8") + rep(18, (i) => em(-880 + i * 214, 252, 1.05 + i * 5 % 3 * 0.12, casa(["#d8b890", "#c98a7a", "#b8a8c0", "#e0c8a0"][i % 4], ["#a34a4a", "#5a5a88", "#8a5a3c"][i % 3], i % 2 ? "#ffe08a" : "#4a5a88"))) + `<path d="M-960 30Q-600 110-240 34T480 30M1360 30Q1700 110 2060 34T2880 30" fill="none" ${o2(5)}/>` + rep(34, (i) => {
       const x = i < 17 ? -930 + i * 84 : 1390 + (i - 17) * 86, y = 40 + 26 * Math.abs(Math.sin((x + 960) / 230));
       return `<path d="M${x} ${y.toFixed(0)}h42l-21 46z" fill="${["#d9a441", "#c76a92", "#5aa89a"][i % 3]}" ${o2(4)}/>`;
     }) + `<rect x="-960" y="252" width="3840" height="1368" fill="#a8988c" ${o2()}/>` + ((r2) => rep(230, (i) => {
@@ -12916,37 +13718,37 @@ ${moeda(796, 922)}${moeda(768, 934)}${moeda(806, 942)}</g>`);
       return `<ellipse cx="${(r2() * 3800 - 940).toFixed(0)}" cy="${y.toFixed(0)}" rx="${(34 * s).toFixed(0)}" ry="${(13 * s).toFixed(0)}" fill="${["#b8a89a", "#9a8a80", "#c2b4a4"][i % 3]}" stroke="${K}" stroke-opacity=".22" stroke-width="4"/>`;
     }))(sorte(53)) + `<ellipse cx="960" cy="616" rx="640" ry="244" fill="#c8b8a4" opacity=".55"/>` + em(1740, 450, 1.1, `<ellipse cy="0" rx="150" ry="40" fill="#8b92ab" ${o2(7)}/><path d="M-150-34V0A150 40 0 0 0 150 0V-34z" fill="#a0a6ba" ${o2()}/><ellipse cy="-34" rx="150" ry="38" fill="#a9aec0" ${o2()}/><ellipse cy="-34" rx="124" ry="27" fill="#4f9fc0" ${o2(5)}/><path d="M-16-34V-130H16V-34z" fill="#a0a6ba" ${o2()}/><ellipse cy="-132" rx="54" ry="15" fill="#a9aec0" ${o2()}/><path d="M-6-136Q-50-190-78-52M6-136Q50-190 78-52M0-136V-176" fill="none" stroke="#c9f0f6" stroke-width="9" stroke-linecap="round"/>`) + em(100, 400, 1.1, barril("#a8673c")) + em(20, 430, 1.2, caixote("#b57a4a")) + em(1850, 700, 1.1, caixote("#b57a4a")) + em(210, 420, 0.8, `<path d="M30 0Q74 6 76-28" fill="none" ${o2(9)}/><path d="M-40 4Q-46-44 0-44Q40-42 36 4z" fill="#8a7f94" ${o2()}/><circle cx="-26" cy="-42" r="13" fill="#c08a98" ${o2(5)}/><circle cx="-34" cy="-14" r="4.5" fill="${K}"/><circle cx="-48" cy="-4" r="5" fill="#ee9aa8"/>`),
     // Medusa: ruínas gregas no fim da festa. As estátuas são os convidados.
-    festa: () => ceu3("#4a3f80", "#8a6a9c") + estrelas(50, 61) + lua2(1660, 70, 44) + morro(240, 26, "#6a5a90", 0.6) + [-820, -560, -300, 210, 1330, 1690, 2140, 2400, 2660].map((x, i) => em(x, 252, 1, coluna([210, 210, 130, 250, 240, 170, 210, 210, 140][i], "#c0b8d2", "#a298bc"))).join("") + `<path d="M-900 10H-480V44H-900zM2080 10H2740V44H2080z" fill="#c0b8d2" ${o2()}/><path d="M-960 -14Q-300 96 330 -10T1590 -10T2880 -14" fill="none" ${o2(6)}/>` + rep(30, (i) => {
+    festa: () => ceu4("#4a3f80", "#8a6a9c") + estrelas(50, 61) + lua2(1660, 70, 44) + morro(240, 26, "#6a5a90", 0.6) + [-820, -560, -300, 210, 1330, 1690, 2140, 2400, 2660].map((x, i) => em(x, 252, 1, coluna([210, 210, 130, 250, 240, 170, 210, 210, 140][i], "#c0b8d2", "#a298bc"))).join("") + `<path d="M-900 10H-480V44H-900zM2080 10H2740V44H2080z" fill="#c0b8d2" ${o2()}/><path d="M-960 -14Q-300 96 330 -10T1590 -10T2880 -14" fill="none" ${o2(6)}/>` + rep(30, (i) => {
       const x = -900 + i * 126, y = 22 + 34 * Math.sin((x + 960) / 200);
       return `<path d="M${x} ${y.toFixed(0)}h54l-27 58z" fill="${["#d9a441", "#c76a92", "#5aa89a"][i % 3]}" ${o2(5)}/>`;
     }) + piso("#a298bc", "#b0a6c8", 1) + estatua(420, 262, 1, "M-34-132q-40-46-26-104M34-132q44-20 34-74") + estatua(1500, 262, -1, "M-34-128q-54 26-22 70M34-132q50-34 28-98") + estatua(80, 380, -1, "M-34-132q-46-30-34-92M34-128q48 28 16 72") + estatua(1840, 400, 1, "M-34-132q-40-46-26-104M34-128q54 26 22 70") + [[1720, 620], [60, 520], [1650, 420], [260, 420]].map(([x, y], i) => em(x, y, 0.9, i % 2 ? `<path d="M-15-50H15L9 2H-9z" fill="#d9505a" ${o2(5)}/><path d="M-15-50H15L13-34H-13z" fill="#fff3dc" ${o2(4)}/>` : `<path d="M-44 0L30-22L36-4L-38 18z" fill="#5aa070" ${o2(5)}/><path d="M30-22L58-26L60-14L36-4z" fill="#5aa070" ${o2(5)}/>`)).join("") + rep(30, (i) => `<rect x="${-300 + i * 263 % 2500}" y="${330 + i * 97 % 460}" width="15" height="9" transform="rotate(${i * 47 % 90} ${-300 + i * 263 % 2500} ${330 + i * 97 % 460})" fill="${["#f4be3f", "#ee7a9b", "#8fe3ff"][i % 3]}"/>`),
     // Cavaleiro sem Cabeça: plantação de abóboras à noite.
-    abobora: () => ceu3("#2c2250", "#5a3a68") + estrelas(50, 71) + lua2(300, 120, 72, "#ffc46a") + nuvem2(1500, 60, 1.3, "#43306a") + nuvem2(360, 170, 0.9, "#43306a") + morro(240, 40, "#3a2c58", 1) + [-700, 80, 1400, 1760, 2360].map((x, i) => em(x, 256, 1 + i % 2 * 0.2, seca("#2c2038"))).join("") + em(1590, 254, 0.8, casa("#5a4a68", "#3a2c4a", "#ffb347")) + chao("#5f4c52", "#776060", "#4c3c46", 73) + em(-960, 304, 0.9, cerca(23, "#6a5058")) + em(1420, 304, 0.9, cerca(28, "#6a5058")) + [[60, 376, 1], [190, 356, 0.7], [330, 340, 0.6], [1640, 372, 0.9], [1770, 398, 1.1], [1500, 336, 0.6], [20, 540, 1.3], [1860, 540, 1.4], [1800, 720, 1.3], [-200, 460, 1.4], [-420, 380, 1], [2140, 440, 1.4], [2380, 380, 1]].map(([x, y, s], i) => em(x, y, s, `<path d="M-64 0Q-110 14-120-10M64 0Q104 10 116-14" fill="none" stroke="#5a7a4a" stroke-width="8" stroke-linecap="round"/>` + abob("#d9783a", "#a8542c", i % 3 === 1 || i === 7))).join("") + espalha(36, 75, (r2, i) => i % 5 === 0 ? pedra("#7a6a80") : i % 4 === 0 ? `<path d="M0 0Q-22-14 0-28Q22-14 0 0z" transform="rotate(${r2() * 180 | 0})" fill="#c8783a" ${o2(4)}/>` : tufo("#8a8258")),
+    abobora: () => ceu4("#2c2250", "#5a3a68") + estrelas(50, 71) + lua2(300, 120, 72, "#ffc46a") + nuvem2(1500, 60, 1.3, "#43306a") + nuvem2(360, 170, 0.9, "#43306a") + morro(240, 40, "#3a2c58", 1) + [-700, 80, 1400, 1760, 2360].map((x, i) => em(x, 256, 1 + i % 2 * 0.2, seca("#2c2038"))).join("") + em(1590, 254, 0.8, casa("#5a4a68", "#3a2c4a", "#ffb347")) + chao("#5f4c52", "#776060", "#4c3c46", 73) + em(-960, 304, 0.9, cerca(23, "#6a5058")) + em(1420, 304, 0.9, cerca(28, "#6a5058")) + [[60, 376, 1], [190, 356, 0.7], [330, 340, 0.6], [1640, 372, 0.9], [1770, 398, 1.1], [1500, 336, 0.6], [20, 540, 1.3], [1860, 540, 1.4], [1800, 720, 1.3], [-200, 460, 1.4], [-420, 380, 1], [2140, 440, 1.4], [2380, 380, 1]].map(([x, y, s], i) => em(x, y, s, `<path d="M-64 0Q-110 14-120-10M64 0Q104 10 116-14" fill="none" stroke="#5a7a4a" stroke-width="8" stroke-linecap="round"/>` + abob("#d9783a", "#a8542c", i % 3 === 1 || i === 7))).join("") + espalha(36, 75, (r2, i) => i % 5 === 0 ? pedra2("#7a6a80") : i % 4 === 0 ? `<path d="M0 0Q-22-14 0-28Q22-14 0 0z" transform="rotate(${r2() * 180 | 0})" fill="#c8783a" ${o2(4)}/>` : tufo("#8a8258")),
     // Paladino: salão do castelo, com janelas, estandartes e espelhos.
     salao: () => `<rect x="-960" y="-540" width="3840" height="792" fill="#8a76a4"/><path d="${rep(20, (i) => `M${-960 + i * 200} -540V252`)}" stroke="${K}" stroke-opacity=".14" stroke-width="5"/><path d="M-960 206H2880V252H-960z" fill="#d9a441" ${o2()}/>` + [-760, -380, 180, 1700, 2100, 2500].map((x) => em(x, 196, 0.95, janela2("#a9d4ec", "#e6f4fa"))).join("") + [-570, 370, 1540, 1880, 2300].map((x, i) => em(x, 0, 1, `<path d="M-46-540H46V120L0 84L-46 120z" fill="${i % 2 ? "#4a5aa8" : "#a83a58"}" ${o2()}/><path d="M0-10L14 20L46 24L22 44L28 74L0 58L-28 74L-22 44L-46 24L-14 20z" transform="translate(0 -10) scale(.66)" fill="#f4be3f" ${o2(6)}/>`)).join("") + piso("#cbbeda", "#b5a5c8", 1) + `<path d="M760 252H1160L1500 1620H420z" fill="#a83a58" ${o2()}/><path d="M790 252L486 1620M1130 252L1434 1620" stroke="#f4be3f" stroke-width="11"/>` + [[80, 420, 1.2], [1800, 420, 1.2], [-260, 480, 1.4], [2180, 480, 1.4]].map(([x, y, s]) => em(x, y, s, `<path d="M-40 4L-20-24H20L40 4z" fill="#e0a63a" ${o2()}/><ellipse cy="-120" rx="62" ry="102" fill="#e0a63a" ${o2(7)}/><ellipse cy="-120" rx="46" ry="84" fill="#bfe4f2" ${o2(5)}/><path d="M-22-86L18-160M-4-70L28-130" stroke="#ffffff" stroke-width="9" stroke-linecap="round" opacity=".8"/>`)).join("") + em(1660, 372, 0.9, coluna(90, "#e6dcee", "#cdbfdc") + em(0, -112, 0.8, `<path d="M-30 0H30V-14H12V-34Q44-44 44-90H-44Q-44-44-12-34V-14H-30z" fill="#f4be3f" ${o2(7)}/>`)),
     // Feiticeira: a torre, com livros demais e um círculo de magia no chão.
     torre: () => blocos("#3f4478", "#494e86", 9) + em(1500, 210, 1, `<circle cy="-120" r="98" fill="#8a7a9c" ${o2(7)}/><circle cy="-120" r="76" fill="#1f2456" ${o2()}/><path d="M-20-168A46 46 0 1 0 34-96A54 54 0 0 1-20-168z" fill="#f6e3b4"/><circle cx="34" cy="-158" r="4" fill="#fff"/><circle cx="50" cy="-120" r="3" fill="#fff"/><path d="M0-196V-44M-76-120H76" ${o2(6)}/>`) + [[-760, 3], [-480, 5], [180, 7], [1780, 9], [2060, 11], [2560, 13]].map(([x, s]) => em(x, 258, 0.92, estante(s, "#7a4f6a"))).join("") + piso("#5f5488", "#6a5f94") + `<g fill="none" stroke="#c9a4ff" opacity=".6"><ellipse cx="960" cy="616" rx="560" ry="210" stroke-width="9"/><ellipse cx="960" cy="616" rx="500" ry="184" stroke-width="5"/><path d="M960 432L1393 708H527zM960 800L527 524H1393z" stroke-width="6" stroke-linejoin="round"/></g><ellipse cx="960" cy="616" rx="560" ry="210" fill="#c9a4ff" opacity=".08"/>` + em(1750, 452, 1.2, `<path d="M-40 4L-48-16M40 4L48-16" ${o2(12)}/><path d="M-64-84Q-92-8 0-6Q92-8 64-84z" fill="#3b3a5c" ${o2(7)}/><ellipse cy="-84" rx="72" ry="19" fill="#4f4d78" ${o2()}/><ellipse cy="-84" rx="56" ry="12" fill="#8dffb8" ${o2(4)}/><circle cx="-14" cy="-112" r="13" fill="#8dffb8" ${o2(4)}/><circle cx="18" cy="-136" r="9" fill="#8dffb8" ${o2(4)}/>`) + em(80, 420, 1, rep(5, (i) => `<rect x="${-56 + i * 13 % 19}" y="${-24 - i * 24}" width="100" height="24" rx="4" fill="${["#c76a92", "#5aa89a", "#d9a441", "#6a86b8", "#a9705a"][i]}" ${o2(5)}/>`) + em(-4, -120, 1, `<path d="M-12 0V-40H12V0z" fill="#fff3dc" ${o2(5)}/><circle cy="-58" r="34" fill="#ffb347" opacity=".25"/><path d="M0-76Q12-56 0-46Q-12-56 0-76z" fill="#ffb347" ${o2(4)}/>`)) + em(1850, 690, 1, rep(3, (i) => `<rect x="${-56 + i * 17 % 23}" y="${-24 - i * 24}" width="104" height="24" rx="4" fill="${["#6a86b8", "#c76a92", "#d9a441"][i]}" ${o2(5)}/>`)),
     // Arqueira: clareira de treino. As flechas acertaram tudo, menos os alvos.
-    clareira: () => ceu3("#7ab8c0", "#b8dcc0") + nuvem2(260, 50, 1.2, "#d8ece0") + nuvem2(1500, 30, 1.2, "#d8ece0") + rep(26, (i) => em(-920 + i * 150, 250, 0.85 + i * 7 % 5 * 0.1, arvore("#7a5a4a", "#74ac7c", "#649a70"))) + rep(17, (i) => {
+    clareira: () => ceu4("#7ab8c0", "#b8dcc0") + nuvem2(260, 50, 1.2, "#d8ece0") + nuvem2(1500, 30, 1.2, "#d8ece0") + rep(26, (i) => em(-920 + i * 150, 250, 0.85 + i * 7 % 5 * 0.1, arvore("#7a5a4a", "#74ac7c", "#649a70"))) + rep(17, (i) => {
       const x = -900 + i * 236;
       return x > 700 && x < 1140 ? "" : em(x, 266, 1.1 + i % 3 * 0.14, arvore("#6b4a34", "#4f8c60", "#417852"));
-    }) + chao("#7fa45e", "#9cbc72", "#6a8e4e", 81) + [[1700, 420, 1.1], [130, 400, 1], [-300, 440, 1.3], [2240, 440, 1.3]].map(([x, y, s]) => em(x, y, s, `<path d="M-50 6L-24-120M50 6L24-120" ${o2(13)}/><circle cy="-96" r="70" fill="#f3f0e6" ${o2(7)}/><circle cy="-96" r="50" fill="#d9505a" ${o2(4)}/><circle cy="-96" r="30" fill="#f3f0e6" ${o2(4)}/><circle cy="-96" r="12" fill="#d9505a" ${o2(4)}/>`)).join("") + [[1590, 440, 10], [1812, 470, -14], [1850, 420, 20], [250, 430, -12], [30, 470, 16], [1890, 760, 12], [70, 330, -20], [1560, 340, 8]].map(([x, y, a]) => `<g transform="translate(${x} ${y}) rotate(${a})"><path d="M0 4V-84" stroke="${K}" stroke-width="13" stroke-linecap="round"/><path d="M0 2V-84" stroke="#c08a54" stroke-width="5"/><path d="M0-62L-15-76V-104L0-90L15-104V-76z" fill="#ee7a9b" ${o2(4)}/></g>`).join("") + em(1870, 610, 1.2, moita("#5a9862", "#4a8454")) + espalha(48, 83, (r2, i) => i % 4 === 0 ? flor(["#fff3dc", "#f0a0b8", "#f4d870"][i % 3], "#5a8448") : i % 9 === 0 ? pedra("#a3b0a0") : tufo("#a8cc78")),
+    }) + chao("#7fa45e", "#9cbc72", "#6a8e4e", 81) + [[1700, 420, 1.1], [130, 400, 1], [-300, 440, 1.3], [2240, 440, 1.3]].map(([x, y, s]) => em(x, y, s, `<path d="M-50 6L-24-120M50 6L24-120" ${o2(13)}/><circle cy="-96" r="70" fill="#f3f0e6" ${o2(7)}/><circle cy="-96" r="50" fill="#d9505a" ${o2(4)}/><circle cy="-96" r="30" fill="#f3f0e6" ${o2(4)}/><circle cy="-96" r="12" fill="#d9505a" ${o2(4)}/>`)).join("") + [[1590, 440, 10], [1812, 470, -14], [1850, 420, 20], [250, 430, -12], [30, 470, 16], [1890, 760, 12], [70, 330, -20], [1560, 340, 8]].map(([x, y, a]) => `<g transform="translate(${x} ${y}) rotate(${a})"><path d="M0 4V-84" stroke="${K}" stroke-width="13" stroke-linecap="round"/><path d="M0 2V-84" stroke="#c08a54" stroke-width="5"/><path d="M0-62L-15-76V-104L0-90L15-104V-76z" fill="#ee7a9b" ${o2(4)}/></g>`).join("") + em(1870, 610, 1.2, moita("#5a9862", "#4a8454")) + espalha(48, 83, (r2, i) => i % 4 === 0 ? flor(["#fff3dc", "#f0a0b8", "#f4d870"][i % 3], "#5a8448") : i % 9 === 0 ? pedra2("#a3b0a0") : tufo("#a8cc78")),
     // Lince: a vila de manhã. Não sobrou um vaso inteiro.
     vilarejo: () => {
       const vaso = (c, q) => q ? `<path d="M-40 4Q-52-20-36-34L-22-22L-8-40L6-20L22-36L38-18Q48-4 38 4z" fill="${c}" ${o2()}/><path d="M50 4l18-14l14 12zM-78 4l10-16l16 14z" fill="${c}" ${o2(5)}/>` : `<path d="M-26 4Q-54-24-34-56Q-22-66-22-76H22Q22-66 34-56Q54-24 26 4z" fill="${c}" ${o2()}/><path d="M-28-74H28V-90H-28z" fill="${c}" ${o2()}/><path d="M-42-36Q0-22 42-36" fill="none" stroke="#fff3dc" stroke-width="7"/>`;
-      return ceu3("#7fc0d8", "#cfe6d8") + nuvem2(240, 50, 1.2, "#eaf4f0") + nuvem2(1560, 40, 1.3, "#eaf4f0") + nuvem2(-480, 60, 1.4, "#eaf4f0") + nuvem2(2380, 50, 1.5, "#eaf4f0") + morro(236, 44, "#7fb08a", 0.4) + morro(248, 20, "#6a9e74", 2) + [[-700, 0], [-420, 1], [150, 2], [360, 1], [1530, 0], [1760, 2], [2140, 1], [2440, 0]].map(([x, i]) => em(x, 256, 1.15 + i * 0.1, casa(["#e8d0a4", "#d8b890", "#e0c4b0"][i], ["#c8683c", "#5a8a9a", "#a8804a"][i], "#fff0b0"))).join("") + [-560, 20, 1880, 2620].map((x) => em(x, 258, 1, arvore("#7a5a4a", "#6aa86c", "#5a945e"))).join("") + chao("#a3b86a", "#c0cf84", "#8aa258", 91) + em(-960, 306, 0.9, cerca(20, "#c09a6a")) + em(1560, 306, 0.9, cerca(25, "#c09a6a")) + [[90, 392, 1.1, "#c8683c", 1], [214, 372, 0.9, "#5b8fd0", 1], [330, 352, 0.8, "#c8683c", 1], [1600, 372, 0.9, "#d9a441", 1], [1720, 404, 1.15, "#c8683c", 1], [1850, 440, 1.3, "#5b8fd0", 0], [20, 520, 1.3, "#d9a441", 1], [1880, 660, 1.3, "#c8683c", 1], [-260, 460, 1.4, "#5b8fd0", 1], [2180, 480, 1.4, "#d9a441", 1]].map(([x, y, s, c, q]) => em(x, y, s, vaso(c, q))).join("") + espalha(46, 93, (r2, i) => i % 5 === 0 ? flor(["#fff3dc", "#f0a0b8", "#f4d870"][i % 3], "#6a8a48") : i % 7 === 0 ? `<path d="M-14 4L-8-14L12-10L16 2z" fill="${i % 2 ? "#c8683c" : "#5b8fd0"}" ${o2(4)}/>` : tufo("#b8d07c"));
+      return ceu4("#7fc0d8", "#cfe6d8") + nuvem2(240, 50, 1.2, "#eaf4f0") + nuvem2(1560, 40, 1.3, "#eaf4f0") + nuvem2(-480, 60, 1.4, "#eaf4f0") + nuvem2(2380, 50, 1.5, "#eaf4f0") + morro(236, 44, "#7fb08a", 0.4) + morro(248, 20, "#6a9e74", 2) + [[-700, 0], [-420, 1], [150, 2], [360, 1], [1530, 0], [1760, 2], [2140, 1], [2440, 0]].map(([x, i]) => em(x, 256, 1.15 + i * 0.1, casa(["#e8d0a4", "#d8b890", "#e0c4b0"][i], ["#c8683c", "#5a8a9a", "#a8804a"][i], "#fff0b0"))).join("") + [-560, 20, 1880, 2620].map((x) => em(x, 258, 1, arvore("#7a5a4a", "#6aa86c", "#5a945e"))).join("") + chao("#a3b86a", "#c0cf84", "#8aa258", 91) + em(-960, 306, 0.9, cerca(20, "#c09a6a")) + em(1560, 306, 0.9, cerca(25, "#c09a6a")) + [[90, 392, 1.1, "#c8683c", 1], [214, 372, 0.9, "#5b8fd0", 1], [330, 352, 0.8, "#c8683c", 1], [1600, 372, 0.9, "#d9a441", 1], [1720, 404, 1.15, "#c8683c", 1], [1850, 440, 1.3, "#5b8fd0", 0], [20, 520, 1.3, "#d9a441", 1], [1880, 660, 1.3, "#c8683c", 1], [-260, 460, 1.4, "#5b8fd0", 1], [2180, 480, 1.4, "#d9a441", 1]].map(([x, y, s, c, q]) => em(x, y, s, vaso(c, q))).join("") + espalha(46, 93, (r2, i) => i % 5 === 0 ? flor(["#fff3dc", "#f0a0b8", "#f4d870"][i % 3], "#6a8a48") : i % 7 === 0 ? `<path d="M-14 4L-8-14L12-10L16 2z" fill="${i % 2 ? "#c8683c" : "#5b8fd0"}" ${o2(4)}/>` : tufo("#b8d07c"));
     },
     // Cobra: o pátio do quartel, de noite. Tem barril demais.
-    quartel: () => ceu3("#1f2a4c", "#38486c") + estrelas(60, 97) + lua2(1640, 60, 40, "#e6ecd0") + nuvem2(260, 70, 1.2, "#2f3c60") + nuvem2(2300, 70, 1.4, "#2f3c60") + `<path d="M-960 70H2880V256H-960z" fill="#56607c" ${o2(7)}/>` + rep(28, (i) => `<path d="M${-950 + i * 138} 74V34H${-874 + i * 138}V74z" fill="#646e8c" ${o2()}/>`) + `<path d="${rep(60, (i) => `M${-920 + i * 64} ${110 + i % 3 * 46}h36`)}" ${o2(4)} opacity=".35"/>` + [-560, 130, 1790, 2460].map((x) => em(x, 256, 1.05, `<path d="M-64 0V-250H64V0z" fill="#646e8c" ${o2(7)}/><path d="M-80-250V-304H-46V-280H-18V-304H18V-280H46V-304H80V-250z" fill="#727d9c" ${o2(7)}/><path d="M-20-150V-190Q0-214 20-190V-150z" fill="#ffd88f" ${o2()}/>`)).join("") + holofote(330, "#ffe8a0", 260) + holofote(1600, "#ffe8a0", -260) + chao("#54627a", "#66758e", "#465268", 99) + [[60, 400, 1.2], [180, 376, 1], [310, 352, 0.85], [1580, 360, 0.9], [1690, 392, 1.1], [1820, 430, 1.3], [1890, 660, 1.4], [10, 520, 1.35], [-240, 460, 1.5], [-420, 420, 1.2], [2150, 470, 1.5], [2340, 420, 1.2]].map(([x, y, s], i) => em(x, y, s, barril(i % 3 ? "#9a6440" : "#a8734c") + (i === 4 ? `<path d="M-24-52H24V-34H-24z" fill="${K}"/><circle cx="-11" cy="-43" r="5" fill="#ffe46b"/><circle cx="11" cy="-43" r="5" fill="#ffe46b"/>` : ""))).join("") + em(1760, 340, 0.9, caixote("#8a6a50")) + em(240, 334, 0.8, caixote("#8a6a50")) + espalha(34, 101, (r2, i) => i % 4 === 0 ? pedra("#7884a0") : tufo("#5f7a6c")),
+    quartel: () => ceu4("#1f2a4c", "#38486c") + estrelas(60, 97) + lua2(1640, 60, 40, "#e6ecd0") + nuvem2(260, 70, 1.2, "#2f3c60") + nuvem2(2300, 70, 1.4, "#2f3c60") + `<path d="M-960 70H2880V256H-960z" fill="#56607c" ${o2(7)}/>` + rep(28, (i) => `<path d="M${-950 + i * 138} 74V34H${-874 + i * 138}V74z" fill="#646e8c" ${o2()}/>`) + `<path d="${rep(60, (i) => `M${-920 + i * 64} ${110 + i % 3 * 46}h36`)}" ${o2(4)} opacity=".35"/>` + [-560, 130, 1790, 2460].map((x) => em(x, 256, 1.05, `<path d="M-64 0V-250H64V0z" fill="#646e8c" ${o2(7)}/><path d="M-80-250V-304H-46V-280H-18V-304H18V-280H46V-304H80V-250z" fill="#727d9c" ${o2(7)}/><path d="M-20-150V-190Q0-214 20-190V-150z" fill="#ffd88f" ${o2()}/>`)).join("") + holofote(330, "#ffe8a0", 260) + holofote(1600, "#ffe8a0", -260) + chao("#54627a", "#66758e", "#465268", 99) + [[60, 400, 1.2], [180, 376, 1], [310, 352, 0.85], [1580, 360, 0.9], [1690, 392, 1.1], [1820, 430, 1.3], [1890, 660, 1.4], [10, 520, 1.35], [-240, 460, 1.5], [-420, 420, 1.2], [2150, 470, 1.5], [2340, 420, 1.2]].map(([x, y, s], i) => em(x, y, s, barril(i % 3 ? "#9a6440" : "#a8734c") + (i === 4 ? `<path d="M-24-52H24V-34H-24z" fill="${K}"/><circle cx="-11" cy="-43" r="5" fill="#ffe46b"/><circle cx="11" cy="-43" r="5" fill="#ffe46b"/>` : ""))).join("") + em(1760, 340, 0.9, caixote("#8a6a50")) + em(240, 334, 0.8, caixote("#8a6a50")) + espalha(34, 101, (r2, i) => i % 4 === 0 ? pedra2("#7884a0") : tufo("#5f7a6c")),
     // Centauro: um pasto em que tudo nasceu de ponta-cabeça, menos o chão.
     avesso: () => {
       const vira = (x, y, s, h) => `<g transform="translate(${x} ${y}) scale(${s} ${-s})">${h}</g>`;
-      return ceu3("#c88ab0", "#f0c0b0") + `<circle cx="1560" cy="110" r="58" fill="#ffe6a0" ${o2()}/>` + [[250, 60, 1.3], [1290, 40, 1], [-480, 60, 1.5], [2360, 50, 1.6]].map(([x, y, s]) => vira(x, y, s, nuvem2(0, 0, 1, "#ffe6e0"))).join("") + morro(240, 34, "#9a7aa0", 1.1) + morro(250, 16, "#7f8f7a", 2.6) + [[-640, 1.3, 0], [120, 1.15, 1], [420, 0.95, 2], [1500, 1, 2], [1800, 1.2, 0], [2380, 1.35, 1]].map(([x, s, i]) => vira(x, 256 - 166 * s, s, casa(["#f3e0c0", "#e8c8b0", "#d8d0c0"][i], ["#d9505a", "#5a8a9a", "#a8804a"][i], "#fff0b0"))).join("") + chao("#8fae6a", "#a9c680", "#76945a", 111) + [[210, 420, 1.05], [1700, 420, 1.1], [-300, 470, 1.4], [2230, 470, 1.4]].map(([x, y, s]) => vira(x, y - 150 * s, s, arvore("#8a5a3c", "#5aa06a", "#4a8a5a"))).join("") + em(1868, 640, 1.3, `<path d="M-9 4V-120H9V4z" fill="#8a5a3c" ${o2()}/><path d="M84-140H-70L-96-108L-70-76H84z" fill="#c08a54" ${o2()}/><path d="M58-116H-40M58-98H-14" ${o2(6)} opacity=".7"/>`) + em(60, 330, 0.9, cerca(5, "#c09a6a")) + em(1580, 330, 0.9, cerca(12, "#c09a6a")) + espalha(46, 113, (r2, i) => i % 4 === 0 ? vira(0, -40, 1, flor(["#fff3dc", "#f0a0b8", "#f4d870"][i % 3], "#5a8448")) : i % 9 === 0 ? pedra("#a3a0a8") : tufo("#b4d088"));
+      return ceu4("#c88ab0", "#f0c0b0") + `<circle cx="1560" cy="110" r="58" fill="#ffe6a0" ${o2()}/>` + [[250, 60, 1.3], [1290, 40, 1], [-480, 60, 1.5], [2360, 50, 1.6]].map(([x, y, s]) => vira(x, y, s, nuvem2(0, 0, 1, "#ffe6e0"))).join("") + morro(240, 34, "#9a7aa0", 1.1) + morro(250, 16, "#7f8f7a", 2.6) + [[-640, 1.3, 0], [120, 1.15, 1], [420, 0.95, 2], [1500, 1, 2], [1800, 1.2, 0], [2380, 1.35, 1]].map(([x, s, i]) => vira(x, 256 - 166 * s, s, casa(["#f3e0c0", "#e8c8b0", "#d8d0c0"][i], ["#d9505a", "#5a8a9a", "#a8804a"][i], "#fff0b0"))).join("") + chao("#8fae6a", "#a9c680", "#76945a", 111) + [[210, 420, 1.05], [1700, 420, 1.1], [-300, 470, 1.4], [2230, 470, 1.4]].map(([x, y, s]) => vira(x, y - 150 * s, s, arvore("#8a5a3c", "#5aa06a", "#4a8a5a"))).join("") + em(1868, 640, 1.3, `<path d="M-9 4V-120H9V4z" fill="#8a5a3c" ${o2()}/><path d="M84-140H-70L-96-108L-70-76H84z" fill="#c08a54" ${o2()}/><path d="M58-116H-40M58-98H-14" ${o2(6)} opacity=".7"/>`) + em(60, 330, 0.9, cerca(5, "#c09a6a")) + em(1580, 330, 0.9, cerca(12, "#c09a6a")) + espalha(46, 113, (r2, i) => i % 4 === 0 ? vira(0, -40, 1, flor(["#fff3dc", "#f0a0b8", "#f4d870"][i % 3], "#5a8448")) : i % 9 === 0 ? pedra2("#a3a0a8") : tufo("#b4d088"));
     },
     // Guerreira: a praça do mural de missões. Ninguém leu nenhuma.
     mural: () => {
-      const folha2 = (x, y, a, c, l2) => `<g transform="translate(${x} ${y}) rotate(${a})"><path d="M-20-26H20V26H-20z" fill="${c}" ${o2(4)}/><path d="M-12-12H12M-12 0H12M-12 12H4" ${o2(3)} opacity=".5"/><circle cy="-24" r="5" fill="${l2}" ${o2(3)}/></g>`, quadroM = (n) => `<path d="M-128 6V-190M128 6V-190" ${o2(22)}/><path d="M-128 6V-190M128 6V-190" stroke="#8a5a3c" stroke-width="11"/><path d="M-150-196H150V-44H-150z" fill="#a8734c" ${o2(8)}/><path d="M-170-196L0-250L170-196z" fill="#c8503f" ${o2(8)}/>` + rep(10, (i) => folha2(-116 + i % 5 * 58, i < 5 ? -156 : -92, ((i * 7 + n) % 5 - 2) * 6, ["#fff3dc", "#f3dfb6", "#ffe9a0"][(i + n) % 3], i % 3 ? "#d9505a" : "#5b8fd0")), marca4 = (x, y, s) => em(x, y, s, `<path d="M-16-120H16L10-44H-10z" fill="#ffd34d" ${o2(7)}/><circle cy="-22" r="14" fill="#ffd34d" ${o2(7)}/>`);
-      return ceu3("#e89a5a", "#f6cf8a") + `<circle cx="960" cy="200" r="120" fill="#fff0b0" opacity=".7"/>` + nuvem2(300, 40, 1.2, "#f8c890") + nuvem2(1580, 50, 1.3, "#f8c890") + nuvem2(-500, 60, 1.5, "#f8c890") + nuvem2(2400, 60, 1.5, "#f8c890") + morro(238, 40, "#b8805a", 0.7) + [[-760, 0], [-500, 1], [40, 2], [560, 0], [1370, 1], [1880, 2], [2180, 0], [2480, 1]].map(([x, i]) => em(x, 256, 1.1 + i * 0.1, casa(["#e8d0a4", "#d8b890", "#e0c4b0"][i], ["#8a4a5a", "#5a7a8a", "#a8644a"][i], "#fff0b0"))).join("") + em(270, 318, 1.12, quadroM(0)) + em(1650, 318, 1.12, quadroM(2)) + marca4(40, 250, 0.8) + marca4(1880, 250, 0.8) + chao("#c09a68", "#d8b680", "#a88254", 121) + [[-280, 480, 1.4], [2200, 480, 1.4]].map(([x, y, s], i) => em(x, y, s, quadroM(i + 1))).join("") + [[120, 420, -20], [1590, 410, 14], [1760, 440, -8], [1880, 560, 26], [40, 520, 12], [330, 372, 40], [1500, 372, -34]].map(([x, y, a], i) => `<g transform="translate(${x} ${y}) scale(1 .5)">${folha2(0, 0, a, i % 2 ? "#fff3dc" : "#f3dfb6", "#d9505a")}</g>`).join("") + em(1850, 700, 1.2, barril("#a8673c")) + espalha(38, 123, (r2, i) => i % 5 === 0 ? pedra("#b8a088") : tufo("#c8b070"));
+      const folha2 = (x, y, a, c, l2) => `<g transform="translate(${x} ${y}) rotate(${a})"><path d="M-20-26H20V26H-20z" fill="${c}" ${o2(4)}/><path d="M-12-12H12M-12 0H12M-12 12H4" ${o2(3)} opacity=".5"/><circle cy="-24" r="5" fill="${l2}" ${o2(3)}/></g>`, quadroM = (n) => `<path d="M-128 6V-190M128 6V-190" ${o2(22)}/><path d="M-128 6V-190M128 6V-190" stroke="#8a5a3c" stroke-width="11"/><path d="M-150-196H150V-44H-150z" fill="#a8734c" ${o2(8)}/><path d="M-170-196L0-250L170-196z" fill="#c8503f" ${o2(8)}/>` + rep(10, (i) => folha2(-116 + i % 5 * 58, i < 5 ? -156 : -92, ((i * 7 + n) % 5 - 2) * 6, ["#fff3dc", "#f3dfb6", "#ffe9a0"][(i + n) % 3], i % 3 ? "#d9505a" : "#5b8fd0")), marca5 = (x, y, s) => em(x, y, s, `<path d="M-16-120H16L10-44H-10z" fill="#ffd34d" ${o2(7)}/><circle cy="-22" r="14" fill="#ffd34d" ${o2(7)}/>`);
+      return ceu4("#e89a5a", "#f6cf8a") + `<circle cx="960" cy="200" r="120" fill="#fff0b0" opacity=".7"/>` + nuvem2(300, 40, 1.2, "#f8c890") + nuvem2(1580, 50, 1.3, "#f8c890") + nuvem2(-500, 60, 1.5, "#f8c890") + nuvem2(2400, 60, 1.5, "#f8c890") + morro(238, 40, "#b8805a", 0.7) + [[-760, 0], [-500, 1], [40, 2], [560, 0], [1370, 1], [1880, 2], [2180, 0], [2480, 1]].map(([x, i]) => em(x, 256, 1.1 + i * 0.1, casa(["#e8d0a4", "#d8b890", "#e0c4b0"][i], ["#8a4a5a", "#5a7a8a", "#a8644a"][i], "#fff0b0"))).join("") + em(270, 318, 1.12, quadroM(0)) + em(1650, 318, 1.12, quadroM(2)) + marca5(40, 250, 0.8) + marca5(1880, 250, 0.8) + chao("#c09a68", "#d8b680", "#a88254", 121) + [[-280, 480, 1.4], [2200, 480, 1.4]].map(([x, y, s], i) => em(x, y, s, quadroM(i + 1))).join("") + [[120, 420, -20], [1590, 410, 14], [1760, 440, -8], [1880, 560, 26], [40, 520, 12], [330, 372, 40], [1500, 372, -34]].map(([x, y, a], i) => `<g transform="translate(${x} ${y}) scale(1 .5)">${folha2(0, 0, a, i % 2 ? "#fff3dc" : "#f3dfb6", "#d9505a")}</g>`).join("") + em(1850, 700, 1.2, barril("#a8673c")) + espalha(38, 123, (r2, i) => i % 5 === 0 ? pedra2("#b8a088") : tufo("#c8b070"));
     },
     // Guilda: o fundo do menu e das telas entre as lutas. Assoalho comum de madeira.
     guilda: () => {
@@ -13260,6 +14062,38 @@ ${moeda(796, 922)}${moeda(768, 934)}${moeda(806, 942)}</g>`);
     ex_ghost: ["fantasma", 0.9],
     bff: ["pop_gente", 1.2],
     fantasminha: ["fantasma", 1.3],
+    aparicao: ["fantasma", 1.1],
+    furao: ["rato", 0.85],
+    ex_nerd: ["goblin", 1.2],
+    amiga_falsa: ["cobra", 1.1],
+    crush_zumbi: ["troll", 1.3],
+    ex_academia: ["ogro", 1],
+    ex_toxico: ["gosma", 0.9],
+    cachorrinho: ["cachorro", 1.3],
+    ursinho_suspeito: ["urso", 1.35],
+    hamster_imortal: ["rato", 1.35],
+    caramelo: ["cachorro", 1],
+    poodle_inferno: ["cachorro", 0.8],
+    ex_insistente: ["telefone", 0.9],
+    fantasma_espiao: ["espia", 1.1],
+    amiga_gotica: ["corvo", 0.9],
+    cupido_demitido: ["arco", 1.15],
+    ex_musico: ["baixo", 1.1],
+    ex_ciumento: ["minotauro", 1.25],
+    ex_cidade: ["mochila", 0.9],
+    peixinho: ["praia", 1.3],
+    jabuti: ["tartaruga", 0.85],
+    coelha_zumbi: ["filhote", 1.3],
+    cria_devorador: ["gosma", 1.25],
+    bad_boy: ["dragao", 1.1],
+    poeta_maldito: ["caderno", 0.85],
+    dragao_possessivo: ["dragao", 0.8],
+    fofoqueira: ["taverneira", 1.2],
+    detetive: ["luneta", 0.9],
+    ex_vampiro: ["vampiro", 0.85],
+    rainha_drama: ["pop_gente", 1.35],
+    noiva_carnical: ["necromante", 1.25],
+    cerberuszinho: ["lobo", 1.25],
     // Clã
     aprendiz: ["kiai", 1.1],
     discipulo: ["kiai_fogo", 1],
@@ -13727,6 +14561,12 @@ ${moeda(796, 922)}${moeda(768, 934)}${moeda(806, 942)}</g>`);
       case "capture":
         if (meu) soma3("capturas");
         break;
+      case "discard":
+        if (meu) soma3("descartes." + cls2);
+        break;
+      case "revive":
+        if (meu) soma3("doDescarte." + cls2);
+        break;
       case "poison":
         if (ev.target === "hero:enemy") soma3("veneno", ev.n);
         else if (dele(ev.target)) {
@@ -14096,6 +14936,8 @@ ${moeda(796, 922)}${moeda(768, 934)}${moeda(806, 942)}</g>`);
     shinobi: `<path ${o3} fill="#d8d3e3" d="M38 28c10-2 13 8 11 20-1 9-13 9-15 0-2-9-2-18 4-20zM35 58h13c1 8-12 9-13 0z"/><path ${o3} fill="#8fe3ff" d="M64 40c10-2 13 8 11 20-1 9-13 9-15 0-2-9-2-18 4-20zM61 70h13c1 8-12 9-13 0z"/>`,
     hacker: `<path ${o3} fill="#4fb286" d="M27 26h34v40H27z"/><path ${o3} fill="#c6f27a" d="M42 38h35v40H42z"/><path class="f" style="stroke-width:4" d="M50 50h19M50 59h19M50 68h12"/>`,
     eghoul: `<rect ${o3} x="34" y="20" width="36" height="64" rx="7" fill="#C2183F"/><rect x="40" y="28" width="24" height="46" rx="2" fill="#ffd9e2"/><path ${o3} fill="#eef6ff" d="M42 68V48q0-13 10-13t10 13v20l-5-5-5 5-5-5z"/><circle cx="48.500" cy="48" r="2.4" fill="#1a1020"/><circle cx="55.500" cy="48" r="2.4" fill="#1a1020"/><path class="f" style="stroke:#ffb3c4;stroke-width:4" d="M78 34q7 8 0 18M26 34q-7 8 0 18"/>`,
+    ghosting: `<path ${o3} fill="#eef6ff" d="M26 74V46q0-20 20-20t20 20v28l-7-6-6 6-7-6-7 6-6-6z"/><circle cx="39" cy="46" r="3.4" fill="#1a1020"/><circle cx="52" cy="46" r="3.4" fill="#1a1020"/><path ${o3} fill="#C2183F" d="M62 58h18V48l14 17-14 17V72H62z"/>`,
+    soltar_furao: `<path ${o3} fill="#5c3f30" d="M30 38q-6-16 6-16 9 2 8 13zM74 38q6-16-6-16-9 2-8 13z"/><path ${o3} fill="#c79b74" d="M26 54q0-26 26-26t26 26q-4 26-26 28-22-2-26-28z"/><path fill="#5c3f30" d="M29 50q12-8 23 4 11-12 23-4-2 14-14 12l-9-5-9 5q-12 2-14-12z"/><circle cx="41" cy="54" r="4" fill="#ffd34d"/><circle cx="63" cy="54" r="4" fill="#ffd34d"/><path fill="#1a1020" d="M47 66h10l-5 6z"/><path class="f" style="stroke:#ffb3c4;stroke-width:4" d="M84 74l8 6M20 74l-8 6"/>`,
     entrevista: `<path ${o3} fill="#f3f0e6" d="M24 34h20v28H24zM42 28h20v28H42zM60 34h20v28H60z"/><circle cx="34" cy="45" r="4" fill="#1a1020"/><circle cx="52" cy="39" r="4" fill="#e8503a"/><circle cx="70" cy="45" r="4" fill="#1a1020"/><path ${o3} fill="#ffd34d" d="M44 80V68l8-9 8 9v12z"/>`,
     promocao: `<path ${o3} fill="#ffd34d" d="M58 20L30 56h18l-6 28 32-40H55z"/><path class="f" style="stroke:#ffe6a3;stroke-width:4" d="M22 40l-6-3M24 68l-7 4M80 60l7 4"/>`,
     troca_mao: `<path ${o3} fill="#dfe5ee" d="M34 22l8 8v26H26V30z"/><path ${o3} fill="#aeb7cc" d="M70 48c7 4 9 4 12 4 1 14-3 24-12 30-9-6-13-16-12-30 3 0 6 0 12-4z"/><path d="M52 28c14-4 22 2 24 12M50 74c-12 2-20-2-22-10" fill="none" stroke="#1a1020" stroke-width="10" stroke-linecap="round"/><path d="M52 28c14-4 22 2 24 12M50 74c-12 2-20-2-22-10" fill="none" stroke="#ffd34d" stroke-width="5" stroke-linecap="round"/>`,
@@ -14140,7 +14982,7 @@ ${moeda(796, 922)}${moeda(768, 934)}${moeda(806, 942)}</g>`);
       const P = poderDe(cls2, id), s = poderSolto(cls2, id);
       return `<button class="pw ${id === atual ? "sim" : ""} ${s ? "" : "preso"}" data-a="poder" data-v="${id ?? ""}" aria-pressed="${id === atual}" aria-label="${P.name}${s ? "" : ", " + t("trancado")}"><svg viewBox="0 0 104 104"><circle cx="52" cy="52" r="46" class="o" fill="#2f2a55"/>${ICONES[id ?? cls2]}</svg>${s ? "" : '<svg class="cad" viewBox="0 0 100 100"><use href="#s-cadeado"/></svg>'}</button>`;
     }).join("")}</div>
-<div class="info poderinfo"><b>${pw.name}</b>${marca3(pw.text)}${solto ? "" : `<span>${t("Para liberar: {0}{1}", pw.cond.texto, barraDe(pw.cond))}</span>`}</div>`;
+<div class="info poderinfo"><b>${pw.name}</b>${marca4(pw.text)}${solto ? "" : `<span>${t("Para liberar: {0}{1}", pw.cond.texto, barraDe(pw.cond))}</span>`}</div>`;
   }
   var descobertaPresa = (id) => !!CARDS[id].descoberta && !ficha.achados[id];
   var celaDescoberta = (id, carta2) => `<div class="desc ${descobertaPresa(id) ? "presa" : ""}">${carta2}<span>${descobertaPresa(id) ? CARDS[id].cond.texto + barraDe(ALVOS[id]) : t("Liberada")}</span></div>`;
@@ -14159,7 +15001,7 @@ ${moeda(796, 922)}${moeda(768, 934)}${moeda(806, 942)}</g>`);
     return `<h1 style="left:0;right:0;top:40px;text-align:center">${t("Serviço de {0}", br(dia))}</h1><div class="chao" style="left:180px;top:930px;width:480px;height:76px"></div><img class="heroi" src="${heroi(s.cls)}" alt="${C.name}" style="left:420px;top:190px;height:790px;translate:-50% 0">
 <div class="folhadia"><p>${pronto ? t("Você já cumpriu o serviço de hoje. Amanhã tem outro, e faltar não custa nada.") : t("Uma run por dia, igual para todo mundo: mesmas cartas iniciais, mesmos chefes, mesmas regras. Só vale uma tentativa.")}</p>
 <div class="linhadia"><div class="obj">${quadro(antigo ? andando.deck[0] : s.deck[0])}</div><div><b>${C.name}</b>${antigo ? nomeDoBaralho(s.cls, andando.baralho) : t("{0} cartas iniciais, sorteadas para hoje.", s.deck.length)}</div>${antigo ? "" : `<button class="btn sec men" data-a="vebaralhodia">${t("Ver cartas")}</button>`}</div>
-<div class="linhadia"><div class="obj"><svg viewBox="0 0 104 104"><circle cx="52" cy="52" r="52" fill="#2f2a55"/>${ICONES[s.poder ?? s.cls]}</svg></div><div><b>${pw.name}</b>${marca3(pw.text)}</div></div>
+<div class="linhadia"><div class="obj"><svg viewBox="0 0 104 104"><circle cx="52" cy="52" r="52" fill="#2f2a55"/>${ICONES[s.poder ?? s.cls]}</svg></div><div><b>${pw.name}</b>${marca4(pw.text)}</div></div>
 <h3>${t("Características de hoje")}</h3>${listaCaracteristicas(s.caracteristicas)}
 ${pronto ? `<textarea readonly rows="3" aria-label="${t("Resultado para copiar")}">${pronto}</textarea>` : ""}</div>
 <button class="btn sec men" data-a="menu" style="left:900px;top:960px">${t("Voltar")}</button>${pronto ? `<button class="btn" data-a="copiadia" style="left:1090px;top:944px">${t("Copiar resultado")}</button>` : `<button class="btn" data-a="${andando && !ontem ? "continuadia" : "comecadia"}" style="left:1090px;top:944px">${andando && !ontem ? t("Continuar o serviço") : t("Começar o serviço")}</button>`}${ontem ? `<button class="btn sec men" data-a="continuadia" style="left:1480px;top:960px;white-space:nowrap">${t("Terminar o de {0}", br(andando.dia))}</button>` : ""}`;
@@ -14273,6 +15115,10 @@ ${runs ? "" : `<p>${t("Sua ficha está em branco. Termine uma run e ela começa 
     parafuso: svg2('<path class="o" fill="#c98a4a" d="M24 10h52v24H24z"/><path class="o" fill="#d5dbe8" d="M38 34h24v52L50 96 38 86z"/><path d="M38 48h24M38 62h24M38 76h24" stroke="#1a1020" stroke-width="4"/>'),
     aro: svg2('<circle cx="50" cy="50" r="38" fill="none" stroke="#1a1020" stroke-width="14"/><circle cx="50" cy="50" r="38" fill="none" stroke="#ff7a3a" stroke-width="8"/><circle cx="50" cy="50" r="38" fill="none" stroke="#ffd34d" stroke-width="4" stroke-dasharray="9 7"/>'),
     caminhao: svg2('<path class="o" fill="#e23b4e" d="M6 14h84v56H6z"/><path class="o" fill="#4a8fe0" d="M90 32h30l24 22v16H90z"/><path fill="#c9f2ff" stroke="#1a1020" stroke-width="3" d="M100 39h17l14 15h-31z"/><circle class="o" cx="32" cy="74" r="15" fill="#2f2a45"/><circle class="o" cx="116" cy="74" r="15" fill="#2f2a45"/>', "0 0 150 94"),
+    casa: svg2('<path class="o" fill="#5a4a86" d="M20 176V84h40V48h50v36h40v92z"/><path class="o" fill="#332748" d="M8 90l30-36 26 34zM106 88l26-34 30 36zM48 54 85 8l37 46z"/><path class="o" fill="#ffd34d" d="M30 104h24v28H30zM116 104h24v28h-24zM74 60h22v24H74z"/><path fill="#1a1020" d="M68 176v-46q17-20 34 0v46z"/><circle cx="79" cy="146" r="4" fill="#ff5a7d"/><circle cx="91" cy="146" r="4" fill="#ff5a7d"/>', "0 0 170 180"),
+    morcego: svg2('<path class="o" fill="#3a2150" d="M50 34l6-12 6 14c12-14 26-14 36-4-10 0-12 8-12 18-8-6-14-2-16 8-6-4-12 0-20 14-8-14-14-18-20-14-2-10-8-14-16-8 0-10-2-18-12-18 10-10 24-10 36 4l6-14z"/><circle cx="45" cy="42" r="3" fill="#ffd34d"/><circle cx="56" cy="42" r="3" fill="#ffd34d"/>'),
+    globo: svg2('<circle class="o" cx="50" cy="50" r="42" fill="#c8d0dd"/><path d="M10 40h80M10 60h80M32 14q-10 36 0 72M50 8v84M68 14q10 36 0 72" stroke="#1a1020" stroke-width="3" fill="none"/><path fill="#fff" d="M34 22h13v15H34z"/><path fill="#ff8ab8" d="M53 43h13v14H53z"/><path fill="#8fe3ff" d="M34 63h13v13H34z"/>'),
+    pata: svg2('<g class="o" fill="#6d5a86"><ellipse cx="50" cy="66" rx="24" ry="20"/><ellipse cx="18" cy="44" rx="10" ry="14"/><ellipse cx="39" cy="26" rx="10" ry="15"/><ellipse cx="62" cy="26" rx="10" ry="15"/><ellipse cx="83" cy="44" rx="10" ry="14"/></g>'),
     aviao: svg2('<path class="o" fill="#f3f0e6" d="M4 46 96 8 66 92 46 60z"/><path d="M46 60 96 8" stroke="#1a1020" stroke-width="4"/>')
   };
   var tecla = (x) => `<div class="tecla num">${x}</div>`;
@@ -14362,10 +15208,10 @@ ${runs ? "" : `<p>${t("Sua ficha está em branco. Termine uma run e ela começa 
       });
     },
     async origami({ em: em2 }) {
-      const papel2 = '<div class="papelao"></div>', P = ["polygon(0 0,100% 0,100% 100%,0 100%)", "polygon(0 0,100% 0,100% 0,0 100%)", "polygon(50% 0,100% 40%,60% 100%,0 60%)", "polygon(0 20%,60% 40%,100% 0,55% 100%)"];
+      const papel3 = '<div class="papelao"></div>', P = ["polygon(0 0,100% 0,100% 100%,0 100%)", "polygon(0 0,100% 0,100% 0,0 100%)", "polygon(50% 0,100% 40%,60% 100%,0 60%)", "polygon(0 20%,60% 40%,100% 0,55% 100%)"];
       som2("papel");
       esp(200).then(() => som2("papel", 1.3));
-      await peca(papel2, em2.x, em2.y - 40, 210, [{ ...T4(0, 0, 0.5, 0, 0), clipPath: P[0] }, { ...T4(), clipPath: P[0], offset: 0.16 }, { ...T4(0, 0, 1, -20), clipPath: P[1], offset: 0.4 }, { ...T4(0, -10, 0.95, 25), clipPath: P[2], offset: 0.64 }, { ...T4(0, -20, 0.95), clipPath: P[3], offset: 0.86 }, { ...T4(0, 0, 0.5, 0, 0), clipPath: P[3] }], 760);
+      await peca(papel3, em2.x, em2.y - 40, 210, [{ ...T4(0, 0, 0.5, 0, 0), clipPath: P[0] }, { ...T4(), clipPath: P[0], offset: 0.16 }, { ...T4(0, 0, 1, -20), clipPath: P[1], offset: 0.4 }, { ...T4(0, -10, 0.95, 25), clipPath: P[2], offset: 0.64 }, { ...T4(0, -20, 0.95), clipPath: P[3], offset: 0.86 }, { ...T4(0, 0, 0.5, 0, 0), clipPath: P[3] }], 760);
     },
     async chuva({ deles, chefe: chefe2, arma: arma2 }) {
       const alvos = [...deles, chefe2];
@@ -14566,6 +15412,64 @@ ${runs ? "" : `<p>${t("Sua ficha está em branco. Termine uma run e ela começa 
         onda(p2.x, p2.y + 80, "#7bd15a", 420);
         return peca(D.pegada, p2.x, p2.y + 40, 210, [T4(0, -80, 1.4, 0, 0), { ...T4(0, 0, 1, 0, 0.9), offset: 0.25 }, T4(0, 0, 1, 0, 0)], 820, { atras: true });
       })));
+    },
+    // E-Ghoul
+    async casa_assombrada({ campo: C }) {
+      som2("petrificar");
+      veu("radial-gradient(circle at 50% 40%,#8d6bff55,#1a1033cc)", [0, 1, 1, 0], 1200, { atras: true });
+      vai(7, (i) => peca(D.alma, 760 + i * 66, 560, 90, [T4(0, 40, 0.3, 0, 0), { ...T4(ac(-40, 40), -90), offset: 0.45 }, T4(ac(-90, 90), -260, 0.5, 0, 0)], 900, { delay: 200 + i * 60 }));
+      await peca(D.casa, 960, 420, 400, [T4(0, 160, 0.5, 0, 0), { ...T4(0, 0, 1.05), offset: 0.3 }, { ...T4(), offset: 0.7 }, T4(C.x - 960, C.y - 420, 0.16, 0, 0)], 1150, { atras: true });
+    },
+    async ex_vampiro({ em: em2 }) {
+      som2("chefe_paladino", 1.3);
+      await vai(10, (i) => {
+        const a = i / 10 * 6.28;
+        return peca(D.morcego, em2.x, em2.y - 40, 96, [T4(Math.cos(a) * 420, Math.sin(a) * 260, 0.6, 0, 0), { ...T4(Math.cos(a + 1) * 200, Math.sin(a + 1) * 130, 1, 12), offset: 0.5 }, T4(0, 0, 0.3, -10, 0.3)], 820, { delay: i * 28, easing: "ease-in" });
+      });
+      papeis(em2.x, em2.y - 40, ["#2a1438", "#C2183F", "#8d6bff"], 16);
+    },
+    async mais_uma_vez({ eu }) {
+      som2("teclas");
+      veu("repeating-linear-gradient(#0000 0 6px,#ff8ab82e 6px 10px)", [0, 1, 0.6, 0], 800);
+      await Promise.all([0, 1].map((i) => peca(D.volta, 860 + i * 200, 500, 190, [T4(140, 0, 0.6, 0, 0), { ...T4(), offset: 0.3 }, { ...T4(-20, 0), offset: 0.6 }, T4(i ? 700 : eu.x - 860, 360, 0.3, 0, 0)], 900, { delay: i * 130 })));
+    },
+    async rainha_drama({ em: em2 }) {
+      som2("bis", 1.1);
+      peca('<div class="holofote"></div>', em2.x, em2.y - 120, 300, [T4(0, 0, 1, 0, 0), { ...T4(), offset: 0.2 }, { ...T4(), offset: 0.8 }, T4(0, 0, 1, 0, 0)], 1100, { alto: 560, atras: true });
+      await vai(14, (i) => peca(D.petala, em2.x + ac(-150, 150), em2.y - 300, 46, [T4(0, 0, 1, ac(0, 90), 0), { ...T4(0, 40, 1, ac(60, 160)), offset: 0.15 }, T4(ac(-50, 50), 380, 0.8, ac(200, 420), 0)], 900, { delay: i * 34 }));
+    },
+    async sumi_vida({ deles }) {
+      som2("spray");
+      const alvos = deles.length ? deles : [FILA];
+      await vai(12, (i) => {
+        const p2 = alvos[i % alvos.length];
+        return peca(D.fumaca, p2.x + ac(-90, 90), p2.y + ac(-70, 60), 150, [T4(0, 30, 0.2, 0, 0), { ...T4(0, 0, 1.1, ac(-20, 20)), offset: 0.4 }, T4(0, -60, 1.5, 0, 0)], 760, { delay: i * 26 });
+      });
+    },
+    async noiva_carnical({ em: em2 }) {
+      som2("sineta");
+      esp(260).then(() => som2("sineta", 0.85));
+      onda(em2.x, em2.y + 90, "#ff8ab8", 420);
+      await Promise.all([vai(12, (i) => peca(D.petala, em2.x + ac(-190, 190), em2.y - 280, 50, [T4(0, 0, 1, ac(0, 90), 0), { ...T4(0, 40, 1, ac(60, 160)), offset: 0.15 }, T4(ac(-60, 60), 360, 0.8, ac(200, 420), 0)], 860, { delay: i * 34 })), vai(2, (i) => peca(D.coracao, em2.x + (i ? 110 : -110), em2.y - 60, 100, [T4(0, 60, 0.2, 0, 0), { ...T4(0, 0, 1.1, i ? 12 : -12), offset: 0.35 }, { ...T4(0, -10), offset: 0.7 }, T4(0, -90, 0.5, 0, 0)], 860, { delay: i * 90 }))]);
+    },
+    async baile_mortos({ livres }) {
+      som2("bis");
+      veu("conic-gradient(from 0deg at 50% 0%,#ff8ab855,#8fe3ff55,#c6f27a55,#ff8ab855)", [0, 1, 0.5, 1, 0], 1150);
+      peca(D.globo, 960, 200, 200, [T4(0, -320), { ...T4(0, 14, 1, 20), offset: 0.3 }, { ...T4(0, 0, 1, 90), offset: 0.8 }, T4(0, -320, 1, 120)], 1200);
+      const l2 = livres.length ? livres : [FILA];
+      await vai(9, (i) => {
+        const p2 = l2[i % l2.length];
+        return peca(D.alma, p2.x + ac(-80, 80), p2.y + 60, 100, [T4(0, 80, 0.3, 0, 0), { ...T4(ac(-40, 40), -30, 1, ac(-20, 20)), offset: 0.5 }, T4(0, -140, 0.5, 0, 0)], 900, { delay: 160 + i * 40 });
+      });
+    },
+    async cerberuszinho({ em: em2 }) {
+      for (let i = 0; i < 3; i++) {
+        som2("baque", 1.1 - i * 0.15);
+        treme(4 + i * 3);
+        peca(D.pata, em2.x + [-130, 130, 0][i], em2.y + [30, 30, 90][i], 170, [T4(0, 0, 1.5, 0, 0), { ...T4(0, 0, 1, [-16, 16, 0][i]), offset: 0.2 }, { ...T4(0, 0, 1, [-16, 16, 0][i]), offset: 0.7 }, T4(0, 0, 1, 0, 0)], 760, { atras: true });
+        await esp(200);
+      }
+      await vai(8, (i) => peca(D.chama, em2.x - 170 + i * 48, em2.y + 110, 110, [T4(0, 20, 0.3, 0, 0), { ...T4(0, -50, 1.1), offset: 0.4 }, T4(0, -170, 0.3, 0, 0)], 560, { delay: i * 24, atras: i % 2 }));
     }
   };
   var CHEGADA = {
@@ -14581,8 +15485,8 @@ ${runs ? "" : `<p>${t("Sua ficha está em branco. Termine uma run e ela começa 
     async cavalo_troia({ em: em2, fig }) {
       som2("gaveta");
       an(fig, [0, -5, 5, -4, 4, 0].map((r2) => ({ transform: `rotate(${r2}deg)` })), { duration: 620 });
-      const olho = (k) => peca(D.olhos, em2.x + [-78, 78, 0][k], em2.y + [44, 44, -50][k], 112, [T4(0, 0, 0.2, 0, 0), { ...T4(), offset: 0.18 }, { ...T4(), offset: 0.5 }, { transform: "scale(1,.08)", opacity: 1, offset: 0.58 }, { ...T4(), offset: 0.66 }, { ...T4(), offset: 0.88 }, T4(0, 0, 0.3, 0, 0)], 920, { delay: k * 130 });
-      await Promise.all([0, 1, 2].map(olho));
+      const olho2 = (k) => peca(D.olhos, em2.x + [-78, 78, 0][k], em2.y + [44, 44, -50][k], 112, [T4(0, 0, 0.2, 0, 0), { ...T4(), offset: 0.18 }, { ...T4(), offset: 0.5 }, { transform: "scale(1,.08)", opacity: 1, offset: 0.58 }, { ...T4(), offset: 0.66 }, { ...T4(), offset: 0.88 }, T4(0, 0, 0.3, 0, 0)], 920, { delay: k * 130 });
+      await Promise.all([0, 1, 2].map(olho2));
     },
     async trex({ fig }) {
       som2("pata", 0.8);
@@ -14648,7 +15552,7 @@ ${runs ? "" : `<p>${t("Sua ficha está em branco. Termine uma run e ela começa 
   var PLANO = {
     cacador: { base: [t("Descartáveis e Ligeiros"), t("Encha a mesa cedo e ataque primeiro.")], novo: [t("Captura"), t("Enfraqueça, capture e jogue como sua.")], terceiro: [t("Safári"), t("Rastreie criaturas e ganhe bônus com elas.")] },
     shinobi: { base: [t("Forja"), t("Melhore a mesma arma a cada turno.")], novo: [t("Veneno"), t("Envenene as grandes e espere agir.")], terceiro: [t("Bate e Volta"), t("Recue as criaturas para repetir os efeitos.")] },
-    eghoul: { base: [t("Ghosting"), t("Descarte para ativar efeitos e traga as cartas de volta.")] },
+    eghoul: { base: [t("Ghosting"), t("Descarte para ativar efeitos e traga as cartas de volta.")], novo: [t("Recaída"), t("Descarte as grandes e invoque barato do descarte.")], terceiro: [t("Pets"), t("Encha o descarte e gaste as cartas dele em efeitos grandes.")] },
     hacker: { base: [t("Magias e bots"), t("Defenda com bots e junte magias no turno.")], novo: [t("Ao Vivo"), t("Gere magias aleatórias e guarde mana.")], terceiro: [t("Bots"), t("Junte Peças e monte um robô enorme.")] }
   };
   var plano = (cls2, k) => PLANO[cls2][k];
@@ -14656,11 +15560,11 @@ ${runs ? "" : `<p>${t("Sua ficha está em branco. Termine uma run e ela começa 
   var GRUPOS_PASSIVA = [...Object.keys(CLASSES).map((k) => [k, CLASSES[k].name]), ["geral", t("Todas as classes")]];
   var listaPassivas = (c, quadro3) => `<div class="gloss passivas">${[...CLASSES[c] ? [CLASSES[c].passive] : [], ...doTipo(c)].map((k) => {
     const P = PASSIVES[k];
-    return `<div><div class="obj">${quadro3("p_" + k)}</div><p><b>${P.name}${P.boss ? ` <em>${t("Prêmio de boss")}</em>` : CLASSES[c]?.passive === k ? ` <em>${t("Desde o começo")}</em>` : ""}</b>${marca3(P.text)}</p></div>`;
+    return `<div><div class="obj">${quadro3("p_" + k)}</div><p><b>${P.name}${P.boss ? ` <em>${t("Prêmio de boss")}</em>` : CLASSES[c]?.passive === k ? ` <em>${t("Desde o começo")}</em>` : ""}</b>${marca4(P.text)}</p></div>`;
   }).join("")}</div>`;
   var listaClasses = (heroi2) => `<div class="tresfichas doclasse">${Object.keys(CLASSES).map((c) => {
     const C = CLASSES[c], P = PASSIVES[C.passive];
-    return `<div class="fc"><div class="rosto" data-cls="${c}"><img src="${heroi2(c)}" alt=""></div><div><b>${C.name}</b></div><p><b>${P.name}</b>${marca3(P.text)}</p><p><b>${C.power.name}</b>${marca3(C.power.text)}</p></div>`;
+    return `<div class="fc"><div class="rosto" data-cls="${c}"><img src="${heroi2(c)}" alt=""></div><div><b>${C.name}</b></div><p><b>${P.name}</b>${marca4(P.text)}</p><p><b>${C.power.name}</b>${marca4(C.power.text)}</p></div>`;
   }).join("")}</div>`;
 
   // src/ui/main.js
@@ -14704,11 +15608,11 @@ ${runs ? "" : `<p>${t("Sua ficha está em branco. Termine uma run e ela começa 
   var negrito = (x) => x.replace(ABRE, "<b>$1:</b>");
   var texto = (d) => {
     const k = [...d.tribute ? [`${nomePalavra("Tributo")} ${d.tribute}`] : [], ...(d.kw || []).map(nomePalavra)];
-    return marca3((k.length ? `<b>${k.join(". ")}.</b> ` : "") + negrito(d.text || ""));
+    return marca4((k.length ? `<b>${k.join(". ")}.</b> ` : "") + negrito(d.text || ""));
   };
   var frase2 = (id) => PIADAS && (CARDS[id].fine || FRASES[id]) || "";
   var nomeTipo = (d) => d.type === "magia" ? t("Magia comum") : TYPE_NAMES[d.type];
-  var FICHAS = { cacador: ["substituto", "hidra_ficha"], shinobi: ["kunai", "clone_ficha"], hacker: ["popup_ficha", "folha_ficha", "encerrar", "peca", "antena_espia"], eghoul: ["fantasminha"] };
+  var FICHAS = { cacador: ["substituto", "hidra_ficha"], shinobi: ["kunai", "clone_ficha"], hacker: ["popup_ficha", "folha_ficha", "encerrar", "peca", "antena_espia"], eghoul: ["fantasminha", "aparicao", "petisco", "furao"] };
   var dono = (id) => {
     const d = CARDS[id];
     return d.inicial || d.special || Object.keys(CLASSES).find((k) => d.arch in CLASSES[k].archetypes || CLASSES[k].deck.includes(id) || FICHAS[k].includes(id)) || "";
@@ -15202,13 +16106,14 @@ ${runs ? "" : `<p>${t("Sua ficha está em branco. Termine uma run e ela começa 
     const F2 = $2("#foco");
     fio5({ x: F2.offsetLeft + F2.offsetWidth, y: F2.offsetTop + F2.offsetHeight * 0.4 }, p2);
   };
-  var pedeAlvo = () => dica(t("Escolha a criatura que sofre 3 de dano."));
+  var PEDE = { dano: t("Escolha a criatura que sofre 3 de dano."), destruir: t("Escolha a criatura que será destruída."), vacuo: t("Escolha a criatura que perde o próximo ataque.") };
+  var pedeAlvo = () => dica(PEDE[b.escolha.efeito]);
   function miraEscolha() {
     sel = { kind: "escolha", uid: "escolha", fixo: true };
     hov = null;
     marcas();
     mao();
-    foco("bloqueado");
+    foco({ dano: "bloqueado", destruir: b.escolha.por, vacuo: "vacuo" }[b.escolha.efeito]);
     pedeAlvo();
     fioEscolha(ponta ?? lugar2(b.escolha.cartas[0].uid));
   }
@@ -15517,10 +16422,30 @@ ${runs ? "" : `<p>${t("Sua ficha está em branco. Termine uma run e ela começa 
     else if (b.escolha) entrevista();
   }
   var ESCOLHAS = {
-    descartar: () => [nomePalavra("Descartar"), t("Escolha uma carta da sua mão para descartar.")],
-    revirar: () => [nomePalavra("Revirar"), t("Escolha uma carta do seu descarte. Ela vai para a sua mão.")],
-    invocar: () => [poderDe(b.cls, b.poder).name, t("Escolha quem volta do descarte. A criatura entra em campo e espera um turno para atacar.")]
+    descartar: (e2) => [nomePalavra("Descartar"), e2.min < e2.n ? t("Escolha até {0} cartas da sua mão para descartar.", e2.n) : e2.n > 1 ? t("Escolha {0} cartas da sua mão para descartar.", e2.n) : t("Escolha 1 carta da sua mão para descartar.")],
+    remover: (e2) => [t("Remover do descarte"), (e2.min < e2.n ? t("Escolha até {0} cartas.", e2.n) : t("Escolha {0} {0|carta|cartas}.", e2.n)) + " " + t("Elas saem do descarte até o fim da luta.")],
+    embaralhar: () => [t("Embaralhar"), t("Escolha 1 carta da sua mão para embaralhar no baralho.")],
+    revirar: () => [nomePalavra("Revirar"), t("Escolha 1 carta do seu descarte. Ela vai para a sua mão.")],
+    invocar: (e2) => [e2.dele ? t("Descarte do inimigo") : t("Chamar de volta"), (e2.n > 1 ? t("Escolha {0} criaturas. Elas entram em campo.", e2.n) : t("Escolha uma criatura. Ela entra direto em campo.")) + " " + t("O Ao entrar não ativa.")],
+    fofoca: () => [t("Descarte do inimigo"), t("Escolha 1 carta. Ela vai para o seu descarte.")],
+    copiar: () => [t("Copiar"), t("Escolha 2 cartas. A cópia da primeira vai para a sua mão, e a da segunda, para o descarte.")]
   };
+  var marcadas = [];
+  function marcaEscolha(u) {
+    const { n, min, tipo } = b.escolha;
+    som("grampo");
+    marcadas = marcadas.includes(u) ? marcadas.filter((x) => x !== u) : [...marcadas, u].slice(-n);
+    for (const m of document.querySelectorAll("#cartas [data-a=marca]")) {
+      const i = marcadas.indexOf(+m.dataset.v);
+      m.classList.toggle("marcada", i >= 0);
+      m.setAttribute("aria-pressed", i >= 0);
+      m.querySelector(".ordem")?.remove();
+      if (i >= 0) m.insertAdjacentHTML("beforeend", `<div class="num ordem">${tipo === "copiar" ? [t("Mão"), t("Descarte")][i] : i + 1}</div>`);
+    }
+    const B = $2("#cartas [data-a=pronto]");
+    B.disabled = marcadas.length < min;
+    B.textContent = marcadas.length || min ? t("Confirmar {0} de {1}", marcadas.length, n) : t("Nenhuma");
+  }
   function entrevista() {
     if (alvoPendente()) return miraEscolha();
     const e2 = b.escolha;
@@ -15530,9 +16455,18 @@ ${runs ? "" : `<p>${t("Sua ficha está em branco. Termine uma run e ela começa 
       return;
     }
     if (e2.tipo in ESCOLHAS) {
-      const [tit, sub] = ESCOLHAS[e2.tipo](), n = e2.cartas.length, fila3 = b.fila.length ? " " + t("Depois, ainda falta uma escolha.") : "";
-      abre2(tit, sub + (e2.menos ? " " + t("Ela custa {0} a menos neste turno.", e2.menos) : "") + (e2.compra ? " " + t("Depois, você compra {0} {0|carta|cartas}.", e2.compra) : "") + fila3, `<div class="grade rastro">${e2.cartas.map((c) => mini(c.id, n > 12 ? 0.5 : n > 5 ? 0.62 : 0.8, `data-a="contratado" data-v="${c.uid}"`)).join("")}</div>`);
-      $2("#cartas .btn:last-child").hidden = true;
+      const [tit, sub] = ESCOLHAS[e2.tipo](e2), n = e2.cartas.length, fila3 = b.fila.length ? " " + t("Depois, ainda falta uma escolha.") : "", varias = e2.n > 1 || e2.min < 1;
+      abre2(tit, sub + (e2.desconto ? " " + t("Ela custa {0} a menos.", e2.desconto) : "") + (e2.menos ? " " + t("Ela custa {0} a menos neste turno.", e2.menos) : "") + (e2.compra ? " " + t("Depois, você compra {0} {0|carta|cartas}.", e2.compra) : "") + fila3, `<div class="grade rastro">${e2.cartas.map((c) => mini(c.id, n > 12 ? 0.5 : n > 5 ? 0.62 : 0.8, `data-a="${varias ? "marca" : "contratado"}" data-v="${c.uid}"`)).join("")}</div>`);
+      const B = $2("#cartas .btn:last-child");
+      if (!varias) {
+        B.hidden = true;
+        return;
+      }
+      B.dataset.a = "pronto";
+      B.classList.remove("sec");
+      marcadas = [];
+      B.disabled = e2.min > 0;
+      B.textContent = e2.min ? t("Confirmar {0} de {1}", 0, e2.n) : t("Nenhuma");
       return;
     }
     abre2(t("Entrevista em Grupo"), t("Clique na criatura que vai para a sua mão. As outras voltam para o fundo do baralho."), `<div class="grade">${b.escolha.cartas.map((c) => mini(c.id, 0.8, CARDS[c.id].type === "criatura" ? `data-a="contratado" data-v="${c.uid}"` : "disabled")).join("")}</div>`, t("Não levar ninguém"));
@@ -16391,6 +17325,40 @@ ${runs ? "" : `<p>${t("Sua ficha está em branco. Termine uma run e ela começa 
       c.el.remove();
       await pulo($2("#descarte"));
     },
+    // Cartas removidas do descarte: saem da pilha e se desfazem.
+    async remove(ev) {
+      if (ev.side !== "player") {
+        desenha(ev.snap);
+        return;
+      }
+      desenha(ev.snap);
+      som("petrificar", 1.3);
+      pulo($2("#descarte"));
+      const g2 = ger, n = ev.ids.length;
+      await Promise.all(ev.ids.map(async (id, i) => {
+        await esp2(i * 90);
+        if (g2 !== ger) return;
+        const f = mk(id, "voa"), x = 1560 - (n - 1 - i) * 210;
+        f.style.zIndex = 74;
+        st2.append(f);
+        esp2(420).then(() => {
+          if (g2 === ger) papeis2(x, 620, ["#eef6ff", "#b9cfe8", "#8d6bff"], 12);
+        });
+        await an2(f, [{ transform: "translate(1850px,960px) scale(.14)", opacity: 0.6 }, { transform: `translate(${x}px,620px) scale(.5)`, opacity: 1, offset: 0.4 }, { transform: `translate(${x}px,612px) scale(.5)`, opacity: 1, offset: 0.62 }, { transform: `translate(${x}px,500px) scale(.56)`, opacity: 0, filter: "brightness(2)" }], { duration: 720, easing: "ease-in-out" });
+        f.remove();
+      }));
+    },
+    // Do topo do baralho direto para o descarte, criadas no descarte ou vindas do descarte do chefe. A do baralho do chefe também aparece: o descarte dele é aberto.
+    mill: (ev) => caiNaPilha(ev, [ev.id], ev.side === "player" ? { x: 1712, y: 960 } : PILHA.enemy),
+    bury: (ev) => caiNaPilha(ev, ev.ids, ev.side === "player" ? { x: 960, y: 520 } : { x: 960, y: 220 }),
+    gossip: (ev) => caiNaPilha(ev, [ev.id], ev.side === "player" ? { x: 1100, y: 60 } : { x: 1850, y: 980 }),
+    async revive(ev) {
+      desenha(ev.snap);
+      const p2 = lugar2(ev.uid);
+      som("petrificar", 1.2);
+      if (p2) papeis2(p2.x, p2.y, ["#eef6ff", "#8d6bff", "#C2183F"], 14);
+      await esp2(120);
+    },
     async copy(ev) {
       som("teclas");
       desenha(ev.snap);
@@ -16422,6 +17390,21 @@ ${runs ? "" : `<p>${t("Sua ficha está em branco. Termine uma run e ela começa 
     D2.style.zIndex = 6;
     for (const x of el.querySelectorAll(".custo,.base,.brasao,.aba")) an2(x, avesso, op);
     an2(D2, quadros, op).then(() => D2.remove());
+  }
+  async function caiNaPilha(ev, ids2, A) {
+    desenha(ev.snap);
+    som("papel");
+    const g2 = ger, meu = ev.side === "player", P = meu ? { x: 1850, y: 960 } : { x: 1100, y: 60 }, M_ = meu ? { x: 1500, y: 600 } : { x: 960, y: 300 };
+    await Promise.all(ids2.map(async (id, i) => {
+      await esp2(i * 120);
+      if (g2 !== ger) return;
+      const f = mk(id, "voa"), x = M_.x - (ids2.length - 1 - i) * 180;
+      f.style.zIndex = 74;
+      st2.append(f);
+      await an2(f, [{ transform: `translate(${A.x}px,${A.y}px) scale(.14)`, opacity: 0.6 }, { transform: `translate(${x}px,${M_.y}px) scale(.5)`, opacity: 1, offset: 0.38 }, { transform: `translate(${x}px,${M_.y}px) scale(.5)`, opacity: 1, offset: 0.66 }, { transform: `translate(${P.x}px,${P.y}px) rotate(14deg) scale(.14)`, opacity: 0.5 }], { duration: 760, easing: "ease-in-out" });
+      f.remove();
+    }));
+    if (g2 === ger && meu) await pulo($2("#descarte"));
   }
   function chega(c, ev) {
     c.novo = false;
@@ -16713,7 +17696,7 @@ ${runs ? "" : `<p>${t("Sua ficha está em branco. Termine uma run e ela começa 
     heroi: () => {
       const h = CLASSES[cls], P = PASSIVES[h.passive];
       return `${fundo("guilda")}<h1 style="left:0;right:0;top:32px;text-align:center">${t("Quem aceita o serviço?")}</h1>${Object.keys(CLASSES).map((k, i) => `<button class="nicho ${k === cls ? "sim" : ""}" aria-pressed="${k === cls}" data-a="ver" data-v="${k}" style="left:${60 + i * 456}px;--c:${{ cacador: "#2f6b57", shinobi: "#b8433a", hacker: "#2a8796", eghoul: "#6d3a86" }[k]}"><div class="quem"><img src="${HER[k]}" alt=""></div><div class="plaq">${CLASSES[k].name}</div></button>`).join("")}
-<div class="info" style="left:120px;top:832px;width:400px"><b>${h.name}</b>${h.pitch}</div><div class="info" style="left:560px;top:832px;width:430px"><b>${P.name}</b>${marca3(P.text)}</div><div class="info" style="left:1030px;top:832px;width:430px"><b>${h.power.name}</b>${marca3(h.power.text)}</div>
+<div class="info" style="left:120px;top:832px;width:400px"><b>${h.name}</b>${h.pitch}</div><div class="info" style="left:560px;top:832px;width:430px"><b>${P.name}</b>${marca4(P.text)}</div><div class="info" style="left:1030px;top:832px;width:430px"><b>${h.power.name}</b>${marca4(h.power.text)}</div>
 <button class="btn" data-a="escolhido" style="left:1520px;top:844px;width:280px">${t("Contratar")}</button><button class="btn sec men" data-a="menu" style="left:1520px;top:946px;width:280px">${t("Voltar")}</button>`;
     },
     // Depois da classe: os três baralhos dela. Clicar em um lista as cartas; o trancado mostra, mas não deixa começar.
@@ -16751,7 +17734,7 @@ ${liberou3 ? `<div class="liberou fim"><b>${t("Baralho liberado: {0}", CLASSES[r
       const onde = `left:${j * 178 + 12}px;top:${j === 1 ? 112 : 134}px;transform:rotate(${(j - 1) * 4}deg)`;
       return p2.fechado ? `<div class="mc lacrada" style="${onde}"><div class="carta guilda">${costas() || `<div class="costas">${us("cadeado")}</div>`}</div></div>` : mini(id, 0.6, `data-j="${j}"`).replace('style="', `style="${onde};`);
     }).join("")}</div>${p2.freela ? `<div class="freela">${t("Freela: {0}", CLASSES[p2.freela].name)}</div>` : ""}<div class="plaq">${CLASSES[p2.freela || run.cls].archetypes[p2.arch]}</div><button class="btn" data-a="leva" data-v="${i}">${t("Levar este")}</button></div>`).join("")}<button class="btn sec men" data-a="recusa" style="left:960px;top:930px;translate:-50% 0;white-space:nowrap">${run.deck.length > MIN_DECK ? t("Recusar e remover 1 carta do baralho") : t("Recusar os três")}</button>`,
-    passiva: () => `${fundo("guilda")}<h1 style="left:0;right:0;top:60px;text-align:center">${run.offer.some((k) => PASSIVES[k].boss) ? t("O prêmio do boss") : t("Escolha uma passiva")}</h1><p style="left:0;right:0;top:142px;text-align:center">${run.offer.some((k) => PASSIVES[k].boss) ? t("Escolha uma. Vale até o fim da run.") : t("Vale até o fim da run.")}</p>${run.offer.map((k, i) => `<button class="rel ${PASSIVES[k].boss ? "boss" : ""}" data-a="pass" data-v="${i}" style="left:${745 + (i - (run.offer.length - 1) / 2) * 540}px"><div class="obj">${quadro2("p_" + k)}</div><b>${PASSIVES[k].name}</b><span>${marca3(PASSIVES[k].text)}</span></button>`).join("")}<div class="minhas"><b>${t("Você já tem")}</b>${[CLASSES[run.cls].passive, ...run.passives].map((k) => `<span class="tem" tabindex="0" data-ps="${k}"><i class="obj">${quadro2("p_" + k)}</i>${PASSIVES[k].name}</span>`).join("")}</div>`,
+    passiva: () => `${fundo("guilda")}<h1 style="left:0;right:0;top:60px;text-align:center">${run.offer.some((k) => PASSIVES[k].boss) ? t("O prêmio do boss") : t("Escolha uma passiva")}</h1><p style="left:0;right:0;top:142px;text-align:center">${run.offer.some((k) => PASSIVES[k].boss) ? t("Escolha uma. Vale até o fim da run.") : t("Vale até o fim da run.")}</p>${run.offer.map((k, i) => `<button class="rel ${PASSIVES[k].boss ? "boss" : ""}" data-a="pass" data-v="${i}" style="left:${745 + (i - (run.offer.length - 1) / 2) * 540}px"><div class="obj">${quadro2("p_" + k)}</div><b>${PASSIVES[k].name}</b><span>${marca4(PASSIVES[k].text)}</span></button>`).join("")}<div class="minhas"><b>${t("Você já tem")}</b>${[CLASSES[run.cls].passive, ...run.passives].map((k) => `<span class="tem" tabindex="0" data-ps="${k}"><i class="obj">${quadro2("p_" + k)}</i>${PASSIVES[k].name}</span>`).join("")}</div>`,
     loja: () => {
       const { bought: l2, options } = run.offer, n = run.moedas;
       return `${fundo("guilda")}<h1 style="left:70px;top:50px">${t("Loja da guilda")}</h1><div class="bolsa" aria-label="${t("{0} {0|moeda|moedas} na bolsa.", n)}">${moeda2(n)}<span>${n ? run.round < 9 ? t("O que sobrar fica na bolsa.") : t("É a última loja da run.") : t("A bolsa está vazia.")}</span></div>
@@ -16777,7 +17760,7 @@ ${liberou3 ? `<div class="liberou fim"><b>${t("Baralho liberado: {0}", CLASSES[r
     pulo(T_.querySelector(".vende img"));
     if (nova) an2(T_.querySelector(".sacola .mc:last-child"), [{ transform: "translate(-700px,-420px) rotateY(180deg) scale(2.2)" }, { transform: "translate(-700px,-420px) rotateY(0) scale(2.4)", offset: 0.4 }, { transform: "translate(-700px,-420px) scale(2.4)", offset: 0.75 }, { transform: "none" }], { duration: 1500, easing: SAI });
   }
-  var fichas3 = (ids2, a) => `<div class="escolhas">${ids2.map((k, i) => `<button class="esc" data-a="${a}" data-v="${i}"><div class="obj">${quadro2("p_" + k)}</div><b>${PASSIVES[k].name}</b><span>${marca3(PASSIVES[k].text)}</span></button>`).join("")}</div>`;
+  var fichas3 = (ids2, a) => `<div class="escolhas">${ids2.map((k, i) => `<button class="esc" data-a="${a}" data-v="${i}"><div class="obj">${quadro2("p_" + k)}</div><b>${PASSIVES[k].name}</b><span>${marca4(PASSIVES[k].text)}</span></button>`).join("")}</div>`;
   var T_ = $2("#tela");
   var foca = (a, v2) => $2(`#cartas [data-a=${a}][data-v="${v2}"]`)?.focus({ preventScroll: true });
   var noMenu = () => !T_.hidden && !!T_.querySelector(".logo") && !$2("#cartas").classList.contains("on");
@@ -16889,7 +17872,7 @@ ${liberou3 ? `<div class="liberou fim"><b>${t("Baralho liberado: {0}", CLASSES[r
   var sai = 0;
   var testadas = (k) => {
     const C = CLASSES[k];
-    return [.../* @__PURE__ */ new Set([...C.terceiro?.deck ?? C.deck, ...Object.keys(CARDS).filter((id) => CARDS[id].terceiro && dono(id) === k), ...C.novo?.deck ?? [], ...Object.keys(CARDS).filter((id) => CARDS[id].novo && C.archetypes[CARDS[id].arch]), ...Object.keys(CARDS).filter((id) => CARDS[id].special === k && !CARDS[id].token), ...Object.keys(CARDS).filter((id) => [k, "neutra"].includes(CARDS[id].descoberta)), ...k === "shinobi" ? ["espada_longa"] : []])];
+    return [.../* @__PURE__ */ new Set([...C.terceiro?.deck ?? C.deck, ...Object.keys(CARDS).filter((id) => CARDS[id].terceiro && dono(id) === k), ...C.novo?.deck ?? [], ...Object.keys(CARDS).filter((id) => CARDS[id].novo && C.archetypes[CARDS[id].arch]), ...Object.keys(CARDS).filter((id) => CARDS[id].special === k && !CARDS[id].token), ...Object.keys(CARDS).filter((id) => [k, "neutra"].includes(CARDS[id].descoberta)), ...k === "shinobi" ? ["espada_longa"] : k === "eghoul" ? Object.keys(CARDS).filter((id) => CARDS[id].arch in C.archetypes) : []])];
   };
   var teste = { mao: [], ultimo: "dvai", cls: "cacador", bar: "base", ini: "silverpawn", half: false, loja: 5, ops: [], cheio: false };
   var outroBar = () => {
@@ -17088,6 +18071,14 @@ ${liberou3 ? `<div class="liberou fim"><b>${t("Baralho liberado: {0}", CLASSES[r
       fechaCartas();
       faz(() => choose(b, +u));
     },
+    marca(u) {
+      marcaEscolha(+u);
+    },
+    pronto() {
+      const l2 = marcadas;
+      fechaCartas();
+      faz(() => choose(b, l2));
+    },
     ninguem() {
       fechaCartas();
       faz(() => choose(b));
@@ -17247,7 +18238,7 @@ ${liberou3 ? `<div class="liberou fim"><b>${t("Baralho liberado: {0}", CLASSES[r
     cvai() {
       teste.ultimo = "cvai";
       fechaCartas();
-      run = debugRun(Math.floor(Math.random() * 2 ** 31), teste.cls, teste.ini, false, 0, { baralho: CLASSES[teste.cls].terceiro ? "terceiro" : "base", novas: true });
+      run = debugRun(Math.floor(Math.random() * 2 ** 31), teste.cls, teste.ini, false, 0, { baralho: "terceiro", novas: true });
       if (teste.mao.length) run.debug.mao = [...teste.mao];
       vai2("luta");
     },

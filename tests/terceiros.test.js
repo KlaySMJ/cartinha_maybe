@@ -2,7 +2,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { CARDS } from '../src/data/cards/index.js';
-import { terceiros } from '../src/data/cards/terceiros.js';
+import { eghoul } from '../src/data/cards/eghoul.js';
+import { terceiros as deTres } from '../src/data/cards/terceiros.js';
 import { CLASSES, PRONTAS } from '../src/data/classes/index.js';
 import { ENEMIES } from '../src/data/enemies/index.js';
 import { PASSIVES } from '../src/data/passives/index.js';
@@ -17,6 +18,7 @@ import { VOZES } from '../src/ui/invocacoes.js';
 import { EFEITOS } from '../src/ui/especiais.js';
 import { acoes } from '../tools/jogador.mjs';
 
+const terceiros = { ...deTres, ...Object.fromEntries(Object.entries(eghoul).filter(([, c]) => c.terceiro)) };
 function setup(cls, { hand = [], mine = [], foes = [], passives = [], weapon, enemy = 'slime', seed = 7 } = {}) {
   const b = B.createBattle({ cls, deck: Array(20).fill('cavaleiro'), enemyId: enemy, passives, seed, novas: true, terceiras: true });
   b.sides.enemy.passives = []; B.mulligan(b, []);

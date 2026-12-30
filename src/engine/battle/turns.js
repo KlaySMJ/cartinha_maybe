@@ -3,15 +3,14 @@ import { PASSIVES } from '../../data/passives/index.js';
 import { MAX_MANA } from '../../data/config.js';
 import { resolveDeaths } from './deaths.js';
 import { choose } from './actions.js';
-import { ctx, draw, ESCOLHA_DE_CARTA, dropField, sendBack, summon, tickHeroPoison, tickPoison } from './effects.js';
+import { aoAcaso, ctx, draw, ESCOLHA_DE_CARTA, dropField, sendBack, summon, tickHeroPoison, tickPoison } from './effects.js';
 import { emit } from './events.js';
-import { pick } from '../rng.js';
 import { def, other } from './queries.js';
 import { improveWeapon, weaponTurnEnd, weaponTurnStart } from './weapons.js';
 
 export function startTurn(b, s) {
   const side = b.sides[s];
-  b.active = s; b.cut = false;
+  b.active = s; b.cut = b.encerrando = false;
   side.immune = false;
   side.turns++;
   side.maxMana = Math.min(MAX_MANA, side.maxMana + 1);
@@ -45,9 +44,12 @@ export function startTurn(b, s) {
 export function endTurn(b) {
   if (b.phase !== 'main' || b.winner) return;
   const s = b.active, side = b.sides[s];
-  while (ESCOLHA_DE_CARTA.includes(b.escolha?.tipo)) { choose(b, pick(b, b.escolha.cartas).uid); if (b.winner || b.active !== s) return; } // obrigatória: sem resposta, sai ao acaso
+  while (ESCOLHA_DE_CARTA.includes(b.escolha?.tipo)) { choose(b, aoAcaso(b)); if (b.winner || b.active !== s) return; } // obrigatória: sem resposta, sai ao acaso
   if (b.escolha && !b.escolha.tipo) side.deck.push(...b.escolha.cartas); // encerrou sem escolher: só as da Entrevista são do baralho
   b.escolha = null; b.fila = [];
+  // onClose (campo): efeito de fim de turno que pede uma escolha. O turno espera a resposta, e choose volta para cá (cutTurn).
+  if (!b.fechando) { b.fechando = true; for (const f of [...side.fields]) def(f).onClose?.(ctx(b, s, { field: true })); resolveDeaths(b); if (b.escolha || b.winner) return; }
+  b.fechando = false; b.encerrando = true; // daqui em diante, nenhuma escolha abre
   for (const c of side.hand) delete c.menosTurno;
   side.spellDiscount = 0; side.copyNext = false; if (side.turn.desconto) side.discount = 0; // Resumo do Resumo: só vale no turno
   for (const x of ['player', 'enemy']) for (const c of b.sides[x].board) { c.tempAtk = 0; c.tempKw = []; c.noHero = false; if (x === s && c.stone && !--c.stone) c.sono = ''; }

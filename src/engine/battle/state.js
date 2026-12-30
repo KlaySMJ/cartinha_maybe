@@ -35,7 +35,7 @@ export const vidaDoChefe = (id, caracteristicas = []) => ENEMIES[id].hp + (carac
 
 export function createBattle({ deck, enemyId, passives = [], cls = 'cacador', seed = 1, bonusHp = 0, novas = false, terceiras = false, descobertas = [], poder = null, caracteristicas = [], record = false }) {
   exige(ENEMIES, 'Inimigo', enemyId, 'criação da luta'); exige(CLASSES, 'Classe', cls, 'criação da luta');
-  const b = { rng: seed | 0, nextUid: 1, entered: 0, phase: 'mulligan', active: 'player', winner: null, endReason: '', enemyId, cls, novas, terceiras, descobertas, poder, escolha: null, fila: [], regras: caracteristicas, record, events: [], sides: {} };
+  const b = { rng: seed | 0, nextUid: 1, entered: 0, phase: 'mulligan', active: 'player', winner: null, endReason: '', enemyId, cls, novas, terceiras, descobertas, poder, escolha: null, fila: [], fechando: false, encerrando: false, regras: caracteristicas, record, events: [], sides: {} };
   const e = ENEMIES[enemyId], regra = k => caracteristicas.includes(k); // Características da Guilda, em data/contratos.js
   const enemyDeck = Object.entries(e.deck).flatMap(([id, n]) => Array(n).fill(id));
   b.sides.player = makeSide(b, 'player', t('Você'), playerHp(e.round) + bonusHp - (regra('fragil') ? 3 : 0), deck, [CLASSES[cls].passive, ...passives]);
@@ -49,7 +49,7 @@ export function createBattle({ deck, enemyId, passives = [], cls = 'cacador', se
 
 export function newCreature(card, owner) {
   const d = CARDS[card.id];
-  return { uid: card.uid, id: card.id, owner, slot: null, atk: d.atk, hp: d.hp, maxHp: d.hp, tempAtk: 0, kw: [], tempKw: [], equips: [], sick: true, attacks: 1, ...(card.rast && { rast: true }) };
+  return { uid: card.uid, id: card.id, owner, slot: null, atk: d.atk, hp: d.hp, maxHp: d.hp, tempAtk: 0, kw: [], tempKw: [], equips: [], sick: true, attacks: 1, ...(card.rast && { rast: true }), ...(card.copia && { copia: true, token: true }) }; // copia: cópia do Cerberuszinho, que some ao morrer
 }
 
 export function mulligan(b, uids) {

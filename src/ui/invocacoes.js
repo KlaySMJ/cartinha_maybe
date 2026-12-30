@@ -8,6 +8,9 @@ export const VOZES = {
   cavaleiro: ['armadura', 1], escudeiro: ['armadura', 1.2], capanga: ['corrida', 1], figurante: ['aplauso', 1], substituto: ['pop_gente', 1], quebragalho: ['ferramentas', 1], aposentado: ['velho', 1], mochileira: ['mochila', 1], cauboi: ['cauboi', 1], golpista: ['moedas', 1], suporte: ['telefone', 1],
   // E-Ghoul (emprestadas)
   contatinho: ['pop_gente', .85], namorado_vampiro: ['vampiro', 1.1], ex_ghost: ['fantasma', .9], bff: ['pop_gente', 1.2], fantasminha: ['fantasma', 1.3],
+  aparicao: ['fantasma', 1.1], furao: ['rato', .85], ex_nerd: ['goblin', 1.2], amiga_falsa: ['cobra', 1.1], crush_zumbi: ['troll', 1.3], ex_academia: ['ogro', 1], ex_toxico: ['gosma', .9], cachorrinho: ['cachorro', 1.3], ursinho_suspeito: ['urso', 1.35], hamster_imortal: ['rato', 1.35], caramelo: ['cachorro', 1], poodle_inferno: ['cachorro', .8],
+  ex_insistente: ['telefone', .9], fantasma_espiao: ['espia', 1.1], amiga_gotica: ['corvo', .9], cupido_demitido: ['arco', 1.15], ex_musico: ['baixo', 1.1], ex_ciumento: ['minotauro', 1.25], ex_cidade: ['mochila', .9], peixinho: ['praia', 1.3], jabuti: ['tartaruga', .85], coelha_zumbi: ['filhote', 1.3], cria_devorador: ['gosma', 1.25],
+  bad_boy: ['dragao', 1.1], poeta_maldito: ['caderno', .85], dragao_possessivo: ['dragao', .8], fofoqueira: ['taverneira', 1.2], detetive: ['luneta', .9], ex_vampiro: ['vampiro', .85], rainha_drama: ['pop_gente', 1.35], noiva_carnical: ['necromante', 1.25], cerberuszinho: ['lobo', 1.25],
   // Clã
   aprendiz: ['kiai', 1.1], discipulo: ['kiai_fogo', 1], cosplay: ['samurai', 1], ninja: ['ninja', 1], assassina: ['ninja', .9], ferreira: ['bigorna', 1], afiador: ['afiador', 1], clone_ficha: ['clone', 1.15], clone_malfeito: ['clone', .85],
   // Mortos-vivos

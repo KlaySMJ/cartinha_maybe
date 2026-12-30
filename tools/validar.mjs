@@ -44,7 +44,7 @@ export function validaDados({ cartas = CARDS, classes = CLASSES, inimigos = ENEM
   const texto = (x, onde, campos = ['name', 'icon']) => { for (const k of campos) if (typeof x[k] !== 'string' || !x[k]) err(onde, `falta "${k}"`); };
   const efeitos = (x, onde) => {
     for (const f of funcoes(x)) {
-      for (const [, k] of f.matchAll(/\bg\.(\w+)/g)) if (!(k in g) && !['spell', 'near', 'equip', 'menos', 'field', 'card'].includes(k)) err(onde, `usa o efeito "g.${k}", que não está registrado`);
+      for (const [, k] of f.matchAll(/\bg\.(\w+)/g)) if (!(k in g) && !['spell', 'near', 'equip', 'menos', 'field', 'card', 'carta'].includes(k)) err(onde, `usa o efeito "g.${k}", que não está registrado`);
       for (const [, k, args] of f.matchAll(/\bg\.(\w+)\(([^()]*)\)/g)) { const m = k in COM_CARTA && args.split(',')[COM_CARTA[k]]?.trim().match(/^'(\w+)'$/); if (m) carta(m[1], onde); }
       for (const [, l] of f.matchAll(/summonRandom\(\[([^\]]*)\]/g)) for (const [, id] of l.matchAll(/'(\w+)'/g)) carta(id, onde);
       for (const [, id] of f.matchAll(/\bg\.ativa\('(\w+)'/g)) passiva(id, onde);

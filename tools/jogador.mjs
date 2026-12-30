@@ -20,7 +20,12 @@ const media = l => l.reduce((a, n) => a + n, 0) / l.length;
 
 export function acoes(b) {
   const p = b.sides.player, out = [], vistas = new Set();
-  if (b.escolha) return b.escolha.cartas.filter((c, i, l) => (['descartar', 'revirar'].includes(b.escolha.tipo) ? l.findIndex(x => x.id === c.id && x.menos === c.menos) === i : CARDS[c.id].type === 'criatura')).map(c => ({ t: 'choose', uid: c.uid })); // Entrevista em Grupo, Rastrear e as escolhas da E-Ghoul
+  if (b.escolha?.tipo && b.escolha.tipo !== 'rastrear') { // as escolhas da E-Ghoul, de min a n cartas; iguais contam uma vez
+    const { cartas, n = 1, min = 1, tipo } = b.escolha, cara = c => c.id + '/' + (c.menos || 0), vistos = new Set(), lista = [];
+    for (let k = min; k <= n; k++) for (const l of combos(k > 1 ? cartas.slice(0, 9) : cartas, k)) for (const q of tipo === 'copiar' ? [l, [...l].reverse()] : [l]) { const m = tipo === 'copiar' ? q.map(cara).join() : q.map(cara).sort().join(); if (!vistos.has(m)) { vistos.add(m); lista.push({ t: 'choose', uid: q.map(c => c.uid) }); } }
+    return lista;
+  }
+  if (b.escolha) return b.escolha.cartas.filter(c => CARDS[c.id].type === 'criatura').map(c => ({ t: 'choose', uid: c.uid })); // Entrevista em Grupo e Rastrear
   for (const c of p.hand) {
     const igual = c.id + (c.cap ? '*' : '') + (c.rast ? '~' : '') + ((c.menos || 0) + (c.menosTurno || 0) || '');
     if (vistas.has(igual) || whyNotPlay(b, 'player', c.uid)) continue;

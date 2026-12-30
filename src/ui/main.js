@@ -87,7 +87,7 @@ const texto = d => { const k = [...(d.tribute ? [`${nomePalavra('Tributo')} ${d.
 const frase = id => (PIADAS && (CARDS[id].fine || FRASES[id])) || '';
 const nomeTipo = d => d.type === 'magia' ? t('Magia comum') : TYPE_NAMES[d.type];
 // Identidade de classe: um selo com o símbolo dela no canto de cima, à direita. Neutras e inimigas não têm.
-const FICHAS = { cacador: ['substituto', 'hidra_ficha'], shinobi: ['kunai', 'clone_ficha'], hacker: ['popup_ficha', 'folha_ficha', 'encerrar', 'peca', 'antena_espia'], eghoul: ['fantasminha'] };
+const FICHAS = { cacador: ['substituto', 'hidra_ficha'], shinobi: ['kunai', 'clone_ficha'], hacker: ['popup_ficha', 'folha_ficha', 'encerrar', 'peca', 'antena_espia'], eghoul: ['fantasminha', 'aparicao', 'petisco', 'furao'] };
 const dono = id => { const d = CARDS[id]; return d.inicial || d.special || Object.keys(CLASSES).find(k => d.arch in CLASSES[k].archetypes || CLASSES[k].deck.includes(id) || FICHAS[k].includes(id)) || ''; };
 const SELO = {
   cacador: '<ellipse cx="50" cy="65" rx="21" ry="17"/><ellipse cx="22" cy="46" rx="8.5" ry="11.5" transform="rotate(-22 22 46)"/><ellipse cx="40" cy="29" rx="8.5" ry="12.5"/><ellipse cx="60" cy="29" rx="8.5" ry="12.5"/><ellipse cx="78" cy="46" rx="8.5" ry="11.5" transform="rotate(22 78 46)"/>',
@@ -261,8 +261,8 @@ addEventListener('pointermove', e => {
 const alvoPendente = () => b?.escolha?.tipo === 'alvo', passo = () => sel.kind === 'escolha' ? { kind: 'escolha', valid: b.escolha.cartas.map(c => c.uid) } : nextStep(b, sel);
 let ponta = null; // último lugar do mouse; no toque, a linha começa apontando para o primeiro alvo
 const fioEscolha = p => { const F = $('#foco'); fio({ x: F.offsetLeft + F.offsetWidth, y: F.offsetTop + F.offsetHeight * .4 }, p); };
-const pedeAlvo = () => dica(t('Escolha a criatura que sofre 3 de dano.'));
-function miraEscolha() { sel = { kind: 'escolha', uid: 'escolha', fixo: true }; hov = null; marcas(); mao(); foco('bloqueado'); pedeAlvo(); fioEscolha(ponta ?? lugar(b.escolha.cartas[0].uid)); }
+const PEDE = { dano: t('Escolha a criatura que sofre 3 de dano.'), destruir: t('Escolha a criatura que será destruída.'), vacuo: t('Escolha a criatura que perde o próximo ataque.') }, pedeAlvo = () => dica(PEDE[b.escolha.efeito]);
+function miraEscolha() { sel = { kind: 'escolha', uid: 'escolha', fixo: true }; hov = null; marcas(); mao(); foco({ dano: 'bloqueado', destruir: b.escolha.por, vacuo: 'vacuo' }[b.escolha.efeito]); pedeAlvo(); fioEscolha(ponta ?? lugar(b.escolha.cartas[0].uid)); }
 const xy = e => { const r = st.getBoundingClientRect(); return DEITA ? { x: (e.clientY - r.top) / ESC, y: (r.right - e.clientX) / ESC } : { x: (e.clientX - r.left) / ESC, y: (e.clientY - r.top) / ESC }; };
 const treme1 = el => an(el, [0, -7, 7, -5, 5, 0].map(x => ({ translate: x + 'px 0' })), { duration: 280 });
 // Por que nada responde agora. O aviso some quando a jogada termina.
@@ -345,17 +345,30 @@ async function faz(fn) {
   if (g !== ger) return; busy = false; vagaJogada = null; desenha(foto()); dica(erro); if (b.winner) fim(); else if (b.escolha) entrevista();
 }
 const ESCOLHAS = {
-  descartar: () => [nomePalavra('Descartar'), t('Escolha uma carta da sua mão para descartar.')], revirar: () => [nomePalavra('Revirar'), t('Escolha uma carta do seu descarte. Ela vai para a sua mão.')],
-  invocar: () => [poderDe(b.cls, b.poder).name, t('Escolha quem volta do descarte. A criatura entra em campo e espera um turno para atacar.')],
+  descartar: e => [nomePalavra('Descartar'), e.min < e.n ? t('Escolha até {0} cartas da sua mão para descartar.', e.n) : e.n > 1 ? t('Escolha {0} cartas da sua mão para descartar.', e.n) : t('Escolha 1 carta da sua mão para descartar.')],
+  remover: e => [t('Remover do descarte'), (e.min < e.n ? t('Escolha até {0} cartas.', e.n) : t('Escolha {0} {0|carta|cartas}.', e.n)) + ' ' + t('Elas saem do descarte até o fim da luta.')],
+  embaralhar: () => [t('Embaralhar'), t('Escolha 1 carta da sua mão para embaralhar no baralho.')],
+  revirar: () => [nomePalavra('Revirar'), t('Escolha 1 carta do seu descarte. Ela vai para a sua mão.')],
+  invocar: e => [e.dele ? t('Descarte do inimigo') : t('Chamar de volta'), (e.n > 1 ? t('Escolha {0} criaturas. Elas entram em campo.', e.n) : t('Escolha uma criatura. Ela entra direto em campo.')) + ' ' + t('O Ao entrar não ativa.')],
+  fofoca: () => [t('Descarte do inimigo'), t('Escolha 1 carta. Ela vai para o seu descarte.')],
+  copiar: () => [t('Copiar'), t('Escolha 2 cartas. A cópia da primeira vai para a sua mão, e a da segunda, para o descarte.')],
 };
+// Escolha de mais de uma carta, ou que pode ser pulada: marca as cartas, na ordem, e confirma.
+let marcadas = [];
+function marcaEscolha(u) {
+  const { n, min, tipo } = b.escolha; som('grampo'); marcadas = marcadas.includes(u) ? marcadas.filter(x => x !== u) : [...marcadas, u].slice(-n);
+  for (const m of document.querySelectorAll('#cartas [data-a=marca]')) { const i = marcadas.indexOf(+m.dataset.v); m.classList.toggle('marcada', i >= 0); m.setAttribute('aria-pressed', i >= 0); m.querySelector('.ordem')?.remove(); if (i >= 0) m.insertAdjacentHTML('beforeend', `<div class="num ordem">${tipo === 'copiar' ? [t('Mão'), t('Descarte')][i] : i + 1}</div>`); }
+  const B = $('#cartas [data-a=pronto]'); B.disabled = marcadas.length < min; B.textContent = marcadas.length || min ? t('Confirmar {0} de {1}', marcadas.length, n) : t('Nenhuma');
+}
 // Entrevista em Grupo: as cartas do topo aparecem e a escolha precisa ser feita. Esc não fecha.
 function entrevista() {
   if (alvoPendente()) return miraEscolha();
   const e = b.escolha; if (e.tipo === 'rastrear') { abre(nomePalavra('Rastrear'), (e.para === 'campo' ? t('Escolha uma criatura. Ela entra direto em campo.') : t('Escolha uma criatura. Uma cópia dela vai para a sua mão.')) + (e.menos ? ' ' + t('Ela custa {0} a menos.', e.menos) : '') + (b.fila.length ? ' ' + t('Depois, você escolhe mais uma.') : ''), `<div class="grade rastro">${e.cartas.map(c => mini(c.id, .8, `data-a="contratado" data-v="${c.uid}"`)).join('')}</div>`); $('#cartas .btn:last-child').hidden = true; return; }
-  if (e.tipo in ESCOLHAS) { // Descartar, Revirar e poder da E-Ghoul
-    const [tit, sub] = ESCOLHAS[e.tipo](), n = e.cartas.length, fila = b.fila.length ? ' ' + t('Depois, ainda falta uma escolha.') : '';
-    abre(tit, sub + (e.menos ? ' ' + t('Ela custa {0} a menos neste turno.', e.menos) : '') + (e.compra ? ' ' + t('Depois, você compra {0} {0|carta|cartas}.', e.compra) : '') + fila, `<div class="grade rastro">${e.cartas.map(c => mini(c.id, n > 12 ? .5 : n > 5 ? .62 : .8, `data-a="contratado" data-v="${c.uid}"`)).join('')}</div>`);
-    $('#cartas .btn:last-child').hidden = true; return;
+  if (e.tipo in ESCOLHAS) { // as da E-Ghoul
+    const [tit, sub] = ESCOLHAS[e.tipo](e), n = e.cartas.length, fila = b.fila.length ? ' ' + t('Depois, ainda falta uma escolha.') : '', varias = e.n > 1 || e.min < 1;
+    abre(tit, sub + (e.desconto ? ' ' + t('Ela custa {0} a menos.', e.desconto) : '') + (e.menos ? ' ' + t('Ela custa {0} a menos neste turno.', e.menos) : '') + (e.compra ? ' ' + t('Depois, você compra {0} {0|carta|cartas}.', e.compra) : '') + fila, `<div class="grade rastro">${e.cartas.map(c => mini(c.id, n > 12 ? .5 : n > 5 ? .62 : .8, `data-a="${varias ? 'marca' : 'contratado'}" data-v="${c.uid}"`)).join('')}</div>`);
+    const B = $('#cartas .btn:last-child'); if (!varias) { B.hidden = true; return; }
+    B.dataset.a = 'pronto'; B.classList.remove('sec'); marcadas = []; B.disabled = e.min > 0; B.textContent = e.min ? t('Confirmar {0} de {1}', 0, e.n) : t('Nenhuma'); return;
   }
   abre(t('Entrevista em Grupo'), t('Clique na criatura que vai para a sua mão. As outras voltam para o fundo do baralho.'), `<div class="grade">${b.escolha.cartas.map(c => mini(c.id, .8, CARDS[c.id].type === 'criatura' ? `data-a="contratado" data-v="${c.uid}"` : 'disabled')).join('')}</div>`, t('Não levar ninguém')); $('#cartas .btn:last-child').dataset.a = 'ninguem'; }
 const foto = () => { const { events, ...r } = b; return structuredClone(r); };
@@ -626,6 +639,14 @@ const MOSTRA = {
     M.delete(ev.uid); const de = c.el.style.transform; c.el.classList.remove('arr', 'ok', 'hov'); c.el.style.zIndex = 70; c.el.style.transition = 'none'; desenha(ev.snap);
     await an(c.el, [{ transform: de, opacity: 1 }, { transform: 'translate(1180px,560px) rotate(-7deg) scale(.62)', opacity: 1, offset: .4 }, { transform: 'translate(1180px,560px) rotate(-7deg) scale(.62)', opacity: 1, offset: .62 }, { transform: 'translate(1850px,960px) rotate(24deg) scale(.14)', opacity: .5 }], { duration: 640, easing: 'ease-in-out' }); c.el.remove(); await pulo($('#descarte'));
   },
+  // Cartas removidas do descarte: saem da pilha e se desfazem.
+  async remove(ev) {
+    if (ev.side !== 'player') { desenha(ev.snap); return; } desenha(ev.snap); som('petrificar', 1.3); pulo($('#descarte')); const g = ger, n = ev.ids.length;
+    await Promise.all(ev.ids.map(async (id, i) => { await esp(i * 90); if (g !== ger) return; const f = mk(id, 'voa'), x = 1560 - (n - 1 - i) * 210; f.style.zIndex = 74; st.append(f); esp(420).then(() => { if (g === ger) papeis(x, 620, ['#eef6ff', '#b9cfe8', '#8d6bff'], 12); }); await an(f, [{ transform: 'translate(1850px,960px) scale(.14)', opacity: .6 }, { transform: `translate(${x}px,620px) scale(.5)`, opacity: 1, offset: .4 }, { transform: `translate(${x}px,612px) scale(.5)`, opacity: 1, offset: .62 }, { transform: `translate(${x}px,500px) scale(.56)`, opacity: 0, filter: 'brightness(2)' }], { duration: 720, easing: 'ease-in-out' }); f.remove(); }));
+  },
+  // Do topo do baralho direto para o descarte, criadas no descarte ou vindas do descarte do chefe. A do baralho do chefe também aparece: o descarte dele é aberto.
+  mill: ev => caiNaPilha(ev, [ev.id], ev.side === 'player' ? { x: 1712, y: 960 } : PILHA.enemy), bury: ev => caiNaPilha(ev, ev.ids, ev.side === 'player' ? { x: 960, y: 520 } : { x: 960, y: 220 }), gossip: ev => caiNaPilha(ev, [ev.id], ev.side === 'player' ? { x: 1100, y: 60 } : { x: 1850, y: 980 }),
+  async revive(ev) { desenha(ev.snap); const p = lugar(ev.uid); som('petrificar', 1.2); if (p) papeis(p.x, p.y, ['#eef6ff', '#8d6bff', '#C2183F'], 14); await esp(120); },
   async copy(ev) { som('teclas'); desenha(ev.snap); await faixa(t('Copiado!'), 520); }, async burn(ev) { desenha(ev.snap); if (ev.side === 'player') await faixa(t('Mão cheia: {0} foi para o descarte', CARDS[ev.id].name), 900); },
   async turn(ev) { jaJogouCriatura = false; magiaMinha = false; desenha(ev.snap); if (ev.side === 'player' && ev.snap.sides.player.turns > 1) { som('senha'); await faixa(t('Sua vez'), 480); } else await esp(320); },
 };
@@ -639,6 +660,11 @@ function deCostas(el, html, [i, f], op) {
   const avesso = quadros.map(q => ({ ...q, opacity: 1 - q.opacity })); D.style.opacity = 0; D.style.zIndex = 6;
   for (const x of el.querySelectorAll('.custo,.base,.brasao,.aba')) an(x, avesso, op); // o que sai da borda da carta também some
   an(D, quadros, op).then(() => D.remove());
+}
+async function caiNaPilha(ev, ids, A) {
+  desenha(ev.snap); som('papel'); const g = ger, meu = ev.side === 'player', P = meu ? { x: 1850, y: 960 } : { x: 1100, y: 60 }, M_ = meu ? { x: 1500, y: 600 } : { x: 960, y: 300 };
+  await Promise.all(ids.map(async (id, i) => { await esp(i * 120); if (g !== ger) return; const f = mk(id, 'voa'), x = M_.x - (ids.length - 1 - i) * 180; f.style.zIndex = 74; st.append(f); await an(f, [{ transform: `translate(${A.x}px,${A.y}px) scale(.14)`, opacity: .6 }, { transform: `translate(${x}px,${M_.y}px) scale(.5)`, opacity: 1, offset: .38 }, { transform: `translate(${x}px,${M_.y}px) scale(.5)`, opacity: 1, offset: .66 }, { transform: `translate(${P.x}px,${P.y}px) rotate(14deg) scale(.14)`, opacity: .5 }], { duration: 760, easing: 'ease-in-out' }); f.remove(); }));
+  if (g === ger && meu) await pulo($('#descarte'));
 }
 // A carta c chega à mão. O último quadro fica de fora: ela termina onde a mão a colocar, mesmo que a mão se mexa no caminho.
 function chega(c, ev) {
@@ -812,7 +838,7 @@ function gruposDe(aba) {
   return [[t('Iniciais'), semFicha([...new Set(C.deck)])], ...['novo', 'terceiro'].filter(k => C[k] && x[k === 'novo' ? 'novas' : 'terceiras']).map(k => [C[k].name, semFicha([...new Set(C[k].deck)])]), ...Object.entries(C.archetypes).filter(([k]) => tipoLiberado(x, C, k)).map(([k, n]) => [n, semFicha(todas.filter(id => CARDS[id].arch === k && !C.deck.includes(id) && !CARDS[id].inicial && !CARDS[id].token && solto(id)))]), ...[[t('Especiais ★'), semFicha(todas.filter(id => CARDS[id].special === aba && solto(id)))]].filter(([, l]) => l.length), [t('Fichas'), fichas.filter(id => solto(id) && (x.novas || !CARDS[id].novo))]];
 }
 let sai = 0; // passiva que volta para a loja
-const testadas = k => { const C = CLASSES[k]; return [...new Set([...(C.terceiro?.deck ?? C.deck), ...Object.keys(CARDS).filter(id => CARDS[id].terceiro && dono(id) === k), ...(C.novo?.deck ?? []), ...Object.keys(CARDS).filter(id => CARDS[id].novo && C.archetypes[CARDS[id].arch]), ...Object.keys(CARDS).filter(id => CARDS[id].special === k && !CARDS[id].token), ...Object.keys(CARDS).filter(id => [k, 'neutra'].includes(CARDS[id].descoberta)), ...(k === 'shinobi' ? ['espada_longa'] : [])])]; };
+const testadas = k => { const C = CLASSES[k]; return [...new Set([...(C.terceiro?.deck ?? C.deck), ...Object.keys(CARDS).filter(id => CARDS[id].terceiro && dono(id) === k), ...(C.novo?.deck ?? []), ...Object.keys(CARDS).filter(id => CARDS[id].novo && C.archetypes[CARDS[id].arch]), ...Object.keys(CARDS).filter(id => CARDS[id].special === k && !CARDS[id].token), ...Object.keys(CARDS).filter(id => [k, 'neutra'].includes(CARDS[id].descoberta)), ...(k === 'shinobi' ? ['espada_longa'] : k === 'eghoul' ? Object.keys(CARDS).filter(id => CARDS[id].arch in C.archetypes) : [])])]; };
 const teste = { mao: [], ultimo: 'dvai', cls: 'cacador', bar: 'base', ini: 'silverpawn', half: false, loja: 5, ops: [], cheio: false };
 const outroBar = () => { const l = baralhosDe(teste.cls); teste.bar = l[(l.indexOf(teste.bar) + 1) % l.length]; }, opTeste = () => ({ baralho: teste.bar, novas: teste.bar !== 'base' || liberado(teste.cls), terceiras: teste.bar === 'terceiro' || tem3(teste.cls) }), todos3 = () => Object.keys(CLASSES).every(k => liberado(k) && tem3(k));
 const rodaLoja = () => { debugShop(run, teste.ops, teste.cheio ? 7 : undefined); falaLoja = ''; };
@@ -830,7 +856,7 @@ const ACT = {
   async copiadia() { const txt = textoDoDia(hoje(), run?.dia && ['vitoria', 'derrota'].includes(run.stage) && !T_.querySelector('.folhadia') ? run : null), B = T_.querySelector('[data-a=copiadia]'); let foi = false; try { await navigator.clipboard.writeText(txt); foi = true; } catch { const A = document.createElement('textarea'); A.value = txt; document.body.append(A); A.select(); try { foi = document.execCommand('copy'); } catch { /* sem cópia */ } A.remove(); } B.textContent = foi ? t('Copiado!') : t('Não deu. Copie o texto acima.'); },
   guilda: () => ACT.gaba('ficha'), gaba(v) { if (v === 'conquistas') ACT.conquistas(); else { trocaAbaFicha(v === 'ficha' ? 'resumo' : v); ACT.ficha(); } foca('gaba', v); },
   ficha() { abre(...telaFicha()); }, fichaaba(v) { trocaAbaFicha(v); ACT.ficha(); foca('fichaaba', v); }, poepremio(v) { if (ficha.uso[CONQUISTAS[v].premio.tipo] !== v) usaPremio(v); som(...(CONQUISTAS[v].premio.tipo === 'sineta' ? somDaSineta() : ['caneta'])); ACT.ficha(); foca('poepremio', v); }, tirapremio(t) { if (ficha.uso[t]) usaPremio(ficha.uso[t]); ACT.ficha(); foca('tirapremio', t); },
-  padroes() { padroes(); ajustes(); }, qualidade(k) { mudaQualidade(k); ajustes(); foca('qualidade', k); }, idioma(k) { if (k !== idioma) { guardaIdioma(k); location.reload(); } }, mudo: () => trocaSom(), contratado(u) { fechaCartas(); faz(() => choose(b, +u)); }, ninguem() { fechaCartas(); faz(() => choose(b)); },
+  padroes() { padroes(); ajustes(); }, qualidade(k) { mudaQualidade(k); ajustes(); foca('qualidade', k); }, idioma(k) { if (k !== idioma) { guardaIdioma(k); location.reload(); } }, mudo: () => trocaSom(), contratado(u) { fechaCartas(); faz(() => choose(b, +u)); }, marca(u) { marcaEscolha(+u); }, pronto() { const l = marcadas; fechaCartas(); faz(() => choose(b, l)); }, ninguem() { fechaCartas(); faz(() => choose(b)); },
   prod(id) {
     const m = run.offer.show[id], tres = a => `<div class="grade">${m.map((c, i) => mini(c, .8, `data-a="${a}" data-v="${i}"`)).join('')}</div>`;
     if (id === 'remover') return abre(t('Remover 1 carta'), t('Clique na carta que sai do baralho até o fim da run.'), grade(run.deck, true), t('Voltar à loja'));
@@ -857,7 +883,7 @@ const ACT = {
   },
   ccls(v) { teste.cls = v; teste.mao = []; ACT.testaCartas(); }, cini(v) { teste.ini = v; for (const e of document.querySelectorAll('#cartas [data-a=cini]')) { const on = e.dataset.v === v; e.classList.toggle('sec', !on); e.setAttribute('aria-pressed', on); } },
   cpeg(v) { const m = teste.mao; teste.mao = m.includes(v) ? m.filter(x => x !== v) : [...m, v].slice(-6); for (const e of document.querySelectorAll('#cartas [data-a=cpeg]')) e.setAttribute('aria-pressed', teste.mao.includes(e.dataset.v)); },
-  cvai() { teste.ultimo = 'cvai'; fechaCartas(); run = debugRun(Math.floor(Math.random() * 2 ** 31), teste.cls, teste.ini, false, 0, { baralho: CLASSES[teste.cls].terceiro ? 'terceiro' : 'base', novas: true }); if (teste.mao.length) run.debug.mao = [...teste.mao]; vai('luta'); },
+  cvai() { teste.ultimo = 'cvai'; fechaCartas(); run = debugRun(Math.floor(Math.random() * 2 ** 31), teste.cls, teste.ini, false, 0, { baralho: 'terceiro', novas: true }); if (teste.mao.length) run.debug.mao = [...teste.mao]; vai('luta'); },
   dvai() { teste.ultimo = 'dvai'; fechaCartas(); run = debugRun(Math.floor(Math.random() * 2 ** 31), teste.cls, teste.ini, teste.half, 0, opTeste()); vai('luta'); },
   livro() {
     const partes = `<div class="abas">${Object.entries(PARTES).map(([k, n]) => botao('lparte', k, n, k === livro.parte)).join('')}</div>`, P = livro.parte;

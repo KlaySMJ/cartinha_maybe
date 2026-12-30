@@ -36,6 +36,12 @@
 //   onTracked(g, c): você jogou uma criatura rastreada · firstCreature (campo): desconto na primeira criatura do turno
 //   needsTracked: só depois de jogar uma rastreada · needsAlly: criaturas suas necessárias · distintos: os alvos não podem se repetir
 //   onDiscard(g): esta carta foi descartada da mão por um efeito · onMyDiscard(g, carta) (criatura): você descartou uma carta por efeito
+//   onRemoved(g): esta carta foi removida do descarte (g.carta) · onMyRemove(g, carta) (criatura): você removeu uma carta do descarte
+//   onRevive(g) (criatura): foi invocada do descarte do dono; nesse caso, o Ao entrar não ativa
+//   onClose(g) (campo): no fim do turno de quem jogou, antes de tudo; pode pedir uma escolha, e o turno espera
+//   fim(g, cartas): depois da escolha pedida com "por" · needsPile: cartas exigidas no descarte (ver pilhaServe, em queries.js)
+//   vaiEmbora: depois de causar dano em combate, vai para o descarte sem morrer · dobraDescarte: um Ao descartar seu por turno ativa duas vezes
+//   rummageSaving e rummageLess (campo): desconto da carta Revirada e opções a menos ao Revirar
 //   ameaca: quanto o inimigo soma ao valor da criatura ao escolher um alvo
 //   Inverter (g.invert) e calar (g.mute) estão em effects.js; uma criatura calada usa a ficha vazia de queries.js
 export const criatura = (name, icon, cost, atk, hp, extra = {}) => ({ type: 'criatura', name, icon, cost, atk, hp, kw: [], text: '', ...extra });

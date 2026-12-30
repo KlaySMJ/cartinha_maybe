@@ -93,8 +93,8 @@ test('Inimigo: vai no Namorado Vampiro, mas o golpe final no herói vem antes', 
 test('Nas mãos do inimigo, as cartas dela funcionam sem abrir escolha para o jogador', () => {
   for (const id of ['contatinho', 'bff', 'tres_manha', 'bloqueado', 'textao']) { const x = setup({ mine: ['cavaleiro'] }); x.b.active = 'enemy'; x.e.mana = 7; x.e.discard = [{ uid: 900, id: 'orc' }]; x.e.hand = [{ uid: 901, id }, { uid: 902, id: 'bloqueado' }, { uid: 903, id: 'orc' }]; B.playCard(x.b, 'enemy', 901, { targets: CARDS[id].target ? [x.m[0].uid] : [] }); assert.equal(x.b.escolha, null, id); }
 });
-test('Classe em montagem: a run anda até o fim, e o resto do jogo não conta com ela', () => {
-  assert.deepEqual(PRONTAS, ['cacador', 'shinobi', 'hacker']); for (let d = 1; d < 29; d++) assert.notEqual(servicoDoDia(`2026-12-${String(d).padStart(2, '0')}`).cls, 'eghoul'); assert.ok(baralhoSorteado(1, 'hacker').length === 10);
+test('Classe completa: três baralhos, no Serviço do Dia, e a run anda até o fim', () => {
+  assert.deepEqual(PRONTAS, ['cacador', 'shinobi', 'hacker', 'eghoul']); assert.ok(Array.from({ length: 28 }, (_, i) => servicoDoDia(`2026-12-${String(i + 1).padStart(2, '0')}`).cls).includes('eghoul')); assert.equal(baralhoSorteado(1, 'eghoul').length, 10);
   const r = newRun(3, 'eghoul'), k = makePacks(r); assert.equal(k.length, 3); assert.ok(k.every(q => q.cards.length === 3)); const o = makePassives(r); assert.equal(new Set(o).size, 3);
   for (let i = 0; i < 6; i++) { const run = newRun(40 + i, 'eghoul'); while (run.stage === 'missao') { B.createBattle(lutaDe(run)); passaRodada(run); } assert.equal(run.stage, 'vitoria'); }
   assert.equal(debugRun(5, 'eghoul', 'rodolf').round, 10);

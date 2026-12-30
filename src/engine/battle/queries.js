@@ -2,6 +2,7 @@
 import { t } from '../../idiomas/index.js';
 import { CARDS } from '../../data/cards/index.js';
 import { poderDe } from '../../data/classes/index.js';
+import { voltavel } from '../../data/classes/eghoul.js';
 import { PASSIVES } from '../../data/passives/index.js';
 import { SLOTS } from '../../data/config.js';
 import { ctx } from './effects.js';
@@ -76,6 +77,9 @@ export function validTargets(b, s, spec, d) {
   if (spec === 'inimigo') return ['magia', 'campo'].includes(d?.type) && spellProof(b, other(s)) ? foes : [...foes, 'hero:' + other(s)]; // criatura ou herói
   return spec === 'aliada' ? mine : spec === 'inimiga' ? foes : [...mine, ...foes];
 }
+// needsPile: cartas exigidas no descarte. n: quantas; criatura: só as que podem ser invocadas, com custo até max; dele: no descarte do oponente.
+export const pilhaServe = (b, s, d) => { const q = d.needsPile; return !q || b.sides[q.dele ? other(s) : s].discard.filter(c => !q.criatura || voltavel(c, q.max)).length >= (q.n || 1); };
+const faltaPilha = ({ n = 1, criatura, max, dele }) => (criatura ? (max ? (dele ? t('Nenhuma criatura de custo {0} ou menos no descarte do inimigo.', max) : t('Nenhuma criatura de custo {0} ou menos no seu descarte.', max)) : t('Nenhuma criatura no seu descarte.')) : dele ? t('Precisa de {0} {0|carta|cartas} no descarte do inimigo.', n) : t('Precisa de {0} {0|carta|cartas} no seu descarte.', n));
 // Devolve '' se a carta pode ser jogada, ou o motivo de não poder.
 export function whyNotPlay(b, s, uid) {
   const side = b.sides[s], card = side.hand.find(c => c.uid === uid);
@@ -100,6 +104,7 @@ export function whyNotPlay(b, s, uid) {
     if (d.needsCaught && !side.caught) return t('Você ainda não capturou ninguém nesta luta.');
     if (d.needsTracked && !side.ultimaRast) return t('Você ainda não jogou uma criatura rastreada nesta luta.');
     if (d.needsAlly && side.board.length < d.needsAlly) return d.needsAlly > 1 ? t('Precisa de {0} criaturas suas em campo.', d.needsAlly) : t('Precisa de uma criatura sua em campo.');
+    if (!pilhaServe(b, s, d)) return faltaPilha(d.needsPile);
     if (d.needsDead && !side.lastDead) return t('Nenhuma criatura morreu ainda.');
   }
   return '';

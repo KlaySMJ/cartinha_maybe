@@ -12,7 +12,7 @@ import { FATIGUE_LIMIT, HAND_LIMIT, SLOTS } from '../../data/config.js';
 import { pick, rand, shuffle } from '../rng.js';
 import { finish, resolveDeaths } from './deaths.js';
 import { emit } from './events.js';
-import { def, find, getAtk, hasKw, hidden, isToken, openSlots, other, spellProof, validTargets } from './queries.js';
+import { def, find, getAtk, hasKw, hidden, isToken, openSlots, other, pilhaServe, spellProof, validTargets } from './queries.js';
 import { newCreature } from './state.js';
 import { equipWeapon, smokeBlocks, stealWeapon, throwPower, weaponCtx } from './weapons.js';
 
@@ -343,7 +343,7 @@ export function castRandom(b, s, lista = FEITICOS) {
   if (b.winner) return;
   const foes = b.sides[other(s)].board.filter(c => c.hp > 0).map(c => c.uid), mine = b.sides[s].board.filter(c => c.hp > 0).map(c => c.uid);
   const alvos = { inimigo: ['hero:' + other(s), ...foes], criatura: foes, inimiga: foes, aliada: mine, aliado: ['hero:' + s, ...mine], ...Object.fromEntries(['captura2', 'captura4', 'envenenada'].map(t => [t, validTargets(b, s, t)])) };
-  const pode = lista.filter(id => { const d = CARDS[id]; return (d.target || []).every(t => alvos[t].length) && !(d.needsSpace && !openSlots(b, s).length) && !(d.needsSmoke && !b.sides[s].smoke) && !(d.needsDead && !b.sides[s].lastDead) && !(d.needsFoeCreature && !foes.length) && !(d.needsFoeHand && !b.sides[other(s)].hand.length) && !(d.needsDeck && !b.sides[s].deck.some(c => c.id === d.needsDeck)) && !(d.needsScripts && !b.sides[s].scripts) && !(d.needsFallen && !b.sides[s].fallenIds.length) && !(d.needsCaught && !b.sides[s].caught) && !(d.needsTracked && !b.sides[s].ultimaRast) && !(d.needsAlly && mine.length < d.needsAlly); });
+  const pode = lista.filter(id => { const d = CARDS[id]; return (d.target || []).every(t => alvos[t].length) && !(d.needsSpace && !openSlots(b, s).length) && !(d.needsSmoke && !b.sides[s].smoke) && !(d.needsDead && !b.sides[s].lastDead) && !(d.needsFoeCreature && !foes.length) && !(d.needsFoeHand && !b.sides[other(s)].hand.length) && !(d.needsDeck && !b.sides[s].deck.some(c => c.id === d.needsDeck)) && !(d.needsScripts && !b.sides[s].scripts) && !(d.needsFallen && !b.sides[s].fallenIds.length) && !(d.needsCaught && !b.sides[s].caught) && !(d.needsTracked && !b.sides[s].ultimaRast) && !(d.needsAlly && mine.length < d.needsAlly) && pilhaServe(b, s, d); });
   if (!pode.length) return;
   const id = pick(b, pode), targets = CARDS[id].distintos ? shuffle(b, mine).slice(0, CARDS[id].target.length) : (CARDS[id].target || []).map(t => pick(b, alvos[t]));
   emit(b, 'cast', { side: s, id, targets }, t('{0} lançou {1}.', b.sides[s].name, CARDS[id].name));
@@ -391,61 +391,154 @@ function rastrear(b, s, op) {
   b.fila.push({ tipo: 'rastrear', para, menos, cartas: ids.map(id => ({ uid: b.nextUid++, id })) });
   if (!b.escolha) proximaEscolha(b);
 }
-// ---------- Descartar e Revirar ----------
+// ---------- Descartar, Revirar, remover e invocar do descarte ----------
+// Ao descartar em dobro: pela Mensagem Repetida, pela Rainha do Drama ou pela primeira vez na luta (Última Mensagem). Uma fonte por carta, para não gastar as outras.
+function emDobro(b, s, dobra) {
+  const side = b.sides[s]; if (dobra) return true;
+  const c = side.board.find(x => x.hp > 0 && !x.doomed && !x.used && def(x).dobraDescarte); if (c) return (c.used = true);
+  const id = side.passives.find(x => PASSIVES[x].dobraPrimeiro && !side.once[x]); if (!id) return false;
+  side.once[id] = true; ativa(b, s, id); return true;
+}
 // Só conta como descartar quando um efeito tira a carta da mão: magia usada, morte, troca inicial e mão cheia não contam.
 // Ordem: o Ao descartar da carta, as criaturas que reagem e, por último, as passivas.
-export function discard(b, s, uid) {
-  const side = b.sides[s], i = side.hand.findIndex(c => c.uid === uid); if (i < 0) return;
+export function discard(b, s, uid, { dobra = false } = {}) {
+  const side = b.sides[s], i = side.hand.findIndex(c => c.uid === uid); if (i < 0) return null;
   const [card] = side.hand.splice(i, 1), d = def(card);
-  delete card.menosTurno; side.discard.push(card); side.descartadas++;
+  delete card.menosTurno; side.discard.push(card); side.descartadas++; side.turn.descartou = (side.turn.descartou || 0) + 1;
   countForPower(b, s, 'descarte');
   emit(b, 'discard', { side: s, uid, id: card.id }, t('{0}: descartou {1}.', side.name, d.name));
-  d.onDiscard?.(ctx(b, s, { spell: d.type === 'magia', card: uid })); resolveDeaths(b);
+  if (d.onDiscard) for (let n = emDobro(b, s, dobra) ? 2 : 1; n > 0 && !b.winner; n--) { d.onDiscard(ctx(b, s, { spell: d.type === 'magia', card: uid })); resolveDeaths(b); }
   for (const c of [...side.board]) if (!b.winner && c.hp > 0 && side.board.includes(c)) def(c).onMyDiscard?.(ctx(b, s, { self: c.uid }), card);
   resolveDeaths(b);
   if (!b.winner) for (const id of side.passives) PASSIVES[id].onDiscard?.(ctx(b, s), card);
+  return card;
+}
+// Tira cartas do descarte até o fim da luta. Não é descartar.
+export function removePile(b, s, uids) {
+  const side = b.sides[s], fora = uids.map(u => side.discard.find(c => c.uid === u)).filter(Boolean); if (!fora.length) return [];
+  side.discard = side.discard.filter(c => !fora.includes(c)); side.turn.removeu = (side.turn.removeu || 0) + fora.length;
+  emit(b, 'remove', { side: s, ids: fora.map(c => c.id) }, t('{0}: removeu do descarte: {1}.', side.name, fora.map(c => def(c).name).join(', ')));
+  for (const card of fora) {
+    if (b.winner) break;
+    def(card).onRemoved?.(ctx(b, s, { carta: card, card: card.uid })); resolveDeaths(b);
+    for (const c of [...side.board]) if (!b.winner && c.hp > 0 && side.board.includes(c)) def(c).onMyRemove?.(ctx(b, s, { self: c.uid }), card);
+    if (!b.winner) for (const id of side.passives) PASSIVES[id].onRemove?.(ctx(b, s), card);
+  }
+  return fora;
+}
+// Invoca do descarte: do próprio lado ou, com dono, do descarte do oponente. "Se for invocado do descarte" só vale para o próprio.
+export function fromPile(b, s, uid, { near = null, dono = s } = {}) {
+  const pilha = b.sides[dono].discard, i = pilha.findIndex(c => c.uid === uid);
+  if (i < 0 || b.winner || !openSlots(b, s).length) return false;
+  const [card] = pilha.splice(i, 1); summon(b, s, card.id, { card, near }); resolveDeaths(b);
+  const c = find(b, uid); if (dono !== s || !c || c.owner !== s || c.hp <= 0 || b.winner) return true;
+  emit(b, 'revive', { side: s, uid });
+  def(c).onRevive?.(ctx(b, s, { self: uid })); resolveDeaths(b);
+  if (find(b, uid) && !b.winner) for (const id of b.sides[s].passives) PASSIVES[id].onRevive?.(ctx(b, s), c);
+  return true;
+}
+// A carta do topo do baralho do lado s vai para o descarte dele, sem ativar Ao descartar. Baralho vazio: nada acontece.
+export function mill(b, s) {
+  const side = b.sides[s], card = side.deck.shift(); if (!card) return null;
+  if (!def(card).token) side.discard.push(card);
+  emit(b, 'mill', { side: s, id: card.id }, t('{0}: {1} foi do baralho para o descarte.', side.name, def(card).name));
+  return card;
+}
+// Põe no descarte cartas criadas por efeito. Elas só existem nesta luta.
+export function bury(b, s, ids, mais = {}) { for (const id of ids) b.sides[s].discard.push({ uid: b.nextUid++, id, ...mais }); emit(b, 'bury', { side: s, ids }, t('{0}: entrou no descarte: {1}.', b.sides[s].name, ids.map(id => CARDS[id].name).join(', '))); }
+// Bad Boy de Dragão: depois de um golpe em que causou dano, vai para o descarte sem morrer.
+export function embora(b) {
+  for (const s of ['player', 'enemy']) for (const c of [...b.sides[s].board]) {
+    if (!c.causou) continue;
+    delete c.causou; if (!def(c).vaiEmbora || c.hp <= 0 || c.doomed || b.winner) continue;
+    paraDescarte(b, c);
+  }
+}
+// A criatura sai de campo para o descarte do dono, sem morrer. Ficha some.
+function paraDescarte(b, c) {
+  removeEquip(b, c); b.sides[c.owner].board = b.sides[c.owner].board.filter(x => x !== c); syncHorda(b);
+  if (!isToken(c)) b.sides[c.home || c.owner].discard.push({ uid: c.uid, id: c.id });
+  emit(b, 'bounce', { uid: c.uid, para: isToken(c) ? 'some' : 'descarte', side: c.home || c.owner }, t('{0} saiu de campo.', def(c).name));
+}
+// Dar um Tempo: sai para o descarte e volta de lá na mesma coluna, inteira. Uma ficha também volta, como ficha.
+export function refresh(b, uid) {
+  const c = find(b, uid); if (!c) return;
+  if (c.home) return sendBack(b, uid);
+  const s = c.owner, near = c.slot, ficha = isToken(c); paraDescarte(b, c);
+  if (ficha) b.sides[s].discard.push({ uid: c.uid, id: c.id });
+  if (fromPile(b, s, uid, { near }) && ficha && find(b, uid)) find(b, uid).token = true;
 }
 // Pedido de escolha do jogador. O inimigo resolve na hora, ao acaso; no alvo, prefere quem morre com o dano.
-//   descartar: uma carta da mão; depois, compra N. revirar: 3 cartas do descarte, menos a de uid "fora". invocar: criatura do descarte. alvo: criatura inimiga que leva 3 de dano; depois, compra 1.
+//   descartar: cartas da mão. remover: cartas do descarte. embaralhar: carta da mão para o baralho. revirar: 3 cartas do descarte, menos a de uid "fora".
+//   invocar: criaturas do descarte com custo até "max" (dele: do descarte do oponente). fofoca: carta do descarte do oponente para o seu.
+//   copiar: gera cópias de cartas do descarte (para: lista com 'mao' ou 'descarte', na ordem da escolha). alvo: criatura inimiga (efeito: 'dano', 'destruir' ou 'vacuo').
+// n e min: quantas cartas, no máximo e no mínimo. compra: cartas compradas depois. por: carta que pediu; o "fim" dela recebe as cartas escolhidas, mesmo que nenhuma.
 // As opções só são montadas quando a vez da escolha chega, porque a anterior pode mudar a mão e o descarte.
-function pede(b, s, e) {
+function pede(b, s, op) {
   if (b.winner) return;
-  if (s === 'player') { b.fila.push(e); proximaEscolha(b); return; }
+  const e = { n: 1, min: op.n || 1, ...op };
+  if (s === 'player' && b.active === 'player' && !b.encerrando) { b.fila.push(e); proximaEscolha(b); return; } // fora do turno dele, ou no fim, também é ao acaso
   const l = opcoes(b, s, e); if (!l.length) return semOpcao(b, s, e);
-  const c = e.tipo === 'alvo' ? find(b, (l.find(x => find(b, x.uid).hp <= 3) ?? pick(b, l)).uid) : pick(b, l);
-  escolhido(b, s, e, c.uid);
+  if (e.tipo === 'alvo') return escolhido(b, s, e, [((e.efeito === 'dano' && l.find(x => find(b, x.uid).hp <= 3)) || pick(b, l)).uid]);
+  escolhido(b, s, e, shuffle(b, l).slice(0, quantas(b, s, e, l)).map(c => c.uid));
 }
+const quantas = (b, s, e, l) => Math.min(e.n, l.length, e.tipo === 'invocar' ? openSlots(b, s).length : 99);
 const REVIRA = 3;
+// Desconto que fica na carta Revirada: Casa Assombrada e, na primeira da luta, Contato de Emergência.
+const descontoRevirar = (b, s) => { const side = b.sides[s]; return side.fields.reduce((n, f) => n + (def(f).rummageSaving || 0), 0) + side.passives.reduce((n, id) => n + (side.once[id] ? 0 : PASSIVES[id].rummageCoupon || 0), 0); };
 function opcoes(b, s, e) {
-  const side = b.sides[s];
-  if (e.tipo === 'descartar') return side.hand;
-  if (e.tipo === 'revirar') return side.hand.length >= HAND_LIMIT ? [] : shuffle(b, side.discard.filter(c => c.uid !== e.fora)).slice(0, REVIRA);
-  if (e.tipo === 'invocar') return openSlots(b, s).length ? side.discard.filter(voltavel) : [];
-  return b.sides[other(s)].board.filter(c => c.hp > 0).map(c => ({ uid: c.uid, id: c.id }));
+  const side = b.sides[s], foe = b.sides[other(s)];
+  if (e.tipo === 'descartar' || e.tipo === 'embaralhar') return side.hand;
+  if (e.tipo === 'remover' || e.tipo === 'copiar') return side.discard.filter(c => c.uid !== e.fora);
+  if (e.tipo === 'fofoca') return foe.discard;
+  if (e.tipo === 'revirar') return side.hand.length >= HAND_LIMIT ? [] : shuffle(b, side.discard.filter(c => c.uid !== e.fora)).slice(0, Math.max(1, REVIRA + side.passives.reduce((n, id) => n + (PASSIVES[id].rummageMore || 0), 0) - side.fields.reduce((n, f) => n + (def(f).rummageLess || 0), 0)));
+  if (e.tipo === 'invocar') return openSlots(b, s).length ? (e.dele ? foe : side).discard.filter(c => voltavel(c, e.max)) : [];
+  return foe.board.filter(c => c.hp > 0).map(c => ({ uid: c.uid, id: c.id }));
 }
+// O fim do efeito da carta que pediu a escolha.
+function fimDe(b, s, e, cartas) { if (e.por && !b.winner) { CARDS[e.por].fim?.(ctx(b, s, { self: e.self ?? null, targets: e.targets || [], spell: CARDS[e.por].type === 'magia', field: CARDS[e.por].type === 'campo' }), cartas); resolveDeaths(b); } }
 // Sem nada para escolher, o resto do efeito ainda acontece.
-function semOpcao(b, s, e) { if (e.compra) draw(b, s, e.compra); }
+function semOpcao(b, s, e) { if (e.compra) draw(b, s, e.compra); fimDe(b, s, e, []); }
 // Aplica a escolha. Também é chamado por choose, em actions.js.
-export function escolhido(b, s, e, uid) {
-  const side = b.sides[s], tira = () => side.discard.splice(side.discard.findIndex(c => c.uid === uid), 1)[0];
-  if (e.tipo === 'descartar') discard(b, s, uid);
-  else if (e.tipo === 'alvo') ctx(b, s, { spell: true }).damage(uid, 3);
-  else if (e.tipo === 'invocar') { const card = tira(); summon(b, s, card.id, { card }); }
-  else {
-    const card = tira(); if (e.menos) card.menosTurno = (card.menosTurno || 0) + e.menos;
-    side.hand.push(card); emit(b, 'draw', { side: s, uid, de: 'descarte' }, t('{0} voltou para a mão.', def(card).name));
+export function escolhido(b, s, e, uids) {
+  const side = b.sides[s], foe = b.sides[other(s)], acha = (l, u) => l.find(c => c.uid === u), tira = (x, k, u) => { const c = acha(x[k], u); if (c) x[k] = x[k].filter(y => y !== c); return c; };
+  let cartas = [];
+  if (e.tipo === 'remover') cartas = removePile(b, s, uids);
+  else for (const [i, uid] of uids.entries()) {
+    if (b.winner) return;
+    let c = null;
+    if (e.tipo === 'descartar') c = discard(b, s, uid, e);
+    else if (e.tipo === 'alvo') { const g = ctx(b, s, { spell: !e.por || CARDS[e.por].type === 'magia' }); e.efeito === 'destruir' ? g.destroy(uid) : e.efeito === 'vacuo' ? g.distract(uid) : g.damage(uid, 3); }
+    else if (e.tipo === 'invocar') { c = acha((e.dele ? foe : side).discard, uid); if (c) fromPile(b, s, uid, { dono: e.dele ? other(s) : s }); }
+    else if (e.tipo === 'embaralhar') { c = tira(side, 'hand', uid); if (c) { delete c.menosTurno; intoDeck(b, s, [c], 'mao'); } }
+    else if (e.tipo === 'fofoca') { c = tira(foe, 'discard', uid); if (c) { side.discard.push({ uid: c.uid, id: c.id }); emit(b, 'gossip', { side: s, id: c.id }, t('{0}: {1} veio do descarte do inimigo.', side.name, def(c).name)); } }
+    else if (e.tipo === 'copiar') { c = acha(side.discard, uid); if (c) e.para[i] === 'mao' ? give(b, s, c.id, false, 0, 'copia') : bury(b, s, [c.id]); }
+    else {
+      const menos = descontoRevirar(b, s); c = tira(side, 'discard', uid); if (!c) continue;
+      if (e.menos) c.menosTurno = (c.menosTurno || 0) + e.menos;
+      if (menos) c.menos = (c.menos || 0) + menos;
+      side.hand.push(c); emit(b, 'draw', { side: s, uid, de: 'descarte' }, t('{0} voltou para a mão.', def(c).name));
+      for (const id of side.passives) if (PASSIVES[id].rummageCoupon && !side.once[id]) { side.once[id] = true; ativa(b, s, id); }
+    }
+    if (c) cartas.push(c);
+    resolveDeaths(b);
   }
   resolveDeaths(b);
   if (e.compra && !b.winner) draw(b, s, e.compra);
+  fimDe(b, s, e, cartas);
 }
-export const ESCOLHA_DE_CARTA = ['descartar', 'revirar', 'invocar', 'alvo'];
+export const ESCOLHA_DE_CARTA = ['descartar', 'revirar', 'invocar', 'alvo', 'remover', 'embaralhar', 'fofoca', 'copiar'];
 // Uma escolha por vez: a próxima da fila espera a atual.
 export function proximaEscolha(b) {
   while (!b.escolha && b.fila?.length && !b.winner) {
     const e = b.fila.shift(); if (!ESCOLHA_DE_CARTA.includes(e.tipo)) { b.escolha = e; return; }
-    const l = opcoes(b, 'player', e); if (l.length) b.escolha = { ...e, cartas: l.map(c => ({ ...c })) }; else semOpcao(b, 'player', e);
+    const l = opcoes(b, 'player', e); if (!l.length) { semOpcao(b, 'player', e); continue; }
+    const n = quantas(b, 'player', { n: 1, ...e }, l), desconto = e.tipo === 'revirar' && descontoRevirar(b, 'player');
+    b.escolha = { ...e, n, min: Math.min(e.min ?? 1, n), ...(desconto && { desconto }), cartas: l.map(c => ({ ...c })) };
   }
 }
+// Resposta automática: a quantidade mínima, ao acaso. Vale quando o turno acaba com a escolha aberta.
+export const aoAcaso = b => { const { cartas, min = 1 } = b.escolha; return shuffle(b, cartas).slice(0, min).map(c => c.uid); };
 export const magiasDe = (b, cls) => { const { deck, archetypes } = CLASSES[cls]; return Object.keys(CARDS).filter(id => { const d = CARDS[id]; return d.type === 'magia' && (deck.includes(id) || archetypes[d.arch] || d.inicial === cls) && !trancada(b, cls, d, id) && !(b.cls !== cls && SO_NA_CLASSE[cls]?.includes(id)); }); };
 const criaturasDe = (b, cls) => { const { deck, archetypes } = CLASSES[cls]; return Object.keys(CARDS).filter(id => { const d = CARDS[id]; return d.type === 'criatura' && !d.token && !d.tribute && (deck.includes(id) || archetypes[d.arch] || d.inicial === cls) && !trancada(b, cls, d, id); }); };
 // Põe na mão uma carta criada por efeito. Ela só existe nesta luta.
@@ -516,7 +609,7 @@ export function ctx(b, s, extra = {}) {
   // Magia contra um herói imune: aparece "Imune!" e nada acontece.
   const barra = k => (extra.spell || extra.field) && typeof k === 'string' && k !== 'hero:' + s && spellProof(b, foe) && (emit(b, 'immune', { side: foe }, t('{0}: magias não o afetam.', b.sides[foe].name)), true);
   const g = {
-    self: null, targets: [], hero: 'hero:' + s, foeHero: 'hero:' + foe, side: b.sides[s], def,
+    self: null, carta: null, targets: [], hero: 'hero:' + s, foeHero: 'hero:' + foe, side: b.sides[s], def,
     discount: n => { b.sides[s].discount = n; },
     mine: () => [...b.sides[s].board], theirs: () => [...b.sides[foe].board],
     damage: (t, n) => barra(t) ? 0 : (typeof t === 'string' ? damageHero(b, t.slice(5), plus(n)) : damageMany(b, [t], plus(n))),
@@ -669,12 +762,37 @@ export function ctx(b, s, extra = {}) {
       returned(b, s);
       return true;
     },
-    // Descartar 1 carta; compra: cartas compradas depois, mesmo sem ter o que descartar
-    discard: ({ compra = 0 } = {}) => pede(b, s, { tipo: 'descartar', compra }),
+    // Descartar. n, min, compra e por: ver pede. compra: cartas compradas depois, mesmo sem ter o que descartar
+    discard: (op = {}) => pede(b, s, { tipo: 'descartar', compra: 0, self: g.self, ...op }),
+    discardHand: () => { for (const c of [...b.sides[s].hand]) if (!b.winner) discard(b, s, c.uid); },
+    discardCard: uid => discard(b, s, uid),
+    // o oponente descarta n cartas ao acaso; devolve as cartas
+    foeDiscard: n => { const l = []; for (let i = 0; i < n && !b.winner; i++) { const c = pick(b, b.sides[foe].hand), d = c && discard(b, foe, c.uid); if (d) l.push(d); } return l; },
+    removeCards: op => pede(b, s, { tipo: 'remover', self: g.self, ...op }),
+    shuffleHand: () => pede(b, s, { tipo: 'embaralhar' }),
+    gossip: () => pede(b, s, { tipo: 'fofoca' }),
+    copyPile: para => pede(b, s, { tipo: 'copiar', para, n: para.length }),
+    fromPile: uid => fromPile(b, s, uid),
+    // a carta que acabou de ser removida do descarte é invocada. Some ao morrer: ela já saiu da luta.
+    riseRemoved: () => summon(b, s, g.carta.id, g.carta.copia ? { card: { uid: b.nextUid++, id: g.carta.id, copia: true } } : {}),
+    // todos os inimigos: as criaturas e o herói
+    hitAll: n => { g.damageMany(g.theirs().map(c => c.uid), n); if (!b.winner) g.damage(g.foeHero, n); },
+    foePile: () => b.sides[foe].discard.length,
+    // a carta descartada volta para a mão no fim do turno
+    returnLater: () => { b.sides[s].returning.push(extra.card); },
+    minhaVez: () => b.active === s,
+    // restaura n de um personagem ferido aliado, ao acaso: o herói ou uma criatura
+    healAny: n => { const side = b.sides[s], l = [...(side.hp < side.maxHp ? ['hero'] : []), ...side.board.filter(c => c.hp > 0 && c.hp < c.maxHp).map(c => c.uid)]; if (!l.length) return false; const q = pick(b, l); g.heal(n, q); return true; },
+    // enche a mesa com criaturas do descarte, ao acaso
+    fillFromPile: () => { for (const c of shuffle(b, b.sides[s].discard.filter(x => voltavel(x, 99))).slice(0, openSlots(b, s).length)) fromPile(b, s, c.uid); },
+    refresh: t => refresh(b, t), mill: () => mill(b, s), millFoe: () => mill(b, foe), bury: (ids, mais) => bury(b, s, ids, mais),
+    // uma criatura aleatória do baralho vai para o descarte
+    deckToPile: () => { const side = b.sides[s], c = pick(b, side.deck.filter(x => def(x).type === 'criatura')); if (!c) return false; side.deck = side.deck.filter(x => x !== c); side.discard.push(c); emit(b, 'mill', { side: s, id: c.id }, t('{0}: {1} foi do baralho para o descarte.', side.name, def(c).name)); return true; },
+    sampleCreatures: n => shuffle(b, b.sides[foe].board.filter(c => c.hp > 0 && !c.doomed)).slice(0, n).map(c => c.uid),
     // Revirar. menos: desconto da escolhida, só neste turno. fora: carta que não aparece. Devolve false se não há o que revirar.
     rummage: ({ menos = 0, fora = null } = {}) => { const e = { tipo: 'revirar', menos, fora }, tem = b.sides[s].discard.some(c => c.uid !== fora); if (tem) pede(b, s, e); return tem; },
-    callBack: () => pede(b, s, { tipo: 'invocar' }),
-    pickFoe: () => pede(b, s, { tipo: 'alvo', compra: 1 }),
+    callBack: (op = {}) => pede(b, s, { tipo: 'invocar', max: 3, ...op }),
+    pickFoe: (op = {}) => pede(b, s, { tipo: 'alvo', efeito: 'dano', ...op }),
     // o mesmo, mas só no fim do turno em que ela morreu
     recallLater: () => { b.sides[s].returning.push(g.self); },
     heal: (n, t) => (typeof t === 'number' ? healCreature(b, t, n) : heal(b, s, n)), draw: n => draw(b, s, n, extra.campo ?? extra.self ?? null), summon: id => summon(b, s, id, { near: extra.near }),
@@ -692,7 +810,7 @@ export function ctx(b, s, extra = {}) {
     randomFoeCreature: () => pick(b, b.sides[foe].board.filter(c => c.hp > 0).map(c => c.uid)),
     revive: () => {
       const side = b.sides[s], i = side.discard.findIndex(c => c.uid === side.lastDead);
-      if (i >= 0 && side.board.length < SLOTS) { const [card] = side.discard.splice(i, 1); side.lastDead = null; summon(b, s, card.id, { card }); }
+      if (i >= 0 && side.board.length < SLOTS) { const u = side.lastDead; side.lastDead = null; fromPile(b, s, u); }
     },
     // ---------- Terceiros baralhos ----------
     // Prende n Peças na criatura, de graça. conta: entram na conta do Robô de Corda.

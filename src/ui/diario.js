@@ -50,6 +50,9 @@ export function novoDiario(salvo) {
       const r = atual.r.find(x => x.q === q && x.c); if (r && dele) r.c++; else atual.r.push({ q, c: 1, n: passo });
     },
     discard: ev => { (atual ?? abre('outro', ev.side, null)).r.push({ q: 'c:' + ev.id, x: [t('descartada')], n: passo }); },
+    remove: ev => { for (const id of ev.ids) (atual ?? abre('outro', ev.side, null)).r.push({ q: 'c:' + id, x: [t('removida do descarte')], n: passo }); },
+    mill: ev => { (atual ?? abre('outro', ev.side, null)).r.push({ q: 'c:' + ev.id, x: [t('do baralho para o descarte')], n: passo }); }, bury: ev => { for (const id of ev.ids) (atual ?? abre('outro', ev.side, null)).r.push({ q: 'c:' + id, x: [t('entrou no descarte')], n: passo }); }, gossip: ev => { (atual ?? abre('outro', ev.side, null)).r.push({ q: 'c:' + ev.id, x: [t('entrou no descarte')], n: passo }); },
+    revive: ev => em(ev.uid, { x: t('voltou do descarte') }),
     burn: ev => atual?.r.push({ q: ev.side === 'player' ? 'c:' + ev.id : 'mao', x: [t('mão cheia')], n: passo }),
   };
   const MUDOS = new Set(['turn', 'end', 'field', 'arrow', 'paw', 'boom', 'stress', 'copy']); // só animação, ou já dito por outro evento

@@ -181,6 +181,7 @@ test('cartas nunca se perdem nem se duplicam durante lutas completas', () => {
         assert.deepEqual(slots, [...new Set(slots)].sort(), 'colunas únicas e em ordem');
       }
       if (!b.winner && rouba) assert.equal(count('player') + count('enemy'), total.player + total.enemy, enemyId);
+      else if (!b.winner && enemyId === 'feiticeira') assert.ok(count('player') + count('enemy') <= total.player + total.enemy); // as magias da E-Ghoul, na mão dela, tiram cartas do descarte e levam criaturas do seu
       else if (!b.winner) { assert.equal(count('player'), total.player, enemyId); assert.equal(count('enemy'), total.enemy, enemyId); }
     }
   }

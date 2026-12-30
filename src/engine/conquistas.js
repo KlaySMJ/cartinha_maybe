@@ -98,6 +98,8 @@ function estatistica(l, ev, ficha) {
     }
     case 'heal': if (ev.target === 'hero:player') rec('cura', l.cura += ev.n); break;
     case 'capture': if (meu) soma('capturas'); break;
+    case 'discard': if (meu) soma('descartes.' + cls); break;
+    case 'revive': if (meu) soma('doDescarte.' + cls); break;
     case 'poison': if (ev.target === 'hero:enemy') soma('veneno', ev.n); else if (dele(ev.target)) { soma('veneno', ev.n); rec('venenoUm', e.board.find(c => c.uid === ev.target).poison); } break;
     case 'weapon': if (meu && ev.melhorou) soma('melhorias'); if (meu && ev.equipou === 'kunai') soma('kunais'); break;
     case 'smoke': if (meu && ev.anulou) { soma('fumaca'); rec('protecao', ++l.protecao); } break;

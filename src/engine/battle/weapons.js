@@ -4,7 +4,7 @@ import { nomePalavra } from '../../data/keywords.js';
 import { PASSIVES } from '../../data/passives/index.js';
 import { HAND_LIMIT } from '../../data/config.js';
 import { resolveDeaths } from './deaths.js';
-import { ativa, countForPower, ctx, damageHero, damageMany, foeAttacked, soak } from './effects.js';
+import { ativa, countForPower, ctx, damageHero, damageMany, embora, foeAttacked, soak } from './effects.js';
 import { emit } from './events.js';
 import { def, find, getAtk, hidden, other } from './queries.js';
 import { cutTurn } from './actions.js';
@@ -113,7 +113,7 @@ export function heroAttack(b, target) {
     const t = find(b, target), back = calmo || def(w).reach ? 0 : Math.max(0, getAtk(b, t) - side.passives.reduce((n, p) => n + (PASSIVES[p].softAttack || 0), 0)), dado = soak(b, t, a), excess = dado - t.hp;
     t.hp -= dado; if (dado > 0) t.hurt = true;
     if (dado) emit(b, 'damage', { hits: [{ target, n: dado }] });
-    damageHero(b, s, back);
+    if (damageHero(b, s, back) > 0) t.causou = true;
     if (excess > 0 && weaponKw(w, 'Atropelar')) damageHero(b, foe, excess);
   }
   // Quebra Tudo em Volta e efeitos da própria arma
@@ -123,7 +123,7 @@ export function heroAttack(b, target) {
   foeAttacked(b, s, 'hero:' + s, target);
   if (def(w).growth) { w.atk += def(w).growth; emit(b, 'weapon', { side: s }, t('{0}: +{1} de ataque.', name, def(w).growth)); }
   if (side.weapon === w) wear(b, s);
-  resolveDeaths(b);
+  resolveDeaths(b); embora(b);
   cutTurn(b);
 }
 

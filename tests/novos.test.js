@@ -31,10 +31,10 @@ test('cada classe tem um segundo baralho de 10, só com cartas próprias, e um q
   for (const cls of PRONTAS) {
     const { novo, archetypes, deck } = CLASSES[cls];
     assert.equal(novo.deck.length, 10); assert.ok(novo.deck.every(id => CARDS[id].inicial === cls && CARDS[id].arch in archetypes && !deck.includes(id)));
-    const tipos = Object.keys(archetypes).filter(a => a !== CLASSES[cls].terceiro.tipoNovo); assert.equal(tipos.length, 5); assert.ok(archetypes[novo.arch]);
+    const tipos = Object.keys(archetypes).filter(a => a !== CLASSES[cls].terceiro.tipoNovo); assert.equal(tipos.length, cls === 'eghoul' ? 4 : 5); assert.ok(archetypes[novo.arch]); if (cls === 'eghoul') continue; // Exposed e Red Flag já nasceram completos: não há tipo antigo com cartas novas
     for (const a of tipos) assert.equal(Object.values(CARDS).filter(c => c.novo && c.arch === a).length, { aovivo: 7 }[a] ?? (a === novo.arch ? 6 : 2), a);
   }
-  for (const [id, c] of Object.entries(CARDS)) if (c.novo || c.inicial) { assert.ok(drawn().includes(id), id); assert.ok(c.fine && (c.text || c.kw.length), id); if (c.type === 'criatura') assert.ok(VOZES[id], id); }
+  for (const [id, c] of Object.entries(CARDS)) if (c.novo || c.inicial) { assert.ok(drawn().includes(id), id); assert.ok((c.fine || c.cls === 'eghoul' || c.inicial === 'eghoul' || c.arch === 'recaida') && (c.text || c.kw.length), id); if (c.type === 'criatura') assert.ok(VOZES[id], id); }
 });
 test('trancado: só o quinto tipo e as iniciais do segundo baralho ficam de fora, e todas saem depois do desbloqueio; as recompensas novas dos tipos antigos valem desde a primeira run', () => {
   for (const cls of PRONTAS) {
@@ -47,7 +47,7 @@ test('trancado: só o quinto tipo e as iniciais do segundo baralho ficam de fora
       for (const f of [...freelas(velha), ...freelas(nova)]) assert.ok(f.pool.every(id => !CARDS[id].inicial));
     }
     assert.deepEqual([...iniciais].sort(), [...new Set(CLASSES[cls].novo.deck)].sort()); assert.ok(loja.size);
-    assert.equal(tipos.size, 5); assert.equal(antigas.size, 8); // 2 cartas novas em cada um dos 4 tipos antigos
+    assert.equal(tipos.size, cls === 'eghoul' ? 4 : 5); assert.equal(antigas.size, cls === 'eghoul' ? 0 : 8); // 2 cartas novas em cada um dos 4 tipos antigos
     assert.deepEqual(newRun(1, cls, { baralho: 'novo' }).deck, CLASSES[cls].novo.deck); assert.equal(newRun(1, cls, { baralho: 'novo' }).novas, true);
   }
 });

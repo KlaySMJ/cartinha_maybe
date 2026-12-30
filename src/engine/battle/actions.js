@@ -3,7 +3,7 @@ import { t } from '../../idiomas/index.js';
 import { poderDe } from '../../data/classes/index.js';
 import { PASSIVES } from '../../data/passives/index.js';
 import { resolveDeaths } from './deaths.js';
-import { ativa, attach, autoSlot, bounce, countForPower, ctx, damageHero, enter, ESCOLHA_DE_CARTA, escolhido, foeAttacked, guard, heroHit, joined, proximaEscolha, putField, revenge, soak, summon, trap } from './effects.js';
+import { ativa, attach, autoSlot, bounce, countForPower, ctx, damageHero, embora, enter, ESCOLHA_DE_CARTA, escolhido, foeAttacked, guard, heroHit, joined, proximaEscolha, putField, revenge, soak, summon, trap } from './effects.js';
 import { emit } from './events.js';
 import { attackTargets, canAttack, cardLimit, combatDamage, couponFor, def, find, getAtk, getCost, hasKw, isToken, openSlots, other, trackCoupon, validTargets, whyNotPlay, whyNotPower } from './queries.js';
 import { HAND_LIMIT } from '../../data/config.js';
@@ -115,7 +115,8 @@ function afterCard(b, s) {
 }
 
 // O Rodolf levantou como javali no meio da jogada: o turno do jogador acaba quando ela termina.
-export function cutTurn(b) { if (b.cut && !b.escolha && !b.winner && b.active === 'player') endTurn(b); }
+// fechando: o fim do turno esperava uma escolha (endTurn, em turns.js).
+export function cutTurn(b) { if ((b.cut || b.fechando) && !b.escolha && !b.winner && b.active === 'player') endTurn(b); }
 
 // Avisa quem reage a magias. A própria magia recém-jogada não reage a si mesma.
 function afterSpell(b, s, uid, spell) {
@@ -155,11 +156,11 @@ export function attack(b, uid, target) {
 function strike(b, c, target) {
   const uid = c.uid, a = getAtk(b, c), foe = other(c.owner);
   emit(b, 'attack', { uid, target }, target === 'hero:player' ? t('{0} atacou você.', def(c).name) : t('{0} atacou {1}.', def(c).name, typeof target === 'string' ? b.sides[foe].name : def(find(b, target)).name));
-  const feriu = n => { heroHit(b, c.owner, n); if (n > 0) def(c).onHeroHit?.(ctx(b, c.owner, { self: uid })); };
+  const feriu = n => { if (n > 0) c.causou = true; heroHit(b, c.owner, n); if (n > 0) def(c).onHeroHit?.(ctx(b, c.owner, { self: uid })); };
   if (typeof target === 'string') feriu(damageHero(b, foe, a - guard(b, foe)));
   else {
     const t = find(b, target), back = soak(b, c, combatDamage(c, getAtk(b, t))), dado = soak(b, t, combatDamage(t, a)), excess = Math.floor((dado - t.hp) / combatDamage(t, 1));
-    t.hp -= dado; c.hp -= back; if (dado > 0) t.hurt = true; if (back > 0) c.hurt = true;
+    t.hp -= dado; c.hp -= back; if (dado > 0) t.hurt = c.causou = true; if (back > 0) c.hurt = t.causou = true;
     const hits = dado ? [{ target, n: dado }] : [];
     if (back) hits.push({ target: uid, n: back });
     if (hits.length) emit(b, 'damage', { hits });
@@ -174,7 +175,7 @@ function strike(b, c, target) {
   for (const q of [...c.equips]) def(q).onWearerAttack?.(ctx(b, q.by, { self: uid }));
   if (typeof target === 'number') { const t = find(b, target); if (t) def(t).onAttacked?.(ctx(b, t.owner, { self: target }), uid); }
   foeAttacked(b, c.owner, uid, target);
-  resolveDeaths(b);
+  resolveDeaths(b); embora(b);
 }
 
 export function usePower(b) {
@@ -206,12 +207,13 @@ export function retreat(b, uid) {
 export function choose(b, uid = null) {
   const e = b.escolha, s = b.active, side = b.sides[s];
   if (!e) throw new Error(t('Não há nada para escolher.'));
-  const card = uid === null ? null : e.cartas.find(c => c.uid === uid);
-  if (ESCOLHA_DE_CARTA.includes(e.tipo)) {
-    if (!card) throw new Error(t('Escolha inválida.'));
-    escolhido(b, 'player', e, uid); b.escolha = null; proximaEscolha(b); // só abre a próxima quando esta terminou, com a compra
+  if (ESCOLHA_DE_CARTA.includes(e.tipo)) { // uid: uma carta ou a lista delas, de e.min a e.n
+    const uids = uid === null ? [] : [uid].flat(), { n = 1, min = 1 } = e;
+    if (uids.length < min || uids.length > n || new Set(uids).size < uids.length || uids.some(u => !e.cartas.some(c => c.uid === u))) throw new Error(t('Escolha inválida.'));
+    escolhido(b, 'player', e, uids); b.escolha = null; proximaEscolha(b); // só abre a próxima quando esta terminou, com a compra
     return cutTurn(b);
   }
+  const card = uid === null ? null : e.cartas.find(c => c.uid === uid);
   if ((uid !== null || e.tipo === 'rastrear') && (!card || def(card).type !== 'criatura')) throw new Error(t('Escolha uma criatura.'));
   b.escolha = null;
   if (e.tipo === 'rastrear') {

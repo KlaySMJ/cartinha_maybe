@@ -1,15 +1,17 @@
-// E-Ghoul, baralho 1. Desenhos provisórios das cartas. A arte da heroína é de K (arte/her_eghoul_neutro.webp).
+// E-Ghoul, baralho 1. Desenhos provisórios das cartas; os outros baralhos estão em eghoul2.js. A arte da heroína é de K (arte/her_eghoul_neutro.webp).
 import { dot, e, eyes, flat, g, idPhoto, INK, p, prop, r, text } from '../shared.js';
 import { human } from './bases.js';
 
-const J = b => b.join(''), cereja = '#C2183F', cerEsc = '#8f0f2e', preto = '#2a2433', moletom = '#4a3d63', molEsc = '#2E2440', pele = '#efe0ee', peleE = '#cdb6d3', osso = '#f3ead3', ossoE = '#cdbf9f', fanta = '#eef6ff', fantaE = '#b9cfe8', ceu = '#8fe3ff', papel = '#fff8e6';
-const linha = (d, c, w) => p(d, 'none', `stroke-width="${w + 6}"`) + p(d, 'none', `stroke="${c}" stroke-width="${w}"`), risco = (d, c, w = 4) => p(d, 'none', `stroke="${c}" stroke-width="${w}"`);
-const quarto = b => idPhoto('#3a1430', '#8c2a55', J(b)), tela = b => prop('#421636', '#571f46', J(b));
-const caveira = (x, y, s = 1, laco = cereja) => g(`translate(${x} ${y}) scale(${s})`, p('M-20 0 Q-22 -26 0 -26 Q22 -26 20 0 Q19 8 11 10 L10 20 H-10 L-11 10 Q-19 8 -20 0Z', osso) + e(-8, -4, 5.5, 6.5, INK) + e(8, -4, 5.5, 6.5, INK) + p('M-4 20 V13 M4 20 V13', 'none', 'stroke-width="3"') + p('M0 -26 L-17 -36 V-17Z M0 -26 L17 -36 V-17Z', laco) + e(0, -26, 4.5, 4.5, laco));
-const fantasma = (x, y, s = 1, c = fanta) => g(`translate(${x} ${y}) scale(${s})`, p('M-24 30 V-4 Q-24 -30 0 -30 Q24 -30 24 -4 V30 L16 22 L8 30 L0 22 L-8 30 L-16 22Z', c) + flat('M22 26 V-4 Q22 -22 10 -26 Q16 -8 12 24 L16 20Z', fantaE));
-const celular = (x, y, s, rot, dentro) => g(`translate(${x} ${y}) rotate(${rot}) scale(${s})`, r(-24, -42, 48, 84, preto, 8) + r(-18, -33, 36, 62, '#ffd9e2', 3) + dentro);
-const balao = (x, y, w, h, c, lado = 1) => p(`M${x} ${y + 8} Q${x} ${y} ${x + 8} ${y} H${x + w - 8} Q${x + w} ${y} ${x + w} ${y + 8} V${y + h - 8} Q${x + w} ${y + h} ${x + w - 8} ${y + h} H${lado > 0 ? x + 24 : x + w - 12} L${lado > 0 ? x + 6 : x + w - 4} ${y + h + 12} L${lado > 0 ? x + 10 : x + w - 26} ${y + h} H${x + 8} Q${x} ${y + h} ${x} ${y + h - 8}Z`, c);
-const corpo = (c, y = 92) => p(`M12 124 Q16 ${y + 8} 44 ${y} H76 Q104 ${y + 8} 108 124Z`, c);
+export const J = b => b.join(''), cereja = '#C2183F', cerEsc = '#8f0f2e', preto = '#2a2433', moletom = '#4a3d63', molEsc = '#2E2440', pele = '#efe0ee', peleE = '#cdb6d3', osso = '#f3ead3', ossoE = '#cdbf9f', fanta = '#eef6ff', fantaE = '#b9cfe8', ceu = '#8fe3ff', papel = '#fff8e6';
+export const linha = (d, c, w) => p(d, 'none', `stroke-width="${w + 6}"`) + p(d, 'none', `stroke="${c}" stroke-width="${w}"`);
+export const risco = (d, c, w = 4) => p(d, 'none', `stroke="${c}" stroke-width="${w}"`);
+export const quarto = b => idPhoto('#3a1430', '#8c2a55', J(b));
+export const tela = b => prop('#421636', '#571f46', J(b));
+export const caveira = (x, y, s = 1, laco = cereja) => g(`translate(${x} ${y}) scale(${s})`, p('M-20 0 Q-22 -26 0 -26 Q22 -26 20 0 Q19 8 11 10 L10 20 H-10 L-11 10 Q-19 8 -20 0Z', osso) + e(-8, -4, 5.5, 6.5, INK) + e(8, -4, 5.5, 6.5, INK) + p('M-4 20 V13 M4 20 V13', 'none', 'stroke-width="3"') + p('M0 -26 L-17 -36 V-17Z M0 -26 L17 -36 V-17Z', laco) + e(0, -26, 4.5, 4.5, laco));
+export const fantasma = (x, y, s = 1, c = fanta) => g(`translate(${x} ${y}) scale(${s})`, p('M-24 30 V-4 Q-24 -30 0 -30 Q24 -30 24 -4 V30 L16 22 L8 30 L0 22 L-8 30 L-16 22Z', c) + flat('M22 26 V-4 Q22 -22 10 -26 Q16 -8 12 24 L16 20Z', fantaE));
+export const celular = (x, y, s, rot, dentro) => g(`translate(${x} ${y}) rotate(${rot}) scale(${s})`, r(-24, -42, 48, 84, preto, 8) + r(-18, -33, 36, 62, '#ffd9e2', 3) + dentro);
+export const balao = (x, y, w, h, c, lado = 1) => p(`M${x} ${y + 8} Q${x} ${y} ${x + 8} ${y} H${x + w - 8} Q${x + w} ${y} ${x + w} ${y + 8} V${y + h - 8} Q${x + w} ${y + h} ${x + w - 8} ${y + h} H${lado > 0 ? x + 24 : x + w - 12} L${lado > 0 ? x + 6 : x + w - 4} ${y + h + 12} L${lado > 0 ? x + 10 : x + w - 26} ${y + h} H${x + 8} Q${x} ${y + h} ${x} ${y + h - 8}Z`, c);
+export const corpo = (c, y = 92) => p(`M12 124 Q16 ${y + 8} 44 ${y} H76 Q104 ${y + 8} 108 124Z`, c);
 
 export const eghoulArte = {
   heroi_eghoul: () => quarto([p('M26 100 Q18 14 60 14 Q102 14 94 100Z', preto), flat('M60 16 Q100 18 92 98 H76 L60 40Z', cereja), corpo(moletom, 96), human({ skin: pele, dark: peleE, mouth: 'M52 81 Q61 84 68 79' }), p('M34 56 Q34 24 60 24 V46 Q46 42 34 56Z', preto), p('M86 56 Q86 24 60 24 V46 Q74 42 86 56Z', cereja), p('M24 52 Q26 6 60 6 Q94 6 96 52', 'none', 'stroke-width="6"'), p('M32 22 L30 2 L48 12Z M88 22 L90 2 L72 12Z', osso)]),
