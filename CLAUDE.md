@@ -440,7 +440,9 @@ Mudança de mecânica pedida por K, porque perder por fim de baralho não dava s
 - **Regra:** com o baralho vazio, comprar embaralha o descarte de volta (`recomeca`, em `effects.js`; evento `shuffle` com `reset`; conta em `side.resets`). Vale para os chefes. O Quebra-Galho saiu do jogo; luta salva que tenha um recomeça.
 - **Do Além:** palavra-chave das 12 cartas com `onRemoved` ou `onRevive`, que não voltam ao baralho. O teste cobra: carta nova com um desses ganchos precisa dela.
 - **Escolhas nossas, a confirmar:** o nome Do Além; as cartas com "Ao descartar" voltam ao baralho; cartas geradas na luta também voltam; descontos se perdem; a conquista Quebrou o Galho agora pede vencer com 2 recomeços.
-- **Falta:** treinar e medir de novo. Tudo que foi medido antes é da regra antiga.
+- **Medição final (30/12, treino refeito, 100 runs por baralho, nível rápido, margem de 10 pontos), runs vencidas por baralho 1/2/3:** Caçador 32/46/67, Shinobi 57/49/60, Hacker 40/46/33, E-Ghoul 40/31/62. Vale no lugar das anteriores. Rodadas 1 e 2: 100% em todos os baralhos. Mais difíceis: Rodolf 69%, Feiticeira 74%, Paladino 83%. Piores casos: E-Ghoul 2 contra Paladino (50%) e Feiticeira (51%), Hacker 3 contra Rodolf (56%).
+- **Cuidado com `aprendido.json`:** carta de outra classe só entra pelo Freela, em cerca de 100 das 6.000 lutas. O valor dela é quase ruído.
+- **Falta:** `npm run classificar` (as moedas ainda seguem a dificuldade antiga) e levar o nerf do Shinobi para a `main`, quando K pedir.
 - **Patch notes de 30/12:** completas, com a E-Ghoul, o baralho que recomeça e as mudanças do Hacker. A `main` recebeu tudo em 30/12, a pedido de K, inclusive a E-Ghoul.
 
 ## Fuga Planejada mais fraca (30/12)

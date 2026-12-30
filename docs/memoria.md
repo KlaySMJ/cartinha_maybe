@@ -166,3 +166,7 @@ Para jogar, abra `index.html`. O mapa das pastas está no `README.md`.
 - `docs/redesign`: história do mundo, textos e direção do visual novo. O visual novo só tem poucas artes prontas; o protótipo usa os desenhos em SVG até todas existirem. `04_PROPOSTAS_NAO_APROVADAS.md` é o que o nome diz.
 
 Se algum documento discordar do código, vale o código.
+
+## Medição de 30/12, com o baralho que recomeça
+
+Números e cuidados na seção "O baralho recomeça" do `CLAUDE.md`. Comandos: `npm run referencia -- 100 --semente=30000` (vitória por baralho e chefe) e `npm run passivas -- 40` (quanto cada passiva neutra ajuda).
