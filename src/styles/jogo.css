@@ -107,7 +107,12 @@ svg .f{stroke:var(--ink);stroke-width:3;stroke-linejoin:round;stroke-linecap:rou
 #sineta svg{width:190px;height:165px}#sineta .campa{transform-box:fill-box;transform-origin:50% 100%;transition:transform .15s var(--quica)}
 #sineta:hover:not(:disabled) .campa{transform:rotate(4deg)}#sineta:active .campa{transform:scale(1.05,.9)}
 #sineta:disabled{filter:saturate(.35) brightness(.7);cursor:default}
-#sineta.fim .halo{opacity:1}.halo{opacity:0;transition:opacity .3s}
+/* Sem jogadas: a sineta chama, mas nunca impede de encerrar antes. Só opacidade e transform. */
+#sineta .halo{transform-box:fill-box;transform-origin:center}#sineta.fim .halo{opacity:1;fill:#ffd45e;animation:chama 1.5s ease-out infinite}
+#sineta.fim .campa{animation:tilinta 3s ease-in-out infinite}#sineta.fim .plaq2{background:var(--manila);color:var(--ink)}
+@keyframes chama{0%{opacity:.75;transform:scale(.72)}80%,to{opacity:0;transform:scale(1.22)}}@keyframes tilinta{0%,18%,to{transform:none}3%{transform:rotate(8deg)}6%{transform:rotate(-8deg)}9%{transform:rotate(5deg)}13%{transform:rotate(-3deg)}}
+.leve #sineta.fim .campa,.minima #sineta.fim .halo{animation:none}.minima #sineta.fim .halo{opacity:.55}@media(prefers-reduced-motion:reduce){#sineta.fim :is(.campa,.halo){animation:none}#sineta.fim .halo{opacity:.55}}
+.halo{opacity:0;transition:opacity .3s}
 #sineta .plaq2{display:inline-block;margin-top:-4px;background:var(--carb);border:4px solid var(--ink);border-radius:10px;padding:5px 14px;font:700 calc(20px*var(--t))/1.1 Gra;white-space:nowrap}
 #poder{left:384px;top:646px;width:104px;height:104px;z-index:52}
 #poder:disabled{cursor:help}#poder .anel{transition:stroke-dashoffset .4s var(--sai)}

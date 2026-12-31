@@ -14,6 +14,10 @@ export const NOTAS = [{
     ]],
     ['Telas', [
       'Tutorial para quem nunca jogou: uma luta curta que se joga sozinha e explica o básico. O controle passa para você no segundo chefe. É opcional.',
+      'Segure o dedo em uma carta para vê-la de perto no celular. Tocar em uma carta que não dá para jogar também a mostra maior.',
+      'A sineta balança e muda de cor quando não resta nenhuma jogada.',
+      'Começar uma run nova pede confirmação se você já tem uma salva.',
+      'Dá para ver o baralho ao escolher o pagamento e a passiva, e sair para o menu na loja e na carta especial.',
       'Conta opcional, no botão do topo do menu: entre com e-mail e senha e continue do mesmo ponto em outro aparelho.',
       'O ícone do Overclock mostra quantas magias faltam para ele ativar.',
       'O medidor de moedas mostra quanto há na bolsa em todas as telas entre as lutas.',

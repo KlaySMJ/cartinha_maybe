@@ -536,6 +536,16 @@ Pedido de K: uma luta simulada que apresenta os conceitos de forma resumida, com
 - **Para testar:** `index.html#teste`, botão Testar tutorial no menu. Não mexe na run salva.
 - **Código:** mesa e roteiro em `src/engine/run/tutorial.js`; balão em `src/ui/tutorial.js`; `demonstra`, em `main.js`. **Mudou uma carta do roteiro ou do Rei dos Ratos?** `tests/tutorial.test.js` acusa se a luta não fechar ou se uma fala deixar de ser verdade.
 
+## Pacote de QoL (31/12)
+
+Itens escolhidos por K. Nenhuma regra mudou. Testado no Chromium, em 1280x720 e 844x390 com toque simulado; **falta K conferir no iPhone**.
+
+- **Cartas no toque:** segurar o dedo (0,42 s) abre a inspeção, porque o iPhone não manda `contextmenu`; o código dispara um no elemento tocado, então carta nova só precisa tratar `contextmenu`. Tocar em carta que não dá para jogar mostra a carta em foco. Fim de `main.js`.
+- **Sineta, regra de K:** aviso visual quando não resta jogada (balança, halo e placa amarela), sem nunca impedir de encerrar antes. Oferenda e Recuar disponíveis contam como jogada. `.fim`, em `jogo.css`.
+- **Nova run:** pede confirmação se há run salva (`contrata`).
+- **Ver baralho** também nos pacotes e na passiva. **Sair** também na loja e na carta especial.
+- **Ainda sem decisão de K:** prévia de dano, filtro "só o que falta" nas conquistas, progresso da descoberta na luta, gráfico de custos em Ver baralho, Fumaça e redução de dano juntas.
+
 ## Depois
 
 - **Ajustes pontuais:** feitos.
@@ -543,7 +553,7 @@ Pedido de K: uma luta simulada que apresenta os conceitos de forma resumida, com
 - **Planilha de cartas de 28/12:** feita (seção acima). Próximo na ordem de K: Fase 6 e só então o simulador.
 - **Fase 6 (terceiro baralho por classe):** **feita em 29/12, sem medir** (seção "Fase 6"). Falta K jogar e só então treinar, simular e classificar. Cada baralho é liberado ao vencer o último chefe da run com a classe (hoje, o Rodolf). Hacker revisto por K; Shinobi revisto por K na planilha; Caçador refeito com Rastrear (escolhe 1 de 3 criaturas do jogo e leva uma cópia), revisto por K na planilha. K pediu para não rodar o simulador antes de tudo pronto.
 - **Fase 7 (quarta classe):** só análise, a pedido de K (29/12), em `docs/fase-7-proposta.md`: Mestre de RPG (dados, nossa recomendação), Viajante do Tempo (cartas adiadas) e Lutador (paga com a vida). Depois K pediu uma classe de descarte: proposta D. **Aprovados: Descartar e Revirar.** Invocar do descarte e remover cartas dele ficam só no texto, sem palavra-chave. Personagem, direção de K: necromante com base em uma e-girl, sem nome de classe comum de RPG. **Nome aprovado: E-Ghoul.** Ordem de K, uma etapa por vez: baralho 1 com passiva e poder (passiva escolhida por K: na primeira vez em cada turno que você descartar uma carta, Revirar; poder com 3 descartes e recarga 5; cartas revistas por K em 29/12, com leituras nossas a confirmar; o Namorado Vampiro fica sem limite e a IA do inimigo deve focar nele, com o plano no documento), baralho 2 (Recaída, revisto por K), baralho 3 (Mapa Astral, tema de signos e tarô, proposto, falta K revisar; ele recusou o tema de quarto e rituais), recompensas de cada tipo, passivas da classe e cartas especiais. K descartou a ideia da Vó.
-- A cópia do PRD em Downloads tem uma seção a mais, "Ajustes Pontuais", ainda não feita: detalhe de maldição e equipamento do inimigo ao passar o mouse (ver o baralho e o descarte já foi feito) e não comprar no primeiro turno (muda regra).
+- A cópia do PRD em Downloads tem uma seção a mais, "Ajustes Pontuais". Falta só: não comprar no primeiro turno (muda regra).
 - Achar um lugar para o gráfico de custos do baralho, que K mandou tirar da caixa porque quebrava o texto.
 
 - Ajustar os números do Rodolf com K e dar a ele vozes e imagens próprias (falta no brief).

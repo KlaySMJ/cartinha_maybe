@@ -3265,7 +3265,7 @@
       "Teclado": "Keyboard",
       "1 a 7 escolhem a carta da mão. E encerra o turno, M liga ou desliga o som, H abre o histórico e Esc abre a saída.": "1 to 7 pick a card from your hand. E ends the turn, M turns the sound on or off, H opens the log and Esc opens the exit menu.",
       "Ver de perto": "A closer look",
-      "Clique com o botão direito em qualquer carta. Pare o mouse ou toque em um termo em negrito para ler o que ele faz.": "Right-click any card. Hover over or tap a term in bold to read what it does.",
+      "Clique com o botão direito em qualquer carta. No celular, segure o dedo nela. Pare o mouse ou toque em um termo em negrito para ler o que ele faz.": "Right-click any card. On a phone, hold your finger on it. Hover over or tap a term in bold to read what it does.",
       "Fim do baralho": "End of the deck",
       "Toque a sineta ou aperte E.": "Ring the bell or press E.",
       "Contratos": "Contracts",
@@ -3312,6 +3312,9 @@
       "{0} {0|carta|cartas} no baralho e {1} na mão.": "{0} {0|card|cards} in the deck and {1} in hand.",
       "Ajustes": "Settings",
       "Valem para todas as runs.": "They apply to every run.",
+      "Começar uma nova run?": "Start a new run?",
+      "Sua run de {0}, na rodada {1}, será apagada.": "Your {0} run, on round {1}, will be deleted.",
+      "Apagar e começar": "Delete and start",
       "Sair da luta?": "Leave the battle?",
       "Sua luta fica salva. Ao continuar, ela volta deste ponto.": "Your battle is saved. When you continue, it picks up from here.",
       "Sair para o menu": "Quit to menu",
@@ -3582,7 +3585,11 @@
       "Pular tutorial": "Skip tutorial",
       "Tutorial": "Tutorial",
       "Ao continuar, a demonstração recomeça do início.": "When you continue, the demonstration starts over.",
-      "Tutorial para quem nunca jogou: uma luta curta que se joga sozinha e explica o básico. O controle passa para você no segundo chefe. É opcional.": "Tutorial for first-time players: a short battle that plays itself and explains the basics. You take control at the second boss. It's optional."
+      "Tutorial para quem nunca jogou: uma luta curta que se joga sozinha e explica o básico. O controle passa para você no segundo chefe. É opcional.": "Tutorial for first-time players: a short battle that plays itself and explains the basics. You take control at the second boss. It's optional.",
+      "Segure o dedo em uma carta para vê-la de perto no celular. Tocar em uma carta que não dá para jogar também a mostra maior.": "On a phone, hold your finger on a card to see it up close. Tapping a card you cannot play also shows it larger.",
+      "A sineta balança e muda de cor quando não resta nenhuma jogada.": "The bell swings and changes color when you have no plays left.",
+      "Começar uma run nova pede confirmação se você já tem uma salva.": "Starting a new run asks for confirmation if you already have one saved.",
+      "Dá para ver o baralho ao escolher o pagamento e a passiva, e sair para o menu na loja e na carta especial.": "You can view your deck when choosing your payment and passive, and quit to the menu from the shop and the special card screen."
     }
   };
 
@@ -5430,7 +5437,7 @@
       "Teclado": "Teclado",
       "1 a 7 escolhem a carta da mão. E encerra o turno, M liga ou desliga o som, H abre o histórico e Esc abre a saída.": "1 a 7 eligen la carta de la mano. E termina el turno, M activa o apaga el sonido, H abre el historial y Esc abre la salida.",
       "Ver de perto": "Ver de cerca",
-      "Clique com o botão direito em qualquer carta. Pare o mouse ou toque em um termo em negrito para ler o que ele faz.": "Haz clic derecho en cualquier carta. Deja el mouse encima o toca un término en negrita para leer qué hace.",
+      "Clique com o botão direito em qualquer carta. No celular, segure o dedo nela. Pare o mouse ou toque em um termo em negrito para ler o que ele faz.": "Haz clic derecho en cualquier carta. En el celular, mantén el dedo sobre ella. Deja el mouse encima o toca un término en negrita para leer qué hace.",
       "Fim do baralho": "Fin del mazo",
       "Toque a sineta ou aperte E.": "Toca la campanilla o presiona E.",
       "Contratos": "Contratos",
@@ -5477,6 +5484,9 @@
       "{0} {0|carta|cartas} no baralho e {1} na mão.": "{0} {0|carta|cartas} en el mazo y {1} en la mano.",
       "Ajustes": "Ajustes",
       "Valem para todas as runs.": "Valen para todas las partidas.",
+      "Começar uma nova run?": "¿Empezar una partida nueva?",
+      "Sua run de {0}, na rodada {1}, será apagada.": "Se borrará tu partida de {0}, en la ronda {1}.",
+      "Apagar e começar": "Borrar y empezar",
       "Sair da luta?": "¿Salir del combate?",
       "Sua luta fica salva. Ao continuar, ela volta deste ponto.": "Tu combate queda guardado. Al continuar, vuelve desde este punto.",
       "Sair para o menu": "Salir al menú",
@@ -5747,7 +5757,11 @@
       "Pular tutorial": "Saltar tutorial",
       "Tutorial": "Tutorial",
       "Ao continuar, a demonstração recomeça do início.": "Al continuar, la demostración empieza de nuevo.",
-      "Tutorial para quem nunca jogou: uma luta curta que se joga sozinha e explica o básico. O controle passa para você no segundo chefe. É opcional.": "Tutorial para quien nunca jugó: un combate corto que se juega solo y explica lo básico. Tomas el control en el segundo jefe. Es opcional."
+      "Tutorial para quem nunca jogou: uma luta curta que se joga sozinha e explica o básico. O controle passa para você no segundo chefe. É opcional.": "Tutorial para quien nunca jugó: un combate corto que se juega solo y explica lo básico. Tomas el control en el segundo jefe. Es opcional.",
+      "Segure o dedo em uma carta para vê-la de perto no celular. Tocar em uma carta que não dá para jogar também a mostra maior.": "En el celular, mantén el dedo sobre una carta para verla de cerca. Tocar una carta que no puedes jugar también la muestra más grande.",
+      "A sineta balança e muda de cor quando não resta nenhuma jogada.": "La campanilla se balancea y cambia de color cuando no te quedan jugadas.",
+      "Começar uma run nova pede confirmação se você já tem uma salva.": "Empezar una partida nueva pide confirmación si ya tienes una guardada.",
+      "Dá para ver o baralho ao escolher o pagamento e a passiva, e sair para o menu na loja e na carta especial.": "Puedes ver tu mazo al elegir el pago y la pasiva, y salir al menú desde la tienda y la carta especial."
     }
   };
 
@@ -6781,6 +6795,10 @@
       ]],
       ["Telas", [
         "Tutorial para quem nunca jogou: uma luta curta que se joga sozinha e explica o básico. O controle passa para você no segundo chefe. É opcional.",
+        "Segure o dedo em uma carta para vê-la de perto no celular. Tocar em uma carta que não dá para jogar também a mostra maior.",
+        "A sineta balança e muda de cor quando não resta nenhuma jogada.",
+        "Começar uma run nova pede confirmação se você já tem uma salva.",
+        "Dá para ver o baralho ao escolher o pagamento e a passiva, e sair para o menu na loja e na carta especial.",
         "Conta opcional, no botão do topo do menu: entre com e-mail e senha e continue do mesmo ponto em outro aparelho.",
         "O ícone do Overclock mostra quantas magias faltam para ele ativar.",
         "O medidor de moedas mostra quanto há na bolsa em todas as telas entre as lutas.",
@@ -17468,7 +17486,11 @@ ${runs ? "" : `<p>${t("Sua ficha está em branco. Termine uma run e ela começa 
       k.toggle("cansada", m && !c.sick && c.attacks < 1 && V.active === "player");
       k.toggle("valida", alvos.has(uid));
       k.toggle("escol", !!step && esc.has(uid));
-      if (of) of.hidden = !(on && !sel && (canOffer(b, c) || canRetreat(b, c)));
+      if (of) {
+        const da4 = on && (canOffer(b, c) || canRetreat(b, c));
+        if (da4) algo = true;
+        of.hidden = !da4 || !!sel;
+      }
     }
     for (const [uid, c] of M2) {
       const h = V.sides.player.hand.find((x) => x.uid === uid);
@@ -17494,7 +17516,7 @@ ${runs ? "" : `<p>${t("Sua ficha está em branco. Termine uma run e ela começa 
     document.querySelectorAll(".vaga").forEach((v2, i) => v2.classList.toggle("on", !!step && (step.kind === "slot" ? step.valid.includes(i) : step.kind === "confirm" && sel.kind === "card" && !!CARDS[M2.get(sel.uid)?.id]?.needsSpace && openSlots(b, "player").includes(i))));
     const S = $2("#sineta");
     S.disabled = !on;
-    S.classList.toggle("fim", on && !algo);
+    S.classList.toggle("fim", on && !algo && !b.escolha);
     S.querySelector(".plaq2").textContent = V.active === "player" ? t("Encerrar turno") : t("Turno rival");
     if (step) dica(step.kind === "attack" || step.kind === "heroAttack" ? alvos.has("hero:enemy") ? hidden(b, "enemy") ? t("Escolha o alvo ou bata no barril da Cobra.") : t("Escolha o alvo ou ataque direto o chefe.") : t("Escolha o alvo. O chefe só pode ser atacado com a mesa vazia.") : step.hint);
   }
@@ -17519,7 +17541,12 @@ ${runs ? "" : `<p>${t("Sua ficha está em branco. Termine uma run e ela começa 
     el.addEventListener("pointerdown", (e2) => {
       if (!e2.button) {
         e2.preventDefault();
-        pega(cartaSob(xy(e2)) || o4, e2);
+        const c2 = cartaSob(xy(e2)) || o4, livre = !sel;
+        if (!pega(c2, e2) && livre && e2.pointerType === "touch") {
+          hov = c2;
+          hovMouse = true;
+          mao();
+        }
       }
     });
     el.addEventListener("contextmenu", (e2) => {
@@ -19299,8 +19326,8 @@ ${liberou3 ? `<div class="liberou fim"><b>${t("Baralho liberado: {0}", CLASSES[r
     pacotes: () => `${fundo("guilda")}<h1 style="left:0;right:0;top:60px;text-align:center">${t("Escolha seu pagamento")}</h1>${run.offer.map((p2, i) => `<div class="pac" style="left:${70 + i * 610}px"><div class="env"></div><div class="leq">${p2.cards.map((id, j) => {
       const onde = `left:${j * 178 + 12}px;top:${j === 1 ? 112 : 134}px;transform:rotate(${(j - 1) * 4}deg)`;
       return p2.fechado ? `<div class="mc lacrada" style="${onde}"><div class="carta guilda">${costas() || `<div class="costas">${us("cadeado")}</div>`}</div></div>` : mini(id, 0.6, `data-j="${j}"`).replace('style="', `style="${onde};`);
-    }).join("")}</div>${p2.freela ? `<div class="freela">${t("Freela: {0}", CLASSES[p2.freela].name)}</div>` : ""}<div class="plaq">${CLASSES[p2.freela || run.cls].archetypes[p2.arch]}</div><button class="btn" data-a="leva" data-v="${i}">${t("Levar este")}</button></div>`).join("")}<button class="btn sec men" data-a="recusa" style="left:960px;top:930px;translate:-50% 0;white-space:nowrap">${run.deck.length > MIN_DECK ? t("Recusar e remover 1 carta do baralho") : t("Recusar os três")}</button>`,
-    passiva: () => `${fundo("guilda")}<h1 style="left:0;right:0;top:60px;text-align:center">${run.offer.some((k) => PASSIVES[k].boss) ? t("O prêmio do boss") : t("Escolha uma passiva")}</h1><p style="left:0;right:0;top:142px;text-align:center">${run.offer.some((k) => PASSIVES[k].boss) ? t("Escolha uma. Vale até o fim da run.") : t("Vale até o fim da run.")}</p>${run.offer.map((k, i) => `<button class="rel ${PASSIVES[k].boss ? "boss" : ""}" data-a="pass" data-v="${i}" style="left:${745 + (i - (run.offer.length - 1) / 2) * 540}px"><div class="obj">${quadro2("p_" + k)}</div><b>${PASSIVES[k].name}</b><span>${marca4(PASSIVES[k].text)}</span></button>`).join("")}<div class="minhas"><b>${t("Você já tem")}</b>${[CLASSES[run.cls].passive, ...run.passives].map((k) => `<span class="tem" tabindex="0" data-ps="${k}"><i class="obj">${quadro2("p_" + k)}</i>${PASSIVES[k].name}</span>`).join("")}</div>`,
+    }).join("")}</div>${p2.freela ? `<div class="freela">${t("Freela: {0}", CLASSES[p2.freela].name)}</div>` : ""}<div class="plaq">${CLASSES[p2.freela || run.cls].archetypes[p2.arch]}</div><button class="btn" data-a="leva" data-v="${i}">${t("Levar este")}</button></div>`).join("")}<button class="btn sec men" data-a="recusa" style="left:960px;top:930px;translate:-50% 0;white-space:nowrap">${run.deck.length > MIN_DECK ? t("Recusar e remover 1 carta do baralho") : t("Recusar os três")}</button><button class="btn sec men" data-a="baralho" style="left:80px;top:930px">${t("Ver baralho")}</button>`,
+    passiva: () => `${fundo("guilda")}<h1 style="left:0;right:0;top:60px;text-align:center">${run.offer.some((k) => PASSIVES[k].boss) ? t("O prêmio do boss") : t("Escolha uma passiva")}</h1><p style="left:0;right:0;top:142px;text-align:center">${run.offer.some((k) => PASSIVES[k].boss) ? t("Escolha uma. Vale até o fim da run.") : t("Vale até o fim da run.")}</p>${run.offer.map((k, i) => `<button class="rel ${PASSIVES[k].boss ? "boss" : ""}" data-a="pass" data-v="${i}" style="left:${745 + (i - (run.offer.length - 1) / 2) * 540}px"><div class="obj">${quadro2("p_" + k)}</div><b>${PASSIVES[k].name}</b><span>${marca4(PASSIVES[k].text)}</span></button>`).join("")}<div class="minhas"><b>${t("Você já tem")}</b>${[CLASSES[run.cls].passive, ...run.passives].map((k) => `<span class="tem" tabindex="0" data-ps="${k}"><i class="obj">${quadro2("p_" + k)}</i>${PASSIVES[k].name}</span>`).join("")}</div><button class="btn sec men" data-a="baralho" style="left:960px;top:996px;translate:-50% 0">${t("Ver baralho")}</button>`,
     loja: () => {
       const { bought: l2, options } = run.offer, n = run.moedas;
       return `${fundo("guilda")}<h1 style="left:70px;top:50px">${t("Loja da guilda")}</h1><div class="bolsa" aria-label="${t("{0} {0|moeda|moedas} na bolsa.", n)}">${moeda2(n)}<span>${n ? run.round < 9 ? t("O que sobrar fica na bolsa.") : t("É a última loja da run.") : t("A bolsa está vazia.")}</span></div>
@@ -19341,7 +19368,7 @@ ${liberou3 ? `<div class="liberou fim"><b>${t("Baralho liberado: {0}", CLASSES[r
     st2.classList.toggle("fora", !luta);
     $2("#abrehist").hidden = !luta;
     if (!luta) abreDiario(false);
-    $2("#sair").hidden = !["luta", "missao", "quadro", "pacotes", "passiva"].includes(n);
+    $2("#sair").hidden = !["luta", "missao", "quadro", "pacotes", "passiva", "especial", "loja"].includes(n);
     [...st2.children].forEach((e2) => {
       if (!["tela", "insp", "cartas", "pasta", "sair", "ajustes"].includes(e2.id)) e2.inert = !luta;
     });
@@ -19444,7 +19471,7 @@ ${liberou3 ? `<div class="liberou fim"><b>${t("Baralho liberado: {0}", CLASSES[r
   }
   var invocadas = (id) => ({ ratos: ["rato_ficha", "ratazana_real"], slime: ["gosma_ficha", "gosmicula"], goblins: ["caixa", "goblin_ficha"], bruxa: ["lama", "sapo_ficha"], mimico: ["bau_ficha", "espada_ficha"], disco: ["homenzinho_ficha"], silverpawn: ["fa_ficha"], medusa: ["atena"], flautista: ["rato_fa", "ratinho", "tartaruguinha"], semcabeca: ["cavalinho", "aldeao_furioso"], paladino: ["estatua_feia"], lince: ["espada_madeira", "espada_montanha"], cobra: ["barril", "guarda_plantao", "reforco", "soldado48"], contrario: ["valdir"], blabla: ["missao_prin"], rodolf: ["irmao2", "irmao3", "recruta_orc", "presas"] }[id] || []).filter((c) => CARDS[c] && !ENEMIES[id].deck[c]);
   var livro = { parte: "cartas", pas: "cacador", aba: "cacador", sub: 0, ini: 0 };
-  var COMO = `<div class="regras"><div><b>${t("Vencer")}</b>${t("Zere a vida do chefe antes que ele zere a sua.")}</div><div><b>${t("Mesa vazia")}</b>${t("O herói só pode ser atacado se não houver criaturas do lado dele. Ímpeto e magias ignoram isso.")}</div><div><b>${t("Mana")}</b>${t("Sobe 1 por turno, até 7. O que sobra não passa para o próximo turno.")}</div><div><b>${t("Criaturas")}</b>${t("Cada lado tem três colunas. Uma criatura espera um turno para atacar.")}</div><div><b>${t("Jogar e atacar")}</b>${t("Arraste, ou clique na carta ou criatura e depois no alvo. Com a arma, clique no seu retrato. Esc cancela.")}</div><div><b>${t("Teclado")}</b>${t("1 a 7 escolhem a carta da mão. E encerra o turno, M liga ou desliga o som, H abre o histórico e Esc abre a saída.")}</div><div><b>${t("Ver de perto")}</b>${t("Clique com o botão direito em qualquer carta. Pare o mouse ou toque em um termo em negrito para ler o que ele faz.")}</div><div><b>${t("Fim do baralho")}</b>${t("As cartas do descarte voltam embaralhadas para o baralho, dos dois lados. As que têm Do Além ficam lá.")}</div><div><b>${t("Encerrar turno")}</b>${t("Toque a sineta ou aperte E.")}</div><div><b>${t("Contratos")}</b>${t("A letra, de F a SSS, é a classe do contrato da sua run. Missões mais difíceis pagam moedas a mais, e elas ficam na bolsa até você gastar.")}</div></div>`;
+  var COMO = `<div class="regras"><div><b>${t("Vencer")}</b>${t("Zere a vida do chefe antes que ele zere a sua.")}</div><div><b>${t("Mesa vazia")}</b>${t("O herói só pode ser atacado se não houver criaturas do lado dele. Ímpeto e magias ignoram isso.")}</div><div><b>${t("Mana")}</b>${t("Sobe 1 por turno, até 7. O que sobra não passa para o próximo turno.")}</div><div><b>${t("Criaturas")}</b>${t("Cada lado tem três colunas. Uma criatura espera um turno para atacar.")}</div><div><b>${t("Jogar e atacar")}</b>${t("Arraste, ou clique na carta ou criatura e depois no alvo. Com a arma, clique no seu retrato. Esc cancela.")}</div><div><b>${t("Teclado")}</b>${t("1 a 7 escolhem a carta da mão. E encerra o turno, M liga ou desliga o som, H abre o histórico e Esc abre a saída.")}</div><div><b>${t("Ver de perto")}</b>${t("Clique com o botão direito em qualquer carta. No celular, segure o dedo nela. Pare o mouse ou toque em um termo em negrito para ler o que ele faz.")}</div><div><b>${t("Fim do baralho")}</b>${t("As cartas do descarte voltam embaralhadas para o baralho, dos dois lados. As que têm Do Além ficam lá.")}</div><div><b>${t("Encerrar turno")}</b>${t("Toque a sineta ou aperte E.")}</div><div><b>${t("Contratos")}</b>${t("A letra, de F a SSS, é a classe do contrato da sua run. Missões mais difíceis pagam moedas a mais, e elas ficam na bolsa até você gastar.")}</div></div>`;
   var PARTES = { cartas: t("Cartas"), classes: t("Classes"), passivas: t("Passivas"), palavras: t("Palavras-chave"), chefes: t("Chefes"), jogar: t("Como jogar") };
   var semFicha = (l2) => l2.sort((x, y) => !!CARDS[x].descoberta - !!CARDS[y].descoberta || !!CARDS[x].token - !!CARDS[y].token || CARDS[x].cost - CARDS[y].cost || CARDS[x].name.localeCompare(CARDS[y].name));
   function gruposDe(aba3) {
@@ -19548,8 +19575,11 @@ ${liberou3 ? `<div class="liberou fim"><b>${t("Baralho liberado: {0}", CLASSES[r
       T_.innerHTML = `<div class="pal">${TELA.heroi()}</div>`;
       T_.querySelector(".nicho.sim").focus({ preventScroll: true });
     },
-    contrata() {
+    contrata(v2) {
       if (trancado(baralho) || !poderSolto(cls, poder)) return;
+      const velha = !v2 && salvaRun();
+      if (velha) return abre2(t("Começar uma nova run?"), t("Sua run de {0}, na rodada {1}, será apagada.", CLASSES[velha.cls].name, velha.round), `<button class="btn" data-a="contrata" data-v="sim" style="position:static;margin:34px 24px 0 0">${t("Apagar e começar")}</button>`, t("Voltar"));
+      fechaCartas();
       const primeira = !jaJogou();
       run = newRun(Math.floor(Math.random() * 2 ** 31), cls, { baralho, novas: liberado(cls), terceiras: tem3(cls), poder, nivel: nivel2, descobertas: Object.keys(ficha.achados).filter((k) => CARDS[k]) });
       run.marcas = {};
@@ -20060,6 +20090,50 @@ ${liberou3 ? `<div class="liberou fim"><b>${t("Baralho liberado: {0}", CLASSES[r
     e2.preventDefault();
     if (sel) cancela();
   });
+  {
+    let relogio = 0, ini = null, abriu = false;
+    const para = () => {
+      clearTimeout(relogio);
+      relogio = 0;
+    };
+    addEventListener("pointerdown", (e2) => {
+      para();
+      abriu = false;
+      if (e2.pointerType !== "touch") return;
+      if (hov && !sel && !e2.target.closest("#mao")) {
+        hov = null;
+        hovMouse = false;
+        mao();
+      }
+      if (!e2.isPrimary) return;
+      const alvo2 = e2.target.closest("#mao .carta,.uni,.cpo,#arma,#rarma,.mc") && e2.target;
+      if (!alvo2) return;
+      ini = { x: e2.clientX, y: e2.clientY };
+      relogio = setTimeout(() => {
+        relogio = 0;
+        if (!alvo2.isConnected) return;
+        abriu = true;
+        alvo2.dispatchEvent(new MouseEvent("contextmenu", { bubbles: true, cancelable: true, clientX: ini.x, clientY: ini.y }));
+      }, 420);
+    }, true);
+    addEventListener("pointermove", (e2) => {
+      if (relogio && Math.hypot(e2.clientX - ini.x, e2.clientY - ini.y) > 10) para();
+    }, true);
+    for (const k of ["pointerup", "pointercancel"]) addEventListener(k, para, true);
+    addEventListener("contextmenu", (e2) => {
+      if (e2.isTrusted && abriu) {
+        e2.preventDefault();
+        e2.stopPropagation();
+      }
+    }, true);
+    addEventListener("click", (e2) => {
+      if (abriu && e2.detail) {
+        abriu = false;
+        e2.preventDefault();
+        e2.stopPropagation();
+      }
+    }, true);
+  }
   function ajusta2() {
     const { clientWidth: w, clientHeight: h } = document.documentElement;
     DEITA = h > w && w < 700;

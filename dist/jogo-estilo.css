@@ -720,8 +720,63 @@ svg .f {
   filter: saturate(.35) brightness(.7);
   cursor: default;
 }
+#sineta .halo {
+  transform-box: fill-box;
+  transform-origin: center;
+}
 #sineta.fim .halo {
   opacity: 1;
+  fill: #ffd45e;
+  animation: chama 1.5s ease-out infinite;
+}
+#sineta.fim .campa {
+  animation: tilinta 3s ease-in-out infinite;
+}
+#sineta.fim .plaq2 {
+  background: var(--manila);
+  color: var(--ink);
+}
+@keyframes chama {
+  0% {
+    opacity: .75;
+    transform: scale(.72);
+  }
+  80%, to {
+    opacity: 0;
+    transform: scale(1.22);
+  }
+}
+@keyframes tilinta {
+  0%, 18%, to {
+    transform: none;
+  }
+  3% {
+    transform: rotate(8deg);
+  }
+  6% {
+    transform: rotate(-8deg);
+  }
+  9% {
+    transform: rotate(5deg);
+  }
+  13% {
+    transform: rotate(-3deg);
+  }
+}
+.leve #sineta.fim .campa,
+.minima #sineta.fim .halo {
+  animation: none;
+}
+.minima #sineta.fim .halo {
+  opacity: .55;
+}
+@media (prefers-reduced-motion:reduce) {
+  #sineta.fim :is(.campa, .halo) {
+    animation: none;
+  }
+  #sineta.fim .halo {
+    opacity: .55;
+  }
 }
 .halo {
   opacity: 0;
