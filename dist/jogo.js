@@ -3611,15 +3611,6 @@
       "Era só isso?": "Was that all?",
       "Ainda estou de pé.": "I still stand.",
       "Continue. Quero ver até onde vai.": "Go on. Let me see how far you get.",
-      "O porão já tem dono.": "This basement is taken.",
-      "Chamem os primos!": "Call the cousins!",
-      "Eu volto pelo ralo.": "I'll be back through the drain.",
-      "Ninguém me entende. Nem a lua.": "Nobody gets me. Not even the moon.",
-      "Vou escrever uma música sobre isso.": "I'm writing a song about this.",
-      "Eu já estava quebrado por dentro.": "I was already broken inside.",
-      "Nem vencer me alegra.": "Not even winning cheers me up.",
-      "A dor é a minha única matilha.": "Pain is my only pack.",
-      "Esta franja esconde uma lágrima.": "These bangs are hiding a tear.",
       "Blub.": "Blub.",
       "Blub?!": "Blub?!",
       "Bl...": "Bl...",
@@ -3690,7 +3681,19 @@
       "A horda do Rodolf tem vozes próprias, e parte das criaturas da E-Ghoul também.": "Rodolf's horde has its own voices, and so do some of E-Ghoul's creatures.",
       "Blub blub blub!": "Blub blub blub!",
       "Blub... blub...": "Blub... blub...",
-      "Blub?": "Blub?"
+      "Blub?": "Blub?",
+      "Intrusos? No meu reino? Guardas!": "Intruders? In my kingdom? Guards!",
+      "Parem esse tumulto. AGORA!": "Stop this racket. NOW!",
+      "NÃOOO! MEU TRONO!": "NOOO! MY THRONE!",
+      "Ajoelhe-se, criatura imunda!": "Kneel, filthy creature!",
+      "Onde estão os guardas?": "Where are the guards?",
+      "Estou com fome. Será que o jantar está pronto?": "I'm hungry. I wonder if dinner is ready.",
+      "Não é só um momento!": "It's not just a phase!",
+      "A dor é... dolorosa?": "Pain is... painful?",
+      "Eu já estava morto... por dentro.": "I was already dead... inside.",
+      "Nem vencer me alegra...": "Not even winning cheers me up...",
+      "Não sinto nada...": "I feel nothing...",
+      "Gostou da minha franja? Não que eu me importe.": "Like my bangs? Not that I care."
     }
   };
 
@@ -5884,15 +5887,6 @@
       "Era só isso?": "¿Eso era todo?",
       "Ainda estou de pé.": "Sigo en pie.",
       "Continue. Quero ver até onde vai.": "Continúa. Quiero ver hasta dónde llegas.",
-      "O porão já tem dono.": "El sótano ya tiene dueño.",
-      "Chamem os primos!": "¡Llamen a los primos!",
-      "Eu volto pelo ralo.": "Volveré por el desagüe.",
-      "Ninguém me entende. Nem a lua.": "Nadie me entiende. Ni la luna.",
-      "Vou escrever uma música sobre isso.": "Voy a escribir una canción sobre esto.",
-      "Eu já estava quebrado por dentro.": "Yo ya estaba roto por dentro.",
-      "Nem vencer me alegra.": "Ni ganar me alegra.",
-      "A dor é a minha única matilha.": "El dolor es mi única manada.",
-      "Esta franja esconde uma lágrima.": "Este flequillo esconde una lágrima.",
       "Blub.": "Blub.",
       "Blub?!": "¿¡Blub!?",
       "Bl...": "Bl...",
@@ -5963,7 +5957,19 @@
       "A horda do Rodolf tem vozes próprias, e parte das criaturas da E-Ghoul também.": "La horda de Rodolf tiene voces propias, y también parte de las criaturas de E-Ghoul.",
       "Blub blub blub!": "¡Blub blub blub!",
       "Blub... blub...": "Blub... blub...",
-      "Blub?": "¿Blub?"
+      "Blub?": "¿Blub?",
+      "Intrusos? No meu reino? Guardas!": "¿Intrusos? ¿En mi reino? ¡Guardias!",
+      "Parem esse tumulto. AGORA!": "Paren este alboroto. ¡AHORA!",
+      "NÃOOO! MEU TRONO!": "¡NOOO! ¡MI TRONO!",
+      "Ajoelhe-se, criatura imunda!": "¡Arrodíllate, criatura inmunda!",
+      "Onde estão os guardas?": "¿Dónde están los guardias?",
+      "Estou com fome. Será que o jantar está pronto?": "Tengo hambre. ¿Ya estará lista la cena?",
+      "Não é só um momento!": "¡No es solo una etapa!",
+      "A dor é... dolorosa?": "El dolor es... ¿doloroso?",
+      "Eu já estava morto... por dentro.": "Yo ya estaba muerto... por dentro.",
+      "Nem vencer me alegra...": "Ni ganar me alegra...",
+      "Não sinto nada...": "No siento nada...",
+      "Gostou da minha franja? Não que eu me importe.": "¿Te gusta mi flequillo? No es que me importe."
     }
   };
 
@@ -16462,9 +16468,10 @@ ${moeda(796, 922)}${moeda(768, 934)}${moeda(806, 942)}</g>`);
     medusa: { ...tres(t("Fala baixo. Por favor."), t("Ok. Agora acordei."), t("Finalmente. Silêncio.")), habilidade: t("Quem mexeu na cortina?"), ganhando: t("Viu? Silêncio resolve."), perdendo: t("Eu devia ter ficado na cama."), atoa: t("Tem água nessa caverna?") },
     // Rodolf é sério. A metade dele é a coroa que racha, e a derrota vem antes de ele levantar. O javali não fala.
     rodolf: { ...tres(t("Ajoelhe-se."), t("Esta coroa custou mais que o seu sangue."), t("O rei não cai.")), habilidade: t("Isto agora é meu."), ganhando: t("Era só isso?"), perdendo: t("Ainda estou de pé."), atoa: t("Continue. Quero ver até onde vai.") },
-    ratos: tres(t("O porão já tem dono."), t("Chamem os primos!"), t("Eu volto pelo ralo.")),
+    // Rei mandão. Frases de K, como as do Lobo.
+    ratos: { ...tres(t("Intrusos? No meu reino? Guardas!"), t("Parem esse tumulto. AGORA!"), t("NÃOOO! MEU TRONO!")), ganhando: t("Ajoelhe-se, criatura imunda!"), perdendo: t("Onde estão os guardas?"), atoa: t("Estou com fome. Será que o jantar está pronto?") },
     // Emo.
-    lobo: { ...tres(t("Ninguém me entende. Nem a lua."), t("Vou escrever uma música sobre isso."), t("Eu já estava quebrado por dentro.")), ganhando: t("Nem vencer me alegra."), perdendo: t("A dor é a minha única matilha."), atoa: t("Esta franja esconde uma lágrima.") },
+    lobo: { ...tres(t("Não é só um momento!"), t("A dor é... dolorosa?"), t("Eu já estava morto... por dentro.")), ganhando: t("Nem vencer me alegra..."), perdendo: t("Não sinto nada..."), atoa: t("Gostou da minha franja? Não que eu me importe.") },
     // Só sabe dizer "blub": a graça é a entonação. Aprovado por K.
     slime: { ...tres(t("Blub."), t("Blub?!"), t("Bl...")), ganhando: t("Blub blub blub!"), perdendo: t("Blub... blub..."), atoa: t("Blub?") },
     goblins: tres(t("Dívida? Que dívida?"), t("Dá pra parcelar?"), t("Põe na conta.")),
@@ -16487,6 +16494,7 @@ ${moeda(796, 922)}${moeda(768, 934)}${moeda(806, 942)}</g>`);
     contrario: tres(t("O que foi? Nunca viu?"), t("Fala isso na minha cara. Qual delas?"), t("Fui de costas.")),
     blabla: tres(t("Tá, já entendi."), t("Resume."), t("Blá, blá, perdi."))
   };
+  var PENSA = /* @__PURE__ */ new Set(["ratos_atoa"]);
   var SEMPRE = ["comeco", "metade", "derrota"];
   var CHANCE = { habilidade: 1 / 3, atoa: 0.08 };
   var INTERVALO = 2;
@@ -16506,7 +16514,8 @@ ${moeda(796, 922)}${moeda(768, 934)}${moeda(806, 942)}</g>`);
     if (!SEMPRE.includes(momento2) && turno - c.turno < INTERVALO || momento2 === "atoa" && turno <= 2 || sorte2() >= (CHANCE[momento2] ?? 1)) return;
     c.ditas.add(momento2);
     c.turno = turno;
-    return { id: `${c.chefe}_${momento2}`, texto: texto3 };
+    const id = `${c.chefe}_${momento2}`;
+    return { id, texto: texto3, pensa: PENSA.has(id) };
   }
   function motivos(ev, foto3) {
     const { enemy: e2, player: p2 } = foto3.sides, l2 = [], rei = foto3.enemyId === "rodolf";
@@ -18312,13 +18321,13 @@ ${runs ? "" : `<p>${t("Sua ficha está em branco. Termine uma run e ela começa 
     if (!f) return false;
     calaChefe();
     const e2 = document.createElement("div");
-    e2.className = "fala-chefe";
+    e2.className = f.pensa ? "fala-chefe pensa" : "fala-chefe";
     e2.setAttribute("role", "status");
     e2.dataset.fala = f.id;
     e2.textContent = f.texto;
     st2.append(e2);
     an2(e2, [{ transform: "scale(.4) rotate(5deg)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 240, easing: QUICA });
-    setTimeout(() => an2(e2, [{ opacity: 1 }, { opacity: 0 }], { duration: 200 }).then(() => e2.remove()), 2500);
+    setTimeout(() => an2(e2, [{ opacity: 1 }, { opacity: 0 }], { duration: 200 }).then(() => e2.remove()), f.pensa ? 3500 : 2500);
     return true;
   }
   function comenta(ev) {

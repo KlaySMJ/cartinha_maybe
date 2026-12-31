@@ -16,6 +16,9 @@ test('cada momento fala uma vez, e só metade e derrota ignoram o intervalo de 2
   assert.equal(fala(c, 'habilidade', 4, nao), undefined); assert.ok(fala(c, 'habilidade', 4, sim)); assert.ok(fala(c, 'derrota', 4, nao));
   assert.equal(fala(novaConversa('medusa'), 'atoa', 2, sim), undefined); assert.ok(fala(novaConversa('medusa'), 'atoa', 3, sim)); assert.equal(fala(novaConversa('troll'), 'atoa', 5, sim), undefined);
 });
+test('o Rei dos Ratos pensa na janta, e as outras são faladas', () => {
+  assert.equal(fala(novaConversa('ratos'), 'atoa', 3, sim).pensa, true); assert.equal(fala(novaConversa('ratos'), 'comeco', 1, sim).pensa, false);
+});
 test('os motivos saem da luta: vida, vantagem e a coroa do Rodolf', () => {
   assert.deepEqual(motivos({ t: 'damage' }, foto('troll', 10)), ['metade']); assert.deepEqual(motivos({ t: 'damage' }, foto('troll', 11)), []); assert.deepEqual(motivos({ t: 'damage' }, foto('troll', 0)), []);
   assert.deepEqual(motivos({ t: 'turn', side: 'player' }, foto('medusa', 20, 5)), ['ganhando', 'atoa']); assert.deepEqual(motivos({ t: 'turn', side: 'player' }, foto('medusa', 6)), ['metade', 'perdendo', 'atoa']);

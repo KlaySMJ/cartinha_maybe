@@ -398,8 +398,8 @@ let conversa = null;
 const calaChefe = () => document.querySelectorAll('.fala-chefe').forEach(e => e.remove());
 function diz(momento) {
   const f = conversa && !demo && comFalas() && !sel && fala(conversa, momento, b.sides.player.turns); if (!f) return false; calaChefe();
-  const e = document.createElement('div'); e.className = 'fala-chefe'; e.setAttribute('role', 'status'); e.dataset.fala = f.id; e.textContent = f.texto; st.append(e);
-  an(e, [{ transform: 'scale(.4) rotate(5deg)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 240, easing: QUICA }); setTimeout(() => an(e, [{ opacity: 1 }, { opacity: 0 }], { duration: 200 }).then(() => e.remove()), 2500); return true;
+  const e = document.createElement('div'); e.className = f.pensa ? 'fala-chefe pensa' : 'fala-chefe'; e.setAttribute('role', 'status'); e.dataset.fala = f.id; e.textContent = f.texto; st.append(e);
+  an(e, [{ transform: 'scale(.4) rotate(5deg)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 240, easing: QUICA }); setTimeout(() => an(e, [{ opacity: 1 }, { opacity: 0 }], { duration: 200 }).then(() => e.remove()), f.pensa ? 3500 : 2500); return true;
 }
 function comenta(ev) { if (ev.snap) motivos(ev, ev.snap).some(diz); }
 function usaHab() { diz('habilidade'); const h = $('#passivas .ri'); if (!h) return; h.classList.remove('usa'); void h.offsetWidth; h.classList.add('usa'); }

@@ -2621,6 +2621,31 @@ svg .f {
   clip-path: polygon(0 0, 100% 38%, 0 100%);
   z-index: 1;
 }
+.fala-chefe.pensa {
+  font: italic 600 calc(20px*var(--t))/1.2 Gra;
+  border-radius: 34px;
+  max-width: 300px;
+}
+.fala-chefe.pensa::after,
+.fala-chefe.pensa::before {
+  clip-path: none;
+  box-sizing: border-box;
+  background: #f3f0e6;
+  border: 4px solid var(--ink);
+  border-radius: 50%;
+}
+.fala-chefe.pensa::after {
+  right: -25px;
+  top: 22px;
+  width: 18px;
+  height: 18px;
+}
+.fala-chefe.pensa::before {
+  right: -41px;
+  top: 12px;
+  width: 12px;
+  height: 12px;
+}
 .notinha {
   left: 0;
   top: 0;

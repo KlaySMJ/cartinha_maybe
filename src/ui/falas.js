@@ -8,9 +8,10 @@ export const FALAS_CHEFES = {
   medusa: { ...tres(t('Fala baixo. Por favor.'), t('Ok. Agora acordei.'), t('Finalmente. Silêncio.')), habilidade: t('Quem mexeu na cortina?'), ganhando: t('Viu? Silêncio resolve.'), perdendo: t('Eu devia ter ficado na cama.'), atoa: t('Tem água nessa caverna?') },
   // Rodolf é sério. A metade dele é a coroa que racha, e a derrota vem antes de ele levantar. O javali não fala.
   rodolf: { ...tres(t('Ajoelhe-se.'), t('Esta coroa custou mais que o seu sangue.'), t('O rei não cai.')), habilidade: t('Isto agora é meu.'), ganhando: t('Era só isso?'), perdendo: t('Ainda estou de pé.'), atoa: t('Continue. Quero ver até onde vai.') },
-  ratos: tres(t('O porão já tem dono.'), t('Chamem os primos!'), t('Eu volto pelo ralo.')),
+  // Rei mandão. Frases de K, como as do Lobo.
+  ratos: { ...tres(t('Intrusos? No meu reino? Guardas!'), t('Parem esse tumulto. AGORA!'), t('NÃOOO! MEU TRONO!')), ganhando: t('Ajoelhe-se, criatura imunda!'), perdendo: t('Onde estão os guardas?'), atoa: t('Estou com fome. Será que o jantar está pronto?') },
   // Emo.
-  lobo: { ...tres(t('Ninguém me entende. Nem a lua.'), t('Vou escrever uma música sobre isso.'), t('Eu já estava quebrado por dentro.')), ganhando: t('Nem vencer me alegra.'), perdendo: t('A dor é a minha única matilha.'), atoa: t('Esta franja esconde uma lágrima.') },
+  lobo: { ...tres(t('Não é só um momento!'), t('A dor é... dolorosa?'), t('Eu já estava morto... por dentro.')), ganhando: t('Nem vencer me alegra...'), perdendo: t('Não sinto nada...'), atoa: t('Gostou da minha franja? Não que eu me importe.') },
   // Só sabe dizer "blub": a graça é a entonação. Aprovado por K.
   slime: { ...tres(t('Blub.'), t('Blub?!'), t('Bl...')), ganhando: t('Blub blub blub!'), perdendo: t('Blub... blub...'), atoa: t('Blub?') },
   goblins: tres(t('Dívida? Que dívida?'), t('Dá pra parcelar?'), t('Põe na conta.')),
@@ -33,6 +34,8 @@ export const FALAS_CHEFES = {
   contrario: tres(t('O que foi? Nunca viu?'), t('Fala isso na minha cara. Qual delas?'), t('Fui de costas.')),
   blabla: tres(t('Tá, já entendi.'), t('Resume.'), t('Blá, blá, perdi.')),
 };
+// Pensamento, e não fala: letra miúda e bolinhas no lugar do bico.
+const PENSA = new Set(['ratos_atoa']);
 // Estes não esperam o intervalo de 2 turnos.
 const SEMPRE = ['comeco', 'metade', 'derrota'], CHANCE = { habilidade: 1 / 3, atoa: .08 }, INTERVALO = 2, MUITO = .4;
 
@@ -45,7 +48,7 @@ export function novaConversa(chefe, retomada) {
 export function fala(c, momento, turno, sorte = Math.random) {
   const texto = FALAS_CHEFES[c.chefe]?.[momento]; if (!texto || c.muda || c.ditas.has(momento)) return;
   if (!SEMPRE.includes(momento) && turno - c.turno < INTERVALO || momento === 'atoa' && turno <= 2 || sorte() >= (CHANCE[momento] ?? 1)) return;
-  c.ditas.add(momento); c.turno = turno; return { id: `${c.chefe}_${momento}`, texto };
+  c.ditas.add(momento); c.turno = turno; const id = `${c.chefe}_${momento}`; return { id, texto, pensa: PENSA.has(id) };
 }
 // O que um acontecimento da luta dá para comentar, do mais importante ao menos. `foto` é a luta logo depois dele.
 export function motivos(ev, foto) {
