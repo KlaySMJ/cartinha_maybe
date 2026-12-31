@@ -2267,5 +2267,8 @@ export const en = {
     'Os chefes falam durante a luta, em um balão ao lado deles. Dá para desligar em Ajustes.': 'Bosses talk during the battle, in a bubble next to them. You can turn it off in Settings.',
     'As conquistas têm o filtro "Só o que falta", e a loja também mostra o seu baralho.': 'Achievements have an "Only what\'s missing" filter, and the shop also shows your deck.',
     'A horda do Rodolf tem vozes próprias, e parte das criaturas da E-Ghoul também.': 'Rodolf\'s horde has its own voices, and so do some of E-Ghoul\'s creatures.',
+    'Blub blub blub!': 'Blub blub blub!',
+    'Blub... blub...': 'Blub... blub...',
+    'Blub?': 'Blub?',
   },
 };

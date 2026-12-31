@@ -3687,7 +3687,10 @@
       "Nada falta aqui. Tudo feito nesta categoria.": "Nothing missing here. This category is complete.",
       "Os chefes falam durante a luta, em um balão ao lado deles. Dá para desligar em Ajustes.": "Bosses talk during the battle, in a bubble next to them. You can turn it off in Settings.",
       'As conquistas têm o filtro "Só o que falta", e a loja também mostra o seu baralho.': `Achievements have an "Only what's missing" filter, and the shop also shows your deck.`,
-      "A horda do Rodolf tem vozes próprias, e parte das criaturas da E-Ghoul também.": "Rodolf's horde has its own voices, and so do some of E-Ghoul's creatures."
+      "A horda do Rodolf tem vozes próprias, e parte das criaturas da E-Ghoul também.": "Rodolf's horde has its own voices, and so do some of E-Ghoul's creatures.",
+      "Blub blub blub!": "Blub blub blub!",
+      "Blub... blub...": "Blub... blub...",
+      "Blub?": "Blub?"
     }
   };
 
@@ -5957,7 +5960,10 @@
       "Nada falta aqui. Tudo feito nesta categoria.": "No falta nada aquí. Esta categoría está completa.",
       "Os chefes falam durante a luta, em um balão ao lado deles. Dá para desligar em Ajustes.": "Los jefes hablan durante el combate, en un globo a su lado. Se puede desactivar en Ajustes.",
       'As conquistas têm o filtro "Só o que falta", e a loja também mostra o seu baralho.': 'Los logros tienen el filtro "Solo lo que falta", y la tienda también muestra tu mazo.',
-      "A horda do Rodolf tem vozes próprias, e parte das criaturas da E-Ghoul também.": "La horda de Rodolf tiene voces propias, y también parte de las criaturas de E-Ghoul."
+      "A horda do Rodolf tem vozes próprias, e parte das criaturas da E-Ghoul também.": "La horda de Rodolf tiene voces propias, y también parte de las criaturas de E-Ghoul.",
+      "Blub blub blub!": "¡Blub blub blub!",
+      "Blub... blub...": "Blub... blub...",
+      "Blub?": "¿Blub?"
     }
   };
 
@@ -16459,7 +16465,8 @@ ${moeda(796, 922)}${moeda(768, 934)}${moeda(806, 942)}</g>`);
     ratos: tres(t("O porão já tem dono."), t("Chamem os primos!"), t("Eu volto pelo ralo.")),
     // Emo.
     lobo: { ...tres(t("Ninguém me entende. Nem a lua."), t("Vou escrever uma música sobre isso."), t("Eu já estava quebrado por dentro.")), ganhando: t("Nem vencer me alegra."), perdendo: t("A dor é a minha única matilha."), atoa: t("Esta franja esconde uma lágrima.") },
-    slime: tres(t("Blub."), t("Blub?!"), t("Bl...")),
+    // Só sabe dizer "blub": a graça é a entonação. Aprovado por K.
+    slime: { ...tres(t("Blub."), t("Blub?!"), t("Bl...")), ganhando: t("Blub blub blub!"), perdendo: t("Blub... blub..."), atoa: t("Blub?") },
     goblins: tres(t("Dívida? Que dívida?"), t("Dá pra parcelar?"), t("Põe na conta.")),
     esqueletos: tres(t("A festa é até o sol nascer."), t("Quem pegou minha perna?"), t("Tô morto. De novo.")),
     cogumelo: tres(t("Cheira. Pode cheirar."), t("Não era pra lavar!"), t("Eu era orgânico.")),

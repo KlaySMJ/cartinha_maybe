@@ -2267,5 +2267,8 @@ export const es = {
     'Os chefes falam durante a luta, em um balão ao lado deles. Dá para desligar em Ajustes.': 'Los jefes hablan durante el combate, en un globo a su lado. Se puede desactivar en Ajustes.',
     'As conquistas têm o filtro "Só o que falta", e a loja também mostra o seu baralho.': 'Los logros tienen el filtro "Solo lo que falta", y la tienda también muestra tu mazo.',
     'A horda do Rodolf tem vozes próprias, e parte das criaturas da E-Ghoul também.': 'La horda de Rodolf tiene voces propias, y también parte de las criaturas de E-Ghoul.',
+    'Blub blub blub!': '¡Blub blub blub!',
+    'Blub... blub...': 'Blub... blub...',
+    'Blub?': '¿Blub?',
   },
 };

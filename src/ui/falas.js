@@ -11,7 +11,8 @@ export const FALAS_CHEFES = {
   ratos: tres(t('O porão já tem dono.'), t('Chamem os primos!'), t('Eu volto pelo ralo.')),
   // Emo.
   lobo: { ...tres(t('Ninguém me entende. Nem a lua.'), t('Vou escrever uma música sobre isso.'), t('Eu já estava quebrado por dentro.')), ganhando: t('Nem vencer me alegra.'), perdendo: t('A dor é a minha única matilha.'), atoa: t('Esta franja esconde uma lágrima.') },
-  slime: tres(t('Blub.'), t('Blub?!'), t('Bl...')),
+  // Só sabe dizer "blub": a graça é a entonação. Aprovado por K.
+  slime: { ...tres(t('Blub.'), t('Blub?!'), t('Bl...')), ganhando: t('Blub blub blub!'), perdendo: t('Blub... blub...'), atoa: t('Blub?') },
   goblins: tres(t('Dívida? Que dívida?'), t('Dá pra parcelar?'), t('Põe na conta.')),
   esqueletos: tres(t('A festa é até o sol nascer.'), t('Quem pegou minha perna?'), t('Tô morto. De novo.')),
   cogumelo: tres(t('Cheira. Pode cheirar.'), t('Não era pra lavar!'), t('Eu era orgânico.')),
