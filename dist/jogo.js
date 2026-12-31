@@ -3589,7 +3589,105 @@
       "Segure o dedo em uma carta para vê-la de perto no celular. Tocar em uma carta que não dá para jogar também a mostra maior.": "On a phone, hold your finger on a card to see it up close. Tapping a card you cannot play also shows it larger.",
       "A sineta balança e muda de cor quando não resta nenhuma jogada.": "The bell swings and changes color when you have no plays left.",
       "Começar uma run nova pede confirmação se você já tem uma salva.": "Starting a new run asks for confirmation if you already have one saved.",
-      "Dá para ver o baralho ao escolher o pagamento e a passiva, e sair para o menu na loja e na carta especial.": "You can view your deck when choosing your payment and passive, and quit to the menu from the shop and the special card screen."
+      "Dá para ver o baralho ao escolher o pagamento e a passiva, e sair para o menu na loja e na carta especial.": "You can view your deck when choosing your payment and passive, and quit to the menu from the shop and the special card screen.",
+      "Boa noite, porão!": "Good evening, basement!",
+      "Agora vem o solo.": "Here comes the solo.",
+      "Isso ficou gravado?": "Did anyone record that?",
+      "Essa é com a pata esquerda.": "This one's with my left paw.",
+      "Tá pedindo bis?": "Asking for an encore?",
+      "Meu empresário vai ligar.": "My manager will be calling.",
+      "Alguém viu meu baixista?": "Has anyone seen my bassist?",
+      "Fala baixo. Por favor.": "Keep it down. Please.",
+      "Ok. Agora acordei.": "Okay. Now I'm awake.",
+      "Finalmente. Silêncio.": "Finally. Silence.",
+      "Quem mexeu na cortina?": "Who touched the curtains?",
+      "Viu? Silêncio resolve.": "See? Silence fixes everything.",
+      "Eu devia ter ficado na cama.": "I should have stayed in bed.",
+      "Tem água nessa caverna?": "Is there any water in this cave?",
+      "Ajoelhe-se.": "Kneel.",
+      "Esta coroa custou mais que o seu sangue.": "This crown cost more than your blood.",
+      "O rei não cai.": "The king does not fall.",
+      "Isto agora é meu.": "This is mine now.",
+      "Era só isso?": "Was that all?",
+      "Ainda estou de pé.": "I still stand.",
+      "Continue. Quero ver até onde vai.": "Go on. Let me see how far you get.",
+      "O porão já tem dono.": "This basement is taken.",
+      "Chamem os primos!": "Call the cousins!",
+      "Eu volto pelo ralo.": "I'll be back through the drain.",
+      "Ninguém me entende. Nem a lua.": "Nobody gets me. Not even the moon.",
+      "Vou escrever uma música sobre isso.": "I'm writing a song about this.",
+      "Eu já estava quebrado por dentro.": "I was already broken inside.",
+      "Nem vencer me alegra.": "Not even winning cheers me up.",
+      "A dor é a minha única matilha.": "Pain is my only pack.",
+      "Esta franja esconde uma lágrima.": "These bangs are hiding a tear.",
+      "Blub.": "Blub.",
+      "Blub?!": "Blub?!",
+      "Bl...": "Bl...",
+      "Dívida? Que dívida?": "Debt? What debt?",
+      "Dá pra parcelar?": "Can I pay in installments?",
+      "Põe na conta.": "Put it on my tab.",
+      "A festa é até o sol nascer.": "We party until sunrise.",
+      "Quem pegou minha perna?": "Who took my leg?",
+      "Tô morto. De novo.": "I'm dead. Again.",
+      "Cheira. Pode cheirar.": "Take a sniff. Go ahead.",
+      "Não era pra lavar!": "You weren't supposed to wash me!",
+      "Eu era orgânico.": "I was organic.",
+      "Intimação? Quarta gaveta.": "A summons? Fourth drawer.",
+      "Agora eu fiquei ofendida.": "Now I'm offended.",
+      "Falem com meu gato.": "Talk to my cat.",
+      "Tem trocado?": "Got any change?",
+      "O pedágio subiu.": "The toll just went up.",
+      "Pode passar.": "You may pass.",
+      "E aí, beta. Bora treinar?": "Sup, beta. Wanna lift?",
+      "Relaxa. Isso é só aquecimento.": "Relax. This is just the warm-up.",
+      "Perdi? Era dia de descanso.": "I lost? It was rest day.",
+      "Matilha, foco no shape!": "Pack, focus on the gains!",
+      "Sem dor, sem ganho. A dor é sua.": "No pain, no gain. The pain is yours.",
+      "Cadê meu whey?": "Where's my whey?",
+      "Eu acordo às 4 da manhã. E você?": "I wake up at 4 a.m. You?",
+      "Sou um baú.": "I'm a chest.",
+      "Um baú bravo.": "An angry chest.",
+      "Tá. Não era um baú.": "Fine. It wasn't a chest.",
+      "Viemos pelas vacas.": "We came for the cows.",
+      "Isso não estava no manual.": "That wasn't in the manual.",
+      "Uma estrela para este planeta.": "One star for this planet.",
+      "Alguém tem protetor?": "Anyone got sunscreen?",
+      "Quem fechou o guarda-sol?": "Who closed the umbrella?",
+      "Eu devia ter vindo à noite.": "I should have come at night.",
+      "Essa é inédita.": "This one's unreleased.",
+      "Vou aumentar o volume.": "I'm turning up the volume.",
+      "Vocês não entendem de arte.": "You people don't get art.",
+      "Alguém viu minha cabeça?": "Has anyone seen my head?",
+      "Estou perdendo a cabeça!": "I'm losing my head!",
+      "Achei. Tarde demais.": "Found it. Too late.",
+      "Esse é meu melhor ângulo.": "This is my best angle.",
+      "No rosto, não!": "Not the face!",
+      "Pelo menos caí bonito.": "At least I fell beautifully.",
+      "Essa varinha. Não, essa.": "This wand. No, this one.",
+      "As duas. Pronto.": "Both. There.",
+      "Eu sabia que era a outra.": "I knew it was the other one.",
+      "Quem está aí?": "Who's there?",
+      "Acertei? Alguém confirma?": "Did I hit? Can anyone confirm?",
+      "Aquilo era uma árvore?": "Was that a tree?",
+      "Quantos vasos!": "So many pots!",
+      "Ainda sobrou um vaso.": "There's still one pot left.",
+      "Quem vai limpar isso?": "Who's going to clean this up?",
+      "Sou um barril.": "I'm a barrel.",
+      "Barril ferido. Preciso de apoio.": "Barrel down. I need backup.",
+      "Missão encerrada.": "Mission over.",
+      "O que foi? Nunca viu?": "What? Never seen one?",
+      "Fala isso na minha cara. Qual delas?": "Say that to my face. Which one?",
+      "Fui de costas.": "I went out backwards.",
+      "Tá, já entendi.": "Yeah, I get it.",
+      "Resume.": "Get to the point.",
+      "Blá, blá, perdi.": "Blah, blah, I lost.",
+      "Falas dos chefes ligadas": "Boss lines on",
+      "Falas dos chefes desligadas": "Boss lines off",
+      "Só o que falta": "Only what's missing",
+      "Nada falta aqui. Tudo feito nesta categoria.": "Nothing missing here. This category is complete.",
+      "Os chefes falam durante a luta, em um balão ao lado deles. Dá para desligar em Ajustes.": "Bosses talk during the battle, in a bubble next to them. You can turn it off in Settings.",
+      'As conquistas têm o filtro "Só o que falta", e a loja também mostra o seu baralho.': `Achievements have an "Only what's missing" filter, and the shop also shows your deck.`,
+      "A horda do Rodolf tem vozes próprias, e parte das criaturas da E-Ghoul também.": "Rodolf's horde has its own voices, and so do some of E-Ghoul's creatures."
     }
   };
 
@@ -5761,7 +5859,105 @@
       "Segure o dedo em uma carta para vê-la de perto no celular. Tocar em uma carta que não dá para jogar também a mostra maior.": "En el celular, mantén el dedo sobre una carta para verla de cerca. Tocar una carta que no puedes jugar también la muestra más grande.",
       "A sineta balança e muda de cor quando não resta nenhuma jogada.": "La campanilla se balancea y cambia de color cuando no te quedan jugadas.",
       "Começar uma run nova pede confirmação se você já tem uma salva.": "Empezar una partida nueva pide confirmación si ya tienes una guardada.",
-      "Dá para ver o baralho ao escolher o pagamento e a passiva, e sair para o menu na loja e na carta especial.": "Puedes ver tu mazo al elegir el pago y la pasiva, y salir al menú desde la tienda y la carta especial."
+      "Dá para ver o baralho ao escolher o pagamento e a passiva, e sair para o menu na loja e na carta especial.": "Puedes ver tu mazo al elegir el pago y la pasiva, y salir al menú desde la tienda y la carta especial.",
+      "Boa noite, porão!": "¡Buenas noches, sótano!",
+      "Agora vem o solo.": "Ahora viene el solo.",
+      "Isso ficou gravado?": "¿Eso quedó grabado?",
+      "Essa é com a pata esquerda.": "Esta va con la pata izquierda.",
+      "Tá pedindo bis?": "¿Pides un bis?",
+      "Meu empresário vai ligar.": "Mi representante va a llamar.",
+      "Alguém viu meu baixista?": "¿Alguien vio a mi bajista?",
+      "Fala baixo. Por favor.": "Habla bajo. Por favor.",
+      "Ok. Agora acordei.": "Ok. Ahora sí desperté.",
+      "Finalmente. Silêncio.": "Por fin. Silencio.",
+      "Quem mexeu na cortina?": "¿Quién tocó la cortina?",
+      "Viu? Silêncio resolve.": "¿Ves? El silencio lo arregla todo.",
+      "Eu devia ter ficado na cama.": "Debí quedarme en la cama.",
+      "Tem água nessa caverna?": "¿Hay agua en esta cueva?",
+      "Ajoelhe-se.": "Arrodíllate.",
+      "Esta coroa custou mais que o seu sangue.": "Esta corona costó más que tu sangre.",
+      "O rei não cai.": "El rey no cae.",
+      "Isto agora é meu.": "Esto ahora es mío.",
+      "Era só isso?": "¿Eso era todo?",
+      "Ainda estou de pé.": "Sigo en pie.",
+      "Continue. Quero ver até onde vai.": "Continúa. Quiero ver hasta dónde llegas.",
+      "O porão já tem dono.": "El sótano ya tiene dueño.",
+      "Chamem os primos!": "¡Llamen a los primos!",
+      "Eu volto pelo ralo.": "Volveré por el desagüe.",
+      "Ninguém me entende. Nem a lua.": "Nadie me entiende. Ni la luna.",
+      "Vou escrever uma música sobre isso.": "Voy a escribir una canción sobre esto.",
+      "Eu já estava quebrado por dentro.": "Yo ya estaba roto por dentro.",
+      "Nem vencer me alegra.": "Ni ganar me alegra.",
+      "A dor é a minha única matilha.": "El dolor es mi única manada.",
+      "Esta franja esconde uma lágrima.": "Este flequillo esconde una lágrima.",
+      "Blub.": "Blub.",
+      "Blub?!": "¿¡Blub!?",
+      "Bl...": "Bl...",
+      "Dívida? Que dívida?": "¿Deuda? ¿Qué deuda?",
+      "Dá pra parcelar?": "¿Se puede pagar en cuotas?",
+      "Põe na conta.": "Ponlo en la cuenta.",
+      "A festa é até o sol nascer.": "La fiesta es hasta el amanecer.",
+      "Quem pegou minha perna?": "¿Quién se llevó mi pierna?",
+      "Tô morto. De novo.": "Estoy muerto. Otra vez.",
+      "Cheira. Pode cheirar.": "Huele. Huele tranquilo.",
+      "Não era pra lavar!": "¡No había que lavarme!",
+      "Eu era orgânico.": "Yo era orgánico.",
+      "Intimação? Quarta gaveta.": "¿Citación? Cuarto cajón.",
+      "Agora eu fiquei ofendida.": "Ahora sí me ofendí.",
+      "Falem com meu gato.": "Hablen con mi gato.",
+      "Tem trocado?": "¿Tienes cambio?",
+      "O pedágio subiu.": "Subió el peaje.",
+      "Pode passar.": "Puedes pasar.",
+      "E aí, beta. Bora treinar?": "¿Qué tal, beta? ¿Entrenamos?",
+      "Relaxa. Isso é só aquecimento.": "Tranquilo. Esto es solo el calentamiento.",
+      "Perdi? Era dia de descanso.": "¿Perdí? Era día de descanso.",
+      "Matilha, foco no shape!": "¡Manada, a marcar músculo!",
+      "Sem dor, sem ganho. A dor é sua.": "Sin dolor no hay ganancia. El dolor es tuyo.",
+      "Cadê meu whey?": "¿Dónde está mi proteína?",
+      "Eu acordo às 4 da manhã. E você?": "Yo me levanto a las 4 de la mañana. ¿Y tú?",
+      "Sou um baú.": "Soy un cofre.",
+      "Um baú bravo.": "Un cofre enojado.",
+      "Tá. Não era um baú.": "Bueno. No era un cofre.",
+      "Viemos pelas vacas.": "Vinimos por las vacas.",
+      "Isso não estava no manual.": "Eso no estaba en el manual.",
+      "Uma estrela para este planeta.": "Una estrella para este planeta.",
+      "Alguém tem protetor?": "¿Alguien tiene protector solar?",
+      "Quem fechou o guarda-sol?": "¿Quién cerró la sombrilla?",
+      "Eu devia ter vindo à noite.": "Debí venir de noche.",
+      "Essa é inédita.": "Esta es inédita.",
+      "Vou aumentar o volume.": "Voy a subir el volumen.",
+      "Vocês não entendem de arte.": "Ustedes no entienden de arte.",
+      "Alguém viu minha cabeça?": "¿Alguien vio mi cabeza?",
+      "Estou perdendo a cabeça!": "¡Estoy perdiendo la cabeza!",
+      "Achei. Tarde demais.": "La encontré. Demasiado tarde.",
+      "Esse é meu melhor ângulo.": "Este es mi mejor ángulo.",
+      "No rosto, não!": "¡En la cara no!",
+      "Pelo menos caí bonito.": "Al menos caí con estilo.",
+      "Essa varinha. Não, essa.": "Esta varita. No, esta.",
+      "As duas. Pronto.": "Las dos. Listo.",
+      "Eu sabia que era a outra.": "Sabía que era la otra.",
+      "Quem está aí?": "¿Quién anda ahí?",
+      "Acertei? Alguém confirma?": "¿Acerté? ¿Alguien confirma?",
+      "Aquilo era uma árvore?": "¿Eso era un árbol?",
+      "Quantos vasos!": "¡Cuántos jarrones!",
+      "Ainda sobrou um vaso.": "Todavía queda un jarrón.",
+      "Quem vai limpar isso?": "¿Quién va a limpiar esto?",
+      "Sou um barril.": "Soy un barril.",
+      "Barril ferido. Preciso de apoio.": "Barril herido. Necesito apoyo.",
+      "Missão encerrada.": "Misión terminada.",
+      "O que foi? Nunca viu?": "¿Qué pasa? ¿Nunca viste uno?",
+      "Fala isso na minha cara. Qual delas?": "Dímelo a la cara. ¿A cuál?",
+      "Fui de costas.": "Me fui de espaldas.",
+      "Tá, já entendi.": "Sí, ya entendí.",
+      "Resume.": "Resume.",
+      "Blá, blá, perdi.": "Bla, bla, perdí.",
+      "Falas dos chefes ligadas": "Frases de los jefes activadas",
+      "Falas dos chefes desligadas": "Frases de los jefes desactivadas",
+      "Só o que falta": "Solo lo que falta",
+      "Nada falta aqui. Tudo feito nesta categoria.": "No falta nada aquí. Esta categoría está completa.",
+      "Os chefes falam durante a luta, em um balão ao lado deles. Dá para desligar em Ajustes.": "Los jefes hablan durante el combate, en un globo a su lado. Se puede desactivar en Ajustes.",
+      'As conquistas têm o filtro "Só o que falta", e a loja também mostra o seu baralho.': 'Los logros tienen el filtro "Solo lo que falta", y la tienda también muestra tu mazo.',
+      "A horda do Rodolf tem vozes próprias, e parte das criaturas da E-Ghoul também.": "La horda de Rodolf tiene voces propias, y también parte de las criaturas de E-Ghoul."
     }
   };
 
@@ -6799,6 +6995,9 @@
         "A sineta balança e muda de cor quando não resta nenhuma jogada.",
         "Começar uma run nova pede confirmação se você já tem uma salva.",
         "Dá para ver o baralho ao escolher o pagamento e a passiva, e sair para o menu na loja e na carta especial.",
+        "Os chefes falam durante a luta, em um balão ao lado deles. Dá para desligar em Ajustes.",
+        'As conquistas têm o filtro "Só o que falta", e a loja também mostra o seu baralho.',
+        "A horda do Rodolf tem vozes próprias, e parte das criaturas da E-Ghoul também.",
         "Conta opcional, no botão do topo do menu: entre com e-mail e senha e continue do mesmo ponto em outro aparelho.",
         "O ícone do Overclock mostra quantas magias faltam para ele ativar.",
         "O medidor de moedas mostra quanto há na bolsa em todas as telas entre as lutas.",
@@ -9144,8 +9343,8 @@
   var REVIRA = 3;
   var sorteadas = (b2, l2) => {
     if (l2.length <= REVIRA) return l2;
-    const tres = shuffle(b2, l2).slice(0, REVIRA);
-    return l2.filter((c) => tres.includes(c));
+    const tres2 = shuffle(b2, l2).slice(0, REVIRA);
+    return l2.filter((c) => tres2.includes(c));
   };
   var descontoRevirar = (b2, s) => {
     const side = b2.sides[s];
@@ -14991,9 +15190,9 @@ ${caixas}<path d="M88 288q14-26 24-6t24-4 26 0 30-4" fill="none" stroke="#3d4aa8
   }
 
   // sons:arquivos
-  var efeitos = ["alarme", "altofalante", "baque", "bis", "bloqueio", "bote", "cafe", "caneta", "carimbo", "chefe_cobra", "chefe_feiticeira", "chefe_flautista", "chefe_lince", "chefe_medusa", "chefe_paladino", "chefe_semcabeca", "compra", "dano_forte", "dano_heroi", "derrota", "faca", "flecha", "gaveta", "golpe_arma", "grampo", "lampada", "magia_cacador", "magia_hacker", "magia_inimigo", "magia_shinobi", "maquina", "mina", "papel", "pasta", "pata", "petrificar", "poder_cacador", "poder_hacker", "poder_shinobi", "reducao", "senha", "sineta", "spray", "teclas", "vitoria"];
+  var efeitos = ["alarme", "altofalante", "baque", "bis", "bloqueio", "bote", "cafe", "caneta", "carimbo", "chefe_cobra", "chefe_feiticeira", "chefe_flautista", "chefe_javali", "chefe_lince", "chefe_medusa", "chefe_paladino", "chefe_rodolf", "chefe_semcabeca", "compra", "dano_forte", "dano_heroi", "derrota", "faca", "flecha", "gaveta", "golpe_arma", "grampo", "lampada", "magia_cacador", "magia_hacker", "magia_inimigo", "magia_shinobi", "maquina", "mina", "papel", "pasta", "pata", "petrificar", "poder_cacador", "poder_hacker", "poder_shinobi", "reducao", "senha", "sineta", "spray", "teclas", "vitoria"];
   var trilhas = ["musica", "musica_final", "musica_javali", "musica_loja", "musica_luta", "musica_rodolf", "musica_silverpawn"];
-  var vozes = ["inv_abobora", "inv_afiador", "inv_alaude", "inv_aldeao", "inv_alien", "inv_androide", "inv_apito", "inv_aplauso", "inv_arbusto", "inv_arco", "inv_armadura", "inv_aspirador", "inv_assistente", "inv_baixo", "inv_bardo", "inv_bateria", "inv_bau", "inv_bigorna", "inv_bobo", "inv_cabra", "inv_cachorro", "inv_cadeira", "inv_caderno", "inv_caldeirao", "inv_caminhao", "inv_carroca", "inv_carruagem", "inv_carteiro", "inv_cauboi", "inv_cavalo_escovado", "inv_cavalo_madeira", "inv_cavalo_trevas", "inv_centauro", "inv_cervo", "inv_chatbot", "inv_ciclope", "inv_clone", "inv_cobra", "inv_cogumelo", "inv_convidado_pedra", "inv_corrida", "inv_coruja", "inv_corvo", "inv_dragao", "inv_drone", "inv_drone_falha", "inv_elfo", "inv_engenhoca", "inv_escudeiro_vela", "inv_espelho", "inv_espia", "inv_estatua_cinzel", "inv_estatua_viva", "inv_fa", "inv_fadinha", "inv_falcao", "inv_fantasma", "inv_fenix", "inv_ferramentas", "inv_filhote", "inv_flechas", "inv_gato", "inv_gato_teclado", "inv_goblin", "inv_goblin_chefe", "inv_goblin_dinamite", "inv_goblin_ladrao", "inv_goblin_marketing", "inv_goblin_megafone", "inv_golem", "inv_gorgona", "inv_gosma", "inv_ia", "inv_impressora", "inv_ingressos", "inv_irmao", "inv_kiai", "inv_kiai_fogo", "inv_kitsune", "inv_lince", "inv_lobo", "inv_luneta", "inv_minotauro", "inv_mochila", "inv_moedas", "inv_morcego", "inv_nave", "inv_necromante", "inv_ninja", "inv_ogro", "inv_origami", "inv_ossos", "inv_palha", "inv_patinete", "inv_pincel", "inv_pombo", "inv_pop_gente", "inv_popup", "inv_porta", "inv_praia", "inv_raposa", "inv_rascunho", "inv_rato", "inv_rato_guarda", "inv_samurai", "inv_sapo", "inv_satiro", "inv_servidor", "inv_soldado", "inv_sonda", "inv_tartaruga", "inv_taverneira", "inv_telefone", "inv_tesoura", "inv_torre", "inv_trex", "inv_troll", "inv_uivo", "inv_urso", "inv_vaca", "inv_vampiro", "inv_vaso", "inv_vassoura", "inv_velho"];
+  var vozes = ["inv_abobora", "inv_afiador", "inv_alaude", "inv_aldeao", "inv_alien", "inv_amiga_falsa", "inv_androide", "inv_aparicao", "inv_apito", "inv_aplauso", "inv_arbusto", "inv_arco", "inv_armadura", "inv_aspirador", "inv_assistente", "inv_baixo", "inv_bardo", "inv_bateria", "inv_bau", "inv_bff", "inv_bigorna", "inv_bobo", "inv_cabra", "inv_cachorrinho", "inv_cachorro", "inv_cadeira", "inv_caderno", "inv_caldeirao", "inv_caminhao", "inv_campeao_rei", "inv_capita", "inv_carrasco", "inv_carroca", "inv_carruagem", "inv_carteiro", "inv_cauboi", "inv_cavalo_escovado", "inv_cavalo_madeira", "inv_cavalo_trevas", "inv_centauro", "inv_cervo", "inv_chatbot", "inv_ciclope", "inv_clone", "inv_cobra", "inv_cogumelo", "inv_condenado", "inv_contatinho", "inv_convidado_pedra", "inv_corrida", "inv_coruja", "inv_corvo", "inv_crush_zumbi", "inv_dragao", "inv_drone", "inv_drone_falha", "inv_elfo", "inv_engenhoca", "inv_escudeiro_vela", "inv_espelho", "inv_espia", "inv_estatua_cinzel", "inv_estatua_viva", "inv_ex_ghost", "inv_ex_toxico", "inv_fa", "inv_fadinha", "inv_falcao", "inv_fantasma", "inv_fantasminha", "inv_fenix", "inv_ferramentas", "inv_filhote", "inv_flechas", "inv_furao", "inv_gato", "inv_gato_teclado", "inv_goblin", "inv_goblin_chefe", "inv_goblin_dinamite", "inv_goblin_ladrao", "inv_goblin_marketing", "inv_goblin_megafone", "inv_golem", "inv_gorgona", "inv_gosma", "inv_ia", "inv_impressora", "inv_ingressos", "inv_irmao", "inv_javali", "inv_kiai", "inv_kiai_fogo", "inv_kitsune", "inv_lince", "inv_lobo", "inv_luneta", "inv_minotauro", "inv_mochila", "inv_moedas", "inv_morcego", "inv_namorado", "inv_nave", "inv_necromante", "inv_nerd", "inv_ninja", "inv_ogro", "inv_orc_arco", "inv_orc_armeiro", "inv_orc_espinhos", "inv_orc_irmao", "inv_orc_recruta", "inv_origami", "inv_ossos", "inv_palha", "inv_patinete", "inv_pincel", "inv_pombo", "inv_poodle", "inv_pop_gente", "inv_popup", "inv_porta", "inv_praia", "inv_raposa", "inv_rascunho", "inv_rato", "inv_rato_guarda", "inv_samurai", "inv_sapo", "inv_satiro", "inv_servidor", "inv_soldado", "inv_sonda", "inv_tartaruga", "inv_taverneira", "inv_telefone", "inv_tesoura", "inv_torre", "inv_trex", "inv_troll", "inv_uivo", "inv_urso", "inv_vaca", "inv_vampiro", "inv_vaso", "inv_vassoura", "inv_velho"];
 
   // src/ui/som.js
   var VOL = { musica_rodolf: 0.17, musica_javali: 0.19, carimbo: 0.7, caneta: 0.35, papel: 0.4, pasta: 0.45, teclas: 0.5, baque: 0.75, gaveta: 0.55, sineta: 0.6, senha: 0.4, altofalante: 0.5, faca: 0.5, spray: 0.5, cafe: 0.5, grampo: 0.5, maquina: 0.5, lampada: 0.5, escritorio: 0.1, musica: 0.2, musica_luta: 0.18, musica_silverpawn: 0.13, musica_loja: 0.18, musica_final: 0.15, pata: 0.8, bis: 0.3, inv_fa: 0.25, vitoria: 0.35, poder_cacador: 0.7, poder_shinobi: 0.7, poder_hacker: 0.6, derrota: 0.7, dano_forte: 0.8, dano_heroi: 0.75, reducao: 0.5, bloqueio: 0.55, golpe_arma: 0.6, flecha: 0.45, magia_cacador: 0.5, magia_shinobi: 0.5, magia_hacker: 0.5, magia_inimigo: 0.55, chefe_medusa: 0.6, petrificar: 0.6, chefe_flautista: 0.6, chefe_semcabeca: 0.7, chefe_paladino: 0.6, chefe_feiticeira: 0.55, compra: 0.55, chefe_lince: 0.6, chefe_cobra: 0.6, alarme: 0.45, mina: 0.7, bote: 0.65 };
@@ -15223,12 +15422,12 @@ ${caixas}<path d="M88 288q14-26 24-6t24-4 26 0 30-4" fill="none" stroke="#3d4aa8
   var existe = (k) => efeitos.includes(k) || vozes.includes(k);
   var temMusica = (k) => trilhas.includes(k);
   function som(k, tom = 1, forca = 1) {
-    const fala = vozes.includes(k);
-    if (!cx || mudo || !(fala || buf[k])) return;
+    const fala2 = vozes.includes(k);
+    if (!cx || mudo || !(fala2 || buf[k])) return;
     const t2 = cx.currentTime;
     if (t2 - (ult[k] ?? -1) < 0.06) return;
     ult[k] = t2;
-    if (fala) {
+    if (fala2) {
       Promise.race([carregaVoz(k), new Promise((r2) => setTimeout(r2, espera, null))]).then((b2) => {
         b2 ? solta2(k, b2, tom * (0.95 + Math.random() * 0.1), false, forca) : som("carimbo");
       });
@@ -15402,11 +15601,15 @@ ${caixas}<path d="M88 288q14-26 24-6t24-4 26 0 30-4" fill="none" stroke="#3d4aa8
 <div class="premio">${oculta ? '<i class="am tit">?</i>' : amostra(p2)}<span>${oculta ? t("Prêmio secreto") : `${TIPOS[p2.tipo]}<br><b>${p2.nome}</b>`}</span>${pode ? `<button class="btn men ${usa ? "" : "sec"}" data-a="cqusa" data-v="${dono2}" aria-pressed="${usa}">${usa ? t("Em uso") : t("Usar")}</button>` : ""}</div></div>`;
   }
   function telaConquistas(teste2, partes = "") {
-    const feitas = (l2) => l2.filter(feito).length, da4 = (k) => ids.filter((id) => CONQUISTAS[id].cat === k), bt = (a, v2, x, on) => `<button class="btn men ${on ? "" : "sec"}" data-a="${a}" data-v="${v2}" aria-pressed="${on}">${x}</button>`;
-    return [t("Guilda"), "", `<div class="livro">${partes}<div>${Object.keys(CATEGORIAS).map((k) => bt("cqaba", k, `${CATEGORIAS[k]} ${feitas(da4(k))}/${da4(k).length}`, k === aba)).join("")}</div>${teste2 ? `<div>${bt("cqtudo", "", tudo ? "Mostrando todas (teste)" : "Mostrar todas (teste)", tudo)}</div>` : ""}</div><p class="miudo">${t("{0} de {1} conquistas", feitas(ids), ids.length)}</p><div class="cqs">${cartoes(aba).map(item).join("")}</div>`];
+    const feitas = (l2) => l2.filter(feito).length, da4 = (k) => ids.filter((id) => CONQUISTAS[id].cat === k), bt = (a, v2, x, on) => `<button class="btn men ${on ? "" : "sec"}" data-a="${a}" data-v="${v2}" aria-pressed="${on}">${x}</button>`, lista2 = cartoes(aba).filter((id) => !falta || !feito(id));
+    return [t("Guilda"), "", `<div class="livro">${partes}<div>${Object.keys(CATEGORIAS).map((k) => bt("cqaba", k, `${CATEGORIAS[k]} ${feitas(da4(k))}/${da4(k).length}`, k === aba)).join("")}</div><div>${bt("cqfalta", "", t("Só o que falta"), falta)}</div>${teste2 ? `<div>${bt("cqtudo", "", tudo ? "Mostrando todas (teste)" : "Mostrar todas (teste)", tudo)}</div>` : ""}</div><p class="miudo">${t("{0} de {1} conquistas", feitas(ids), ids.length)}</p><div class="cqs">${lista2.map(item).join("")}</div>${lista2.length ? "" : `<p>${t("Nada falta aqui. Tudo feito nesta categoria.")}</p>`}`];
   }
   var trocaAba = (k) => {
     aba = k;
+  };
+  var falta = false;
+  var soFalta = () => {
+    falta = !falta;
   };
   var mostraTudo = () => {
     tudo = !tudo;
@@ -15921,24 +16124,24 @@ ${moeda(796, 922)}${moeda(768, 934)}${moeda(806, 942)}</g>`);
     cauboi: ["cauboi", 1],
     golpista: ["moedas", 1],
     suporte: ["telefone", 1],
-    // E-Ghoul (emprestadas)
-    contatinho: ["pop_gente", 0.85],
-    namorado_vampiro: ["vampiro", 1.1],
-    ex_ghost: ["fantasma", 0.9],
-    bff: ["pop_gente", 1.2],
-    fantasminha: ["fantasma", 1.3],
-    aparicao: ["fantasma", 1.1],
-    furao: ["rato", 0.85],
-    ex_nerd: ["goblin", 1.2],
-    amiga_falsa: ["cobra", 1.1],
-    crush_zumbi: ["troll", 1.3],
+    // E-Ghoul (parte ainda emprestada: ex_academia, ursinho, hamster, caramelo e da linha do ex_insistente em diante)
+    contatinho: ["contatinho", 1],
+    namorado_vampiro: ["namorado", 1],
+    ex_ghost: ["ex_ghost", 1],
+    bff: ["bff", 1],
+    fantasminha: ["fantasminha", 1],
+    aparicao: ["aparicao", 1],
+    furao: ["furao", 1],
+    ex_nerd: ["nerd", 1],
+    amiga_falsa: ["amiga_falsa", 1],
+    crush_zumbi: ["crush_zumbi", 1],
     ex_academia: ["ogro", 1],
-    ex_toxico: ["gosma", 0.9],
-    cachorrinho: ["cachorro", 1.3],
+    ex_toxico: ["ex_toxico", 1],
+    cachorrinho: ["cachorrinho", 1],
     ursinho_suspeito: ["urso", 1.35],
     hamster_imortal: ["rato", 1.35],
     caramelo: ["cachorro", 1],
-    poodle_inferno: ["cachorro", 0.8],
+    poodle_inferno: ["poodle", 1],
     ex_insistente: ["telefone", 0.9],
     fantasma_espiao: ["espia", 1.1],
     amiga_gotica: ["corvo", 0.9],
@@ -16163,19 +16366,19 @@ ${moeda(796, 922)}${moeda(768, 934)}${moeda(806, 942)}</g>`);
     sabio: ["velho", 0.9],
     spoiler: ["taverneira", 1.15],
     dragao_frase: ["dragao", 0.9],
-    // Horda do Rodolf: sons emprestados, mais graves
-    armeiro: ["ferramentas", 0.85],
-    guarda_espinhos: ["armadura", 0.8],
-    arqueiro_horda: ["arco", 0.85],
-    cavaleiro_javali: ["minotauro", 0.85],
-    irmao1: ["ogro", 1.1],
-    irmao2: ["ogro", 1],
-    irmao3: ["ogro", 0.85],
-    carrasco: ["ogro", 0.75],
-    condenado: ["golem", 0.85],
-    capita: ["ogro", 0.95],
-    campeao_rei: ["minotauro", 0.7],
-    recruta_orc: ["ogro", 1.25],
+    // Horda do Rodolf
+    armeiro: ["orc_armeiro", 1],
+    guarda_espinhos: ["orc_espinhos", 1],
+    arqueiro_horda: ["orc_arco", 1],
+    cavaleiro_javali: ["javali", 1],
+    irmao1: ["orc_irmao", 1.12],
+    irmao2: ["orc_irmao", 1],
+    irmao3: ["orc_irmao", 0.88],
+    carrasco: ["carrasco", 1],
+    condenado: ["condenado", 1],
+    capita: ["capita", 1],
+    campeao_rei: ["campeao_rei", 1],
+    recruta_orc: ["orc_recruta", 1],
     // Baralhos novos (vozes emprestadas, até existirem as próprias)
     minhoca: ["gosma", 1.45],
     perdigueiro: ["cachorro", 0.9],
@@ -16246,6 +16449,72 @@ ${moeda(796, 922)}${moeda(768, 934)}${moeda(806, 942)}</g>`);
     assistente: ["assistente", 1]
   };
 
+  // src/ui/falas.js
+  var tres = (comeco, metade, derrota) => ({ comeco, metade, derrota });
+  var FALAS_CHEFES = {
+    silverpawn: { ...tres(t("Boa noite, porão!"), t("Agora vem o solo."), t("Isso ficou gravado?")), habilidade: t("Essa é com a pata esquerda."), ganhando: t("Tá pedindo bis?"), perdendo: t("Meu empresário vai ligar."), atoa: t("Alguém viu meu baixista?") },
+    medusa: { ...tres(t("Fala baixo. Por favor."), t("Ok. Agora acordei."), t("Finalmente. Silêncio.")), habilidade: t("Quem mexeu na cortina?"), ganhando: t("Viu? Silêncio resolve."), perdendo: t("Eu devia ter ficado na cama."), atoa: t("Tem água nessa caverna?") },
+    // Rodolf é sério. A metade dele é a coroa que racha, e a derrota vem antes de ele levantar. O javali não fala.
+    rodolf: { ...tres(t("Ajoelhe-se."), t("Esta coroa custou mais que o seu sangue."), t("O rei não cai.")), habilidade: t("Isto agora é meu."), ganhando: t("Era só isso?"), perdendo: t("Ainda estou de pé."), atoa: t("Continue. Quero ver até onde vai.") },
+    ratos: tres(t("O porão já tem dono."), t("Chamem os primos!"), t("Eu volto pelo ralo.")),
+    // Emo.
+    lobo: { ...tres(t("Ninguém me entende. Nem a lua."), t("Vou escrever uma música sobre isso."), t("Eu já estava quebrado por dentro.")), ganhando: t("Nem vencer me alegra."), perdendo: t("A dor é a minha única matilha."), atoa: t("Esta franja esconde uma lágrima.") },
+    slime: tres(t("Blub."), t("Blub?!"), t("Bl...")),
+    goblins: tres(t("Dívida? Que dívida?"), t("Dá pra parcelar?"), t("Põe na conta.")),
+    esqueletos: tres(t("A festa é até o sol nascer."), t("Quem pegou minha perna?"), t("Tô morto. De novo.")),
+    cogumelo: tres(t("Cheira. Pode cheirar."), t("Não era pra lavar!"), t("Eu era orgânico.")),
+    bruxa: tres(t("Intimação? Quarta gaveta."), t("Agora eu fiquei ofendida."), t("Falem com meu gato.")),
+    troll: tres(t("Tem trocado?"), t("O pedágio subiu."), t("Pode passar.")),
+    // "Chad" de academia.
+    alfa: { ...tres(t("E aí, beta. Bora treinar?"), t("Relaxa. Isso é só aquecimento."), t("Perdi? Era dia de descanso.")), habilidade: t("Matilha, foco no shape!"), ganhando: t("Sem dor, sem ganho. A dor é sua."), perdendo: t("Cadê meu whey?"), atoa: t("Eu acordo às 4 da manhã. E você?") },
+    mimico: tres(t("Sou um baú."), t("Um baú bravo."), t("Tá. Não era um baú.")),
+    disco: tres(t("Viemos pelas vacas."), t("Isso não estava no manual."), t("Uma estrela para este planeta.")),
+    vampiro: tres(t("Alguém tem protetor?"), t("Quem fechou o guarda-sol?"), t("Eu devia ter vindo à noite.")),
+    flautista: tres(t("Essa é inédita."), t("Vou aumentar o volume."), t("Vocês não entendem de arte.")),
+    semcabeca: tres(t("Alguém viu minha cabeça?"), t("Estou perdendo a cabeça!"), t("Achei. Tarde demais.")),
+    paladino: tres(t("Esse é meu melhor ângulo."), t("No rosto, não!"), t("Pelo menos caí bonito.")),
+    feiticeira: tres(t("Essa varinha. Não, essa."), t("As duas. Pronto."), t("Eu sabia que era a outra.")),
+    arqueira: tres(t("Quem está aí?"), t("Acertei? Alguém confirma?"), t("Aquilo era uma árvore?")),
+    lince: tres(t("Quantos vasos!"), t("Ainda sobrou um vaso."), t("Quem vai limpar isso?")),
+    cobra: tres(t("Sou um barril."), t("Barril ferido. Preciso de apoio."), t("Missão encerrada.")),
+    contrario: tres(t("O que foi? Nunca viu?"), t("Fala isso na minha cara. Qual delas?"), t("Fui de costas.")),
+    blabla: tres(t("Tá, já entendi."), t("Resume."), t("Blá, blá, perdi."))
+  };
+  var SEMPRE = ["comeco", "metade", "derrota"];
+  var CHANCE = { habilidade: 1 / 3, atoa: 0.08 };
+  var INTERVALO = 2;
+  var MUITO = 0.4;
+  function novaConversa(chefe2, retomada) {
+    const c = { chefe: chefe2, ditas: /* @__PURE__ */ new Set(), turno: -INTERVALO };
+    if (!retomada) return c;
+    const e2 = retomada.sides.enemy;
+    c.ditas.add("comeco");
+    if (e2.hp <= e2.maxHp / 2 || e2.fase) c.ditas.add("metade");
+    if (e2.once.rise) c.muda = true;
+    return c;
+  }
+  function fala(c, momento2, turno, sorte2 = Math.random) {
+    const texto3 = FALAS_CHEFES[c.chefe]?.[momento2];
+    if (!texto3 || c.muda || c.ditas.has(momento2)) return;
+    if (!SEMPRE.includes(momento2) && turno - c.turno < INTERVALO || momento2 === "atoa" && turno <= 2 || sorte2() >= (CHANCE[momento2] ?? 1)) return;
+    c.ditas.add(momento2);
+    c.turno = turno;
+    return { id: `${c.chefe}_${momento2}`, texto: texto3 };
+  }
+  function motivos(ev, foto3) {
+    const { enemy: e2, player: p2 } = foto3.sides, l2 = [], rei = foto3.enemyId === "rodolf";
+    if (e2.hp <= 0 && ev.t !== "fall") return l2;
+    if (ev.t === "fall") return ["derrota"];
+    if (rei ? ev.t === "crown" : e2.hp <= e2.maxHp / 2) l2.push("metade");
+    if (ev.t === "turn" && ev.side === "player") {
+      const d = e2.hp / e2.maxHp - p2.hp / p2.maxHp;
+      if (d >= MUITO) l2.push("ganhando");
+      if (d <= -MUITO) l2.push("perdendo");
+      l2.push("atoa");
+    }
+    return l2;
+  }
+
   // src/ui/ajustes.js
   var KEY5 = "guild-for-hire.ajustes";
   var AJUSTES = {
@@ -16260,6 +16529,12 @@ ${moeda(796, 922)}${moeda(768, 934)}${moeda(806, 942)}</g>`);
   };
   var doAparelho = () => matchMedia("(prefers-reduced-motion:reduce)").matches ? "minima" : "completa";
   var escolhida = null;
+  var falas = true;
+  var comFalas = () => falas;
+  function mudaFalas(x = !falas) {
+    falas = x;
+    guarda2();
+  }
   var nomeQualidade = () => escolhida ?? doAparelho();
   var qualidade = () => QUALIDADES[nomeQualidade()].n;
   var veste = () => {
@@ -16269,7 +16544,7 @@ ${moeda(796, 922)}${moeda(768, 934)}${moeda(806, 942)}</g>`);
   };
   var guarda2 = () => {
     try {
-      localStorage.setItem(KEY5, JSON.stringify({ ...v, ...escolhida && { qualidade: escolhida } }));
+      localStorage.setItem(KEY5, JSON.stringify({ ...v, ...!falas && { falas }, ...escolhida && { qualidade: escolhida } }));
     } catch {
     }
   };
@@ -16282,6 +16557,7 @@ ${moeda(796, 922)}${moeda(768, 934)}${moeda(806, 942)}</g>`);
   try {
     const s = JSON.parse(localStorage.getItem(KEY5)) || {};
     if (Object.hasOwn(QUALIDADES, s.qualidade)) escolhida = s.qualidade;
+    if (s.falas === false) falas = false;
     for (const k in v) if (Number.isFinite(s[k])) v[k] = Math.min(AJUSTES[k].max, Math.max(AJUSTES[k].min, s[k]));
   } catch {
   }
@@ -16309,9 +16585,10 @@ ${moeda(796, 922)}${moeda(768, 934)}${moeda(806, 942)}</g>`);
     const q = nomeQualidade();
     return `<div class="linguas quali" role="group" aria-label="${t("Qualidade visual")}"><span>${t("Qualidade visual")}</span>${Object.entries(QUALIDADES).map(([k, x]) => `<button class="btn men ${k === q ? "" : "sec"}" data-a="qualidade" data-v="${k}" aria-pressed="${k === q}">${x.nome}</button>`).join("")}<small>${QUALIDADES[q].texto}</small></div>`;
   };
-  var telaAjustes = () => `<div class="ajustes">${linguas()}${qualidades()}${Object.keys(AJUSTES).map(linha7).join("")}${temSom ? `<button class="btn men ${estaMudo() ? "sec" : ""}" data-a="mudo" aria-pressed="${!estaMudo()}">${estaMudo() ? t("Som desligado") : t("Som ligado")}</button>` : ""}<button class="btn men sec" data-a="padroes">${t("Voltar ao padrão")}</button></div>`;
+  var telaAjustes = () => `<div class="ajustes">${linguas()}${qualidades()}${Object.keys(AJUSTES).map(linha7).join("")}${temSom ? `<button class="btn men ${estaMudo() ? "sec" : ""}" data-a="mudo" aria-pressed="${!estaMudo()}">${estaMudo() ? t("Som desligado") : t("Som ligado")}</button>` : ""}<button class="btn men ${falas ? "" : "sec"}" data-a="falas" aria-pressed="${falas}">${falas ? t("Falas dos chefes ligadas") : t("Falas dos chefes desligadas")}</button><button class="btn men sec" data-a="padroes">${t("Voltar ao padrão")}</button></div>`;
   var padroes = () => {
     for (const k in AJUSTES) ajusta(k, AJUSTES[k].padrao);
+    mudaFalas(true);
     mudaQualidade(null);
   };
   function arrasta2(el) {
@@ -17464,6 +17741,7 @@ ${runs ? "" : `<p>${t("Sua ficha está em branco. Termine uma run e ela começa 
     an2(P, [{ transform: "scale(1)" }, { transform: "scale(1.42) rotate(-10deg)", offset: 0.4 }, { transform: "scale(.94) rotate(4deg)", offset: 0.7 }, { transform: "none" }], { duration: 620, easing: "ease-out" });
   }
   function marcas() {
+    if (sel) calaChefe();
     if (!V) return;
     const on = vivo2(), step = on && sel && !(sel.kind === "card" && !sel.arr && !sel.fixo) ? passo() : null;
     let algo = false;
@@ -18007,7 +18285,9 @@ ${runs ? "" : `<p>${t("Sua ficha está em branco. Termine uma run e ela começa 
       if (g2 !== ger) return;
       if (b.enemyId === "bruxa" && ev.t === "damage" && !golpe && L8[i + 1]?.t === "turn" && L8[i + 1].side === "player") usaHab();
       if (golpe && ev.t !== "damage") recolhe();
+      if (ev.t === "fall") comenta(ev);
       await (MOSTRA[ev.t] || (async (x) => desenha(x.snap)))(ev);
+      if (g2 === ger && ev.t !== "fall") comenta(ev);
       if (g2 === ger && diario.mostrou(ev)) pintaDiario();
     }
     if (golpe) recolhe();
@@ -18018,7 +18298,27 @@ ${runs ? "" : `<p>${t("Sua ficha está em branco. Termine uma run e ela começa 
   }
   var golpe = null;
   var jaJogouCriatura = false;
+  var conversa = null;
+  var calaChefe = () => document.querySelectorAll(".fala-chefe").forEach((e2) => e2.remove());
+  function diz2(momento2) {
+    const f = conversa && !demo && comFalas() && !sel && fala(conversa, momento2, b.sides.player.turns);
+    if (!f) return false;
+    calaChefe();
+    const e2 = document.createElement("div");
+    e2.className = "fala-chefe";
+    e2.setAttribute("role", "status");
+    e2.dataset.fala = f.id;
+    e2.textContent = f.texto;
+    st2.append(e2);
+    an2(e2, [{ transform: "scale(.4) rotate(5deg)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 240, easing: QUICA });
+    setTimeout(() => an2(e2, [{ opacity: 1 }, { opacity: 0 }], { duration: 200 }).then(() => e2.remove()), 2500);
+    return true;
+  }
+  function comenta(ev) {
+    if (ev.snap) motivos(ev, ev.snap).some(diz2);
+  }
   function usaHab() {
+    diz2("habilidade");
     const h = $2("#passivas .ri");
     if (!h) return;
     h.classList.remove("usa");
@@ -18240,8 +18540,8 @@ ${runs ? "" : `<p>${t("Sua ficha está em branco. Termine uma run e ela começa 
       const f = o4.el.querySelector(".fig"), G = CARDS[o4.id].tribute || CARDS[o4.id].cost > 3, luz5 = luzDe(o4.id);
       const p2 = an2(f, [{ transform: "translateY(-190px) scale(.4) rotate(-6deg)", easing: "cubic-bezier(.55,0,1,.45)" }, { transform: "translateY(0) scale(1.04,1.06)", offset: 0.45 }, { transform: "scale(1.13,.86)", offset: 0.58 }, { transform: "scale(.97,1.05)", offset: 0.78 }, { transform: "none" }], { duration: 560 });
       await esp2(250);
-      const [voz2, tom] = VOZES[o4.id] ?? [], fala = existe("inv_" + voz2);
-      fala ? som("inv_" + voz2, tom, 1.3) : som("carimbo");
+      const [voz2, tom] = VOZES[o4.id] ?? [], fala2 = existe("inv_" + voz2);
+      fala2 ? som("inv_" + voz2, tom, 1.3) : som("carimbo");
       treme2(G || luz5 ? 8 : 3);
       papeis2(XS[o4.l][o4.slot], YS[o4.l], luz5 ?? ["#b9a6c4", "#d8d3e3"], luz5 ? 18 : 8);
       await p2;
@@ -18608,7 +18908,7 @@ ${runs ? "" : `<p>${t("Sua ficha está em branco. Termine uma run e ela começa 
     },
     // Rodolf: anuncia o roubo e leva a carta para a mão dele.
     async steal(ev) {
-      som("chefe_semcabeca");
+      som("chefe_rodolf");
       usaHab();
       an2($2("#rival .figc"), [{ transform: "none" }, { transform: "translateY(16px) scale(1.12)", offset: 0.4 }, { transform: "none" }], { duration: 620 });
       treme2(7);
@@ -18627,7 +18927,7 @@ ${runs ? "" : `<p>${t("Sua ficha está em branco. Termine uma run e ela começa 
     },
     // Rodolf muda de fase: a coroa racha, pedaços de ouro voam e as passivas trocam de estado.
     async crown(ev) {
-      som("chefe_semcabeca");
+      som("chefe_rodolf", 0.9);
       treme2(ev.fase > 1 ? 12 : 8);
       desenha(ev.snap);
       papeis2(960, 60, ["#d9a53a", "#a8752a", "#ffe08a", "#c8283c"], 16);
@@ -18649,6 +18949,7 @@ ${runs ? "" : `<p>${t("Sua ficha está em branco. Termine uma run e ela começa 
       await esp2(calma ? 400 : 1700);
       const e2 = document.createElement("div");
       e2.className = "falsa";
+      calaChefe();
       e2.innerHTML = `<h1>${t("Dívida quitada!")}</h1><p>${t("Dez serviços cumpridos.")}</p>${QUITADO}`;
       st2.append(e2);
       som("vitoria");
@@ -18664,7 +18965,7 @@ ${runs ? "" : `<p>${t("Sua ficha está em branco. Termine uma run e ela começa 
     async rise(ev) {
       const T5 = document.querySelector(".falsa"), F2 = $2("#rival .figc"), nome = $2("#rplaca");
       paraGolpe(F2);
-      som("inv_minotauro", 0.6, 1.6);
+      som("chefe_javali");
       som("mina");
       figura = "";
       desenha(ev.snap);
@@ -19051,6 +19352,7 @@ ${runs ? "" : `<p>${t("Sua ficha está em branco. Termine uma run e ela começa 
     b.sides.player.name = t("Você");
     b.sides.enemy.name = E2.name;
     novaConta(volta2?.conta);
+    conversa = novaConversa(id, volta2?.luta);
     diario = novoDiario(volta2 && carregaDiario(run));
     abreDiario(false);
     if (run.debug?.half) b.sides.enemy.hp = Math.floor(b.sides.enemy.maxHp / 2);
@@ -19076,7 +19378,7 @@ ${runs ? "" : `<p>${t("Sua ficha está em branco. Termine uma run e ela começa 
     for (const k of [...U.keys()]) tiraU(k);
     for (const c of M2.values()) c.el.remove();
     M2.clear();
-    document.querySelectorAll(".salto,.pap,.vaga,.faixa,.corte-golpe,.pata-golpe,.holofotes,.notinha,.clarao,.mostra,.voa,.aponta,.falsa,.raios,.fxe").forEach((e2) => e2.remove());
+    document.querySelectorAll(".salto,.pap,.vaga,.faixa,.corte-golpe,.pata-golpe,.holofotes,.notinha,.clarao,.mostra,.voa,.aponta,.falsa,.raios,.fxe,.fala-chefe").forEach((e2) => e2.remove());
     $2("#cena").innerHTML = paisagem(CH[id][3]);
     $2("#prog h1").textContent = TITULOS[id];
     $2("#pedido").textContent = E2.mission;
@@ -19171,7 +19473,10 @@ ${runs ? "" : `<p>${t("Sua ficha está em branco. Termine uma run e ela começa 
       if (!e2.target.closest(".btn")) return;
       T5.className = "";
       T5.onclick = null;
-      if (g2 === ger) faz2(() => mulligan(b, [...troca3]));
+      if (g2 === ger) {
+        diz2("comeco");
+        faz2(() => mulligan(b, [...troca3]));
+      }
     };
   }
   var apontado = (k) => {
@@ -19235,7 +19540,9 @@ ${runs ? "" : `<p>${t("Sua ficha está em branco. Termine uma run e ela começa 
       apagaLuta(run);
       sincroniza();
     }
-    setTimeout(() => g2 === ger && vai2(won ? run.stage === "vitoria" ? "final" : "vitoria" : "derrota"), calma ? 50 : 700);
+    const segue2 = () => g2 === ger && vai2(won ? run.stage === "vitoria" ? "final" : "vitoria" : "derrota");
+    if (won && diz2("derrota")) leitura(1800).then(segue2);
+    else setTimeout(segue2, calma ? 50 : 700);
   }
   var salva = () => {
     if (run.debug) return;
@@ -19336,7 +19643,7 @@ ${liberou3 ? `<div class="liberou fim"><b>${t("Baralho liberado: {0}", CLASSES[r
         return `<button class="prod ${nao === t("Esgotado") ? "foi" : ""}" data-a="prod" data-v="${id}" ${nao ? "disabled" : ""}><div class="viu">${quadro2("loja_" + id)}</div><b>${o4.name}</b><span>${o4.text}</span><em aria-label="${t("{0} {0|moeda|moedas}", o4.cost)}">${nao && nao !== t("Esgotado") ? nao : moeda2(o4.cost)}</em>${nao === t("Esgotado") ? `<u>${t("Esgotado")}</u>` : ""}</button>`;
       }).join("")}</div>
 <div class="balcao"></div><div class="vende"><img src="${npc_atendente_default}" alt="${t("Atendente da guilda")}" draggable="false"></div><div class="fala">${falaLoja || FALAS2.oi}</div><div class="sacola">${l2.map((id) => mini(id, 0.42)).join("")}</div>
-<button class="btn" data-a="sai" style="left:645px;top:950px;translate:-50% 0;white-space:nowrap">${t("Seguir viagem")}</button>${run.debug ? '<div class="barra-teste"><button class="btn sec men" data-a="outraLoja">Repor a loja</button><button class="btn sec men" data-a="testaLoja">Mudar o teste</button><button class="btn sec men" data-a="vePassivas">Ver o que mudou</button></div>' : ""}`;
+<button class="btn" data-a="sai" style="left:645px;top:950px;translate:-50% 0;white-space:nowrap">${t("Seguir viagem")}</button><button class="btn sec men" data-a="baralho" style="left:80px;top:960px">${t("Ver baralho")}</button>${run.debug ? '<div class="barra-teste"><button class="btn sec men" data-a="outraLoja">Repor a loja</button><button class="btn sec men" data-a="testaLoja">Mudar o teste</button><button class="btn sec men" data-a="vePassivas">Ver o que mudou</button></div>' : ""}`;
     },
     especial: () => `${fundo("guilda")}<h1 style="left:0;right:0;top:60px;text-align:center">${t("Escolha uma carta especial")}</h1><div class="especiais">${run.offer.map((id, i) => `<div>${mini(id, 1.2, `data-a="especial" data-v="${i}"`)}</div>`).join("")}</div><button class="btn sec men" data-a="baralho" style="left:960px;top:950px;translate:-50% 0">${t("Ver baralho")}</button>`
   };
@@ -19362,7 +19669,10 @@ ${liberou3 ? `<div class="liberou fim"><b>${t("Baralho liberado: {0}", CLASSES[r
   };
   function pinta(n) {
     const luta = n === "luta";
-    if (!luta) demo = false;
+    if (!luta) {
+      demo = false;
+      calaChefe();
+    }
     tiraBalao();
     T_.hidden = luta;
     st2.classList.toggle("fora", !luta);
@@ -19707,6 +20017,12 @@ ${liberou3 ? `<div class="liberou fim"><b>${t("Baralho liberado: {0}", CLASSES[r
       ajustes();
       foca("qualidade", k);
     },
+    falas() {
+      mudaFalas();
+      if (!comFalas()) calaChefe();
+      ajustes();
+      $2("#cartas [data-a=falas]").focus({ preventScroll: true });
+    },
     idioma(k) {
       if (k !== idioma) {
         guardaIdioma(k);
@@ -19731,11 +20047,11 @@ ${liberou3 ? `<div class="liberou fim"><b>${t("Baralho liberado: {0}", CLASSES[r
       faz2(() => choose(b));
     },
     prod(id) {
-      const m = run.offer.show[id], tres = (a) => `<div class="grade">${m.map((c, i) => mini(c, 0.8, `data-a="${a}" data-v="${i}"`)).join("")}</div>`;
+      const m = run.offer.show[id], tres2 = (a) => `<div class="grade">${m.map((c, i) => mini(c, 0.8, `data-a="${a}" data-v="${i}"`)).join("")}</div>`;
       if (id === "remover") return abre2(t("Remover 1 carta"), t("Clique na carta que sai do baralho até o fim da run."), grade(run.deck, true), t("Voltar à loja"));
       if (id === "xerox") return abre2(t("Copiar 1 carta"), t("Clique na carta que você quer em dobro."), grade(run.deck.filter((c) => !CARDS[c].special), true, "copia"), t("Voltar à loja"));
-      if (id === "vitrine") return abre2(t("Vitrine"), t("Clique na carta que você quer levar."), tres("vitrine"), t("Voltar à loja"));
-      if (id === "especial") return abre2(t("Debaixo do balcão"), t("Clique na carta especial que você quer levar."), tres("balcao"), t("Voltar à loja"));
+      if (id === "vitrine") return abre2(t("Vitrine"), t("Clique na carta que você quer levar."), tres2("vitrine"), t("Voltar à loja"));
+      if (id === "especial") return abre2(t("Debaixo do balcão"), t("Clique na carta especial que você quer levar."), tres2("balcao"), t("Voltar à loja"));
       if (id === "passiva") return run.passives.length > 1 ? abre2(t("Qual passiva você devolve?"), t("A troca só vale depois de escolher a nova."), fichas3(run.passives, "devolve"), t("Voltar à loja")) : ACT.devolve(0);
       usaLoja(id);
     },
@@ -19960,6 +20276,11 @@ ${liberou3 ? `<div class="liberou fim"><b>${t("Baralho liberado: {0}", CLASSES[r
       trocaAba(v2);
       ACT.conquistas();
       foca("cqaba", v2);
+    },
+    cqfalta() {
+      soFalta();
+      ACT.conquistas();
+      foca("cqfalta", "");
     },
     cqtudo() {
       mostraTudo();

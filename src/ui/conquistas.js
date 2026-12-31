@@ -104,10 +104,13 @@ function item(id) {
 }
 // partes: as abas da janela da Guilda.
 export function telaConquistas(teste, partes = '') {
-  const feitas = l => l.filter(feito).length, da = k => ids.filter(id => CONQUISTAS[id].cat === k), bt = (a, v, x, on) => `<button class="btn men ${on ? '' : 'sec'}" data-a="${a}" data-v="${v}" aria-pressed="${on}">${x}</button>`;
-  return [t('Guilda'), '', `<div class="livro">${partes}<div>${Object.keys(CATEGORIAS).map(k => bt('cqaba', k, `${CATEGORIAS[k]} ${feitas(da(k))}/${da(k).length}`, k === aba)).join('')}</div>${teste ? `<div>${bt('cqtudo', '', tudo ? 'Mostrando todas (teste)' : 'Mostrar todas (teste)', tudo)}</div>` : ''}</div><p class="miudo">${t('{0} de {1} conquistas', feitas(ids), ids.length)}</p><div class="cqs">${cartoes(aba).map(item).join('')}</div>`];
+  const feitas = l => l.filter(feito).length, da = k => ids.filter(id => CONQUISTAS[id].cat === k), bt = (a, v, x, on) => `<button class="btn men ${on ? '' : 'sec'}" data-a="${a}" data-v="${v}" aria-pressed="${on}">${x}</button>`, lista = cartoes(aba).filter(id => !falta || !feito(id));
+  return [t('Guilda'), '', `<div class="livro">${partes}<div>${Object.keys(CATEGORIAS).map(k => bt('cqaba', k, `${CATEGORIAS[k]} ${feitas(da(k))}/${da(k).length}`, k === aba)).join('')}</div><div>${bt('cqfalta', '', t('Só o que falta'), falta)}</div>${teste ? `<div>${bt('cqtudo', '', tudo ? 'Mostrando todas (teste)' : 'Mostrar todas (teste)', tudo)}</div>` : ''}</div><p class="miudo">${t('{0} de {1} conquistas', feitas(ids), ids.length)}</p><div class="cqs">${lista.map(item).join('')}</div>${lista.length ? '' : `<p>${t('Nada falta aqui. Tudo feito nesta categoria.')}</p>`}`];
 }
 export const trocaAba = k => { aba = k; };
+// Filtro da janela: esconde as conquistas já feitas. Vale para todas as abas, até fechar o jogo.
+let falta = false;
+export const soFalta = () => { falta = !falta; };
 export const mostraTudo = () => { tudo = !tudo; };
 // Usar de novo o prêmio que já está em uso tira ele.
 export const temPremio = tem;

@@ -32,6 +32,8 @@ Coloque aqui os sons em `.mp3` com estes nomes e rode `npm run montar`.
 | `chefe_semcabeca` | Cavaleiro perde a cabeça |
 | `chefe_paladino` | Olhem pra Mim! |
 | `chefe_feiticeira` | Feiticeira sorteia uma magia |
+| `chefe_rodolf` | Rodolf rouba uma carta; a coroa racha |
+| `chefe_javali` | Rodolf se levanta como javali |
 | `chefe_lince` | Lince acha um item no baú |
 | `chefe_cobra`, `bote` | Cobra se esconde no barril; dá o bote |
 | `alarme`, `mina` | Alarme do quartel; mina que explode |

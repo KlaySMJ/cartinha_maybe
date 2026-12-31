@@ -544,7 +544,11 @@ Itens escolhidos por K. Nenhuma regra mudou. Testado no Chromium, em 1280x720 e 
 - **Sineta, regra de K:** aviso visual quando não resta jogada (balança, halo e placa amarela), sem nunca impedir de encerrar antes. Oferenda e Recuar disponíveis contam como jogada. `.fim`, em `jogo.css`.
 - **Nova run:** pede confirmação se há run salva (`contrata`).
 - **Ver baralho** também nos pacotes e na passiva. **Sair** também na loja e na carta especial.
-- **Ainda sem decisão de K:** prévia de dano, filtro "só o que falta" nas conquistas, progresso da descoberta na luta, gráfico de custos em Ver baralho, Fumaça e redução de dano juntas.
+- **Ver baralho** também na loja, e filtro **Só o que falta** nas conquistas (`soFalta`, em `conquistas.js`; vale para todas as abas até fechar o jogo).
+- **Falas dos chefes** (`src/ui/falas.js`, testes em `tests/falas.test.js`): balão à esquerda do chefe, como K pediu, por 2,5 s, sem clique e sem segurar a luta. Só a derrota espera 1,8 s antes da vitória, e um toque adianta. Rodolf fala a metade quando a coroa racha, e o javali não fala. Desliga em Ajustes. Lobo Solitário é emo e Alfa é "Chad", a pedido de K; as frases deles são nossas, para K avaliar. Cada fala tem id `chefe_momento`, para receber voz depois. Chefe novo precisa de falas, senão o teste falha.
+- **Vozes do ElevenLabs (31/12):** a horda do Rodolf inteira, `chefe_rodolf` e `chefe_javali`, e 13 criaturas da E-Ghoul. **Faltam 24 da E-Ghoul:** ex_academia, ursinho_suspeito, hamster_imortal, caramelo, ex_insistente, fantasma_espiao, amiga_gotica, cupido_demitido, ex_musico, ex_ciumento, ex_cidade, peixinho, jabuti, coelha_zumbi, cria_devorador, bad_boy, poeta_maldito, dragao_possessivo, fofoqueira, detetive, ex_vampiro, rainha_drama, noiva_carnical, cerberuszinho. O plano grátis limita gerações por minuto (umas 10 seguidas). Fluxo "Guild for Hire - vozes Rodolf e E-Ghoul", cerca de 5 créditos por som de 1,5 s. Só foram medidas, ninguém ouviu ainda.
+- **Recusado por K:** prévia de dano.
+- **Ainda sem decisão de K:** progresso da descoberta na luta, gráfico de custos em Ver baralho, Fumaça e redução de dano juntas.
 
 ## Depois
 

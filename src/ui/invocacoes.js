@@ -6,9 +6,9 @@ export const VOZES = {
   orc: ['ogro', 1.1], ogro: ['ogro', .9], trollzinho: ['troll', 1.35], trollpai: ['troll', .9], troll_demolidor: ['troll', .75], ciclope_confuso: ['ogro', .8], minotauro: ['minotauro', 1], golemlama: ['golem', 1],
   // Gente
   cavaleiro: ['armadura', 1], escudeiro: ['armadura', 1.2], capanga: ['corrida', 1], figurante: ['aplauso', 1], substituto: ['pop_gente', 1], aposentado: ['velho', 1], mochileira: ['mochila', 1], cauboi: ['cauboi', 1], golpista: ['moedas', 1], suporte: ['telefone', 1],
-  // E-Ghoul (emprestadas)
-  contatinho: ['pop_gente', .85], namorado_vampiro: ['vampiro', 1.1], ex_ghost: ['fantasma', .9], bff: ['pop_gente', 1.2], fantasminha: ['fantasma', 1.3],
-  aparicao: ['fantasma', 1.1], furao: ['rato', .85], ex_nerd: ['goblin', 1.2], amiga_falsa: ['cobra', 1.1], crush_zumbi: ['troll', 1.3], ex_academia: ['ogro', 1], ex_toxico: ['gosma', .9], cachorrinho: ['cachorro', 1.3], ursinho_suspeito: ['urso', 1.35], hamster_imortal: ['rato', 1.35], caramelo: ['cachorro', 1], poodle_inferno: ['cachorro', .8],
+  // E-Ghoul (parte ainda emprestada: ex_academia, ursinho, hamster, caramelo e da linha do ex_insistente em diante)
+  contatinho: ['contatinho', 1], namorado_vampiro: ['namorado', 1], ex_ghost: ['ex_ghost', 1], bff: ['bff', 1], fantasminha: ['fantasminha', 1],
+  aparicao: ['aparicao', 1], furao: ['furao', 1], ex_nerd: ['nerd', 1], amiga_falsa: ['amiga_falsa', 1], crush_zumbi: ['crush_zumbi', 1], ex_academia: ['ogro', 1], ex_toxico: ['ex_toxico', 1], cachorrinho: ['cachorrinho', 1], ursinho_suspeito: ['urso', 1.35], hamster_imortal: ['rato', 1.35], caramelo: ['cachorro', 1], poodle_inferno: ['poodle', 1],
   ex_insistente: ['telefone', .9], fantasma_espiao: ['espia', 1.1], amiga_gotica: ['corvo', .9], cupido_demitido: ['arco', 1.15], ex_musico: ['baixo', 1.1], ex_ciumento: ['minotauro', 1.25], ex_cidade: ['mochila', .9], peixinho: ['praia', 1.3], jabuti: ['tartaruga', .85], coelha_zumbi: ['filhote', 1.3], cria_devorador: ['gosma', 1.25],
   bad_boy: ['dragao', 1.1], poeta_maldito: ['caderno', .85], dragao_possessivo: ['dragao', .8], fofoqueira: ['taverneira', 1.2], detetive: ['luneta', .9], ex_vampiro: ['vampiro', .85], rainha_drama: ['pop_gente', 1.35], noiva_carnical: ['necromante', 1.25], cerberuszinho: ['lobo', 1.25],
   // Clã
@@ -46,8 +46,8 @@ export const VOZES = {
   // Rodada 9: turma do avesso e missões puladas (vozes emprestadas, até existirem as próprias)
   peixe_pernas: ['praia', 1.2], potro: ['cavalo_escovado', 1.3], morcego_pe: ['morcego', .8], tartaruga_barriga: ['tartaruga', .9], cavalo_gente: ['cavalo_trevas', 1.15], lobisomem: ['lobo', .8], valdir: ['pop_gente', .75], espelho_torto: ['espelho', .8], centauro_normal: ['centauro', .9], duas_frentes: ['cavalo_madeira', .85],
   pergaminho: ['caderno', 1.1], seta: ['popup', 1], lootinho: ['mochila', 1], papagaio: ['corvo', 1.25], missao_sec: ['ingressos', .9], missao_prin: ['falcao', .7], sabio: ['velho', .9], spoiler: ['taverneira', 1.15], dragao_frase: ['dragao', .9],
-  // Horda do Rodolf: sons emprestados, mais graves
-  armeiro: ['ferramentas', .85], guarda_espinhos: ['armadura', .8], arqueiro_horda: ['arco', .85], cavaleiro_javali: ['minotauro', .85], irmao1: ['ogro', 1.1], irmao2: ['ogro', 1], irmao3: ['ogro', .85], carrasco: ['ogro', .75], condenado: ['golem', .85], capita: ['ogro', .95], campeao_rei: ['minotauro', .7], recruta_orc: ['ogro', 1.25],
+  // Horda do Rodolf
+  armeiro: ['orc_armeiro', 1], guarda_espinhos: ['orc_espinhos', 1], arqueiro_horda: ['orc_arco', 1], cavaleiro_javali: ['javali', 1], irmao1: ['orc_irmao', 1.12], irmao2: ['orc_irmao', 1], irmao3: ['orc_irmao', .88], carrasco: ['carrasco', 1], condenado: ['condenado', 1], capita: ['capita', 1], campeao_rei: ['campeao_rei', 1], recruta_orc: ['orc_recruta', 1],
   // Baralhos novos (vozes emprestadas, até existirem as próprias)
   minhoca: ['gosma', 1.45], perdigueiro: ['cachorro', .9], pescador: ['velho', .95], avestruz: ['praia', .9], mamute: ['carroca', .85], figurinhas: ['pop_gente', 1.15], safari: ['cauboi', .9], domadora: ['velho', 1.15], balao: ['praia', 1.3], elefante: ['ogro', .8], campeao: ['kiai', 1.1], skatista: ['patinete', .9], costureira: ['tesoura', 1.1],
   baiacu: ['ninja', 1.25], garcom: ['espia', .8], sushiman: ['ninja', .9], critica: ['espia', 1.1], vigilancia: ['ninja', .7], rival: ['kiai', .85], bigorna_estima: ['bigorna', 1.15], primo: ['ninja', .8], cao_busca: ['cachorro', 1.2],

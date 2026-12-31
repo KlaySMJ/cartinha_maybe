@@ -45,8 +45,9 @@ import CENA from './arte/cen_ratos.webp';
 import { cena } from './cenas.js';
 import { som, musica, temMusica, existe, preparaVozes, calaMusica, interrompe, preparaMusica, temSom, estaMudo, alternaSom } from './som.js';
 import { VOZES } from './invocacoes.js';
-import { confereAgora, contaAtual, contaPassiva, costas, encerra, ficha, mostraTudo, novaConta, somDaSineta, telaConquistas, tituloEmUso, toqueNaSineta, trocaAba, usaPremio, vesteCartas, vestePremios, vigia } from './conquistas.js';
-import { arrasta, mudaQualidade, padroes, qualidade, telaAjustes, velocidade } from './ajustes.js';
+import { confereAgora, contaAtual, contaPassiva, costas, encerra, ficha, mostraTudo, soFalta, novaConta, somDaSineta, telaConquistas, tituloEmUso, toqueNaSineta, trocaAba, usaPremio, vesteCartas, vestePremios, vigia } from './conquistas.js';
+import { fala, motivos, novaConversa } from './falas.js';
+import { arrasta, comFalas, mudaFalas, mudaQualidade, padroes, qualidade, telaAjustes, velocidade } from './ajustes.js';
 import { carimbo, celaDescoberta, descobertaPresa, doMes, escolhaPoder, listaCaracteristicas, listaChefes, moeda, novidades, partesGuilda, poderSolto, prepara, seletor, telaClasses, telaDia, telaFicha, telaQuadro, textoDoDia, trocaAbaFicha } from './guilda.js';
 import { ICONES } from './poderes.js';
 import { ligaNevoa } from './nevoa.js';
@@ -227,6 +228,7 @@ function tchan(pw) {
   if (!pw || carregado) return; carregado = true; const P = $('#poder'); P.classList.remove('tchan'); void P.offsetWidth; P.classList.add('tchan'); an(P, [{ transform: 'scale(1)' }, { transform: 'scale(1.42) rotate(-10deg)', offset: .4 }, { transform: 'scale(.94) rotate(4deg)', offset: .7 }, { transform: 'none' }], { duration: 620, easing: 'ease-out' });
 }
 function marcas() {
+  if (sel) calaChefe();
   if (!V) return; const on = vivo(), step = on && sel && !(sel.kind === 'card' && !sel.arr && !sel.fixo) ? passo() : null; let algo = false;
   const alvos = new Set(step && step.kind !== 'slot' ? step.valid : []), esc = new Set(sel ? [sel.uid, ...(sel.tributes || []), ...(sel.targets || [])] : []);
   st.classList.toggle('mirando', !!step && (alvos.size > 0));
@@ -388,10 +390,19 @@ function entrevista() {
   }
   abre(t('Entrevista em Grupo'), t('Clique na criatura que vai para a sua mão. As outras voltam para o fundo do baralho.'), `<div class="grade">${b.escolha.cartas.map(c => mini(c.id, .8, CARDS[c.id].type === 'criatura' ? `data-a="contratado" data-v="${c.uid}"` : 'disabled')).join('')}</div>`, t('Não levar ninguém')); $('#cartas .btn:last-child').dataset.a = 'ninguem'; }
 const foto = () => { const { events, ...r } = b; return structuredClone(r); };
-async function toca(g) { const L = b.events.splice(0); for (const [i, ev] of L.entries()) { if (g !== ger) return; if (b.enemyId === 'bruxa' && ev.t === 'damage' && !golpe && L[i + 1]?.t === 'turn' && L[i + 1].side === 'player') usaHab(); if (golpe && ev.t !== 'damage') recolhe(); await (MOSTRA[ev.t] || (async x => desenha(x.snap)))(ev); if (g === ger && diario.mostrou(ev)) pintaDiario(); } if (golpe) recolhe(); if (g === ger && L.length && !b.winner && !demo) { confereAgora(run); if (L.some(x => x.t === 'power')) salva(); } }
+async function toca(g) { const L = b.events.splice(0); for (const [i, ev] of L.entries()) { if (g !== ger) return; if (b.enemyId === 'bruxa' && ev.t === 'damage' && !golpe && L[i + 1]?.t === 'turn' && L[i + 1].side === 'player') usaHab(); if (golpe && ev.t !== 'damage') recolhe(); if (ev.t === 'fall') comenta(ev); await (MOSTRA[ev.t] || (async x => desenha(x.snap)))(ev); if (g === ger && ev.t !== 'fall') comenta(ev); if (g === ger && diario.mostrou(ev)) pintaDiario(); } if (golpe) recolhe(); if (g === ger && L.length && !b.winner && !demo) { confereAgora(run); if (L.some(x => x.t === 'power')) salva(); } }
 let golpe = null, jaJogouCriatura = false;
 // Acende a habilidade do chefe quando ela acontece: pisca o ícone da primeira passiva dele.
-function usaHab() { const h = $('#passivas .ri'); if (!h) return; h.classList.remove('usa'); void h.offsetWidth; h.classList.add('usa'); }
+// Fala do chefe: um balão à esquerda dele. Não recebe clique, não segura a luta e some quando o jogador escolhe um alvo. As frases ficam em falas.js.
+let conversa = null;
+const calaChefe = () => document.querySelectorAll('.fala-chefe').forEach(e => e.remove());
+function diz(momento) {
+  const f = conversa && !demo && comFalas() && !sel && fala(conversa, momento, b.sides.player.turns); if (!f) return false; calaChefe();
+  const e = document.createElement('div'); e.className = 'fala-chefe'; e.setAttribute('role', 'status'); e.dataset.fala = f.id; e.textContent = f.texto; st.append(e);
+  an(e, [{ transform: 'scale(.4) rotate(5deg)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 240, easing: QUICA }); setTimeout(() => an(e, [{ opacity: 1 }, { opacity: 0 }], { duration: 200 }).then(() => e.remove()), 2500); return true;
+}
+function comenta(ev) { if (ev.snap) motivos(ev, ev.snap).some(diz); }
+function usaHab() { diz('habilidade'); const h = $('#passivas .ri'); if (!h) return; h.classList.remove('usa'); void h.offsetWidth; h.classList.add('usa'); }
 // Dano no jogador: a tela inteira treme, mais forte quanto maior o golpe. Sem garra e sem clarão, a pedido de K.
 function acertaTela(n) {
   const f = Math.min(26, 11 + n * 2.5); pulo($('#eu .vida'));
@@ -576,25 +587,25 @@ const MOSTRA = {
   },
   // Rodolf: anuncia o roubo e leva a carta para a mão dele.
   async steal(ev) {
-    som('chefe_semcabeca'); usaHab(); an($('#rival .figc'), [{ transform: 'none' }, { transform: 'translateY(16px) scale(1.12)', offset: .4 }, { transform: 'none' }], { duration: 620 }); treme(7);
+    som('chefe_rodolf'); usaHab(); an($('#rival .figc'), [{ transform: 'none' }, { transform: 'translateY(16px) scale(1.12)', offset: .4 }, { transform: 'none' }], { duration: 620 }); treme(7);
     const L = ev.target && lugar(ev.target); if (ev.target) tiraU(ev.target);
     const A = L ? { x: L.x, y: L.y } : ev.what === 'arma' ? { x: 436, y: 806 } : { x: 960, y: 900 }, f = mk(ev.id), at = (x, y, z) => `translate(${x}px,${y}px) scale(${z})`; f.style.cssText += ';left:-150px;top:-225px;z-index:74'; f.classList.add('mostra'); st.append(f); if (ev.what === 'arma') $('#arma').hidden = true; else desenha(ev.snap);
     faixa(t('É meu!'), 1000); await an(f, [{ transform: at(A.x, A.y, .2) }, { transform: at(700, 540, .8), offset: .3 }, { transform: at(700, 540, .8), offset: .72, easing: 'cubic-bezier(.6,0,.9,.6)' }, { transform: at(960, 190, .12) }], { duration: 1300, easing: SAI }); f.remove(); desenha(ev.snap);
   },
   // Rodolf muda de fase: a coroa racha, pedaços de ouro voam e as passivas trocam de estado.
   async crown(ev) {
-    som('chefe_semcabeca'); treme(ev.fase > 1 ? 12 : 8); desenha(ev.snap); papeis(960, 60, ['#d9a53a', '#a8752a', '#ffe08a', '#c8283c'], 16); usaHab();
+    som('chefe_rodolf', .9); treme(ev.fase > 1 ? 12 : 8); desenha(ev.snap); papeis(960, 60, ['#d9a53a', '#a8752a', '#ffe08a', '#c8283c'], 16); usaHab();
     an($('#rival .figc'), [{ transform: 'none' }, { transform: 'translateY(18px) scale(1.14)', offset: .35 }, { transform: 'translateY(6px) scale(1.04)', offset: .6 }, { transform: 'none' }], { duration: 760 }); await faixa(ev.texto, 1100);
   },
   // A falsa vitória: ele cai, tudo para, o "Quitado" começa a descer e o javali quebra a tela.
   async fall(ev) {
     desenha(ev.snap); const F = $('#rival .figc'); figura = '_caido'; if (golpe) recolhe(); await esp(200); calaMusica(true); som('gaveta'); preparaMusica('musica_javali');
     F.animate([{ transform: 'none', filter: 'none' }, { transform: 'translateY(30px) rotate(-6deg)', filter: 'saturate(.4)', offset: .4 }, { transform: 'translateY(190px) rotate(-14deg) scale(.9)', filter: 'saturate(0) brightness(.5)', opacity: 0 }], { duration: calma ? 1 : 1300, easing: 'ease-in', fill: 'forwards' }); await esp(calma ? 400 : 1700);
-    const e = document.createElement('div'); e.className = 'falsa'; e.innerHTML = `<h1>${t('Dívida quitada!')}</h1><p>${t('Dez serviços cumpridos.')}</p>${QUITADO}`; st.append(e); som('vitoria'); await an(e, [{ opacity: 0 }, { opacity: 1 }], { duration: 500 });
+    const e = document.createElement('div'); e.className = 'falsa'; calaChefe(); e.innerHTML = `<h1>${t('Dívida quitada!')}</h1><p>${t('Dez serviços cumpridos.')}</p>${QUITADO}`; st.append(e); som('vitoria'); await an(e, [{ opacity: 0 }, { opacity: 1 }], { duration: 500 });
     const Q = e.querySelector('.quitado'); await esp(700); Q.style.opacity = 1; await an(Q, [{ transform: 'rotate(-14deg) scale(3.4)', opacity: 0 }, { transform: 'rotate(-14deg) scale(1.7)', opacity: 1 }], { duration: 620, easing: 'ease-in' }); Q.style.transform = 'rotate(-14deg) scale(1.7)'; interrompe('vitoria'); await esp(calma ? 300 : 750);
   },
   async rise(ev) {
-    const T = document.querySelector('.falsa'), F = $('#rival .figc'), nome = $('#rplaca'); paraGolpe(F); som('inv_minotauro', .6, 1.6); som('mina'); figura = ''; desenha(ev.snap);
+    const T = document.querySelector('.falsa'), F = $('#rival .figc'), nome = $('#rplaca'); paraGolpe(F); som('chefe_javali'); som('mina'); figura = ''; desenha(ev.snap);
     nome.textContent = t('Rodolf, a Fera'); const P = [...document.querySelectorAll('#passivas .ri')].at(-1); if (P) { P.innerHTML = quadro('p_javali'); P.setAttribute('aria-label', PASSIVES.javali.name); }
     $('#rival').classList.add('fera'); $('#cena').classList.add('fera'); if (!calma) st.animate([0, 1, -1, .8, -.7, .5, -.3, 0].map(y => ({ translate: `${y * 16}px ${y * 26}px` })), { duration: 620 });
     if (T) { T.classList.add('quebra'); T.insertAdjacentHTML('beforeend', '<svg viewBox="0 0 1920 1080"><path d="M960 200L700 0M960 200L420 330L0 300M960 200L760 620L520 1080M960 200L1130 640L1080 1080M960 200L1500 420L1920 380M960 200L1240 0M420 330L300 700L0 820M1500 420L1560 760L1920 900M760 620L1130 640M300 700L520 1080M1560 760L1400 1080"/></svg>'); }
@@ -730,10 +741,10 @@ function adianta() {
 }
 function comeca() {
   adianto++; // a luta começou: o que falta carrega na hora
-  ger++; const g = ger, id = enemyOf(run), E = ENEMIES[id], volta = run.debug || naDemonstracao(run) ? null : carregaLuta(run); demo = naDemonstracao(run); b = demo ? lutaTutorial(run) : volta?.luta ?? createBattle({ ...lutaDe(run), record: true }); b.sides.player.name = t('Você'); b.sides.enemy.name = E.name; /* luta salva em outro idioma */ novaConta(volta?.conta); diario = novoDiario(volta && carregaDiario(run)); abreDiario(false); if (run.debug?.half) b.sides.enemy.hp = Math.floor(b.sides.enemy.maxHp / 2);
+  ger++; const g = ger, id = enemyOf(run), E = ENEMIES[id], volta = run.debug || naDemonstracao(run) ? null : carregaLuta(run); demo = naDemonstracao(run); b = demo ? lutaTutorial(run) : volta?.luta ?? createBattle({ ...lutaDe(run), record: true }); b.sides.player.name = t('Você'); b.sides.enemy.name = E.name; /* luta salva em outro idioma */ novaConta(volta?.conta); conversa = novaConversa(id, volta?.luta); diario = novoDiario(volta && carregaDiario(run)); abreDiario(false); if (run.debug?.half) b.sides.enemy.hp = Math.floor(b.sides.enemy.maxHp / 2);
   calaMusica(false); $('#rival').classList.remove('fera'); $('#cena').classList.remove('fera'); if (run.debug?.mao) { const { player: p, enemy: e } = b.sides; p.deck.push(...p.hand); p.hand = run.debug.mao.map(k => ({ uid: b.nextUid++, id: k })); p.maxMana = 6; e.maxMana = 3; } // Testar cartas: mão escolhida, 7 de mana e inimigo com 4
 
-  golpe?.fim?.(); $('#eu').classList.remove('avanca'); $('#rival').classList.remove('avanca'); sel = null; golpe = null; vagaJogada = null; busy = true; foco(null); dica(''); for (const k of [...U.keys()]) tiraU(k); for (const c of M.values()) c.el.remove(); M.clear(); document.querySelectorAll('.salto,.pap,.vaga,.faixa,.corte-golpe,.pata-golpe,.holofotes,.notinha,.clarao,.mostra,.voa,.aponta,.falsa,.raios,.fxe').forEach(e => e.remove());
+  golpe?.fim?.(); $('#eu').classList.remove('avanca'); $('#rival').classList.remove('avanca'); sel = null; golpe = null; vagaJogada = null; busy = true; foco(null); dica(''); for (const k of [...U.keys()]) tiraU(k); for (const c of M.values()) c.el.remove(); M.clear(); document.querySelectorAll('.salto,.pap,.vaga,.faixa,.corte-golpe,.pata-golpe,.holofotes,.notinha,.clarao,.mostra,.voa,.aponta,.falsa,.raios,.fxe,.fala-chefe').forEach(e => e.remove());
   $('#cena').innerHTML = paisagem(CH[id][3]); $('#prog h1').textContent = TITULOS[id]; $('#pedido').textContent = E.mission; $('#rplaca').textContent = E.name; $('#rival .figc').innerHTML = chefe(id); $('#rival').classList.toggle('inteiro', id === 'ratos'); $('#rival').setAttribute('aria-label', E.name);
   vestePremios(CLASSES[run.cls].name); $('#eu').dataset.cls = run.cls; $('#eu .figh').innerHTML = `<img src="${HER[run.cls]}" alt="" draggable="false">`; $('#poder .ic').innerHTML = ICONES[b.poder ?? run.cls]; carregado = false; $('#poder').classList.remove('tchan'); $('#arma').dataset.uid = $('#rarma').dataset.uid = ''; jaJogouCriatura = false;
   const P = $('#passivas'); P.innerHTML = ''; selos.clear(); const add = (i, x, y, ri) => { const e = document.createElement('button'); e.className = ri ? 'extra ri' : 'extra'; e.style.cssText = `left:${x}px;top:${y}px`; e.innerHTML = ri ? quadro(ri) : quadro('p_' + i); e.setAttribute('aria-label', segredo(i) ? t('Passiva secreta') : PASSIVES[i].name); P.append(e); dicaObj(e, () => [segredo(i) ? '?' : PASSIVES[i].name, segredo(i) ? t('Ninguém voltou para contar.') : PASSIVES[i].text + explica(PASSIVES[i].text), ri ? 1560 : x, ri ? 206 : 740]); };
@@ -745,7 +756,7 @@ function comeca() {
   if (volta) { T.className = ''; T.onclick = null; for (const c of M.values()) c.novo = false; setTimeout(() => g === ger && faz(() => {}), 500); return; } // luta retomada: sem troca inicial
   T.innerHTML = `<div class="cx"><h2>${t('Sua mão inicial')}</h2><p>${t('Clique nas cartas que quer trocar. Só dá para trocar uma vez.')}</p><div class="grade">${H.map(c => mini(c.id, H.length > 4 ? .8 : .95, `data-u="${c.uid}" aria-pressed="false"`)).join('')}</div><button class="btn">${t('Começar a luta')}</button></div>`; T.className = 'on'; T.querySelector('.btn').focus({ preventScroll: true });
   T.onclick = async e => { const c = e.target.closest('.mc'); if (c) { const u = +c.dataset.u; troca.has(u) ? troca.delete(u) : troca.add(u); c.classList.toggle('vai'); c.setAttribute('aria-pressed', troca.has(u)); T.querySelector('.btn').textContent = troca.size ? t('Trocar {0} e começar', troca.size) : t('Começar a luta'); return; }
-    if (!e.target.closest('.btn')) return; T.className = ''; T.onclick = null; if (g === ger) faz(() => mulligan(b, [...troca])); };
+    if (!e.target.closest('.btn')) return; T.className = ''; T.onclick = null; if (g === ger) { diz('comeco'); faz(() => mulligan(b, [...troca])); } };
 }
 // ---------- tutorial ----------
 // O que a fala aponta, na mesa.
@@ -764,7 +775,7 @@ async function demonstra() {
 // Só quem nunca jogou, neste aparelho ou na conta, e ainda não respondeu.
 const novato = () => !jaJogou() && !tutorialVisto() && !Object.keys(ficha.dias).length && !Object.values(ficha.perfil).some(p => p.runs);
 let liberou = false; // a vitória que acabou de acontecer liberou o baralho novo da classe
-function fim() { const g = ger, p = b.sides.player, won = b.winner === 'player'; busy = true; marcas(); liberou = won && !!CLASSES[run.cls].novo && b.enemyId === UNLOCK_ENEMY && !run.debug && !liberado(run.cls); if (liberou) { libera(run.cls); if (!run.dia) run.novas = true; } liberou3 = won && !!CLASSES[run.cls].terceiro && run.round === LAST_ROUND && !run.debug && !tem3(run.cls); if (won && run.round === LAST_ROUND && !run.debug) libera3(run.cls); (won ? winBattle : loseBattle)(run, { enemyId: b.enemyId, won, turns: p.turns, hp: Math.max(0, p.hp), reason: b.endReason }); confereAgora(run, { b, venceu: won }); encerra(run); salva(); if (!run.debug) { apagaLuta(run); sincroniza(); } setTimeout(() => g === ger && vai(won ? (run.stage === 'vitoria' ? 'final' : 'vitoria') : 'derrota'), calma ? 50 : 700); }
+function fim() { const g = ger, p = b.sides.player, won = b.winner === 'player'; busy = true; marcas(); liberou = won && !!CLASSES[run.cls].novo && b.enemyId === UNLOCK_ENEMY && !run.debug && !liberado(run.cls); if (liberou) { libera(run.cls); if (!run.dia) run.novas = true; } liberou3 = won && !!CLASSES[run.cls].terceiro && run.round === LAST_ROUND && !run.debug && !tem3(run.cls); if (won && run.round === LAST_ROUND && !run.debug) libera3(run.cls); (won ? winBattle : loseBattle)(run, { enemyId: b.enemyId, won, turns: p.turns, hp: Math.max(0, p.hp), reason: b.endReason }); confereAgora(run, { b, venceu: won }); encerra(run); salva(); if (!run.debug) { apagaLuta(run); sincroniza(); } const segue = () => g === ger && vai(won ? (run.stage === 'vitoria' ? 'final' : 'vitoria') : 'derrota'); if (won && diz('derrota')) leitura(1800).then(segue); else setTimeout(segue, calma ? 50 : 700); }
 
 /* ---------- salvamento ---------- */
 const salva = () => { if (run.debug) return; if (run.stage === 'passiva' && !run.passives.length && !run.dia) lembraPassivas(run.cls, run.offer); saveRun(run); }, salvaRun = () => loadRun();
@@ -822,7 +833,7 @@ ${liberou3 ? `<div class="liberou fim"><b>${t('Baralho liberado: {0}', CLASSES[r
     return `${fundo('guilda')}<h1 style="left:70px;top:50px">${t('Loja da guilda')}</h1><div class="bolsa" aria-label="${t('{0} {0|moeda|moedas} na bolsa.', n)}">${moeda(n)}<span>${n ? run.round < 9 ? t('O que sobrar fica na bolsa.') : t('É a última loja da run.') : t('A bolsa está vazia.')}</span></div>
 <div class="prateleira">${options.map(id => { const o = SHOP[id], nao = whyNotShop(run, id); return `<button class="prod ${nao === t('Esgotado') ? 'foi' : ''}" data-a="prod" data-v="${id}" ${nao ? 'disabled' : ''}><div class="viu">${quadro('loja_' + id)}</div><b>${o.name}</b><span>${o.text}</span><em aria-label="${t('{0} {0|moeda|moedas}', o.cost)}">${nao && nao !== t('Esgotado') ? nao : moeda(o.cost)}</em>${nao === t('Esgotado') ? `<u>${t('Esgotado')}</u>` : ''}</button>`; }).join('')}</div>
 <div class="balcao"></div><div class="vende"><img src="${ATENDENTE}" alt="${t('Atendente da guilda')}" draggable="false"></div><div class="fala">${falaLoja || FALAS.oi}</div><div class="sacola">${l.map(id => mini(id, .42)).join('')}</div>
-<button class="btn" data-a="sai" style="left:645px;top:950px;translate:-50% 0;white-space:nowrap">${t('Seguir viagem')}</button>${run.debug ? '<div class="barra-teste"><button class="btn sec men" data-a="outraLoja">Repor a loja</button><button class="btn sec men" data-a="testaLoja">Mudar o teste</button><button class="btn sec men" data-a="vePassivas">Ver o que mudou</button></div>' : ''}`; },
+<button class="btn" data-a="sai" style="left:645px;top:950px;translate:-50% 0;white-space:nowrap">${t('Seguir viagem')}</button><button class="btn sec men" data-a="baralho" style="left:80px;top:960px">${t('Ver baralho')}</button>${run.debug ? '<div class="barra-teste"><button class="btn sec men" data-a="outraLoja">Repor a loja</button><button class="btn sec men" data-a="testaLoja">Mudar o teste</button><button class="btn sec men" data-a="vePassivas">Ver o que mudou</button></div>' : ''}`; },
   especial: () => `${fundo('guilda')}<h1 style="left:0;right:0;top:60px;text-align:center">${t('Escolha uma carta especial')}</h1><div class="especiais">${run.offer.map((id, i) => `<div>${mini(id, 1.2, `data-a="especial" data-v="${i}"`)}</div>`).join('')}</div><button class="btn sec men" data-a="baralho" style="left:960px;top:950px;translate:-50% 0">${t('Ver baralho')}</button>`,
 };
 // Frases da atendente, por opção usada.
@@ -839,7 +850,7 @@ const foca = (a, v) => $(`#cartas [data-a=${a}][data-v="${v}"]`)?.focus({ preven
 // Só recarrega com o menu na tela e nenhuma janela aberta por cima. A run e a luta já estão salvas.
 const noMenu = () => !T_.hidden && !!T_.querySelector('.logo') && !$('#cartas').classList.contains('on'), confereVersao = () => { if (noMenu()) atualiza(noMenu); };
 function pinta(n) {
-  const luta = n === 'luta'; if (!luta) demo = false; tiraBalao(); T_.hidden = luta; st.classList.toggle('fora', !luta); $('#abrehist').hidden = !luta; if (!luta) abreDiario(false); $('#sair').hidden = !['luta', 'missao', 'quadro', 'pacotes', 'passiva', 'especial', 'loja'].includes(n); [...st.children].forEach(e => { if (!['tela', 'insp', 'cartas', 'pasta', 'sair', 'ajustes'].includes(e.id)) e.inert = !luta; }); const ganhou = n === 'vitoria' || n === 'final'; if (luta) { musica(musicaDaLuta()); return comeca(); } adianto++; musica(n === 'loja' ? 'musica_loja' : 'musica', ganhou || n === 'derrota' ? 3 : 0); ger++; T_.innerHTML = `<div class="pal">${TELA[n]()}${medidor(n)}</div>`;
+  const luta = n === 'luta'; if (!luta) { demo = false; calaChefe(); } tiraBalao(); T_.hidden = luta; st.classList.toggle('fora', !luta); $('#abrehist').hidden = !luta; if (!luta) abreDiario(false); $('#sair').hidden = !['luta', 'missao', 'quadro', 'pacotes', 'passiva', 'especial', 'loja'].includes(n); [...st.children].forEach(e => { if (!['tela', 'insp', 'cartas', 'pasta', 'sair', 'ajustes'].includes(e.id)) e.inert = !luta; }); const ganhou = n === 'vitoria' || n === 'final'; if (luta) { musica(musicaDaLuta()); return comeca(); } adianto++; musica(n === 'loja' ? 'musica_loja' : 'musica', ganhou || n === 'derrota' ? 3 : 0); ger++; T_.innerHTML = `<div class="pal">${TELA[n]()}${medidor(n)}</div>`;
   const P = (q, k, o) => T_.querySelectorAll(q).forEach((e, i) => e.animate(k, { fill: 'backwards', duration: seco() ? 1 : 520, delay: seco() ? 0 : i * 130 + (o || 150), easing: 'cubic-bezier(.34,1.4,.64,1)' }));
   if (n === 'missao' || n === 'quadro') confereAgora(run); if (n === 'missao') adianta(); if (n === 'menu') { confereVersao(); sincroniza(); }
   const S = { vitoria: 'vitoria', final: 'vitoria', derrota: 'lampada', pacotes: 'maquina', passiva: 'maquina', especial: 'maquina', loja: 'sineta', quadro: 'papel' }[n]; if (S) setTimeout(som, 350, S);
@@ -907,7 +918,7 @@ const ACT = {
   async copiadia() { const txt = textoDoDia(hoje(), run?.dia && ['vitoria', 'derrota'].includes(run.stage) && !T_.querySelector('.folhadia') ? run : null), B = T_.querySelector('[data-a=copiadia]'); let foi = false; try { await navigator.clipboard.writeText(txt); foi = true; } catch { const A = document.createElement('textarea'); A.value = txt; document.body.append(A); A.select(); try { foi = document.execCommand('copy'); } catch { /* sem cópia */ } A.remove(); } B.textContent = foi ? t('Copiado!') : t('Não deu. Copie o texto acima.'); },
   guilda: () => ACT.gaba('ficha'), gaba(v) { if (v === 'conquistas') ACT.conquistas(); else { trocaAbaFicha(v === 'ficha' ? 'resumo' : v); ACT.ficha(); } foca('gaba', v); },
   ficha() { abre(...telaFicha()); }, fichaaba(v) { trocaAbaFicha(v); ACT.ficha(); foca('fichaaba', v); }, poepremio(v) { if (ficha.uso[CONQUISTAS[v].premio.tipo] !== v) usaPremio(v); som(...(CONQUISTAS[v].premio.tipo === 'sineta' ? somDaSineta() : ['caneta'])); ACT.ficha(); foca('poepremio', v); }, tirapremio(t) { if (ficha.uso[t]) usaPremio(ficha.uso[t]); ACT.ficha(); foca('tirapremio', t); },
-  padroes() { padroes(); ajustes(); }, qualidade(k) { mudaQualidade(k); ajustes(); foca('qualidade', k); }, idioma(k) { if (k !== idioma) { guardaIdioma(k); location.reload(); } }, mudo: () => trocaSom(), contratado(u) { fechaCartas(); faz(() => choose(b, +u)); }, marca(u) { marcaEscolha(+u); }, pronto() { const l = marcadas; fechaCartas(); faz(() => choose(b, l)); }, ninguem() { fechaCartas(); faz(() => choose(b)); },
+  padroes() { padroes(); ajustes(); }, qualidade(k) { mudaQualidade(k); ajustes(); foca('qualidade', k); }, falas() { mudaFalas(); if (!comFalas()) calaChefe(); ajustes(); $('#cartas [data-a=falas]').focus({ preventScroll: true }); }, idioma(k) { if (k !== idioma) { guardaIdioma(k); location.reload(); } }, mudo: () => trocaSom(), contratado(u) { fechaCartas(); faz(() => choose(b, +u)); }, marca(u) { marcaEscolha(+u); }, pronto() { const l = marcadas; fechaCartas(); faz(() => choose(b, l)); }, ninguem() { fechaCartas(); faz(() => choose(b)); },
   prod(id) {
     const m = run.offer.show[id], tres = a => `<div class="grade">${m.map((c, i) => mini(c, .8, `data-a="${a}" data-v="${i}"`)).join('')}</div>`;
     if (id === 'remover') return abre(t('Remover 1 carta'), t('Clique na carta que sai do baralho até o fim da run.'), grade(run.deck, true), t('Voltar à loja'));
@@ -950,7 +961,7 @@ const ACT = {
   notas() { abre(...telaNotas()); }, ntaba(v) { mudaNota({ aba: v }); ACT.notas(); foca('ntaba', v); }, ntgrupo(v) { mudaNota({ grupo: v }); ACT.notas(); foca('ntgrupo', v); }, ntdia(v) { mudaNota({ nota: +v }); ACT.notas(); foca('ntdia', v); },
   lparte(v) { livro.parte = v; ACT.livro(); foca('lparte', v); }, lpas(v) { livro.pas = v; ACT.livro(); foca('lpas', v); },
   laba(v) { Object.assign(livro, { aba: v, sub: 0, ini: 0 }); ACT.livro(); foca('laba', v); }, lsub(v) { Object.assign(livro, { sub: +v, ini: 0 }); ACT.livro(); }, lini(v) { livro.ini = +v; ACT.livro(); },
-  conquistas() { abre(...telaConquistas(TESTE, partesGuilda('conquistas'))); }, cqaba(v) { trocaAba(v); ACT.conquistas(); foca('cqaba', v); }, cqtudo() { mostraTudo(); ACT.conquistas(); foca('cqtudo', ''); }, cqusa(v) { usaPremio(v); ACT.conquistas(); foca('cqusa', v); },
+  conquistas() { abre(...telaConquistas(TESTE, partesGuilda('conquistas'))); }, cqaba(v) { trocaAba(v); ACT.conquistas(); foca('cqaba', v); }, cqfalta() { soFalta(); ACT.conquistas(); foca('cqfalta', ''); }, cqtudo() { mostraTudo(); ACT.conquistas(); foca('cqtudo', ''); }, cqusa(v) { usaPremio(v); ACT.conquistas(); foca('cqusa', v); },
   sair() { fechaCartas(); if (sel) cancela(); noJogar = false; vai('menu'); },
 };
 for (const q of ['#tela', '#cartas']) $(q).addEventListener('click', e => { const x = e.target.closest('[data-a]'); if (x) { if (!indo) ACT[x.dataset.a](x.dataset.v); } else { const c = e.target.closest('.mc'); if (c) insp(c.dataset.c, null, daNota(c)); } });
