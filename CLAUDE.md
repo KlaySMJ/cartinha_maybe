@@ -558,6 +558,11 @@ Pedido de K, depois de uma revisão do projeto. Nenhuma regra mudou.
 - **Toque no celular:** Ajustes, Sair, Histórico e Conta têm área de uns 44x37 px em 844x390 (eram 23x23), com o mesmo desenho e mais espaço entre eles. Por isso o medidor de moedas e a esteira foram ajustados. Fim de `jogo.css`, só com `.cel`.
 - **Caixa do baralho:** nome longo encolhe (`--l`, o número de letras), e a descrição de três linhas cabe também em 1280x720.
 
+## Testes no GitHub e medição (01/01/2027)
+
+- **Testes automáticos:** `.github/workflows/testes.yml` roda a cada envio: monta, `npm test` e confere se o `dist` corresponde ao `src`.
+- **Medição:** `docs/medicao-0101.md`. Treino refeito e gravado. **`vitorias.js` não foi trocado**: a tabela nova muda as moedas de Feiticeira, Medusa, Paladino e Arqueira, aprovadas por K. **Falta K decidir** isso, o começo fácil (rodadas 1 a 3 em 96% ou mais) e o Shinobi, agora a classe mais fraca (47% das runs).
+
 ## Depois
 
 - **Ajustes pontuais:** feitos.
