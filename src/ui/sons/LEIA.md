@@ -49,6 +49,7 @@ Coloque aqui os sons em `.mp3` com estes nomes e rode `npm run montar`.
 | `musica_mimico`, `musica_disco`, `musica_vampiro` | Temas dos chefes da rodada 4 |
 | `musica_medusa`, `musica_flautista`, `musica_semcabeca` | Temas dos chefes da rodada 6 |
 | `musica_paladino`, `musica_feiticeira`, `musica_arqueira` | Temas dos chefes da rodada 7 |
+| `musica_lince`, `musica_cobra` | Temas dos chefes da rodada 8 |
 | `musica_loja` | Música da loja |
 | `musica_final` | Música da luta da última rodada, seja qual for o chefe |
 | `musica_luta` | Música das lutas |

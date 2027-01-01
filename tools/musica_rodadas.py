@@ -532,5 +532,67 @@ def arqueira(): # Aventura de mira ruim: a flecha sai bonita, acerta o lado erra
     mira('flu',24,TA,.8); x.line('brs',24,TA,.6,-1,-.2,.85); x.line('mar',24,TA,.4,0,.3); x.line('brs',32,TB,.65,-1,-.25)
     x.out('musica_arqueira',.32,.8,.68,.45)
 
-T={'escolhas':escolhas,'ratos':ratos,'lobo':lobo,'slime':slime,'goblins':goblins,'esqueletos':esqueletos,'cogumelo':cogumelo,'bruxa':bruxa,'troll':troll,'alfa':alfa,'mimico':mimico,'disco':disco,'vampiro':vampiro,'medusa':medusa,'flautista':flautista,'semcabeca':semcabeca,'paladino':paladino,'feiticeira':feiticeira,'arqueira':arqueira}
+def lince(): # Perseguição numa loja de vasos. No meio ele anda na ponta dos pés entre os que sobraram. Não adianta.
+    x=M(172,48); A='Em Em C D Em Em Am B7'; B='G D Am Em C G F#m7b5 B7'
+    TA='E5:.5 G5:.5 B5:.5 G5:.5 A5:.5 G5:.5 E5:1 | D5:.5 E5:.5 G5:.5 E5:.5 B4:2 | C5:.5 E5:.5 G5:.5 E5:.5 C6:1 B5:1 | A5:1 F#5:.5 A5:.5 D5:2 | E5:.5 G5:.5 B5:.5 G5:.5 A5:.5 B5:.5 D6:1 | B5:1 G5:.5 B5:.5 E5:2 | C6:.5 B5:.5 A5:.5 G5:.5 A5:1 C6:1 | B5:1 D#5:1 F#5:1 B4:1'
+    TB='B5:2 D6:1 G5:1 | A5:1.5 F#5:.5 D5:2 | C5:1 E5:1 A5:1.5 B5:.5 | G5:3 -:1 | E5:1 G5:1 C6:2 | B5:1.5 A5:.5 G5:2 | A5:1 C6:1 E6:1 C6:1 | B5:2 D#6:2'
+    for i,c in enumerate(f'{A} {A} {B} {A} {B} {A}'.split()):
+        t=i*4; s=i//8; k=i%8; r=at(ch(c)[0],33); V=voz(c,55)
+        if s==3: # na ponta dos pés
+            x.a('plk',t,.4,r+12,1,0,.3); x.a('plk',t+2,.4,at(ch(c)[0]+7,40),.85,0,.3); [x.a('shk',t+q,1,0,.8,.3) for q in (1,3)]
+            [x.a('mar',t+q,.1,98 if q%2 else 93,.2,.4) for q in range(4)]
+            if k in(2,5): [x.a('epn',t+2+q*(.16+.02*q),.1,90-(q%2),.3*(1-q*.09),.5) for q in range(8)]                 # um vaso balança
+            if k==6: x.a('swl',t,4,0,.6); [x.a('snr',t+2+q/4,1,0,.12+q*.05,0,20) for q in range(8)]
+            if k==7: x.a('vas',t+1,1,84,1.25,.4); [x.a('vas',t+1.5+q*.5,1,80+q*3,.8,-.6+q*.3) for q in range(5)]; x.a('tai',t+1,1,29,1.2)
+            continue
+        for q,kk in enumerate((0,0,12,0,7,0,10 if ch(c)[1][1]==3 or len(ch(c)[1])>3 else 9,7)): x.a('bas',t+q/2,.4,r+(kk if r+kk<50 else 0),2 if q%2==0 else 1.5)
+        for q,v in ((0,1),(.75,.6),(2.5,.9),(3.25,.5)) if i%2 else ((0,1),(1.5,.7),(2.5,.9)): x.a('kck',t+q,1,0,v)
+        for q,v in ((1,.9),(3,.95),(1.75,.3),(2.25,.3),(3.75,.35)): x.a('snr',t+q,1,0,v,.1,17)
+        [x.a('hat',t+q/2,1,0,1 if q%2==0 else .6,.3) for q in range(8)]
+        for q in range(16): x.a('plk',t+q/4,.18,V[(0,1,2,1,0,2,1,2)[q%8]]+12*(q%8==5),.7 if q%4==0 else .45,-.45 if q%2 else .45,.9)
+        if s in(1,2,4,5): [[x.a('brs',t+q,.28,m,.65,(j-1)*.5) for j,m in enumerate(V)] for q in ((0,1.5) if i%2 else (0,2.5))]
+        if s in(2,4): [x.a('str',t,3.9,m+12,.4,(j-1)*.5,1600) for j,m in enumerate(V)]
+        if s==5: [x.a('cho',t,3.9,m+12,.4,(j-1)*.5) for j,m in enumerate(V)]
+        if k in(3,7): x.a('vas',t+3,1,82+x.R.randrange(8),.75,x.R.uniform(-.8,.8))                                       # mais um
+        if k==0: x.a('crs',t,1,0,.8,.3)
+    x.line('mar',0,TA,1,0,.1); x.line('plk',0,TA,.8,0,-.2,.9,1)
+    for b in (8,40): x.line('brs',b,TA,.95,0,.1,.85); x.line('str',b,TA,.6,0,.3,.9,2400); x.line('mar',b,TA,.6,0,-.3)
+    for b in (16,32): x.line('brs',b,TB,1,0,.1); x.line('brs',b,TB,.7,-1,-.25); x.line('str',b,TB,.5,0,.35,1,2600)
+    x.line('plk',24,TA,.7,-1,.1,.5,.5)
+    x.out('musica_lince',.28,.78,.56,.5)
+
+def cobra(): # Espião dentro de um barril: guitarra grave, bongôs, chocalho e rádio. No meio ele fica bem quietinho.
+    x=M(132,40); A='Em Em Em Em Am Em F#m7b5 B7'; B='Am Am Em Em C C B7 B7'
+    TA='E3:1 G3:.5 B3:.5 Bb3:1 A3:.5 G3:.5 | E3:1.5 F#3:.5 G3:2 | E3:1 G3:.5 B3:.5 D4:1 C#4:.5 B3:.5 | Bb3:4 | A3:1 C4:.5 E4:.5 Eb4:1 D4:.5 C4:.5 | B3:1.5 G3:.5 E3:2 | F#3:1 A3:1 C4:1 B3:.5 A3:.5 | B3:3 -:1'
+    TB='E5:3 D5:.5 C5:.5 | A4:4 | B4:1.5 G4:.5 E5:2 | D#5:1 E5:1 B4:2 | C5:1 E5:1 G5:1.5 F#5:.5 | E5:3 C5:1 | D#5:1 F#5:1 A5:1.5 G5:.5 | F#5:4'
+    LI=(59,60,61,60)                                                                                                 # a linha que sobe e desce por dentro
+    for i,c in enumerate(f'{A} {A} {B} {A} {B}'.split()):
+        t=i*4; s=i//8; k=i%8; r=at(ch(c)[0],33); V=voz(c,55)
+        if s==3: # é só um barril
+            x.a('bas',t,.5,r,1.6); x.a('bas',t+1.5,.4,r,1.1); [x.a('shk',t+q,1,0,.7,.3) for q in (1,3)]
+            if k%2==0: [x.a('mar',t+2+q,.1,45,.9,-.2) for q in ((0,.5) if k%4 else (0,.33,.66))]                       # toc, toc
+            if k in(1,5): [x.a('epn',t+2+q*.25,.12,93+(q%2)*4,.3,.6) for q in range(4)]; x.a('swl',t+3,.8,0,.4)        # rádio
+            if k in(3,7): [x.a('shk',t+2+q/8,1,0,.5+q*.05,.4) for q in range(12)]                                     # chocalho
+            if k>3: x.a('str',t,3.9,r+24,.3+(k-4)*.1,.3,600+k*100)
+            if k==7: x.a('swl',t,3.5,0,.9); [x.a('tai',t+3+q/4,1,(45,41,36,31)[q],.9,-.5+q*.3) for q in range(4)]
+            continue
+        for q,kk in ((0,0),(1,0),(1.5,0),(2,7),(3,7),(3.5,10)): x.a('bas',t+q,.42,r+(kk if r+kk<47 else 0),2.1)
+        for q,m,v in ((0,45,.6),(.75,52,.4),(1.5,52,.55),(2.25,45,.4),(2.5,52,.5),(3,45,.55),(3.5,52,.5),(3.75,52,.35)): x.a('tai',t+q,1,m,v,-.35 if m==45 else .35)
+        [x.a('hat',t+q,1,0,v,.3) for q,v in ((0,.7),(1,1),(1.66,.6),(2,.7),(3,1),(3.66,.6))]
+        x.a('kck',t,1,0,.8); x.a('kck',t+2.5,1,0,.6); [x.a('snr',t+q,1,0,.4,.1,20) for q in (1,3)]
+        if c=='Em': # acorde com a linha cromática
+            for m in (52,LI[i%4],64,67): x.a('str',t,3.8,m,.36,(m%5-2)*.2,900)
+        else: [x.a('str',t,3.8,m,.36,(j-1)*.5,900) for j,m in enumerate(V)]
+        if s in(1,2,4) and i%2: [[x.a('brs',t+q,.18,m+12,.7,(j-1)*.5) for j,m in enumerate(V)] for q in (2.5,3.5)]
+        if k==3 and s<2: [x.a('mar',t+2+q/2,.5,(76,79,82,83)[q],.55,.4) for q in range(4)]
+        if k==7: [x.a('shk',t+2+q/8,1,0,.6+q*.05,.4) for q in range(14)]                                             # chocalho avisa
+        if s==4 and k==7: x.a('swl',t,3,0,.8); x.a('tai',t+3,1,29,1.2); [x.a('brs',t+3,.3,m,.8,(m-50)*.03) for m in (35,47,54,57,63)]  # bote
+        if k==0: x.a('crs',t,1,0,.6,.3)
+    for b in (0,8): x.line('plk',b,TA,1.15,0,0,1.1,1); x.line('plk',b,TA,.42,1,.3,1,1)
+    x.line('mar',8,TA,.6,1,-.3)
+    for b in (16,32): x.line('brs',b,TB,1,0,.1); x.line('str',b,TB,.6,0,.3,1,2200)
+    x.line('brs',32,TB,.7,-1,-.25); x.line('epn',24,TA,.5,1,.1,.8,eco=.35)
+    x.out('musica_cobra',.34,.81,.72,.45)
+
+T={'escolhas':escolhas,'ratos':ratos,'lobo':lobo,'slime':slime,'goblins':goblins,'esqueletos':esqueletos,'cogumelo':cogumelo,'bruxa':bruxa,'troll':troll,'alfa':alfa,'mimico':mimico,'disco':disco,'vampiro':vampiro,'medusa':medusa,'flautista':flautista,'semcabeca':semcabeca,'paladino':paladino,'feiticeira':feiticeira,'arqueira':arqueira,'lince':lince,'cobra':cobra}
 for k in sys.argv[1:] or T: T[k]()
