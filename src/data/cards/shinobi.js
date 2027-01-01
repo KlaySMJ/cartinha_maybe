@@ -5,7 +5,7 @@ import { arma, campo, criatura, magia } from './helpers.js';
 // reach (arma): o herói não sofre dano de volta ao atacar criaturas com ela
 export const shinobi = {
   // Fichas
-  kunai: arma('Kunai', '🗡️', 0, 1, 1, { token: true, fine: 'Sempre tem uma. Ninguém sabe de onde sai.' }),
+  kunai: arma('Kunai', '🗡️', 0, 1, 2, { token: true, fine: 'Sempre tem uma. Ninguém sabe de onde sai.' }),
   clone_ficha: criatura('Clone de Amostra', '👥', 0, 1, 1, { token: true, fine: 'Válido enquanto durarem os estoques.' }),
 
   // Deck inicial
@@ -47,7 +47,7 @@ export const shinobi = {
   bumerangue: magia('Bumerangue Duvidoso', '🪃', 1, 'Arremesso em uma criatura.', { arch: 'arremesso', target: ['criatura'], fine: 'Volta sempre. Nem sempre para você.', play: g => { g.throwAt(g.targets[0]); } }),
   acertou: magia('Acertou, Ganhou', '🎯', 2, 'Arremesso em uma criatura. Se ela morrer, compre 2 cartas.', { arch: 'arremesso', target: ['criatura'], fine: 'O urso de pelúcia do prêmio é mais caro que a barraca.', play: g => { if (g.throwAt(g.targets[0])) g.draw(2); } }),
   jogar_fora: magia('Jogar a Arma Fora', '🚮', 2, 'Quebre sua arma. Cause o ataque dela +2 a uma criatura inimiga. O dano que sobrar atinge o herói inimigo.', { arch: 'arremesso', target: ['inimiga'], fine: 'Funciona melhor em filme do que na garantia.', play: g => { g.throwAt(g.targets[0], { quebra: true, extra: 2, sobra: true }); } }),
-  colecionadora: criatura('Colecionadora de Kunais', '🎒', 2, 2, 3, { arch: 'arremesso', text: 'Uma vez por turno, quando sua arma quebrar, equipe uma Kunai 1/1.', fine: 'Tem todas. Menos a dourada, e disso não se fala.', onBreak: g => { if (!g.side.weapon && g.once()) g.equipWeapon('kunai'); } }),
+  colecionadora: criatura('Colecionadora de Kunais', '🎒', 2, 2, 3, { arch: 'arremesso', text: 'Uma vez por turno, quando sua arma quebrar, equipe uma Kunai 1/2.', fine: 'Tem todas. Menos a dourada, e disso não se fala.', onBreak: g => { if (!g.side.weapon && g.once()) g.equipWeapon('kunai'); } }),
   malabarista: criatura('Malabarista de Facas', '🤹', 3, 3, 3, { arch: 'arremesso', text: 'Quando você faz um Arremesso, cause 1 de dano a um inimigo aleatório.', fine: 'Começou com dez facas e dez dedos. Ainda tem as facas.', onThrow: g => g.damage(g.randomFoe(), 1) }),
   caixa_kunais: campo('Caixa de Kunais', '🧰', 2, 'Por 3 turnos: no início do seu turno, arremesse uma Kunai em um inimigo aleatório. Ela causa 1 de dano e não gasta sua arma.', { arch: 'arremesso', turns: 3, fine: 'Contém 12 unidades. Contou 11? Olhe para trás.', onStart: g => { g.throwAt(g.randomFoe(), { kunai: true }); } }),
 };

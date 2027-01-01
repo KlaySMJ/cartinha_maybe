@@ -284,7 +284,7 @@ Um ninja dramático de um clã que perdeu espaço para câmeras de segurança. *
 - **Oferenda:** bônus maior quando a criatura é sacrificada, e você compra 1 carta. Vale para todas as cartas com Oferenda. Uma vez por turno, sem custo, o Shinobi pode sacrificar uma criatura com Oferenda. Tributá-la também ativa o efeito. **[S36]**
 - **Fumaça:** cada carga anula por completo a próxima vez que o herói receberia dano. Máximo de 3. **[S37]** Era "esquiva" na nossa conversa, e troquei o nome para não confundir com o antigo Esquivo, hoje Ímpeto.
 
-- **Passiva, Sempre Tem uma Kunai:** se um efeito melhorar sua arma e você não tiver uma, equipe uma Kunai 1/1 (1 de ataque, 1 uso), que já recebe a melhoria. Bônus "Em campo" não criam kunai, senão ela seria infinita. **[S38]** Além disso, seu herói sofre 1 de dano a menos ao atacar criaturas com uma arma.
+- **Passiva, Sempre Tem uma Kunai:** se um efeito melhorar sua arma e você não tiver uma, equipe uma Kunai 1/2 (1 de ataque, 2 usos), que já recebe a melhoria. Bônus "Em campo" não criam kunai, senão ela seria infinita. **[S38]** Além disso, seu herói sofre 1 de dano a menos ao atacar criaturas com uma arma.
 - **Poder heroico, Passo das Sombras:** neste turno, seu ataque com arma pode atingir o herói mesmo com a mesa ocupada. *Requisito:* melhorar a arma 3 vezes, sem contar "Em campo". *Recarga:* 3.
 
 | Qtd. | Carta | Tipo | Custo | Atributos e texto |
@@ -1287,7 +1287,7 @@ Para as recompensas funcionarem, foi preciso criar cartas e passivas que não es
 | Arremesso | Bumerangue Duvidoso | Magia comum | 1 | Arremesso em uma criatura. |
 | Arremesso | Acertou, Ganhou | Magia comum | 2 | Arremesso em uma criatura. Se ela morrer, compre 2 cartas. |
 | Arremesso | Jogar a Arma Fora | Magia comum | 2 | Quebre sua arma. Cause o ataque dela +2 a uma criatura inimiga. O dano que sobrar atinge o herói inimigo. |
-| Arremesso | Colecionadora de Kunais | Criatura | 2 | 2/3. Uma vez por turno, quando sua arma quebrar, equipe uma Kunai 1/1. |
+| Arremesso | Colecionadora de Kunais | Criatura | 2 | 2/3. Uma vez por turno, quando sua arma quebrar, equipe uma Kunai 1/2. |
 | Arremesso | Malabarista de Facas | Criatura | 3 | 3/3. Quando você faz um Arremesso, cause 1 de dano a um inimigo aleatório. |
 | Arremesso | Caixa de Kunais | Magia de campo | 2 | Por 3 turnos: no início do seu turno, arremesse uma Kunai em um inimigo aleatório. Ela causa 1 de dano e não gasta sua arma. |
 

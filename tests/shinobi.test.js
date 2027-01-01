@@ -83,6 +83,7 @@ test('melhorar sem arma equipa a Kunai já melhorada', () => {
   assert.equal(p.weapon.id, 'kunai');
   assert.equal(B.getWeaponAtk(b, 'player'), 3);
   B.heroAttack(b, 'hero:enemy');
+  assert.equal(p.weapon.dur, 1, 'Kunai 1/2: aguenta dois ataques'); p.heroAttacks = p.weapon.attacks = 1; B.heroAttack(b, 'hero:enemy');
   assert.equal(p.weapon, null);
   assert.ok(!p.discard.some(c => c.id === 'kunai'), 'a Kunai some, sem ir para o descarte');
 });

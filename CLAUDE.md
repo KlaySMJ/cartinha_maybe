@@ -593,6 +593,15 @@ Escolha de K no lugar de Juros sobre Juros: cada chefe ganha também a passiva d
 - **Medição (216 lutas, mesmas rodadas):** SS 72%, SSS antigo 68%, Chefe Promovido 60%. As mais duras parecem Imitação e Clonagem, mas são só 12 lutas de cada.
 - **Tela da missão:** duas etiquetas embaixo do retrato, que fica menor; no Rei dos Ratos elas vão lado a lado, à direita.
 
+## Kunai 1/2 no Shinobi (01/01/2027)
+
+Escolha de K para reforçar o Shinobi, que caiu com o primeiro turno sem compra. A Kunai era 1/1. Vale na passiva da classe e na Colecionadora. O Cinto Cheio continua dando uma Kunai 2/2; com a Kunai Premium, ela fica 2/3.
+
+- **Medição (96 runs, nível rápido, margem de 10 pontos; nela o Cinto dava 2/3), runs vencidas:** hoje 27%, Kunai 1/2 40% (baralhos 34/38/47).
+- **Testado e não aplicado:** arma nova herdar ataque e durabilidade da antiga (44%, **recusado por K: muito forte**), herdar só o ataque (36%), no máximo +2 (32%), trocar de arma comprar 1 carta (41%), sofrer 2 a menos ao atacar criaturas (38%), armas iniciais com +1 de durabilidade (27%), +2 de vida (29%), começar com uma Kunai (23%).
+- **Pista que fica:** trocar de arma apaga as melhorias, então a segunda arma encalha na mão (Katana jogada em 17% das vezes).
+- **Simulador:** em casos raros, o jogador simulado repete uma jogada planejada com um alvo que já saiu e para com "Alvo inválido". É defeito de `tools/jogador.mjs`, não do jogo.
+
 ## Depois
 
 - **Ajustes pontuais:** feitos.

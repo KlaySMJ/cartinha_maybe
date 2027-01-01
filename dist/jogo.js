@@ -203,7 +203,7 @@
   // src/data/cards/shinobi.js
   var shinobi = {
     // Fichas
-    kunai: arma("Kunai", "🗡️", 0, 1, 1, { token: true, fine: "Sempre tem uma. Ninguém sabe de onde sai." }),
+    kunai: arma("Kunai", "🗡️", 0, 1, 2, { token: true, fine: "Sempre tem uma. Ninguém sabe de onde sai." }),
     clone_ficha: criatura("Clone de Amostra", "👥", 0, 1, 1, { token: true, fine: "Válido enquanto durarem os estoques." }),
     // Deck inicial
     aprendiz: criatura("Aprendiz do Clã", "🥋", 1, 2, 2, { arch: "golpe", text: "Oferenda: sua arma recebe +2 de ataque.", fine: "Mensalidade do clã em atraso. Aceita pagar com serviço.", offer: { text: "+2 de ataque", use: (g2) => g2.improve({ atk: 2 }) } }),
@@ -261,7 +261,7 @@
     jogar_fora: magia("Jogar a Arma Fora", "🚮", 2, "Quebre sua arma. Cause o ataque dela +2 a uma criatura inimiga. O dano que sobrar atinge o herói inimigo.", { arch: "arremesso", target: ["inimiga"], fine: "Funciona melhor em filme do que na garantia.", play: (g2) => {
       g2.throwAt(g2.targets[0], { quebra: true, extra: 2, sobra: true });
     } }),
-    colecionadora: criatura("Colecionadora de Kunais", "🎒", 2, 2, 3, { arch: "arremesso", text: "Uma vez por turno, quando sua arma quebrar, equipe uma Kunai 1/1.", fine: "Tem todas. Menos a dourada, e disso não se fala.", onBreak: (g2) => {
+    colecionadora: criatura("Colecionadora de Kunais", "🎒", 2, 2, 3, { arch: "arremesso", text: "Uma vez por turno, quando sua arma quebrar, equipe uma Kunai 1/2.", fine: "Tem todas. Menos a dourada, e disso não se fala.", onBreak: (g2) => {
       if (!g2.side.weapon && g2.once()) g2.equipWeapon("kunai");
     } }),
     malabarista: criatura("Malabarista de Facas", "🤹", 3, 3, 3, { arch: "arremesso", text: "Quando você faz um Arremesso, cause 1 de dano a um inimigo aleatório.", fine: "Começou com dez facas e dez dedos. Ainda tem as facas.", onThrow: (g2) => g2.damage(g2.randomFoe(), 1) }),
@@ -1568,7 +1568,7 @@
       bumerangue: ["Dubious Boomerang", "Throw at a creature."],
       acertou: ["Hit It, Win It", "Throw at a creature. If it dies, draw 2 cards."],
       jogar_fora: ["Toss the Weapon", "Break your weapon. Deal its attack +2 as damage to an enemy creature. Excess damage hits the enemy hero."],
-      colecionadora: ["Kunai Collector", "Once per turn, when your weapon breaks, equip a 1/1 Kunai."],
+      colecionadora: ["Kunai Collector", "Once per turn, when your weapon breaks, equip a 1/2 Kunai."],
       malabarista: ["Knife Juggler", "When you make a Throw, deal 1 damage to a random enemy."],
       caixa_kunais: ["Box of Kunais", "For 3 turns: at the start of your turn, throw a Kunai at a random enemy. It deals 1 damage and doesn't wear out your weapon."],
       popup_ficha: ["Pop-up", ""],
@@ -2055,7 +2055,7 @@
       folga: ["Covering a Shift", "Once per battle, when your last creature in play dies, summon two 1/1 Substitutes."],
       fila: ["Waiting List", "When your third creature dies each battle, draw 2 cards."],
       boasvindas: ["Welcome Kit", "The first creature you equip each battle gains an extra +1/+1, and you draw 1 card."],
-      kunai_inata: ["Always Have a Kunai", "If an effect upgrades your weapon and you don't have one, equip a 1/1 Kunai, which gets the upgrade right away. Your hero takes 1 less damage when attacking creatures with a weapon."],
+      kunai_inata: ["Always Have a Kunai", "If an effect upgrades your weapon and you don't have one, equip a 1/2 Kunai, which gets the upgrade right away. Your hero takes 1 less damage when attacking creatures with a weapon."],
       bainha: ["Reinforced Sheath", "Weapons from your deck enter with +1 durability."],
       kunai_premium: ["Premium Kunai", "Your Kunai enters with +1 attack and +1 durability."],
       cortina: ["Grand Entrance", "Start each battle with 2 Smoke."],
@@ -3492,6 +3492,10 @@
       "No celular, os botões do topo são mais fáceis de tocar.": "On phones, the buttons at the top are easier to tap.",
       "Invoque duas Cabras 2/1 com Atropelar.": "Summon two 2/1 Goats with Trample.",
       "Quando um Pedregulho dele mata uma criatura, restaura 1 de vida.": "When one of his Boulders kills a creature, restores 1 health.",
+      "Uma vez por turno, quando sua arma quebrar, equipe uma Kunai 1/1.": "Once per turn, when your weapon breaks, equip a 1/1 Kunai.",
+      "Se um efeito melhorar sua arma e você não tiver uma, equipe uma Kunai 1/1, que já recebe a melhoria. Seu herói sofre 1 de dano a menos ao atacar criaturas com uma arma.": "If an effect upgrades your weapon and you don't have one, equip a 1/1 Kunai, which gets the upgrade right away. Your hero takes 1 less damage when attacking creatures with a weapon.",
+      "Classes mais fortes": "Stronger classes",
+      "Shinobi: a Kunai agora é 1/2 e dura um ataque a mais. Vale para a passiva Sempre Tem uma Kunai e para a Colecionadora de Kunais.": "Shinobi: the Kunai is now 1/2 and lasts one more attack. This applies to the Always Have a Kunai passive and to the Kunai Collector.",
       "Chefes mais fortes": "Stronger bosses",
       "Medusa de Ressaca: a cada 3 turnos, também destrói sua criatura com mais ataque.": "Hungover Medusa: every 3 turns, she also destroys your creature with the highest attack.",
       "Disco Voador: a Abdução virou Clonagem. Ele devolve sua criatura mais forte para a mão e fica com um clone 3/3 dela.": "Flying Saucer: Abduction became Cloning. It returns your strongest creature to your hand and keeps a 3/3 clone of it.",
@@ -3778,7 +3782,7 @@
       bumerangue: ["Búmeran Dudoso", "Lanzamiento contra una criatura."],
       acertou: ["Si Aciertas, Ganas", "Lanzamiento contra una criatura. Si muere, roba 2 cartas."],
       jogar_fora: ["Tirar el Arma", "Rompe tu arma. Inflige su ataque +2 a una criatura enemiga. El daño que sobre golpea al héroe enemigo."],
-      colecionadora: ["Coleccionista de Kunais", "Una vez por turno, cuando tu arma se rompa, equipa un Kunai 1/1."],
+      colecionadora: ["Coleccionista de Kunais", "Una vez por turno, cuando tu arma se rompa, equipa un Kunai 1/2."],
       malabarista: ["Malabarista de Cuchillos", "Cuando haces un Lanzamiento, inflige 1 de daño a un enemigo aleatorio."],
       caixa_kunais: ["Caja de Kunais", "Por 3 turnos: al inicio de tu turno, haz un Lanzamiento de Kunai contra un enemigo aleatorio. Inflige 1 de daño y no gasta tu arma."],
       popup_ficha: ["Pop-up", ""],
@@ -4265,7 +4269,7 @@
       folga: ["Cubrir el Turno", "Una vez por combate, cuando muera tu última criatura en juego, invoca dos Suplentes 1/1."],
       fila: ["Lista de Espera", "Cuando muera tu tercera criatura en cada combate, roba 2 cartas."],
       boasvindas: ["Kit de Bienvenida", "La primera criatura que equipes en cada combate recibe +1/+1 adicional, y robas 1 carta."],
-      kunai_inata: ["Siempre Hay un Kunai", "Si un efecto mejora tu arma y no tienes una, equipa un Kunai 1/1, que ya recibe la mejora. Tu héroe sufre 1 de daño menos al atacar criaturas con un arma."],
+      kunai_inata: ["Siempre Hay un Kunai", "Si un efecto mejora tu arma y no tienes una, equipa un Kunai 1/2, que ya recibe la mejora. Tu héroe sufre 1 de daño menos al atacar criaturas con un arma."],
       bainha: ["Vaina Reforzada", "Las armas de tu mazo entran con +1 de durabilidad."],
       kunai_premium: ["Kunai Premium", "Tu Kunai entra con +1 de ataque y +1 de durabilidad."],
       cortina: ["Entrada Triunfal", "Empieza cada combate con 2 de Humo."],
@@ -5702,6 +5706,10 @@
       "No celular, os botões do topo são mais fáceis de tocar.": "En el celular, los botones de arriba son más fáciles de tocar.",
       "Invoque duas Cabras 2/1 com Atropelar.": "Invoca dos Cabras 2/1 con Arrollar.",
       "Quando um Pedregulho dele mata uma criatura, restaura 1 de vida.": "Cuando un Peñasco suyo mata a una criatura, restaura 1 de vida.",
+      "Uma vez por turno, quando sua arma quebrar, equipe uma Kunai 1/1.": "Una vez por turno, cuando tu arma se rompa, equipa un Kunai 1/1.",
+      "Se um efeito melhorar sua arma e você não tiver uma, equipe uma Kunai 1/1, que já recebe a melhoria. Seu herói sofre 1 de dano a menos ao atacar criaturas com uma arma.": "Si un efecto mejora tu arma y no tienes una, equipa un Kunai 1/1, que ya recibe la mejora. Tu héroe sufre 1 de daño menos al atacar criaturas con un arma.",
+      "Classes mais fortes": "Clases más fuertes",
+      "Shinobi: a Kunai agora é 1/2 e dura um ataque a mais. Vale para a passiva Sempre Tem uma Kunai e para a Colecionadora de Kunais.": "Shinobi: el Kunai ahora es 1/2 y dura un ataque más. Vale para la pasiva Siempre Hay un Kunai y para la Coleccionista de Kunais.",
       "Chefes mais fortes": "Jefes más fuertes",
       "Medusa de Ressaca: a cada 3 turnos, também destrói sua criatura com mais ataque.": "Medusa con Resaca: cada 3 turnos, también destruye tu criatura con más ataque.",
       "Disco Voador: a Abdução virou Clonagem. Ele devolve sua criatura mais forte para a mão e fica com um clone 3/3 dela.": "Platillo Volador: Abducción pasó a ser Clonación. Devuelve tu criatura más fuerte a la mano y se queda con un clon 3/3 de ella.",
@@ -6907,6 +6915,9 @@
       ["Chefes mais fortes", [
         "Troll da Ponte: quando um Pedregulho dele mata uma criatura, você também sofre 2 de dano. Cinco criaturas dele ficaram mais fortes."
       ]],
+      ["Classes mais fortes", [
+        "Shinobi: a Kunai agora é 1/2 e dura um ataque a mais. Vale para a passiva Sempre Tem uma Kunai e para a Colecionadora de Kunais."
+      ]],
       ["Correções", [
         "Uma animação que falha não trava mais a luta.",
         "No celular, os botões do topo são mais fáceis de tocar.",
@@ -6919,10 +6930,13 @@
       troll_demolidor: { atk: 1 },
       ciclope_confuso: { hp: 3 },
       rebanho: { text: "Invoque duas Cabras 2/1 com Atropelar." },
-      trollpai: { atk: 4, hp: 4 }
+      trollpai: { atk: 4, hp: 4 },
+      kunai: { dur: 1 },
+      colecionadora: { text: "Uma vez por turno, quando sua arma quebrar, equipe uma Kunai 1/1." }
     },
     passivas: {
-      troll: { text: "Quando um Pedregulho dele mata uma criatura, restaura 1 de vida." }
+      troll: { text: "Quando um Pedregulho dele mata uma criatura, restaura 1 de vida." },
+      kunai_inata: { text: "Se um efeito melhorar sua arma e você não tiver uma, equipe uma Kunai 1/1, que já recebe a melhoria. Seu herói sofre 1 de dano a menos ao atacar criaturas com uma arma." }
     },
     contrato: {
       mao: { texto: "Nas rodadas 3, 5 e 8, você começa com 1 carta a menos." },
@@ -7282,7 +7296,7 @@
 
   // src/data/passives/shinobi.js
   var shinobi3 = {
-    kunai_inata: { name: "Sempre Tem uma Kunai", icon: "🗡️", innate: true, text: "Se um efeito melhorar sua arma e você não tiver uma, equipe uma Kunai 1/1, que já recebe a melhoria. Seu herói sofre 1 de dano a menos ao atacar criaturas com uma arma.", spareWeapon: "kunai", softAttack: 1 },
+    kunai_inata: { name: "Sempre Tem uma Kunai", icon: "🗡️", innate: true, text: "Se um efeito melhorar sua arma e você não tiver uma, equipe uma Kunai 1/2, que já recebe a melhoria. Seu herói sofre 1 de dano a menos ao atacar criaturas com uma arma.", spareWeapon: "kunai", softAttack: 1 },
     bainha: { name: "Bainha Reforçada", icon: "🧷", cls: "shinobi", text: "As armas do seu baralho entram com +1 de durabilidade.", onEquip: (w, d, g2) => {
       if (!d.token) {
         w.dur++;
@@ -7307,7 +7321,7 @@
     cinto: { name: "Cinto Cheio", icon: "🥋", cls: "shinobi", text: "Na primeira vez que sua arma quebrar em cada luta, equipe uma Kunai 2/2.", onBreak: (g2) => {
       if (g2.side.weapon || g2.side.once.cinto) return;
       g2.side.once.cinto = true;
-      g2.equipWeapon("kunai", { atk: 1, dur: 1 });
+      g2.equipWeapon("kunai", { atk: 1 });
       g2.ativa("cinto");
     } },
     meditacao: { name: "Meditação Guiada", icon: "🧘", cls: "shinobi", text: "Em cada luta, o primeiro ataque do seu herói a uma criatura não recebe dano de volta.", calmAttack: true },

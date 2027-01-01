@@ -15,6 +15,9 @@ export const NOTAS = [{
     ['Chefes mais fortes', [
       'Troll da Ponte: quando um Pedregulho dele mata uma criatura, você também sofre 2 de dano. Cinco criaturas dele ficaram mais fortes.',
     ]],
+    ['Classes mais fortes', [
+      'Shinobi: a Kunai agora é 1/2 e dura um ataque a mais. Vale para a passiva Sempre Tem uma Kunai e para a Colecionadora de Kunais.',
+    ]],
     ['Correções', [
       'Uma animação que falha não trava mais a luta.',
       'No celular, os botões do topo são mais fáceis de tocar.',
@@ -28,9 +31,12 @@ export const NOTAS = [{
     ciclope_confuso: { hp: 3 },
     rebanho: { text: 'Invoque duas Cabras 2/1 com Atropelar.' },
     trollpai: { atk: 4, hp: 4 },
+    kunai: { dur: 1 },
+    colecionadora: { text: 'Uma vez por turno, quando sua arma quebrar, equipe uma Kunai 1/1.' },
   },
   passivas: {
     troll: { text: 'Quando um Pedregulho dele mata uma criatura, restaura 1 de vida.' },
+    kunai_inata: { text: 'Se um efeito melhorar sua arma e você não tiver uma, equipe uma Kunai 1/1, que já recebe a melhoria. Seu herói sofre 1 de dano a menos ao atacar criaturas com uma arma.' },
   },
   contrato: {
     mao: { texto: 'Nas rodadas 3, 5 e 8, você começa com 1 carta a menos.' },
