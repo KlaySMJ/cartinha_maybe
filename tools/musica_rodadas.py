@@ -1,7 +1,7 @@
 # Músicas provisórias das escolhas e dos chefes, por código. Uso, numa pasta vazia:
 #   gcc -O3 -ffast-math -o syn <repo>/tools/musica_rodolf_syn.c -lm && python3 <repo>/tools/musica_rodadas.py [nomes]
 # Cada uma imprime a duração do laço: ela vai em LACO, em src/ui/som.js.
-import random,re,subprocess,sys
+import array,random,re,subprocess,sys
 NT={'C':0,'D':2,'E':4,'F':5,'G':7,'A':9,'B':11}
 def n(s): m=re.match(r'([A-G])([#b]?)(\d)$',s); return NT[m[1]]+{'#':1,'b':-1,'':0}[m[2]]+12*(int(m[3])+1)
 def mel(s,comp=4):
@@ -25,13 +25,21 @@ class M:
                 x=m+12*oct+(s.R.uniform(-det,det) if det else 0); s.a(k,t,d*leg,x,v,pan,p)
                 if eco: s.a(k,t+.75,d*leg,x,v*eco,-pan or .5,p); s.a(k,t+1.5,d*leg,x,v*eco*eco,pan,p)
             t+=d
-    def out(s,name,wet,fb,gain,br):
+    def out(s,name,wet,fb,gain,br,tras=()): # tras: trechos (compasso inicial, final) tocados de trás para frente
         with open(name+'.txt','w') as f:
             for c in range(3):
                 for z,e in enumerate(s.e):
                     t=e[1]+c*s.L
                     if t<2*s.L+2: f.write('%s %.5f %.5f %g %g %g %g %d\n'%(e[0],t,*e[2:],z))
         subprocess.run(['./syn',name+'.txt',name+'.raw',str(2*s.L+2),str(wet),str(fb),str(gain),str(br)],check=True)
+        if tras:
+            d=array.array('f',open(name+'.raw','rb').read()); w=s.c*s.b
+            for a,b in tras:
+                i,j=(round((s.L+z*w)*44100) for z in (a,b)); N=j-i; q=d[2*i:2*j]; e=array.array('f',bytes(len(q)*4)); e[0::2]=q[0::2][::-1]; e[1::2]=q[1::2][::-1]
+                for k in range(260): # emenda sem estalo
+                    for c in (0,1): e[2*k+c]*=k/260; e[2*(N-1-k)+c]*=k/260; d[2*(i-1-k)+c]*=k/260; d[2*(j+k)+c]*=k/260
+                d[2*i:2*j]=e
+            open(name+'.raw','wb').write(d.tobytes())
         subprocess.run(['ffmpeg','-v','error','-y','-f','f32le','-ar','44100','-ac','2','-ss',str(s.L),'-i',name+'.raw','-t',str(s.L+.6),'-af','afade=t=in:d=0.004','-c:a','libmp3lame','-b:a','112k',name+'.mp3'],check=True)
         print(name,round(s.L,6))
 
@@ -594,5 +602,59 @@ def cobra(): # Espião dentro de um barril: guitarra grave, bongôs, chocalho e 
     x.line('brs',32,TB,.7,-1,-.25); x.line('epn',24,TA,.5,1,.1,.8,eco=.35)
     x.out('musica_cobra',.34,.81,.72,.45)
 
-T={'escolhas':escolhas,'ratos':ratos,'lobo':lobo,'slime':slime,'goblins':goblins,'esqueletos':esqueletos,'cogumelo':cogumelo,'bruxa':bruxa,'troll':troll,'alfa':alfa,'mimico':mimico,'disco':disco,'vampiro':vampiro,'medusa':medusa,'flautista':flautista,'semcabeca':semcabeca,'paladino':paladino,'feiticeira':feiticeira,'arqueira':arqueira,'lince':lince,'cobra':cobra}
+def contrario(): # Faroeste. De repente a fita vira, e o galope vai de ré.
+    x=M(138,40); A='Am F C G Am F E7 Am'; B='C G F C Am Em F E7'
+    TA='E5:1.5 A5:.5 G5:.5 E5:.5 C5:1 | D5:.5 C5:.5 A4:1 C5:2 | E5:1.5 G5:.5 C6:.5 B5:.5 G5:1 | A5:1 G5:.5 E5:.5 D5:2 | E5:1.5 A5:.5 G5:.5 E5:.5 C5:1 | D5:.5 C5:.5 A4:1 F4:1 A4:1 | G#4:1 B4:1 E5:1 D5:.5 B4:.5 | A4:3 -:1'
+    TB='G5:2 E5:1 G5:1 | B5:1.5 A5:.5 G5:2 | A5:1 C6:1 A5:1 F5:1 | E5:4 | C5:1 E5:1 A5:2 | G5:1 B4:1 E5:2 | F5:1 A5:1 C6:1 A5:1 | G#5:2 B5:2'
+    for i,c in enumerate(f'{A} {A} {B} {A} {B}'.split()):
+        t=i*4; s=i//8; k=i%8; r=at(ch(c)[0],33); V=voz(c,55)
+        for q,m,v in ((0,57,.55),(.5,52,.3),(.75,54,.4),(1,57,.5),(1.5,52,.3),(1.75,54,.4),(2,57,.55),(2.5,52,.3),(2.75,54,.4),(3,57,.5),(3.5,52,.3),(3.75,54,.4)): x.a('mar',t+q,.1,m,v*.8,-.25 if m==57 else .25)   # trote
+        x.a('bas',t,.9,r,2); x.a('bas',t+2,.9,at(ch(c)[0]+7,31),1.8)
+        for q in (1,3): [x.a('plk',t+q+j*.02,.35,m,.7,-.35,.85) for j,m in enumerate(V)]
+        if s:
+            x.a('kck',t,1,0,.8); x.a('kck',t+2,1,0,.7)
+            for q in range(8): x.a('snr',t+q/2,1,0,(.16,.2,.5,.22)[q%4],.1,24)
+            [x.a('plk',t+q/2,.5,V[(0,1,2,1)[q%4]]+12,.5,.45,.7) for q in range(8)]
+        if s in(2,4): [x.a('cho',t,3.9,m+12,.38,(j-1)*.5) for j,m in enumerate(V)]; [x.a('str',t,3.9,m,.4,(j-1)*.5,1500) for j,m in enumerate(V)]
+        if k==0: x.a('bel',t,1,45,.6,-.2); x.a('crs',t,1,0,.6 if s else .3,.3)
+        if k==7: [x.a('tai',t+2+q/4,1,45-q*1.5,.4+q*.04,-.5+q*.14) for q in range(8)]
+    x.line('flu',0,TA,.8,0,0,1,0,eco=.25); x.line('plk',8,TA,1.2,-1,-.1,1.1,1,eco=.25); x.line('acc',8,TA,.7,0,.25,.9)
+    for b in (16,32): x.line('brs',b,TB,.9,0,.1); x.line('plk',b,TB,.9,0,-.3,1,1)
+    x.line('flu',24,TA,.75,0,0,1,0); x.line('brs',24,TA,.8,-1,.15); x.line('flu',32,TB,.5,1,.3); x.line('brs',32,TB,.65,-1,-.2)
+    x.out('musica_contrario',.34,.81,.57,.45,((11,12),(24,32),(35,36)))
+
+def blabla(): # Big band tentando tocar e ela falando por cima. Sozinha, fala mais ainda; no fim, fala por três.
+    x=M(140,40,.14); A='Bb Gm7 Cm7 F7 Bb Gm7 F7 Bb'
+    TA='D5:.5 F5:.5 G5:1 F5:.5 D5:.5 Bb4:1 | D5:.5 F5:.5 Bb5:1 G5:2 | Eb5:.5 G5:.5 Bb5:1 G5:.5 Eb5:.5 C5:1 | A4:.5 C5:.5 Eb5:1 C5:2 | D5:1 Bb4:.5 D5:.5 F5:1 D5:1 | G5:1.5 F5:.5 D5:2 | Eb5:1 C5:.5 Eb5:.5 A5:1 F5:1 | Bb5:1 -:3'
+    ESC=[46+12*o+q for o in range(4) for q in (0,2,4,7,9)]
+    def fala(t,d,v,base,pan): # frase: sílabas curtas que passeiam pela escala e terminam subindo ou caindo
+        fim=t+d; i=base; ult=x.R.choice((-4,3,5))
+        while t<fim-.3:
+            dur=x.R.choice((.25,.25,.33,.5)); i=max(base-3,min(base+4,i+x.R.choice((-2,-1,-1,0,1,1,2))))
+            x.a('wah',t,dur*.8,ESC[i],1.35*v*x.R.uniform(.8,1.1),pan,x.R.uniform(-2,2)); t+=dur
+        x.a('wah',fim-.3,.6,ESC[i],v*1.45,pan,ult)
+    def bla(t,v,pan,m=58): [x.a('wah',t+q*.5,.34,m+(0,0,-3)[q],1.35*v,pan,2.5) for q in range(3)]                       # blá, blá, blá
+    for i,c in enumerate((A+' ').split()*5):
+        t=i*4; s=i//8; k=i%8; r=at(ch(c)[0],33); V=voz(c,55)
+        if s==3: # só ela. A banda espera a vez e só consegue um "tá"
+            if k%2==0: fala(t,3.4,1.15,7+k//2%2,0)
+            else: bla(t,1.2,0,58+(k//2)*2); [x.a('brs',t+3,.2,m+12,.75,(j-1)*.5) for j,m in enumerate(V)]; x.a('kck',t+3,1,0,.8); x.a('snr',t+3,1,0,.5,.1,20)
+            [x.a('hat',t+q,1,0,.6,.3) for q in (1,3)]
+            if k==7: [x.a('snr',t+2+q/4,1,0,.25+q*.07,.1,20) for q in range(8)]
+            continue
+        for q,kk in enumerate((0,ch(c)[1][1],7,9 if ch(c)[1][1]==4 else 10)): x.a('plk',t+q,.85,r+kk,.85,0,.35); x.a('bas',t+q,.7,r+kk,1.4)
+        x.a('kck',t,1,0,.7); x.a('kck',t+2,1,0,.6); [x.a('snr',t+q,1,0,.45,.1,18) for q in (1,3)]; x.a('snr',t+3.5,1,0,.18,.1,24)
+        for q in (0,1,1.5,2,3,3.5): x.a('hat',t+q,1,0,1 if q in(1,3) else .65,.3)
+        for q in ((.5,2.5) if i%2 else (1.5,3.5)): [x.a('epn',t+q,.3,m,.55,-.4) for m in V]
+        if s in(1,2,4) and k%2: [[x.a('brs',t+q,.2,m+12,.5,(j-1)*.5) for j,m in enumerate(V)] for q in (2.5,3.5)]
+        if s==0 and k in(3,7): bla(t+2,1,.1)
+        if s in(1,2) and k%2: fala(t+.5,3,.95,7,.25)
+        if s==2 and k%2==0: fala(t+1.5,2.2,.8,9,-.35)
+        if s==4: fala(t,3.5,.8,7,0); fala(t+.66,3,.6,10,-.6); fala(t+1.33,2.4,.6,4,.6)
+        if k==0: x.a('crs',t,1,0,.7,.3)
+    x.line('brs',0,TA,.95,0,.1,.85); x.line('brs',0,TA,.6,-1,-.25,.85); x.line('brs',8,TA,.9,0,.1,.85); x.line('mar',8,TA,.5,0,-.3)
+    x.line('mar',16,TA,.8,0,-.3); x.line('acc',16,TA,.6,0,.2,.85); x.line('brs',32,TA,.95,0,.1,.85); x.line('brs',32,TA,.65,-1,-.25,.85); x.line('flu',32,TA,.45,1,.35,.85)
+    x.out('musica_blabla',.24,.76,.66,.45)
+
+T={'escolhas':escolhas,'ratos':ratos,'lobo':lobo,'slime':slime,'goblins':goblins,'esqueletos':esqueletos,'cogumelo':cogumelo,'bruxa':bruxa,'troll':troll,'alfa':alfa,'mimico':mimico,'disco':disco,'vampiro':vampiro,'medusa':medusa,'flautista':flautista,'semcabeca':semcabeca,'paladino':paladino,'feiticeira':feiticeira,'arqueira':arqueira,'lince':lince,'cobra':cobra,'contrario':contrario,'blabla':blabla}
 for k in sys.argv[1:] or T: T[k]()
