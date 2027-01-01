@@ -545,7 +545,7 @@ Itens escolhidos por K. Nenhuma regra mudou. Testado no Chromium, em 1280x720 e 
 - **Nova run:** pede confirmação se há run salva (`contrata`).
 - **Ver baralho** também nos pacotes e na passiva. **Sair** também na loja e na carta especial.
 - **Ver baralho** também na loja, e filtro **Só o que falta** nas conquistas (`soFalta`, em `conquistas.js`; vale para todas as abas até fechar o jogo).
-- **Vozes do ElevenLabs (31/12):** a horda do Rodolf inteira, `chefe_rodolf` e `chefe_javali`, e 25 criaturas da E-Ghoul. **Faltam 12 da E-Ghoul:** ex_cidade, peixinho, cria_devorador, bad_boy, poeta_maldito, dragao_possessivo, fofoqueira, detetive, ex_vampiro, rainha_drama, noiva_carnical, cerberuszinho. O plano grátis limita gerações por minuto (umas 10 seguidas). Fluxo "Guild for Hire - vozes Rodolf e E-Ghoul", cerca de 5 créditos por som de 1,5 s. Só foram medidas, ninguém ouviu ainda.
+- **Vozes do ElevenLabs (31/12):** a horda do Rodolf inteira, `chefe_rodolf` e `chefe_javali`, e as 37 criaturas da E-Ghoul. O plano grátis limita gerações por minuto (umas 10 seguidas). Fluxo "Guild for Hire - vozes Rodolf e E-Ghoul", cerca de 5 créditos por som de 1,5 s. Só foram medidas, ninguém ouviu ainda.
 - **Recusado por K:** prévia de dano e falas dos chefes (feitas e removidas em 01/01, antes de publicar; estão no git, commit `f63c0a0`). Não propor de novo.
 - **Ainda sem decisão de K:** progresso da descoberta na luta, gráfico de custos em Ver baralho, Fumaça e redução de dano juntas.
 

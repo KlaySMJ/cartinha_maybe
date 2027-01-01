@@ -3593,7 +3593,7 @@
       "Só o que falta": "Only what's missing",
       "Nada falta aqui. Tudo feito nesta categoria.": "Nothing missing here. This category is complete.",
       'As conquistas têm o filtro "Só o que falta", e a loja também mostra o seu baralho.': `Achievements have an "Only what's missing" filter, and the shop also shows your deck.`,
-      "A horda do Rodolf tem vozes próprias, e parte das criaturas da E-Ghoul também.": "Rodolf's horde has its own voices, and so do some of E-Ghoul's creatures."
+      "A horda do Rodolf e as criaturas da E-Ghoul têm vozes próprias.": "Rodolf's horde and E-Ghoul's creatures have their own voices."
     }
   };
 
@@ -5769,7 +5769,7 @@
       "Só o que falta": "Solo lo que falta",
       "Nada falta aqui. Tudo feito nesta categoria.": "No falta nada aquí. Esta categoría está completa.",
       'As conquistas têm o filtro "Só o que falta", e a loja também mostra o seu baralho.': 'Los logros tienen el filtro "Solo lo que falta", y la tienda también muestra tu mazo.',
-      "A horda do Rodolf tem vozes próprias, e parte das criaturas da E-Ghoul também.": "La horda de Rodolf tiene voces propias, y también parte de las criaturas de E-Ghoul."
+      "A horda do Rodolf e as criaturas da E-Ghoul têm vozes próprias.": "La horda de Rodolf y las criaturas de E-Ghoul tienen voces propias."
     }
   };
 
@@ -6808,7 +6808,7 @@
         "Começar uma run nova pede confirmação se você já tem uma salva.",
         "Dá para ver o baralho ao escolher o pagamento e a passiva, e sair para o menu na loja e na carta especial.",
         'As conquistas têm o filtro "Só o que falta", e a loja também mostra o seu baralho.',
-        "A horda do Rodolf tem vozes próprias, e parte das criaturas da E-Ghoul também.",
+        "A horda do Rodolf e as criaturas da E-Ghoul têm vozes próprias.",
         "Conta opcional, no botão do topo do menu: entre com e-mail e senha e continue do mesmo ponto em outro aparelho.",
         "O ícone do Overclock mostra quantas magias faltam para ele ativar.",
         "O medidor de moedas mostra quanto há na bolsa em todas as telas entre as lutas.",
@@ -15003,7 +15003,7 @@ ${caixas}<path d="M88 288q14-26 24-6t24-4 26 0 30-4" fill="none" stroke="#3d4aa8
   // sons:arquivos
   var efeitos = ["alarme", "altofalante", "baque", "bis", "bloqueio", "bote", "cafe", "caneta", "carimbo", "chefe_cobra", "chefe_feiticeira", "chefe_flautista", "chefe_javali", "chefe_lince", "chefe_medusa", "chefe_paladino", "chefe_rodolf", "chefe_semcabeca", "compra", "dano_forte", "dano_heroi", "derrota", "faca", "flecha", "gaveta", "golpe_arma", "grampo", "lampada", "magia_cacador", "magia_hacker", "magia_inimigo", "magia_shinobi", "maquina", "mina", "papel", "pasta", "pata", "petrificar", "poder_cacador", "poder_hacker", "poder_shinobi", "reducao", "senha", "sineta", "spray", "teclas", "vitoria"];
   var trilhas = ["musica", "musica_final", "musica_javali", "musica_loja", "musica_luta", "musica_rodolf", "musica_silverpawn"];
-  var vozes = ["inv_abobora", "inv_academia", "inv_afiador", "inv_alaude", "inv_aldeao", "inv_alien", "inv_amiga_falsa", "inv_androide", "inv_aparicao", "inv_apito", "inv_aplauso", "inv_arbusto", "inv_arco", "inv_armadura", "inv_aspirador", "inv_assistente", "inv_baixo", "inv_bardo", "inv_bateria", "inv_bau", "inv_bff", "inv_bigorna", "inv_bobo", "inv_cabra", "inv_cachorrinho", "inv_cachorro", "inv_cadeira", "inv_caderno", "inv_caldeirao", "inv_caminhao", "inv_campeao_rei", "inv_capita", "inv_caramelo", "inv_carrasco", "inv_carroca", "inv_carruagem", "inv_carteiro", "inv_cauboi", "inv_cavalo_escovado", "inv_cavalo_madeira", "inv_cavalo_trevas", "inv_centauro", "inv_cervo", "inv_chatbot", "inv_ciclope", "inv_ciumento", "inv_clone", "inv_cobra", "inv_coelha", "inv_cogumelo", "inv_condenado", "inv_contatinho", "inv_convidado_pedra", "inv_corrida", "inv_coruja", "inv_corvo", "inv_crush_zumbi", "inv_cupido", "inv_dragao", "inv_drone", "inv_drone_falha", "inv_elfo", "inv_engenhoca", "inv_escudeiro_vela", "inv_espelho", "inv_espia", "inv_estatua_cinzel", "inv_estatua_viva", "inv_ex_ghost", "inv_ex_toxico", "inv_fa", "inv_fadinha", "inv_falcao", "inv_fantasma", "inv_fantasma_espiao", "inv_fantasminha", "inv_fenix", "inv_ferramentas", "inv_filhote", "inv_flechas", "inv_furao", "inv_gato", "inv_gato_teclado", "inv_goblin", "inv_goblin_chefe", "inv_goblin_dinamite", "inv_goblin_ladrao", "inv_goblin_marketing", "inv_goblin_megafone", "inv_golem", "inv_gorgona", "inv_gosma", "inv_gotica", "inv_hamster", "inv_ia", "inv_impressora", "inv_ingressos", "inv_irmao", "inv_jabuti", "inv_javali", "inv_kiai", "inv_kiai_fogo", "inv_kitsune", "inv_lince", "inv_lobo", "inv_luneta", "inv_mensagens", "inv_minotauro", "inv_mochila", "inv_moedas", "inv_morcego", "inv_namorado", "inv_nave", "inv_necromante", "inv_nerd", "inv_ninja", "inv_ogro", "inv_orc_arco", "inv_orc_armeiro", "inv_orc_espinhos", "inv_orc_irmao", "inv_orc_recruta", "inv_origami", "inv_ossos", "inv_palha", "inv_patinete", "inv_pincel", "inv_pombo", "inv_poodle", "inv_pop_gente", "inv_popup", "inv_porta", "inv_praia", "inv_raposa", "inv_rascunho", "inv_rato", "inv_rato_guarda", "inv_samurai", "inv_sapo", "inv_satiro", "inv_servidor", "inv_soldado", "inv_sonda", "inv_tartaruga", "inv_taverneira", "inv_telefone", "inv_tesoura", "inv_torre", "inv_trex", "inv_troll", "inv_uivo", "inv_ursinho", "inv_urso", "inv_vaca", "inv_vampiro", "inv_vaso", "inv_vassoura", "inv_velho", "inv_violao"];
+  var vozes = ["inv_abobora", "inv_academia", "inv_afiador", "inv_alaude", "inv_aldeao", "inv_alien", "inv_amiga_falsa", "inv_androide", "inv_aparicao", "inv_apito", "inv_aplauso", "inv_arbusto", "inv_arco", "inv_armadura", "inv_aspirador", "inv_assistente", "inv_bad_boy", "inv_baixo", "inv_bardo", "inv_bateria", "inv_bau", "inv_bff", "inv_bigorna", "inv_bobo", "inv_cabra", "inv_cachorrinho", "inv_cachorro", "inv_cadeira", "inv_caderno", "inv_caldeirao", "inv_caminhao", "inv_campeao_rei", "inv_capita", "inv_caramelo", "inv_carrasco", "inv_carroca", "inv_carruagem", "inv_carteiro", "inv_cauboi", "inv_cavalo_escovado", "inv_cavalo_madeira", "inv_cavalo_trevas", "inv_centauro", "inv_cerberus", "inv_cervo", "inv_chatbot", "inv_ciclope", "inv_ciumento", "inv_clone", "inv_cobra", "inv_coelha", "inv_cogumelo", "inv_condenado", "inv_contatinho", "inv_convidado_pedra", "inv_corrida", "inv_coruja", "inv_corvo", "inv_cria", "inv_crush_zumbi", "inv_cupido", "inv_detetive", "inv_dragao", "inv_dragao_ouro", "inv_drama", "inv_drone", "inv_drone_falha", "inv_elfo", "inv_engenhoca", "inv_escudeiro_vela", "inv_espelho", "inv_espia", "inv_estatua_cinzel", "inv_estatua_viva", "inv_ex_ghost", "inv_ex_toxico", "inv_ex_vampiro", "inv_fa", "inv_fadinha", "inv_falcao", "inv_fantasma", "inv_fantasma_espiao", "inv_fantasminha", "inv_fenix", "inv_ferramentas", "inv_filhote", "inv_flechas", "inv_fofoqueira", "inv_furao", "inv_gato", "inv_gato_teclado", "inv_goblin", "inv_goblin_chefe", "inv_goblin_dinamite", "inv_goblin_ladrao", "inv_goblin_marketing", "inv_goblin_megafone", "inv_golem", "inv_gorgona", "inv_gosma", "inv_gotica", "inv_hamster", "inv_ia", "inv_impressora", "inv_ingressos", "inv_irmao", "inv_jabuti", "inv_javali", "inv_kiai", "inv_kiai_fogo", "inv_kitsune", "inv_lince", "inv_lobo", "inv_luneta", "inv_mala", "inv_mensagens", "inv_minotauro", "inv_mochila", "inv_moedas", "inv_morcego", "inv_namorado", "inv_nave", "inv_necromante", "inv_nerd", "inv_ninja", "inv_noiva", "inv_ogro", "inv_orc_arco", "inv_orc_armeiro", "inv_orc_espinhos", "inv_orc_irmao", "inv_orc_recruta", "inv_origami", "inv_ossos", "inv_palha", "inv_patinete", "inv_peixinho", "inv_pincel", "inv_poeta", "inv_pombo", "inv_poodle", "inv_pop_gente", "inv_popup", "inv_porta", "inv_praia", "inv_raposa", "inv_rascunho", "inv_rato", "inv_rato_guarda", "inv_samurai", "inv_sapo", "inv_satiro", "inv_servidor", "inv_soldado", "inv_sonda", "inv_tartaruga", "inv_taverneira", "inv_telefone", "inv_tesoura", "inv_torre", "inv_trex", "inv_troll", "inv_uivo", "inv_ursinho", "inv_urso", "inv_vaca", "inv_vampiro", "inv_vaso", "inv_vassoura", "inv_velho", "inv_violao"];
 
   // src/ui/som.js
   var VOL = { musica_rodolf: 0.17, musica_javali: 0.19, carimbo: 0.7, caneta: 0.35, papel: 0.4, pasta: 0.45, teclas: 0.5, baque: 0.75, gaveta: 0.55, sineta: 0.6, senha: 0.4, altofalante: 0.5, faca: 0.5, spray: 0.5, cafe: 0.5, grampo: 0.5, maquina: 0.5, lampada: 0.5, escritorio: 0.1, musica: 0.2, musica_luta: 0.18, musica_silverpawn: 0.13, musica_loja: 0.18, musica_final: 0.15, pata: 0.8, bis: 0.3, inv_fa: 0.25, vitoria: 0.35, poder_cacador: 0.7, poder_shinobi: 0.7, poder_hacker: 0.6, derrota: 0.7, dano_forte: 0.8, dano_heroi: 0.75, reducao: 0.5, bloqueio: 0.55, golpe_arma: 0.6, flecha: 0.45, magia_cacador: 0.5, magia_shinobi: 0.5, magia_hacker: 0.5, magia_inimigo: 0.55, chefe_medusa: 0.6, petrificar: 0.6, chefe_flautista: 0.6, chefe_semcabeca: 0.7, chefe_paladino: 0.6, chefe_feiticeira: 0.55, compra: 0.55, chefe_lince: 0.6, chefe_cobra: 0.6, alarme: 0.45, mina: 0.7, bote: 0.65 };
@@ -15935,7 +15935,7 @@ ${moeda(796, 922)}${moeda(768, 934)}${moeda(806, 942)}</g>`);
     cauboi: ["cauboi", 1],
     golpista: ["moedas", 1],
     suporte: ["telefone", 1],
-    // E-Ghoul (ainda emprestadas: ex_cidade, peixinho, cria_devorador e, da linha de baixo, todas)
+    // E-Ghoul
     contatinho: ["contatinho", 1],
     namorado_vampiro: ["namorado", 1],
     ex_ghost: ["ex_ghost", 1],
@@ -15959,20 +15959,20 @@ ${moeda(796, 922)}${moeda(768, 934)}${moeda(806, 942)}</g>`);
     cupido_demitido: ["cupido", 1],
     ex_musico: ["violao", 1],
     ex_ciumento: ["ciumento", 1],
-    ex_cidade: ["mochila", 0.9],
-    peixinho: ["praia", 1.3],
+    ex_cidade: ["mala", 1],
+    peixinho: ["peixinho", 1],
     jabuti: ["jabuti", 1],
     coelha_zumbi: ["coelha", 1],
-    cria_devorador: ["gosma", 1.25],
-    bad_boy: ["dragao", 1.1],
-    poeta_maldito: ["caderno", 0.85],
-    dragao_possessivo: ["dragao", 0.8],
-    fofoqueira: ["taverneira", 1.2],
-    detetive: ["luneta", 0.9],
-    ex_vampiro: ["vampiro", 0.85],
-    rainha_drama: ["pop_gente", 1.35],
-    noiva_carnical: ["necromante", 1.25],
-    cerberuszinho: ["lobo", 1.25],
+    cria_devorador: ["cria", 1],
+    bad_boy: ["bad_boy", 1],
+    poeta_maldito: ["poeta", 1],
+    dragao_possessivo: ["dragao_ouro", 1],
+    fofoqueira: ["fofoqueira", 1],
+    detetive: ["detetive", 1],
+    ex_vampiro: ["ex_vampiro", 1],
+    rainha_drama: ["drama", 1],
+    noiva_carnical: ["noiva", 1],
+    cerberuszinho: ["cerberus", 1],
     // Clã
     aprendiz: ["kiai", 1.1],
     discipulo: ["kiai_fogo", 1],

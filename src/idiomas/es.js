@@ -2172,6 +2172,6 @@ export const es = {
     'Só o que falta': 'Solo lo que falta',
     'Nada falta aqui. Tudo feito nesta categoria.': 'No falta nada aquí. Esta categoría está completa.',
     'As conquistas têm o filtro "Só o que falta", e a loja também mostra o seu baralho.': 'Los logros tienen el filtro "Solo lo que falta", y la tienda también muestra tu mazo.',
-    'A horda do Rodolf tem vozes próprias, e parte das criaturas da E-Ghoul também.': 'La horda de Rodolf tiene voces propias, y también parte de las criaturas de E-Ghoul.',
+    'A horda do Rodolf e as criaturas da E-Ghoul têm vozes próprias.': 'La horda de Rodolf y las criaturas de E-Ghoul tienen voces propias.',
   },
 };

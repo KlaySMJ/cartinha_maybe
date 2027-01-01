@@ -6,11 +6,11 @@ export const VOZES = {
   orc: ['ogro', 1.1], ogro: ['ogro', .9], trollzinho: ['troll', 1.35], trollpai: ['troll', .9], troll_demolidor: ['troll', .75], ciclope_confuso: ['ogro', .8], minotauro: ['minotauro', 1], golemlama: ['golem', 1],
   // Gente
   cavaleiro: ['armadura', 1], escudeiro: ['armadura', 1.2], capanga: ['corrida', 1], figurante: ['aplauso', 1], substituto: ['pop_gente', 1], aposentado: ['velho', 1], mochileira: ['mochila', 1], cauboi: ['cauboi', 1], golpista: ['moedas', 1], suporte: ['telefone', 1],
-  // E-Ghoul (ainda emprestadas: ex_cidade, peixinho, cria_devorador e, da linha de baixo, todas)
+  // E-Ghoul
   contatinho: ['contatinho', 1], namorado_vampiro: ['namorado', 1], ex_ghost: ['ex_ghost', 1], bff: ['bff', 1], fantasminha: ['fantasminha', 1],
   aparicao: ['aparicao', 1], furao: ['furao', 1], ex_nerd: ['nerd', 1], amiga_falsa: ['amiga_falsa', 1], crush_zumbi: ['crush_zumbi', 1], ex_academia: ['academia', 1], ex_toxico: ['ex_toxico', 1], cachorrinho: ['cachorrinho', 1], ursinho_suspeito: ['ursinho', 1], hamster_imortal: ['hamster', 1], caramelo: ['caramelo', 1], poodle_inferno: ['poodle', 1],
-  ex_insistente: ['mensagens', 1], fantasma_espiao: ['fantasma_espiao', 1], amiga_gotica: ['gotica', 1], cupido_demitido: ['cupido', 1], ex_musico: ['violao', 1], ex_ciumento: ['ciumento', 1], ex_cidade: ['mochila', .9], peixinho: ['praia', 1.3], jabuti: ['jabuti', 1], coelha_zumbi: ['coelha', 1], cria_devorador: ['gosma', 1.25],
-  bad_boy: ['dragao', 1.1], poeta_maldito: ['caderno', .85], dragao_possessivo: ['dragao', .8], fofoqueira: ['taverneira', 1.2], detetive: ['luneta', .9], ex_vampiro: ['vampiro', .85], rainha_drama: ['pop_gente', 1.35], noiva_carnical: ['necromante', 1.25], cerberuszinho: ['lobo', 1.25],
+  ex_insistente: ['mensagens', 1], fantasma_espiao: ['fantasma_espiao', 1], amiga_gotica: ['gotica', 1], cupido_demitido: ['cupido', 1], ex_musico: ['violao', 1], ex_ciumento: ['ciumento', 1], ex_cidade: ['mala', 1], peixinho: ['peixinho', 1], jabuti: ['jabuti', 1], coelha_zumbi: ['coelha', 1], cria_devorador: ['cria', 1],
+  bad_boy: ['bad_boy', 1], poeta_maldito: ['poeta', 1], dragao_possessivo: ['dragao_ouro', 1], fofoqueira: ['fofoqueira', 1], detetive: ['detetive', 1], ex_vampiro: ['ex_vampiro', 1], rainha_drama: ['drama', 1], noiva_carnical: ['noiva', 1], cerberuszinho: ['cerberus', 1],
   // Clã
   aprendiz: ['kiai', 1.1], discipulo: ['kiai_fogo', 1], cosplay: ['samurai', 1], ninja: ['ninja', 1], assassina: ['ninja', .9], ferreira: ['bigorna', 1], afiador: ['afiador', 1], clone_ficha: ['clone', 1.15], clone_malfeito: ['clone', .85],
   // Mortos-vivos
