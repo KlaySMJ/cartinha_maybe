@@ -1,0 +1,30 @@
+# Roda a cada envio: monta o jogo, confere os dados, passa os testes e vê se o dist enviado é o do src.
+name: Testes
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: testes-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  testes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - name: O dist está em dia com o src
+        run: |
+          if [ -n "$(git status --porcelain -- dist index.html)" ]; then
+            git status --short -- dist index.html
+            echo "::error::O dist não corresponde ao src. Rode npm run montar e envie o dist junto."
+            exit 1
+          fi
