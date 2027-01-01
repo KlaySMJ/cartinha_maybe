@@ -2173,6 +2173,6 @@ export const en = {
     'Nada falta aqui. Tudo feito nesta categoria.': 'Nothing missing here. This category is complete.',
     'As conquistas têm o filtro "Só o que falta", e a loja também mostra o seu baralho.': 'Achievements have an "Only what\'s missing" filter, and the shop also shows your deck.',
     'A horda do Rodolf e as criaturas da E-Ghoul têm vozes próprias.': 'Rodolf\'s horde and E-Ghoul\'s creatures have their own voices.',
-    'As escolhas e os chefes das rodadas 1 a 4 têm música própria.': 'The choice screens and the bosses of rounds 1 to 4 have their own music.',
+    'As escolhas e os chefes das rodadas 1 a 6 têm música própria.': 'The choice screens and the bosses of rounds 1 to 6 have their own music.',
   },
 };

@@ -289,26 +289,29 @@ def alfa(): # Eletrônico de academia: bumbo reto, subida de caixa e a virada pa
     x.line('blp',8,D,.25,-1,0,.7,1); x.line('blp',24,D,.42,0,.1,.8,1.5); x.line('blp',32,D,.42,0,.1,.8,1.5); x.line('str',32,D,.7,1,-.3,.8,3000)
     x.out('musica_alfa',.24,.76,.62,.5)
 
-def mimico(): # Suspense: um instrumento pergunta e outro imita, quase igual. De vez em quando, o baú abre.
-    x=M(96,32); A='Cm Cm Cm G7 Ab Fm G7 Cm'
-    TA='C5:.5 Eb5:.5 G5:.5 F#5:.5 -:2 | G5:.5 F5:.5 Eb5:.5 D5:.5 -:2 | C5:.5 B4:.5 C5:.5 Eb5:.5 -:2 | D5:1 G4:1 -:2 | Ab4:.5 C5:.5 Eb5:.5 C5:.5 -:2 | F5:.5 Eb5:.5 D5:.5 F5:.5 -:2 | Eb5:.5 D5:.5 B4:.5 D5:.5 -:2 | C5:1 -:3'
-    for i,c in enumerate(f'{A} {A} {A} {A}'.split()):
-        t=i*4; s=i//8; r=at(ch(c)[0],33); k=i%8
-        for q in range(4): x.a('mar',t+q,.1,98 if q%2 else 93,.2,.5 if q%2 else -.5)                 # relógio
-        x.a('plk',t,.5,r,1,0,.3); x.a('plk',t+1.5,.4,r+12 if r<38 else r,.6,0,.3); x.a('plk',t+2.5,.5,at(ch(c)[0]+7,33),.75,0,.3)
+def mimico(): # Masmorra: zumbido de pedra, goteira, correntes, alaúde e coro. Um baú range no escuro e imita o alaúde.
+    x=M(76,24); A='Dm Dm Gm Dm Bb Gm A A'
+    TA='D4:1.5 E4:.5 F4:2 | E4:1 D4:1 A3:2 | Bb3:1.5 C4:.5 D4:1 G4:1 | F4:1 E4:1 D4:2 | F4:1.5 G4:.5 A4:1 F4:1 | D4:1 Bb3:1 G3:2 | C#4:1.5 D4:.5 E4:1 G4:1 | A3:4'
+    for i,c in enumerate(f'{A} {A} {A}'.split()):
+        t=i*4; s=i//8; r=at(ch(c)[0],33); k=i%8; V=voz(c,50)
+        x.a('brs',t,3.9,r,.5,-.2); x.a('org',t,3.9,r,.4,.2); x.a('cho',t,3.9,r+12,.3)                      # pedra
+        for q,m in enumerate((r+12,V[1],V[2],V[1],V[0]+12,V[2],V[1],V[2])): x.a('plk',t+q/2,1.1,m,.95 if q%4==0 else .65,-.3 if q%2 else .3,.45)
+        x.a('tai',t,1,29,1.9); x.a('tai',t+2.5,1,31,1,-.2); x.a('tai',t+3,1,29,1.3,.2)                     # passos
+        if s: x.a('kck',t,1,0,.8); x.a('snr',t+2,1,0,.45,.1,8); x.a('tim',t,1,r+12 if r<38 else r,.45)
+        g=t+x.R.choice((.75,1.25,1.75,2.75)); y=x.R.choice((86,89,93)); w=x.R.uniform(-.7,.7)              # goteira
+        for e in range(3): x.a('bub',g+e*.75,.07,y,.5*.5**e,w*(-1)**e,.8)
+        if k in(1,5): [x.a('mar',t+3+q*.11,.1,x.R.choice((97,100,102,105)),.13,.6-q*.1) for q in range(6)]  # correntes
         if s:
-            x.a('shk',t+1,1,0,.9,.3); x.a('shk',t+3,1,0,.9,.3); x.a('kck',t,1,0,.45); x.a('kck',t+2.5,1,0,.35)
-        if s in(1,3):
-            for j,m in enumerate(voz(c,55)): x.a('str',t,3.9,m,.32,(j-1)*.5,500+k*130)
+            for n_,m in enumerate(V): x.a('cho',t,3.9,m+(12 if s==2 else 0),.24,(n_-1)*.5)
         if s==2:
-            for q in range(8): x.a('str',t+q/2,.16,voz(c,55)[q%3],.5,.35 if q%2 else -.35,1300)
-        if k==3: x.a('blp',t+2.5,1.3,41+s,.3,.3,-7)                                                 # a tampa range
-        if k==7: # silêncio, e o susto
-            x.a('swl',t+1,2,0,.9); x.a('tai',t+3,1,31,1.3); x.a('crs',t+3,1,0,.7); x.a('snr',t+3,1,0,.7,0,9)
-            for m in (36,48,54,60,63): x.a('brs',t+3,.35,m,.75,(m-54)*.03)
-    def par(b,um,dois,v1,v2,o1=0,o2=0): x.line(um,b,TA,v1,o1,-.45,.8,.5); x.line(dois,b+.5,TA,v2,o2,.45,.8,.5,det=.12)
-    par(0,'mar','epn',.75,.65); par(8,'plk','acc',1,.75,0,-1); par(16,'epn','brs',.75,.7,0,-1); par(24,'mar','plk',.8,1); x.line('org',24,TA,.3,0,0,.7)
-    x.out('musica_mimico',.4,.84,.7,.4)
+            for q in range(8): x.a('str',t+q/2,.4,r+12+(0,0,1,0,0,0,3,1)[q],.5,.35 if q%2 else -.35,800)
+        if k==3: x.a('blp',t+2,1.8,38,.5,.4,-8)                                                          # tampa range
+        if k==7: x.a('swl',t,3,0,.8); x.a('tai',t+3,1,27,1.5); x.a('crs',t+3,1,0,.5); [x.a('brs',t+3,.6,m,.8,(m-44)*.03) for m in (33,40,46,51)]  # bote
+        if k==0: x.a('bel',t,1,38,.6,-.2)
+    x.line('plk',0,TA,1.4,1,0,1.2,.6,eco=.4)
+    x.line('brs',8,TA,.8,0,-.15); x.line('brs',8.5,TA,.3,-1,.4,det=.15); x.line('plk',8,TA,1.1,1,.2,1.2,.6)
+    x.line('cho',16,TA,.5,1,0,1); x.line('brs',16,TA,.85,0,-.15); x.line('str',16,TA,.5,1,.3,1,1700)
+    x.out('musica_mimico',.6,.89,.62,.3)
 
 def disco(): # Ficção científica antiga: teremim escorregando, bongôs, bipes de painel e o raio puxando a vaca.
     x=M(110,32); A='Am F Bb E7 Am F Bb E7'
@@ -368,5 +371,81 @@ def vampiro(): # Surf rock com um pé na cripta: guitarra tremida, bateria de pr
     x.line('org',24,TA,.55,0,0,1); x.line('cho',24,TA,.45,0,0,1); x.line('org',40,TA,.3,0,-.3)
     x.out('musica_vampiro',.42,.82,.58,.5)
 
-T={'escolhas':escolhas,'ratos':ratos,'lobo':lobo,'slime':slime,'goblins':goblins,'esqueletos':esqueletos,'cogumelo':cogumelo,'bruxa':bruxa,'troll':troll,'alfa':alfa,'mimico':mimico,'disco':disco,'vampiro':vampiro}
+def medusa(): # Ressaca: balada cansada e, do outro lado da parede, a festa. No meio alguém abre a porta.
+    x=M(96,32); A='Cm9 AbM7 Fm9 G7 Cm9 AbM7 Fm9 G7'
+    TA='G4:2 Eb5:2 | D5:1.5 C5:.5 G4:2 | Ab4:2 C5:1 G4:1 | F4:1 D4:1 B3:2 | G4:2 Eb5:2 | F5:1.5 Eb5:.5 C5:2 | Ab4:1 C5:1 Eb5:1 D5:1 | B4:4'
+    RF=((0,72),(.5,75),(1,79),(1.5,75),(2,77),(2.5,75),(3,72))
+    for i,c in enumerate(f'{A} {A} {A} {A}'.split()):
+        t=i*4; s=i//8; r=at(ch(c)[0],33); k=i%8; porta=s==2 and k>=4; V=voz(c,53,True)
+        for q in range(4):
+            x.a('kck',t+q,1,0,1.1 if porta else .85); x.a('bas',t+q+.5,.3,r,2.4 if porta else 2)
+        for q,m in RF: x.a('str',t+q,.35,m-(0 if porta else 12),.9 if porta else 1.2,.4,3200 if porta else 60)         # a festa, abafada
+        if porta:
+            for q in range(8): x.a('hat',t+q/2,1,0,1.1 if q%2 else .5,.3)
+            for q in (1,3): x.a('clp',t+q,1,0,1.3,.1)
+            for q in (0,1.5,3): [x.a('brs',t+q,.3,m+12,.5,-.3) for m in V[:3]]
+            if k==4: x.a('crs',t,1,0,.9,.3); x.a('tai',t,1,31,.8)
+            continue
+        if k==7 and s==2: pass
+        for q,d in ((0,1.9),(2,1.9)):
+            for j,m in enumerate(V): x.a('epn',t+q+j*.04,d,m,.48,(j-1.5)*.25)
+        if s: x.a('snr',t+2,1,0,.2,.1,9); [x.a('shk',t+q,1,0,.7,-.4) for q in (.5,1.5,2.5,3.5)]
+        if k==3: x.a('the',t+1,2.8,91,.14,.5,0)                                                                       # zumbido no ouvido
+        if s==3: [x.a('cho',t,3.9,m,.26,(j-1.5)*.4) for j,m in enumerate(V)]
+        if s==3 and k==0: x.a('tai',t,1,29,1)                                                                         # porta bate
+    TC=' | '.join(TA.split(' | ')[:4])
+    x.line('epn',0,TA,.9,0,-.1,1,eco=.3); x.line('flu',8,TA,.7,0,.1,.95,-.5); x.line('epn',8,TA,.4,0,-.2)
+    x.line('epn',16,TC,.9,0,-.1,1,eco=.3); x.line('cho',24,TA,.7,0,0,1); x.line('epn',24,TA,.8,0,-.1,1,eco=.25)
+    x.out('musica_medusa',.36,.83,.72,.25)
+
+def flautista(): # A banda toca certinho. A flauta, não.
+    x=M(116,32); A='G D Em C G C D G'; B='Em Bm C G Am Em D D'
+    TA='G5:1 A5:.5 B5:.5 D6:1 B5:1 | A5:1 F#5:.5 A5:.5 D5:2 | G5:.5 F#5:.5 E5:1 B5:1 G5:1 | E5:1 G5:.5 A5:.5 C6:2 | B5:1 D6:.5 B5:.5 G5:1 B5:1 | C6:.5 B5:.5 A5:.5 G5:.5 E5:2 | F#5:1 A5:1 C6:1 F#5:1 | G5:2 -:2'
+    TB='E5:1.5 G5:.5 B5:2 | D6:1.5 B5:.5 F#5:2 | E5:1 G5:1 C6:2 | B5:1 D5:1 G5:2 | C6:1.5 B5:.5 A5:2 | G5:1 E5:1 B5:2 | A5:.5 B5:.5 C6:.5 B5:.5 A5:1 F#5:1 | D6:3 -:1'
+    def flauta(b,T,v,ruim):
+        t=b*4
+        for m,d in mel(T):
+            if m is not None:
+                e=x.R.random(); des=x.R.uniform(-.3,.3)*ruim
+                if e<.09*ruim and d>=1: x.a('flu',t,d*.45,m,v,.05,0); x.a('flu',t+d*.45,d*.5,m+x.R.choice((1,-1,13)),v*.9,.05,1)   # a nota escapa
+                else: x.a('flu',t,d*.92,m+des,v,.05,x.R.choice((0,-1.5,1))*ruim)
+            t+=d
+    for i,c in enumerate(f'{A} {A} {B} {A}'.split()):
+        t=i*4; s=i//8; r=at(ch(c)[0],38); V=voz(c,55); k=i%8
+        x.a('plk',t,1,r,1,0,.35); x.a('plk',t+2,1,at(ch(c)[0]+7,36),.85,0,.35)
+        for q in (1,3,3.5): [x.a('plk',t+q,.3,m,.45,(j-1)*.4,.6) for j,m in enumerate(V)]
+        for q,v in ((0,.5),(1,.35),(2,.45),(3,.35),(3.5,.3)): x.a('tai',t+q,1,40 if q in(0,2) else 47,v,-.25)
+        if s: [x.a('shk',t+q/2,1,0,.8 if q%2 else .5,.4) for q in range(8)]; [x.a('mar',t+q/2,.3,V[q%3]+12,.3,-.45) for q in range(8)]
+        if s in(2,3): [x.a('str',t,3.8,m,.26,(j-1)*.5,1100) for j,m in enumerate(V)]
+        if k==7 and s in(1,3): [x.a('mar',t+2.5+q/4,.2,(79,76,72,67)[q],.5,-.2) for q in range(4)]; x.a('flu',t+2,.7,97,.3,.2,-9)  # guincho
+    flauta(0,TA,.85,.9); flauta(8,TA,.9,1); flauta(16,TB,.9,.9); flauta(24,TA,.9,1.15); x.line('acc',24,TA,.5,-1,-.3,.9)
+    x.out('musica_flautista',.3,.79,.74,.4)
+
+def semcabeca(): # Galope no escuro: cascos, trompas de caça, sino e coro.
+    x=M(150,48); A='Dm Bb Gm A Dm C Bb A'; B='F C Gm Dm Bb F Eb A'
+    TA='D4:2 A4:2 | F4:1.5 G4:.5 F4:1 D4:1 | Bb4:2 G4:1 A4:1 | C#5:3 A4:1 | D5:2 A4:2 | E5:1.5 D5:.5 C5:1 G4:1 | F4:1 Bb4:1 D5:1 F5:1 | E5:4'
+    TB='A4:2 C5:1 F5:1 | E5:1.5 D5:.5 C5:2 | Bb4:2 D5:1 G5:1 | F5:3 E5:.5 D5:.5 | D5:2 Bb4:1 F5:1 | A5:2 F5:1 C5:1 | G5:1.5 F5:.5 Eb5:2 | C#5:1 E5:1 A5:2'
+    for i,c in enumerate(f'{A} {A} {B} {A} {B} {A}'.split()):
+        t=i*4; s=i//8; k=i%8; r=at(ch(c)[0],33); V=voz(c,50); calmo=s==3
+        for q in range(4):
+            for e,v in ((0,.8),(.5,.45),(.75,.6)):
+                x.a('mar',t+q+e,.1,(55,50,52)[int(e*4)%3],(.6 if calmo else .55)*v,-.25+.17*q)                       # cascos
+                if not calmo: x.a('str',t+q+e,.2,V[(q+int(e*4))%3],1.1*v,.35 if q%2 else -.35,1300); x.a('bas',t+q+e,.2,r,3*v)
+        if not calmo:
+            x.a('kck',t,1,0,.9); x.a('kck',t+2,1,0,.85); [x.a('kck',t+q,1,0,.5) for q in (1.5,3.5)]
+            for q in (1,3): x.a('snr',t+q,1,0,.6,.1,15)
+            [x.a('snr',t+q,1,0,.2,.1,24) for q in (1.75,2.5,3.75)]; x.a('tim',t,1,r+12 if r<38 else r,.6)
+        else: # só cascos, vento e a cabeça que não aparece
+            x.a('swl',t,4,0,.5 if i%2 else .2); x.a('tim',t,1,r+12 if r<38 else r,.4); [x.a('cho',t,3.9,m+12,.28,(j-1)*.5) for j,m in enumerate(V)]
+        if s in(2,4,5): [x.a('cho',t,3.9,m+12,.42,(j-1)*.5) for j,m in enumerate(V)]
+        if s in(1,5): [x.a('org',t,3.8,m,.3,(j-1)*.3) for j,m in enumerate(V)]
+        if k==0: x.a('bel',t,1,50,.7,-.2); x.a('crs',t,1,0,.3 if calmo else .8,.3)
+        if k==7: [x.a('tai',t+2+q/4,1,45-q*1.5,.3+q*.03,-.6+q*.17) for q in range(8)]                               # cabeça rolando
+    x.line('brs',8,TA,1,0,.1); x.line('brs',8,TA,.7,-1,-.2); x.line('brs',0,TA,.8,0,.15)
+    x.line('epn',24,TA,.6,0,.2,1,eco=.35); x.line('the',24,TA,.2,0,-.2,1)
+    for b in (16,32): x.line('brs',b,TB,1,0,.1); x.line('str',b,TB,.6,0,.3,1,2400); x.line('brs',b,TB,.7,-1,-.2)
+    x.line('brs',40,TA,1,0,.1); x.line('brs',40,TA,.75,-1,-.2); x.line('cho',40,TA,.6,0,0,1); x.line('str',40,TA,.55,1,.3,1,2400)
+    x.out('musica_semcabeca',.4,.83,.58,.45)
+
+T={'escolhas':escolhas,'ratos':ratos,'lobo':lobo,'slime':slime,'goblins':goblins,'esqueletos':esqueletos,'cogumelo':cogumelo,'bruxa':bruxa,'troll':troll,'alfa':alfa,'mimico':mimico,'disco':disco,'vampiro':vampiro,'medusa':medusa,'flautista':flautista,'semcabeca':semcabeca}
 for k in sys.argv[1:] or T: T[k]()
