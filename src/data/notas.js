@@ -21,6 +21,7 @@ export const NOTAS = [{
       'As conquistas têm o filtro "Só o que falta", e a loja também mostra o seu baralho.',
       'A horda do Rodolf e as criaturas da E-Ghoul têm vozes próprias.',
       'As escolhas e os chefes das rodadas 1 a 3 têm música própria.',
+      'O Alfa da Matilha dança no ritmo da música dele.',
       'Conta opcional, no botão do topo do menu: entre com e-mail e senha e continue do mesmo ponto em outro aparelho.',
       'O ícone do Overclock mostra quantas magias faltam para ele ativar.',
       'O medidor de moedas mostra quanto há na bolsa em todas as telas entre as lutas.',

@@ -37,6 +37,11 @@ async function ligaFundo(espera = 0) {
 }
 // Troca a música de fundo. `espera` segura a entrada da nova, para um som de vitória aparecer sozinho.
 export function musica(k, espera = 0) { pedida = trilhas.includes(k) ? k : FUNDO; ligaFundo(espera); }
+// Em que segundo da música `k` o jogador está agora, ou null se ela não está tocando. Desconta o atraso da caixa de som.
+export function pontoDaMusica(k) {
+  if (mudo || cx?.state !== 'running' || tocando?.k !== k) return null;
+  const s = cx.currentTime - tocando.t0 - (cx.outputLatency || cx.baseLatency || 0), L = LACO[k]; return s < 0 ? null : s % L;
+}
 // Cala a música sem trocar de faixa, ou devolve o volume dela. Usado na falsa vitória do Rodolf.
 export function calaMusica(sim) { if (tocando) { const { k, g } = tocando, t = cx.currentTime; g.gain.cancelScheduledValues(t); g.gain.setTargetAtTime(sim ? 0 : (VOL[k] ?? .5) * ajuste[k].ganho, t, .15); } }
 // Carrega uma música antes da hora, para ela entrar sem espera.

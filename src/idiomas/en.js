@@ -2174,5 +2174,6 @@ export const en = {
     'As conquistas têm o filtro "Só o que falta", e a loja também mostra o seu baralho.': 'Achievements have an "Only what\'s missing" filter, and the shop also shows your deck.',
     'A horda do Rodolf e as criaturas da E-Ghoul têm vozes próprias.': 'Rodolf\'s horde and E-Ghoul\'s creatures have their own voices.',
     'As escolhas e os chefes das rodadas 1 a 3 têm música própria.': 'The choice screens and the bosses of rounds 1 to 3 have their own music.',
+    'O Alfa da Matilha dança no ritmo da música dele.': 'The Alpha of the Pack dances to his own music.',
   },
 };

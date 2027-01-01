@@ -2174,5 +2174,6 @@ export const es = {
     'As conquistas têm o filtro "Só o que falta", e a loja também mostra o seu baralho.': 'Los logros tienen el filtro "Solo lo que falta", y la tienda también muestra tu mazo.',
     'A horda do Rodolf e as criaturas da E-Ghoul têm vozes próprias.': 'La horda de Rodolf y las criaturas de E-Ghoul tienen voces propias.',
     'As escolhas e os chefes das rodadas 1 a 3 têm música própria.': 'Las elecciones y los jefes de las rondas 1 a 3 tienen música propia.',
+    'O Alfa da Matilha dança no ritmo da música dele.': 'El Alfa de la Manada baila al ritmo de su música.',
   },
 };
