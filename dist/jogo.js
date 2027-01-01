@@ -1202,17 +1202,17 @@
     pessoa_amada: magia("Poção do Amor", "🧪", 3, "Uma criatura inimiga passa para o seu lado e pode atacar. Ela volta no fim do turno.", { target: ["inimiga"], dmg: 99, ai: "remover", fine: "Em três dias. Ou em um, com muita pressa.", play: (g2) => g2.lure(g2.targets[0]) }),
     raio: magia("Raio Verde", "⚡", 2, "Cause 3 de dano a uma criatura.", { target: ["inimiga"], dmg: 3, ai: "remover", play: (g2) => g2.damage(g2.targets[0], 3) }),
     virousapo: equipamento("Virou Sapo", "🐸", 3, "Maldição: o ataque da criatura passa a ser 1.", { target: ["inimiga"], setAtk: 1, ai: "maldicao" }),
-    cabra: criatura("Cabra", "🐐", 1, 2, 1, { kw: ["Atropelar"] }),
-    trollzinho: criatura("Trollzinho", "🧌", 2, 2, 3, { text: "Ao entrar: compre 1 carta.", onEnter: (g2) => g2.draw(1) }),
-    troll_demolidor: criatura("Troll Demolidor", "🧌", 2, 1, 4, { text: "Ao entrar: gere um Pedregulho na sua mão.", fine: "Derruba primeiro. Pede a planta depois.", onEnter: (g2) => g2.give("pedregulho") }),
-    ciclope_confuso: criatura("Ciclope Confuso", "👁️", 4, 3, 3, { text: "Ao entrar: cause 3 de dano a uma criatura.", target: ["inimiga"], fine: "Mirou na placa. Diz que foi de propósito.", onEnter: (g2) => {
+    cabra: criatura("Cabra", "🐐", 1, 3, 2, { kw: ["Atropelar"] }),
+    trollzinho: criatura("Trollzinho", "🧌", 2, 2, 4, { text: "Ao entrar: compre 1 carta.", onEnter: (g2) => g2.draw(1) }),
+    troll_demolidor: criatura("Troll Demolidor", "🧌", 2, 2, 4, { text: "Ao entrar: gere um Pedregulho na sua mão.", fine: "Derruba primeiro. Pede a planta depois.", onEnter: (g2) => g2.give("pedregulho") }),
+    ciclope_confuso: criatura("Ciclope Confuso", "👁️", 4, 3, 4, { text: "Ao entrar: cause 3 de dano a uma criatura.", target: ["inimiga"], fine: "Mirou na placa. Diz que foi de propósito.", onEnter: (g2) => {
       if (g2.targets[0]) g2.damage(g2.targets[0], 3);
     } }),
-    rebanho: magia("Rebanho", "🐐", 4, "Invoque duas Cabras 2/1 com Atropelar.", { ai: "invocar", needsSpace: true, fine: "Abriram a porteira. Fecharam tarde.", play: (g2) => {
+    rebanho: magia("Rebanho", "🐐", 4, "Invoque duas Cabras 3/2 com Atropelar.", { ai: "invocar", needsSpace: true, fine: "Abriram a porteira. Fecharam tarde.", play: (g2) => {
       g2.summon("cabra");
       g2.summon("cabra");
     } }),
-    trollpai: criatura("Troll Engenheiro", "🧌", 5, 4, 4, { kw: ["Atropelar"] }),
+    trollpai: criatura("Troll Engenheiro", "🧌", 5, 5, 5, { kw: ["Atropelar"] }),
     // só entra na mão pelo Troll Demolidor
     pedregulho: magia("Pedregulho", "🪨", 3, "Cause 3 de dano a uma criatura.", { target: ["inimiga"], dmg: 3, ai: "remover", play: (g2) => {
       const c = g2.theirs().find((x) => x.uid === g2.targets[0]);
@@ -1774,7 +1774,7 @@
       trollzinho: ["Little Troll", "On play: draw 1 card."],
       troll_demolidor: ["Demolition Troll", "On play: add a Boulder to your hand."],
       ciclope_confuso: ["Confused Cyclops", "On play: deal 3 damage to a creature."],
-      rebanho: ["Herd", "Summon two 2/1 Goats with Trample."],
+      rebanho: ["Herd", "Summon two 3/2 Goats with Trample."],
       trollpai: ["Engineer Troll", ""],
       pedregulho: ["Boulder", "Deal 3 damage to a creature."],
       pedagio: ["Toll", "For 2 turns: the opponent's first card each turn costs 1 more."],
@@ -2096,7 +2096,7 @@
       ossoduro: ["A Bone to Pick", "Every 3 of their turns, they get a Bony Knight in hand."],
       oportunista: ["Opportunistic Fungus", "When one of your creatures loses attack to one of its curses, it draws 1 card."],
       bruxa: ["Hex", "At the end of the turn, if she played a spell, deals 1 damage to you."],
-      troll: ["Regeneration", "When one of his Boulders kills a creature, restores 1 health."],
+      troll: ["Regeneration", "When one of his Boulders kills a creature, restores 1 health and deals 2 damage to you."],
       alfa: ["Instinct", "Every 2 of his turns, the first creature he plays gains Charge."],
       mimico: ["Imitation", "The first creature you play each turn gets a 2/2 copy on its side."],
       disco: ["Cloning", "Every 3 of its turns, your creature with the highest attack returns to your hand, and a 3/3 clone of it stays on its side."],
@@ -3134,7 +3134,7 @@
       "Praga": "Hex",
       "Causa 1 de dano a você no fim do turno em que usar magia.": "Deals 1 damage to you at the end of any turn she uses a spell.",
       "Regeneração": "Regeneration",
-      "Restaura 1 de vida quando um Pedregulho mata uma criatura.": "Restores 1 health when a Boulder kills a creature.",
+      "Quando um Pedregulho mata uma criatura, restaura 1 de vida e causa 2 de dano a você.": "When a Boulder kills a creature, he restores 1 health and deals 2 damage to you.",
       "Instinto": "Instinct",
       "A cada 2 turnos dele, a primeira criatura que joga ataca na hora.": "Every 2 of his turns, the first creature he plays attacks right away.",
       "Imitação": "Imitation",
@@ -3460,6 +3460,11 @@
       "Destrua uma criatura sua. Cause 3 de dano a uma criatura inimiga.": "Destroy one of your creatures. Deal 3 damage to an enemy creature.",
       "A cada 2 turnos, ela tira os óculos. No seu turno seguinte, quem atacar vira pedra e não ataca no próximo, inclusive o seu herói.": "Every 2 turns, she takes off her glasses. On your next turn, whoever attacks turns to stone and can't attack on the following one, including your hero.",
       "Virou pedra e quebrou!": "Turned to stone and shattered!",
+      "Troll da Ponte: quando um Pedregulho dele mata uma criatura, você também sofre 2 de dano. Cinco criaturas dele ficaram mais fortes.": "Bridge Troll: when one of his Boulders kills a creature, you also take 2 damage. Five of his creatures got stronger.",
+      "Uma animação que falha não trava mais a luta.": "A failed animation no longer freezes the fight.",
+      "No celular, os botões do topo são mais fáceis de tocar.": "On phones, the buttons at the top are easier to tap.",
+      "Invoque duas Cabras 2/1 com Atropelar.": "Summon two 2/1 Goats with Trample.",
+      "Quando um Pedregulho dele mata uma criatura, restaura 1 de vida.": "When one of his Boulders kills a creature, restores 1 health.",
       "Chefes mais fortes": "Stronger bosses",
       "Medusa de Ressaca: a cada 3 turnos, também destrói sua criatura com mais ataque.": "Hungover Medusa: every 3 turns, she also destroys your creature with the highest attack.",
       "Disco Voador: a Abdução virou Clonagem. Ele devolve sua criatura mais forte para a mão e fica com um clone 3/3 dela.": "Flying Saucer: Abduction became Cloning. It returns your strongest creature to your hand and keeps a 3/3 clone of it.",
@@ -3951,7 +3956,7 @@
       trollzinho: ["Trolcito", "Al entrar: roba 1 carta."],
       troll_demolidor: ["Trol Demoledor", "Al entrar: agrega un Peñasco a tu mano."],
       ciclope_confuso: ["Cíclope Confundido", "Al entrar: inflige 3 de daño a una criatura."],
-      rebanho: ["Rebaño", "Invoca dos Cabras 2/1 con Arrollar."],
+      rebanho: ["Rebaño", "Invoca dos Cabras 3/2 con Arrollar."],
       trollpai: ["Trol Ingeniero", ""],
       pedregulho: ["Peñasco", "Inflige 3 de daño a una criatura."],
       pedagio: ["Peaje", "Por 2 turnos: la primera carta del oponente en cada turno cuesta 1 más."],
@@ -4273,7 +4278,7 @@
       ossoduro: ["Hueso Duro de Roer", "Cada 3 turnos suyos, recibe un Caballero Huesudo en la mano."],
       oportunista: ["Hongo Oportunista", "Cuando una criatura tuya pierde ataque por una maldición suya, roba 1 carta."],
       bruxa: ["Mal de Ojo", "Al final del turno, si jugó un hechizo, te inflige 1 de daño."],
-      troll: ["Regeneración", "Cuando un Peñasco suyo mata a una criatura, restaura 1 de vida."],
+      troll: ["Regeneración", "Cuando un Peñasco suyo mata a una criatura, restaura 1 de vida y te inflige 2 de daño."],
       alfa: ["Instinto", "Cada 2 turnos suyos, la primera criatura que juega recibe Embestida."],
       mimico: ["Imitación", "La primera criatura que juegas en cada turno genera una copia 2/2 del lado de él."],
       disco: ["Clonación", "Cada 3 turnos suyos, tu criatura con más ataque vuelve a tu mano y un clon 3/3 de ella se queda de su lado."],
@@ -5311,7 +5316,7 @@
       "Praga": "Mal de Ojo",
       "Causa 1 de dano a você no fim do turno em que usar magia.": "Te inflige 1 de daño al final del turno en que use un hechizo.",
       "Regeneração": "Regeneración",
-      "Restaura 1 de vida quando um Pedregulho mata uma criatura.": "Restaura 1 de vida cuando un Peñasco mata a una criatura.",
+      "Quando um Pedregulho mata uma criatura, restaura 1 de vida e causa 2 de dano a você.": "Cuando un Peñasco mata a una criatura, restaura 1 de vida y te inflige 2 de daño.",
       "Instinto": "Instinto",
       "A cada 2 turnos dele, a primeira criatura que joga ataca na hora.": "Cada 2 turnos suyos, la primera criatura que juega ataca al instante.",
       "Imitação": "Imitación",
@@ -5637,6 +5642,11 @@
       "Destrua uma criatura sua. Cause 3 de dano a uma criatura inimiga.": "Destruye una criatura tuya. Inflige 3 de daño a una criatura enemiga.",
       "A cada 2 turnos, ela tira os óculos. No seu turno seguinte, quem atacar vira pedra e não ataca no próximo, inclusive o seu herói.": "Cada 2 turnos, se quita los lentes. En tu turno siguiente, quien ataque se vuelve piedra y no ataca en el próximo, incluso tu héroe.",
       "Virou pedra e quebrou!": "¡Se volvió piedra y se rompió!",
+      "Troll da Ponte: quando um Pedregulho dele mata uma criatura, você também sofre 2 de dano. Cinco criaturas dele ficaram mais fortes.": "Trol del Puente: cuando un Peñasco suyo mata a una criatura, tú también sufres 2 de daño. Cinco criaturas suyas son más fuertes.",
+      "Uma animação que falha não trava mais a luta.": "Una animación que falla ya no traba la pelea.",
+      "No celular, os botões do topo são mais fáceis de tocar.": "En el celular, los botones de arriba son más fáciles de tocar.",
+      "Invoque duas Cabras 2/1 com Atropelar.": "Invoca dos Cabras 2/1 con Arrollar.",
+      "Quando um Pedregulho dele mata uma criatura, restaura 1 de vida.": "Cuando un Peñasco suyo mata a una criatura, restaura 1 de vida.",
       "Chefes mais fortes": "Jefes más fuertes",
       "Medusa de Ressaca: a cada 3 turnos, também destrói sua criatura com mais ataque.": "Medusa con Resaca: cada 3 turnos, también destruye tu criatura con más ataque.",
       "Disco Voador: a Abdução virou Clonagem. Ele devolve sua criatura mais forte para a mão e fica com um clone 3/3 dela.": "Platillo Volador: Abducción pasó a ser Clonación. Devuelve tu criatura más fuerte a la mano y se queda con un clon 3/3 de ella.",
@@ -6796,6 +6806,29 @@
 
   // src/data/notas.js
   var NOTAS = [{
+    dia: "2027-01-01",
+    novidades: [
+      ["Chefes mais fortes", [
+        "Troll da Ponte: quando um Pedregulho dele mata uma criatura, você também sofre 2 de dano. Cinco criaturas dele ficaram mais fortes."
+      ]],
+      ["Correções", [
+        "Uma animação que falha não trava mais a luta.",
+        "No celular, os botões do topo são mais fáceis de tocar."
+      ]]
+    ],
+    cartas: {
+      cabra: { atk: 2, hp: 1 },
+      trollzinho: { hp: 3 },
+      troll_demolidor: { atk: 1 },
+      ciclope_confuso: { hp: 3 },
+      rebanho: { text: "Invoque duas Cabras 2/1 com Atropelar." },
+      trollpai: { atk: 4, hp: 4 }
+    },
+    passivas: {
+      troll: { text: "Quando um Pedregulho dele mata uma criatura, restaura 1 de vida." }
+    },
+    contrato: {}
+  }, {
     dia: "2026-12-30",
     novidades: [
       ["Classe nova", [
@@ -7347,8 +7380,11 @@
     bruxa: { name: "Praga", icon: "🤢", text: "No fim do turno, se jogou uma magia, causa 1 de dano a você.", onTurnEnd: (g2) => {
       if (g2.side.spellsPlayed > 0) g2.damage(g2.foeHero, 1);
     } },
-    troll: { name: "Regeneração", icon: "💚", text: "Quando um Pedregulho dele mata uma criatura, restaura 1 de vida.", onCardKill: (g2, id) => {
-      if (id === "pedregulho") g2.heal(1);
+    troll: { name: "Regeneração", icon: "💚", text: "Quando um Pedregulho dele mata uma criatura, restaura 1 de vida e causa 2 de dano a você.", onCardKill: (g2, id) => {
+      if (id === "pedregulho") {
+        g2.heal(1);
+        g2.damage(g2.foeHero, 2);
+      }
     } },
     alfa: { name: "Instinto", icon: "🐾", text: "A cada 2 turnos dele, a primeira criatura que joga recebe Investida.", conta: (side) => String(2 - side.turns % 2), rushFirst: (side) => side.turns % 2 === 0, onPlayCreature: (g2, c) => {
       if (g2.side.turns % 2 === 0 && g2.side.creaturesPlayed === 0) c.kw.push("Investida");
@@ -18045,6 +18081,7 @@ ${runs ? "" : `<p>${t("Sua ficha está em branco. Termine uma run e ela começa 
       if (g2 !== ger) return;
       try {
         if (b.enemyId === "bruxa" && ev.t === "damage" && !golpe && L8[i + 1]?.t === "turn" && L8[i + 1].side === "player") usaHab();
+        if (b.enemyId === "troll" && ev.t === "damage" && !golpe && ev.snap.active === "enemy" && ev.hits.every((h) => h.target === "hero:player")) usaHab();
         if (golpe && ev.t !== "damage") recolhe();
         await (MOSTRA[ev.t] || (async (x) => desenha(x.snap)))(ev);
       } catch (e2) {
@@ -19026,7 +19063,7 @@ ${runs ? "" : `<p>${t("Sua ficha está em branco. Termine uma run e ela começa 
     esqueletos: ["ossudo", t("Osso Duro de Roer"), t("A cada 3 turnos, recebe um Cavaleiro Ossudo."), "cemiterio"],
     cogumelo: ["mofo", t("Fungo Oportunista"), t("Compra 1 carta quando uma maldição tira ataque da sua criatura."), "horta"],
     bruxa: ["raio", t("Praga"), t("Causa 1 de dano a você no fim do turno em que usar magia."), "brejo"],
-    troll: ["trollzinho", t("Regeneração"), t("Restaura 1 de vida quando um Pedregulho mata uma criatura."), "ponte"],
+    troll: ["trollzinho", t("Regeneração"), t("Quando um Pedregulho mata uma criatura, restaura 1 de vida e causa 2 de dano a você."), "ponte"],
     alfa: ["loboalfa", t("Instinto"), t("A cada 2 turnos dele, a primeira criatura que joga ataca na hora."), "bosque"],
     mimico: ["baujr", t("Imitação"), t("Copia sua primeira criatura de cada turno, em versão 2/2."), "masmorra"],
     disco: ["trator", t("Clonagem"), t("A cada 3 turnos, leva sua criatura com mais ataque para a sua mão e fica com um clone 3/3."), "pasto"],

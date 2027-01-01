@@ -563,6 +563,14 @@ Pedido de K, depois de uma revisão do projeto. Nenhuma regra mudou.
 - **Testes automáticos:** `.github/workflows/testes.yml` roda a cada envio: monta, `npm test` e confere se o `dist` corresponde ao `src`.
 - **Medição:** `docs/medicao-0101.md`. Treino refeito e gravado. **`vitorias.js` não foi trocado**: a tabela nova muda as moedas de Feiticeira, Medusa, Paladino e Arqueira, aprovadas por K. **Falta K decidir** isso, o começo fácil (rodadas 1 a 3 em 96% ou mais) e o Shinobi, agora a classe mais fraca (47% das runs).
 
+## Troll da Ponte mais forte (01/01/2027)
+
+Opção C, escolhida por K entre as testadas: o Troll quase não feria o jogador (sobrava 97% da vida).
+
+- **Mudou:** Regeneração também causa 2 de dano ao jogador quando o Pedregulho mata; Cabra 3/2 (e as do Rebanho), Trollzinho 2/4, Demolidor 2/4, Ciclope 3/4, Engenheiro 5/5. A vida dele não mudou.
+- **Medição (144 lutas, nível rápido):** vitórias 100% → 97%; vida que sobra 97% → 65%, perto da Bruxa (61%) e do Alfa (63%). Só dar corpo às criaturas ou baratear o Pedregulho quase não pesava. K deixou a Bruxa e o Alfa como estão. Praga com 2 de dano fixo: 90% de vitórias, forte demais.
+- `vitorias.js` segue sem essa mudança.
+
 ## Depois
 
 - **Ajustes pontuais:** feitos.

@@ -5,6 +5,29 @@
 // Campos da carta: name, cost, atk, hp, dur, kw, text, pede (condição para liberar) e arte (desenho antigo, em src/ui/art/characters/antigas.js).
 // Os textos são traduzidos por src/idiomas, como os outros. Passiva secreta não entra: a surpresa é dela.
 export const NOTAS = [{
+  dia: '2027-01-01',
+  novidades: [
+    ['Chefes mais fortes', [
+      'Troll da Ponte: quando um Pedregulho dele mata uma criatura, você também sofre 2 de dano. Cinco criaturas dele ficaram mais fortes.',
+    ]],
+    ['Correções', [
+      'Uma animação que falha não trava mais a luta.',
+      'No celular, os botões do topo são mais fáceis de tocar.',
+    ]],
+  ],
+  cartas: {
+    cabra: { atk: 2, hp: 1 },
+    trollzinho: { hp: 3 },
+    troll_demolidor: { atk: 1 },
+    ciclope_confuso: { hp: 3 },
+    rebanho: { text: 'Invoque duas Cabras 2/1 com Atropelar.' },
+    trollpai: { atk: 4, hp: 4 },
+  },
+  passivas: {
+    troll: { text: 'Quando um Pedregulho dele mata uma criatura, restaura 1 de vida.' },
+  },
+  contrato: {},
+}, {
   dia: '2026-12-30',
   novidades: [
     ['Classe nova', [

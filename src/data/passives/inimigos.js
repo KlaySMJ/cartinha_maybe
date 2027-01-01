@@ -16,7 +16,7 @@ export const inimigos = {
   ossoduro: { name: 'Osso Duro de Roer', icon: '☠️', text: 'A cada 3 turnos dele, recebe um Cavaleiro Ossudo na mão.', conta: side => `${side.turns % 3}/3`, onTurnStart: g => { if (g.side.turns % 3 === 0) g.give('ossudo'); } },
   oportunista: { name: 'Fungo Oportunista', icon: '🦠', text: 'Quando uma criatura sua perde ataque por uma maldição dele, ele compra 1 carta.', onWeaken: g => g.draw(1) },
   bruxa: { name: 'Praga', icon: '🤢', text: 'No fim do turno, se jogou uma magia, causa 1 de dano a você.', onTurnEnd: g => { if (g.side.spellsPlayed > 0) g.damage(g.foeHero, 1); } },
-  troll: { name: 'Regeneração', icon: '💚', text: 'Quando um Pedregulho dele mata uma criatura, restaura 1 de vida.', onCardKill: (g, id) => { if (id === 'pedregulho') g.heal(1); } },
+  troll: { name: 'Regeneração', icon: '💚', text: 'Quando um Pedregulho dele mata uma criatura, restaura 1 de vida e causa 2 de dano a você.', onCardKill: (g, id) => { if (id === 'pedregulho') { g.heal(1); g.damage(g.foeHero, 2); } } },
   alfa: { name: 'Instinto', icon: '🐾', text: 'A cada 2 turnos dele, a primeira criatura que joga recebe Investida.', conta: side => String(2 - side.turns % 2), rushFirst: side => side.turns % 2 === 0, onPlayCreature: (g, c) => { if (g.side.turns % 2 === 0 && g.side.creaturesPlayed === 0) c.kw.push('Investida'); } },
   mimico: { name: 'Imitação', icon: '🧰', text: 'A primeira criatura que você joga em cada turno ganha uma cópia 2/2 do lado dele.', onFoeCreature: (g, c, first) => { if (first) g.copy(c, 2); } },
   disco: { name: 'Clonagem', icon: '🛸', text: 'A cada 3 turnos dele, sua criatura com mais ataque volta para a sua mão, e um clone 3/3 dela fica do lado dele.', onTurnStart: g => {

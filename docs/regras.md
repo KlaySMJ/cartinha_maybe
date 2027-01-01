@@ -792,16 +792,16 @@ Todos são sugestões. **[S39]** Cada um ensina uma parte do jogo.
 | 2 | Virou Sapo (maldição) | 3 | O ataque da criatura passa a ser 1. |
 | 1 | Maldição da Bruxa (magia) | 4 | Transforme uma criatura inimiga em um Sapinho 1/1. A carta original vai para o descarte, sem ativar Ao morrer. |
 
-**Troll da Ponte (22 de vida).** *Regeneração:* Quando um Pedregulho dele mata uma criatura, restaura 1 de vida.
+**Troll da Ponte (22 de vida).** *Regeneração:* Quando um Pedregulho dele mata uma criatura, restaura 1 de vida e causa 2 de dano ao jogador.
 
 | Qtd. | Carta | Custo | Texto |
 |---|---|---|---|
-| 3 | Cabra | 1 | 2/1. Atropelar. |
-| 2 | Trollzinho | 2 | 2/3. Ao entrar: compre 1 carta. |
-| 2 | Troll Demolidor | 2 | 1/4. Ao entrar: gere um Pedregulho na mão. |
-| 2 | Ciclope Confuso | 4 | 3/3. Ao entrar: cause 3 de dano a uma criatura. |
-| 2 | Troll Engenheiro | 5 | 4/4. Atropelar. |
-| 2 | Rebanho (magia) | 4 | Invoque duas Cabras 2/1 com Atropelar. |
+| 3 | Cabra | 1 | 3/2. Atropelar. |
+| 2 | Trollzinho | 2 | 2/4. Ao entrar: compre 1 carta. |
+| 2 | Troll Demolidor | 2 | 2/4. Ao entrar: gere um Pedregulho na mão. |
+| 2 | Ciclope Confuso | 4 | 3/4. Ao entrar: cause 3 de dano a uma criatura. |
+| 2 | Troll Engenheiro | 5 | 5/5. Atropelar. |
+| 2 | Rebanho (magia) | 4 | Invoque duas Cabras 3/2 com Atropelar. |
 | 3 | Pedregulho (magia) | 3 | Cause 3 de dano a uma criatura. |
 | 2 | Pedágio (campo) | 2 | Por 2 turnos: a primeira carta do jogador em cada turno custa 1 a mais. |
 

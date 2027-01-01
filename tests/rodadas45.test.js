@@ -168,7 +168,7 @@ test('especiais do Hacker', () => {
   assert.equal(x.p.mana, 10); assert.equal(x.p.board.length, 3); assert.equal(x.p.hand.length, 2); assert.equal(CARDS[x.p.hand[1].id].type, 'magia');
   B.endTurn(x.b); B.endTurn(x.b); assert.equal(x.p.mana, x.p.maxMana - 2, 'Cheat cobra 2 no turno seguinte'); B.endTurn(x.b); B.endTurn(x.b); assert.equal(x.p.mana, x.p.maxMana, 'e só nele');
   x = setup({ cls: 'hacker', hand: ['satelite'], foes: ['golemlama', 'trollpai'] }); play(x, 0, { targets: [x.f[0].uid] });
-  assert.deepEqual(x.e.board.map(c => c.hp), [2]);
+  assert.deepEqual(x.e.board.map(c => c.hp), [CARDS.trollpai.hp - 2]);
 });
 test('Testar luta chega em qualquer inimigo com o baralho da rodada', () => {
   for (const id of Object.keys(ENEMIES)) { const run = debugRun(9, 'shinobi', id); assert.equal(enemyOf(run), id); assert.equal(run.stage, 'missao'); }
@@ -290,10 +290,10 @@ test('Troll: Demolidor, Trollzinho, Ciclope e Rebanho', () => {
   let x = vez('troll', ['troll_demolidor', 'trollzinho', 'ciclope_confuso'], { mine: ['orc'] }); x.joga(0); x.joga(1); x.joga(2, { targets: [x.m[0].uid] }); assert.deepEqual(mao(x), ['pedregulho', 'sapo']); assert.equal(x.m[0].hp, 2);
   x = vez('troll', ['rebanho']); x.joga(0); assert.deepEqual(ids(x.e), ['cabra', 'cabra']);
 });
-test('Troll: só se cura quando o Pedregulho mata', () => {
+test('Troll: só se cura e fere o jogador quando o Pedregulho mata', () => {
   const x = setup({ enemy: 'troll', mine: ['orc', 'cavaleiro'], foes: ['cabra'] }); x.e.hp = 10; B.endTurn(x.b); assert.equal(x.e.hp, 10, 'sem cura por turno');
-  x.e.mana = 9; x.e.hand = [0, 1].map(i => ({ uid: 900 + i, id: 'pedregulho' })); B.playCard(x.b, 'enemy', 900, { targets: [x.m[0].uid] }); assert.equal(x.m[0].hp, 2); assert.equal(x.e.hp, 10);
-  B.playCard(x.b, 'enemy', 901, { targets: [x.m[1].uid] }); assert.deepEqual(ids(x.p), ['orc']); assert.equal(x.e.hp, 11);
+  x.e.mana = 9; x.e.hand = [0, 1].map(i => ({ uid: 900 + i, id: 'pedregulho' })); B.playCard(x.b, 'enemy', 900, { targets: [x.m[0].uid] }); assert.equal(x.m[0].hp, 2); assert.equal(x.e.hp, 10); const hp = x.p.hp;
+  B.playCard(x.b, 'enemy', 901, { targets: [x.m[1].uid] }); assert.deepEqual(ids(x.p), ['orc']); assert.equal(x.e.hp, 11); assert.equal(x.p.hp, hp - 2, 'a pedra que mata também fere o jogador');
 });
 test('Alfa: Loba Alfa deixa um Filhote e o Pré-Treino dá +2', () => {
   const x = setup({ enemy: 'alfa', mine: ['orc'], foes: ['loba_alfa'] }); x.e.passives = []; B.attack(x.b, x.m[0].uid, x.f[0].uid); assert.deepEqual(ids(x.e), ['filhote_alfa']);
