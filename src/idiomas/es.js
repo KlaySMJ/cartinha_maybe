@@ -2173,6 +2173,6 @@ export const es = {
     'Nada falta aqui. Tudo feito nesta categoria.': 'No falta nada aquí. Esta categoría está completa.',
     'As conquistas têm o filtro "Só o que falta", e a loja também mostra o seu baralho.': 'Los logros tienen el filtro "Solo lo que falta", y la tienda también muestra tu mazo.',
     'A horda do Rodolf e as criaturas da E-Ghoul têm vozes próprias.': 'La horda de Rodolf y las criaturas de E-Ghoul tienen voces propias.',
-    'As escolhas e os chefes da rodada 1 têm música própria.': 'Las elecciones y los jefes de la ronda 1 tienen música propia.',
+    'As escolhas e os chefes das rodadas 1 e 2 têm música própria.': 'Las elecciones y los jefes de las rondas 1 y 2 tienen música propia.',
   },
 };

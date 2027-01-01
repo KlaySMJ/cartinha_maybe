@@ -20,7 +20,7 @@ export const NOTAS = [{
       'Dá para ver o baralho ao escolher o pagamento e a passiva, e sair para o menu na loja e na carta especial.',
       'As conquistas têm o filtro "Só o que falta", e a loja também mostra o seu baralho.',
       'A horda do Rodolf e as criaturas da E-Ghoul têm vozes próprias.',
-      'As escolhas e os chefes da rodada 1 têm música própria.',
+      'As escolhas e os chefes das rodadas 1 e 2 têm música própria.',
       'Conta opcional, no botão do topo do menu: entre com e-mail e senha e continue do mesmo ponto em outro aparelho.',
       'O ícone do Overclock mostra quantas magias faltam para ele ativar.',
       'O medidor de moedas mostra quanto há na bolsa em todas as telas entre as lutas.',

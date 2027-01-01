@@ -44,6 +44,7 @@ Coloque aqui os sons em `.mp3` com estes nomes e rode `npm run montar`.
 | `musica` | Música do menu, da derrota e do fim da run |
 | `musica_escolhas` | Música das escolhas: herói, baralho, missão, cartas e passivas |
 | `musica_ratos`, `musica_lobo`, `musica_slime` | Temas dos chefes da rodada 1 |
+| `musica_goblins`, `musica_esqueletos`, `musica_cogumelo` | Temas dos chefes da rodada 2 |
 | `musica_loja` | Música da loja |
 | `musica_final` | Música da luta da última rodada, seja qual for o chefe |
 | `musica_luta` | Música das lutas |

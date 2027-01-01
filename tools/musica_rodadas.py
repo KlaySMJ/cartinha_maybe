@@ -135,5 +135,82 @@ def slime(): # Funk de esgoto: baixo que escorrega, bolhas e um sintetizador que
     x.line('blp',24,L,.28,-1,-.3,.9,-7)
     x.out('musica_slime',.22,.72,.8,.4)
 
-T={'escolhas':escolhas,'ratos':ratos,'lobo':lobo,'slime':slime}
+def goblins(): # Polca de trambiqueiro: sanfona, tuba e moedas. No fim sobe meio tom, como o preço.
+    x=M(126,40); A='Am Am E7 Am Dm Am E7 Am'; B='C G7 G7 C F C E7 E7'
+    TA='E5:.5 D#5:.5 E5:.5 C5:.5 A4:1 E4:1 | A4:.5 B4:.5 C5:.5 B4:.5 A4:2 | G#4:.5 B4:.5 D5:.5 F5:.5 E5:1 D5:1 | C5:.5 B4:.5 A4:1 -:2 | F5:.5 E5:.5 F5:.5 D5:.5 A4:1 D5:1 | E5:.5 D#5:.5 E5:.5 C5:.5 A4:1 C5:1 | B4:.5 C5:.5 B4:.5 G#4:.5 E4:1 G#4:1 | A4:1 E5:.5 E5:.5 A4:1 -:1'
+    TB='G4:.5 C5:.5 E5:.5 G5:.5 E5:1 C5:1 | D5:.5 F5:.5 D5:.5 B4:.5 G4:2 | D5:.5 E5:.5 F5:.5 D5:.5 B4:1 D5:1 | E5:1 C5:1 G4:1 -:1 | A5:.5 G5:.5 F5:.5 G5:.5 A5:1 F5:1 | G5:.5 F5:.5 E5:.5 F5:.5 G5:1 E5:1 | D5:.5 E5:.5 D5:.5 B4:.5 G#4:1 B4:1 | E5:1 B4:.5 B4:.5 E5:1 -:1'
+    for i,c in enumerate(f'{A} {B} {A} {B} {A}'.split()):
+        t=i*4; s=i//8; u=s==4; r=at(ch(c)[0],33)+u; q5=at(ch(c)[0]+7,31)+u
+        if s==2: # na ponta dos pés, contando o dinheiro dos outros
+            x.a('plk',t,.4,r,.8,0,.3); x.a('plk',t+2,.4,q5,.7,0,.3)
+            for q in (1,3): x.a('shk',t+q,1,0,.9,.3)
+            for q in (1.5,3.5): x.a('epn',t+q,.5,96 if q<2 else 100,.36,.5)
+            if i%2: x.a('epn',t+3.75,.5,103,.34,-.5)
+            continue
+        x.a('brs',t,.6,r,1.5); x.a('brs',t+2,.6,q5,1.4)
+        for q in (1,3):
+            for m in voz(c,55): x.a('acc',t+q,.3,m+u,.4,-.3)
+        for q in (.5,1.5,2.5,3.5) if s in(1,3,4) else (1.5,3.5):
+            for m in voz(c,55): x.a('plk',t+q,.15,m+u,.3,.4,.7)
+        x.a('kck',t,1,0,.6); x.a('kck',t+2,1,0,.55)
+        for q,v in ((1,.34),(3,.36),(3.5,.14)): x.a('snr',t+q,1,0,v,.1,24)
+        for q in range(8): x.a('hat',t+q/2,1,0,.5 if q%2 else .3,.3)
+        if i%8==0: x.a('crs',t,1,0,.5,.3)
+        if i%8==7: [x.a('epn',t+2+q/4,.4,(88,91,95,100,95,100,103,107)[q],.25,-.6+q*.17) for q in range(8)]
+    x.line('acc',0,TA,.9,0,.15,.85); x.line('acc',8,TB,.9,0,.15,.85); x.line('mar',8,TB,.35,1,-.3)
+    x.line('plk',16,TA,.75,-1,-.15,.6,.6); x.line('mar',16,TA,.4,0,.3)
+    x.line('acc',24,TB,.9,0,.15,.85); x.line('brs',24,TB,.45,-1,-.25,.8)
+    x.line('acc',32,TA,.95,1/12,.15,.85); x.line('brs',32,TA,.5,-1+1/12,-.25,.8); x.line('mar',32,TA,.35,1+1/12,-.4)
+    x.out('musica_goblins',.22,.74,.9,.45)
+
+def esqueletos(): # Festa no cemitério: xilofone de costelas, baixo andante e ossos batendo no lugar da bateria.
+    x=M(144,48,.1); A='Dm Dm A7 Dm Gm Dm A7 Dm'; B='F C7 F A7 Bb F A7 A7'
+    TA='D5:.5 F5:.5 A5:.5 F5:.5 D5:1 -:1 | D5:.5 F5:.5 A5:.5 Bb5:.5 A5:1 -:1 | G5:.5 E5:.5 C#5:.5 E5:.5 A4:1 C#5:1 | D5:.5 -:.5 D5:.5 -:.5 D5:1 -:1 | G5:.5 Bb5:.5 G5:.5 D5:.5 Bb4:1 -:1 | F5:.5 A5:.5 F5:.5 D5:.5 A4:1 -:1 | C#5:.5 D5:.5 E5:.5 F5:.5 G5:.5 F5:.5 E5:.5 C#5:.5 | D5:1 A4:.5 A4:.5 D5:1 -:1'
+    TB='C5:1.5 A4:.5 C5:1 F5:1 | E5:1.5 C5:.5 Bb4:2 | A4:1 C5:1 F5:1.5 G5:.5 | A5:2 E5:2 | D5:1.5 F5:.5 Bb5:2 | A5:1.5 F5:.5 C5:2 | C#5:1 E5:1 G5:1 E5:1 | A4:1 -:3'
+    for i,c in enumerate(f'{A} {A} {B} {A} {B} {A}'.split()):
+        t=i*4; s=i//8; rr,q=ch(c); r=at(rr,33)
+        if s!=3:
+            for k,m in enumerate((r,r+q[1],r+7,r+(9 if q[1]==4 else 10) if i%2 else r+q[1])): x.a('plk',t+k,.8,m,.95,0,.35)
+        else: x.a('plk',t,.8,r,.9,0,.35)
+        for k in (1,3): x.a('clp',t+k,1,0,.45 if s else .25,.1)
+        x.a('kck',t,1,0,.65)
+        if s: x.a('kck',t+2,1,0,.6); x.a('kck',t+3.5,1,0,.35)
+        for k in range(12 if s==3 else 4): x.a('mar',t+x.R.randrange(16)/4,.1,x.R.choice((93,96,98,101)),x.R.uniform(.15,.4),x.R.uniform(-.8,.8))  # ossos
+        if s in(1,2,4,5):
+            for k in range(8): x.a('hat',t+k/2,1,0,.5 if k%2==0 else .3,.3)
+            for k in ((.5,1.5,3.5) if i%2 else (.5,2.5)):
+                for m in voz(c,57): x.a('brs' if s in(2,4) else 'org',t+k,.25,m,.34 if s in(2,4) else .5,-.35)
+        if s==3 and i%2: [x.a('tai',t+2+k/2,1,(41,38,36,33)[k],.4,-.4+k*.25) for k in range(4)]
+        if s==3 and i%4==0: x.a('cho',t,7.5,62,.2,-.3); x.a('cho',t,7.5,69,.2,.3)
+        if i%8==0 and s: x.a('crs',t,1,0,.55,.3)
+        if i%8==7: [x.a('mar',t+2+k/4,.1,(86,84,81,79,77,74,72,69)[k],.45,.7-k*.2) for k in range(8)]
+    for b in (0,8,24,40): x.line('mar',b,TA,.85,0,-.1); x.line('mar',b,TA,.4,1,.2)
+    x.line('org',8,TA,.35,0,.3,.6); x.line('brs',40,TA,.5,-1,.25,.7)
+    for b in (16,32): x.line('brs',b,TB,.8,0,.15,.85); x.line('brs',b,TB,.5,-1,-.2,.85); x.line('mar',b,TB,.4,1,-.3)
+    x.out('musica_esqueletos',.3,.8,.62,.5)
+
+def cogumelo(): # Psicodélico: zumbido parado, cítara com eco, tudo um pouco derretido e fora do lugar.
+    x=M(84,32); A='D C D C G Bb C D'
+    TA='D4:1.5 E4:.5 F#4:1 A4:1 | G4:.5 F#4:.5 E4:1 C4:2 | D4:1 A4:1.5 C5:.5 B4:1 | A4:.5 G4:.5 E4:1 G4:2 | B4:1.5 A4:.5 G4:1 D5:1 | D5:.5 C5:.5 Bb4:1 F4:2 | E4:1 G4:1 C5:1 B4:.5 C5:.5 | A4:3 -:1'
+    TB='A5:2 F#5:1 E5:1 | G5:2 E5:2 | F#5:1 A5:1 D5:2 | C5:1 E5:1 G5:2 | B5:2 A5:1 G5:1 | F5:1 D5:1 Bb4:2 | C5:1 E5:1 G5:1 B5:1 | A5:4'
+    for i,c in enumerate(f'{A} {A} {A} {A}'.split()):
+        t=i*4; s=i//8; r=at(ch(c)[0],33)
+        for m,pn in ((38,-.3),(45,.3)): x.a('plk',t,3.6,m,.5,pn,1); x.a('plk',t+2.5,1.4,m+12,.26,-pn,1)            # zumbido
+        for j,m in enumerate(voz(c,54)): # acorde que entorta: cada metade numa afinação
+            for h in (0,2): x.a('org',t+h,2.1,m+(.14 if (h//2+j)%2 else -.12),.3,(-.7,.7,0)[j] if h else (.7,-.7,0)[j])
+        if s:
+            x.a('bas',t,1.3,r,1.1); x.a('bas',t+1.5,.4,r+12 if r<36 else r,.8); x.a('bas',t+2.5,1.3,r,1)
+            x.a('kck',t,1,0,.7); x.a('kck',t+2.5,1,0,.55); x.a('snr',t+2,1,0,.3,.1,11)
+            for q,m,v in ((.5,45,.22),(1,50,.34),(1.75,45,.2),(2.75,50,.25),(3,45,.3),(3.25,52,.2),(3.5,50,.34)): x.a('tai',t+q,1,m,v,-.35 if m==45 else .35)
+            for q in range(8): x.a('shk',t+q/2,1,0,.7 if q%2 else .4,.5)
+        if i%4==3: x.a('swl',t,4,0,.7)
+        for q in range(2): x.a('bub',t+x.R.randrange(16)/4,x.R.uniform(.25,.6),x.R.choice((62,66,69,72,74,78)),.25,x.R.uniform(-.9,.9),x.R.choice((-.4,.7,1)))
+        if s>1:
+            for j,m in enumerate(voz(c,62)): x.a('cho',t,3.9,m+x.R.uniform(-.1,.1),.28,(j-1)*.7)
+    x.line('plk',0,TA,1,0,0,1.2,1,eco=.45); x.line('plk',8,TA,1,0,0,1.2,1,eco=.45)
+    x.line('epn',16,TB,.75,0,.2,1,eco=.45); x.line('blp',16,TB,.2,-1,-.3,.95,-2)
+    x.line('plk',24,TA,1,0,0,1.2,1,eco=.45); x.line('blp',24,TB,.22,0,.3,.95,2,.06)
+    x.out('musica_cogumelo',.5,.87,.75,.4)
+
+T={'escolhas':escolhas,'ratos':ratos,'lobo':lobo,'slime':slime,'goblins':goblins,'esqueletos':esqueletos,'cogumelo':cogumelo}
 for k in sys.argv[1:] or T: T[k]()

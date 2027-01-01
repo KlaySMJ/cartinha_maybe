@@ -38,6 +38,7 @@ while(fscanf(f,"%15s %lf %lf %lf %lf %lf %lf %d",k,&t0,&du,&m,&ve,&pan,&p1,&id)=
  else if(!strcmp(k,"bub")){F p=0;long n=du*SR;for(long i=0;i<n;i++){F u=i/(F)n;p+=hz*(1+p1*u*u)/SR;put(s+i,sinf(2*M_PI*p)*sinf(M_PI*u)*ve*.4,pan,.7);}}
  else if(!strcmp(k,"clp")){V q={0};long n=.3*SR;for(long i=0;i<n;i++){F t=i/(F)SR,e=t<.03?expf(-fmodf(t,.011)*260):expf(-(t-.03)*24);put(s+i,svf(&q,rnd(),1500,1.3,1)*e*ve*1.1,pan,.5);}}
  else if(!strcmp(k,"shk")){V q={0};long n=.11*SR;for(long i=0;i<n;i++){F t=i/(F)SR;put(s+i,svf(&q,rnd(),6500,.8,2)*(t<.025?t/.025:expf(-(t-.025)*55))*ve*.22,pan,.2);}}
+ else if(!strcmp(k,"acc")){F ph[3]={.1,.5,.8},d[]={1,1.006,.5};V q={0},h={0};long n=(du+.06)*SR;for(long i=0;i<n;i++){F t=i/(F)SR,x=0;for(int j=0;j<3;j++)x+=saw(ph+j,hz*d[j]/SR)*(j==2?.5:1);x=svf(&q,x,2600,.8,0);x+=svf(&h,x,1100,1.5,1)*.6;put(s+i,x*env(t,du,.025,.06)*ve*.2,pan,.3);}} // sanfona
  else fprintf(stderr,"? %s\n",k);}
  // guitarra: distorção e caixa
  for(int o=0;o<2;o++){V a={0},b={0},d={0},e={0};for(long i=0;i<N;i++){F x=svf(&a,B[4+o][i],110,.7,2);x=tanhf(x*5+.15)-.15;x=svf(&b,x,4300,.8,0);x+=svf(&d,x,140,1.2,1)*.5-svf(&e,x,800,1,1)*.35;x*=.27;B[o][i]+=x*.95;B[1-o][i]+=x*.1;B[2+o][i]+=x*.12;}}
