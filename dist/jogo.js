@@ -3493,6 +3493,7 @@
       "Cada um traz 10 cartas iniciais, 6 recompensas, 2 cartas especiais e 2 passivas.": "Each one brings 10 starting cards, 6 rewards, 2 special cards and 2 passives.",
       "Temporada de Caça virou Pesk Pague, e Rodízio Suspeito virou Clã do Veneno.": "Hunting Season is now Catch & Pay, and Suspicious Buffet is now Poison Clan.",
       "As cartas iniciais do segundo e do terceiro baralho podem sair nos pacotes depois de liberadas.": "Starting cards from the second and third decks can appear in packs once unlocked.",
+      "Você não compra carta no primeiro turno: começa só com as 3 da mão inicial. Os chefes não mudam.": "You don't draw a card on your first turn: you start with just the 3 in your opening hand. Bosses are unchanged.",
       "Regras da luta": "Battle rules",
       "Ímpeto entrou no lugar do Esquivo: a criatura ataca no turno em que entra e pode bater no herói com a mesa cheia. Vale também para os chefes.": "Momentum replaced Elusive: the creature can attack the turn it enters and can hit the hero past other creatures. This applies to bosses too.",
       "Cada criatura leva quantos equipamentos você quiser, e todos somam.": "A creature can carry any number of equipment cards, and they all add up.",
@@ -5675,6 +5676,7 @@
       "Cada um traz 10 cartas iniciais, 6 recompensas, 2 cartas especiais e 2 passivas.": "Cada uno trae 10 cartas iniciales, 6 recompensas, 2 cartas especiales y 2 pasivas.",
       "Temporada de Caça virou Pesk Pague, e Rodízio Suspeito virou Clã do Veneno.": "Temporada de Caza ahora es Pesca y Paga, y Bufé Sospechoso ahora es Clan del Veneno.",
       "As cartas iniciais do segundo e do terceiro baralho podem sair nos pacotes depois de liberadas.": "Las cartas iniciales del segundo y del tercer mazo pueden salir en los sobres una vez desbloqueadas.",
+      "Você não compra carta no primeiro turno: começa só com as 3 da mão inicial. Os chefes não mudam.": "No robas carta en el primer turno: empiezas solo con las 3 de la mano inicial. Los jefes no cambian.",
       "Regras da luta": "Reglas del combate",
       "Ímpeto entrou no lugar do Esquivo: a criatura ataca no turno em que entra e pode bater no herói com a mesa cheia. Vale também para os chefes.": "Ímpetu reemplaza a Evasivo: la criatura ataca el turno en que entra y puede golpear al héroe aunque haya criaturas. También vale para los jefes.",
       "Cada criatura leva quantos equipamentos você quiser, e todos somam.": "Cada criatura lleva todos los equipamientos que quieras, y todos se suman.",
@@ -6808,6 +6810,9 @@
   var NOTAS = [{
     dia: "2027-01-01",
     novidades: [
+      ["Regras da luta", [
+        "Você não compra carta no primeiro turno: começa só com as 3 da mão inicial. Os chefes não mudam."
+      ]],
       ["Chefes mais fortes", [
         "Troll da Ponte: quando um Pedregulho dele mata uma criatura, você também sofre 2 de dano. Cinco criaturas dele ficaram mais fortes."
       ]],
@@ -7983,7 +7988,7 @@
     for (const c of [...side.board]) if (c.hp > 0 && !b2.winner) def(c).onTurnStart?.(ctx(b2, s, { self: c.uid }));
     resolveDeaths(b2);
     if (!b2.winner && s === "player" && side.turns >= LONG_FIGHT) arrasta(b2, side.turns);
-    if (!b2.winner) draw(b2, s);
+    if (!b2.winner && !(s === "player" && side.turns === 1)) draw(b2, s);
   }
   function arrasta(b2, turno) {
     if (turno === LONG_FIGHT) emit(b2, "banner", { text2: t("A luta se arrasta! 1 de dano nos dois heróis por turno.") });
@@ -10703,7 +10708,7 @@
     ordena(enemy, DELE, 3);
     mulligan(b2, []);
     b2.events.length = 0;
-    ordena(player, MINHAS, 4);
+    ordena(player, MINHAS, 3);
     enemy.hp = VIDA_CHEFE;
     return b2;
   }

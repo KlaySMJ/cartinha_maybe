@@ -2072,6 +2072,7 @@ export const en = {
     'Cada um traz 10 cartas iniciais, 6 recompensas, 2 cartas especiais e 2 passivas.': 'Each one brings 10 starting cards, 6 rewards, 2 special cards and 2 passives.',
     'Temporada de Caça virou Pesk Pague, e Rodízio Suspeito virou Clã do Veneno.': 'Hunting Season is now Catch & Pay, and Suspicious Buffet is now Poison Clan.',
     'As cartas iniciais do segundo e do terceiro baralho podem sair nos pacotes depois de liberadas.': 'Starting cards from the second and third decks can appear in packs once unlocked.',
+    'Você não compra carta no primeiro turno: começa só com as 3 da mão inicial. Os chefes não mudam.': "You don't draw a card on your first turn: you start with just the 3 in your opening hand. Bosses are unchanged.",
     'Regras da luta': 'Battle rules',
     'Ímpeto entrou no lugar do Esquivo: a criatura ataca no turno em que entra e pode bater no herói com a mesa cheia. Vale também para os chefes.': 'Momentum replaced Elusive: the creature can attack the turn it enters and can hit the hero past other creatures. This applies to bosses too.',
     'Cada criatura leva quantos equipamentos você quiser, e todos somam.': 'A creature can carry any number of equipment cards, and they all add up.',

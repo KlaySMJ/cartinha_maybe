@@ -7,7 +7,7 @@ import { lutaDe, newRun, winBattle } from './index.js';
 
 export const CHEFE_TUTORIAL = 'ratos';
 const VIDA_CHEFE = 6; // ele começa ferido, para a demonstração caber em quatro turnos
-const MINHAS = ['estagiario', 'cavaleiro', 'adicional', 'entregadora', 'capanga', 'rescisao', 'estagiario', 'orc']; // as 4 primeiras já estão na mão
+const MINHAS = ['estagiario', 'cavaleiro', 'adicional', 'entregadora', 'capanga', 'rescisao', 'estagiario', 'orc']; // as 3 primeiras já estão na mão
 const DELE = ['rato', 'ratazana', 'guardarato', 'ninhada', 'rato', 'ratazana', 'guardarato'];
 
 // Uma run normal do Caçador, que começa na demonstração.
@@ -25,7 +25,7 @@ function ordena(side, ids, naMao) {
 export function lutaTutorial(run) {
   const b = createBattle({ ...lutaDe(run), enemyId: CHEFE_TUTORIAL, seed: 1, record: true }), { player, enemy } = b.sides;
   ordena(enemy, DELE, 3); mulligan(b, []); b.events.length = 0; // sem troca inicial: a luta já abre no turno 1
-  ordena(player, MINHAS, 4); enemy.hp = VIDA_CHEFE;
+  ordena(player, MINHAS, 3); enemy.hp = VIDA_CHEFE;
   return b;
 }
 

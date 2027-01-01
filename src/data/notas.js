@@ -7,6 +7,9 @@
 export const NOTAS = [{
   dia: '2027-01-01',
   novidades: [
+    ['Regras da luta', [
+      'Você não compra carta no primeiro turno: começa só com as 3 da mão inicial. Os chefes não mudam.',
+    ]],
     ['Chefes mais fortes', [
       'Troll da Ponte: quando um Pedregulho dele mata uma criatura, você também sofre 2 de dano. Cinco criaturas dele ficaram mais fortes.',
     ]],

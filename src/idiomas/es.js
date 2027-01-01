@@ -2072,6 +2072,7 @@ export const es = {
     'Cada um traz 10 cartas iniciais, 6 recompensas, 2 cartas especiais e 2 passivas.': 'Cada uno trae 10 cartas iniciales, 6 recompensas, 2 cartas especiales y 2 pasivas.',
     'Temporada de Caça virou Pesk Pague, e Rodízio Suspeito virou Clã do Veneno.': 'Temporada de Caza ahora es Pesca y Paga, y Bufé Sospechoso ahora es Clan del Veneno.',
     'As cartas iniciais do segundo e do terceiro baralho podem sair nos pacotes depois de liberadas.': 'Las cartas iniciales del segundo y del tercer mazo pueden salir en los sobres una vez desbloqueadas.',
+    'Você não compra carta no primeiro turno: começa só com as 3 da mão inicial. Os chefes não mudam.': "No robas carta en el primer turno: empiezas solo con las 3 de la mano inicial. Los jefes no cambian.",
     'Regras da luta': 'Reglas del combate',
     'Ímpeto entrou no lugar do Esquivo: a criatura ataca no turno em que entra e pode bater no herói com a mesa cheia. Vale também para os chefes.': 'Ímpetu reemplaza a Evasivo: la criatura ataca el turno en que entra y puede golpear al héroe aunque haya criaturas. También vale para los jefes.',
     'Cada criatura leva quantos equipamentos você quiser, e todos somam.': 'Cada criatura lleva todos los equipamientos que quieras, y todos se suman.',

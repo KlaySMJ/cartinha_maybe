@@ -40,7 +40,7 @@ export function startTurn(b, s) {
   for (const c of [...side.board]) if (c.hp > 0 && !b.winner) def(c).onTurnStart?.(ctx(b, s, { self: c.uid }));
   resolveDeaths(b);
   if (!b.winner && s === 'player' && side.turns >= LONG_FIGHT) arrasta(b, side.turns);
-  if (!b.winner) draw(b, s);
+  if (!b.winner && !(s === 'player' && side.turns === 1)) draw(b, s); // quem começa fica só com a mão inicial no primeiro turno
 }
 // Luta arrastada: os dois heróis se cansam, para nenhuma luta ficar sem fim. Empate é derrota.
 function arrasta(b, turno) {

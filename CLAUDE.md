@@ -571,6 +571,13 @@ Opção C, escolhida por K entre as testadas: o Troll quase não feria o jogador
 - **Medição (144 lutas, nível rápido):** vitórias 100% → 97%; vida que sobra 97% → 65%, perto da Bruxa (61%) e do Alfa (63%). Só dar corpo às criaturas ou baratear o Pedregulho quase não pesava. K deixou a Bruxa e o Alfa como estão. Praga com 2 de dano fixo: 90% de vitórias, forte demais.
 - `vitorias.js` segue sem essa mudança.
 
+## Sem compra no primeiro turno (01/01/2027)
+
+Regra de K: no turno 1 o jogador fica só com as 3 cartas da mão inicial (`startTurn`, em `turns.js`). O chefe compra desde o primeiro. O tutorial começa com 3 cartas.
+
+- **Medição (45 runs por classe, nível rápido, sem treinar de novo; margem de uns 14 pontos), runs vencidas antes e depois:** Caçador 76 → 49, Shinobi 49 → 31, Hacker 56 → 73 (ruído provável), E-Ghoul 53 → 47; total 58 → 50. O Shinobi original é o mais fraco (13%, só 15 runs).
+- **Anomalias, pedido de K, ainda não feitas:** trocar a regra que tira 1 carta (A+ e SSS) por um efeito sorteado a cada luta que vale para os dois lados, como nas Dungeon Runs do Hearthstone. Falta K escolher a lista e onde elas entram.
+
 ## Depois
 
 - **Ajustes pontuais:** feitos.
@@ -578,7 +585,7 @@ Opção C, escolhida por K entre as testadas: o Troll quase não feria o jogador
 - **Planilha de cartas de 28/12:** feita (seção acima). Próximo na ordem de K: Fase 6 e só então o simulador.
 - **Fase 6 (terceiro baralho por classe):** **feita em 29/12, sem medir** (seção "Fase 6"). Falta K jogar e só então treinar, simular e classificar. Cada baralho é liberado ao vencer o último chefe da run com a classe (hoje, o Rodolf). Hacker revisto por K; Shinobi revisto por K na planilha; Caçador refeito com Rastrear (escolhe 1 de 3 criaturas do jogo e leva uma cópia), revisto por K na planilha. K pediu para não rodar o simulador antes de tudo pronto.
 - **Fase 7 (quarta classe):** só análise, a pedido de K (29/12), em `docs/fase-7-proposta.md`: Mestre de RPG (dados, nossa recomendação), Viajante do Tempo (cartas adiadas) e Lutador (paga com a vida). Depois K pediu uma classe de descarte: proposta D. **Aprovados: Descartar e Revirar.** Invocar do descarte e remover cartas dele ficam só no texto, sem palavra-chave. Personagem, direção de K: necromante com base em uma e-girl, sem nome de classe comum de RPG. **Nome aprovado: E-Ghoul.** Ordem de K, uma etapa por vez: baralho 1 com passiva e poder (passiva escolhida por K: na primeira vez em cada turno que você descartar uma carta, Revirar; poder com 3 descartes e recarga 5; cartas revistas por K em 29/12, com leituras nossas a confirmar; o Namorado Vampiro fica sem limite e a IA do inimigo deve focar nele, com o plano no documento), baralho 2 (Recaída, revisto por K), baralho 3 (Mapa Astral, tema de signos e tarô, proposto, falta K revisar; ele recusou o tema de quarto e rituais), recompensas de cada tipo, passivas da classe e cartas especiais. K descartou a ideia da Vó.
-- A cópia do PRD em Downloads tem uma seção a mais, "Ajustes Pontuais". Falta só: não comprar no primeiro turno (muda regra).
+- A cópia do PRD em Downloads tem uma seção a mais, "Ajustes Pontuais". O que faltava, não comprar no primeiro turno, foi feito em 01/01/2027.
 - Achar um lugar para o gráfico de custos do baralho, que K mandou tirar da caixa porque quebrava o texto.
 
 - Ajustar os números do Rodolf com K e dar a ele vozes e imagens próprias (falta no brief).

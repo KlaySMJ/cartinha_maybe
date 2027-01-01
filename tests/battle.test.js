@@ -29,13 +29,14 @@ test('decks têm o tamanho definido', () => {
   }
 });
 
-test('começa com 3 cartas, compra no turno 1 e a mana vai até 7', () => {
+test('começa com 3 cartas, só compra a partir do turno 2 e a mana vai até 7', () => {
   const b = B.createBattle({ deck: Array(30).fill('cavaleiro'), enemyId: 'slime' });
   assert.equal(b.sides.player.hand.length, 3);
   B.mulligan(b, [b.sides.player.hand[0].uid]);
-  assert.equal(b.sides.player.hand.length, 4);
+  assert.equal(b.sides.player.hand.length, 3, 'sem compra no primeiro turno'); const dele = b.sides.enemy.hand.length;
   assert.equal(b.sides.player.mana, 1);
-  for (let i = 0; i < 9; i++) { B.endTurn(b); b.sides.enemy.hand = []; B.endTurn(b); }
+  B.endTurn(b); assert.equal(b.sides.enemy.hand.length, dele + 1, 'o chefe compra desde o primeiro'); b.sides.enemy.hand = []; B.endTurn(b); assert.equal(b.sides.player.hand.length, 4);
+  for (let i = 0; i < 8; i++) { B.endTurn(b); b.sides.enemy.hand = []; B.endTurn(b); }
   assert.equal(b.sides.player.mana, 7);
   assert.equal(b.sides.player.hand.length, 7, 'mão limitada a 7');
 });

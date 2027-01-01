@@ -22,7 +22,7 @@ Uma guilda de fantasia medieval tentou invocar heróis lendários e errou. Viera
 - Carta que embaralha algo no baralho embaralha o baralho inteiro, e não só o que entrou.
 - Durante a luta, depois da troca inicial, o jogador pode clicar no baralho e ver as cartas na ordem de compra, no próprio descarte e no do chefe. O baralho do chefe continua escondido.
 - O inimigo não troca cartas. **[S1]**
-- O jogador sempre começa e já compra uma carta no primeiro turno.
+- O jogador sempre começa, e não compra carta no primeiro turno: fica com as 3 da mão inicial. A partir do segundo, compra 1 por turno. O inimigo compra desde o primeiro.
 - Cura não passa da vida inicial. **[S2]**
 
 ## 1.2 O turno
