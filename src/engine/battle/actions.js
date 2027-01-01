@@ -1,5 +1,6 @@
 // O que um lado pode fazer no seu turno.
 import { t } from '../../idiomas/index.js';
+import { anomalia } from '../../data/anomalias.js';
 import { poderDe } from '../../data/classes/index.js';
 import { PASSIVES } from '../../data/passives/index.js';
 import { resolveDeaths } from './deaths.js';
@@ -156,7 +157,7 @@ export function attack(b, uid, target) {
 function strike(b, c, target) {
   const uid = c.uid, a = getAtk(b, c), foe = other(c.owner);
   emit(b, 'attack', { uid, target }, target === 'hero:player' ? t('{0} atacou você.', def(c).name) : t('{0} atacou {1}.', def(c).name, typeof target === 'string' ? b.sides[foe].name : def(find(b, target)).name));
-  const feriu = n => { if (n > 0) c.causou = true; heroHit(b, c.owner, n); if (n > 0) def(c).onHeroHit?.(ctx(b, c.owner, { self: uid })); };
+  const feriu = n => { if (n > 0) c.causou = true; heroHit(b, c.owner, n); if (n > 0) def(c).onHeroHit?.(ctx(b, c.owner, { self: uid })); const { volta } = anomalia(b); if (n > 0 && volta && b.sides[foe].hp > 0) { emit(b, 'anomalia'); damageHero(b, c.owner, volta); } };
   if (typeof target === 'string') feriu(damageHero(b, foe, a - guard(b, foe)));
   else {
     const t = find(b, target), back = soak(b, c, combatDamage(c, getAtk(b, t))), dado = soak(b, t, combatDamage(t, a)), excess = Math.floor((dado - t.hp) / combatDamage(t, 1));

@@ -211,13 +211,33 @@ São 10 rodadas. Nas rodadas 2, 3, 4, 6 e 7, o jogador escolhe entre dois chefes
 | C | Mão Extra | O chefe começa com 1 carta a mais. |
 | B | Estoque Baixo | A loja mostra 2 opções e paga 1 moeda a menos. |
 | A | Casa Cheia | Nas rodadas 5 e 7, o chefe começa com uma criatura de custo até 3 em campo. |
-| A+ | Corte de Pessoal | Nas rodadas 3, 5 e 8, você começa com 1 carta a menos. |
+| A+ | Anomalia | Cada luta tem um efeito sorteado, que vale para você e para o chefe. |
 | S | Plano de Saúde Básico | Você começa cada luta com 3 de vida a menos. |
 | S+ | Treinamento Corrido | As duas ofertas de passiva mostram 2 opções. A segunda ainda traz pelo menos uma de boss; a troca da loja continua com 3. |
 | SS | Chefe de Plantão | Da rodada 6 em diante, o chefe começa com uma criatura de custo até 3 em campo. |
-| SSS | Juros sobre Juros | Você começa todas as lutas com 1 carta a menos. Não soma com o Corte de Pessoal. |
+| SSS | Juros sobre Juros | Você começa todas as lutas com 1 carta a menos. |
 
-Duas regras são substitutas, porque as originais dependiam de sistemas que não existem: Corte de Pessoal no lugar da Letra Miúda obrigatória, e Juros sobre Juros no lugar da parcela de Fiado.
+**Anomalias (A+):** uma por luta, sorteada pela semente da run, sem repetir na mesma run. A missão mostra qual é, e na luta ela fica no ícone abaixo do nome da missão.
+
+| Anomalia | Efeito |
+|---|---|
+| Café Forte | Os dois lados começam com 1 de mana a mais. |
+| Queima de Estoque | A primeira carta de cada turno custa 1 a menos. |
+| Hora do Rush | Todas as criaturas têm Investida. |
+| Academia Aberta | Toda criatura entra com +1/+1. |
+| Vidro Fino | Toda criatura entra com +2 de ataque e -1 de vida, até o mínimo de 1. |
+| Piso Molhado | No fim de cada turno, uma criatura aleatória sofre 1 de dano. |
+| Substituto Imediato | A primeira criatura de cada lado que morrer no turno deixa um Substituto 1/1. |
+| Reunião Geral | Cada compra de início de turno é de 2 cartas. |
+| Dia de Mudança | A cada 3 turnos do chefe, todas as criaturas voltam para a mão. |
+| Conta Dividida | Quando uma criatura fere um herói e ele sobrevive, o herói dela sofre 1 de dano. |
+
+- **Reunião Geral:** o jogador continua sem comprar no primeiro turno.
+- **Dia de Mudança:** acontece no fim do turno do chefe. Fichas somem e, com a mão cheia, a carta vai para o descarte.
+- **Conta Dividida:** só o dano de ataque de criatura conta. O golpe que derruba o herói não volta.
+- **Academia Aberta e Vidro Fino:** valem também para fichas e cópias.
+
+Juros sobre Juros é uma regra substituta: a original dependia da parcela de Fiado, que não existe.
 
 **Ordem das recompensas:** pacote, passiva, carta especial, loja e, por último, a escolha no quadro. **[S33]**
 

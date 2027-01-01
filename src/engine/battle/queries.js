@@ -1,5 +1,6 @@
 // Perguntas sobre o estado. Nada aqui altera a luta.
 import { t } from '../../idiomas/index.js';
+import { anomalia } from '../../data/anomalias.js';
 import { CARDS } from '../../data/cards/index.js';
 import { poderDe } from '../../data/classes/index.js';
 import { voltavel } from '../../data/classes/eghoul.js';
@@ -32,7 +33,7 @@ const auraKw = (b, c, kw) => hordeKw(b.sides[c.owner], def(c), kw);
 export const spellProof = (b, s) => b.sides[s].passives.some(id => PASSIVES[id].spellProof <= (b.sides[s].fase || 0));
 export function hasKw(b, c, kw) {
   if (kw === 'Investida' && hasKw(b, c, 'Ímpeto')) return true; // Ímpeto inclui a Investida
-  return !!(auraKw(b, c, kw) || def(c).kw?.includes(kw) || c.kw.includes(kw) || c.tempKw.includes(kw) || c.equips.some(q => def(q).kw?.includes(kw)));
+  return !!(anomalia(b).kw === kw || auraKw(b, c, kw) || def(c).kw?.includes(kw) || c.kw.includes(kw) || c.tempKw.includes(kw) || c.equips.some(q => def(q).kw?.includes(kw)));
 }
 // Dano que a criatura sofre em combate com outra criatura.
 export const combatDamage = (c, n) => (def(c).frail ? n * 2 : n);
@@ -63,6 +64,7 @@ export function getCost(b, s, card) {
     for (const src of [...side.board.map(def), ...side.passives.map(id => PASSIVES[id])]) cost -= src.spellSaving?.(side) || 0;
   }
   for (const id of side.passives) if (couponFor(side, id, d)) cost -= PASSIVES[id].coupon.menos;
+  if (side.cardsPlayed === 0) cost -= anomalia(b).menos || 0;
   if (side.cardsPlayed === 0) for (const f of b.sides[other(s)].fields) cost += def(f).toll || 0;
   return Math.max(0, cost);
 }

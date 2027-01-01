@@ -1,11 +1,13 @@
 import { t } from '../../idiomas/index.js';
+import { anomalia } from '../../data/anomalias.js';
 import { PASSIVES } from '../../data/passives/index.js';
 import { LONG_FIGHT, MAX_MANA } from '../../data/config.js';
 import { resolveDeaths } from './deaths.js';
 import { choose } from './actions.js';
-import { aoAcaso, ctx, damageHero, draw, ESCOLHA_DE_CARTA, dropField, sendBack, summon, tickHeroPoison, tickPoison } from './effects.js';
+import { aoAcaso, bounce, ctx, damageHero, damageMany, draw, ESCOLHA_DE_CARTA, dropField, sendBack, summon, tickHeroPoison, tickPoison } from './effects.js';
 import { emit } from './events.js';
 import { def, other } from './queries.js';
+import { pick } from '../rng.js';
 import { improveWeapon, weaponTurnEnd, weaponTurnStart } from './weapons.js';
 
 export function startTurn(b, s) {
@@ -40,7 +42,7 @@ export function startTurn(b, s) {
   for (const c of [...side.board]) if (c.hp > 0 && !b.winner) def(c).onTurnStart?.(ctx(b, s, { self: c.uid }));
   resolveDeaths(b);
   if (!b.winner && s === 'player' && side.turns >= LONG_FIGHT) arrasta(b, side.turns);
-  if (!b.winner && !(s === 'player' && side.turns === 1)) draw(b, s); // quem começa fica só com a mão inicial no primeiro turno
+  if (!b.winner && !(s === 'player' && side.turns === 1)) draw(b, s, anomalia(b).compra); // quem começa fica só com a mão inicial no primeiro turno
 }
 // Luta arrastada: os dois heróis se cansam, para nenhuma luta ficar sem fim. Empate é derrota.
 function arrasta(b, turno) {
@@ -74,6 +76,14 @@ export function endTurn(b) {
   tickPoison(b, other(s)); // o Veneno nas criaturas do oponente age no fim do seu turno
   resolveDeaths(b);
   if (!b.winner) for (const x of ['player', 'enemy']) for (const uid of b.sides[x].returning.splice(0)) ctx(b, x, { self: uid }).recall();
+  if (!b.winner) viraAnomalia(b, s);
   if (!b.winner) startTurn(b, other(s));
+}
+// O que a anomalia faz no fim do turno do lado s.
+function viraAnomalia(b, s) {
+  const { escorrega, cada } = anomalia(b), mesa = [...b.sides.player.board, ...b.sides.enemy.board].filter(c => c.hp > 0);
+  if (!mesa.length) return;
+  if (escorrega) { emit(b, 'anomalia'); damageMany(b, [pick(b, mesa).uid], escorrega); resolveDeaths(b); }
+  if (cada && s === 'enemy' && b.sides.enemy.turns % cada === 0) { emit(b, 'anomalia', { abre: true }, t('{0}: todas as criaturas voltaram.', anomalia(b).nome)); for (const c of mesa) bounce(b, c.uid); resolveDeaths(b); }
 }
 

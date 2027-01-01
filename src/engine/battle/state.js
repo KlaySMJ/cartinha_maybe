@@ -1,8 +1,9 @@
 // Criação do estado da luta. É só dados: dá para clonar, salvar e simular.
 import { t } from '../../idiomas/index.js';
+import { ANOMALIAS, anomalia } from '../../data/anomalias.js';
 import { CARDS } from '../../data/cards/index.js';
 import { CLASSES } from '../../data/classes/index.js';
-import { MAO_MENOR, PLANTAO_ANTES } from '../../data/contratos.js';
+import { PLANTAO_ANTES } from '../../data/contratos.js';
 import { ENEMIES } from '../../data/enemies/index.js';
 import { PASSIVES } from '../../data/passives/index.js';
 import { ENEMY_EXTRA_MANA, playerHp, START_HAND } from '../../data/config.js';
@@ -33,15 +34,16 @@ function makeSide(b, id, name, baseHp, ids, passives) {
 // Vida do chefe com as características do contrato. A tela de missão mostra este número.
 export const vidaDoChefe = (id, caracteristicas = []) => ENEMIES[id].hp + (caracteristicas.includes('vida') ? 3 : 0);
 
-export function createBattle({ deck, enemyId, passives = [], cls = 'cacador', seed = 1, bonusHp = 0, novas = false, terceiras = false, descobertas = [], poder = null, caracteristicas = [], record = false }) {
+export function createBattle({ deck, enemyId, passives = [], cls = 'cacador', seed = 1, bonusHp = 0, novas = false, terceiras = false, descobertas = [], poder = null, caracteristicas = [], anomalia: fora = null, record = false }) {
   exige(ENEMIES, 'Inimigo', enemyId, 'criação da luta'); exige(CLASSES, 'Classe', cls, 'criação da luta');
-  const b = { rng: seed | 0, nextUid: 1, entered: 0, phase: 'mulligan', active: 'player', winner: null, endReason: '', enemyId, cls, novas, terceiras, descobertas, poder, escolha: null, fila: [], fechando: false, encerrando: false, regras: caracteristicas, record, events: [], sides: {} };
+  if (fora) exige(ANOMALIAS, 'Anomalia', fora, 'criação da luta');
+  const b = { rng: seed | 0, nextUid: 1, entered: 0, phase: 'mulligan', active: 'player', winner: null, endReason: '', enemyId, cls, novas, terceiras, descobertas, poder, escolha: null, fila: [], fechando: false, encerrando: false, regras: caracteristicas, anomalia: fora, record, events: [], sides: {} };
   const e = ENEMIES[enemyId], regra = k => caracteristicas.includes(k); // Características da Guilda, em data/contratos.js
   const enemyDeck = Object.entries(e.deck).flatMap(([id, n]) => Array(n).fill(id));
   b.sides.player = makeSide(b, 'player', t('Você'), playerHp(e.round) + bonusHp - (regra('fragil') ? 3 : 0), deck, [CLASSES[cls].passive, ...passives]);
-  if (regra('final') || (regra('mao') && MAO_MENOR.includes(e.round))) { const p = b.sides.player; p.deck.push(p.hand.pop()); }
+  if (regra('final')) { const p = b.sides.player; p.deck.push(p.hand.pop()); }
   b.sides.enemy = makeSide(b, 'enemy', e.name, vidaDoChefe(enemyId, caracteristicas), enemyDeck, e.passives || (e.passive ? [e.passive] : []));
-  b.sides.enemy.maxMana = ENEMY_EXTRA_MANA;
+  b.sides.enemy.maxMana = ENEMY_EXTRA_MANA; for (const s of ['player', 'enemy']) b.sides[s].maxMana += anomalia(b).mana || 0;
   if (regra('carta')) b.sides.enemy.hand.push(b.sides.enemy.deck.shift());
   b.sides.player.power = { progress: 0, cooldown: 0 };
   return b;
@@ -61,6 +63,7 @@ export function mulligan(b, uids) {
   p.deck = shuffle(b, [...p.deck, ...out]);
   b.phase = 'main';
   emit(b, 'deal'); // a mão é distribuída antes de qualquer efeito de início de luta
+  if (b.anomalia) emit(b, 'anomalia', { abre: true }, t('Anomalia: {0}.', anomalia(b).nome));
   for (const s of ['player', 'enemy']) for (const id of b.sides[s].passives) PASSIVES[id].onBattleStart?.(ctx(b, s));
   const r = ENEMIES[b.enemyId].round; if ((b.regras?.includes('plantao') && r >= 6) || (b.regras?.includes('fas') && PLANTAO_ANTES.includes(r))) dePlantao(b);
   startTurn(b, 'player');

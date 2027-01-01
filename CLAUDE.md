@@ -263,7 +263,7 @@ Pedido de K: implantar dez propostas da análise de design (documento "Guild for
 - **Músicas dos chefes (01/01/2027), a pedido de K:** provisórias e compostas por código, em `tools/musica_rodadas.py` (usa o sintetizador `musica_rodolf_syn.c`). Prontas: `musica_escolhas` e todos os chefes. K ouve antes de publicar. Música nova pede linha em `LACO` e `VOL`, em `som.js`; `tests/musicas.test.js` cobra.
 - **Ajustes:** botão no topo, com música, efeitos e velocidade das animações. Toda animação passa pelo `Element.prototype.animate` trocado em `ajustes.js`; esperas usam `esp`.
 - **Letra da missão, regra de K (29/12):** é a classe do contrato da run (a ascensão), igual em todos os chefes. `src/data/vitorias.js` agora só define as moedas. Depois de mudar carta ou inimigo, rode `npm run classificar`.
-- **Características da Guilda:** nome de K para as Notas de Rodapé. Duas regras são substitutas nossas, porque Letras Miúdas e Fiado não existem: Corte de Pessoal (A+) e Juros sobre Juros (SSS).
+- **Características da Guilda:** nome de K para as Notas de Rodapé. Duas regras são substitutas nossas, porque Letras Miúdas e Fiado não existem: Corte de Pessoal (A+, trocado pela Anomalia em 01/01/2027) e Juros sobre Juros (SSS).
 - **Descoberta, regra de K (27/12):** não são cartas especiais. São 21 cartas comuns, cada uma do seu tipo (`arch`), que podem sair nos pacotes, na loja e nos sorteios depois de liberadas (`solta`, em `run/descoberta.js`; `descobertas`, na run e na luta). A primeira versão as punha na oferta de especiais, por engano nosso. Tipos das seis que reagem a passivas são escolha nossa (tabela em `docs/regras.md`). Simulador rápido, 150 runs com todas liberadas: Caçador 32%, Shinobi 49%, Hacker 9%.
 - **Poderes:** Entrevista em Grupo, Troca de Mão e Desfazer são da análise; Promoção Relâmpago, Tempero da Casa e Botnet são nossos. A Troca de Mão ganhou +1/+1, porque a versão pura vencia 19% das runs.
 - **Preços:** Marmita 2 (era 1), Xerox 3 (era 2), Debaixo do balcão 4 (era 3).
@@ -368,7 +368,7 @@ Relatório: `docs/relatorio-fase-4.md`. Nenhuma regra mudou. Falas dos chefes e 
 Item 3 da Fase 5, pedido e aprovado por K. Tabela em `docs/regras.md`; medição em `docs/ascensao-proposta.md`.
 
 - **Mudou:** B também paga 1 moeda a menos; A põe uma criatura do chefe em campo nas rodadas 5 e 7 (eram três Fãs no Bis); A+ vale nas rodadas 3, 5 e 8 (eram 4 e 8); S tira 3 de vida (eram 2); S+ tira uma opção das duas ofertas de passiva; SSS tira 1 carta em todas as lutas (era +10 de vida no Rodolf) e não soma com A+.
-- **Ids antigos mantidos:** `fas` é a Casa Cheia nova e `final` é o Juros sobre Juros novo, por causa das runs salvas.
+- **Ids antigos mantidos:** `mao` é a Anomalia, `fas` é a Casa Cheia nova e `final` é o Juros sobre Juros novo, por causa das runs salvas.
 - **Medição:** lutas vencidas de 87% (F) a 65% (SSS), sem o salto que havia em SS. B e A quase não pesam (menos de 1 ponto, dentro da margem). O Caçador original é o que mais sofre no topo (48%).
 - **Falta:** `npm run treinar` e `npm run classificar`. O pagamento em moedas usa pesos nossos para as regras novas.
 
@@ -576,7 +576,15 @@ Opção C, escolhida por K entre as testadas: o Troll quase não feria o jogador
 Regra de K: no turno 1 o jogador fica só com as 3 cartas da mão inicial (`startTurn`, em `turns.js`). O chefe compra desde o primeiro. O tutorial começa com 3 cartas.
 
 - **Medição (45 runs por classe, nível rápido, sem treinar de novo; margem de uns 14 pontos), runs vencidas antes e depois:** Caçador 76 → 49, Shinobi 49 → 31, Hacker 56 → 73 (ruído provável), E-Ghoul 53 → 47; total 58 → 50. O Shinobi original é o mais fraco (13%, só 15 runs).
-- **Anomalias, pedido de K, ainda não feitas:** trocar a regra que tira 1 carta (A+ e SSS) por um efeito sorteado a cada luta que vale para os dois lados, como nas Dungeon Runs do Hearthstone. Falta K escolher a lista e onde elas entram.
+
+## Anomalias no A+ (01/01/2027)
+
+Pedido de K, como nas Dungeon Runs do Hearthstone: um efeito sorteado por luta, que vale para os dois lados. Troca o Corte de Pessoal (A+), em toda rodada. A lista e os nomes são nossos.
+
+- **Onde fica:** `src/data/anomalias.js` (textos, números e sorteio por `anomaliaDe(run)`, sem mexer em `run.rng`). O motor lê `anomalia(b)`; `b.anomalia` guarda o id. Evento `anomalia` para a tela. Testes em `tests/anomalias.test.js`. O id da característica continua `mao`, por causa das runs salvas.
+- **Medição (contrato A, rodadas 3, 5, 7, 8, 9 e 10, 216 lutas cada, margem de uns 6 pontos), vitórias:** sem anomalia 79%; carta a menos 75%. Vidro Fino 63, Hora do Rush 70, Academia Aberta 75, Conta Dividida 75, Queima de Estoque 80, Café Forte 83, Piso Molhado 87, Reunião Geral 88, Dia de Mudança 92, Substituto Imediato 94. Média das dez: 81%. Ou seja, o A+ muda a luta, mas não a deixa mais difícil.
+- **SSS:** K quer algo diferente no lugar de Juros sobre Juros. Ainda sem decisão: a regra antiga continua.
+- **Tela da missão, pedido de K:** com contrato, os três botões cabem dentro do papel (`.acoes.tres`), e a paga foi para o lado do pedido.
 
 ## Depois
 

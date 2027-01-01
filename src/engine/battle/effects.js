@@ -1,6 +1,7 @@
 // Efeitos básicos e o contexto "g" usado por cartas, passivas e poderes.
 import { t } from '../../idiomas/index.js';
 import { nomePalavra } from '../../data/keywords.js';
+import { anomalia } from '../../data/anomalias.js';
 import { CARDS } from '../../data/cards/index.js';
 import { CLASSES, poderDe } from '../../data/classes/index.js';
 import { voltavel } from '../../data/classes/eghoul.js';
@@ -32,6 +33,8 @@ export function enter(b, s, creature, slot) {
   creature.slot = slot; creature.order = ++b.entered;
   const extra = b.sides[s].nextHp;
   if (extra) { creature.hp += extra; creature.maxHp += extra; b.sides[s].nextHp = 0; }
+  const { atk = 0, hp = 0 } = anomalia(b), vida = Math.max(hp, 1 - creature.hp); // anomalia: a vida não passa do mínimo de 1
+  if (atk || hp) { creature.atk += atk; creature.hp += vida; creature.maxHp += vida; }
   b.sides[s].turn.entrou = (b.sides[s].turn.entrou || 0) + 1;
   b.sides[s].board.push(creature);
   b.sides[s].board.sort((x, y) => x.slot - y.slot);

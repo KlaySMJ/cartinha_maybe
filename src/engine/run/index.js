@@ -4,6 +4,7 @@ import { CLASSES } from '../../data/classes/index.js';
 import { CARDS } from '../../data/cards/index.js';
 import { ENEMIES } from '../../data/enemies/index.js';
 import { PASSIVES } from '../../data/passives/index.js';
+import { anomaliaDe } from '../../data/anomalias.js';
 import { caracteristicasDe, chance, CLASSES_CONTRATO, pagaMais } from '../../data/contratos.js';
 import { BEM_MAIS_DIFICIL, BOSS_ROUNDS, LAST_ROUND, MIN_DECK, MOEDA_RODADA, PASSIVE_ROUNDS, PACK_SIZE, QUADRO_ROUNDS, SHOP_COINS, SPECIAL_ROUNDS } from '../../data/config.js';
 import { pick, shuffle } from '../rng.js';
@@ -53,7 +54,7 @@ export const enemyOf = run => run.enemies[run.round - 1];
 // A mesma luta sempre usa a mesma semente: recarregar a página não muda a sorte.
 export const battleSeed = run => Math.imul(run.seed + run.round * 7919, 2654435761) | 0;
 // O que createBattle precisa saber desta run.
-export const lutaDe = run => ({ cls: run.cls, deck: run.deck, enemyId: enemyOf(run), passives: run.passives, bonusHp: run.bonusHp, novas: run.novas, terceiras: run.terceiras, descobertas: run.descobertas, poder: run.poder, caracteristicas: run.caracteristicas, seed: battleSeed(run) });
+export const lutaDe = run => ({ cls: run.cls, deck: run.deck, enemyId: enemyOf(run), passives: run.passives, bonusHp: run.bonusHp, novas: run.novas, terceiras: run.terceiras, descobertas: run.descobertas, poder: run.poder, caracteristicas: run.caracteristicas, anomalia: anomaliaDe(run), seed: battleSeed(run) });
 
 // ---------- Contrato da missão ----------
 // A nota da missão é a classe do contrato da run (a ascensão). O pagamento sai da dificuldade do chefe, que não aparece como letra.
