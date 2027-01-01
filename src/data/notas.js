@@ -18,6 +18,7 @@ export const NOTAS = [{
     ['Correções', [
       'Uma animação que falha não trava mais a luta.',
       'No celular, os botões do topo são mais fáceis de tocar.',
+      'Os botões da missão não passam mais da borda do papel, e as moedas ficam ao lado do pedido.',
     ]],
   ],
   cartas: {

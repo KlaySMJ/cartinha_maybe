@@ -2067,6 +2067,7 @@ export const en = {
     'Virou pedra e quebrou!': 'Turned to stone and shattered!',
     'Troll da Ponte: quando um Pedregulho dele mata uma criatura, você também sofre 2 de dano. Cinco criaturas dele ficaram mais fortes.': "Bridge Troll: when one of his Boulders kills a creature, you also take 2 damage. Five of his creatures got stronger.",
     'Uma animação que falha não trava mais a luta.': "A failed animation no longer freezes the fight.",
+    'Os botões da missão não passam mais da borda do papel, e as moedas ficam ao lado do pedido.': "The mission buttons no longer go past the edge of the paper, and the coins sit next to the request.",
     'No celular, os botões do topo são mais fáceis de tocar.': "On phones, the buttons at the top are easier to tap.",
     'Invoque duas Cabras 2/1 com Atropelar.': "Summon two 2/1 Goats with Trample.",
     'Quando um Pedregulho dele mata uma criatura, restaura 1 de vida.': "When one of his Boulders kills a creature, restores 1 health.",

@@ -2067,6 +2067,7 @@ export const es = {
     'Virou pedra e quebrou!': '¡Se volvió piedra y se rompió!',
     'Troll da Ponte: quando um Pedregulho dele mata uma criatura, você também sofre 2 de dano. Cinco criaturas dele ficaram mais fortes.': "Trol del Puente: cuando un Peñasco suyo mata a una criatura, tú también sufres 2 de daño. Cinco criaturas suyas son más fuertes.",
     'Uma animação que falha não trava mais a luta.': "Una animación que falla ya no traba la pelea.",
+    'Os botões da missão não passam mais da borda do papel, e as moedas ficam ao lado do pedido.': "Los botones de la misión ya no se salen del papel, y las monedas quedan al lado del pedido.",
     'No celular, os botões do topo são mais fáceis de tocar.': "En el celular, los botones de arriba son más fáciles de tocar.",
     'Invoque duas Cabras 2/1 com Atropelar.': "Invoca dos Cabras 2/1 con Arrollar.",
     'Quando um Pedregulho dele mata uma criatura, restaura 1 de vida.': "Cuando un Peñasco suyo mata a una criatura, restaura 1 de vida.",
