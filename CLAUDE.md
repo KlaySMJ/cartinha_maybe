@@ -260,6 +260,7 @@ Correção pedida por K: sair e continuar recomeçava a luta com a mesma sorte, 
 Pedido de K: implantar dez propostas da análise de design (documento "Guild for Hire: análise de design e roadmap", em claude.ai), conquistas de estatística e a Descoberta ampliada. Regras em `docs/regras.md` (1.9, 1.11, "Cartas de Descoberta", 7 e 8). Mapa do código em `docs/memoria.md`. Medições em `docs/plano.md`. Ideias não aprovadas em `docs/sugestoes.md`.
 
 - **DEBUG desligado.** `index.html#teste` traz as ferramentas de volta sem mudar o código.
+- **Músicas dos chefes (01/01/2027), a pedido de K:** provisórias e compostas por código, em `tools/musica_rodadas.py` (usa o sintetizador `musica_rodolf_syn.c`). Prontas: `musica_escolhas` e a rodada 1. Uma rodada por vez, K ouve antes de publicar. Música nova pede linha em `LACO` e `VOL`, em `som.js`; `tests/musicas.test.js` cobra.
 - **Ajustes:** botão no topo, com música, efeitos e velocidade das animações. Toda animação passa pelo `Element.prototype.animate` trocado em `ajustes.js`; esperas usam `esp`.
 - **Letra da missão, regra de K (29/12):** é a classe do contrato da run (a ascensão), igual em todos os chefes. `src/data/vitorias.js` agora só define as moedas. Depois de mudar carta ou inimigo, rode `npm run classificar`.
 - **Características da Guilda:** nome de K para as Notas de Rodapé. Duas regras são substitutas nossas, porque Letras Miúdas e Fiado não existem: Corte de Pessoal (A+) e Juros sobre Juros (SSS).

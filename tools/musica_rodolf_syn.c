@@ -28,6 +28,16 @@ while(fscanf(f,"%15s %lf %lf %lf %lf %lf %lf %d",k,&t0,&du,&m,&ve,&pan,&p1,&id)=
  else if(!strcmp(k,"hat")||!strcmp(k,"crs")){int cr=k[0]=='c';V q={0},q2={0};long n=(cr?2.8:.12)*SR;F fr[6]={2131,3179,4217,5333,6421,7873},p[6]={0};for(long i=0;i<n;i++){F t=i/(F)SR,x=rnd()*.8;for(int j=0;j<6;j++){p[j]+=fr[j]/SR;p[j]-=(int)p[j];x+=(p[j]>.5?.16:-.16);}x=svf(&q,x,cr?3200:7500,.7,2);x=svf(&q2,x,12500,.7,0);put(s+i,x*expf(-t*(cr?1.9:42))*ve*(cr?.3:.28),pan,.4);}}
  else if(!strcmp(k,"bel")){F r[]={.5,1,1.19,1.5,2,2.74,3.76},g[]={.5,1,.6,.35,.6,.3,.2},p[7]={0};long n=5*SR;for(long i=0;i<n;i++){F t=i/(F)SR,x=0;for(int j=0;j<7;j++){p[j]+=hz*r[j]/SR;x+=g[j]*sinf(2*M_PI*p[j])*expf(-t*(.7+j*.45));}put(s+i,x*ve*.2*fminf(1,t*500),pan,.9);}}
  else if(!strcmp(k,"swl")){V q={0};long n=du*SR;for(long i=0;i<n;i++){F u=i/(F)n;put(s+i,svf(&q,rnd(),600+7000*u*u,1.2,1)*u*u*ve*.35,0,.5);}}
+ // instrumentos das músicas das escolhas e das rodadas (tools/musica_rodadas.py)
+ else if(!strcmp(k,"plk")){ // corda dedilhada; p1: brilho, de 0 a 1
+  double per=SR/hz-.5;int L=(int)per;F fr=per-L,*z=calloc(L+2,4),lp=0;for(int i=0;i<L+1;i++){lp+=(rnd()-lp)*(.15+.8*p1);z[i]=lp;}int w=0;F o1=0,ls=powf(.001,1/(hz*(5-2.5*fminf(1,hz/900))));V b={0};long n=(du+.12)*SR;
+  for(long i=0;i<n;i++){F t=i/(F)SR,y0=z[w],y1=z[(w+1)%(L+1)],y=y1*(1-fr)+y0*fr;F q=(y+o1)*.5*ls;o1=y;z[w]=q;w=(w+1)%(L+1);F x=y+svf(&b,y,210,1,1)*.4;put(s+i,x*env(t,du,.001,.12)*ve*.9,pan,.5);}free(z);}
+ else if(!strcmp(k,"epn")){F p=0;long n=(du+.25)*SR;for(long i=0;i<n;i++){F t=i/(F)SR;p+=hz/SR;F w=2*M_PI*p,x=sinf(w+ve*1.9*expf(-t*2.5)*sinf(w))+.12*sinf(14*w)*expf(-t*22);put(s+i,x*expf(-t*.9)*(1+.12*sinf(2*M_PI*4.5*t))*env(t,du,.004,.25)*ve*.3,pan,.45);}}
+ else if(!strcmp(k,"mar")){F p=0;long n=.9*SR;for(long i=0;i<n;i++){F t=i/(F)SR;p+=hz/SR;F w=2*M_PI*p;put(s+i,(sinf(w)*expf(-t*6)+.4*sinf(3.93*w)*expf(-t*20)+.15*sinf(9.2*w)*expf(-t*45))*fminf(1,t*900)*ve*.5,pan,.5);}}
+ else if(!strcmp(k,"blp")){F p=0,p2=.37;V q={0};long n=(du+.05)*SR;for(long i=0;i<n;i++){F t=i/(F)SR,d=hz*powf(2,(p1*expf(-t*22)+.18*sinf(2*M_PI*6*t)*fminf(1,t*4))/12)/SR,x=saw(&p,d)-saw(&p2,d);x=svf(&q,x,hz*1.3+2600*fabsf(sinf(2*M_PI*t*3.2+.4)),2.2,0);put(s+i,x*env(t,du,.006,.05)*ve*.3,pan,.35);}}
+ else if(!strcmp(k,"bub")){F p=0;long n=du*SR;for(long i=0;i<n;i++){F u=i/(F)n;p+=hz*(1+p1*u*u)/SR;put(s+i,sinf(2*M_PI*p)*sinf(M_PI*u)*ve*.4,pan,.7);}}
+ else if(!strcmp(k,"clp")){V q={0};long n=.3*SR;for(long i=0;i<n;i++){F t=i/(F)SR,e=t<.03?expf(-fmodf(t,.011)*260):expf(-(t-.03)*24);put(s+i,svf(&q,rnd(),1500,1.3,1)*e*ve*1.1,pan,.5);}}
+ else if(!strcmp(k,"shk")){V q={0};long n=.11*SR;for(long i=0;i<n;i++){F t=i/(F)SR;put(s+i,svf(&q,rnd(),6500,.8,2)*(t<.025?t/.025:expf(-(t-.025)*55))*ve*.22,pan,.2);}}
  else fprintf(stderr,"? %s\n",k);}
  // guitarra: distorção e caixa
  for(int o=0;o<2;o++){V a={0},b={0},d={0},e={0};for(long i=0;i<N;i++){F x=svf(&a,B[4+o][i],110,.7,2);x=tanhf(x*5+.15)-.15;x=svf(&b,x,4300,.8,0);x+=svf(&d,x,140,1.2,1)*.5-svf(&e,x,800,1,1)*.35;x*=.27;B[o][i]+=x*.95;B[1-o][i]+=x*.1;B[2+o][i]+=x*.12;}}
