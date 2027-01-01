@@ -164,7 +164,7 @@ def goblins(): # Polca de trambiqueiro: sanfona, tuba e moedas. No fim sobe meio
     x.out('musica_goblins',.22,.74,.9,.45)
 
 def esqueletos(): # Festa no cemitério: xilofone de costelas, baixo andante e ossos batendo no lugar da bateria.
-    x=M(144,48,.1); A='Dm Dm A7 Dm Gm Dm A7 Dm'; B='F C7 F A7 Bb F A7 A7'
+    x=M(168,48,.1); A='Dm Dm A7 Dm Gm Dm A7 Dm'; B='F C7 F A7 Bb F A7 A7'
     TA='D5:.5 F5:.5 A5:.5 F5:.5 D5:1 -:1 | D5:.5 F5:.5 A5:.5 Bb5:.5 A5:1 -:1 | G5:.5 E5:.5 C#5:.5 E5:.5 A4:1 C#5:1 | D5:.5 -:.5 D5:.5 -:.5 D5:1 -:1 | G5:.5 Bb5:.5 G5:.5 D5:.5 Bb4:1 -:1 | F5:.5 A5:.5 F5:.5 D5:.5 A4:1 -:1 | C#5:.5 D5:.5 E5:.5 F5:.5 G5:.5 F5:.5 E5:.5 C#5:.5 | D5:1 A4:.5 A4:.5 D5:1 -:1'
     TB='C5:1.5 A4:.5 C5:1 F5:1 | E5:1.5 C5:.5 Bb4:2 | A4:1 C5:1 F5:1.5 G5:.5 | A5:2 E5:2 | D5:1.5 F5:.5 Bb5:2 | A5:1.5 F5:.5 C5:2 | C#5:1 E5:1 G5:1 E5:1 | A4:1 -:3'
     for i,c in enumerate(f'{A} {A} {B} {A} {B} {A}'.split()):

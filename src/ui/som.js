@@ -5,7 +5,7 @@ const VOL = { musica_goblins: .17, musica_esqueletos: .17, musica_cogumelo: .17,
 // quando a tela pede, depois do primeiro toque e só com o som ligado, para o jogo abrir leve.
 const FUNDO = trilhas.includes('musica') ? 'musica' : 'escritorio';
 // Duração do laço de cada música, em segundos. O arquivo passa meio segundo do fim do laço, para a emenda cair fora do silêncio que o .mp3 põe nas pontas.
-const LACO = { musica_goblins: 76.190476, musica_esqueletos: 80, musica_cogumelo: 91.428571, musica_escolhas: 83.478261, musica_ratos: 71.111111, musica_lobo: 82.285714, musica_slime: 73.846154, musica_rodolf: 100, musica_javali: 91.428571, musica: 104.3478, musica_luta: 106.6667, musica_silverpawn: 101.6471, musica_loja: 102.8571, musica_final: 101.8182 }, COMECO = .2;
+const LACO = { musica_goblins: 76.190476, musica_esqueletos: 68.571429, musica_cogumelo: 91.428571, musica_escolhas: 83.478261, musica_ratos: 71.111111, musica_lobo: 82.285714, musica_slime: 73.846154, musica_rodolf: 100, musica_javali: 91.428571, musica: 104.3478, musica_luta: 106.6667, musica_silverpawn: 101.6471, musica_loja: 102.8571, musica_final: 101.8182 }, COMECO = .2;
 const KEY = 'guild-for-hire.som', buf = {}, ult = {}, ajuste = {};
 let cx = null, geral = null, mudo = false;
 // Dois volumes, escolhidos em Ajustes. O ouvido percebe volume em curva: por isso o quadrado.
