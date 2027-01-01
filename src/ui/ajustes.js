@@ -16,16 +16,14 @@ export const QUALIDADES = {
 };
 // Sem escolha do jogador, segue o aparelho: quem pede menos movimento começa na mínima.
 const doAparelho = () => (matchMedia('(prefers-reduced-motion:reduce)').matches ? 'minima' : 'completa');
-let escolhida = null, falas = true;
-export const comFalas = () => falas;
-export function mudaFalas(x = !falas) { falas = x; guarda(); }
+let escolhida = null;
 export const nomeQualidade = () => escolhida ?? doAparelho();
 export const qualidade = () => QUALIDADES[nomeQualidade()].n;
 const veste = () => { const c = document.documentElement.classList, n = qualidade(); c.toggle('leve', n < 2); c.toggle('minima', n < 1); };
-const guarda = () => { try { localStorage.setItem(KEY, JSON.stringify({ ...v, ...(!falas && { falas }), ...(escolhida && { qualidade: escolhida }) })); } catch { /* sem salvamento */ } };
+const guarda = () => { try { localStorage.setItem(KEY, JSON.stringify({ ...v, ...(escolhida && { qualidade: escolhida }) })); } catch { /* sem salvamento */ } };
 export function mudaQualidade(k) { escolhida = QUALIDADES[k] ? k : null; veste(); guarda(); }
 const v = Object.fromEntries(Object.entries(AJUSTES).map(([k, a]) => [k, a.padrao]));
-try { const s = JSON.parse(localStorage.getItem(KEY)) || {}; if (Object.hasOwn(QUALIDADES, s.qualidade)) escolhida = s.qualidade; if (s.falas === false) falas = false; for (const k in v) if (Number.isFinite(s[k])) v[k] = Math.min(AJUSTES[k].max, Math.max(AJUSTES[k].min, s[k])); } catch { /* sem salvamento: usa o padrão */ }
+try { const s = JSON.parse(localStorage.getItem(KEY)) || {}; if (Object.hasOwn(QUALIDADES, s.qualidade)) escolhida = s.qualidade; for (const k in v) if (Number.isFinite(s[k])) v[k] = Math.min(AJUSTES[k].max, Math.max(AJUSTES[k].min, s[k])); } catch { /* sem salvamento: usa o padrão */ }
 export const velocidade = () => v.velocidade / 100;
 const aplica = () => volumes(v.musica / 100, v.efeitos / 100);
 export function ajusta(k, n) { v[k] = +n; aplica(); guarda(); }
@@ -42,8 +40,8 @@ const linha = k => { const a = AJUSTES[k]; return `<label class="ajuste"><span>$
 // O nome de cada idioma nunca é traduzido.
 const linguas = () => `<div class="linguas" role="group" aria-label="${t('Idioma')}"><span>${t('Idioma')}</span>${Object.entries(IDIOMAS).map(([k, n]) => `<button class="btn men ${k === idioma ? '' : 'sec'}" lang="${k}" data-a="idioma" data-v="${k}" aria-pressed="${k === idioma}">${n}</button>`).join('')}</div>`;
 const qualidades = () => { const q = nomeQualidade(); return `<div class="linguas quali" role="group" aria-label="${t('Qualidade visual')}"><span>${t('Qualidade visual')}</span>${Object.entries(QUALIDADES).map(([k, x]) => `<button class="btn men ${k === q ? '' : 'sec'}" data-a="qualidade" data-v="${k}" aria-pressed="${k === q}">${x.nome}</button>`).join('')}<small>${QUALIDADES[q].texto}</small></div>`; };
-export const telaAjustes = () => `<div class="ajustes">${linguas()}${qualidades()}${Object.keys(AJUSTES).map(linha).join('')}${temSom ? `<button class="btn men ${estaMudo() ? 'sec' : ''}" data-a="mudo" aria-pressed="${!estaMudo()}">${estaMudo() ? t('Som desligado') : t('Som ligado')}</button>` : ''}<button class="btn men ${falas ? '' : 'sec'}" data-a="falas" aria-pressed="${falas}">${falas ? t('Falas dos chefes ligadas') : t('Falas dos chefes desligadas')}</button><button class="btn men sec" data-a="padroes">${t('Voltar ao padrão')}</button></div>`;
-export const padroes = () => { for (const k in AJUSTES) ajusta(k, AJUSTES[k].padrao); mudaFalas(true); mudaQualidade(null); };
+export const telaAjustes = () => `<div class="ajustes">${linguas()}${qualidades()}${Object.keys(AJUSTES).map(linha).join('')}${temSom ? `<button class="btn men ${estaMudo() ? 'sec' : ''}" data-a="mudo" aria-pressed="${!estaMudo()}">${estaMudo() ? t('Som desligado') : t('Som ligado')}</button>` : ''}<button class="btn men sec" data-a="padroes">${t('Voltar ao padrão')}</button></div>`;
+export const padroes = () => { for (const k in AJUSTES) ajusta(k, AJUSTES[k].padrao); mudaQualidade(null); };
 // Arrastar já muda o som e a velocidade. Devolve o ajuste mexido, ou nada.
 export function arrasta(el) {
   const k = el.dataset.ajuste; if (!k) return; const a = AJUSTES[k];

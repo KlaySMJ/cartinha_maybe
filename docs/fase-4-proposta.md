@@ -1,6 +1,6 @@
 # Proposta da Fase 4: falas dos chefes e sons do Caçador
 
-29/12/2026. As falas (seção 1) entraram no jogo em 31/12, com os 24 chefes; Lobo Solitário (emo) e Alfa ("Chad") foram reescritos a pedido de K, em `src/ui/falas.js`. Base: seções 9.3 e 10 de `melhorias q eu vi.txt`. O resto da Fase 4 já foi feito: veja `docs/relatorio-fase-4.md`. Nenhuma regra de luta muda.
+29/12/2026. As falas (seção 1) foram feitas e removidas: K viu em 01/01/2027 e não gostou. Base: seções 9.3 e 10 de `melhorias q eu vi.txt`. O resto da Fase 4 já foi feito: veja `docs/relatorio-fase-4.md`. Nenhuma regra de luta muda.
 
 ## Decisões de K
 

@@ -18,7 +18,6 @@ export const NOTAS = [{
       'A sineta balança e muda de cor quando não resta nenhuma jogada.',
       'Começar uma run nova pede confirmação se você já tem uma salva.',
       'Dá para ver o baralho ao escolher o pagamento e a passiva, e sair para o menu na loja e na carta especial.',
-      'Os chefes falam durante a luta, em um balão ao lado deles. Dá para desligar em Ajustes.',
       'As conquistas têm o filtro "Só o que falta", e a loja também mostra o seu baralho.',
       'A horda do Rodolf tem vozes próprias, e parte das criaturas da E-Ghoul também.',
       'Conta opcional, no botão do topo do menu: entre com e-mail e senha e continue do mesmo ponto em outro aparelho.',
