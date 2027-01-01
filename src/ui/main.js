@@ -351,7 +351,7 @@ H_.lastElementChild.addEventListener('click', e => { const f = e.target.closest(
 $('#abrehist').onclick = () => abreDiario(H_.hidden); H_.querySelector('button').onclick = () => { abreDiario(false); $('#abrehist').focus({ preventScroll: true }); };
 async function faz(fn) {
   const g = ger, erro = await jogada(fn);
-  if (g !== ger) return; busy = false; vagaJogada = null; desenha(foto()); dica(erro); if (b.winner) fim(); else if (b.escolha) entrevista();
+  if (g !== ger) return; busy = false; vagaJogada = null; try { desenha(foto()); } catch (e) { console.error(e); } dica(erro); if (b.winner) fim(); else if (b.escolha) entrevista();
 }
 // Uma ação sua, animada, e o turno do chefe, se ela encerrou o seu.
 async function jogada(fn) {
@@ -388,7 +388,25 @@ function entrevista() {
   }
   abre(t('Entrevista em Grupo'), t('Clique na criatura que vai para a sua mão. As outras voltam para o fundo do baralho.'), `<div class="grade">${b.escolha.cartas.map(c => mini(c.id, .8, CARDS[c.id].type === 'criatura' ? `data-a="contratado" data-v="${c.uid}"` : 'disabled')).join('')}</div>`, t('Não levar ninguém')); $('#cartas .btn:last-child').dataset.a = 'ninguem'; }
 const foto = () => { const { events, ...r } = b; return structuredClone(r); };
-async function toca(g) { const L = b.events.splice(0); for (const [i, ev] of L.entries()) { if (g !== ger) return; if (b.enemyId === 'bruxa' && ev.t === 'damage' && !golpe && L[i + 1]?.t === 'turn' && L[i + 1].side === 'player') usaHab(); if (golpe && ev.t !== 'damage') recolhe(); await (MOSTRA[ev.t] || (async x => desenha(x.snap)))(ev); if (g === ger && diario.mostrou(ev)) pintaDiario(); } if (golpe) recolhe(); if (g === ger && L.length && !b.winner && !demo) { confereAgora(run); if (L.some(x => x.t === 'power')) salva(); } }
+// Uma animação que falha não pode travar a luta: o evento é pulado, a mesa é redesenhada e a jogada segue.
+function pulaAnimacao(e, snap) {
+  console.error('animação pulada:', e); try { golpe?.fim?.(); } catch { /* o golpe já ficou pela metade */ } golpe = null; $('#eu').classList.remove('avanca'); $('#rival').classList.remove('avanca'); limpaEfeitos();
+  try { if (snap) desenha(snap); } catch (x) { console.error(x); }
+}
+const limpaEfeitos = () => document.querySelectorAll('.salto,.pap,.faixa,.corte-golpe,.pata-golpe,.holofotes,.notinha,.clarao,.mostra,.voa,.aponta,.falsa,.raios,.fxe').forEach(e => e.remove());
+async function toca(g) {
+  const L = b.events.splice(0);
+  for (const [i, ev] of L.entries()) {
+    if (g !== ger) return;
+    try {
+      if (b.enemyId === 'bruxa' && ev.t === 'damage' && !golpe && L[i + 1]?.t === 'turn' && L[i + 1].side === 'player') usaHab();
+      if (golpe && ev.t !== 'damage') recolhe(); await (MOSTRA[ev.t] || (async x => desenha(x.snap)))(ev);
+    } catch (e) { if (g !== ger) return; pulaAnimacao(e, ev.snap); }
+    if (g === ger && diario.mostrou(ev)) pintaDiario();
+  }
+  if (golpe) try { recolhe(); } catch (e) { pulaAnimacao(e); }
+  if (g === ger && L.length && !b.winner && !demo) { confereAgora(run); if (L.some(x => x.t === 'power')) salva(); }
+}
 let golpe = null, jaJogouCriatura = false;
 // Acende a habilidade do chefe quando ela acontece: pisca o ícone da primeira passiva dele.
 function usaHab() { const h = $('#passivas .ri'); if (!h) return; h.classList.remove('usa'); void h.offsetWidth; h.classList.add('usa'); }
@@ -733,7 +751,7 @@ function comeca() {
   ger++; const g = ger, id = enemyOf(run), E = ENEMIES[id], volta = run.debug || naDemonstracao(run) ? null : carregaLuta(run); demo = naDemonstracao(run); b = demo ? lutaTutorial(run) : volta?.luta ?? createBattle({ ...lutaDe(run), record: true }); b.sides.player.name = t('Você'); b.sides.enemy.name = E.name; /* luta salva em outro idioma */ novaConta(volta?.conta); diario = novoDiario(volta && carregaDiario(run)); abreDiario(false); if (run.debug?.half) b.sides.enemy.hp = Math.floor(b.sides.enemy.maxHp / 2);
   calaMusica(false); $('#rival').classList.remove('fera'); $('#cena').classList.remove('fera'); if (run.debug?.mao) { const { player: p, enemy: e } = b.sides; p.deck.push(...p.hand); p.hand = run.debug.mao.map(k => ({ uid: b.nextUid++, id: k })); p.maxMana = 6; e.maxMana = 3; } // Testar cartas: mão escolhida, 7 de mana e inimigo com 4
 
-  golpe?.fim?.(); $('#eu').classList.remove('avanca'); $('#rival').classList.remove('avanca'); sel = null; golpe = null; vagaJogada = null; busy = true; foco(null); dica(''); for (const k of [...U.keys()]) tiraU(k); for (const c of M.values()) c.el.remove(); M.clear(); document.querySelectorAll('.salto,.pap,.vaga,.faixa,.corte-golpe,.pata-golpe,.holofotes,.notinha,.clarao,.mostra,.voa,.aponta,.falsa,.raios,.fxe').forEach(e => e.remove());
+  golpe?.fim?.(); $('#eu').classList.remove('avanca'); $('#rival').classList.remove('avanca'); sel = null; golpe = null; vagaJogada = null; busy = true; foco(null); dica(''); for (const k of [...U.keys()]) tiraU(k); for (const c of M.values()) c.el.remove(); M.clear(); document.querySelectorAll('.vaga').forEach(e => e.remove()); limpaEfeitos();
   $('#cena').innerHTML = paisagem(CH[id][3]); $('#prog h1').textContent = TITULOS[id]; $('#pedido').textContent = E.mission; $('#rplaca').textContent = E.name; $('#rival .figc').innerHTML = chefe(id); $('#rival').classList.toggle('inteiro', id === 'ratos'); $('#rival').setAttribute('aria-label', E.name);
   vestePremios(CLASSES[run.cls].name); $('#eu').dataset.cls = run.cls; $('#eu .figh').innerHTML = `<img src="${HER[run.cls]}" alt="" draggable="false">`; $('#poder .ic').innerHTML = ICONES[b.poder ?? run.cls]; carregado = false; $('#poder').classList.remove('tchan'); $('#arma').dataset.uid = $('#rarma').dataset.uid = ''; jaJogouCriatura = false;
   const P = $('#passivas'); P.innerHTML = ''; selos.clear(); const add = (i, x, y, ri) => { const e = document.createElement('button'); e.className = ri ? 'extra ri' : 'extra'; e.style.cssText = `left:${x}px;top:${y}px`; e.innerHTML = ri ? quadro(ri) : quadro('p_' + i); e.setAttribute('aria-label', segredo(i) ? t('Passiva secreta') : PASSIVES[i].name); P.append(e); dicaObj(e, () => [segredo(i) ? '?' : PASSIVES[i].name, segredo(i) ? t('Ninguém voltou para contar.') : PASSIVES[i].text + explica(PASSIVES[i].text), ri ? 1560 : x, ri ? 206 : 740]); };
@@ -805,7 +823,7 @@ const TELA = {
   // Depois da classe: os três baralhos dela. Clicar em um lista as cartas; o trancado mostra, mas não deixa começar.
   baralhos: () => { const l = deckOf(cls, baralho), q = {}; l.forEach(x => { q[x] = (q[x] || 0) + 1; }); const ids = Object.keys(q).sort((x, y) => CARDS[x].cost - CARDS[y].cost || CARDS[x].name.localeCompare(CARDS[y].name)), nao = trancado(baralho);
     return `${fundo('guilda')}<h1 style="left:0;right:0;top:32px;text-align:center">${t('Qual baralho?')}</h1><div class="chao" style="left:40px;top:990px;width:380px;height:56px"></div><img class="heroi" src="${HER[cls]}" alt="${CLASSES[cls].name}" style="left:230px;top:520px;height:510px;translate:-50% 0">${escolhaPoder(cls, poder)}
-${baralhosDe(cls).map((k, i) => { const D = doBaralho(k), preso = trancado(k); return `<button class="deck ${k === baralho ? 'sim' : ''} ${preso ? 'preso' : ''}" data-a="deck" data-v="${k}" aria-pressed="${k === baralho}" style="left:${490 + i * 462}px"><i class="capa">${quadro(deckOf(cls, k)[0])}${preso ? us('cadeado') : ''}</i><b>${D.name}</b><small>${plano(cls, k)[0]}</small><span>${preso ? (k === 'terceiro' ? t('Vença a rodada {0} para liberar.', LAST_ROUND) : t('Vença o {0} para liberar.', ENEMIES[UNLOCK_ENEMY].name)) : plano(cls, k)[1]}</span></button>`; }).join('')}
+${baralhosDe(cls).map((k, i) => { const D = doBaralho(k), preso = trancado(k); return `<button class="deck ${k === baralho ? 'sim' : ''} ${preso ? 'preso' : ''}" data-a="deck" data-v="${k}" aria-pressed="${k === baralho}" style="left:${490 + i * 462}px"><i class="capa">${quadro(deckOf(cls, k)[0])}${preso ? us('cadeado') : ''}</i><b style="--l:${D.name.length}">${D.name}</b><small>${plano(cls, k)[0]}</small><span>${preso ? (k === 'terceiro' ? t('Vença a rodada {0} para liberar.', LAST_ROUND) : t('Vença o {0} para liberar.', ENEMIES[UNLOCK_ENEMY].name)) : plano(cls, k)[1]}</span></button>`; }).join('')}
 <div class="lista ${nao ? 'presa' : ''}">${ids.map(id => mini(id, .68, '', q[id])).join('')}</div>
 <button class="btn sec men" data-a="nova" data-v="${cls}" style="left:1090px;top:984px;translate:-100% 0">${t('Voltar')}</button><button class="btn" data-a="contrata" ${nao || !poderSolto(cls, poder) ? 'disabled' : ''} style="left:1130px;top:968px">${nao ? t('Trancado') : poderSolto(cls, poder) ? t('Começar') : t('Poder trancado')}</button>${seletor(cls, nivel)}${TESTE && nao ? '<button class="btn sec men" data-a="destranca" style="left:480px;top:984px;white-space:nowrap">Liberar (teste)</button>' : ''}`; },
   missao: () => { const id = enemyOf(run), E = ENEMIES[id], c = CH[id], novo = id === 'ratos', dois = !!c[4], K = contrato(run); return `${fundo(c[3])}<div class="veu"></div>${passos()}<div class="pedido">${carimbo(K.nota)}<h1>${TITULOS[id]}</h1><div class="car">${E.mission}</div>${[0, 4, 8].filter(k => c[k]).map(k => `<div class="hab ${c[8] ? 'par tres' : dois ? 'par' : ''}"><div class="obj">${quadro(c[k])}</div><div><b>${c[k + 1]}</b>${c[k + 2]}</div></div>`).join('')}<div class="acoes"><button class="btn" data-a="luta">${t('Aceitar missão')}</button><button class="btn sec men" data-a="baralho">${t('Ver baralho')}</button>${run.caracteristicas.length ? `<button class="btn sec men" data-a="regrasdarun">${t('Características')}</button>` : ''}${K.moedas ? `<span class="paga">${moeda(K.moedas)}</span>` : ''}</div></div>

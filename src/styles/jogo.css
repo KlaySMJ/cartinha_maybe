@@ -488,7 +488,7 @@ dfn{font-style:normal}.pc{font-weight:700;cursor:help}.pcond{cursor:help}.carta 
 /* No celular, a lista de contratos usa a largura toda: cada regra cabe em uma linha, e o título e o Fechar aparecem. */
 .cel .cars.todas{max-width:1860px;gap:8px 12px;margin:14px auto 16px}.cel .cars.todas li{padding:8px 16px;gap:16px}
 /* Terceiro baralho: três caixas lado a lado, marca de rastreada, botão de Recuar e aviso na conclusão */
-#tela .deck{width:446px;padding:11px 14px 8px 134px}#tela .deck b{font-size:calc(27px*min(var(--t),1.2))}.deck .capa{left:16px;width:98px}.cel #tela .deck b{font-size:28px}.cel #tela .deck{top:114px;height:188px;padding:8px 10px 6px 122px}.cel .deck .capa{left:12px;top:32px}.cel #tela .deck span{font-size:22px;line-height:1.08}#tela .deck span{display:block}.cel .pal:has(.poderinfo .fita) .heroi{scale:.77;transform-origin:50% 100%}
+#tela .deck{width:446px;padding:11px 14px 8px 134px}#tela .deck b{font-size:min(calc(27px*min(var(--t),1.2)),calc(500px/var(--l)))}.deck .capa{left:16px;width:98px}.cel #tela .deck b{font-size:min(28px,calc(520px/var(--l)))}.cel #tela .deck{top:114px;height:188px;padding:8px 10px 6px 122px}.cel .deck .capa{left:12px;top:32px}.cel #tela .deck span{font-size:22px;line-height:1.08}#tela .deck span{display:block}.cel .pal:has(.poderinfo .fita) .heroi{scale:.77;transform-origin:50% 100%}
 .carta.no-rastro .corpo::after{content:var(--rastreada,"Rastreada");background:#ffc46b}.ofer.recuo{background:#3f8fb0}
 .grade.rastro{justify-content:center}.liberou.fim{left:1400px;top:290px;width:470px;box-sizing:border-box}.cel .liberou.fim{left:1320px;top:292px;width:580px;padding:8px 20px 10px}.cel .liberou.fim span{display:none}
 /* Escolha de várias cartas (E-Ghoul) */
@@ -513,3 +513,11 @@ dfn{font-style:normal}.pc{font-weight:700;cursor:help}.pcond{cursor:help}.carta 
 .anel-tuto{z-index:78;border:7px solid var(--ceu);border-radius:26px;box-shadow:0 0 0 5px var(--ink),inset 0 0 0 5px var(--ink);pointer-events:none;animation:anel-tuto 1.1s infinite alternate ease-in-out}
 @keyframes anel-tuto{to{transform:scale(1.06)}}
 @media(prefers-reduced-motion:reduce){.anel-tuto{animation:none}}
+/* Nome do baralho (.deck b): --l é o número de letras; nome longo encolhe para caber em uma linha. */
+/* Celular: os botões redondos do topo ficam mais separados, e a área de toque passa do desenho (122 de lado, uns 44 px em 844x390). */
+.cel :is(#ajustes,#sair,#abrehist,.conta)::before{content:"";position:absolute;inset:-29px -29px -20px}
+.cel :is(#sair,#abrehist,.conta)>svg{position:relative}
+.cel #sair,.cel .conta[style*="106px"]{right:142px!important}.cel #abrehist{right:264px}
+.cel .medidor{right:216px}.cel .esteira{width:750px}
+/* Entre o celular e a tela cheia a letra cresce (--t): aqui ela para antes, para três linhas de descrição caberem na caixa. */
+:root:not(.cel) #tela .deck{padding-top:6px;padding-bottom:4px}:root:not(.cel) #tela .deck b{font-size:min(calc(27px*min(var(--t),1.05)),calc(500px/var(--l)))}:root:not(.cel) #tela .deck small{font-size:calc(18px*min(var(--t),1.05))}:root:not(.cel) #tela .deck span{font-size:calc(21px*min(var(--t),1.05));line-height:1.12}

@@ -17934,7 +17934,11 @@ ${runs ? "" : `<p>${t("Sua ficha está em branco. Termine uma run e ela começa 
     if (g2 !== ger) return;
     busy = false;
     vagaJogada = null;
-    desenha(foto2());
+    try {
+      desenha(foto2());
+    } catch (e2) {
+      console.error(e2);
+    }
     dica(erro2);
     if (b.winner) fim();
     else if (b.escolha) entrevista();
@@ -18018,16 +18022,42 @@ ${runs ? "" : `<p>${t("Sua ficha está em branco. Termine uma run e ela começa 
     const { events, ...r2 } = b;
     return structuredClone(r2);
   };
+  function pulaAnimacao(e2, snap) {
+    console.error("animação pulada:", e2);
+    try {
+      golpe?.fim?.();
+    } catch {
+    }
+    golpe = null;
+    $2("#eu").classList.remove("avanca");
+    $2("#rival").classList.remove("avanca");
+    limpaEfeitos();
+    try {
+      if (snap) desenha(snap);
+    } catch (x) {
+      console.error(x);
+    }
+  }
+  var limpaEfeitos = () => document.querySelectorAll(".salto,.pap,.faixa,.corte-golpe,.pata-golpe,.holofotes,.notinha,.clarao,.mostra,.voa,.aponta,.falsa,.raios,.fxe").forEach((e2) => e2.remove());
   async function toca(g2) {
     const L8 = b.events.splice(0);
     for (const [i, ev] of L8.entries()) {
       if (g2 !== ger) return;
-      if (b.enemyId === "bruxa" && ev.t === "damage" && !golpe && L8[i + 1]?.t === "turn" && L8[i + 1].side === "player") usaHab();
-      if (golpe && ev.t !== "damage") recolhe();
-      await (MOSTRA[ev.t] || (async (x) => desenha(x.snap)))(ev);
+      try {
+        if (b.enemyId === "bruxa" && ev.t === "damage" && !golpe && L8[i + 1]?.t === "turn" && L8[i + 1].side === "player") usaHab();
+        if (golpe && ev.t !== "damage") recolhe();
+        await (MOSTRA[ev.t] || (async (x) => desenha(x.snap)))(ev);
+      } catch (e2) {
+        if (g2 !== ger) return;
+        pulaAnimacao(e2, ev.snap);
+      }
       if (g2 === ger && diario.mostrou(ev)) pintaDiario();
     }
-    if (golpe) recolhe();
+    if (golpe) try {
+      recolhe();
+    } catch (e2) {
+      pulaAnimacao(e2);
+    }
     if (g2 === ger && L8.length && !b.winner && !demo) {
       confereAgora(run);
       if (L8.some((x) => x.t === "power")) salva();
@@ -19093,7 +19123,8 @@ ${runs ? "" : `<p>${t("Sua ficha está em branco. Termine uma run e ela começa 
     for (const k of [...U.keys()]) tiraU(k);
     for (const c of M2.values()) c.el.remove();
     M2.clear();
-    document.querySelectorAll(".salto,.pap,.vaga,.faixa,.corte-golpe,.pata-golpe,.holofotes,.notinha,.clarao,.mostra,.voa,.aponta,.falsa,.raios,.fxe").forEach((e2) => e2.remove());
+    document.querySelectorAll(".vaga").forEach((e2) => e2.remove());
+    limpaEfeitos();
     $2("#cena").innerHTML = paisagem(CH[id][3]);
     $2("#prog h1").textContent = TITULOS[id];
     $2("#pedido").textContent = E2.mission;
@@ -19320,7 +19351,7 @@ ${runs ? "" : `<p>${t("Sua ficha está em branco. Termine uma run e ela começa 
       return `${fundo("guilda")}<h1 style="left:0;right:0;top:32px;text-align:center">${t("Qual baralho?")}</h1><div class="chao" style="left:40px;top:990px;width:380px;height:56px"></div><img class="heroi" src="${HER[cls]}" alt="${CLASSES[cls].name}" style="left:230px;top:520px;height:510px;translate:-50% 0">${escolhaPoder(cls, poder)}
 ${baralhosDe(cls).map((k, i) => {
         const D2 = doBaralho(k), preso = trancado(k);
-        return `<button class="deck ${k === baralho ? "sim" : ""} ${preso ? "preso" : ""}" data-a="deck" data-v="${k}" aria-pressed="${k === baralho}" style="left:${490 + i * 462}px"><i class="capa">${quadro2(deckOf(cls, k)[0])}${preso ? us("cadeado") : ""}</i><b>${D2.name}</b><small>${plano(cls, k)[0]}</small><span>${preso ? k === "terceiro" ? t("Vença a rodada {0} para liberar.", LAST_ROUND) : t("Vença o {0} para liberar.", ENEMIES[UNLOCK_ENEMY].name) : plano(cls, k)[1]}</span></button>`;
+        return `<button class="deck ${k === baralho ? "sim" : ""} ${preso ? "preso" : ""}" data-a="deck" data-v="${k}" aria-pressed="${k === baralho}" style="left:${490 + i * 462}px"><i class="capa">${quadro2(deckOf(cls, k)[0])}${preso ? us("cadeado") : ""}</i><b style="--l:${D2.name.length}">${D2.name}</b><small>${plano(cls, k)[0]}</small><span>${preso ? k === "terceiro" ? t("Vença a rodada {0} para liberar.", LAST_ROUND) : t("Vença o {0} para liberar.", ENEMIES[UNLOCK_ENEMY].name) : plano(cls, k)[1]}</span></button>`;
       }).join("")}
 <div class="lista ${nao ? "presa" : ""}">${ids2.map((id) => mini(id, 0.68, "", q[id])).join("")}</div>
 <button class="btn sec men" data-a="nova" data-v="${cls}" style="left:1090px;top:984px;translate:-100% 0">${t("Voltar")}</button><button class="btn" data-a="contrata" ${nao || !poderSolto(cls, poder) ? "disabled" : ""} style="left:1130px;top:968px">${nao ? t("Trancado") : poderSolto(cls, poder) ? t("Começar") : t("Poder trancado")}</button>${seletor(cls, nivel2)}${TESTE && nao ? '<button class="btn sec men" data-a="destranca" style="left:480px;top:984px;white-space:nowrap">Liberar (teste)</button>' : ""}`;

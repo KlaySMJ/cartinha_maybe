@@ -5394,14 +5394,14 @@ dfn {
   padding: 11px 14px 8px 134px;
 }
 #tela .deck b {
-  font-size: calc(27px*min(var(--t), 1.2));
+  font-size: min(calc(27px*min(var(--t), 1.2)), calc(500px/var(--l)));
 }
 .deck .capa {
   left: 16px;
   width: 98px;
 }
 .cel #tela .deck b {
-  font-size: 28px;
+  font-size: min(28px, calc(520px/var(--l)));
 }
 .cel #tela .deck {
   top: 114px;
@@ -5781,6 +5781,41 @@ dfn {
   .anel-tuto {
     animation: none;
   }
+}
+.cel :is(#ajustes, #sair, #abrehist, .conta)::before {
+  content: "";
+  position: absolute;
+  inset: -29px -29px -20px;
+}
+.cel :is(#sair, #abrehist, .conta) > svg {
+  position: relative;
+}
+.cel #sair,
+.cel .conta[style*="106px"] {
+  right: 142px !important;
+}
+.cel #abrehist {
+  right: 264px;
+}
+.cel .medidor {
+  right: 216px;
+}
+.cel .esteira {
+  width: 750px;
+}
+:root:not(.cel) #tela .deck {
+  padding-top: 6px;
+  padding-bottom: 4px;
+}
+:root:not(.cel) #tela .deck b {
+  font-size: min(calc(27px*min(var(--t), 1.05)), calc(500px/var(--l)));
+}
+:root:not(.cel) #tela .deck small {
+  font-size: calc(18px*min(var(--t), 1.05));
+}
+:root:not(.cel) #tela .deck span {
+  font-size: calc(21px*min(var(--t), 1.05));
+  line-height: 1.12;
 }
 
 /* src/styles/index.css */

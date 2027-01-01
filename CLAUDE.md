@@ -550,6 +550,14 @@ Itens escolhidos por K. Nenhuma regra mudou. Testado no Chromium, em 1280x720 e 
 - **Recusado por K:** dança do Alfa no ritmo da música (feita e removida em 01/01, commit `3e18fa6`), prévia de dano e falas dos chefes (feitas e removidas em 01/01, antes de publicar; estão no git, commit `f63c0a0`). Não propor de novo.
 - **Ainda sem decisão de K:** progresso da descoberta na luta, gráfico de custos em Ver baralho, Fumaça e redução de dano juntas.
 
+## Trava da luta, toque e nome do baralho (01/01/2027)
+
+Pedido de K, depois de uma revisão do projeto. Nenhuma regra mudou.
+
+- **Luta não trava mais:** animação que falha é pulada, a mesa é redesenhada e a jogada segue (`toca`, `pulaAnimacao` e `limpaEfeitos`, em `main.js`). O erro aparece no console. Efeito novo que deixa elemento solto na tela precisa entrar na lista de `limpaEfeitos`.
+- **Toque no celular:** Ajustes, Sair, Histórico e Conta têm área de uns 44x37 px em 844x390 (eram 23x23), com o mesmo desenho e mais espaço entre eles. Por isso o medidor de moedas e a esteira foram ajustados. Fim de `jogo.css`, só com `.cel`.
+- **Caixa do baralho:** nome longo encolhe (`--l`, o número de letras), e a descrição de três linhas cabe também em 1280x720.
+
 ## Depois
 
 - **Ajustes pontuais:** feitos.
