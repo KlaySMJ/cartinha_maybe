@@ -260,8 +260,7 @@ Correção pedida por K: sair e continuar recomeçava a luta com a mesma sorte, 
 Pedido de K: implantar dez propostas da análise de design (documento "Guild for Hire: análise de design e roadmap", em claude.ai), conquistas de estatística e a Descoberta ampliada. Regras em `docs/regras.md` (1.9, 1.11, "Cartas de Descoberta", 7 e 8). Mapa do código em `docs/memoria.md`. Medições em `docs/plano.md`. Ideias não aprovadas em `docs/sugestoes.md`.
 
 - **DEBUG desligado.** `index.html#teste` traz as ferramentas de volta sem mudar o código.
-- **Músicas dos chefes (01/01/2027), a pedido de K:** provisórias e compostas por código, em `tools/musica_rodadas.py` (usa o sintetizador `musica_rodolf_syn.c`). Prontas: `musica_escolhas` e as rodadas 1 a 3. Uma rodada por vez, K ouve antes de publicar. Música nova pede linha em `LACO` e `VOL`, em `som.js`; `tests/musicas.test.js` cobra.
-- **Alfa dança (01/01/2027), a pedido de K:** `src/ui/danca.js`. O passo é CSS e é acertado pelo relógio da música (`pontoDaMusica`); a força muda com o trecho. Sem som ou com qualidade mínima, ele só respira. Outro chefe: linha em `PASSOS`, com o bpm de `tools/musica_rodadas.py`.
+- **Músicas dos chefes (01/01/2027), a pedido de K:** provisórias e compostas por código, em `tools/musica_rodadas.py` (usa o sintetizador `musica_rodolf_syn.c`). Prontas: `musica_escolhas` e as rodadas 1 a 4. Uma rodada por vez, K ouve antes de publicar. Música nova pede linha em `LACO` e `VOL`, em `som.js`; `tests/musicas.test.js` cobra.
 - **Ajustes:** botão no topo, com música, efeitos e velocidade das animações. Toda animação passa pelo `Element.prototype.animate` trocado em `ajustes.js`; esperas usam `esp`.
 - **Letra da missão, regra de K (29/12):** é a classe do contrato da run (a ascensão), igual em todos os chefes. `src/data/vitorias.js` agora só define as moedas. Depois de mudar carta ou inimigo, rode `npm run classificar`.
 - **Características da Guilda:** nome de K para as Notas de Rodapé. Duas regras são substitutas nossas, porque Letras Miúdas e Fiado não existem: Corte de Pessoal (A+) e Juros sobre Juros (SSS).
@@ -548,7 +547,7 @@ Itens escolhidos por K. Nenhuma regra mudou. Testado no Chromium, em 1280x720 e 
 - **Ver baralho** também nos pacotes e na passiva. **Sair** também na loja e na carta especial.
 - **Ver baralho** também na loja, e filtro **Só o que falta** nas conquistas (`soFalta`, em `conquistas.js`; vale para todas as abas até fechar o jogo).
 - **Vozes do ElevenLabs (31/12):** a horda do Rodolf inteira, `chefe_rodolf` e `chefe_javali`, e as 37 criaturas da E-Ghoul. O plano grátis limita gerações por minuto (umas 10 seguidas). Fluxo "Guild for Hire - vozes Rodolf e E-Ghoul", cerca de 5 créditos por som de 1,5 s. Só foram medidas, ninguém ouviu ainda.
-- **Recusado por K:** prévia de dano e falas dos chefes (feitas e removidas em 01/01, antes de publicar; estão no git, commit `f63c0a0`). Não propor de novo.
+- **Recusado por K:** dança do Alfa no ritmo da música (feita e removida em 01/01, commit `3e18fa6`), prévia de dano e falas dos chefes (feitas e removidas em 01/01, antes de publicar; estão no git, commit `f63c0a0`). Não propor de novo.
 - **Ainda sem decisão de K:** progresso da descoberta na luta, gráfico de custos em Ver baralho, Fumaça e redução de dano juntas.
 
 ## Depois

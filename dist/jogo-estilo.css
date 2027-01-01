@@ -2986,39 +2986,6 @@ svg .f {
   transform-box: fill-box;
   transform-origin: 50% 50%;
 }
-#rival.danca:not(.panico) .figc {
-  animation: none;
-}
-#rival.danca .figc img {
-  transform-origin: 50% 100%;
-  animation: danca var(--volta) infinite ease-in-out;
-}
-@keyframes danca {
-  0%, 100% {
-    transform: scale(calc(1 + .035*var(--g)), calc(1 - .06*var(--g))) skewX(calc(5deg*var(--g)));
-  }
-  12.5% {
-    transform: scale(calc(1 - .012*var(--g)), calc(1 + .035*var(--g))) skewX(calc(1deg*var(--g)));
-  }
-  25% {
-    transform: scale(calc(1 + .035*var(--g)), calc(1 - .06*var(--g))) skewX(calc(-5deg*var(--g)));
-  }
-  37.5% {
-    transform: scale(calc(1 - .012*var(--g)), calc(1 + .035*var(--g))) skewX(calc(-1deg*var(--g)));
-  }
-  50% {
-    transform: scale(calc(1 + .035*var(--g)), calc(1 - .06*var(--g))) skewX(calc(5deg*var(--g)));
-  }
-  62.5% {
-    transform: scale(calc(1 - .012*var(--g)), calc(1 + .035*var(--g))) skewX(calc(7deg*var(--g)));
-  }
-  75% {
-    transform: scale(calc(1 + .035*var(--g)), calc(1 - .06*var(--g))) skewX(calc(-5deg*var(--g)));
-  }
-  87.5% {
-    transform: scale(calc(1 - .012*var(--g)), calc(1 + .035*var(--g))) skewX(calc(-7deg*var(--g)));
-  }
-}
 @media (prefers-reduced-motion:reduce) {
   .quem img,
   .chefao,

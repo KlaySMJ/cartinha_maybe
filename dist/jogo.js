@@ -3594,8 +3594,7 @@
       "Nada falta aqui. Tudo feito nesta categoria.": "Nothing missing here. This category is complete.",
       'As conquistas têm o filtro "Só o que falta", e a loja também mostra o seu baralho.': `Achievements have an "Only what's missing" filter, and the shop also shows your deck.`,
       "A horda do Rodolf e as criaturas da E-Ghoul têm vozes próprias.": "Rodolf's horde and E-Ghoul's creatures have their own voices.",
-      "As escolhas e os chefes das rodadas 1 a 3 têm música própria.": "The choice screens and the bosses of rounds 1 to 3 have their own music.",
-      "O Alfa da Matilha dança no ritmo da música dele.": "The Alpha of the Pack dances to his own music."
+      "As escolhas e os chefes das rodadas 1 a 4 têm música própria.": "The choice screens and the bosses of rounds 1 to 4 have their own music."
     }
   };
 
@@ -5772,8 +5771,7 @@
       "Nada falta aqui. Tudo feito nesta categoria.": "No falta nada aquí. Esta categoría está completa.",
       'As conquistas têm o filtro "Só o que falta", e a loja também mostra o seu baralho.': 'Los logros tienen el filtro "Solo lo que falta", y la tienda también muestra tu mazo.',
       "A horda do Rodolf e as criaturas da E-Ghoul têm vozes próprias.": "La horda de Rodolf y las criaturas de E-Ghoul tienen voces propias.",
-      "As escolhas e os chefes das rodadas 1 a 3 têm música própria.": "Las elecciones y los jefes de las rondas 1 a 3 tienen música propia.",
-      "O Alfa da Matilha dança no ritmo da música dele.": "El Alfa de la Manada baila al ritmo de su música."
+      "As escolhas e os chefes das rodadas 1 a 4 têm música própria.": "Las elecciones y los jefes de las rondas 1 a 4 tienen música propia."
     }
   };
 
@@ -6813,8 +6811,7 @@
         "Dá para ver o baralho ao escolher o pagamento e a passiva, e sair para o menu na loja e na carta especial.",
         'As conquistas têm o filtro "Só o que falta", e a loja também mostra o seu baralho.',
         "A horda do Rodolf e as criaturas da E-Ghoul têm vozes próprias.",
-        "As escolhas e os chefes das rodadas 1 a 3 têm música própria.",
-        "O Alfa da Matilha dança no ritmo da música dele.",
+        "As escolhas e os chefes das rodadas 1 a 4 têm música própria.",
         "Conta opcional, no botão do topo do menu: entre com e-mail e senha e continue do mesmo ponto em outro aparelho.",
         "O ícone do Overclock mostra quantas magias faltam para ele ativar.",
         "O medidor de moedas mostra quanto há na bolsa em todas as telas entre as lutas.",
@@ -7716,298 +7713,6 @@
     textosDosDados((o4, k) => {
       o4[k] = t(o4[k]);
     });
-  }
-
-  // sons:arquivos
-  var efeitos = ["alarme", "altofalante", "baque", "bis", "bloqueio", "bote", "cafe", "caneta", "carimbo", "chefe_cobra", "chefe_feiticeira", "chefe_flautista", "chefe_javali", "chefe_lince", "chefe_medusa", "chefe_paladino", "chefe_rodolf", "chefe_semcabeca", "compra", "dano_forte", "dano_heroi", "derrota", "faca", "flecha", "gaveta", "golpe_arma", "grampo", "lampada", "magia_cacador", "magia_hacker", "magia_inimigo", "magia_shinobi", "maquina", "mina", "papel", "pasta", "pata", "petrificar", "poder_cacador", "poder_hacker", "poder_shinobi", "reducao", "senha", "sineta", "spray", "teclas", "vitoria"];
-  var trilhas = ["musica", "musica_alfa", "musica_bruxa", "musica_cogumelo", "musica_escolhas", "musica_esqueletos", "musica_final", "musica_goblins", "musica_javali", "musica_lobo", "musica_loja", "musica_luta", "musica_ratos", "musica_rodolf", "musica_silverpawn", "musica_slime", "musica_troll"];
-  var vozes = ["inv_abobora", "inv_academia", "inv_afiador", "inv_alaude", "inv_aldeao", "inv_alien", "inv_amiga_falsa", "inv_androide", "inv_aparicao", "inv_apito", "inv_aplauso", "inv_arbusto", "inv_arco", "inv_armadura", "inv_aspirador", "inv_assistente", "inv_bad_boy", "inv_baixo", "inv_bardo", "inv_bateria", "inv_bau", "inv_bff", "inv_bigorna", "inv_bobo", "inv_cabra", "inv_cachorrinho", "inv_cachorro", "inv_cadeira", "inv_caderno", "inv_caldeirao", "inv_caminhao", "inv_campeao_rei", "inv_capita", "inv_caramelo", "inv_carrasco", "inv_carroca", "inv_carruagem", "inv_carteiro", "inv_cauboi", "inv_cavalo_escovado", "inv_cavalo_madeira", "inv_cavalo_trevas", "inv_centauro", "inv_cerberus", "inv_cervo", "inv_chatbot", "inv_ciclope", "inv_ciumento", "inv_clone", "inv_cobra", "inv_coelha", "inv_cogumelo", "inv_condenado", "inv_contatinho", "inv_convidado_pedra", "inv_corrida", "inv_coruja", "inv_corvo", "inv_cria", "inv_crush_zumbi", "inv_cupido", "inv_detetive", "inv_dragao", "inv_dragao_ouro", "inv_drama", "inv_drone", "inv_drone_falha", "inv_elfo", "inv_engenhoca", "inv_escudeiro_vela", "inv_espelho", "inv_espia", "inv_estatua_cinzel", "inv_estatua_viva", "inv_ex_ghost", "inv_ex_toxico", "inv_ex_vampiro", "inv_fa", "inv_fadinha", "inv_falcao", "inv_fantasma", "inv_fantasma_espiao", "inv_fantasminha", "inv_fenix", "inv_ferramentas", "inv_filhote", "inv_flechas", "inv_fofoqueira", "inv_furao", "inv_gato", "inv_gato_teclado", "inv_goblin", "inv_goblin_chefe", "inv_goblin_dinamite", "inv_goblin_ladrao", "inv_goblin_marketing", "inv_goblin_megafone", "inv_golem", "inv_gorgona", "inv_gosma", "inv_gotica", "inv_hamster", "inv_ia", "inv_impressora", "inv_ingressos", "inv_irmao", "inv_jabuti", "inv_javali", "inv_kiai", "inv_kiai_fogo", "inv_kitsune", "inv_lince", "inv_lobo", "inv_luneta", "inv_mala", "inv_mensagens", "inv_minotauro", "inv_mochila", "inv_moedas", "inv_morcego", "inv_namorado", "inv_nave", "inv_necromante", "inv_nerd", "inv_ninja", "inv_noiva", "inv_ogro", "inv_orc_arco", "inv_orc_armeiro", "inv_orc_espinhos", "inv_orc_irmao", "inv_orc_recruta", "inv_origami", "inv_ossos", "inv_palha", "inv_patinete", "inv_peixinho", "inv_pincel", "inv_poeta", "inv_pombo", "inv_poodle", "inv_pop_gente", "inv_popup", "inv_porta", "inv_praia", "inv_raposa", "inv_rascunho", "inv_rato", "inv_rato_guarda", "inv_samurai", "inv_sapo", "inv_satiro", "inv_servidor", "inv_soldado", "inv_sonda", "inv_tartaruga", "inv_taverneira", "inv_telefone", "inv_tesoura", "inv_torre", "inv_trex", "inv_troll", "inv_uivo", "inv_ursinho", "inv_urso", "inv_vaca", "inv_vampiro", "inv_vaso", "inv_vassoura", "inv_velho", "inv_violao"];
-
-  // src/ui/som.js
-  var VOL = { musica_bruxa: 0.17, musica_troll: 0.17, musica_alfa: 0.17, musica_goblins: 0.17, musica_esqueletos: 0.17, musica_cogumelo: 0.17, musica_escolhas: 0.17, musica_ratos: 0.17, musica_lobo: 0.17, musica_slime: 0.17, musica_rodolf: 0.17, musica_javali: 0.19, carimbo: 0.7, caneta: 0.35, papel: 0.4, pasta: 0.45, teclas: 0.5, baque: 0.75, gaveta: 0.55, sineta: 0.6, senha: 0.4, altofalante: 0.5, faca: 0.5, spray: 0.5, cafe: 0.5, grampo: 0.5, maquina: 0.5, lampada: 0.5, escritorio: 0.1, musica: 0.2, musica_luta: 0.18, musica_silverpawn: 0.13, musica_loja: 0.18, musica_final: 0.15, pata: 0.8, bis: 0.3, inv_fa: 0.25, vitoria: 0.35, poder_cacador: 0.7, poder_shinobi: 0.7, poder_hacker: 0.6, derrota: 0.7, dano_forte: 0.8, dano_heroi: 0.75, reducao: 0.5, bloqueio: 0.55, golpe_arma: 0.6, flecha: 0.45, magia_cacador: 0.5, magia_shinobi: 0.5, magia_hacker: 0.5, magia_inimigo: 0.55, chefe_medusa: 0.6, petrificar: 0.6, chefe_flautista: 0.6, chefe_semcabeca: 0.7, chefe_paladino: 0.6, chefe_feiticeira: 0.55, compra: 0.55, chefe_lince: 0.6, chefe_cobra: 0.6, alarme: 0.45, mina: 0.7, bote: 0.65 };
-  var FUNDO = trilhas.includes("musica") ? "musica" : "escritorio";
-  var LACO = { musica_bruxa: 76.8, musica_troll: 80, musica_alfa: 75, musica_goblins: 76.190476, musica_esqueletos: 68.571429, musica_cogumelo: 91.428571, musica_escolhas: 83.478261, musica_ratos: 71.111111, musica_lobo: 82.285714, musica_slime: 73.846154, musica_rodolf: 100, musica_javali: 91.428571, musica: 104.3478, musica_luta: 106.6667, musica_silverpawn: 101.6471, musica_loja: 102.8571, musica_final: 101.8182 };
-  var COMECO = 0.2;
-  var KEY2 = "guild-for-hire.som";
-  var buf = {};
-  var ult = {};
-  var ajuste = {};
-  var cx = null;
-  var geral = null;
-  var mudo = false;
-  var canal = { musica: null, efeitos: null };
-  var nivel = { musica: 1, efeitos: 1 };
-  function volumes(musica2, efeitos2) {
-    Object.assign(nivel, { musica: musica2, efeitos: efeitos2 });
-    for (const k in canal) if (canal[k]) canal[k].gain.setTargetAtTime(nivel[k] ** 2, cx.currentTime, 0.03);
-  }
-  try {
-    mudo = localStorage.getItem(KEY2) === "mudo";
-  } catch {
-  }
-  var temSom = trilhas.length > 0 || efeitos.length > 0;
-  var estaMudo = () => mudo;
-  var bytes = (u) => {
-    const t2 = atob(u.slice(u.indexOf(",") + 1)), n = t2.length, x = new Uint8Array(n);
-    for (let i = 0; i < n; i++) x[i] = t2.charCodeAt(i);
-    return x.buffer;
-  };
-  var abre = (u) => cx.decodeAudioData(bytes(u));
-  var pedida = FUNDO;
-  var tocando = null;
-  var vez = 0;
-  var ponto = {};
-  var faixas = {};
-  var carrega = (k) => faixas[k] ??= new Promise((ok, no) => {
-    if (!trilhas.length) return Promise.resolve(buf[k]).then(ok, no);
-    const s = document.createElement("script");
-    s.src = `dist/${k}.js`;
-    s.onload = () => {
-      const u = window.TRILHA;
-      delete window.TRILHA;
-      s.remove();
-      abre(u).then(ok, no);
-    };
-    s.onerror = () => {
-      s.remove();
-      no(new Error(k));
-    };
-    document.head.append(s);
-  }).then(async (b2) => {
-    if (b2) ajuste[k] ??= await mede(b2);
-    return b2;
-  });
-  async function ligaFundo(espera3 = 0) {
-    if (mudo || !cx || tocando?.k === pedida) return;
-    const k = pedida, v2 = ++vez, t2 = cx.currentTime;
-    if (tocando) {
-      const { s: s2, g: g3, k: a, t0 } = tocando, L8 = LACO[a];
-      tocando = null;
-      ponto[a] = L8 ? COMECO + ((t2 - t0 - COMECO) % L8 + L8) % L8 : 0;
-      g3.gain.cancelScheduledValues(t2);
-      g3.gain.setTargetAtTime(0, t2, 0.2);
-      s2.stop(t2 + 1.5);
-    }
-    for (const a in faixas) if (a !== k && a !== FUNDO) delete faixas[a];
-    let b2 = null;
-    try {
-      b2 = await carrega(k);
-    } catch {
-      delete faixas[k];
-    }
-    if (v2 !== vez) return;
-    if (!b2 || mudo) return;
-    const ini = Math.max(cx.currentTime, t2 + espera3), de = k === FUNDO ? ponto[k] ?? 0 : 0, { s, g: g2 } = solta(k, b2, 1, true, 1, ini, de), alvo2 = g2.gain.value;
-    if (de || espera3) {
-      g2.gain.setValueAtTime(0, ini);
-      g2.gain.linearRampToValueAtTime(alvo2, ini + 1.2);
-    }
-    tocando = { k, s, g: g2, t0: ini - de };
-  }
-  function musica(k, espera3 = 0) {
-    pedida = trilhas.includes(k) ? k : FUNDO;
-    ligaFundo(espera3);
-  }
-  function pontoDaMusica(k) {
-    if (mudo || cx?.state !== "running" || tocando?.k !== k) return null;
-    const s = cx.currentTime - tocando.t0 - (cx.outputLatency || cx.baseLatency || 0), L8 = LACO[k];
-    return s < 0 ? null : s % L8;
-  }
-  function calaMusica(sim) {
-    if (tocando) {
-      const { k, g: g2 } = tocando, t2 = cx.currentTime;
-      g2.gain.cancelScheduledValues(t2);
-      g2.gain.setTargetAtTime(sim ? 0 : (VOL[k] ?? 0.5) * ajuste[k].ganho, t2, 0.15);
-    }
-  }
-  function preparaMusica(k) {
-    if (trilhas.includes(k) && cx && !mudo) carrega(k).catch(() => {
-      delete faixas[k];
-    });
-  }
-  var ultimoSom = {};
-  function interrompe(k) {
-    const x = ultimoSom[k];
-    if (!x) return;
-    const t2 = cx.currentTime;
-    x.g.gain.setTargetAtTime(0, t2, 0.02);
-    x.s.stop(t2 + 0.15);
-    delete ultimoSom[k];
-  }
-  var voz = {};
-  var espera = 350;
-  var fila = [];
-  var buscando = 0;
-  var carregaVoz = (k) => voz[k] ??= new Promise((ok, no) => {
-    const s = document.createElement("script");
-    s.src = `dist/vozes/${k}.js`;
-    s.onload = () => {
-      const u = window.VOZ?.[k];
-      s.remove();
-      if (!u) return no(new Error(k));
-      delete window.VOZ[k];
-      abre(u).then(ok, no);
-    };
-    s.onerror = () => {
-      s.remove();
-      no(new Error(k));
-    };
-    document.head.append(s);
-  }).then(async (b2) => {
-    ajuste[k] = await mede(b2);
-    return b2;
-  }).catch(() => {
-    delete voz[k];
-    return null;
-  });
-  function preparaVozes(ks) {
-    fila = [...new Set(ks)].filter((k) => vozes.includes(k) && !voz[k]);
-    buscaVozes();
-  }
-  function buscaVozes() {
-    if (!cx || mudo) return;
-    while (buscando < 2 && fila.length) {
-      buscando++;
-      carregaVoz(fila.shift()).then(() => {
-        buscando--;
-        buscaVozes();
-      });
-    }
-  }
-  var pacote = null;
-  function carregaEfeitos() {
-    if (pacote || !cx || mudo || !efeitos.length) return;
-    pacote = new Promise((ok, no) => {
-      const s = document.createElement("script");
-      s.src = "dist/efeitos.js";
-      s.onload = () => {
-        const E2 = window.EFEITOS;
-        delete window.EFEITOS;
-        s.remove();
-        E2 ? ok(E2) : no(new Error("efeitos"));
-      };
-      s.onerror = () => {
-        s.remove();
-        no(new Error("efeitos"));
-      };
-      document.head.append(s);
-    });
-    pacote.catch(() => {
-      pacote = null;
-    });
-    for (const k of efeitos) buf[k] = pacote.then((E2) => abre(E2[k])).then(async (b2) => {
-      ajuste[k] = await mede(b2);
-      return buf[k] = b2;
-    }).catch(() => buf[k] = null);
-  }
-  function liga() {
-    if (!temSom) return;
-    if (cx) {
-      if (cx.state !== "running") cx.resume().catch(() => {
-      });
-      return;
-    }
-    cx = new (window.AudioContext || window.webkitAudioContext)();
-    if (cx.state !== "running") cx.resume().catch(() => {
-    });
-    geral = cx.createGain();
-    geral.gain.value = mudo ? 0 : 1;
-    geral.connect(cx.destination);
-    for (const k in canal) {
-      canal[k] = cx.createGain();
-      canal[k].gain.value = nivel[k] ** 2;
-      canal[k].connect(geral);
-    }
-    carregaEfeitos();
-    ligaFundo();
-    buscaVozes();
-  }
-  for (const t2 of ["pointerdown", "pointerup", "touchend", "click", "keydown"]) addEventListener(t2, liga, { capture: true, passive: true });
-  document.addEventListener("visibilitychange", () => {
-    if (cx) document.hidden ? cx.suspend() : cx.resume();
-  });
-  async function mede(b2) {
-    const x = b2.getChannelData(0), w = Math.round(b2.sampleRate * 0.05);
-    let pico = 0, forte = 0, soma3 = 0;
-    for (let i2 = 0; i2 < x.length; i2++) {
-      if (i2 && i2 % 2e5 === 0) await new Promise((r2) => setTimeout(r2));
-      pico = Math.max(pico, Math.abs(x[i2]));
-      soma3 += x[i2] * x[i2] - (i2 >= w ? x[i2 - w] * x[i2 - w] : 0);
-      forte = Math.max(forte, soma3);
-    }
-    let i = 0;
-    while (i < x.length && Math.abs(x[i]) < pico * 0.06) i++;
-    return { inicio: Math.max(0, i / b2.sampleRate - 0.01), ganho: pico ? Math.min(0.95 / pico, 0.25 / Math.sqrt(forte / w), 30) : 1 };
-  }
-  function solta(k, b2, ritmo, laco, forca = 1, quando2 = 0, de = 0) {
-    const s = cx.createBufferSource(), g2 = cx.createGain(), L8 = LACO[k];
-    s.buffer = b2;
-    s.loop = !!laco;
-    if (laco && b2.duration > L8 + COMECO && b2.duration < L8 + 1) {
-      s.loopStart = COMECO;
-      s.loopEnd = COMECO + L8;
-    }
-    s.playbackRate.value = ritmo;
-    g2.gain.value = (VOL[k] ?? 0.5) * ajuste[k].ganho * forca;
-    s.connect(g2).connect(canal[laco ? "musica" : "efeitos"]);
-    s.start(quando2, laco ? de : ajuste[k].inicio);
-    return { s, g: g2 };
-  }
-  var existe = (k) => efeitos.includes(k) || vozes.includes(k);
-  var temMusica = (k) => trilhas.includes(k);
-  function som(k, tom = 1, forca = 1) {
-    const fala = vozes.includes(k);
-    if (!cx || mudo || !(fala || buf[k])) return;
-    const t2 = cx.currentTime;
-    if (t2 - (ult[k] ?? -1) < 0.06) return;
-    ult[k] = t2;
-    if (fala) {
-      Promise.race([carregaVoz(k), new Promise((r2) => setTimeout(r2, espera, null))]).then((b2) => {
-        b2 ? solta(k, b2, tom * (0.95 + Math.random() * 0.1), false, forca) : som("carimbo");
-      });
-      return;
-    }
-    Promise.resolve(buf[k]).then((b2) => {
-      if (b2) ultimoSom[k] = solta(k, b2, tom * (0.95 + Math.random() * 0.1), false, forca);
-    });
-  }
-  function alternaSom() {
-    mudo = !mudo;
-    if (geral) geral.gain.setTargetAtTime(mudo ? 0 : 1, cx.currentTime, 0.03);
-    carregaEfeitos();
-    ligaFundo();
-    buscaVozes();
-    try {
-      localStorage.setItem(KEY2, mudo ? "mudo" : "ligado");
-    } catch {
-    }
-    return mudo;
-  }
-
-  // src/ui/danca.js
-  var PASSOS = { alfa: { bpm: 128, forca: (c) => c < 8 ? 0.7 : c < 16 ? 0.9 : c < 24 ? 0.4 : 1.35 } };
-  var FOLGA = 30;
-  function passo(chefe2, s) {
-    const { bpm, forca } = PASSOS[chefe2], volta2 = 240 / bpm, c = Math.floor(s / volta2 + 1e-6);
-    return { ms: (s - c * volta2) * 1e3, volta: volta2 * 1e3, forca: forca(c) };
-  }
-  var relogio = 0;
-  function danca(R3, chefe2, pode) {
-    clearInterval(relogio);
-    R3.classList.remove("danca");
-    if (!PASSOS[chefe2]) return;
-    relogio = setInterval(() => {
-      const s = pode() ? pontoDaMusica("musica_" + chefe2) : null;
-      R3.classList.toggle("danca", s !== null);
-      if (s === null) return;
-      const p2 = passo(chefe2, s), f = String(p2.forca);
-      R3.style.setProperty("--volta", p2.volta + "ms");
-      if (R3.style.getPropertyValue("--g") !== f) R3.style.setProperty("--g", f);
-      const a = R3.querySelector(".figc img")?.getAnimations?.().find((x) => x.animationName === "danca");
-      if (!a || a.playState !== "running") return;
-      const d = ((p2.ms - a.currentTime % p2.volta) % p2.volta + p2.volta * 1.5) % p2.volta - p2.volta / 2;
-      if (Math.abs(d) > FOLGA) a.currentTime = Math.max(0, a.currentTime + d + (a.currentTime + d < 0 ? p2.volta : 0));
-    }, 200);
   }
 
   // src/data/config.js
@@ -10562,7 +10267,7 @@
   }
 
   // src/engine/run/descoberta.js
-  var solta2 = (run2, id) => !CARDS[id].descoberta || !!run2.descobertas?.includes(id);
+  var solta = (run2, id) => !CARDS[id].descoberta || !!run2.descobertas?.includes(id);
   var AFINIDADE = {
     dragao_bolso: ["ligeiros"],
     trex: ["brutamontes", "descartaveis"],
@@ -10629,7 +10334,7 @@
     return ids2.find((id) => (r2 -= peso(run2, id)) <= 0) ?? ids2.at(-1);
   };
   function makeSpecials(run2) {
-    let livres = Object.keys(CARDS).filter((id) => CARDS[id].special === run2.cls && !run2.deck.includes(id) && liberada(run2, CARDS[id]) && solta2(run2, id));
+    let livres = Object.keys(CARDS).filter((id) => CARDS[id].special === run2.cls && !run2.deck.includes(id) && liberada(run2, CARDS[id]) && solta(run2, id));
     const out = [], tira = (id) => {
       out.push(id);
       livres = livres.filter((x) => x !== id);
@@ -10646,7 +10351,7 @@
 
   // src/engine/run/rewards.js
   var archetypesOf = (run2) => Object.keys(CLASSES[run2.cls].archetypes).filter((a) => tipoLiberado(run2, CLASSES[run2.cls], a));
-  var cartasDe = (arch, run2) => Object.keys(CARDS).filter((id) => CARDS[id].arch === arch && liberada(run2, CARDS[id]) && solta2(run2, id));
+  var cartasDe = (arch, run2) => Object.keys(CARDS).filter((id) => CARDS[id].arch === arch && liberada(run2, CARDS[id]) && solta(run2, id));
   var daClasse = (run2) => archetypesOf(run2).flatMap((a) => cartasDe(a, run2));
   var USA_ARMA = new Set("aprendiz ferreira clone_malfeito sapo_burocrata bomba_fumaca vapor discipulo raposa tutorial grito fita bigorna afiador cosplay manual bumerangue acertou jogar_fora colecionadora malabarista caixa_kunais ultimo_capitulo dardos_bar sensei tres_episodios rival bigorna_estima garantia disco_praia cao_busca".split(" "));
   var servePraTodos = (id) => {
@@ -14437,10 +14142,10 @@ ${caixas}<path d="M88 288q14-26 24-6t24-4 26 0 30-4" fill="none" stroke="#3d4aa8
   var nomeDe = (k, chefe2) => k === "hero:player" ? t("Você") : k === "hero:enemy" ? chefe2 : k === "mao" ? t("carta escondida") : k[0] === "p" ? PASSIVES[k.slice(2)].name : CARDS[k.slice(2)].name;
   function novoDiario(salvo) {
     const linhas2 = salvo?.linhas ?? [], quem2 = /* @__PURE__ */ new Map();
-    let ativou = salvo?.ativou ?? null, passo3 = 0, visto = 0, atual = null, turno = 0;
+    let ativou = salvo?.ativou ?? null, passo2 = 0, visto = 0, atual = null, turno = 0;
     const arte = (u) => typeof u === "string" ? u : quem2.has(u) ? "c:" + quem2.get(u) : null;
     const abre3 = (k, l2, a) => {
-      atual = { t: turno, k, l: l2, a, r: [], n: passo3 };
+      atual = { t: turno, k, l: l2, a, r: [], n: passo2 };
       linhas2.push(atual);
       if (linhas2.length > MAX) linhas2.shift();
       return atual;
@@ -14451,7 +14156,7 @@ ${caixas}<path d="M88 288q14-26 24-6t24-4 26 0 30-4" fill="none" stroke="#3d4aa8
       const L8 = atual ?? abre3("outro", turno < 0 ? "enemy" : "player", null);
       let r2 = L8.r.find((x) => x.u === u);
       if (!r2) {
-        r2 = { u, q, n: passo3 };
+        r2 = { u, q, n: passo2 };
         L8.r.push(r2);
       }
       for (const [c, v2] of Object.entries(soma3)) if (c === "d" || c === "v") r2[c] = (r2[c] || 0) + v2;
@@ -14460,7 +14165,7 @@ ${caixas}<path d="M88 288q14-26 24-6t24-4 26 0 30-4" fill="none" stroke="#3d4aa8
     };
     const nota3 = (x) => {
       const L8 = atual ?? abre3("outro", turno < 0 ? "enemy" : "player", null);
-      (L8.x ??= []).push({ x, n: passo3 });
+      (L8.x ??= []).push({ x, n: passo2 });
     };
     const FAZ = {
       turn: () => {
@@ -14516,32 +14221,32 @@ ${caixas}<path d="M88 288q14-26 24-6t24-4 26 0 30-4" fill="none" stroke="#3d4aa8
         if (!atual || atual.k === "compra" && atual.l !== ev.side) abre3("compra", ev.side, "hero:" + ev.side);
         const r2 = atual.r.find((x) => x.q === q && x.c);
         if (r2 && dele) r2.c++;
-        else atual.r.push({ q, c: 1, n: passo3 });
+        else atual.r.push({ q, c: 1, n: passo2 });
       },
       discard: (ev) => {
-        (atual ?? abre3("outro", ev.side, null)).r.push({ q: "c:" + ev.id, x: [t("descartada")], n: passo3 });
+        (atual ?? abre3("outro", ev.side, null)).r.push({ q: "c:" + ev.id, x: [t("descartada")], n: passo2 });
       },
       remove: (ev) => {
-        for (const id of ev.ids) (atual ?? abre3("outro", ev.side, null)).r.push({ q: "c:" + id, x: [t("removida do descarte")], n: passo3 });
+        for (const id of ev.ids) (atual ?? abre3("outro", ev.side, null)).r.push({ q: "c:" + id, x: [t("removida do descarte")], n: passo2 });
       },
       mill: (ev) => {
-        (atual ?? abre3("outro", ev.side, null)).r.push({ q: "c:" + ev.id, x: [t("do baralho para o descarte")], n: passo3 });
+        (atual ?? abre3("outro", ev.side, null)).r.push({ q: "c:" + ev.id, x: [t("do baralho para o descarte")], n: passo2 });
       },
       bury: (ev) => {
-        for (const id of ev.ids) (atual ?? abre3("outro", ev.side, null)).r.push({ q: "c:" + id, x: [t("entrou no descarte")], n: passo3 });
+        for (const id of ev.ids) (atual ?? abre3("outro", ev.side, null)).r.push({ q: "c:" + id, x: [t("entrou no descarte")], n: passo2 });
       },
       gossip: (ev) => {
-        (atual ?? abre3("outro", ev.side, null)).r.push({ q: "c:" + ev.id, x: [t("entrou no descarte")], n: passo3 });
+        (atual ?? abre3("outro", ev.side, null)).r.push({ q: "c:" + ev.id, x: [t("entrou no descarte")], n: passo2 });
       },
       revive: (ev) => em2(ev.uid, { x: t("voltou do descarte") }),
-      burn: (ev) => atual?.r.push({ q: ev.side === "player" ? "c:" + ev.id : "mao", x: [t("mão cheia")], n: passo3 })
+      burn: (ev) => atual?.r.push({ q: ev.side === "player" ? "c:" + ev.id : "mao", x: [t("mão cheia")], n: passo2 })
     };
     const MUDOS = /* @__PURE__ */ new Set(["turn", "end", "field", "arrow", "paw", "boom", "stress", "copy"]);
     return {
       // Anota um evento. Fica escondido até a animação dele acontecer (mostrou).
       anota(ev) {
         const { snap } = ev;
-        passo3++;
+        passo2++;
         for (const s of LADOS) for (const l2 of [snap.sides[s].board, snap.sides[s].discard]) for (const c of l2) quem2.set(c.uid, c.id);
         const vez3 = snap.active === "enemy" ? -snap.sides.enemy.turns : snap.sides.player.turns;
         if (vez3 !== turno) {
@@ -14553,13 +14258,13 @@ ${caixas}<path d="M88 288q14-26 24-6t24-4 26 0 30-4" fill="none" stroke="#3d4aa8
           agora[s + id] = n;
           if (ativou && n > (ativou[s + id] || 0) && PASSIVES[id] && !(PASSIVES[id].secret && !snap.sides.enemy.once.rise)) {
             const L8 = atual ?? abre3("passiva", s, "p:" + id);
-            if (L8.a !== "p:" + id) L8.r.push({ q: "p:" + id, n: passo3 });
+            if (L8.a !== "p:" + id) L8.r.push({ q: "p:" + id, n: passo2 });
           }
         }
         ativou = agora;
         if (FAZ[ev.t]) FAZ[ev.t](ev);
         else if (!MUDOS.has(ev.t) && (ev.text || ev.text2)) nota3(ev.text || ev.text2);
-        ev.ate = passo3;
+        ev.ate = passo2;
       },
       mostrou(ev) {
         if (ev.ate > visto) {
@@ -14626,17 +14331,17 @@ ${caixas}<path d="M88 288q14-26 24-6t24-4 26 0 30-4" fill="none" stroke="#3d4aa8
     }
     return null;
   }
-  var KEY3 = "guild-for-hire.run";
+  var KEY2 = "guild-for-hire.run";
   var DIA = "guild-for-hire.dia";
   function saveRun(run2) {
     try {
-      localStorage.setItem(run2.dia ? DIA : KEY3, JSON.stringify(run2));
+      localStorage.setItem(run2.dia ? DIA : KEY2, JSON.stringify(run2));
     } catch {
     }
   }
   function loadRun(dia = false) {
     let pronta = null;
-    le(dia ? DIA : KEY3, (run2) => {
+    le(dia ? DIA : KEY2, (run2) => {
       if (run2.v !== 1) return false;
       if (["derrota", "vitoria"].includes(run2.stage)) return true;
       try {
@@ -14722,7 +14427,7 @@ ${caixas}<path d="M88 288q14-26 24-6t24-4 26 0 30-4" fill="none" stroke="#3d4aa8
   function liberado(cls2) {
     if (liberados()[cls2]) return true;
     try {
-      const run2 = JSON.parse(localStorage.getItem(KEY3));
+      const run2 = JSON.parse(localStorage.getItem(KEY2));
       return run2?.cls === cls2 && !!run2.stats?.some((s) => s.enemyId === UNLOCK_ENEMY && s.won);
     } catch {
       return false;
@@ -14777,12 +14482,12 @@ ${caixas}<path d="M88 288q14-26 24-6t24-4 26 0 30-4" fill="none" stroke="#3d4aa8
     const run2 = le(k);
     return run2?.v === 1 ? { run: run2, luta: le(l2), historico: le(l2 + ".historico") } : null;
   };
-  var leTudo = () => ({ ficha: carregaFicha(), baralhos: liberados(), passivas: le(VISTAS) || {}, run: comLuta(KEY3, LUTA), dia: comLuta(DIA, LUTA + ".dia") });
+  var leTudo = () => ({ ficha: carregaFicha(), baralhos: liberados(), passivas: le(VISTAS) || {}, run: comLuta(KEY2, LUTA), dia: comLuta(DIA, LUTA + ".dia") });
   function gravaTudo(d) {
     poe(FICHA, d.ficha);
     poe(BARALHOS, d.baralhos);
     poe(VISTAS, d.passivas);
-    poe(KEY3, d.run?.run);
+    poe(KEY2, d.run?.run);
     poe(LUTA, d.run?.luta);
     poe(LUTA + ".historico", d.run?.historico);
     poe(DIA, d.dia?.run);
@@ -14795,7 +14500,7 @@ ${caixas}<path d="M88 288q14-26 24-6t24-4 26 0 30-4" fill="none" stroke="#3d4aa8
 
   // src/ui/lib/versao.js
   var minha = new URL(document.currentScript?.src || location.href).searchParams.get("v");
-  var KEY4 = "guild-for-hire.versao";
+  var KEY3 = "guild-for-hire.versao";
   var vendo = false;
   async function atualiza(pode) {
     if (vendo || !minha || !location.protocol.startsWith("http")) return;
@@ -14804,10 +14509,10 @@ ${caixas}<path d="M88 288q14-26 24-6t24-4 26 0 30-4" fill="none" stroke="#3d4aa8
       const r2 = await fetch("dist/versao.json", { cache: "no-store" });
       if (!r2.ok) return;
       const { v: v2 } = await r2.json();
-      if (!v2 || v2 === minha || sessionStorage.getItem(KEY4) === v2) return;
+      if (!v2 || v2 === minha || sessionStorage.getItem(KEY3) === v2) return;
       await fetch(location.href, { cache: "reload" });
       if (!pode()) return;
-      sessionStorage.setItem(KEY4, v2);
+      sessionStorage.setItem(KEY3, v2);
       location.reload();
     } catch {
     } finally {
@@ -15296,6 +15001,267 @@ ${caixas}<path d="M88 288q14-26 24-6t24-4 26 0 30-4" fill="none" stroke="#3d4aa8
     const turnos = run2.stats.reduce((n, s) => n + s.turns, 0), C = CLASSES[run2.cls], E2 = ENEMIES[run2.stats.at(-1)?.enemyId], venceu = run2.stage === "vitoria";
     const fim2 = venceu ? t("cumpri as 10 rodadas") : t("rodada {0}, caí para: {1}", run2.round, E2?.name);
     return t("Guild for Hire · Serviço de {0}: {1} ({2}), {3}. {4} turnos. {5}", dataCurta(run2.dia), C.name, nomeDoBaralho(run2.cls, run2.baralho), fim2, turnos, run2.stats.map((s) => s.won ? "🟩" : "🟥").join(""));
+  }
+
+  // sons:arquivos
+  var efeitos = ["alarme", "altofalante", "baque", "bis", "bloqueio", "bote", "cafe", "caneta", "carimbo", "chefe_cobra", "chefe_feiticeira", "chefe_flautista", "chefe_javali", "chefe_lince", "chefe_medusa", "chefe_paladino", "chefe_rodolf", "chefe_semcabeca", "compra", "dano_forte", "dano_heroi", "derrota", "faca", "flecha", "gaveta", "golpe_arma", "grampo", "lampada", "magia_cacador", "magia_hacker", "magia_inimigo", "magia_shinobi", "maquina", "mina", "papel", "pasta", "pata", "petrificar", "poder_cacador", "poder_hacker", "poder_shinobi", "reducao", "senha", "sineta", "spray", "teclas", "vitoria"];
+  var trilhas = ["musica", "musica_alfa", "musica_bruxa", "musica_cogumelo", "musica_disco", "musica_escolhas", "musica_esqueletos", "musica_final", "musica_goblins", "musica_javali", "musica_lobo", "musica_loja", "musica_luta", "musica_mimico", "musica_ratos", "musica_rodolf", "musica_silverpawn", "musica_slime", "musica_troll", "musica_vampiro"];
+  var vozes = ["inv_abobora", "inv_academia", "inv_afiador", "inv_alaude", "inv_aldeao", "inv_alien", "inv_amiga_falsa", "inv_androide", "inv_aparicao", "inv_apito", "inv_aplauso", "inv_arbusto", "inv_arco", "inv_armadura", "inv_aspirador", "inv_assistente", "inv_bad_boy", "inv_baixo", "inv_bardo", "inv_bateria", "inv_bau", "inv_bff", "inv_bigorna", "inv_bobo", "inv_cabra", "inv_cachorrinho", "inv_cachorro", "inv_cadeira", "inv_caderno", "inv_caldeirao", "inv_caminhao", "inv_campeao_rei", "inv_capita", "inv_caramelo", "inv_carrasco", "inv_carroca", "inv_carruagem", "inv_carteiro", "inv_cauboi", "inv_cavalo_escovado", "inv_cavalo_madeira", "inv_cavalo_trevas", "inv_centauro", "inv_cerberus", "inv_cervo", "inv_chatbot", "inv_ciclope", "inv_ciumento", "inv_clone", "inv_cobra", "inv_coelha", "inv_cogumelo", "inv_condenado", "inv_contatinho", "inv_convidado_pedra", "inv_corrida", "inv_coruja", "inv_corvo", "inv_cria", "inv_crush_zumbi", "inv_cupido", "inv_detetive", "inv_dragao", "inv_dragao_ouro", "inv_drama", "inv_drone", "inv_drone_falha", "inv_elfo", "inv_engenhoca", "inv_escudeiro_vela", "inv_espelho", "inv_espia", "inv_estatua_cinzel", "inv_estatua_viva", "inv_ex_ghost", "inv_ex_toxico", "inv_ex_vampiro", "inv_fa", "inv_fadinha", "inv_falcao", "inv_fantasma", "inv_fantasma_espiao", "inv_fantasminha", "inv_fenix", "inv_ferramentas", "inv_filhote", "inv_flechas", "inv_fofoqueira", "inv_furao", "inv_gato", "inv_gato_teclado", "inv_goblin", "inv_goblin_chefe", "inv_goblin_dinamite", "inv_goblin_ladrao", "inv_goblin_marketing", "inv_goblin_megafone", "inv_golem", "inv_gorgona", "inv_gosma", "inv_gotica", "inv_hamster", "inv_ia", "inv_impressora", "inv_ingressos", "inv_irmao", "inv_jabuti", "inv_javali", "inv_kiai", "inv_kiai_fogo", "inv_kitsune", "inv_lince", "inv_lobo", "inv_luneta", "inv_mala", "inv_mensagens", "inv_minotauro", "inv_mochila", "inv_moedas", "inv_morcego", "inv_namorado", "inv_nave", "inv_necromante", "inv_nerd", "inv_ninja", "inv_noiva", "inv_ogro", "inv_orc_arco", "inv_orc_armeiro", "inv_orc_espinhos", "inv_orc_irmao", "inv_orc_recruta", "inv_origami", "inv_ossos", "inv_palha", "inv_patinete", "inv_peixinho", "inv_pincel", "inv_poeta", "inv_pombo", "inv_poodle", "inv_pop_gente", "inv_popup", "inv_porta", "inv_praia", "inv_raposa", "inv_rascunho", "inv_rato", "inv_rato_guarda", "inv_samurai", "inv_sapo", "inv_satiro", "inv_servidor", "inv_soldado", "inv_sonda", "inv_tartaruga", "inv_taverneira", "inv_telefone", "inv_tesoura", "inv_torre", "inv_trex", "inv_troll", "inv_uivo", "inv_ursinho", "inv_urso", "inv_vaca", "inv_vampiro", "inv_vaso", "inv_vassoura", "inv_velho", "inv_violao"];
+
+  // src/ui/som.js
+  var VOL = { musica_mimico: 0.17, musica_disco: 0.17, musica_vampiro: 0.17, musica_bruxa: 0.17, musica_troll: 0.17, musica_alfa: 0.17, musica_goblins: 0.17, musica_esqueletos: 0.17, musica_cogumelo: 0.17, musica_escolhas: 0.17, musica_ratos: 0.17, musica_lobo: 0.17, musica_slime: 0.17, musica_rodolf: 0.17, musica_javali: 0.19, carimbo: 0.7, caneta: 0.35, papel: 0.4, pasta: 0.45, teclas: 0.5, baque: 0.75, gaveta: 0.55, sineta: 0.6, senha: 0.4, altofalante: 0.5, faca: 0.5, spray: 0.5, cafe: 0.5, grampo: 0.5, maquina: 0.5, lampada: 0.5, escritorio: 0.1, musica: 0.2, musica_luta: 0.18, musica_silverpawn: 0.13, musica_loja: 0.18, musica_final: 0.15, pata: 0.8, bis: 0.3, inv_fa: 0.25, vitoria: 0.35, poder_cacador: 0.7, poder_shinobi: 0.7, poder_hacker: 0.6, derrota: 0.7, dano_forte: 0.8, dano_heroi: 0.75, reducao: 0.5, bloqueio: 0.55, golpe_arma: 0.6, flecha: 0.45, magia_cacador: 0.5, magia_shinobi: 0.5, magia_hacker: 0.5, magia_inimigo: 0.55, chefe_medusa: 0.6, petrificar: 0.6, chefe_flautista: 0.6, chefe_semcabeca: 0.7, chefe_paladino: 0.6, chefe_feiticeira: 0.55, compra: 0.55, chefe_lince: 0.6, chefe_cobra: 0.6, alarme: 0.45, mina: 0.7, bote: 0.65 };
+  var FUNDO = trilhas.includes("musica") ? "musica" : "escritorio";
+  var LACO = { musica_mimico: 80, musica_disco: 69.818182, musica_vampiro: 72, musica_bruxa: 76.8, musica_troll: 80, musica_alfa: 75, musica_goblins: 76.190476, musica_esqueletos: 68.571429, musica_cogumelo: 91.428571, musica_escolhas: 83.478261, musica_ratos: 71.111111, musica_lobo: 82.285714, musica_slime: 73.846154, musica_rodolf: 100, musica_javali: 91.428571, musica: 104.3478, musica_luta: 106.6667, musica_silverpawn: 101.6471, musica_loja: 102.8571, musica_final: 101.8182 };
+  var COMECO = 0.2;
+  var KEY4 = "guild-for-hire.som";
+  var buf = {};
+  var ult = {};
+  var ajuste = {};
+  var cx = null;
+  var geral = null;
+  var mudo = false;
+  var canal = { musica: null, efeitos: null };
+  var nivel = { musica: 1, efeitos: 1 };
+  function volumes(musica2, efeitos2) {
+    Object.assign(nivel, { musica: musica2, efeitos: efeitos2 });
+    for (const k in canal) if (canal[k]) canal[k].gain.setTargetAtTime(nivel[k] ** 2, cx.currentTime, 0.03);
+  }
+  try {
+    mudo = localStorage.getItem(KEY4) === "mudo";
+  } catch {
+  }
+  var temSom = trilhas.length > 0 || efeitos.length > 0;
+  var estaMudo = () => mudo;
+  var bytes = (u) => {
+    const t2 = atob(u.slice(u.indexOf(",") + 1)), n = t2.length, x = new Uint8Array(n);
+    for (let i = 0; i < n; i++) x[i] = t2.charCodeAt(i);
+    return x.buffer;
+  };
+  var abre = (u) => cx.decodeAudioData(bytes(u));
+  var pedida = FUNDO;
+  var tocando = null;
+  var vez = 0;
+  var ponto = {};
+  var faixas = {};
+  var carrega = (k) => faixas[k] ??= new Promise((ok, no) => {
+    if (!trilhas.length) return Promise.resolve(buf[k]).then(ok, no);
+    const s = document.createElement("script");
+    s.src = `dist/${k}.js`;
+    s.onload = () => {
+      const u = window.TRILHA;
+      delete window.TRILHA;
+      s.remove();
+      abre(u).then(ok, no);
+    };
+    s.onerror = () => {
+      s.remove();
+      no(new Error(k));
+    };
+    document.head.append(s);
+  }).then(async (b2) => {
+    if (b2) ajuste[k] ??= await mede(b2);
+    return b2;
+  });
+  async function ligaFundo(espera3 = 0) {
+    if (mudo || !cx || tocando?.k === pedida) return;
+    const k = pedida, v2 = ++vez, t2 = cx.currentTime;
+    if (tocando) {
+      const { s: s2, g: g3, k: a, t0 } = tocando, L8 = LACO[a];
+      tocando = null;
+      ponto[a] = L8 ? COMECO + ((t2 - t0 - COMECO) % L8 + L8) % L8 : 0;
+      g3.gain.cancelScheduledValues(t2);
+      g3.gain.setTargetAtTime(0, t2, 0.2);
+      s2.stop(t2 + 1.5);
+    }
+    for (const a in faixas) if (a !== k && a !== FUNDO) delete faixas[a];
+    let b2 = null;
+    try {
+      b2 = await carrega(k);
+    } catch {
+      delete faixas[k];
+    }
+    if (v2 !== vez) return;
+    if (!b2 || mudo) return;
+    const ini = Math.max(cx.currentTime, t2 + espera3), de = k === FUNDO ? ponto[k] ?? 0 : 0, { s, g: g2 } = solta2(k, b2, 1, true, 1, ini, de), alvo2 = g2.gain.value;
+    if (de || espera3) {
+      g2.gain.setValueAtTime(0, ini);
+      g2.gain.linearRampToValueAtTime(alvo2, ini + 1.2);
+    }
+    tocando = { k, s, g: g2, t0: ini - de };
+  }
+  function musica(k, espera3 = 0) {
+    pedida = trilhas.includes(k) ? k : FUNDO;
+    ligaFundo(espera3);
+  }
+  function calaMusica(sim) {
+    if (tocando) {
+      const { k, g: g2 } = tocando, t2 = cx.currentTime;
+      g2.gain.cancelScheduledValues(t2);
+      g2.gain.setTargetAtTime(sim ? 0 : (VOL[k] ?? 0.5) * ajuste[k].ganho, t2, 0.15);
+    }
+  }
+  function preparaMusica(k) {
+    if (trilhas.includes(k) && cx && !mudo) carrega(k).catch(() => {
+      delete faixas[k];
+    });
+  }
+  var ultimoSom = {};
+  function interrompe(k) {
+    const x = ultimoSom[k];
+    if (!x) return;
+    const t2 = cx.currentTime;
+    x.g.gain.setTargetAtTime(0, t2, 0.02);
+    x.s.stop(t2 + 0.15);
+    delete ultimoSom[k];
+  }
+  var voz = {};
+  var espera = 350;
+  var fila = [];
+  var buscando = 0;
+  var carregaVoz = (k) => voz[k] ??= new Promise((ok, no) => {
+    const s = document.createElement("script");
+    s.src = `dist/vozes/${k}.js`;
+    s.onload = () => {
+      const u = window.VOZ?.[k];
+      s.remove();
+      if (!u) return no(new Error(k));
+      delete window.VOZ[k];
+      abre(u).then(ok, no);
+    };
+    s.onerror = () => {
+      s.remove();
+      no(new Error(k));
+    };
+    document.head.append(s);
+  }).then(async (b2) => {
+    ajuste[k] = await mede(b2);
+    return b2;
+  }).catch(() => {
+    delete voz[k];
+    return null;
+  });
+  function preparaVozes(ks) {
+    fila = [...new Set(ks)].filter((k) => vozes.includes(k) && !voz[k]);
+    buscaVozes();
+  }
+  function buscaVozes() {
+    if (!cx || mudo) return;
+    while (buscando < 2 && fila.length) {
+      buscando++;
+      carregaVoz(fila.shift()).then(() => {
+        buscando--;
+        buscaVozes();
+      });
+    }
+  }
+  var pacote = null;
+  function carregaEfeitos() {
+    if (pacote || !cx || mudo || !efeitos.length) return;
+    pacote = new Promise((ok, no) => {
+      const s = document.createElement("script");
+      s.src = "dist/efeitos.js";
+      s.onload = () => {
+        const E2 = window.EFEITOS;
+        delete window.EFEITOS;
+        s.remove();
+        E2 ? ok(E2) : no(new Error("efeitos"));
+      };
+      s.onerror = () => {
+        s.remove();
+        no(new Error("efeitos"));
+      };
+      document.head.append(s);
+    });
+    pacote.catch(() => {
+      pacote = null;
+    });
+    for (const k of efeitos) buf[k] = pacote.then((E2) => abre(E2[k])).then(async (b2) => {
+      ajuste[k] = await mede(b2);
+      return buf[k] = b2;
+    }).catch(() => buf[k] = null);
+  }
+  function liga() {
+    if (!temSom) return;
+    if (cx) {
+      if (cx.state !== "running") cx.resume().catch(() => {
+      });
+      return;
+    }
+    cx = new (window.AudioContext || window.webkitAudioContext)();
+    if (cx.state !== "running") cx.resume().catch(() => {
+    });
+    geral = cx.createGain();
+    geral.gain.value = mudo ? 0 : 1;
+    geral.connect(cx.destination);
+    for (const k in canal) {
+      canal[k] = cx.createGain();
+      canal[k].gain.value = nivel[k] ** 2;
+      canal[k].connect(geral);
+    }
+    carregaEfeitos();
+    ligaFundo();
+    buscaVozes();
+  }
+  for (const t2 of ["pointerdown", "pointerup", "touchend", "click", "keydown"]) addEventListener(t2, liga, { capture: true, passive: true });
+  document.addEventListener("visibilitychange", () => {
+    if (cx) document.hidden ? cx.suspend() : cx.resume();
+  });
+  async function mede(b2) {
+    const x = b2.getChannelData(0), w = Math.round(b2.sampleRate * 0.05);
+    let pico = 0, forte = 0, soma3 = 0;
+    for (let i2 = 0; i2 < x.length; i2++) {
+      if (i2 && i2 % 2e5 === 0) await new Promise((r2) => setTimeout(r2));
+      pico = Math.max(pico, Math.abs(x[i2]));
+      soma3 += x[i2] * x[i2] - (i2 >= w ? x[i2 - w] * x[i2 - w] : 0);
+      forte = Math.max(forte, soma3);
+    }
+    let i = 0;
+    while (i < x.length && Math.abs(x[i]) < pico * 0.06) i++;
+    return { inicio: Math.max(0, i / b2.sampleRate - 0.01), ganho: pico ? Math.min(0.95 / pico, 0.25 / Math.sqrt(forte / w), 30) : 1 };
+  }
+  function solta2(k, b2, ritmo, laco, forca = 1, quando2 = 0, de = 0) {
+    const s = cx.createBufferSource(), g2 = cx.createGain(), L8 = LACO[k];
+    s.buffer = b2;
+    s.loop = !!laco;
+    if (laco && b2.duration > L8 + COMECO && b2.duration < L8 + 1) {
+      s.loopStart = COMECO;
+      s.loopEnd = COMECO + L8;
+    }
+    s.playbackRate.value = ritmo;
+    g2.gain.value = (VOL[k] ?? 0.5) * ajuste[k].ganho * forca;
+    s.connect(g2).connect(canal[laco ? "musica" : "efeitos"]);
+    s.start(quando2, laco ? de : ajuste[k].inicio);
+    return { s, g: g2 };
+  }
+  var existe = (k) => efeitos.includes(k) || vozes.includes(k);
+  var temMusica = (k) => trilhas.includes(k);
+  function som(k, tom = 1, forca = 1) {
+    const fala = vozes.includes(k);
+    if (!cx || mudo || !(fala || buf[k])) return;
+    const t2 = cx.currentTime;
+    if (t2 - (ult[k] ?? -1) < 0.06) return;
+    ult[k] = t2;
+    if (fala) {
+      Promise.race([carregaVoz(k), new Promise((r2) => setTimeout(r2, espera, null))]).then((b2) => {
+        b2 ? solta2(k, b2, tom * (0.95 + Math.random() * 0.1), false, forca) : som("carimbo");
+      });
+      return;
+    }
+    Promise.resolve(buf[k]).then((b2) => {
+      if (b2) ultimoSom[k] = solta2(k, b2, tom * (0.95 + Math.random() * 0.1), false, forca);
+    });
+  }
+  function alternaSom() {
+    mudo = !mudo;
+    if (geral) geral.gain.setTargetAtTime(mudo ? 0 : 1, cx.currentTime, 0.03);
+    carregaEfeitos();
+    ligaFundo();
+    buscaVozes();
+    try {
+      localStorage.setItem(KEY4, mudo ? "mudo" : "ligado");
+    } catch {
+    }
+    return mudo;
   }
 
   // src/ui/conquistas.js
@@ -17516,7 +17482,7 @@ ${runs ? "" : `<p>${t("Sua ficha está em branco. Termine uma run e ela começa 
   }
   function marcas() {
     if (!V) return;
-    const on = vivo2(), step = on && sel && !(sel.kind === "card" && !sel.arr && !sel.fixo) ? passo2() : null;
+    const on = vivo2(), step = on && sel && !(sel.kind === "card" && !sel.arr && !sel.fixo) ? passo() : null;
     let algo = false;
     const alvos = new Set(step && step.kind !== "slot" ? step.valid : []), esc = new Set(sel ? [sel.uid, ...sel.tributes || [], ...sel.targets || []] : []);
     st2.classList.toggle("mirando", !!step && alvos.size > 0);
@@ -17672,7 +17638,7 @@ ${runs ? "" : `<p>${t("Sua ficha está em branco. Termine uma run e ela começa 
     mao();
   });
   var alvoPendente = () => b?.escolha?.tipo === "alvo";
-  var passo2 = () => sel.kind === "escolha" ? { kind: "escolha", valid: b.escolha.cartas.map((c) => c.uid) } : nextStep(b, sel);
+  var passo = () => sel.kind === "escolha" ? { kind: "escolha", valid: b.escolha.cartas.map((c) => c.uid) } : nextStep(b, sel);
   var ponta = null;
   var fioEscolha = (p2) => {
     const F2 = $2("#foco");
@@ -17756,10 +17722,10 @@ ${runs ? "" : `<p>${t("Sua ficha está em branco. Termine uma run e ela começa 
   }
   var lugar2 = (k) => k === "hero:enemy" ? { x: 960, y: 170 } : k === "hero:player" ? { x: 200, y: 720 } : ((o4) => o4 ? { x: XS[o4.l][o4.slot], y: YS[o4.l] - (o4.l === "player" ? 130 : 105) } : { x: 960, y: 540 })(U.get(k));
   function avanca() {
-    let s = passo2();
+    let s = passo();
     if (s.kind === "slot" && (sel.tributes.length || s.valid.length === 1)) {
       sel.slot = sel.tributes.length ? find(b, sel.tributes.at(-1)).slot : s.valid[0];
-      s = passo2();
+      s = passo();
     }
     if (s.kind !== "confirm") {
       const c = M2.get(sel.uid);
@@ -17776,7 +17742,7 @@ ${runs ? "" : `<p>${t("Sua ficha está em branco. Termine uma run e ela começa 
   }
   function solta4(o4) {
     if (!sel || !vivo2()) return;
-    const s = passo2();
+    const s = passo();
     if (s.kind === "attack" || s.kind === "heroAttack") {
       const k = o4.alvo;
       if (!s.valid.includes(k)) {
@@ -17844,7 +17810,7 @@ ${runs ? "" : `<p>${t("Sua ficha está em branco. Termine uma run e ela começa 
           c.el.style.zIndex = 99;
           c.el.style.transform = `translate(${p2.x}px,${p2.y}px) rotate(${Math.max(-10, Math.min(10, sel.r))}deg) scale(${p2.y < 790 ? 0.46 : 0.64})`;
         }
-      } else if (["tribute", "target"].includes(passo2().kind)) {
+      } else if (["tribute", "target"].includes(passo().kind)) {
         const m = new DOMMatrix(getComputedStyle(c.el).transform);
         fio5(sel.targets.length ? lugar2(sel.targets.at(-1)) : { x: m.e, y: m.f - 120 }, p2);
       } else fio5();
@@ -18964,8 +18930,8 @@ ${runs ? "" : `<p>${t("Sua ficha está em branco. Termine uma run e ela começa 
   var costasMinhas = () => costas() || `<div class="costas azul">${us("cadeado")}</div>`;
   function deCostas(el, html, [i, f], op) {
     el.insertAdjacentHTML("beforeend", html);
-    const D2 = el.lastChild, e2 = 1e-4, passo3 = (a, z) => [{ opacity: a }, ...i > 0 ? [{ opacity: a, offset: i }, { opacity: z, offset: i + e2 }] : [{ opacity: z, offset: 0 }].slice(1), ...f < 1 ? [{ opacity: z, offset: f }, { opacity: a, offset: f + e2 }] : []];
-    const quadros = i > 0 ? [...passo3(0, 1), { opacity: f < 1 ? 0 : 1 }] : [{ opacity: 1 }, { opacity: 1, offset: f < 1 ? f : 0.9999 }, { opacity: f < 1 ? 0 : 1, offset: f < 1 ? f + e2 : 1 }, { opacity: f < 1 ? 0 : 1 }];
+    const D2 = el.lastChild, e2 = 1e-4, passo2 = (a, z) => [{ opacity: a }, ...i > 0 ? [{ opacity: a, offset: i }, { opacity: z, offset: i + e2 }] : [{ opacity: z, offset: 0 }].slice(1), ...f < 1 ? [{ opacity: z, offset: f }, { opacity: a, offset: f + e2 }] : []];
+    const quadros = i > 0 ? [...passo2(0, 1), { opacity: f < 1 ? 0 : 1 }] : [{ opacity: 1 }, { opacity: 1, offset: f < 1 ? f : 0.9999 }, { opacity: f < 1 ? 0 : 1, offset: f < 1 ? f + e2 : 1 }, { opacity: f < 1 ? 0 : 1 }];
     const avesso = quadros.map((q) => ({ ...q, opacity: 1 - q.opacity }));
     D2.style.opacity = 0;
     D2.style.zIndex = 6;
@@ -19081,7 +19047,7 @@ ${runs ? "" : `<p>${t("Sua ficha está em branco. Termine uma run e ela começa 
         NOVAS[k] ? guardaImg(NOVAS[k]) : guardaImg(uri[p2][1]);
       })
     ];
-    const passo3 = async () => {
+    const passo2 = async () => {
       if (vez3 !== adianto) return;
       const f = passos2.shift();
       if (!f) return;
@@ -19089,9 +19055,9 @@ ${runs ? "" : `<p>${t("Sua ficha está em branco. Termine uma run e ela começa 
         await f();
       } catch {
       }
-      ocio(passo3);
+      ocio(passo2);
     };
-    setTimeout(passo3, seco() ? 200 : 2300);
+    setTimeout(passo2, seco() ? 200 : 2300);
   }
   function comeca() {
     adianto++;
@@ -19134,7 +19100,6 @@ ${runs ? "" : `<p>${t("Sua ficha está em branco. Termine uma run e ela começa 
     $2("#rplaca").textContent = E2.name;
     $2("#rival .figc").innerHTML = chefe(id);
     $2("#rival").classList.toggle("inteiro", id === "ratos");
-    danca($2("#rival"), id, () => g2 === ger && !seco());
     $2("#rival").setAttribute("aria-label", E2.name);
     vestePremios(CLASSES[run.cls].name);
     $2("#eu").dataset.cls = run.cls;
@@ -20149,10 +20114,10 @@ ${liberou3 ? `<div class="liberou fim"><b>${t("Baralho liberado: {0}", CLASSES[r
     if (sel) cancela();
   });
   {
-    let relogio2 = 0, ini = null, abriu = false;
+    let relogio = 0, ini = null, abriu = false;
     const para = () => {
-      clearTimeout(relogio2);
-      relogio2 = 0;
+      clearTimeout(relogio);
+      relogio = 0;
     };
     addEventListener("pointerdown", (e2) => {
       para();
@@ -20167,15 +20132,15 @@ ${liberou3 ? `<div class="liberou fim"><b>${t("Baralho liberado: {0}", CLASSES[r
       const alvo2 = e2.target.closest("#mao .carta,.uni,.cpo,#arma,#rarma,.mc") && e2.target;
       if (!alvo2) return;
       ini = { x: e2.clientX, y: e2.clientY };
-      relogio2 = setTimeout(() => {
-        relogio2 = 0;
+      relogio = setTimeout(() => {
+        relogio = 0;
         if (!alvo2.isConnected) return;
         abriu = true;
         alvo2.dispatchEvent(new MouseEvent("contextmenu", { bubbles: true, cancelable: true, clientX: ini.x, clientY: ini.y }));
       }, 420);
     }, true);
     addEventListener("pointermove", (e2) => {
-      if (relogio2 && Math.hypot(e2.clientX - ini.x, e2.clientY - ini.y) > 10) para();
+      if (relogio && Math.hypot(e2.clientX - ini.x, e2.clientY - ini.y) > 10) para();
     }, true);
     for (const k of ["pointerup", "pointercancel"]) addEventListener(k, para, true);
     addEventListener("contextmenu", (e2) => {

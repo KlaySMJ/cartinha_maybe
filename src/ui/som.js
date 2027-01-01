@@ -1,11 +1,11 @@
 // Toca os sons de src/ui/sons. O nome do arquivo, sem .mp3, é o nome do som. Som sem arquivo é ignorado.
 import { efeitos, trilhas, vozes } from 'sons:arquivos';
-const VOL = { musica_bruxa: .17, musica_troll: .17, musica_alfa: .17, musica_goblins: .17, musica_esqueletos: .17, musica_cogumelo: .17, musica_escolhas: .17, musica_ratos: .17, musica_lobo: .17, musica_slime: .17, musica_rodolf: .17, musica_javali: .19, carimbo: .7, caneta: .35, papel: .4, pasta: .45, teclas: .5, baque: .75, gaveta: .55, sineta: .6, senha: .4, altofalante: .5, faca: .5, spray: .5, cafe: .5, grampo: .5, maquina: .5, lampada: .5, escritorio: .1, musica: .2, musica_luta: .18, musica_silverpawn: .13, musica_loja: .18, musica_final: .15, pata: .8, bis: .3, inv_fa: .25, vitoria: .35, poder_cacador: .7, poder_shinobi: .7, poder_hacker: .6, derrota: .7, dano_forte: .8, dano_heroi: .75, reducao: .5, bloqueio: .55, golpe_arma: .6, flecha: .45, magia_cacador: .5, magia_shinobi: .5, magia_hacker: .5, magia_inimigo: .55, chefe_medusa: .6, petrificar: .6, chefe_flautista: .6, chefe_semcabeca: .7, chefe_paladino: .6, chefe_feiticeira: .55, compra: .55, chefe_lince: .6, chefe_cobra: .6, alarme: .45, mina: .7, bote: .65 };
+const VOL = { musica_mimico: .17, musica_disco: .17, musica_vampiro: .17, musica_bruxa: .17, musica_troll: .17, musica_alfa: .17, musica_goblins: .17, musica_esqueletos: .17, musica_cogumelo: .17, musica_escolhas: .17, musica_ratos: .17, musica_lobo: .17, musica_slime: .17, musica_rodolf: .17, musica_javali: .19, carimbo: .7, caneta: .35, papel: .4, pasta: .45, teclas: .5, baque: .75, gaveta: .55, sineta: .6, senha: .4, altofalante: .5, faca: .5, spray: .5, cafe: .5, grampo: .5, maquina: .5, lampada: .5, escritorio: .1, musica: .2, musica_luta: .18, musica_silverpawn: .13, musica_loja: .18, musica_final: .15, pata: .8, bis: .3, inv_fa: .25, vitoria: .35, poder_cacador: .7, poder_shinobi: .7, poder_hacker: .6, derrota: .7, dano_forte: .8, dano_heroi: .75, reducao: .5, bloqueio: .55, golpe_arma: .6, flecha: .45, magia_cacador: .5, magia_shinobi: .5, magia_hacker: .5, magia_inimigo: .55, chefe_medusa: .6, petrificar: .6, chefe_flautista: .6, chefe_semcabeca: .7, chefe_paladino: .6, chefe_feiticeira: .55, compra: .55, chefe_lince: .6, chefe_cobra: .6, alarme: .45, mina: .7, bote: .65 };
 // As músicas substituem o ruído de escritório assim que src/ui/sons/musica.mp3 existir. Cada uma vem de dist/musica*.js,
 // quando a tela pede, depois do primeiro toque e só com o som ligado, para o jogo abrir leve.
 const FUNDO = trilhas.includes('musica') ? 'musica' : 'escritorio';
 // Duração do laço de cada música, em segundos. O arquivo passa meio segundo do fim do laço, para a emenda cair fora do silêncio que o .mp3 põe nas pontas.
-const LACO = { musica_bruxa: 76.8, musica_troll: 80, musica_alfa: 75, musica_goblins: 76.190476, musica_esqueletos: 68.571429, musica_cogumelo: 91.428571, musica_escolhas: 83.478261, musica_ratos: 71.111111, musica_lobo: 82.285714, musica_slime: 73.846154, musica_rodolf: 100, musica_javali: 91.428571, musica: 104.3478, musica_luta: 106.6667, musica_silverpawn: 101.6471, musica_loja: 102.8571, musica_final: 101.8182 }, COMECO = .2;
+const LACO = { musica_mimico: 80, musica_disco: 69.818182, musica_vampiro: 72, musica_bruxa: 76.8, musica_troll: 80, musica_alfa: 75, musica_goblins: 76.190476, musica_esqueletos: 68.571429, musica_cogumelo: 91.428571, musica_escolhas: 83.478261, musica_ratos: 71.111111, musica_lobo: 82.285714, musica_slime: 73.846154, musica_rodolf: 100, musica_javali: 91.428571, musica: 104.3478, musica_luta: 106.6667, musica_silverpawn: 101.6471, musica_loja: 102.8571, musica_final: 101.8182 }, COMECO = .2;
 const KEY = 'guild-for-hire.som', buf = {}, ult = {}, ajuste = {};
 let cx = null, geral = null, mudo = false;
 // Dois volumes, escolhidos em Ajustes. O ouvido percebe volume em curva: por isso o quadrado.
@@ -37,11 +37,6 @@ async function ligaFundo(espera = 0) {
 }
 // Troca a música de fundo. `espera` segura a entrada da nova, para um som de vitória aparecer sozinho.
 export function musica(k, espera = 0) { pedida = trilhas.includes(k) ? k : FUNDO; ligaFundo(espera); }
-// Em que segundo da música `k` o jogador está agora, ou null se ela não está tocando. Desconta o atraso da caixa de som.
-export function pontoDaMusica(k) {
-  if (mudo || cx?.state !== 'running' || tocando?.k !== k) return null;
-  const s = cx.currentTime - tocando.t0 - (cx.outputLatency || cx.baseLatency || 0), L = LACO[k]; return s < 0 ? null : s % L;
-}
 // Cala a música sem trocar de faixa, ou devolve o volume dela. Usado na falsa vitória do Rodolf.
 export function calaMusica(sim) { if (tocando) { const { k, g } = tocando, t = cx.currentTime; g.gain.cancelScheduledValues(t); g.gain.setTargetAtTime(sim ? 0 : (VOL[k] ?? .5) * ajuste[k].ganho, t, .15); } }
 // Carrega uma música antes da hora, para ela entrar sem espera.

@@ -303,9 +303,6 @@ svg .f{stroke:var(--ink);stroke-width:3;stroke-linejoin:round;stroke-linecap:rou
 /* dano no jogador: acerta a tela, não o retrato */
 /* esteira das missões */
 .esteira{left:850px;top:34px;width:800px;height:118px}.esteira .roda{transform-box:fill-box;transform-origin:50% 50%}
-/* Chefe no ritmo da música (danca.js): 4 batidas, abaixa em cada uma. Entorta pela base, que fica presa no pedestal. --g é a força. */
-#rival.danca:not(.panico) .figc{animation:none}#rival.danca .figc img{transform-origin:50% 100%;animation:danca var(--volta) infinite ease-in-out}
-@keyframes danca{0%,100%{transform:scale(calc(1 + .035*var(--g)),calc(1 - .06*var(--g))) skewX(calc(5deg*var(--g)))}12.5%{transform:scale(calc(1 - .012*var(--g)),calc(1 + .035*var(--g))) skewX(calc(1deg*var(--g)))}25%{transform:scale(calc(1 + .035*var(--g)),calc(1 - .06*var(--g))) skewX(calc(-5deg*var(--g)))}37.5%{transform:scale(calc(1 - .012*var(--g)),calc(1 + .035*var(--g))) skewX(calc(-1deg*var(--g)))}50%{transform:scale(calc(1 + .035*var(--g)),calc(1 - .06*var(--g))) skewX(calc(5deg*var(--g)))}62.5%{transform:scale(calc(1 - .012*var(--g)),calc(1 + .035*var(--g))) skewX(calc(7deg*var(--g)))}75%{transform:scale(calc(1 + .035*var(--g)),calc(1 - .06*var(--g))) skewX(calc(-5deg*var(--g)))}87.5%{transform:scale(calc(1 - .012*var(--g)),calc(1 + .035*var(--g))) skewX(calc(-7deg*var(--g)))}}
 @media(prefers-reduced-motion:reduce){.quem img,.chefao,.heroi,.suor i,.panico .figc,.panico .figh,.panico .vida{animation:none!important}}
 /* carta que o inimigo joga: parada para leitura, com o alvo marcado */
 .mostra{pointer-events:none;border-radius:20px 26px 18px 22px;box-shadow:0 0 0 7px var(--rosa),0 22px 34px #1a1020aa}

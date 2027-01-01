@@ -289,5 +289,84 @@ def alfa(): # Eletrônico de academia: bumbo reto, subida de caixa e a virada pa
     x.line('blp',8,D,.25,-1,0,.7,1); x.line('blp',24,D,.42,0,.1,.8,1.5); x.line('blp',32,D,.42,0,.1,.8,1.5); x.line('str',32,D,.7,1,-.3,.8,3000)
     x.out('musica_alfa',.24,.76,.62,.5)
 
-T={'escolhas':escolhas,'ratos':ratos,'lobo':lobo,'slime':slime,'goblins':goblins,'esqueletos':esqueletos,'cogumelo':cogumelo,'bruxa':bruxa,'troll':troll,'alfa':alfa}
+def mimico(): # Suspense: um instrumento pergunta e outro imita, quase igual. De vez em quando, o baú abre.
+    x=M(96,32); A='Cm Cm Cm G7 Ab Fm G7 Cm'
+    TA='C5:.5 Eb5:.5 G5:.5 F#5:.5 -:2 | G5:.5 F5:.5 Eb5:.5 D5:.5 -:2 | C5:.5 B4:.5 C5:.5 Eb5:.5 -:2 | D5:1 G4:1 -:2 | Ab4:.5 C5:.5 Eb5:.5 C5:.5 -:2 | F5:.5 Eb5:.5 D5:.5 F5:.5 -:2 | Eb5:.5 D5:.5 B4:.5 D5:.5 -:2 | C5:1 -:3'
+    for i,c in enumerate(f'{A} {A} {A} {A}'.split()):
+        t=i*4; s=i//8; r=at(ch(c)[0],33); k=i%8
+        for q in range(4): x.a('mar',t+q,.1,98 if q%2 else 93,.2,.5 if q%2 else -.5)                 # relógio
+        x.a('plk',t,.5,r,1,0,.3); x.a('plk',t+1.5,.4,r+12 if r<38 else r,.6,0,.3); x.a('plk',t+2.5,.5,at(ch(c)[0]+7,33),.75,0,.3)
+        if s:
+            x.a('shk',t+1,1,0,.9,.3); x.a('shk',t+3,1,0,.9,.3); x.a('kck',t,1,0,.45); x.a('kck',t+2.5,1,0,.35)
+        if s in(1,3):
+            for j,m in enumerate(voz(c,55)): x.a('str',t,3.9,m,.32,(j-1)*.5,500+k*130)
+        if s==2:
+            for q in range(8): x.a('str',t+q/2,.16,voz(c,55)[q%3],.5,.35 if q%2 else -.35,1300)
+        if k==3: x.a('blp',t+2.5,1.3,41+s,.3,.3,-7)                                                 # a tampa range
+        if k==7: # silêncio, e o susto
+            x.a('swl',t+1,2,0,.9); x.a('tai',t+3,1,31,1.3); x.a('crs',t+3,1,0,.7); x.a('snr',t+3,1,0,.7,0,9)
+            for m in (36,48,54,60,63): x.a('brs',t+3,.35,m,.75,(m-54)*.03)
+    def par(b,um,dois,v1,v2,o1=0,o2=0): x.line(um,b,TA,v1,o1,-.45,.8,.5); x.line(dois,b+.5,TA,v2,o2,.45,.8,.5,det=.12)
+    par(0,'mar','epn',.75,.65); par(8,'plk','acc',1,.75,0,-1); par(16,'epn','brs',.75,.7,0,-1); par(24,'mar','plk',.8,1); x.line('org',24,TA,.3,0,0,.7)
+    x.out('musica_mimico',.4,.84,.7,.4)
+
+def disco(): # Ficção científica antiga: teremim escorregando, bongôs, bipes de painel e o raio puxando a vaca.
+    x=M(110,32); A='Am F Bb E7 Am F Bb E7'
+    TA='A4:3 E5:1 | F5:3 E5:.5 C5:.5 | D5:2 F5:2 | E5:2 G#4:2 | A4:2 C5:2 | A5:3 G5:.5 F5:.5 | F5:1 D5:1 Bb4:2 | G#4:1 B4:1 E5:2'
+    def ter(b,v,o=0,pan=0):
+        t=b*4; ant=None
+        for m,d in mel(TA): x.a('the',t,d*.98,m+12*o,v*.6,pan,0 if ant is None else max(-9,min(9,ant-m))); ant=m; t+=d
+    for i,c in enumerate(f'{A} {A} {A} {A}'.split()):
+        t=i*4; s=i//8; r=at(ch(c)[0],33); V=voz(c,57)
+        for q,m,v in ((0,45,.7),(.75,50,.5),(1.5,50,.6),(2,45,.65),(2.5,52,.45),(3,50,.6),(3.5,52,.55),(3.75,52,.4)): x.a('tai',t+q,1,m,v,-.35 if m==45 else .35)
+        for q in (0,1.5,2,3.5): x.a('bas',t+q,.4,r+(7 if q==3.5 else 0),2)
+        for q in range(8): x.a('shk',t+q/2,1,0,.8 if q%2 else .45,.4)
+        if s: x.a('kck',t,1,0,.6); x.a('kck',t+2,1,0,.55); x.a('snr',t+1,1,0,.25,.1,18); x.a('snr',t+3,1,0,.28,.1,18)
+        if s!=2:
+            for q in range(8): x.a('str',t+q/2,.3,V[q%3],.36,.5 if q%2 else -.5,1500)
+        else: # painel enlouquecido
+            for q in range(16): x.a('blp',t+q/4,.1,x.R.choice((69,72,76,81,84,88)),.3,x.R.uniform(-.9,.9),0)
+            for j,m in enumerate(V): x.a('cho',t,3.9,m,.35,(j-1)*.5)
+        for q in range(2): x.a('epn',t+x.R.randrange(16)/4,.15,x.R.choice((88,91,93,98)),.35,x.R.uniform(-.8,.8))
+        if i%8==7: # raio trator sobe, a vaca reclama
+            for q in range(12): x.a('bub',t+1+q/4,.24,52+q*2.5,.55,-.6+q*.1,.5)
+            x.a('brs',t+2.5,1.1,43,.8,.4); x.a('blp',t+2.5,1.1,43,.35,.4,-4)
+        if i%8==0: x.a('crs',t,1,0,.5,.3)
+    ter(0,.9); ter(8,.95); x.line('org',8,TA,.25,-1,.3); ter(16,.5,-1,.2); ter(24,1); x.line('str',24,TA,.5,0,-.3,1,2200); x.line('brs',24,TA,.5,-1,.3)
+    x.out('musica_disco',.42,.84,.72,.45)
+
+def vampiro(): # Surf rock com um pé na cripta: guitarra tremida, bateria de praia e órgão de castelo.
+    x=M(160,48); A='Am Am G G F F E7 E7'; B='Dm Dm Am Am E7 E7 Am E7'
+    TA='A4:1.5 B4:.5 C5:1 B4:.5 A4:.5 | E5:3 D#5:.5 E5:.5 | D5:1.5 C5:.5 B4:1 G4:1 | D5:4 | C5:1.5 B4:.5 A4:1 F4:1 | C5:2 A4:1 C5:1 | B4:1 G#4:1 E4:1 G#4:1 | B4:2 E5:2'
+    TB='D5:1 F5:1 A5:1.5 F5:.5 | E5:1 D5:1 F5:2 | C5:1 E5:1 A5:1.5 E5:.5 | D5:.5 C5:.5 B4:.5 C5:.5 A4:2 | G#4:1 B4:1 E5:1.5 D5:.5 | F5:1 E5:1 D5:1 B4:1 | A4:1 C5:1 E5:1 C5:1 | B4:1 G#4:1 E4:2'
+    def treme(b,T,v,o=0,pan=0):
+        t=b*4
+        for m,d in mel(T):
+            for q in range(int(d*4)): x.a('plk',t+q/4,.3,m+12*o,v*.72*(1 if q%2==0 else .8),pan,1)
+            t+=d
+    for i,c in enumerate(f'{A} {A} {B} {A} {B} {A}'.split()):
+        t=i*4; s=i//8; r=at(ch(c)[0],33); V=voz(c,55)
+        if s==3: # a cripta: só órgão, coro e sino
+            for m in V: x.a('org',t,3.9,m,.45,(m%5-2)*.1)
+            x.a('org',t,3.9,r,.5)
+            for j,m in enumerate(V): x.a('cho',t,3.9,m+12,.25,(j-1)*.5)
+            if i%2==0: x.a('bel',t,1,at(ch(c)[0],50),.5,-.2); x.a('tim',t,1,at(ch(c)[0],36),.6)
+            if i%8>3: [x.a('tai',t+q/2,1,33,.2+(i%8-4)*.12,-.2) for q in range(8)]
+            if i%8==7: [x.a('snr',t+2+q/4,1,0,.3+q*.05,0,18) for q in range(8)]
+            continue
+        for q,k in enumerate((0,0,7,0,12 if r<41 else 0,7,0,7)): x.a('bas',t+q/2,.42,r+k,1.35 if q%2==0 else 1)
+        x.a('kck',t,1,0,.85); x.a('kck',t+2,1,0,.8); x.a('kck',t+2.5,1,0,.5)
+        for q,v in ((1,.95),(1.5,.55),(3,1)): x.a('snr',t+q,1,0,v,.1,16)
+        for q in range(8): x.a('hat',t+q/2,1,0,1 if q%2==0 else .6,.3)
+        for q in (.5,1.5,2.5,3.5):
+            for m in V: x.a('plk',t+q,.18,m,.5,.45,.9)
+        if s in(2,4):
+            for m in V: x.a('org',t,3.8,m,.26,-.3)
+        if i%8==0: x.a('crs',t,1,0,.8,.3)
+        if i%8==7: [x.a('tai',t+2+q/4,1,(45,45,41,41,38,38,33,33)[q],.8,-.5+q*.14) for q in range(8)]; x.a('swl',t+1,3,0,.5)
+    treme(0,TA,.8); treme(8,TA,.85); treme(8,TA,.5,-1,-.3); treme(16,TB,.85); treme(32,TB,.85); treme(32,TB,.5,-1,-.3); treme(40,TA,.9); treme(40,TA,.45,1,.3)
+    x.line('org',24,TA,.55,0,0,1); x.line('cho',24,TA,.45,0,0,1); x.line('org',40,TA,.3,0,-.3)
+    x.out('musica_vampiro',.42,.82,.58,.5)
+
+T={'escolhas':escolhas,'ratos':ratos,'lobo':lobo,'slime':slime,'goblins':goblins,'esqueletos':esqueletos,'cogumelo':cogumelo,'bruxa':bruxa,'troll':troll,'alfa':alfa,'mimico':mimico,'disco':disco,'vampiro':vampiro}
 for k in sys.argv[1:] or T: T[k]()
