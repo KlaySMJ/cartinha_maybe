@@ -38,13 +38,11 @@ test('Anomalias: cada uma faz o que diz, dos dois lados', () => {
   x = setup('reuniao'); assert.equal(x.p.hand.length, 3, 'o primeiro turno continua sem compra'); const n = x.e.hand.length; B.endTurn(x.b); assert.equal(x.e.hand.length, n + 2); B.endTurn(x.b); assert.equal(x.p.hand.length, 5);
 });
 
-test('Anomalias: Substituto Imediato, Dia de Mudança e Conta Dividida', () => {
-  let x = setup('substituto', { mine: ['cavaleiro', 'cavaleiro'], foes: ['cavaleiro'] }); for (const c of [...x.p.board, ...x.e.board]) c.hp = 1;
-  B.attack(x.b, x.p.board[0].uid, x.e.board[0].uid); assert.deepEqual(x.p.board.map(c => c.id).sort(), ['cavaleiro', 'substituto']); assert.deepEqual(x.e.board.map(c => c.id), ['substituto']);
-  B.attack(x.b, x.p.board.find(c => c.id === 'cavaleiro').uid, x.e.board[0].uid); assert.deepEqual(x.p.board.map(c => c.id), ['substituto'], 'só a primeira do turno'); assert.equal(x.e.board.length, 0);
-  x = setup('mudanca', { mine: ['cavaleiro', 'substituto'], foes: ['cavaleiro'] }); x.p.board.find(c => c.id === 'substituto').token = true;
-  for (let i = 1; i <= 3; i++) { B.endTurn(x.b); x.e.hand = []; x.p.hand = []; assert.equal(x.p.board.length + x.e.board.length, 3); B.endTurn(x.b); }
-  assert.equal(x.p.board.length + x.e.board.length, 0); assert.equal(x.p.hand.length, 2, 'o cavaleiro e a compra do turno: a ficha some'); assert.equal(x.e.hand.length, 1);
+test('Anomalias: Ar-Condicionado Quebrado, Portas Abertas e Conta Dividida', () => {
+  let x = setup('calor'); const [a, c] = [x.p.hp, x.e.hp]; B.endTurn(x.b); assert.deepEqual([x.p.hp, x.e.hp], [a - 1, c], 'só quem jogou'); B.endTurn(x.b); assert.deepEqual([x.p.hp, x.e.hp], [a - 1, c - 1]);
+  x = setup('calor'); x.p.hp = 1; B.endTurn(x.b); assert.equal(x.b.winner, 'enemy');
+  x = setup('aberta', { mine: ['cavaleiro'], foes: ['cavaleiro'] }); assert.ok(B.attackTargets(x.b, x.p.board[0]).includes('hero:enemy')); assert.ok(B.attackTargets(x.b, x.e.board[0]).includes('hero:player'));
+  x = setup(null, { mine: ['cavaleiro'], foes: ['cavaleiro'] }); assert.ok(!B.attackTargets(x.b, x.p.board[0]).includes('hero:enemy'));
   x = setup('conta', { mine: ['cavaleiro'] }); let eu = x.p.hp, ele = x.e.hp; B.attack(x.b, x.p.board[0].uid, 'hero:enemy'); assert.equal(x.e.hp, ele - atk); assert.equal(x.p.hp, eu - 1);
   x = setup('conta', { mine: ['cavaleiro'] }); x.p.hp = 1; x.e.hp = atk; B.attack(x.b, x.p.board[0].uid, 'hero:enemy'); assert.equal(x.b.winner, 'player', 'o golpe final não volta'); assert.equal(x.p.hp, 1);
   x = setup('conta', { foes: ['cavaleiro'] }); eu = x.p.hp; ele = x.e.hp; B.endTurn(x.b); B.attack(x.b, x.e.board[0].uid, 'hero:player'); assert.equal(x.p.hp, eu - atk); assert.equal(x.e.hp, ele - 1, 'vale para o chefe');

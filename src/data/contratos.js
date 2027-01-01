@@ -17,11 +17,11 @@ export const CARACTERISTICAS = {
   carta: { nome: 'Mão Extra', texto: 'O chefe começa com 1 carta a mais.', peso: .15 },
   loja: { nome: 'Estoque Baixo', texto: 'Loja com 2 opções e 1 moeda a menos.', peso: .06, vale: r => r > 3 },
   fas: { nome: 'Casa Cheia', texto: 'Chefe já com criatura nas rodadas 5 e 7.', peso: r => (r === 7 ? .8 : .1), vale: r => PLANTAO_ANTES.includes(r) },
-  mao: { nome: 'Anomalia', texto: 'Cada luta tem um efeito sorteado, que vale para você e para o chefe.', peso: .05 }, // data/anomalias.js. O id é o da regra antiga, por causa das runs salvas
+  mao: { nome: 'Anomalia', texto: 'Cada luta tem um efeito sorteado, que vale para você e para o chefe.', peso: .1 }, // data/anomalias.js. O id é o da regra antiga, por causa das runs salvas
   fragil: { nome: 'Plano de Saúde Básico', texto: 'Você começa cada luta com 3 de vida a menos.', peso: .2 },
   passiva: { nome: 'Treinamento Corrido', texto: 'Cada oferta de passiva mostra 2 opções em vez de 3.', peso: .1, vale: r => r > 1 },
   plantao: { nome: 'Chefe de Plantão', texto: 'Da rodada 6 em diante, o chefe começa com uma criatura em campo.', peso: .35, vale: (r, lista) => r >= 6 && !(r === 7 && lista.includes('fas')) },
-  final: { nome: 'Juros sobre Juros', texto: '1 carta a menos em todas as lutas.', peso: .35 },
+  final: { nome: 'Chefe Promovido', texto: 'Cada chefe ganha também a passiva de outro chefe, sorteada.', peso: .5 }, // data/promovidas.js
 };
 export const ORDEM = Object.keys(CARACTERISTICAS);
 export const NIVEL_MAX = ORDEM.length;

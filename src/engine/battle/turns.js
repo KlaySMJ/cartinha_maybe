@@ -4,7 +4,7 @@ import { PASSIVES } from '../../data/passives/index.js';
 import { LONG_FIGHT, MAX_MANA } from '../../data/config.js';
 import { resolveDeaths } from './deaths.js';
 import { choose } from './actions.js';
-import { aoAcaso, bounce, ctx, damageHero, damageMany, draw, ESCOLHA_DE_CARTA, dropField, sendBack, summon, tickHeroPoison, tickPoison } from './effects.js';
+import { aoAcaso, ctx, damageHero, damageMany, draw, ESCOLHA_DE_CARTA, dropField, sendBack, summon, tickHeroPoison, tickPoison } from './effects.js';
 import { emit } from './events.js';
 import { def, other } from './queries.js';
 import { pick } from '../rng.js';
@@ -81,9 +81,8 @@ export function endTurn(b) {
 }
 // O que a anomalia faz no fim do turno do lado s.
 function viraAnomalia(b, s) {
-  const { escorrega, cada } = anomalia(b), mesa = [...b.sides.player.board, ...b.sides.enemy.board].filter(c => c.hp > 0);
-  if (!mesa.length) return;
-  if (escorrega) { emit(b, 'anomalia'); damageMany(b, [pick(b, mesa).uid], escorrega); resolveDeaths(b); }
-  if (cada && s === 'enemy' && b.sides.enemy.turns % cada === 0) { emit(b, 'anomalia', { abre: true }, t('{0}: todas as criaturas voltaram.', anomalia(b).nome)); for (const c of mesa) bounce(b, c.uid); resolveDeaths(b); }
+  const { escorrega, sua } = anomalia(b), mesa = [...b.sides.player.board, ...b.sides.enemy.board].filter(c => c.hp > 0);
+  if (sua) { emit(b, 'anomalia'); damageHero(b, s, sua); resolveDeaths(b); }
+  if (escorrega && mesa.length && !b.winner) { emit(b, 'anomalia'); damageMany(b, [pick(b, mesa).uid], escorrega); resolveDeaths(b); }
 }
 

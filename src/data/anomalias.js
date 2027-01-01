@@ -9,9 +9,9 @@ export const ANOMALIAS = {
   academia: { nome: 'Academia Aberta', texto: 'Toda criatura entra com +1/+1.', arte: 'ex_academia', atk: 1, hp: 1 },
   vidro: { nome: 'Vidro Fino', texto: 'Toda criatura entra com +2 de ataque e -1 de vida, até o mínimo de 1.', arte: 'espelho_torto', atk: 2, hp: -1 },
   piso: { nome: 'Piso Molhado', texto: 'No fim de cada turno, uma criatura aleatória sofre 1 de dano.', arte: 'gosminha', escorrega: 1 },
-  substituto: { nome: 'Substituto Imediato', texto: 'A primeira criatura de cada lado que morrer no turno deixa um Substituto 1/1.', arte: 'substituto', deixa: 'substituto' },
   reuniao: { nome: 'Reunião Geral', texto: 'Cada compra de início de turno é de 2 cartas.', arte: 'mutirao', compra: 2 },
-  mudanca: { nome: 'Dia de Mudança', texto: 'A cada 3 turnos do chefe, todas as criaturas voltam para a mão.', arte: 'ogro', cada: 3 },
+  calor: { nome: 'Ar-Condicionado Quebrado', texto: 'No fim de cada turno, o herói de quem jogou sofre 1 de dano.', arte: 'fogueira', sua: 1 },
+  aberta: { nome: 'Portas Abertas', texto: 'As criaturas podem atacar o herói mesmo com a mesa dele ocupada.', arte: 'porta_fundos', livre: true },
   conta: { nome: 'Conta Dividida', texto: 'Quando uma criatura fere um herói e ele sobrevive, o herói dela sofre 1 de dano.', arte: 'rescisao', volta: 1 },
 };
 export const anomalia = b => ANOMALIAS[b.anomalia] ?? {};

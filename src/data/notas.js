@@ -10,6 +10,7 @@ export const NOTAS = [{
     ['Regras da luta', [
       'Você não compra carta no primeiro turno: começa só com as 3 da mão inicial. Os chefes não mudam.',
       'O contrato A+ troca a carta a menos por uma anomalia em toda luta: um efeito sorteado que vale para você e para o chefe. São dez, e nenhuma se repete na mesma run.',
+      'O contrato SSS também mudou: em vez de tirar uma carta sua, cada chefe ganha a passiva de outro chefe da mesma rodada ou de uma anterior.',
     ]],
     ['Chefes mais fortes', [
       'Troll da Ponte: quando um Pedregulho dele mata uma criatura, você também sofre 2 de dano. Cinco criaturas dele ficaram mais fortes.',
@@ -32,6 +33,7 @@ export const NOTAS = [{
   },
   contrato: {
     mao: { texto: 'Nas rodadas 3, 5 e 8, você começa com 1 carta a menos.' },
+    final: { texto: '1 carta a menos em todas as lutas.' },
   },
 }, {
   dia: '2026-12-30',

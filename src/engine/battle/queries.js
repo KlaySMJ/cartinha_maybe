@@ -123,7 +123,7 @@ export function canAttack(b, c) {
 }
 export function attackTargets(b, c) {
   const foe = other(c.owner), list = b.sides[foe].board.map(x => x.uid);
-  if (!c.noHero && (!list.length || hidden(b, foe) || hasKw(b, c, 'Ímpeto'))) list.push('hero:' + foe);
+  if (!c.noHero && (!list.length || hidden(b, foe) || anomalia(b).livre || hasKw(b, c, 'Ímpeto'))) list.push('hero:' + foe);
   return list;
 }
 export function whyNotPower(b) {

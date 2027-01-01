@@ -5817,10 +5817,20 @@ dfn {
   font-size: calc(21px*min(var(--t), 1.05));
   line-height: 1.12;
 }
-.anomalia {
+.etiquetas {
   left: 80px;
   bottom: 18px;
   width: 680px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  z-index: 3;
+}
+.etiquetas.dir {
+  left: 790px;
+  width: 930px;
+}
+.anomalia {
   display: flex;
   align-items: center;
   gap: 22px;
@@ -5832,7 +5842,6 @@ dfn {
   font-size: calc(21px*var(--t));
   line-height: 1.2;
   box-sizing: border-box;
-  z-index: 3;
 }
 .anomalia .obj {
   position: relative;
@@ -5850,16 +5859,10 @@ dfn {
 }
 .anomalia b {
   font: 700 calc(26px*var(--t))/1.1 Gra;
-  margin-right: 0;
-  display: inline;
 }
 .anomalia b::after {
   content: "";
   display: block;
-}
-.anomalia.dir {
-  left: 790px;
-  width: 930px;
 }
 #passivas .anom {
   left: 40px;
@@ -5870,18 +5873,21 @@ dfn {
 #passivas .anom.usa {
   animation: usa .9s;
 }
-.cel .anomalia {
+.cel .etiquetas {
   left: 50px;
   bottom: 8px;
   width: 726px;
+  gap: 6px;
+}
+.cel .etiquetas.dir {
+  left: 790px;
+  width: 930px;
+}
+.cel .anomalia {
   gap: 16px;
   padding: 6px 16px 8px 10px;
   font-size: calc(19px*var(--t));
   line-height: 1.14;
-}
-.cel .anomalia.dir {
-  left: 790px;
-  width: 930px;
 }
 .cel .anomalia .obj {
   width: 72px;
@@ -5889,6 +5895,24 @@ dfn {
 }
 .cel .anomalia b {
   font-size: calc(23px*var(--t));
+}
+.pedido.sobe {
+  top: 150px;
+}
+.etiquetas.dir.duas {
+  flex-direction: row;
+  left: 770px;
+  width: 1040px;
+  align-items: stretch;
+}
+.etiquetas.dir.duas .anomalia {
+  flex: 1;
+  gap: 14px;
+  padding: 8px 14px 10px 10px;
+  font-size: calc(19px*var(--t));
+}
+.cel .pedido.sobe {
+  top: 140px;
 }
 .pedido .paga {
   margin-left: 24px;

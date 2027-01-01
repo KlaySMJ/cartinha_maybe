@@ -23,7 +23,7 @@ function ordena(side, ids, naMao) {
   side.hand = l.slice(0, naMao); side.deck = [...l.slice(naMao), ...sobra];
 }
 export function lutaTutorial(run) {
-  const b = createBattle({ ...lutaDe(run), enemyId: CHEFE_TUTORIAL, anomalia: null, seed: 1, record: true }), { player, enemy } = b.sides;
+  const b = createBattle({ ...lutaDe(run), enemyId: CHEFE_TUTORIAL, anomalia: null, promovida: null, seed: 1, record: true }), { player, enemy } = b.sides;
   ordena(enemy, DELE, 3); mulligan(b, []); b.events.length = 0; // sem troca inicial: a luta já abre no turno 1
   ordena(player, MINHAS, 3); enemy.hp = VIDA_CHEFE;
   return b;

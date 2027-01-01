@@ -521,11 +521,12 @@ dfn{font-style:normal}.pc{font-weight:700;cursor:help}.pcond{cursor:help}.carta 
 .cel .medidor{right:216px}.cel .esteira{width:750px}
 /* Entre o celular e a tela cheia a letra cresce (--t): aqui ela para antes, para três linhas de descrição caberem na caixa. */
 :root:not(.cel) #tela .deck{padding-top:6px;padding-bottom:4px}:root:not(.cel) #tela .deck b{font-size:min(calc(27px*min(var(--t),1.05)),calc(500px/var(--l)))}:root:not(.cel) #tela .deck small{font-size:calc(18px*min(var(--t),1.05))}:root:not(.cel) #tela .deck span{font-size:calc(21px*min(var(--t),1.05));line-height:1.12}
-/* Anomalia do contrato A+: etiqueta na missão e ícone na luta */
-.anomalia{left:80px;bottom:18px;width:680px;display:flex;align-items:center;gap:22px;background:var(--ink);color:var(--papel);border:5px solid #f4bd3c;border-radius:16px;padding:10px 22px 12px 14px;font-size:calc(21px*var(--t));line-height:1.2;box-sizing:border-box;z-index:3}
-.anomalia .obj{position:relative;flex:none;width:84px;height:84px;border-radius:50%;overflow:hidden;border:5px solid #f4bd3c}.anomalia small{font:700 calc(17px*var(--t))/1 Gra;color:#f4bd3c;margin-right:12px}.anomalia b{font:700 calc(26px*var(--t))/1.1 Gra;margin-right:0;display:inline}.anomalia b::after{content:"";display:block}
-.anomalia.dir{left:790px;width:930px}
+/* Etiquetas da missão (anomalia do A+ e Chefe Promovido do SSS) e ícone da anomalia na luta */
+.etiquetas{left:80px;bottom:18px;width:680px;display:flex;flex-direction:column;gap:10px;z-index:3}.etiquetas.dir{left:790px;width:930px}
+.anomalia{display:flex;align-items:center;gap:22px;background:var(--ink);color:var(--papel);border:5px solid #f4bd3c;border-radius:16px;padding:10px 22px 12px 14px;font-size:calc(21px*var(--t));line-height:1.2;box-sizing:border-box}
+.anomalia .obj{position:relative;flex:none;width:84px;height:84px;border-radius:50%;overflow:hidden;border:5px solid #f4bd3c}.anomalia small{font:700 calc(17px*var(--t))/1 Gra;color:#f4bd3c;margin-right:12px}.anomalia b{font:700 calc(26px*var(--t))/1.1 Gra}.anomalia b::after{content:"";display:block}
 #passivas .anom{left:40px;top:116px;border-color:#f4bd3c;box-shadow:0 0 0 4px var(--ink)}#passivas .anom.usa{animation:usa .9s}
-.cel .anomalia{left:50px;bottom:8px;width:726px;gap:16px;padding:6px 16px 8px 10px;font-size:calc(19px*var(--t));line-height:1.14}.cel .anomalia.dir{left:790px;width:930px}.cel .anomalia .obj{width:72px;height:72px}.cel .anomalia b{font-size:calc(23px*var(--t))}
+.cel .etiquetas{left:50px;bottom:8px;width:726px;gap:6px}.cel .etiquetas.dir{left:790px;width:930px}.cel .anomalia{gap:16px;padding:6px 16px 8px 10px;font-size:calc(19px*var(--t));line-height:1.14}.cel .anomalia .obj{width:72px;height:72px}.cel .anomalia b{font-size:calc(23px*var(--t))}
+.pedido.sobe{top:150px}.etiquetas.dir.duas{flex-direction:row;left:770px;width:1040px;align-items:stretch}.etiquetas.dir.duas .anomalia{flex:1;gap:14px;padding:8px 14px 10px 10px;font-size:calc(19px*var(--t))}.cel .pedido.sobe{top:140px}
 /* Com contrato, são três botões: cabem dentro do papel. A paga fica ao lado do pedido. */
 .pedido .paga{margin-left:24px;vertical-align:middle}.acoes.tres{gap:14px;margin-left:-46px;margin-right:-46px;justify-content:space-between}.acoes.tres .btn:first-child{padding:23px 30px}.acoes.tres .btn.men{padding:12px 16px}.cel .acoes.tres .btn:first-child{font-size:34px;padding:22px 24px}.cel .acoes.tres .btn.men{font-size:calc(20px*var(--t));padding:12px 13px}

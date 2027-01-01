@@ -1,8 +1,7 @@
 // Mortes, efeitos de "Ao morrer" e fim da luta.
 import { t } from '../../idiomas/index.js';
-import { anomalia } from '../../data/anomalias.js';
 import { PASSIVES } from '../../data/passives/index.js';
-import { ativa, ctx, draw, heal, removeEquip, summon, sweepBoards, syncHorda } from './effects.js';
+import { ativa, ctx, draw, heal, removeEquip, sweepBoards, syncHorda } from './effects.js';
 import { emit } from './events.js';
 import { def, isToken, other } from './queries.js';
 import { growTusks } from './weapons.js';
@@ -30,8 +29,7 @@ export function resolveDeaths(b) {
       const s = c.home || c.owner, side = b.sides[s], grupo = def(c).tribe;
       side.fallenIds.push(c.id); side.turn.mortes = (side.turn.mortes || 0) + 1;
       if (grupo) { side.fallen[grupo] = (side.fallen[grupo] || 0) + 1; side.graves.push(c.id); }
-      const primeira = !side.diedThisTurn;
-      if (primeira) {
+      if (!side.diedThisTurn) {
         side.diedThisTurn = true;
         for (const id of side.passives) PASSIVES[id].onFirstDeath?.(ctx(b, s));
       }
@@ -44,7 +42,6 @@ export function resolveDeaths(b) {
       for (const x of [...rival.board]) if (!dead.includes(x)) def(x).onFoeDeath?.(ctx(b, other(s), { self: x.uid }), c);
       for (const f of [...side.fields]) def(f).onAllyDeath?.(ctx(b, s, { field: true }));
       for (const x of ['player', 'enemy']) for (const id of b.sides[x].passives) PASSIVES[id].onAnyDeath?.(ctx(b, x), c);
-      const { deixa } = anomalia(b); if (primeira && deixa && !b.winner && summon(b, s, deixa, { near: c.slot })) emit(b, 'anomalia');
     }
   }
   checkEnd(b);

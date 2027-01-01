@@ -2640,8 +2640,15 @@
       "Anomalia": "Anomaly",
       "Cada luta tem um efeito sorteado, que vale para você e para o chefe.": "Each battle has a random effect that applies to both you and the boss.",
       "Anomalia: {0}.": "Anomaly: {0}.",
-      "{0}: todas as criaturas voltaram.": "{0}: all creatures returned.",
       "Queima de Estoque": "Clearance Sale",
+      "O contrato SSS também mudou: em vez de tirar uma carta sua, cada chefe ganha a passiva de outro chefe da mesma rodada ou de uma anterior.": "The SSS contract changed too: instead of taking a card from you, each boss gets the passive of another boss from the same round or an earlier one.",
+      "Cada chefe ganha também a passiva de outro chefe, sorteada.": "Each boss also gets another boss's passive, at random.",
+      "Chefe Promovido": "Promoted Boss",
+      "Promovido": "Promoted",
+      "As criaturas podem atacar o herói mesmo com a mesa dele ocupada.": "Creatures can attack the hero even if that side has creatures.",
+      "Portas Abertas": "Open Doors",
+      "No fim de cada turno, o herói de quem jogou sofre 1 de dano.": "At the end of each turn, the hero whose turn it was takes 1 damage.",
+      "Ar-Condicionado Quebrado": "Broken AC",
       "Café Forte": "Strong Coffee",
       "Os dois lados começam com 1 de mana a mais.": "Both sides start with 1 extra mana.",
       "A primeira carta de cada turno custa 1 a menos.": "The first card each turn costs 1 less.",
@@ -2653,12 +2660,8 @@
       "Toda criatura entra com +2 de ataque e -1 de vida, até o mínimo de 1.": "Every creature enters with +2 attack and -1 health, to a minimum of 1.",
       "Piso Molhado": "Wet Floor",
       "No fim de cada turno, uma criatura aleatória sofre 1 de dano.": "At the end of each turn, a random creature takes 1 damage.",
-      "Substituto Imediato": "Instant Replacement",
-      "A primeira criatura de cada lado que morrer no turno deixa um Substituto 1/1.": "The first creature on each side to die each turn leaves a 1/1 Substitute.",
       "Reunião Geral": "All-Hands Meeting",
       "Cada compra de início de turno é de 2 cartas.": "Each start-of-turn draw is 2 cards.",
-      "Dia de Mudança": "Moving Day",
-      "A cada 3 turnos do chefe, todas as criaturas voltam para a mão.": "Every 3 boss turns, all creatures return to hand.",
       "Conta Dividida": "Split Bill",
       "Quando uma criatura fere um herói e ele sobrevive, o herói dela sofre 1 de dano.": "When a creature damages a hero and that hero survives, its own hero takes 1 damage.",
       "O contrato A+ troca a carta a menos por uma anomalia em toda luta: um efeito sorteado que vale para você e para o chefe. São dez, e nenhuma se repete na mesma run.": "The A+ contract swaps the missing card for an anomaly in every battle: a random effect that applies to both you and the boss. There are ten, and none repeats in the same run.",
@@ -2669,7 +2672,6 @@
       "Cada oferta de passiva mostra 2 opções em vez de 3.": "Each passive offer shows 2 options instead of 3.",
       "Chefe de Plantão": "Boss on Call",
       "Da rodada 6 em diante, o chefe começa com uma criatura em campo.": "From round 6 on, the boss starts with a creature in play.",
-      "Juros sobre Juros": "Compound Interest",
       "1 carta a menos em todas as lutas.": "1 less card in every battle.",
       "Chefe inimigo": "Enemy boss",
       "Seu herói": "Your hero",
@@ -3156,7 +3158,7 @@
       "Fungo Oportunista": "Opportunistic Fungus",
       "Compra 1 carta quando uma maldição tira ataque da sua criatura.": "Draws 1 card when a curse lowers your creature's attack.",
       "Praga": "Hex",
-      "Causa 1 de dano a você no fim do turno em que usar magia.": "Deals 1 damage to you at the end of any turn she uses a spell.",
+      "Causa 1 de dano a você no fim do turno em que usar magia.": "Deals 1 damage to you at the end of any turn with a spell.",
       "Regeneração": "Regeneration",
       "Quando um Pedregulho mata uma criatura, restaura 1 de vida e causa 2 de dano a você.": "When a Boulder kills a creature, he restores 1 health and deals 2 damage to you.",
       "Instinto": "Instinct",
@@ -4847,8 +4849,15 @@
       "Anomalia": "Anomalía",
       "Cada luta tem um efeito sorteado, que vale para você e para o chefe.": "Cada combate tiene un efecto al azar que vale para ti y para el jefe.",
       "Anomalia: {0}.": "Anomalía: {0}.",
-      "{0}: todas as criaturas voltaram.": "{0}: todas las criaturas volvieron.",
       "Queima de Estoque": "Liquidación Total",
+      "O contrato SSS também mudou: em vez de tirar uma carta sua, cada chefe ganha a passiva de outro chefe da mesma rodada ou de uma anterior.": "El contrato SSS también cambió: en vez de quitarte una carta, cada jefe gana la pasiva de otro jefe de la misma ronda o de una anterior.",
+      "Cada chefe ganha também a passiva de outro chefe, sorteada.": "Cada jefe gana también la pasiva de otro jefe, al azar.",
+      "Chefe Promovido": "Jefe Ascendido",
+      "Promovido": "Ascendido",
+      "As criaturas podem atacar o herói mesmo com a mesa dele ocupada.": "Las criaturas pueden atacar al héroe aunque tenga criaturas en la mesa.",
+      "Portas Abertas": "Puertas Abiertas",
+      "No fim de cada turno, o herói de quem jogou sofre 1 de dano.": "Al final de cada turno, el héroe que jugó sufre 1 de daño.",
+      "Ar-Condicionado Quebrado": "Aire Acondicionado Roto",
       "Café Forte": "Café Cargado",
       "Os dois lados começam com 1 de mana a mais.": "Los dos lados empiezan con 1 de maná más.",
       "A primeira carta de cada turno custa 1 a menos.": "La primera carta de cada turno cuesta 1 menos.",
@@ -4860,12 +4869,8 @@
       "Toda criatura entra com +2 de ataque e -1 de vida, até o mínimo de 1.": "Toda criatura entra con +2 de ataque y -1 de vida, hasta un mínimo de 1.",
       "Piso Molhado": "Piso Mojado",
       "No fim de cada turno, uma criatura aleatória sofre 1 de dano.": "Al final de cada turno, una criatura al azar sufre 1 de daño.",
-      "Substituto Imediato": "Reemplazo Inmediato",
-      "A primeira criatura de cada lado que morrer no turno deixa um Substituto 1/1.": "La primera criatura de cada lado que muera en el turno deja un Suplente 1/1.",
       "Reunião Geral": "Reunión General",
       "Cada compra de início de turno é de 2 cartas.": "Cada robo de inicio de turno es de 2 cartas.",
-      "Dia de Mudança": "Día de Mudanza",
-      "A cada 3 turnos do chefe, todas as criaturas voltam para a mão.": "Cada 3 turnos del jefe, todas las criaturas vuelven a la mano.",
       "Conta Dividida": "Cuenta Dividida",
       "Quando uma criatura fere um herói e ele sobrevive, o herói dela sofre 1 de dano.": "Cuando una criatura hiere a un héroe y este sobrevive, el héroe de ella sufre 1 de daño.",
       "O contrato A+ troca a carta a menos por uma anomalia em toda luta: um efeito sorteado que vale para você e para o chefe. São dez, e nenhuma se repete na mesma run.": "El contrato A+ cambia la carta menos por una anomalía en cada combate: un efecto al azar que vale para ti y para el jefe. Son diez, y ninguna se repite en la misma run.",
@@ -4876,7 +4881,6 @@
       "Cada oferta de passiva mostra 2 opções em vez de 3.": "Cada oferta de pasiva muestra 2 opciones en vez de 3.",
       "Chefe de Plantão": "Jefe de Turno",
       "Da rodada 6 em diante, o chefe começa com uma criatura em campo.": "Desde la ronda 6, el jefe empieza con una criatura en juego.",
-      "Juros sobre Juros": "Interés Compuesto",
       "1 carta a menos em todas as lutas.": "1 carta menos en todos los combates.",
       "Chefe inimigo": "Jefe enemigo",
       "Seu herói": "Tu héroe",
@@ -6771,9 +6775,9 @@
     academia: { nome: "Academia Aberta", texto: "Toda criatura entra com +1/+1.", arte: "ex_academia", atk: 1, hp: 1 },
     vidro: { nome: "Vidro Fino", texto: "Toda criatura entra com +2 de ataque e -1 de vida, até o mínimo de 1.", arte: "espelho_torto", atk: 2, hp: -1 },
     piso: { nome: "Piso Molhado", texto: "No fim de cada turno, uma criatura aleatória sofre 1 de dano.", arte: "gosminha", escorrega: 1 },
-    substituto: { nome: "Substituto Imediato", texto: "A primeira criatura de cada lado que morrer no turno deixa um Substituto 1/1.", arte: "substituto", deixa: "substituto" },
     reuniao: { nome: "Reunião Geral", texto: "Cada compra de início de turno é de 2 cartas.", arte: "mutirao", compra: 2 },
-    mudanca: { nome: "Dia de Mudança", texto: "A cada 3 turnos do chefe, todas as criaturas voltam para a mão.", arte: "ogro", cada: 3 },
+    calor: { nome: "Ar-Condicionado Quebrado", texto: "No fim de cada turno, o herói de quem jogou sofre 1 de dano.", arte: "fogueira", sua: 1 },
+    aberta: { nome: "Portas Abertas", texto: "As criaturas podem atacar o herói mesmo com a mesa dele ocupada.", arte: "porta_fundos", livre: true },
     conta: { nome: "Conta Dividida", texto: "Quando uma criatura fere um herói e ele sobrevive, o herói dela sofre 1 de dano.", arte: "rescisao", volta: 1 }
   };
   var anomalia = (b2) => ANOMALIAS[b2.anomalia] ?? {};
@@ -6816,12 +6820,13 @@
     carta: { nome: "Mão Extra", texto: "O chefe começa com 1 carta a mais.", peso: 0.15 },
     loja: { nome: "Estoque Baixo", texto: "Loja com 2 opções e 1 moeda a menos.", peso: 0.06, vale: (r2) => r2 > 3 },
     fas: { nome: "Casa Cheia", texto: "Chefe já com criatura nas rodadas 5 e 7.", peso: (r2) => r2 === 7 ? 0.8 : 0.1, vale: (r2) => PLANTAO_ANTES.includes(r2) },
-    mao: { nome: "Anomalia", texto: "Cada luta tem um efeito sorteado, que vale para você e para o chefe.", peso: 0.05 },
+    mao: { nome: "Anomalia", texto: "Cada luta tem um efeito sorteado, que vale para você e para o chefe.", peso: 0.1 },
     // data/anomalias.js. O id é o da regra antiga, por causa das runs salvas
     fragil: { nome: "Plano de Saúde Básico", texto: "Você começa cada luta com 3 de vida a menos.", peso: 0.2 },
     passiva: { nome: "Treinamento Corrido", texto: "Cada oferta de passiva mostra 2 opções em vez de 3.", peso: 0.1, vale: (r2) => r2 > 1 },
     plantao: { nome: "Chefe de Plantão", texto: "Da rodada 6 em diante, o chefe começa com uma criatura em campo.", peso: 0.35, vale: (r2, lista2) => r2 >= 6 && !(r2 === 7 && lista2.includes("fas")) },
-    final: { nome: "Juros sobre Juros", texto: "1 carta a menos em todas as lutas.", peso: 0.35 }
+    final: { nome: "Chefe Promovido", texto: "Cada chefe ganha também a passiva de outro chefe, sorteada.", peso: 0.5 }
+    // data/promovidas.js
   };
   var ORDEM = Object.keys(CARACTERISTICAS);
   var NIVEL_MAX = ORDEM.length;
@@ -6894,7 +6899,8 @@
     novidades: [
       ["Regras da luta", [
         "Você não compra carta no primeiro turno: começa só com as 3 da mão inicial. Os chefes não mudam.",
-        "O contrato A+ troca a carta a menos por uma anomalia em toda luta: um efeito sorteado que vale para você e para o chefe. São dez, e nenhuma se repete na mesma run."
+        "O contrato A+ troca a carta a menos por uma anomalia em toda luta: um efeito sorteado que vale para você e para o chefe. São dez, e nenhuma se repete na mesma run.",
+        "O contrato SSS também mudou: em vez de tirar uma carta sua, cada chefe ganha a passiva de outro chefe da mesma rodada ou de uma anterior."
       ]],
       ["Chefes mais fortes", [
         "Troll da Ponte: quando um Pedregulho dele mata uma criatura, você também sofre 2 de dano. Cinco criaturas dele ficaram mais fortes."
@@ -6916,7 +6922,8 @@
       troll: { text: "Quando um Pedregulho dele mata uma criatura, restaura 1 de vida." }
     },
     contrato: {
-      mao: { texto: "Nas rodadas 3, 5 e 8, você começa com 1 carta a menos." }
+      mao: { texto: "Nas rodadas 3, 5 e 8, você começa com 1 carta a menos." },
+      final: { texto: "1 carta a menos em todas as lutas." }
     }
   }, {
     dia: "2026-12-30",
@@ -7993,7 +8000,7 @@
   }
   function attackTargets(b2, c) {
     const foe = other(c.owner), list = b2.sides[foe].board.map((x) => x.uid);
-    if (!c.noHero && (!list.length || hidden(b2, foe) || hasKw(b2, c, "Ímpeto"))) list.push("hero:" + foe);
+    if (!c.noHero && (!list.length || hidden(b2, foe) || anomalia(b2).livre || hasKw(b2, c, "Ímpeto"))) list.push("hero:" + foe);
     return list;
   }
   function whyNotPower(b2) {
@@ -8111,16 +8118,15 @@
     if (!b2.winner) startTurn(b2, other(s));
   }
   function viraAnomalia(b2, s) {
-    const { escorrega, cada: cada2 } = anomalia(b2), mesa2 = [...b2.sides.player.board, ...b2.sides.enemy.board].filter((c) => c.hp > 0);
-    if (!mesa2.length) return;
-    if (escorrega) {
+    const { escorrega, sua } = anomalia(b2), mesa2 = [...b2.sides.player.board, ...b2.sides.enemy.board].filter((c) => c.hp > 0);
+    if (sua) {
       emit(b2, "anomalia");
-      damageMany(b2, [pick(b2, mesa2).uid], escorrega);
+      damageHero(b2, s, sua);
       resolveDeaths(b2);
     }
-    if (cada2 && s === "enemy" && b2.sides.enemy.turns % cada2 === 0) {
-      emit(b2, "anomalia", { abre: true }, t("{0}: todas as criaturas voltaram.", anomalia(b2).nome));
-      for (const c of mesa2) bounce(b2, c.uid);
+    if (escorrega && mesa2.length && !b2.winner) {
+      emit(b2, "anomalia");
+      damageMany(b2, [pick(b2, mesa2).uid], escorrega);
       resolveDeaths(b2);
     }
   }
@@ -8659,8 +8665,7 @@
           side.fallen[grupo] = (side.fallen[grupo] || 0) + 1;
           side.graves.push(c.id);
         }
-        const primeira = !side.diedThisTurn;
-        if (primeira) {
+        if (!side.diedThisTurn) {
           side.diedThisTurn = true;
           for (const id of side.passives) PASSIVES[id].onFirstDeath?.(ctx(b2, s));
         }
@@ -8677,8 +8682,6 @@
         for (const x of [...rival.board]) if (!dead.includes(x)) def(x).onFoeDeath?.(ctx(b2, other(s), { self: x.uid }), c);
         for (const f of [...side.fields]) def(f).onAllyDeath?.(ctx(b2, s, { field: true }));
         for (const x of ["player", "enemy"]) for (const id of b2.sides[x].passives) PASSIVES[id].onAnyDeath?.(ctx(b2, x), c);
-        const { deixa } = anomalia(b2);
-        if (primeira && deixa && !b2.winner && summon(b2, s, deixa, { near: c.slot })) emit(b2, "anomalia");
       }
     }
     checkEnd(b2);
@@ -10019,7 +10022,7 @@
     };
   }
   var vidaDoChefe = (id, caracteristicas = []) => ENEMIES[id].hp + (caracteristicas.includes("vida") ? 3 : 0);
-  function createBattle({ deck, enemyId, passives = [], cls: cls2 = "cacador", seed = 1, bonusHp = 0, novas = false, terceiras = false, descobertas: descobertas2 = [], poder: poder2 = null, caracteristicas = [], anomalia: fora = null, record = false }) {
+  function createBattle({ deck, enemyId, passives = [], cls: cls2 = "cacador", seed = 1, bonusHp = 0, novas = false, terceiras = false, descobertas: descobertas2 = [], poder: poder2 = null, caracteristicas = [], anomalia: fora = null, promovida = null, record = false }) {
     exige(ENEMIES, "Inimigo", enemyId, "criação da luta");
     exige(CLASSES, "Classe", cls2, "criação da luta");
     if (fora) exige(ANOMALIAS, "Anomalia", fora, "criação da luta");
@@ -10027,11 +10030,7 @@
     const e2 = ENEMIES[enemyId], regra = (k) => caracteristicas.includes(k);
     const enemyDeck = Object.entries(e2.deck).flatMap(([id, n]) => Array(n).fill(id));
     b2.sides.player = makeSide(b2, "player", t("Você"), playerHp(e2.round) + bonusHp - (regra("fragil") ? 3 : 0), deck, [CLASSES[cls2].passive, ...passives]);
-    if (regra("final")) {
-      const p2 = b2.sides.player;
-      p2.deck.push(p2.hand.pop());
-    }
-    b2.sides.enemy = makeSide(b2, "enemy", e2.name, vidaDoChefe(enemyId, caracteristicas), enemyDeck, e2.passives || (e2.passive ? [e2.passive] : []));
+    b2.sides.enemy = makeSide(b2, "enemy", e2.name, vidaDoChefe(enemyId, caracteristicas), enemyDeck, [...e2.passives || (e2.passive ? [e2.passive] : []), ...promovida ? [promovida] : []]);
     b2.sides.enemy.maxMana = ENEMY_EXTRA_MANA;
     for (const s of ["player", "enemy"]) b2.sides[s].maxMana += anomalia(b2).mana || 0;
     if (regra("carta")) b2.sides.enemy.hand.push(b2.sides.enemy.deck.shift());
@@ -10408,6 +10407,30 @@
     return { kind: "confirm", valid: [], hint: t("Solte a carta para usar.") };
   }
 
+  // src/data/promovidas.js
+  var PROMOVIDAS = ["sozinho", "divisao", "ossoduro", "bruxa", "alfa", "mimico", "disco", "vampiro", "flautista", "praga", "semcabeca", "pavio", "brilho", "olhempramim", "inverte", "coice"];
+  var passivasDe = (id) => ENEMIES[id].passives ?? [ENEMIES[id].passive];
+  var donoDe = (passiva) => {
+    const id = Object.keys(ENEMIES).find((k) => passivasDe(k).includes(passiva));
+    return [id, passivasDe(id).indexOf(passiva)];
+  };
+  var MAGIAS = 4;
+  var serve = (passiva, id) => {
+    const minhas = passivasDe(id);
+    if (minhas.includes(passiva) || ENEMIES[donoDe(passiva)[0]].round > ENEMIES[id].round) return false;
+    if (passiva === "divisao" && minhas.includes("quintaserie")) return false;
+    return passiva !== "bruxa" || Object.entries(ENEMIES[id].deck).reduce((n, [c, q]) => n + (["magia", "campo"].includes(CARDS[c].type) ? q : 0), 0) >= MAGIAS;
+  };
+  function promovidaDe(run2) {
+    if (!run2.caracteristicas?.includes("final")) return null;
+    const ordem = shuffle({ rng: Math.imul(run2.seed ^ 461845907, 2654435761) | 0 }, PROMOVIDAS), usadas = [];
+    for (let r2 = 0; r2 < run2.round; r2++) {
+      const l2 = ordem.filter((p2) => serve(p2, run2.enemies[r2]));
+      usadas.push(l2.find((p2) => !usadas.includes(p2)) ?? l2[r2 % l2.length]);
+    }
+    return usadas.at(-1);
+  }
+
   // src/engine/run/descoberta.js
   var solta = (run2, id) => !CARDS[id].descoberta || !!run2.descobertas?.includes(id);
   var AFINIDADE = {
@@ -10642,7 +10665,7 @@
   }
   var enemyOf = (run2) => run2.enemies[run2.round - 1];
   var battleSeed = (run2) => Math.imul(run2.seed + run2.round * 7919, 2654435761) | 0;
-  var lutaDe = (run2) => ({ cls: run2.cls, deck: run2.deck, enemyId: enemyOf(run2), passives: run2.passives, bonusHp: run2.bonusHp, novas: run2.novas, terceiras: run2.terceiras, descobertas: run2.descobertas, poder: run2.poder, caracteristicas: run2.caracteristicas, anomalia: anomaliaDe(run2), seed: battleSeed(run2) });
+  var lutaDe = (run2) => ({ cls: run2.cls, deck: run2.deck, enemyId: enemyOf(run2), passives: run2.passives, bonusHp: run2.bonusHp, novas: run2.novas, terceiras: run2.terceiras, descobertas: run2.descobertas, poder: run2.poder, caracteristicas: run2.caracteristicas, anomalia: anomaliaDe(run2), promovida: promovidaDe(run2), seed: battleSeed(run2) });
   function contrato(run2, id = enemyOf(run2), extra = run2.quadro?.[run2.round] ? run2.extra : MOEDA_RODADA) {
     return { nota: CLASSES_CONTRATO[run2.nivel || 0], moedas: run2.round === LAST_ROUND ? 0 : pagaMais(id, run2.caracteristicas) + extra };
   }
@@ -10805,7 +10828,7 @@
     side.deck = [...l2.slice(naMao), ...sobra];
   }
   function lutaTutorial(run2) {
-    const b2 = createBattle({ ...lutaDe(run2), enemyId: CHEFE_TUTORIAL, anomalia: null, seed: 1, record: true }), { player, enemy } = b2.sides;
+    const b2 = createBattle({ ...lutaDe(run2), enemyId: CHEFE_TUTORIAL, anomalia: null, promovida: null, seed: 1, record: true }), { player, enemy } = b2.sides;
     ordena(enemy, DELE, 3);
     mulligan(b2, []);
     b2.events.length = 0;
@@ -14454,7 +14477,7 @@ ${caixas}<path d="M88 288q14-26 24-6t24-4 26 0 30-4" fill="none" stroke="#3d4aa8
 
   // src/ui/lib/storage.js
   var COPIA = ".copia";
-  function le(chave, serve = () => true) {
+  function le(chave, serve2 = () => true) {
     let t2 = null;
     try {
       t2 = localStorage.getItem(chave);
@@ -14464,7 +14487,7 @@ ${caixas}<path d="M88 288q14-26 24-6t24-4 26 0 30-4" fill="none" stroke="#3d4aa8
     if (t2 === null) return null;
     try {
       const x = JSON.parse(t2);
-      if (x && typeof x === "object" && serve(x)) return x;
+      if (x && typeof x === "object" && serve2(x)) return x;
     } catch {
     }
     try {
@@ -18872,7 +18895,7 @@ ${runs ? "" : `<p>${t("Sua ficha está em branco. Termine uma run e ela começa 
       figura = "";
       desenha(ev.snap);
       nome.textContent = t("Rodolf, a Fera");
-      const P = [...document.querySelectorAll("#passivas .ri")].at(-1);
+      const P = $2("#passivas .secreta");
       if (P) {
         P.innerHTML = quadro2("p_javali");
         P.setAttribute("aria-label", PASSIVES.javali.name);
@@ -19200,7 +19223,18 @@ ${runs ? "" : `<p>${t("Sua ficha está em branco. Termine uma run e ela começa 
     blabla: ["p_cala", t("Nem Se Apresentou"), t("A cada 2 turnos dela, sua primeira criatura do turno seguinte entra calada, sem os efeitos da carta."), "mural", "p_tatata", t("Tá, Tá, Tá"), t("A cada 2 turnos dela, seu turno seguinte acaba na terceira carta.")],
     rodolf: ["p_meu", t("É Meu!"), t("A cada 3 turnos, rouba sua arma, uma criatura ou uma carta. Para com dois terços da vida."), "trono", "p_vilao", t("Vilão Principal"), t("Com um terço da vida, magias não o afetam mais."), 0, "p_reiporcos", t("Rei dos Porcos"), t("Com dois terços da vida ou menos, os orcs dele têm Investida enquanto ele tiver uma arma.")]
   };
-  var iconeChefe = (id, k, i) => PASSIVES[i].secret ? "p_segredo" : CH[id][k * 4];
+  var iconeChefe = (id, k, i) => {
+    if (PASSIVES[i].secret) return "p_segredo";
+    const [dono2, n] = donoDe(i);
+    return CH[dono2][n * 4];
+  };
+  var etiqueta = (arte, tipo, nome, texto3) => `<div class="anomalia"><div class="obj">${quadro2(arte)}</div><div><small>${tipo}</small><b>${nome}</b>${texto3}</div></div>`;
+  function etiquetas(id, direita) {
+    const A2 = ANOMALIAS[anomaliaDe(run)], p2 = promovidaDe(run), [dono2, n] = p2 ? donoDe(p2) : [], l2 = [];
+    if (p2) l2.push(etiqueta(CH[dono2][n * 4], t("Promovido"), CH[dono2][n * 4 + 1], CH[dono2][n * 4 + 2]));
+    if (A2) l2.push(etiqueta(A2.arte, t("Anomalia"), A2.nome, A2.texto));
+    return l2.length ? `<div class="etiquetas ${direita ? "dir" : ""} ${l2.length > 1 ? "duas" : ""}">${l2.join("")}</div>` : "";
+  }
   var chefe = (id, at = "") => id === "ratos" ? `<img class="novo" src="${che_ratos_default}" alt="" draggable="false" ${at}>` : img("heroi_" + id, 1, at);
   var segredo = (i) => PASSIVES[i].secret && !b?.sides.enemy.once.rise;
   var musicaDaLuta = () => {
@@ -19301,7 +19335,7 @@ ${runs ? "" : `<p>${t("Sua ficha está em branco. Termine uma run e ela começa 
     selos.clear();
     const add = (i, x, y, ri) => {
       const e2 = document.createElement("button");
-      e2.className = ri ? "extra ri" : "extra";
+      e2.className = ri ? `extra ri ${PASSIVES[i].secret ? "secreta" : ""}` : "extra";
       e2.style.cssText = `left:${x}px;top:${y}px`;
       e2.innerHTML = ri ? quadro2(ri) : quadro2("p_" + i);
       e2.setAttribute("aria-label", segredo(i) ? t("Passiva secreta") : PASSIVES[i].name);
@@ -19522,8 +19556,8 @@ ${baralhosDe(cls).map((k, i) => {
     },
     missao: () => {
       const id = enemyOf(run), E2 = ENEMIES[id], c = CH[id], novo = id === "ratos", dois = !!c[4], K2 = contrato(run);
-      return `${fundo(c[3])}<div class="veu"></div>${passos()}<div class="pedido">${carimbo(K2.nota)}<h1>${TITULOS[id]}</h1><div class="car">${E2.mission}</div>${K2.moedas ? `<span class="paga">${moeda2(K2.moedas)}</span>` : ""}${[0, 4, 8].filter((k) => c[k]).map((k) => `<div class="hab ${c[8] ? "par tres" : dois ? "par" : ""}"><div class="obj">${quadro2(c[k])}</div><div><b>${c[k + 1]}</b>${c[k + 2]}</div></div>`).join("")}<div class="acoes ${run.caracteristicas.length ? "tres" : ""}"><button class="btn" data-a="luta">${t("Aceitar missão")}</button><button class="btn sec men" data-a="baralho">${t("Ver baralho")}</button>${run.caracteristicas.length ? `<button class="btn sec men" data-a="regrasdarun">${t("Características")}</button>` : ""}</div></div>
-${novo ? `<div class="chao" style="left:120px;top:950px;width:700px;height:90px"></div><img class="chefao" src="${che_ratos_default}" alt="${E2.name}" style="left:125px;top:85px;height:925px">` : `<div class="caixa" style="left:130px;top:215px;width:610px;height:610px;transform:rotate(-4deg)">${quadro2("heroi_" + id)}</div>`}<div class="nomec" style="top:${novo ? 905 : 800}px"><i>${us("cera")}<span class="num">${vidaDoChefe(id, run.caracteristicas)}</span></i>${E2.name}</div>${((A2) => A2 ? `<div class="anomalia ${novo ? "dir" : ""}"><div class="obj">${quadro2(A2.arte)}</div><div><small>${t("Anomalia")}</small><b>${A2.nome}</b>${A2.texto}</div></div>` : "")(ANOMALIAS[anomaliaDe(run)])}`;
+      return `${fundo(c[3])}<div class="veu"></div>${passos()}<div class="pedido ${novo && promovidaDe(run) ? "sobe" : ""}">${carimbo(K2.nota)}<h1>${TITULOS[id]}</h1><div class="car">${E2.mission}</div>${K2.moedas ? `<span class="paga">${moeda2(K2.moedas)}</span>` : ""}${[0, 4, 8].filter((k) => c[k]).map((k) => `<div class="hab ${c[8] ? "par tres" : dois ? "par" : ""}"><div class="obj">${quadro2(c[k])}</div><div><b>${c[k + 1]}</b>${c[k + 2]}</div></div>`).join("")}<div class="acoes ${run.caracteristicas.length ? "tres" : ""}"><button class="btn" data-a="luta">${t("Aceitar missão")}</button><button class="btn sec men" data-a="baralho">${t("Ver baralho")}</button>${run.caracteristicas.length ? `<button class="btn sec men" data-a="regrasdarun">${t("Características")}</button>` : ""}</div></div>
+${novo ? `<div class="chao" style="left:120px;top:950px;width:700px;height:90px"></div><img class="chefao" src="${che_ratos_default}" alt="${E2.name}" style="left:125px;top:85px;height:925px">` : `<div class="caixa" style="${promovidaDe(run) ? "left:185px;top:178px;width:500px;height:500px" : "left:130px;top:215px;width:610px;height:610px"};transform:rotate(-4deg)">${quadro2("heroi_" + id)}</div>`}<div class="nomec" style="top:${novo ? 905 : promovidaDe(run) ? 640 : 800}px"><i>${us("cera")}<span class="num">${vidaDoChefe(id, run.caracteristicas)}</span></i>${E2.name}</div>${etiquetas(id, novo)}`;
     },
     // Quadro de Missões: dois chefes, um serviço.
     quadro: () => `${fundo("guilda")}${passos()}<h1 style="left:100px;top:52px">${t("Quadro de Missões")}</h1>${telaQuadro(quadroDe(run), { titulo: (id) => TITULOS[id], vida: (id) => vidaDoChefe(id, run.caracteristicas), partes: (id) => [0, 4].filter((k) => CH[id][k]).map((k) => [CH[id][k], CH[id][k + 1], CH[id][k + 2]]) })}<button class="btn sec men" data-a="baralho" style="left:960px;top:996px;translate:-50% 0">${t("Ver baralho")}</button>`,
