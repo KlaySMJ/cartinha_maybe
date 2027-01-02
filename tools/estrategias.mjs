@@ -4,7 +4,8 @@
 //   npm run estrategias -- 200 shinobi     só uma classe
 //   npm run estrategias -- 100 todas normal   nível de quem planeja: rapido (padrão), normal ou forte
 //   --estilos ou --tipos: faz só uma das partes
-// Estilos: ESTILOS, em jogador.mjs. Tipos: jogador equilibrado que pega sempre o mesmo tipo de carta, quando aparece.
+//   --perfis=casual,fiel: só esses perfis (e não mede os tipos)
+// Estilos (perfis de jogador): ESTILOS, em jogador.mjs. Tipos: jogador equilibrado que pega sempre o mesmo tipo de carta, quando aparece.
 // Quem perde uma luta continua, só para medir: assim todo inimigo é enfrentado por todos. A run só conta como vencida sem nenhuma derrota.
 import { availableParallelism } from 'node:os';
 import { isMainThread, parentPort, Worker } from 'node:worker_threads';
@@ -23,7 +24,7 @@ function joga({ cls, baralho, estilo, tipo, nivel, semente }) {
     const id = enemyOf(run), b = createBattle(lutaDe(run));
     mulligan(b, trocaInicial(b, modo));
     while (!b.winner) b.active === 'player' ? turno(b, NIVEIS[nivel], modo.estilo) : enemyTurn(b);
-    lutas.push([id, b.winner === 'player' ? 1 : 0, b.sides.player.turns]);
+    const p = b.sides.player, v = b.winner === 'player'; lutas.push([id, +v, p.turns, v ? Math.max(0, p.hp) / p.maxHp : null, run.deck.length]);
     passaRodada(run, modo);
   }
   return lutas;
@@ -31,11 +32,11 @@ function joga({ cls, baralho, estilo, tipo, nivel, semente }) {
 
 if (!isMainThread) parentPort.on('message', t => parentPort.postMessage({ t, lutas: joga(t) }));
 else {
-  const args = process.argv.slice(2), so = args.find(a => a.startsWith('--')), [N = '100', classe = 'todas', nivel = 'rapido'] = args.filter(a => !a.startsWith('--'));
-  if (!(+N > 0) || !NIVEIS[nivel] || (classe !== 'todas' && !CLASSES[classe]) || (so && !['--estilos', '--tipos'].includes(so))) { console.error(`Uso: npm run estrategias -- <runs> <todas|${Object.keys(CLASSES).join('|')}> <${Object.keys(NIVEIS).join('|')}> [--estilos|--tipos]`); process.exit(1); }
+  const args = process.argv.slice(2), perfis = args.find(a => a.startsWith('--perfis='))?.slice(9).split(','), estilos = perfis ?? Object.keys(ESTILOS), so = perfis ? '--estilos' : args.find(a => a.startsWith('--')), [N = '100', classe = 'todas', nivel = 'rapido'] = args.filter(a => !a.startsWith('--'));
+  if (!(+N > 0) || !NIVEIS[nivel] || (classe !== 'todas' && !CLASSES[classe]) || (so && !['--estilos', '--tipos'].includes(so)) || estilos.some(e => !ESTILOS[e])) { console.error(`Uso: npm run estrategias -- <runs> <todas|${Object.keys(CLASSES).join('|')}> <${Object.keys(NIVEIS).join('|')}> [--estilos|--tipos|--perfis=${Object.keys(ESTILOS).join(',')}]`); process.exit(1); }
   const classes = classe === 'todas' ? Object.keys(CLASSES) : [classe], fila = [];
   for (let i = 0; i < +N; i++) for (const cls of classes) {
-    if (so !== '--tipos') for (const baralho of ['base', 'novo', 'terceiro']) for (const estilo of Object.keys(ESTILOS)) fila.push({ parte: 'estilo', cls, baralho, estilo, nivel, semente: 1000 + i });
+    if (so !== '--tipos') for (const baralho of ['base', 'novo', 'terceiro']) for (const estilo of estilos) fila.push({ parte: 'estilo', cls, baralho, estilo, nivel, semente: 1000 + i });
     if (so !== '--estilos') for (const tipo of Object.keys(CLASSES[cls].archetypes)) fila.push({ parte: 'tipo', cls, baralho: ['base', 'novo', 'terceiro'][i % 3], estilo: 'equilibrado', tipo, nivel, semente: 1000 + i });
   }
   const todos = await new Promise((ok, erro) => {
@@ -49,16 +50,18 @@ else {
   const pc = l => (l.length ? Math.round(100 * l.reduce((a, n) => a + n, 0) / l.length) : null);
   const venceu = l => pc(l.map(r => +r.lutas.every(x => x[1]))), ate = l => +(l.reduce((s, r) => { const i = r.lutas.findIndex(x => !x[1]); return s + (i < 0 ? r.lutas.length : i); }, 0) / l.length).toFixed(1);
   const contra = (l, id) => pc(l.flatMap(r => r.lutas.filter(x => x[0] === id).map(x => x[1])));
-  const E = todos.filter(r => r.t.parte === 'estilo'), T = todos.filter(r => r.t.parte === 'tipo'), estilos = Object.keys(ESTILOS), inimigos = Object.keys(ENEMIES), nomeI = id => `R${ENEMIES[id].round} ${ENEMIES[id].name}`;
+  const E = todos.filter(r => r.t.parte === 'estilo'), T = todos.filter(r => r.t.parte === 'tipo'), inimigos = Object.keys(ENEMIES), nomeI = id => `R${ENEMIES[id].round} ${ENEMIES[id].name}`;
   const linhas = l => Object.fromEntries(l);
   console.log(`Jogador ${nivel}, ${N} runs por combinação. Margem de erro de uns ${Math.round(100 / Math.sqrt(+N))} pontos.`);
   if (E.length) {
     const grupos = classes.flatMap(c => ['base', 'novo', 'terceiro'].map(d => [`${CLASSES[c].name}, ${d === 'base' ? CLASSES[c].deckName : CLASSES[c][d].name}`, E.filter(r => r.t.cls === c && r.t.baralho === d)]));
     const tab = f => linhas(grupos.map(([n, l]) => [n, linhas(estilos.map(e => [ESTILOS[e].nome, f(l.filter(r => r.t.estilo === e))]))]));
+    const media = (l, d = 0) => { const x = l.filter(n => n !== null); return x.length ? +(x.reduce((a, n) => a + n, 0) / x.length).toFixed(d) : null; };
+    console.log('\nPerfis, todas as classes e baralhos'); console.table(linhas(estilos.map(e => { const l = E.filter(r => r.t.estilo === e), L = l.flatMap(r => r.lutas); return [ESTILOS[e].nome, { runs: l.length, 'runs vencidas %': venceu(l), 'lutas vencidas %': pc(L.map(x => x[1])), 'lutas até perder': ate(l), 'turnos por luta': media(L.map(x => x[2]), 1), 'vida ao vencer %': media(L.map(x => (x[3] === null ? null : 100 * x[3]))), 'cartas na rodada 10': media(l.map(r => r.lutas.at(-1)[4])) }]; })));
     console.log('\nRuns vencidas (%), por estilo'); console.table(tab(venceu));
     console.log('\nLutas vencidas em média antes da primeira derrota (de 10), por estilo'); console.table(tab(ate));
     console.log('\nVitória contra cada inimigo (%), por estilo, todas as classes'); console.table(linhas(inimigos.map(id => [nomeI(id), linhas(estilos.map(e => [ESTILOS[e].nome, contra(E.filter(r => r.t.estilo === e), id)]))])));
-    console.log('\nVitória contra cada inimigo (%), por baralho, média de equilibrado, agressivo e paciente'); console.table(linhas(inimigos.map(id => [nomeI(id), linhas(grupos.map(([n, l]) => [n.split(', ')[0] + (l[0].t.baralho === 'base' ? '' : ' ' + l[0].t.baralho), contra(l.filter(r => !ESTILOS[r.t.estilo].erro), id)]))])));
+    console.log('\nVitória contra cada inimigo (%), por baralho, média dos perfis que planejam o turno'); console.table(linhas(inimigos.map(id => [nomeI(id), linhas(grupos.map(([n, l]) => [n.split(', ')[0] + (l[0].t.baralho === 'base' ? '' : ' ' + l[0].t.baralho), contra(l.filter(r => !ESTILOS[r.t.estilo].guloso), id)]))])));
   }
   if (T.length) {
     console.log('\nApostar sempre no mesmo tipo de carta');

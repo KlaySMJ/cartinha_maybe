@@ -8,7 +8,7 @@ import { poderDe } from '../src/data/classes/index.js';
 import { act, attackTargets, canAttack, canHeroAttack, canOffer, canRetreat, find, getAtk, getWeaponAtk, hasKw, heroAttackTargets, openSlots, validTargets, whyNotPlay, whyNotPower } from '../src/engine/battle/index.js';
 import { enemyTurn, value } from '../src/engine/ai/index.js';
 import { shuffle } from '../src/engine/rng.js';
-import { chooseMission, leaveShop, quadroDe, takePack, takePassive, takeSpecial, winBattle } from '../src/engine/run/index.js';
+import { chooseMission, leaveShop, quadroDe, refusePack, takePack, takePassive, takeSpecial, winBattle } from '../src/engine/run/index.js';
 import { useShop, whyNotShop } from '../src/engine/run/shop.js';
 import { chance } from '../src/data/contratos.js';
 
@@ -53,17 +53,38 @@ export function acoes(b) {
 // Pesos da avaliação e valor de cada recompensa, aprendidos por lutas simuladas (tools/treinar.mjs).
 const APRENDIDO = JSON.parse(readFileSync(new URL('./aprendido.json', import.meta.url), 'utf8'));
 export const PESOS = APRENDIDO.pesos;
-// Estilos de jogo. pesos: multiplica a avaliação da mesa. gosto: puxa a escolha de cartas e passivas para o estilo.
-// erro: chance de fazer uma jogada qualquer. passa: chance de encerrar o turno antes da hora. sorte: recompensas e troca inicial ao acaso.
-const efeito = (d, re) => (re.test(d.text || '') ? 1 : 0);
+// Perfis de jogador. Cada um junta uma habilidade (como joga o turno) e um gosto (o que leva e como avalia a mesa).
+//   pesos: multiplica a avaliação da mesa. gosto: puxa a escolha de cartas e passivas para o perfil.
+//   guloso: uma jogada por vez, sem planejar o turno nem pensar na resposta do inimigo. erro: chance de uma jogada qualquer. passa: chance de encerrar o turno antes da hora.
+//   plano: planeja com essa profundidade, no lugar do nível pedido; com finais 1, não pensa na resposta do inimigo. deslize: chance de jogar o turno como guloso.
+//   leigo: escolhe recompensas pelo que a carta mostra, sem os valores aprendidos no treino. sorte: recompensas e troca inicial ao acaso.
+//   fiel: segue o tipo de carta que já tem mais no baralho. enxuto: com esse tanto de cartas, recusa o pacote e tira a pior.
+//   paga: no quadro, prefere a missão mais difícil, que paga mais. semLoja: não compra nada.
+const texto = re => d => (re.test(d.text || '') ? 1 : 0), daDano = texto(/de dano|de ataque/i), dura = texto(/compre \d|recupere|cure|de vida/i), remove = texto(/de dano|destrua|veneno|congel|petrific/i);
+const corpo = d => (d.type === 'criatura' ? 1 : 0);
 export const ESTILOS = {
+  // Habilidade, da menor para a maior
+  aleatorio: { nome: 'Aleatório', pesos: {}, guloso: true, erro: 1, passa: .1, sorte: true },
+  iniciante: { nome: 'Iniciante', pesos: {}, guloso: true, erro: .15, passa: .05, sorte: true },
+  distraido: { nome: 'Distraído', pesos: {}, guloso: true, erro: .05, passa: .03, leigo: true },
+  casual: { nome: 'Casual', pesos: {}, guloso: true, leigo: true },
+  mediano: { nome: 'Mediano', pesos: {}, plano: { feixe: 3, finais: 1, respostas: 0, horizonte: 0 }, deslize: .15, leigo: true },
+  atento: { nome: 'Atento', pesos: {}, plano: { feixe: 3, finais: 2, respostas: 1, horizonte: 1 }, leigo: true },
   equilibrado: { nome: 'Equilibrado', pesos: {} },
-  agressivo: { nome: 'Agressivo', pesos: { chefe: 2, fim: 2, aberto: 1.5, vida: .5, perigo: .5, defendido: .5, meuAtk: 1.3, meuHp: .8, atkDele: .6, hpDele: .6, corpoDele: .6, mao: .7, arma: 1.3 },
-    gosto: d => (d.type === 'criatura' ? (d.atk - d.hp) * .012 : 0) + (3 - d.cost) * .01 + (d.kw || []).filter(k => ['Investida', 'Ímpeto', 'Atropelar'].includes(k)).length * .02 + efeito(d, /de dano|de ataque/i) * .015 },
+  // Gosto: todos planejam o turno como o equilibrado
+  agressivo: { nome: 'Agressivo', paga: true, pesos: { chefe: 2, fim: 2, aberto: 1.5, vida: .5, perigo: .5, defendido: .5, meuAtk: 1.3, meuHp: .8, atkDele: .6, hpDele: .6, corpoDele: .6, mao: .7, arma: 1.3 },
+    gosto: d => (corpo(d) && d.atk - d.hp) * .012 + (3 - d.cost) * .01 + (d.kw || []).filter(k => ['Investida', 'Ímpeto', 'Atropelar'].includes(k)).length * .02 + daDano(d) * .015 },
   paciente: { nome: 'Paciente', pesos: { chefe: .5, fim: .6, aberto: .6, vida: 1.6, perigo: 1.5, defendido: 1.4, meuAtk: .8, meuHp: 1.3, atkDele: 1.4, hpDele: 1.2, corpoDele: 1.3, mao: 1.3 },
-    gosto: d => (d.type === 'criatura' ? (d.hp - d.atk) * .012 : 0) + (d.cost - 3) * .01 + efeito(d, /compre \d|recupere|cure|de vida/i) * .02 },
-  iniciante: { nome: 'Iniciante', pesos: {}, erro: .15, passa: .05, sorte: true }, // vê só a jogada da vez, sem pensar na resposta do inimigo
-  aleatorio: { nome: 'Aleatório', pesos: {}, erro: 1, passa: .1, sorte: true },
+    gosto: d => (corpo(d) && d.hp - d.atk) * .012 + (d.cost - 3) * .01 + dura(d) * .02 },
+  controle: { nome: 'Limpa-Mesa', pesos: { atkDele: 1.9, hpDele: 1.6, corpoDele: 2, aberto: 1.8, chefe: .6, meuAtk: .8, corpo: .8, mao: 1.2 },
+    gosto: d => (d.type === 'magia' ? .03 : 0) + remove(d) * .03 },
+  enxame: { nome: 'Enxame', pesos: { corpo: 1.8, defendido: 1.4, meuHp: .8, mao: .6 },
+    gosto: d => corpo(d) * (4 - d.cost) * .02 + texto(/invoque/i)(d) * .03 },
+  grandao: { nome: 'Só Carta Grande', pesos: { meuAtk: 1.3, meuHp: 1.2, corpo: .7 }, gosto: d => (d.cost - 3) * .025 + corpo(d) * .01 },
+  fiel: { nome: 'Fiel ao Tipo', pesos: {}, fiel: true },
+  enxuto: { nome: 'Baralho Enxuto', pesos: {}, enxuto: 18 },
+  colecionador: { nome: 'Colecionador', pesos: {}, leigo: true, paga: true, gosto: d => (d.special ? .1 : 0) + (d.text ? .02 : -.05) + d.cost * .01 },
+  teimoso: { nome: 'Sem Loja', pesos: {}, semLoja: true },
 };
 let W = PESOS; // pesos do estilo que está jogando
 const pesosDe = e => (e.w ??= Object.fromEntries(Object.entries(PESOS).map(([k, v]) => [k, v * (e.pesos[k] ?? 1)])));
@@ -132,42 +153,43 @@ function planeja(b, { feixe, finais, respostas, horizonte }) {
   }
   return top;
 }
-// Iniciante e aleatório: uma jogada por vez, sem plano. O sorteio deles é separado do da luta.
+// Perfis gulosos: uma jogada por vez, sem plano. O sorteio deles é separado do da luta.
 let dado = 1;
 const sorte = () => { dado = (dado + 0x6d2b79f5) | 0; let t = Math.imul(dado ^ (dado >>> 15), 1 | dado); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
 const algum = l => l[Math.floor(sorte() * l.length)];
 export const semeia = n => { dado = semente = n | 0; }; // mesma semente, mesmo resultado
 function semPlano(b, e) {
   for (let i = 0; i < 40 && !b.winner && b.active === 'player'; i++) {
-    const todas = acoes(b); if (!todas.length || sorte() < e.passa) break;
+    const todas = acoes(b); if (!todas.length || (!b.escolha && sorte() < (e.passa || 0))) break;
     let a = null;
-    if (sorte() < e.erro) a = algum(todas);
-    else { let top = nota(b); for (const x of todas) { const c = copia(b); c.rng = Math.floor(sorte() * 2 ** 31); act(c, x); const n = nota(c); if (n > top) { top = n; a = x; } } }
+    if (sorte() < (e.erro || 0)) a = algum(todas);
+    else { let top = b.escolha ? -Infinity : nota(b); for (const x of todas) { const c = copia(b); c.rng = Math.floor(sorte() * 2 ** 31); act(c, x); const n = nota(c); if (n > top) { top = n; a = x; } } }
     if (!a) break;
     act(b, a);
   }
 }
 export function turno(b, nivel = NIVEIS.normal, estilo = ESTILOS.equilibrado) {
   W = pesosDe(estilo);
-  if (estilo.erro) semPlano(b, estilo); else planejado(b, nivel);
+  if (estilo.guloso || (estilo.deslize && sorte() < estilo.deslize)) semPlano(b, estilo); else planejado(b, estilo.plano ?? nivel);
   if (!b.winner && b.active === 'player') act(b, { t: 'end' }); // o Tá, Tá, Tá pode já ter encerrado o turno
 }
 function planejado(b, nivel) {
   for (let i = 0; i < 40 && !b.winner && b.active === 'player'; i++) {
     const { seq, chaves } = planeja(b, nivel); if (!seq.length) break;
-    for (let j = 0; j < seq.length; j++) { const a = seq[j]; if (a.t === 'play' && whyNotPlay(b, 'player', a.uid)) break; act(b, a); if (b.winner || b.active !== 'player' || chave(b) + mesas(b) !== chaves[j]) break; }
+    for (let j = 0; j < seq.length; j++) { const a = seq[j]; if (!acoes(b).some(x => JSON.stringify(x) === JSON.stringify(a))) break; act(b, a); if (b.winner || b.active !== 'player' || chave(b) + mesas(b) !== chaves[j]) break; }
   }
 }
 
 // Recompensas: escolhe o que mais ajudou a vencer nas lutas de treino. Carta nova, ainda sem treino, usa uma conta simples.
 const rende = id => { const d = CARDS[id]; if (!d) return 0; return ((d.type === 'criatura' ? (d.atk + d.hp) / 2 - d.cost - (d.tribute || 0) * 1.2 : 0) + (d.text ? 1 : 0) + (d.kw?.length || 0) * .8 - 1) * .03; };
 // modo: { estilo, tipo }. tipo: aposta sempre no mesmo tipo de carta, quando ele aparece nos pacotes.
-const vale = (run, id, modo) => (APRENDIDO.valores[run.cls]?.[id] ?? rende(id)) + (CARDS[id] && modo?.estilo.gosto ? modo.estilo.gosto(CARDS[id]) : 0);
+const vale = (run, id, modo) => ((modo?.estilo.leigo ? null : APRENDIDO.valores[run.cls]?.[id]) ?? rende(id)) + (CARDS[id] && modo?.estilo.gosto ? modo.estilo.gosto(CARDS[id]) : 0);
 const melhor = n => n.indexOf(Math.max(...n));
 const qualquer = l => Math.floor(sorte() * l.length);
 export function escolhePacote(run, modo) {
   if (modo?.estilo.sorte) return qualquer(run.offer);
-  const i = modo?.tipo ? run.offer.findIndex(o => o.arch === modo.tipo) : -1;
+  const quantas = a => run.deck.filter(id => CARDS[id].arch === a).length, mais = modo?.estilo.fiel ? Math.max(...run.offer.map(o => quantas(o.arch))) : 0;
+  const i = modo?.tipo ? run.offer.findIndex(o => o.arch === modo.tipo) : mais ? run.offer.findIndex(o => quantas(o.arch) === mais) : -1;
   return i >= 0 ? i : melhor(run.offer.map(o => o.cards.reduce((s, id) => s + vale(run, id, modo), 0)));
 }
 export const escolheUm = (run, modo) => (modo?.estilo.sorte ? qualquer(run.offer) : melhor(run.offer.map(id => vale(run, id, modo)))); // passiva ou carta especial
@@ -184,18 +206,18 @@ export function fazCompras(run, modo) {
 }
 export const trocaInicial = (b, modo) => b.sides.player.hand.filter(c => (modo?.estilo.sorte ? sorte() < .3 : CARDS[c.id].cost > 2 || CARDS[c.id].tribute)).map(c => c.uid);
 
-// Quadro de Missões: escolhe o chefe mais fácil para a classe. O agressivo prefere o que paga mais; quem joga ao acaso, tanto faz.
+// Quadro de Missões: escolhe o chefe mais fácil para a classe. Alguns perfis preferem o que paga mais; quem joga ao acaso, tanto faz.
 export function escolheMissao(run, modo) {
   if (modo?.estilo.sorte) return qualquer([0, 1]);
-  const q = quadroDe(run), dura = modo?.estilo === ESTILOS.agressivo ? -1 : 1;
-  return melhor(q.map(m => dura * chance(m.id, run.cls, run.caracteristicas)));
+  const q = quadroDe(run), lado = modo?.estilo.paga ? -1 : 1;
+  return melhor(q.map(m => lado * chance(m.id, run.cls, run.caracteristicas)));
 }
 // Depois de uma luta: recebe tudo o que a rodada paga e escolhe a próxima missão. Devolve com a run em "missao" ou "vitoria".
 export function passaRodada(run, modo) {
   winBattle(run, {});
-  if (run.stage === 'pacote') takePack(run, escolhePacote(run, modo));
+  if (run.stage === 'pacote') { if (run.deck.length >= (modo?.estilo.enxuto ?? Infinity)) refusePack(run, piorCarta(run, modo)); else takePack(run, escolhePacote(run, modo)); }
   if (run.stage === 'passiva') takePassive(run, escolheUm(run, modo));
   if (run.stage === 'especial') takeSpecial(run, escolheUm(run, modo));
-  if (run.stage === 'loja') { fazCompras(run, modo); leaveShop(run); }
+  if (run.stage === 'loja') { if (!modo?.estilo.semLoja) fazCompras(run, modo); leaveShop(run); }
   if (run.stage === 'quadro') chooseMission(run, escolheMissao(run, modo));
 }

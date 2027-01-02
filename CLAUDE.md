@@ -602,6 +602,15 @@ Escolha de K para reforçar o Shinobi, que caiu com o primeiro turno sem compra.
 - **Pista que fica:** trocar de arma apaga as melhorias, então a segunda arma encalha na mão (Katana jogada em 17% das vezes).
 - **Simulador:** em casos raros, o jogador simulado repete uma jogada planejada com um alvo que já saiu e para com "Alvo inválido". É defeito de `tools/jogador.mjs`, não do jogo.
 
+## Mais perfis de jogador no simulador (02/01/2027)
+
+Pedido de K: jogadores simulados mais variados. Nenhuma regra ou carta mudou.
+
+- **Onde fica:** `ESTILOS`, em `tools/jogador.mjs`, agora com 16 perfis. Habilidade: aleatório, iniciante, distraído, casual, mediano, atento, equilibrado. Estratégia: agressivo, paciente, limpa-mesa, enxame, só carta grande, fiel ao tipo, baralho enxuto, colecionador, sem loja. Nomes e números são nossos.
+- **Comando:** `npm run estrategias -- 8 todas rapido --perfis=casual,mediano`. O relatório abre com um resumo por perfil.
+- **Prévia (24 runs por perfil; 60 em casual, mediano e atento), lutas vencidas:** casual 48%, mediano 73%, atento 79%, equilibrado 95%. Falta a medição maior e calibrar com gente jogando.
+- **"Alvo inválido":** o jogador simulado agora confere cada jogada antes de repetir o plano. O erro não foi reproduzido. O `referencia` deu os mesmos números de antes em 36 runs.
+
 ## Depois
 
 - **Ajustes pontuais:** feitos.
