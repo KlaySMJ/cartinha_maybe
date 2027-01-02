@@ -240,7 +240,7 @@ test('recusar pacote dá 1 moeda e não mexe no baralho', () => {
 
 test('rolar a loja custa 1 moeda, troca as opções e não devolve o que já foi usado', () => {
   for (let s = 1; s <= 60; s++) {
-    const run = newRun(s, 'cacador'); Object.assign(run, { round: 7, moedas: 6, passives: ['colete'] }); run.offer = makeShop(run);
+    const run = newRun(s, 'cacador'); Object.assign(run, { round: 7, moedas: 7, passives: ['colete'] }); run.offer = makeShop(run);
     const antes = run.offer.options.filter(id => id !== 'remover'); useShop(run, 'remover', 0); rollShop(run);
     assert.equal(run.moedas, 4); assert.ok(!run.offer.options.includes('remover')); assert.ok(run.offer.options.some(id => !antes.includes(id)));
     rollShop(run); assert.equal(run.moedas, 3); rollShop(run); assert.equal(run.moedas, 2);

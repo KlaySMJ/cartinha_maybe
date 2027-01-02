@@ -14,7 +14,7 @@ export const NOTAS = [{
     ]],
     ['Pagamento e loja', [
       'Recusar os três pagamentos agora dá 1 moeda, em vez de tirar uma carta do baralho.',
-      'Tirar uma carta do baralho agora é só na loja, e a opção aparece em toda visita, por 1 moeda.',
+      'Tirar uma carta do baralho agora é só na loja, e a opção aparece em toda visita, por 2 moedas.',
       'A loja mostra 4 opções por visita, e não mais 3. No contrato com Estoque Baixo, são 3.',
       'Por 1 moeda, dá para rolar a loja e trocar as opções, quantas vezes quiser. É preciso ter pelo menos 3 moedas.',
       'A loja também abre depois da rodada 7. Ela e a da rodada 9 pagam 2 moedas cada (a da 9 pagava 4).',

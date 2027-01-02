@@ -183,12 +183,12 @@ São 10 rodadas. Nas rodadas 2, 3, 4, 6 e 7, o jogador escolhe entre dois chefes
 
 **Bolsa de moedas:** as moedas ficam na run. A guilda paga 2 depois da rodada 3, 3 depois da 5, 2 depois da 7 e 2 depois da 9 (eram 4 na 9, sem loja na 7), ao abrir a loja, e o que sobra vale na próxima. Além disso, toda rodada paga 1 moeda, menos a última, e contratos difíceis pagam mais (ver "Contratos").
 
-**Loja (depois das rodadas 3, 5, 7 e 9):** 4 opções das 7 abaixo (eram 3). Remover uma carta aparece sempre (menos com o deck no mínimo de 8) e as outras são sorteadas, nenhuma mais cara que a bolsa. Há sempre pelo menos uma de 1 moeda. Cada opção só pode ser usada uma vez por visita.
+**Loja (depois das rodadas 3, 5, 7 e 9):** 4 opções das 7 abaixo (eram 3). Remover uma carta aparece sempre que houver 2 moedas (menos com o deck no mínimo de 8) e as outras são sorteadas, nenhuma mais cara que a bolsa. Sem ela, aparece Comprar no escuro. Cada opção só pode ser usada uma vez por visita.
 
 | Moedas | Opção | Efeito |
 |---|---|---|
 | 1 | Comprar no escuro | Uma carta aleatória da classe entra no deck. |
-| 1 | Remover uma carta | Tira uma carta do deck, respeitando o mínimo de 8. |
+| 2 (era 1) | Remover uma carta | Tira uma carta do deck, respeitando o mínimo de 8. |
 | 2 (era 1) | Marmita da Guilda | +3 de vida máxima até o fim da run. |
 | 2 | Vitrine | Mostra 2 cartas da classe e 1 neutra. O jogador leva 1. |
 | 2 | Trocar passiva | Devolve uma passiva e escolhe outra entre 3. A partir da loja da rodada 5, pelo menos uma é de boss. |

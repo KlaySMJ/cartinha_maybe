@@ -26,14 +26,14 @@ function setup({ hand = [], mine = [], foes = [], enemy = 'slime', cls = 'cacado
 const ids = side => side.board.map(c => c.id);
 const play = (x, i = 0, o = {}) => B.playCard(x.b, 'player', x.h[i], o);
 
-test('loja: 3 opções sorteadas, uma vez cada, com troco sempre útil', () => {
+test('loja: 4 opções, uma vez cada, sempre com remover uma carta', () => {
   const vistas = new Set(), naLoja = (seed, cls, options) => { const run = newRun(seed, cls); run.round = 5; run.stage = 'loja'; run.passives = ['colete']; run.moedas = 4; run.offer = makeShop(run); if (options) { run.offer.options = options; for (const id of options) run.offer.show[id] ??= SHOP[id].sorteia?.(run); } return run; };
   for (let i = 0; i < 300; i++) {
     const run = naLoja(i, PRONTAS[i % 3]), { options } = run.offer; options.forEach(id => vistas.add(id));
-    assert.equal(new Set(options).size, 4); assert.ok(options.some(id => SHOP[id].cost === 1));
+    assert.equal(new Set(options).size, 4); assert.ok(options.includes('remover'));
   }
   assert.equal(vistas.size, 7);
-  let run = naLoja(4, 'hacker', ['escuro', 'marmita', 'remover']); const n = run.deck.length;
+  let run = naLoja(4, 'hacker', ['escuro', 'marmita', 'remover']); run.moedas = 5; const n = run.deck.length;
   useShop(run, 'escuro'); assert.throws(() => useShop(run, 'escuro'), /Esgotado/); useShop(run, 'marmita'); useShop(run, 'remover', 0); assert.equal(run.deck.length, n); assert.equal(run.moedas, 0);
   const vida = bonusHp => B.createBattle({ deck: run.deck, enemyId: 'troll', cls: 'hacker', bonusHp }).sides.player.maxHp; assert.equal(vida(run.bonusHp), vida(0) + 3);
   run = naLoja(5, 'shinobi', ['vitrine', 'xerox', 'passiva']); assert.equal(new Set(run.offer.show.vitrine).size, 3); assert.equal(CARDS[run.offer.show.vitrine[2]].arch, 'neutra');
@@ -48,7 +48,7 @@ test('loja: 3 opções sorteadas, uma vez cada, com troco sempre útil', () => {
 test('lojas com só o pagamento da rodada na bolsa: nada mais caro que ela', () => {
   for (const [round, moedas] of [[3, 2], [5, 3], [9, 4]]) for (let i = 0; i < 200; i++) {
     const run = newRun(i, PRONTAS[i % 3]); run.round = round; run.passives = ['colete']; run.moedas = moedas; run.offer = makeShop(run); const { options, show } = run.offer;
-    assert.equal(new Set(options).size, 4); assert.ok(options.every(id => SHOP[id].cost <= moedas)); assert.ok(options.some(id => SHOP[id].cost === 1));
+    assert.equal(new Set(options).size, 4); assert.ok(options.every(id => SHOP[id].cost <= moedas)); assert.ok(options.includes('remover'));
     if (show.passiva) { assert.equal(new Set(show.passiva).size, 3); assert.equal(show.passiva.some(id => PASSIVES[id].boss), round > 3); assert.ok(!show.passiva.includes('colete')); }
   }
 });

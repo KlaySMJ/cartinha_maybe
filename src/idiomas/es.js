@@ -1841,7 +1841,7 @@ export const es = {
     'Recusar e ganhar {0} {0|moeda|moedas}': 'Rechazar y ganar {0} {0|moneda|monedas}',
     'Pagamento e loja': 'Pago y tienda',
     'Recusar os três pagamentos agora dá 1 moeda, em vez de tirar uma carta do baralho.': 'Rechazar los tres pagos ahora da 1 moneda, en vez de quitar una carta del mazo.',
-    'Tirar uma carta do baralho agora é só na loja, e a opção aparece em toda visita, por 1 moeda.': 'Quitar una carta ahora solo se puede en la tienda, y la opción aparece en cada visita, por 1 moneda.',
+    'Tirar uma carta do baralho agora é só na loja, e a opção aparece em toda visita, por 2 moedas.': 'Quitar una carta ahora solo se puede en la tienda, y la opción aparece en cada visita, por 2 monedas.',
     'A loja mostra 4 opções por visita, e não mais 3. No contrato com Estoque Baixo, são 3.': 'La tienda muestra 4 opciones por visita, en vez de 3. En los contratos con Poco Stock, son 3.',
     'O prêmio do boss': 'El premio del jefe',
     'Escolha uma passiva': 'Elige una pasiva',

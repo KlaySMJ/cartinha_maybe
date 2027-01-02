@@ -3265,7 +3265,7 @@
       "Recusar e ganhar {0} {0|moeda|moedas}": "Decline and get {0} {0|coin|coins}",
       "Pagamento e loja": "Payment and shop",
       "Recusar os três pagamentos agora dá 1 moeda, em vez de tirar uma carta do baralho.": "Declining the three payments now gives you 1 coin instead of removing a card from your deck.",
-      "Tirar uma carta do baralho agora é só na loja, e a opção aparece em toda visita, por 1 moeda.": "Removing a card is now only possible in the shop, and the option shows up on every visit, for 1 coin.",
+      "Tirar uma carta do baralho agora é só na loja, e a opção aparece em toda visita, por 2 moedas.": "Removing a card is now only possible in the shop, and the option shows up on every visit, for 2 coins.",
       "A loja mostra 4 opções por visita, e não mais 3. No contrato com Estoque Baixo, são 3.": "The shop shows 4 options per visit instead of 3. In contracts with Low Stock, it shows 3.",
       "O prêmio do boss": "The boss's prize",
       "Escolha uma passiva": "Choose a passive",
@@ -5494,7 +5494,7 @@
       "Recusar e ganhar {0} {0|moeda|moedas}": "Rechazar y ganar {0} {0|moneda|monedas}",
       "Pagamento e loja": "Pago y tienda",
       "Recusar os três pagamentos agora dá 1 moeda, em vez de tirar uma carta do baralho.": "Rechazar los tres pagos ahora da 1 moneda, en vez de quitar una carta del mazo.",
-      "Tirar uma carta do baralho agora é só na loja, e a opção aparece em toda visita, por 1 moeda.": "Quitar una carta ahora solo se puede en la tienda, y la opción aparece en cada visita, por 1 moneda.",
+      "Tirar uma carta do baralho agora é só na loja, e a opção aparece em toda visita, por 2 moedas.": "Quitar una carta ahora solo se puede en la tienda, y la opción aparece en cada visita, por 2 monedas.",
       "A loja mostra 4 opções por visita, e não mais 3. No contrato com Estoque Baixo, são 3.": "La tienda muestra 4 opciones por visita, en vez de 3. En los contratos con Poco Stock, son 3.",
       "O prêmio do boss": "El premio del jefe",
       "Escolha uma passiva": "Elige una pasiva",
@@ -6949,7 +6949,7 @@
       ]],
       ["Pagamento e loja", [
         "Recusar os três pagamentos agora dá 1 moeda, em vez de tirar uma carta do baralho.",
-        "Tirar uma carta do baralho agora é só na loja, e a opção aparece em toda visita, por 1 moeda.",
+        "Tirar uma carta do baralho agora é só na loja, e a opção aparece em toda visita, por 2 moedas.",
         "A loja mostra 4 opções por visita, e não mais 3. No contrato com Estoque Baixo, são 3.",
         "Por 1 moeda, dá para rolar a loja e trocar as opções, quantas vezes quiser. É preciso ter pelo menos 3 moedas.",
         "A loja também abre depois da rodada 7. Ela e a da rodada 9 pagam 2 moedas cada (a da 9 pagava 4)."
@@ -10648,7 +10648,7 @@
   };
   var SHOP = {
     escuro: { cost: 1, name: t("Comprar no escuro"), text: t("Uma carta sorteada da sua classe entra no baralho."), usa: (run2) => leva(run2, shopCard(run2)) },
-    remover: { cost: 1, name: t("Remover uma carta"), text: t("Tire uma carta do baralho até o fim da run."), pode: (run2) => run2.deck.length > MIN_DECK, usa: (run2, i) => {
+    remover: { cost: 2, name: t("Remover uma carta"), text: t("Tire uma carta do baralho até o fim da run."), pode: (run2) => run2.deck.length > MIN_DECK, usa: (run2, i) => {
       da3(run2.deck, i);
       run2.deck.splice(i, 1);
     } },
@@ -10677,8 +10677,8 @@
   };
   function makeShop(run2, antes2 = null) {
     const max = Math.max(1, run2.moedas), quantas2 = run2.caracteristicas?.includes("loja") ? SHOP_OPTIONS - 1 : SHOP_OPTIONS;
-    const ids2 = shuffle(run2, Object.keys(SHOP).filter((id) => !antes2?.used.includes(id) && SHOP[id].cost <= max && (SHOP[id].pode?.(run2) ?? true))), barata = ids2.includes("remover") ? "remover" : ids2.find((id) => SHOP[id].cost === 1);
-    const options = shuffle(run2, [barata, ...ids2.filter((id) => id !== barata).sort((a, b2) => !!antes2?.options.includes(a) - !!antes2?.options.includes(b2)).slice(0, quantas2 - 1)].filter(Boolean));
+    const ids2 = shuffle(run2, Object.keys(SHOP).filter((id) => !antes2?.used.includes(id) && SHOP[id].cost <= max && (SHOP[id].pode?.(run2) ?? true))), fixa = ids2.includes("remover") ? "remover" : ids2.find((id) => SHOP[id].cost === 1);
+    const options = shuffle(run2, [fixa, ...ids2.filter((id) => id !== fixa).sort((a, b2) => !!antes2?.options.includes(a) - !!antes2?.options.includes(b2)).slice(0, quantas2 - 1)].filter(Boolean));
     return { options, used: [...antes2?.used ?? []], bought: [...antes2?.bought ?? []], show: Object.fromEntries(options.filter((id) => SHOP[id].sorteia).map((id) => [id, SHOP[id].sorteia(run2)])) };
   }
   function whyNotShop(run2, id) {

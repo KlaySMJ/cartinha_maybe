@@ -622,13 +622,13 @@ Pedido de K: as regras que punham uma criatura do chefe em campo (Casa Cheia, A;
 
 ## Recusar por moeda e loja maior (02/01/2027)
 
-Pedidos de K, na branch `claude/recusar-por-moeda`, **ainda fora da main**.
+Pedidos de K, publicados por ordem dele em 02/01.
 
-- **Recusar os três pacotes dá 1 moeda** (`MOEDA_RECUSA`) e não tira mais carta. Remover carta é só na loja, por 1 moeda.
-- **Loja com 4 opções** (`SHOP_OPTIONS`, eram 3). Remover uma carta aparece sempre, menos com o baralho no mínimo; escolha nossa. Estoque Baixo mostra 3.
+- **Recusar os três pacotes dá 1 moeda** (`MOEDA_RECUSA`) e não tira mais carta. Remover carta é só na loja, por 2 moedas (era 1).
+- **Loja com 4 opções** (`SHOP_OPTIONS`, eram 3). Remover uma carta aparece sempre com 2 moedas ou mais, menos com o baralho no mínimo; escolha nossa. Estoque Baixo mostra 3.
 - **Rolar a loja por 1 moeda** (`rollShop`, em `run/shop.js`), quantas vezes quiser. Escolhas nossas: precisa de 3 moedas, para sobrarem 2; o que já foi usado não volta; saem primeiro as opções que não estavam à mostra; frase da atendente a confirmar.
 - **Loja também na rodada 7**, sugestão nossa a pedido de K. Paga 2, e a da 9 caiu de 4 para 2: o total segue 9.
-- **Medição (168 runs por opção, equilibrado, nível rápido, sem treinar de novo), runs vencidas:** sempre pegar 51%, recusar com 18 cartas ou mais 64%. Diferença de 14 pontos (margem de 9); com a regra antiga era de 15. **A moeda manteve quase toda a vantagem de recusar. Falta K decidir** se a remoção encarece. Shinobi: 29% pegando, 57% recusando (42 runs cada).
+- **Medição (168 runs por opção, equilibrado, nível rápido, sem treinar de novo), runs vencidas, sempre pegar / recusar com 18 cartas ou mais:** regra antiga 56/71; recusa por 1 moeda e remoção a 1, com a loja nova, 51/64; **remoção a 2 (publicada) 48/67**, diferença de 19 pontos (margem de 9). O preço não reduziu a vantagem de recusar. Só a recusa sem prêmio empatou (56/54, na loja antiga). **Falta K decidir** se muda de novo. Shinobi: 29% pegando, 62% recusando (42 runs cada).
 - **Perfis:** os números da seção anterior são de antes desta mudança. `vitorias.js` não foi refeito.
 
 ## Depois

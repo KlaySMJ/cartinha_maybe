@@ -1841,7 +1841,7 @@ export const en = {
     'Recusar e ganhar {0} {0|moeda|moedas}': 'Decline and get {0} {0|coin|coins}',
     'Pagamento e loja': 'Payment and shop',
     'Recusar os três pagamentos agora dá 1 moeda, em vez de tirar uma carta do baralho.': 'Declining the three payments now gives you 1 coin instead of removing a card from your deck.',
-    'Tirar uma carta do baralho agora é só na loja, e a opção aparece em toda visita, por 1 moeda.': 'Removing a card is now only possible in the shop, and the option shows up on every visit, for 1 coin.',
+    'Tirar uma carta do baralho agora é só na loja, e a opção aparece em toda visita, por 2 moedas.': 'Removing a card is now only possible in the shop, and the option shows up on every visit, for 2 coins.',
     'A loja mostra 4 opções por visita, e não mais 3. No contrato com Estoque Baixo, são 3.': 'The shop shows 4 options per visit instead of 3. In contracts with Low Stock, it shows 3.',
     'O prêmio do boss': 'The boss\'s prize',
     'Escolha uma passiva': 'Choose a passive',
