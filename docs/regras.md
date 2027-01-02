@@ -170,6 +170,7 @@ São 10 rodadas. Nas rodadas 2, 3, 4, 6 e 7, o jogador escolhe entre dois chefes
 - O jogador escolhe 1 entre 3 pacotes e leva todas as cartas dele.
 - Cada pacote segue um arquétipo e pode ter 2 cópias da mesma carta. Os 3 oferecidos são de arquétipos diferentes, sorteados entre os 4 da classe, mais o quinto e o sexto tipos, depois de liberados os baralhos deles (seções 2.4 e 2.5). **[S28]**
 - **Freela:** do pagamento da rodada 6 em diante, há 50% de chance de um dos três pacotes ser de outra classe. Ficam fora o quinto tipo e as cartas que dependem de arma ou de Scripts no baralho.
+- No máximo 1 arma por pacote, e ela nunca vem em dobro.
 - No máximo 1 carta neutra por pacote, com 45% de chance em cada pacote. **[S29]**
 - O jogador pode recusar os 3 e, em troca, ganhar 1 moeda. Até 01/01/2027, a troca era remover 1 carta do deck; agora isso é só na loja.
 - Não há limite de cópias. Cada carta especial só aparece se ainda não foi obtida na run. **[S30]**

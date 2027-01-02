@@ -637,7 +637,7 @@ Pedidos de K, publicados por ordem dele em 02/01.
 - **O que puxa o Shinobi para baixo (8.400 lutas, rodadas 6 a 10, recompensas sorteadas):** excesso de armas. 40% delas terminam a luta na mão (criaturas 6%, magias 11%). Vitórias com até 4 armas no baralho 60%; 5 ou 6, 51%; 7 ou 8, 43%; 9 ou 10, 33%.
 - **Duas cópias a mais, nas mesmas 660 lutas (margem de 5):** Yari -13, Treino na Cachoeira -11, Nunchaku -11, Garantia Estendida -10, Caixa de Kunais -9 (antes da mudança); Mestre da Furtividade -4, Aprendiz do Clã +4, Acertou, Ganhou +6, Especialista em Cofres +14.
 - **Trocar de arma comprar 1 carta: recusado por K** (subia de 37% para 53% das runs).
-- **1 arma por pacote: não aplicado, falta K decidir** (300 runs: 37% para 45%; pegando tudo, 21% para 33%). Yari e Nunchaku com 2 de ataque somam 3 pontos, dentro da margem.
+- **No máximo 1 arma por pacote, aprovado por K e publicado** (`makePacks`, em `run/rewards.js`; 300 runs, antes da Caixa nova: 37% para 45%; pegando tudo, 21% para 33%). Yari e Nunchaku com 2 de ataque somam 3 pontos, dentro da margem.
 - **Recusar sem moeda, com a loja nova:** 65% das runs, contra 67% com a moeda. A moeda não é a causa da vantagem de recusar.
 
 ## Depois

@@ -232,6 +232,15 @@ test('recompensas: 3 pacotes de 3, no máximo 1 neutra, 2 passivas da classe e 1
   }
 });
 
+test('pacote traz no máximo 1 arma e sempre 3 cartas', () => {
+  let armas = 0;
+  for (let s = 1; s <= 600; s++) for (const p of makePacks(newRun(s, 'shinobi', { novas: true, terceiras: true }))) {
+    const n = p.cards.filter(id => CARDS[id].type === 'arma').length; armas += n;
+    assert.ok(n <= 1); assert.equal(p.cards.length, 3); assert.ok(p.cards.every(id => CARDS[id]));
+  }
+  assert.ok(armas > 100);
+});
+
 test('recusar pacote dá 1 moeda e não mexe no baralho', () => {
   const run = newRun(3), deck = [...run.deck], moedas = run.moedas;
   run.offer = makePacks(run); refusePack(run);

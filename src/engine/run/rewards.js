@@ -21,8 +21,11 @@ const servePraTodos = id => { const d = CARDS[id]; return d.type !== 'arma' && !
 export const freelas = run => PRONTAS.filter(k => k !== run.cls).flatMap(k => Object.keys(CLASSES[k].archetypes).filter(a => ![CLASSES[k].novo?.arch, CLASSES[k].terceiro?.tipoNovo].includes(a)).map(arch => ({ cls: k, arch, pool: cartasDe(arch, run).filter(servePraTodos) }))).filter(f => f.pool.length >= PACK_SIZE);
 
 export function makePacks(run, size = 3) {
+  const arma = id => CARDS[id].type === 'arma';
   const monta = (arch, cartas) => {
-    const ids = shuffle(run, cartas).slice(0, size);
+    const todas = shuffle(run, cartas), uma = todas.find(arma), fila = todas.filter(id => !arma(id) || id === uma); // no máximo 1 arma por pacote: as outras encalham na mão
+    if (arma(fila[0])) fila.splice(2, 0, fila.shift()); // a primeira pode vir em dobro
+    const ids = fila.slice(0, size);
     if (rand(run) < 0.4) ids[1] = ids[0];
     if (rand(run) < 0.45) ids[size - 1] = pick(run, cartasDe('neutra', run));
     return { arch, cards: ids };

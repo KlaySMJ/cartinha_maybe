@@ -2090,6 +2090,7 @@ export const en = {
     'Da rodada 6 em diante, o chefe começa com uma criatura em campo.': 'From round 6 on, the boss starts with a creature in play.',
     'Shinobi: a Caixa de Kunais também compra 1 carta a cada arremesso e custa 3.': 'Shinobi: the Box of Kunais also draws 1 card with each throw and costs 3.',
     'Por 3 turnos: no início do seu turno, arremesse uma Kunai em um inimigo aleatório. Ela causa 1 de dano e não gasta sua arma.': 'For 3 turns: at the start of your turn, throw a Kunai at a random enemy. It deals 1 damage and doesn\'t wear out your weapon.',
+    'Cada pagamento traz no máximo 1 arma.': 'Each payment has at most 1 weapon.',
     'Classes mais fortes': "Stronger classes",
     'Shinobi: a Kunai agora é 1/2 e dura um ataque a mais. Vale para a passiva Sempre Tem uma Kunai e para a Colecionadora de Kunais.': "Shinobi: the Kunai is now 1/2 and lasts one more attack. This applies to the Always Have a Kunai passive and to the Kunai Collector.",
     'Chefes mais fortes': "Stronger bosses",

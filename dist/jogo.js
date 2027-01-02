@@ -3515,6 +3515,7 @@
       "Da rodada 6 em diante, o chefe começa com uma criatura em campo.": "From round 6 on, the boss starts with a creature in play.",
       "Shinobi: a Caixa de Kunais também compra 1 carta a cada arremesso e custa 3.": "Shinobi: the Box of Kunais also draws 1 card with each throw and costs 3.",
       "Por 3 turnos: no início do seu turno, arremesse uma Kunai em um inimigo aleatório. Ela causa 1 de dano e não gasta sua arma.": "For 3 turns: at the start of your turn, throw a Kunai at a random enemy. It deals 1 damage and doesn't wear out your weapon.",
+      "Cada pagamento traz no máximo 1 arma.": "Each payment has at most 1 weapon.",
       "Classes mais fortes": "Stronger classes",
       "Shinobi: a Kunai agora é 1/2 e dura um ataque a mais. Vale para a passiva Sempre Tem uma Kunai e para a Colecionadora de Kunais.": "Shinobi: the Kunai is now 1/2 and lasts one more attack. This applies to the Always Have a Kunai passive and to the Kunai Collector.",
       "Chefes mais fortes": "Stronger bosses",
@@ -5746,6 +5747,7 @@
       "Da rodada 6 em diante, o chefe começa com uma criatura em campo.": "Desde la ronda 6, el jefe empieza con una criatura en juego.",
       "Shinobi: a Caixa de Kunais também compra 1 carta a cada arremesso e custa 3.": "Shinobi: la Caja de Kunais también roba 1 carta con cada lanzamiento y cuesta 3.",
       "Por 3 turnos: no início do seu turno, arremesse uma Kunai em um inimigo aleatório. Ela causa 1 de dano e não gasta sua arma.": "Por 3 turnos: al inicio de tu turno, haz un Lanzamiento de Kunai contra un enemigo aleatorio. Inflige 1 de daño y no gasta tu arma.",
+      "Cada pagamento traz no máximo 1 arma.": "Cada pago trae como máximo 1 arma.",
       "Classes mais fortes": "Clases más fuertes",
       "Shinobi: a Kunai agora é 1/2 e dura um ataque a mais. Vale para a passiva Sempre Tem uma Kunai e para a Colecionadora de Kunais.": "Shinobi: el Kunai ahora es 1/2 y dura un ataque más. Vale para la pasiva Siempre Hay un Kunai y para la Coleccionista de Kunais.",
       "Chefes mais fortes": "Jefes más fuertes",
@@ -6957,7 +6959,8 @@
         "Tirar uma carta do baralho agora é só na loja, e a opção aparece em toda visita, por 2 moedas.",
         "A loja mostra 4 opções por visita, e não mais 3. No contrato com Estoque Baixo, são 3.",
         "Por 1 moeda, dá para rolar a loja e trocar as opções, quantas vezes quiser. É preciso ter pelo menos 3 moedas.",
-        "A loja também abre depois da rodada 7. Ela e a da rodada 9 pagam 2 moedas cada (a da 9 pagava 4)."
+        "A loja também abre depois da rodada 7. Ela e a da rodada 9 pagam 2 moedas cada (a da 9 pagava 4).",
+        "Cada pagamento traz no máximo 1 arma."
       ]],
       ["Classes mais fortes", [
         "Shinobi: a Caixa de Kunais também compra 1 carta a cada arremesso e custa 3."
@@ -10612,8 +10615,11 @@
   };
   var freelas = (run2) => PRONTAS.filter((k) => k !== run2.cls).flatMap((k) => Object.keys(CLASSES[k].archetypes).filter((a) => ![CLASSES[k].novo?.arch, CLASSES[k].terceiro?.tipoNovo].includes(a)).map((arch) => ({ cls: k, arch, pool: cartasDe(arch, run2).filter(servePraTodos) }))).filter((f) => f.pool.length >= PACK_SIZE);
   function makePacks(run2, size = 3) {
+    const arma2 = (id) => CARDS[id].type === "arma";
     const monta = (arch, cartas) => {
-      const ids2 = shuffle(run2, cartas).slice(0, size);
+      const todas4 = shuffle(run2, cartas), uma = todas4.find(arma2), fila4 = todas4.filter((id) => !arma2(id) || id === uma);
+      if (arma2(fila4[0])) fila4.splice(2, 0, fila4.shift());
+      const ids2 = fila4.slice(0, size);
       if (rand(run2) < 0.4) ids2[1] = ids2[0];
       if (rand(run2) < 0.45) ids2[size - 1] = pick(run2, cartasDe("neutra", run2));
       return { arch, cards: ids2 };
