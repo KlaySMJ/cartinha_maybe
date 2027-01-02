@@ -368,7 +368,7 @@ Relatório: `docs/relatorio-fase-4.md`. Nenhuma regra mudou. Falas dos chefes e 
 Item 3 da Fase 5, pedido e aprovado por K. Tabela em `docs/regras.md`; medição em `docs/ascensao-proposta.md`.
 
 - **Mudou:** B também paga 1 moeda a menos; A põe uma criatura do chefe em campo nas rodadas 5 e 7 (eram três Fãs no Bis); A+ vale nas rodadas 3, 5 e 8 (eram 4 e 8); S tira 3 de vida (eram 2); S+ tira uma opção das duas ofertas de passiva; SSS tira 1 carta em todas as lutas (era +10 de vida no Rodolf) e não soma com A+.
-- **Ids antigos mantidos:** `mao` é a Anomalia, `fas` é a Casa Cheia nova e `final` é o Chefe Promovido, por causa das runs salvas.
+- **Ids antigos mantidos:** `mao` é a Anomalia, `fas` é a Papelada, `plantao` é o Chefe Enfurecido (trocados em 02/01/2027) e `final` é o Chefe Promovido, por causa das runs salvas.
 - **Medição:** lutas vencidas de 87% (F) a 65% (SSS), sem o salto que havia em SS. B e A quase não pesam (menos de 1 ponto, dentro da margem). O Caçador original é o que mais sofre no topo (48%).
 - **Falta:** `npm run treinar` e `npm run classificar`. O pagamento em moedas usa pesos nossos para as regras novas.
 
@@ -609,8 +609,27 @@ Pedido de K: jogadores simulados mais variados. Nenhuma regra ou carta mudou.
 - **Onde fica:** `ESTILOS`, em `tools/jogador.mjs`, agora com 16 perfis. Habilidade: aleatório, iniciante, distraído, casual, mediano, atento, equilibrado. Estratégia: agressivo, paciente, limpa-mesa, enxame, só carta grande, fiel ao tipo, baralho enxuto, colecionador, sem loja. Nomes e números são nossos.
 - **Comando:** `npm run estrategias -- 8 todas rapido --perfis=casual,mediano`. O relatório abre com um resumo por perfil.
 - **Medição (96 runs por perfil, nível rápido, margem de 10 pontos), runs vencidas / lutas vencidas:** aleatório 0/16, iniciante 0/34, distraído 0/46, casual 1/49, mediano 6/74, atento 19/80, equilibrado 60/95, agressivo 35/89, paciente 58/94, limpa-mesa 40/89, enxame 41/90, só carta grande 46/91, fiel ao tipo 31/88, baralho enxuto 73/97, colecionador 19/83, sem loja 46/93. Falta calibrar com gente jogando.
-- **Recusar pacote com 18 cartas ou mais (168 runs por opção, equilibrado):** sempre pegar 56%; recusar e remover a pior carta (regra atual) 71%; recusar sem remover 54%. A remoção grátis vale uns 18 pontos (margem de 9). Proposta, **não aplicada, falta K decidir**: remover carta só na loja.
+- **Recusar pacote com 18 cartas ou mais (168 runs por opção, equilibrado):** sempre pegar 56%; recusar e remover a pior carta (regra atual) 71%; recusar sem remover 54%. A remoção grátis vale uns 18 pontos (margem de 9). Virou a mudança da seção seguinte.
 - **"Alvo inválido":** o jogador simulado agora confere cada jogada antes de repetir o plano. O erro não foi reproduzido. O `referencia` deu os mesmos números de antes em 36 runs.
+
+## Papelada e Chefe Enfurecido (02/01/2027)
+
+Pedido de K: as regras que punham uma criatura do chefe em campo (Casa Cheia, A; Chefe de Plantão, SS) não davam dificuldade nem graça. K escolheu manter desde a rodada 1, com 2 Formulários. Publicado em 02/01/2027.
+
+- **Papelada (A, id `fas`):** `PAPELADA` Formulários entram no baralho em `mulligan`, depois da troca, para nunca virem na mão inicial. O Formulário é ficha, em `cards/fichas.js`, e aparece nas Neutras do compêndio.
+- **Chefe Enfurecido (SS, id `plantao`):** `enfurece`, em `deaths.js`. A mana máxima não passa de 7. Evento `furia`.
+- **Medição (144 runs por linha, nível rápido, quem perde continua; lutas vencidas, margem de uns 3 pontos):** F 94%; A sozinha 92 antes, 91 agora; SS sozinha 91 antes, 92 agora. Contrato SS inteiro: 77 antes, **69 agora**; com 1 Formulário 74; com as duas regras só da rodada 4 em diante 74. A queda está nas rodadas 2 e 3 (90→72 e 78→58). Pesos: .4 e .35.
+
+## Recusar por moeda e loja maior (02/01/2027)
+
+Pedidos de K, na branch `claude/recusar-por-moeda`, **ainda fora da main**.
+
+- **Recusar os três pacotes dá 1 moeda** (`MOEDA_RECUSA`) e não tira mais carta. Remover carta é só na loja, por 1 moeda.
+- **Loja com 4 opções** (`SHOP_OPTIONS`, eram 3). Remover uma carta aparece sempre, menos com o baralho no mínimo; escolha nossa. Estoque Baixo mostra 3.
+- **Rolar a loja por 1 moeda** (`rollShop`, em `run/shop.js`), quantas vezes quiser. Escolhas nossas: precisa de 3 moedas, para sobrarem 2; o que já foi usado não volta; saem primeiro as opções que não estavam à mostra; frase da atendente a confirmar.
+- **Loja também na rodada 7**, sugestão nossa a pedido de K. Paga 2, e a da 9 caiu de 4 para 2: o total segue 9.
+- **Medição (168 runs por opção, equilibrado, nível rápido, sem treinar de novo), runs vencidas:** sempre pegar 51%, recusar com 18 cartas ou mais 64%. Diferença de 14 pontos (margem de 9); com a regra antiga era de 15. **A moeda manteve quase toda a vantagem de recusar. Falta K decidir** se a remoção encarece. Shinobi: 29% pegando, 57% recusando (42 runs cada).
+- **Perfis:** os números da seção anterior são de antes desta mudança. `vitorias.js` não foi refeito.
 
 ## Depois
 

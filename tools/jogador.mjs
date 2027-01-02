@@ -9,7 +9,7 @@ import { act, attackTargets, canAttack, canHeroAttack, canOffer, canRetreat, fin
 import { enemyTurn, value } from '../src/engine/ai/index.js';
 import { shuffle } from '../src/engine/rng.js';
 import { chooseMission, leaveShop, quadroDe, refusePack, takePack, takePassive, takeSpecial, winBattle } from '../src/engine/run/index.js';
-import { useShop, whyNotShop } from '../src/engine/run/shop.js';
+import { podeRolar, rollShop, SHOP, useShop, whyNotShop } from '../src/engine/run/shop.js';
 import { chance } from '../src/data/contratos.js';
 
 export const NIVEIS = { rapido: { feixe: 6, finais: 4, respostas: 2, horizonte: 1 }, normal: { feixe: 12, finais: 8, respostas: 4, horizonte: 1 }, forte: { feixe: 24, finais: 14, respostas: 8, horizonte: 3 } };
@@ -58,7 +58,7 @@ export const PESOS = APRENDIDO.pesos;
 //   guloso: uma jogada por vez, sem planejar o turno nem pensar na resposta do inimigo. erro: chance de uma jogada qualquer. passa: chance de encerrar o turno antes da hora.
 //   plano: planeja com essa profundidade, no lugar do nível pedido; com finais 1, não pensa na resposta do inimigo. deslize: chance de jogar o turno como guloso.
 //   leigo: escolhe recompensas pelo que a carta mostra, sem os valores aprendidos no treino. sorte: recompensas e troca inicial ao acaso.
-//   fiel: segue o tipo de carta que já tem mais no baralho. enxuto: com esse tanto de cartas, recusa o pacote e tira a pior.
+//   fiel: segue o tipo de carta que já tem mais no baralho. enxuto: com esse tanto de cartas, recusa o pacote pela moeda e, na loja, primeiro tira a pior carta.
 //   paga: no quadro, prefere a missão mais difícil, que paga mais. semLoja: não compra nada.
 const texto = re => d => (re.test(d.text || '') ? 1 : 0), daDano = texto(/de dano|de ataque/i), dura = texto(/compre \d|recupere|cure|de vida/i), remove = texto(/de dano|destrua|veneno|congel|petrific/i);
 const corpo = d => (d.type === 'criatura' ? 1 : 0);
@@ -196,12 +196,15 @@ export const escolheUm = (run, modo) => (modo?.estilo.sorte ? qualquer(run.offer
 export const piorCarta = (run, modo) => melhor(run.deck.map(id => -vale(run, id, modo)));
 // Loja: usa primeiro as opções que costumam ajudar mais, enquanto houver moeda.
 export function fazCompras(run, modo) {
+  // Rola atrás da carta especial, que é o que mais ajuda, se ainda sobrar para pagá-la.
+  if (!modo?.estilo.leigo && !modo?.estilo.sorte) for (let i = 0; i < 2 && !run.offer.options.includes('especial') && run.moedas > SHOP.especial.cost && podeRolar(run); i++) rollShop(run);
   const maior = l => melhor(l.map(id => (CARDS[id]?.special ? -9 : vale(run, id, modo) + (modo?.tipo && CARDS[id]?.arch === modo.tipo ? .05 : 0)))), mostra = run.offer.show;
   const comum = l => { const i = l.map((id, n) => n).filter(n => !CARDS[l[n]].special); return algum(i); };
   const como = modo?.estilo.sorte
     ? { especial: () => qualquer(mostra.especial), vitrine: () => qualquer(mostra.vitrine), remover: () => qualquer(run.deck), marmita: () => 0, xerox: () => comum(run.deck), escuro: () => 0 }
     : { especial: () => melhor(mostra.especial.map(id => vale(run, id, modo))), vitrine: () => maior(mostra.vitrine), remover: () => piorCarta(run, modo), marmita: () => 0, xerox: () => maior(run.deck), escuro: () => 0 };
   const ordem = Object.keys(como); if (modo?.estilo.sorte) ordem.sort(() => sorte() - .5);
+  if (modo?.estilo.enxuto) ordem.sort((a, b) => (b === 'remover') - (a === 'remover'));
   for (const id of ordem) if (!whyNotShop(run, id)) useShop(run, id, como[id]());
 }
 export const trocaInicial = (b, modo) => b.sides.player.hand.filter(c => (modo?.estilo.sorte ? sorte() < .3 : CARDS[c.id].cost > 2 || CARDS[c.id].tribute)).map(c => c.uid);
@@ -215,7 +218,7 @@ export function escolheMissao(run, modo) {
 // Depois de uma luta: recebe tudo o que a rodada paga e escolhe a próxima missão. Devolve com a run em "missao" ou "vitoria".
 export function passaRodada(run, modo) {
   winBattle(run, {});
-  if (run.stage === 'pacote') { if (run.deck.length >= (modo?.estilo.enxuto ?? Infinity)) refusePack(run, piorCarta(run, modo)); else takePack(run, escolhePacote(run, modo)); }
+  if (run.stage === 'pacote') { if (run.deck.length >= (modo?.estilo.enxuto ?? Infinity)) refusePack(run); else takePack(run, escolhePacote(run, modo)); }
   if (run.stage === 'passiva') takePassive(run, escolheUm(run, modo));
   if (run.stage === 'especial') takeSpecial(run, escolheUm(run, modo));
   if (run.stage === 'loja') { if (!modo?.estilo.semLoja) fazCompras(run, modo); leaveShop(run); }

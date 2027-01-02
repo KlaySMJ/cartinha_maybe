@@ -111,5 +111,5 @@ test('loja de teste: mostra só as opções escolhidas, com as moedas pedidas, o
   const o = debugShop(run, ['vitrine', 'passiva', 'especial'], 8); assert.deepEqual(o.options, ['vitrine', 'passiva', 'especial']); assert.equal(run.moedas, 8);
   for (const id of o.options) assert.equal(o.show[id].length, 3);
   useShop(run, 'vitrine', 0); useShop(run, 'passiva', { sai: 0, entra: 0 }); useShop(run, 'especial', 0); assert.equal(run.moedas, 0);
-  assert.equal(debugShop(run).options.length, 3); assert.equal(run.moedas, 3);
+  assert.equal(debugShop(run).options.length, 4); assert.equal(run.moedas, 3);
 });

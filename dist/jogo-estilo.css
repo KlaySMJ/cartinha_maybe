@@ -2633,6 +2633,33 @@ svg .f {
   display: flex;
   gap: 35px;
 }
+.rola .moeda {
+  width: 30px;
+  height: 30px;
+  border-width: 4px;
+  vertical-align: middle;
+  margin-left: 6px;
+}
+.rola:disabled {
+  filter: grayscale(.9) brightness(.72);
+  cursor: default;
+}
+.prateleira.quatro {
+  gap: 20px;
+}
+.prateleira.quatro .prod {
+  width: 272px;
+  padding: 0 12px 86px;
+}
+.prateleira.quatro .viu {
+  width: 260px;
+  height: 224px;
+  margin: 0 -12px;
+}
+.prateleira.quatro .prod b {
+  margin: 16px 0 8px;
+  font-size: 28px;
+}
 .prod {
   position: relative;
   width: 360px;

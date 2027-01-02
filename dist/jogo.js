@@ -21,7 +21,10 @@
     sapo_ficha: criatura("Sapinho", "🐸", 0, 1, 1, { token: true, fine: "Ontem era guerreiro. Hoje tem um metro de língua." }),
     gosmicula: criatura("Gosmícula", "🫧", 0, 0, 1, { token: true, fine: "Se espirrar, vira duas." }),
     caixa: criatura("Caixa", "📦", 0, 0, 1, { token: true, fine: "Frágil. Este lado para cima. Ou não." }),
-    goblin_ficha: criatura("Goblin", "👺", 0, 1, 1, { token: true, tribe: "goblin", kw: ["Investida"], fine: "Chegou correndo. Não sabe para quê." })
+    goblin_ficha: criatura("Goblin", "👺", 0, 1, 1, { token: true, tribe: "goblin", kw: ["Investida"], fine: "Chegou correndo. Não sabe para quê." }),
+    formulario: magia("Formulário", "📄", 1, "Não faz nada.", { token: true, fine: "Preencher em três vias. A quarta é para reclamar das três.", play: () => {
+    } })
+    // da Papelada (contrato A)
   };
 
   // src/data/cards/neutras.js
@@ -1488,6 +1491,7 @@
       ex_ghost: ["Ghosting Ex", "On discard: summon a 1/1 Lil' Ghost."],
       bff: ["BFF", "On play: discard 1 card. Draw 1 card."],
       textao: ["Wall of Text", "Deal 3 damage to a random enemy. Shuffle 5 random cards from your discard pile into your deck."],
+      formulario: ["Form", "Does nothing."],
       substituto: ["Substitute", ""],
       hidra_ficha: ["Hydra", ""],
       rato_ficha: ["Rat", "On play: gains +1 attack for each other rat on your side."],
@@ -2635,8 +2639,9 @@
       "O chefe começa com 1 carta a mais.": "The boss starts with 1 extra card.",
       "Estoque Baixo": "Low Stock",
       "Loja com 2 opções e 1 moeda a menos.": "Shop with 2 options and 1 less coin.",
-      "Casa Cheia": "Full House",
-      "Chefe já com criatura nas rodadas 5 e 7.": "Boss has a creature on rounds 5 and 7.",
+      "Loja com 3 opções e 1 moeda a menos.": "Shop with 3 options and 1 less coin.",
+      "Papelada": "Paperwork",
+      "Em cada luta, 2 Formulários entram no seu baralho.": "Each battle, 2 Forms are added to your deck.",
       "Anomalia": "Anomaly",
       "Cada luta tem um efeito sorteado, que vale para você e para o chefe.": "Each battle has a random effect that applies to both you and the boss.",
       "Anomalia: {0}.": "Anomaly: {0}.",
@@ -2670,8 +2675,10 @@
       "Você começa cada luta com 3 de vida a menos.": "You start each battle with 3 less health.",
       "Treinamento Corrido": "Rushed Training",
       "Cada oferta de passiva mostra 2 opções em vez de 3.": "Each passive offer shows 2 options instead of 3.",
-      "Chefe de Plantão": "Boss on Call",
-      "Da rodada 6 em diante, o chefe começa com uma criatura em campo.": "From round 6 on, the boss starts with a creature in play.",
+      "Chefe Enfurecido": "Enraged Boss",
+      "{0} se enfureceu: comprou 2 cartas e ganhou 1 de mana máxima.": "{0} became enraged: drew 2 cards and gained 1 max mana.",
+      "O chefe se enfureceu!": "The boss is enraged!",
+      "Com metade da vida, o chefe compra 2 cartas e ganha 1 de mana máxima, uma vez por luta.": "At half health, the boss draws 2 cards and gains 1 max mana, once per battle.",
       "1 carta a menos em todas as lutas.": "1 less card in every battle.",
       "Chefe inimigo": "Enemy boss",
       "Seu herói": "Your hero",
@@ -3255,8 +3262,11 @@
       "Escolha seu pagamento": "Choose your payment",
       "Freela: {0}": "Freelancer: {0}",
       "Levar este": "Take this",
-      "Recusar e remover 1 carta do baralho": "Decline and remove 1 card from your deck",
-      "Recusar os três": "Decline all three",
+      "Recusar e ganhar {0} {0|moeda|moedas}": "Decline and get {0} {0|coin|coins}",
+      "Pagamento e loja": "Payment and shop",
+      "Recusar os três pagamentos agora dá 1 moeda, em vez de tirar uma carta do baralho.": "Declining the three payments now gives you 1 coin instead of removing a card from your deck.",
+      "Tirar uma carta do baralho agora é só na loja, e a opção aparece em toda visita, por 1 moeda.": "Removing a card is now only possible in the shop, and the option shows up on every visit, for 1 coin.",
+      "A loja mostra 4 opções por visita, e não mais 3. No contrato com Estoque Baixo, são 3.": "The shop shows 4 options per visit instead of 3. In contracts with Low Stock, it shows 3.",
       "O prêmio do boss": "The boss's prize",
       "Escolha uma passiva": "Choose a passive",
       "Escolha uma. Vale até o fim da run.": "Choose one. Lasts until the end of the run.",
@@ -3267,6 +3277,10 @@
       "É a última loja da run.": "It's the last shop of the run.",
       "A bolsa está vazia.": "The bag is empty.",
       "Atendente da guilda": "Guild clerk",
+      "Rolar a loja": "Reroll the shop",
+      "Embaralhei a prateleira. A moeda era pelo esforço.": "I shuffled the shelf. The coin was for the effort.",
+      "Por 1 moeda, dá para rolar a loja e trocar as opções, quantas vezes quiser. É preciso ter pelo menos 3 moedas.": "For 1 coin, you can reroll the shop and swap its options, as many times as you like. You need at least 3 coins.",
+      "A loja também abre depois da rodada 7. Ela e a da rodada 9 pagam 2 moedas cada (a da 9 pagava 4).": "The shop also opens after round 7. That one and the round 9 shop pay 2 coins each (round 9 used to pay 4).",
       "Seguir viagem": "Move on",
       "Escolha uma carta especial": "Choose a special card",
       "Bem-vindo à loja da Guilda. Tudo tem preço, menos a minha paciência.": "Welcome to the Guild shop. Everything has a price, except my patience.",
@@ -3307,7 +3321,6 @@
       "Fichas": "Tokens",
       "Remover 1 carta": "Remove 1 card",
       "Clique na carta que sai do baralho até o fim da run.": "Click the card that leaves your deck until the end of the run.",
-      "Voltar aos pagamentos": "Back to payments",
       "As regras do serviço de hoje.": "The rules of today's job.",
       "Contrato de classe {0}.": "Rank {0} contract.",
       "Cartas iniciais de hoje": "Today's starting cards",
@@ -3494,6 +3507,11 @@
       "Quando um Pedregulho dele mata uma criatura, restaura 1 de vida.": "When one of his Boulders kills a creature, restores 1 health.",
       "Uma vez por turno, quando sua arma quebrar, equipe uma Kunai 1/1.": "Once per turn, when your weapon breaks, equip a 1/1 Kunai.",
       "Se um efeito melhorar sua arma e você não tiver uma, equipe uma Kunai 1/1, que já recebe a melhoria. Seu herói sofre 1 de dano a menos ao atacar criaturas com uma arma.": "If an effect upgrades your weapon and you don't have one, equip a 1/1 Kunai, which gets the upgrade right away. Your hero takes 1 less damage when attacking creatures with a weapon.",
+      "O contrato A agora é a Papelada: 2 Formulários entram no seu baralho em toda luta. Eles custam 1 e não fazem nada.": "Contract A is now Paperwork: 2 Forms are added to your deck in every battle. They cost 1 and do nothing.",
+      "O contrato SS agora é o Chefe Enfurecido: uma vez por luta, com metade da vida, o chefe compra 2 cartas e ganha 1 de mana máxima.": "Contract SS is now Enraged Boss: once per battle, at half health, the boss draws 2 cards and gains 1 max mana.",
+      "Nenhum chefe começa mais com criatura em campo por causa do contrato.": "Contracts no longer make any boss start with a creature in play.",
+      "Chefe já com criatura nas rodadas 5 e 7.": "Boss has a creature on rounds 5 and 7.",
+      "Da rodada 6 em diante, o chefe começa com uma criatura em campo.": "From round 6 on, the boss starts with a creature in play.",
       "Classes mais fortes": "Stronger classes",
       "Shinobi: a Kunai agora é 1/2 e dura um ataque a mais. Vale para a passiva Sempre Tem uma Kunai e para a Colecionadora de Kunais.": "Shinobi: the Kunai is now 1/2 and lasts one more attack. This applies to the Always Have a Kunai passive and to the Kunai Collector.",
       "Chefes mais fortes": "Stronger bosses",
@@ -3702,6 +3720,7 @@
       ex_ghost: ["Ex Fantasma", "Al descartar: invoca un Fantasmita 1/1."],
       bff: ["BFF", "Al entrar: descarta 1 carta. Roba 1 carta."],
       textao: ["Testamento", "Inflige 3 de daño a un enemigo aleatorio. Baraja en tu mazo 5 cartas aleatorias de tu descarte."],
+      formulario: ["Formulario", "No hace nada."],
       substituto: ["Suplente", ""],
       hidra_ficha: ["Hidra", ""],
       rato_ficha: ["Rata", "Al entrar: recibe +1 de ataque por cada otra rata de tu lado."],
@@ -4849,8 +4868,9 @@
       "O chefe começa com 1 carta a mais.": "El jefe empieza con 1 carta más.",
       "Estoque Baixo": "Poco Stock",
       "Loja com 2 opções e 1 moeda a menos.": "Tienda con 2 opciones y 1 moneda menos.",
-      "Casa Cheia": "Casa Llena",
-      "Chefe já com criatura nas rodadas 5 e 7.": "Jefe con criatura en las rondas 5 y 7.",
+      "Loja com 3 opções e 1 moeda a menos.": "Tienda con 3 opciones y 1 moneda menos.",
+      "Papelada": "Papeleo",
+      "Em cada luta, 2 Formulários entram no seu baralho.": "En cada combate, 2 Formularios entran en tu mazo.",
       "Anomalia": "Anomalía",
       "Cada luta tem um efeito sorteado, que vale para você e para o chefe.": "Cada combate tiene un efecto al azar que vale para ti y para el jefe.",
       "Anomalia: {0}.": "Anomalía: {0}.",
@@ -4884,8 +4904,10 @@
       "Você começa cada luta com 3 de vida a menos.": "Empiezas cada combate con 3 de vida menos.",
       "Treinamento Corrido": "Capacitación Apurada",
       "Cada oferta de passiva mostra 2 opções em vez de 3.": "Cada oferta de pasiva muestra 2 opciones en vez de 3.",
-      "Chefe de Plantão": "Jefe de Turno",
-      "Da rodada 6 em diante, o chefe começa com uma criatura em campo.": "Desde la ronda 6, el jefe empieza con una criatura en juego.",
+      "Chefe Enfurecido": "Jefe Enfurecido",
+      "{0} se enfureceu: comprou 2 cartas e ganhou 1 de mana máxima.": "{0} se enfureció: robó 2 cartas y ganó 1 de maná máximo.",
+      "O chefe se enfureceu!": "¡El jefe se enfureció!",
+      "Com metade da vida, o chefe compra 2 cartas e ganha 1 de mana máxima, uma vez por luta.": "Con la mitad de la vida, el jefe roba 2 cartas y gana 1 de maná máximo, una vez por combate.",
       "1 carta a menos em todas as lutas.": "1 carta menos en todos los combates.",
       "Chefe inimigo": "Jefe enemigo",
       "Seu herói": "Tu héroe",
@@ -5469,8 +5491,11 @@
       "Escolha seu pagamento": "Elige tu pago",
       "Freela: {0}": "Freelance: {0}",
       "Levar este": "Llevar este",
-      "Recusar e remover 1 carta do baralho": "Rechazar y quitar 1 carta del mazo",
-      "Recusar os três": "Rechazar los tres",
+      "Recusar e ganhar {0} {0|moeda|moedas}": "Rechazar y ganar {0} {0|moneda|monedas}",
+      "Pagamento e loja": "Pago y tienda",
+      "Recusar os três pagamentos agora dá 1 moeda, em vez de tirar uma carta do baralho.": "Rechazar los tres pagos ahora da 1 moneda, en vez de quitar una carta del mazo.",
+      "Tirar uma carta do baralho agora é só na loja, e a opção aparece em toda visita, por 1 moeda.": "Quitar una carta ahora solo se puede en la tienda, y la opción aparece en cada visita, por 1 moneda.",
+      "A loja mostra 4 opções por visita, e não mais 3. No contrato com Estoque Baixo, são 3.": "La tienda muestra 4 opciones por visita, en vez de 3. En los contratos con Poco Stock, son 3.",
       "O prêmio do boss": "El premio del jefe",
       "Escolha uma passiva": "Elige una pasiva",
       "Escolha uma. Vale até o fim da run.": "Elige una. Vale hasta el final de la partida.",
@@ -5481,6 +5506,10 @@
       "É a última loja da run.": "Es la última tienda de la partida.",
       "A bolsa está vazia.": "La bolsa está vacía.",
       "Atendente da guilda": "Empleada del gremio",
+      "Rolar a loja": "Renovar la tienda",
+      "Embaralhei a prateleira. A moeda era pelo esforço.": "Barajé el estante. La moneda era por el esfuerzo.",
+      "Por 1 moeda, dá para rolar a loja e trocar as opções, quantas vezes quiser. É preciso ter pelo menos 3 moedas.": "Por 1 moneda, puedes renovar la tienda y cambiar las opciones, las veces que quieras. Hacen falta al menos 3 monedas.",
+      "A loja também abre depois da rodada 7. Ela e a da rodada 9 pagam 2 moedas cada (a da 9 pagava 4).": "La tienda también abre después de la ronda 7. Esa y la de la ronda 9 pagan 2 monedas cada una (la de la 9 pagaba 4).",
       "Seguir viagem": "Seguir viaje",
       "Escolha uma carta especial": "Elige una carta especial",
       "Bem-vindo à loja da Guilda. Tudo tem preço, menos a minha paciência.": "Te damos la bienvenida a la tienda del Gremio. Todo tiene precio, menos mi paciencia.",
@@ -5521,7 +5550,6 @@
       "Fichas": "Fichas",
       "Remover 1 carta": "Quitar 1 carta",
       "Clique na carta que sai do baralho até o fim da run.": "Haz clic en la carta que sale del mazo hasta el final de la partida.",
-      "Voltar aos pagamentos": "Volver a los pagos",
       "As regras do serviço de hoje.": "Las reglas del servicio de hoy.",
       "Contrato de classe {0}.": "Contrato de rango {0}.",
       "Cartas iniciais de hoje": "Cartas iniciales de hoy",
@@ -5708,6 +5736,11 @@
       "Quando um Pedregulho dele mata uma criatura, restaura 1 de vida.": "Cuando un Peñasco suyo mata a una criatura, restaura 1 de vida.",
       "Uma vez por turno, quando sua arma quebrar, equipe uma Kunai 1/1.": "Una vez por turno, cuando tu arma se rompa, equipa un Kunai 1/1.",
       "Se um efeito melhorar sua arma e você não tiver uma, equipe uma Kunai 1/1, que já recebe a melhoria. Seu herói sofre 1 de dano a menos ao atacar criaturas com uma arma.": "Si un efecto mejora tu arma y no tienes una, equipa un Kunai 1/1, que ya recibe la mejora. Tu héroe sufre 1 de daño menos al atacar criaturas con un arma.",
+      "O contrato A agora é a Papelada: 2 Formulários entram no seu baralho em toda luta. Eles custam 1 e não fazem nada.": "El contrato A ahora es Papeleo: 2 Formularios entran en tu mazo en cada combate. Cuestan 1 y no hacen nada.",
+      "O contrato SS agora é o Chefe Enfurecido: uma vez por luta, com metade da vida, o chefe compra 2 cartas e ganha 1 de mana máxima.": "El contrato SS ahora es Jefe Enfurecido: una vez por combate, con la mitad de la vida, el jefe roba 2 cartas y gana 1 de maná máximo.",
+      "Nenhum chefe começa mais com criatura em campo por causa do contrato.": "Ningún jefe empieza ya con una criatura en juego por el contrato.",
+      "Chefe já com criatura nas rodadas 5 e 7.": "Jefe con criatura en las rondas 5 y 7.",
+      "Da rodada 6 em diante, o chefe começa com uma criatura em campo.": "Desde la ronda 6, el jefe empieza con una criatura en juego.",
       "Classes mais fortes": "Clases más fuertes",
       "Shinobi: a Kunai agora é 1/2 e dura um ataque a mais. Vale para a passiva Sempre Tem uma Kunai e para a Colecionadora de Kunais.": "Shinobi: el Kunai ahora es 1/2 y dura un ataque más. Vale para la pasiva Siempre Hay un Kunai y para la Coleccionista de Kunais.",
       "Chefes mais fortes": "Jefes más fuertes",
@@ -6823,18 +6856,20 @@
 
   // src/data/contratos.js
   var CLASSES_CONTRATO = ["F", "E", "D", "C", "B", "A", "A+", "S", "S+", "SS", "SSS"];
-  var PLANTAO_ANTES = [5, 7];
+  var PAPELADA = 2;
   var CARACTERISTICAS = {
     vida: { nome: "Chefe Bem Alimentado", texto: "Chefes com +3 de vida.", peso: (r2) => r2 <= 4 ? 0.8 : 0.3 },
     fechado: { nome: "Envelope Lacrado", texto: "Um dos três pacotes vem fechado e mostra só o tipo.", peso: 0.04 },
     carta: { nome: "Mão Extra", texto: "O chefe começa com 1 carta a mais.", peso: 0.15 },
-    loja: { nome: "Estoque Baixo", texto: "Loja com 2 opções e 1 moeda a menos.", peso: 0.06, vale: (r2) => r2 > 3 },
-    fas: { nome: "Casa Cheia", texto: "Chefe já com criatura nas rodadas 5 e 7.", peso: (r2) => r2 === 7 ? 0.8 : 0.1, vale: (r2) => PLANTAO_ANTES.includes(r2) },
+    loja: { nome: "Estoque Baixo", texto: "Loja com 3 opções e 1 moeda a menos.", peso: 0.06, vale: (r2) => r2 > 3 },
+    fas: { nome: "Papelada", texto: "Em cada luta, 2 Formulários entram no seu baralho.", peso: 0.4 },
+    // o id é o da regra antiga, por causa das runs salvas
     mao: { nome: "Anomalia", texto: "Cada luta tem um efeito sorteado, que vale para você e para o chefe.", peso: 0.1 },
     // data/anomalias.js. O id é o da regra antiga, por causa das runs salvas
     fragil: { nome: "Plano de Saúde Básico", texto: "Você começa cada luta com 3 de vida a menos.", peso: 0.2 },
     passiva: { nome: "Treinamento Corrido", texto: "Cada oferta de passiva mostra 2 opções em vez de 3.", peso: 0.1, vale: (r2) => r2 > 1 },
-    plantao: { nome: "Chefe de Plantão", texto: "Da rodada 6 em diante, o chefe começa com uma criatura em campo.", peso: 0.35, vale: (r2, lista2) => r2 >= 6 && !(r2 === 7 && lista2.includes("fas")) },
+    plantao: { nome: "Chefe Enfurecido", texto: "Com metade da vida, o chefe compra 2 cartas e ganha 1 de mana máxima, uma vez por luta.", peso: 0.35 },
+    // id antigo também
     final: { nome: "Chefe Promovido", texto: "Cada chefe ganha também a passiva de outro chefe, sorteada.", peso: 0.5 }
     // data/promovidas.js
   };
@@ -6905,6 +6940,29 @@
 
   // src/data/notas.js
   var NOTAS = [{
+    dia: "2027-01-02",
+    novidades: [
+      ["Regras da luta", [
+        "O contrato A agora é a Papelada: 2 Formulários entram no seu baralho em toda luta. Eles custam 1 e não fazem nada.",
+        "O contrato SS agora é o Chefe Enfurecido: uma vez por luta, com metade da vida, o chefe compra 2 cartas e ganha 1 de mana máxima.",
+        "Nenhum chefe começa mais com criatura em campo por causa do contrato."
+      ]],
+      ["Pagamento e loja", [
+        "Recusar os três pagamentos agora dá 1 moeda, em vez de tirar uma carta do baralho.",
+        "Tirar uma carta do baralho agora é só na loja, e a opção aparece em toda visita, por 1 moeda.",
+        "A loja mostra 4 opções por visita, e não mais 3. No contrato com Estoque Baixo, são 3.",
+        "Por 1 moeda, dá para rolar a loja e trocar as opções, quantas vezes quiser. É preciso ter pelo menos 3 moedas.",
+        "A loja também abre depois da rodada 7. Ela e a da rodada 9 pagam 2 moedas cada (a da 9 pagava 4)."
+      ]]
+    ],
+    cartas: {},
+    passivas: {},
+    contrato: {
+      loja: { texto: "Loja com 2 opções e 1 moeda a menos." },
+      fas: { texto: "Chefe já com criatura nas rodadas 5 e 7." },
+      plantao: { texto: "Da rodada 6 em diante, o chefe começa com uma criatura em campo." }
+    }
+  }, {
     dia: "2027-01-01",
     novidades: [
       ["Regras da luta", [
@@ -7881,12 +7939,15 @@
   var PASSIVE_ROUNDS = [1, 5];
   var SPECIAL_ROUNDS = [3, 6, 9];
   var BOSS_ROUNDS = [5];
-  var SHOP_COINS = { 3: 2, 5: 3, 9: 4 };
-  var SHOP_OPTIONS = 3;
+  var SHOP_COINS = { 3: 2, 5: 3, 7: 2, 9: 2 };
+  var SHOP_ROLL = 1;
+  var SHOP_ROLL_SOBRA = 2;
+  var SHOP_OPTIONS = 4;
   var SHOP_HP = 3;
   var PACK_SIZE = 3;
   var QUADRO_ROUNDS = [2, 3, 4, 6, 7];
   var BEM_MAIS_DIFICIL = 5;
+  var MOEDA_RECUSA = 1;
   var MOEDA_RODADA = 1;
   var FREELA_FROM = 6;
   var FREELA_CHANCE = 0.5;
@@ -8721,7 +8782,18 @@
     if (b2.sides.player.hp <= 0) finish(b2, "enemy", "vida");
     else if (b2.sides.enemy.hp <= 0 && rise(b2)) return;
     else if (b2.sides.enemy.hp <= 0) finish(b2, "player", "vida");
-    else partem(b2);
+    else {
+      partem(b2);
+      enfurece(b2);
+    }
+  }
+  function enfurece(b2) {
+    const e2 = b2.sides.enemy;
+    if (!b2.regras?.includes("plantao") || e2.once.furia || e2.hp > Math.floor(e2.maxHp / 2)) return;
+    e2.once.furia = true;
+    e2.maxMana = Math.min(MAX_MANA, e2.maxMana + 1);
+    emit(b2, "furia", {}, t("{0} se enfureceu: comprou 2 cartas e ganhou 1 de mana máxima.", e2.name));
+    draw(b2, "enemy", 2);
   }
   function partem(b2) {
     const e2 = b2.sides.enemy, aviso = e2.passives.map((id) => PASSIVES[id].crown).find(Boolean);
@@ -10064,24 +10136,12 @@
     const out = p2.hand.filter((c) => uids2.includes(c.uid));
     p2.hand = p2.hand.filter((c) => !uids2.includes(c.uid));
     p2.hand.push(...p2.deck.splice(0, out.length));
-    p2.deck = shuffle(b2, [...p2.deck, ...out]);
+    p2.deck = shuffle(b2, [...p2.deck, ...out, ...b2.regras?.includes("fas") ? Array.from({ length: PAPELADA }, () => ({ uid: b2.nextUid++, id: "formulario" })) : []]);
     b2.phase = "main";
     emit(b2, "deal");
     if (b2.anomalia) emit(b2, "anomalia", { abre: true }, t("Anomalia: {0}.", anomalia(b2).nome));
     for (const s of ["player", "enemy"]) for (const id of b2.sides[s].passives) PASSIVES[id].onBattleStart?.(ctx(b2, s));
-    const r2 = ENEMIES[b2.enemyId].round;
-    if (b2.regras?.includes("plantao") && r2 >= 6 || b2.regras?.includes("fas") && PLANTAO_ANTES.includes(r2)) dePlantao(b2);
     startTurn(b2, "player");
-  }
-  function dePlantao(b2) {
-    const { deck } = b2.sides.enemy, i = deck.findIndex((c) => {
-      const d = CARDS[c.id];
-      return d.type === "criatura" && d.cost <= 3 && !d.tribute;
-    });
-    if (i >= 0) {
-      const [card] = deck.splice(i, 1);
-      summon(b2, "enemy", card.id, { card });
-    }
   }
 
   // src/engine/ai/index.js
@@ -10615,11 +10675,11 @@
     },
     especial: { cost: 4, name: t("Debaixo do balcão"), text: t("Escolha 1 entre 3 cartas especiais da sua classe."), pode: (run2) => makeSpecials({ ...run2 }).length > 0, sorteia: makeSpecials, usa: (run2, i, mostra) => leva(run2, da3(mostra, i)) }
   };
-  function makeShop(run2) {
+  function makeShop(run2, antes2 = null) {
     const max = Math.max(1, run2.moedas), quantas2 = run2.caracteristicas?.includes("loja") ? SHOP_OPTIONS - 1 : SHOP_OPTIONS;
-    const ids2 = shuffle(run2, Object.keys(SHOP).filter((id) => SHOP[id].cost <= max && (SHOP[id].pode?.(run2) ?? true))), barata = ids2.find((id) => SHOP[id].cost === 1);
-    const options = shuffle(run2, [barata, ...ids2.filter((id) => id !== barata).slice(0, quantas2 - 1)]);
-    return { options, used: [], bought: [], show: Object.fromEntries(options.filter((id) => SHOP[id].sorteia).map((id) => [id, SHOP[id].sorteia(run2)])) };
+    const ids2 = shuffle(run2, Object.keys(SHOP).filter((id) => !antes2?.used.includes(id) && SHOP[id].cost <= max && (SHOP[id].pode?.(run2) ?? true))), barata = ids2.includes("remover") ? "remover" : ids2.find((id) => SHOP[id].cost === 1);
+    const options = shuffle(run2, [barata, ...ids2.filter((id) => id !== barata).sort((a, b2) => !!antes2?.options.includes(a) - !!antes2?.options.includes(b2)).slice(0, quantas2 - 1)].filter(Boolean));
+    return { options, used: [...antes2?.used ?? []], bought: [...antes2?.bought ?? []], show: Object.fromEntries(options.filter((id) => SHOP[id].sorteia).map((id) => [id, SHOP[id].sorteia(run2)])) };
   }
   function whyNotShop(run2, id) {
     const o4 = run2.offer;
@@ -10627,6 +10687,12 @@
     if (o4.used.includes(id)) return t("Esgotado");
     if (run2.moedas < SHOP[id].cost) return t("Faltam moedas");
     return SHOP[id].pode?.(run2) ?? true ? "" : t("Não dá agora");
+  }
+  var podeRolar = (run2) => run2.moedas >= SHOP_ROLL + SHOP_ROLL_SOBRA && Object.keys(SHOP).some((id) => !run2.offer.used.includes(id) && SHOP[id].cost <= run2.moedas - SHOP_ROLL && (SHOP[id].pode?.(run2) ?? true));
+  function rollShop(run2) {
+    if (!podeRolar(run2)) throw new Error(t("Faltam moedas"));
+    run2.moedas -= SHOP_ROLL;
+    run2.offer = makeShop(run2, run2.offer);
   }
   function useShop(run2, id, escolha) {
     const why = whyNotShop(run2, id);
@@ -10751,11 +10817,8 @@
     run2.deck.push(...run2.offer[i].cards);
     afterPack(run2);
   }
-  function refusePack(run2, deckIndex) {
-    if (deckIndex !== null) {
-      if (run2.deck.length <= MIN_DECK) throw new Error(`O deck precisa de pelo menos ${MIN_DECK} cartas.`);
-      run2.deck.splice(deckIndex, 1);
-    }
+  function refusePack(run2) {
+    run2.moedas += MOEDA_RECUSA;
     afterPack(run2);
   }
   function takePassive(run2, i) {
@@ -13241,6 +13304,11 @@ ${caixas}<path d="M88 288q14-26 24-6t24-4 26 0 30-4" fill="none" stroke="#3d4aa8
 
   // src/ui/art/characters/neutras.js
   var neutras2 = {
+    formulario: () => prop("#5f6b7a", "#77859a", [
+      g("rotate(9 60 62)", r(30, 14, 62, 90, "#d9cfb8", 3)),
+      g("rotate(-5 60 62)", r(28, 14, 64, 92, "#fdf6e3", 3) + r(28, 14, 64, 15, "#4a7fc0", 3) + p("M36 21.500 H66", "none", 'stroke="#fff" stroke-width="4"') + [38, 50, 62].map((y) => r(35, y, 8, 8, "#fff", 1) + p(`M49 ${y + 4} H84`, "none", 'stroke="#9a8f86" stroke-width="3"')).join("") + p("M36 42 L39 45 L45 36", "none", 'stroke="#d8243c" stroke-width="3.5"') + p("M36 94 H62", "none", 'stroke="#9a8f86" stroke-width="2.5"')),
+      g("rotate(-14 78 88)", e(78, 86, 19, 13, "none", 'stroke="#d8243c" stroke-width="3.5"') + text(78, 90, 10, "3 VIAS", "#d8243c", "", 28))
+    ].join("")),
     aposentado: () => idPhoto("#6b5a7a", "#a594b5", [
       p("M10 124 Q14 96 42 90 H78 Q106 96 110 124Z", "#7a9a5c"),
       p("M60 96 V124", "none", 'stroke-dasharray="1 9" stroke-width="5"'),
@@ -18878,6 +18946,16 @@ ${runs ? "" : `<p>${t("Sua ficha está em branco. Termine uma run e ela começa 
       an2($2("#rival .figc"), [{ transform: "none" }, { transform: "translateY(18px) scale(1.14)", offset: 0.35 }, { transform: "translateY(6px) scale(1.04)", offset: 0.6 }, { transform: "none" }], { duration: 760 });
       await faixa(ev.texto, 1100);
     },
+    // Chefe Enfurecido: o retrato treme e avança, com uma faixa.
+    async furia(ev) {
+      som("dano_heroi");
+      treme2(8);
+      desenha(ev.snap);
+      papeis2(960, 60, ["#ff5a3c", "#ffb03a", "#c8283c"], 14);
+      usaHab();
+      an2($2("#rival .figc"), [{ transform: "none" }, { transform: "translateY(18px) scale(1.14)", offset: 0.35 }, { transform: "translateY(6px) scale(1.04)", offset: 0.6 }, { transform: "none" }], { duration: 760 });
+      await faixa(t("O chefe se enfureceu!"), 1100);
+    },
     // A falsa vitória: ele cai, tudo para, o "Quitado" começa a descer e o javali quebra a tela.
     async fall(ev) {
       desenha(ev.snap);
@@ -19590,21 +19668,21 @@ ${liberou3 ? `<div class="liberou fim"><b>${t("Baralho liberado: {0}", CLASSES[r
     pacotes: () => `${fundo("guilda")}<h1 style="left:0;right:0;top:60px;text-align:center">${t("Escolha seu pagamento")}</h1>${run.offer.map((p2, i) => `<div class="pac" style="left:${70 + i * 610}px"><div class="env"></div><div class="leq">${p2.cards.map((id, j) => {
       const onde = `left:${j * 178 + 12}px;top:${j === 1 ? 112 : 134}px;transform:rotate(${(j - 1) * 4}deg)`;
       return p2.fechado ? `<div class="mc lacrada" style="${onde}"><div class="carta guilda">${costas() || `<div class="costas">${us("cadeado")}</div>`}</div></div>` : mini(id, 0.6, `data-j="${j}"`).replace('style="', `style="${onde};`);
-    }).join("")}</div>${p2.freela ? `<div class="freela">${t("Freela: {0}", CLASSES[p2.freela].name)}</div>` : ""}<div class="plaq">${CLASSES[p2.freela || run.cls].archetypes[p2.arch]}</div><button class="btn" data-a="leva" data-v="${i}">${t("Levar este")}</button></div>`).join("")}<button class="btn sec men" data-a="recusa" style="left:960px;top:930px;translate:-50% 0;white-space:nowrap">${run.deck.length > MIN_DECK ? t("Recusar e remover 1 carta do baralho") : t("Recusar os três")}</button><button class="btn sec men" data-a="baralho" style="left:80px;top:930px">${t("Ver baralho")}</button>`,
+    }).join("")}</div>${p2.freela ? `<div class="freela">${t("Freela: {0}", CLASSES[p2.freela].name)}</div>` : ""}<div class="plaq">${CLASSES[p2.freela || run.cls].archetypes[p2.arch]}</div><button class="btn" data-a="leva" data-v="${i}">${t("Levar este")}</button></div>`).join("")}<button class="btn sec men" data-a="recusa" style="left:960px;top:930px;translate:-50% 0;white-space:nowrap">${t("Recusar e ganhar {0} {0|moeda|moedas}", MOEDA_RECUSA)}</button><button class="btn sec men" data-a="baralho" style="left:80px;top:930px">${t("Ver baralho")}</button>`,
     passiva: () => `${fundo("guilda")}<h1 style="left:0;right:0;top:60px;text-align:center">${run.offer.some((k) => PASSIVES[k].boss) ? t("O prêmio do boss") : t("Escolha uma passiva")}</h1><p style="left:0;right:0;top:142px;text-align:center">${run.offer.some((k) => PASSIVES[k].boss) ? t("Escolha uma. Vale até o fim da run.") : t("Vale até o fim da run.")}</p>${run.offer.map((k, i) => `<button class="rel ${PASSIVES[k].boss ? "boss" : ""}" data-a="pass" data-v="${i}" style="left:${745 + (i - (run.offer.length - 1) / 2) * 540}px"><div class="obj">${quadro2("p_" + k)}</div><b>${PASSIVES[k].name}</b><span>${marca4(PASSIVES[k].text)}</span></button>`).join("")}<div class="minhas"><b>${t("Você já tem")}</b>${[CLASSES[run.cls].passive, ...run.passives].map((k) => `<span class="tem" tabindex="0" data-ps="${k}"><i class="obj">${quadro2("p_" + k)}</i>${PASSIVES[k].name}</span>`).join("")}</div><button class="btn sec men" data-a="baralho" style="left:960px;top:996px;translate:-50% 0">${t("Ver baralho")}</button>`,
     loja: () => {
       const { bought: l2, options } = run.offer, n = run.moedas;
       return `${fundo("guilda")}<h1 style="left:70px;top:50px">${t("Loja da guilda")}</h1><div class="bolsa" aria-label="${t("{0} {0|moeda|moedas} na bolsa.", n)}">${moeda2(n)}<span>${n ? run.round < 9 ? t("O que sobrar fica na bolsa.") : t("É a última loja da run.") : t("A bolsa está vazia.")}</span></div>
-<div class="prateleira">${options.map((id) => {
+<div class="prateleira ${options.length > 3 ? "quatro" : ""}">${options.map((id) => {
         const o4 = SHOP[id], nao = whyNotShop(run, id);
         return `<button class="prod ${nao === t("Esgotado") ? "foi" : ""}" data-a="prod" data-v="${id}" ${nao ? "disabled" : ""}><div class="viu">${quadro2("loja_" + id)}</div><b>${o4.name}</b><span>${o4.text}</span><em aria-label="${t("{0} {0|moeda|moedas}", o4.cost)}">${nao && nao !== t("Esgotado") ? nao : moeda2(o4.cost)}</em>${nao === t("Esgotado") ? `<u>${t("Esgotado")}</u>` : ""}</button>`;
       }).join("")}</div>
 <div class="balcao"></div><div class="vende"><img src="${npc_atendente_default}" alt="${t("Atendente da guilda")}" draggable="false"></div><div class="fala">${falaLoja || FALAS2.oi}</div><div class="sacola">${l2.map((id) => mini(id, 0.42)).join("")}</div>
-<button class="btn" data-a="sai" style="left:645px;top:950px;translate:-50% 0;white-space:nowrap">${t("Seguir viagem")}</button><button class="btn sec men" data-a="baralho" style="left:80px;top:960px">${t("Ver baralho")}</button>${run.debug ? '<div class="barra-teste"><button class="btn sec men" data-a="outraLoja">Repor a loja</button><button class="btn sec men" data-a="testaLoja">Mudar o teste</button><button class="btn sec men" data-a="vePassivas">Ver o que mudou</button></div>' : ""}`;
+<button class="btn" data-a="sai" style="left:645px;top:950px;translate:-50% 0;white-space:nowrap">${t("Seguir viagem")}</button><button class="btn sec men rola" data-a="rola" ${podeRolar(run) ? "" : "disabled"} style="left:1050px;top:960px;translate:-50% 0;white-space:nowrap" aria-label="${t("Rolar a loja")}: ${t("{0} {0|moeda|moedas}", SHOP_ROLL)}">${t("Rolar a loja")} ${moeda2(SHOP_ROLL)}</button><button class="btn sec men" data-a="baralho" style="left:80px;top:960px">${t("Ver baralho")}</button>${run.debug ? '<div class="barra-teste"><button class="btn sec men" data-a="outraLoja">Repor a loja</button><button class="btn sec men" data-a="testaLoja">Mudar o teste</button><button class="btn sec men" data-a="vePassivas">Ver o que mudou</button></div>' : ""}`;
     },
     especial: () => `${fundo("guilda")}<h1 style="left:0;right:0;top:60px;text-align:center">${t("Escolha uma carta especial")}</h1><div class="especiais">${run.offer.map((id, i) => `<div>${mini(id, 1.2, `data-a="especial" data-v="${i}"`)}</div>`).join("")}</div><button class="btn sec men" data-a="baralho" style="left:960px;top:950px;translate:-50% 0">${t("Ver baralho")}</button>`
   };
-  var FALAS2 = { oi: t("Bem-vindo à loja da Guilda. Tudo tem preço, menos a minha paciência."), escuro: t("Não tem devolução. Está na placa. Atrás da placa."), remover: t("Deixa comigo. Essa carta nunca existiu."), marmita: t("Come tudo. O último herói deixou a salada, e deu no que deu."), vitrine: t("Boa escolha! Digo isso para todo mundo, mas hoje é verdade."), xerox: t("Saiu quentinha. Qual era a original mesmo?"), passiva: t("Troca feita. Assina aqui, aqui e no rodapé."), especial: t("Você não comprou isso aqui. E eu estava no almoço.") };
+  var FALAS2 = { oi: t("Bem-vindo à loja da Guilda. Tudo tem preço, menos a minha paciência."), escuro: t("Não tem devolução. Está na placa. Atrás da placa."), remover: t("Deixa comigo. Essa carta nunca existiu."), marmita: t("Come tudo. O último herói deixou a salada, e deu no que deu."), vitrine: t("Boa escolha! Digo isso para todo mundo, mas hoje é verdade."), xerox: t("Saiu quentinha. Qual era a original mesmo?"), passiva: t("Troca feita. Assina aqui, aqui e no rodapé."), rola: t("Embaralhei a prateleira. A moeda era pelo esforço."), especial: t("Você não comprou isso aqui. E eu estava no almoço.") };
   var falaLoja = "";
   function usaLoja(id, escolha) {
     const nova = useShop(run, id, escolha);
@@ -19741,7 +19819,7 @@ ${liberou3 ? `<div class="liberou fim"><b>${t("Baralho liberado: {0}", CLASSES[r
   function gruposDe(aba3) {
     if (aba3 === "inimigas") return Array.from({ length: LAST_ROUND }, (_, i) => [t("Rodada {0}", i + 1), Object.keys(ENEMIES).filter((id) => ENEMIES[id].round === i + 1)]);
     const todas4 = Object.keys(CARDS);
-    if (aba3 === "neutras") return [[t("Neutras"), semFicha(todas4.filter((id) => CARDS[id].arch === "neutra"))]];
+    if (aba3 === "neutras") return [[t("Neutras"), semFicha(todas4.filter((id) => CARDS[id].arch === "neutra" || id === "formulario"))]];
     const C = CLASSES[aba3], fichas2 = FICHAS[aba3], x = { novas: TESTE || liberado(aba3), terceiras: TESTE || tem3(aba3) }, solto = (id) => liberada(x, CARDS[id]);
     return [[t("Iniciais"), semFicha([...new Set(C.deck)])], ...["novo", "terceiro"].filter((k) => C[k] && x[k === "novo" ? "novas" : "terceiras"]).map((k) => [C[k].name, semFicha([...new Set(C[k].deck)])]), ...Object.entries(C.archetypes).filter(([k]) => tipoLiberado(x, C, k)).map(([k, n]) => [n, semFicha(todas4.filter((id) => CARDS[id].arch === k && !C.deck.includes(id) && !CARDS[id].inicial && !CARDS[id].token && solto(id)))]), ...[[t("Especiais ★"), semFicha(todas4.filter((id) => CARDS[id].special === aba3 && solto(id)))]].filter(([, l2]) => l2.length), [t("Fichas"), fichas2.filter((id) => solto(id) && (x.novas || !CARDS[id].novo))]];
   }
@@ -19868,12 +19946,9 @@ ${liberou3 ? `<div class="liberou fim"><b>${t("Baralho liberado: {0}", CLASSES[r
       segue();
     },
     recusa() {
-      if (run.deck.length > MIN_DECK) abre2(t("Remover 1 carta"), t("Clique na carta que sai do baralho até o fim da run."), grade(run.deck, true), t("Voltar aos pagamentos"));
-      else {
-        refusePack(run, null);
-        salva();
-        segue();
-      }
+      refusePack(run);
+      salva();
+      segue();
     },
     // Quadro, Serviço do Dia, Ficha da Guilda e ajustes
     aceita(i) {
@@ -20061,12 +20136,17 @@ ${liberou3 ? `<div class="liberou fim"><b>${t("Baralho liberado: {0}", CLASSES[r
       salva();
       segue();
     },
-    tira(id) {
-      if (run.stage === "loja") return usaLoja("remover", run.deck.indexOf(id));
-      refusePack(run, run.deck.indexOf(id));
+    rola() {
+      rollShop(run);
+      if (run.marcas) run.marcas.gastou = true;
       salva();
-      fechaCartas();
-      segue();
+      falaLoja = FALAS2.rola;
+      som("compra");
+      repinta("loja");
+      pulo(T_.querySelector(".vende img"));
+    },
+    tira(id) {
+      usaLoja("remover", run.deck.indexOf(id));
     },
     pass(i) {
       takePassive(run, +i);

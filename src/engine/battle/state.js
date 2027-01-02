@@ -3,12 +3,12 @@ import { t } from '../../idiomas/index.js';
 import { ANOMALIAS, anomalia } from '../../data/anomalias.js';
 import { CARDS } from '../../data/cards/index.js';
 import { CLASSES } from '../../data/classes/index.js';
-import { PLANTAO_ANTES } from '../../data/contratos.js';
+import { PAPELADA } from '../../data/contratos.js';
 import { ENEMIES } from '../../data/enemies/index.js';
 import { PASSIVES } from '../../data/passives/index.js';
 import { ENEMY_EXTRA_MANA, playerHp, START_HAND } from '../../data/config.js';
 import { shuffle } from '../rng.js';
-import { ctx, summon } from './effects.js';
+import { ctx } from './effects.js';
 import { emit } from './events.js';
 import { startTurn } from './turns.js';
 import { weaponState } from './weapons.js';
@@ -59,16 +59,11 @@ export function mulligan(b, uids) {
   const out = p.hand.filter(c => uids.includes(c.uid));
   p.hand = p.hand.filter(c => !uids.includes(c.uid));
   p.hand.push(...p.deck.splice(0, out.length));
-  p.deck = shuffle(b, [...p.deck, ...out]);
+  // Papelada: os Formulários entram depois da troca, para nunca virem na mão inicial.
+  p.deck = shuffle(b, [...p.deck, ...out, ...(b.regras?.includes('fas') ? Array.from({ length: PAPELADA }, () => ({ uid: b.nextUid++, id: 'formulario' })) : [])]);
   b.phase = 'main';
   emit(b, 'deal'); // a mão é distribuída antes de qualquer efeito de início de luta
   if (b.anomalia) emit(b, 'anomalia', { abre: true }, t('Anomalia: {0}.', anomalia(b).nome));
   for (const s of ['player', 'enemy']) for (const id of b.sides[s].passives) PASSIVES[id].onBattleStart?.(ctx(b, s));
-  const r = ENEMIES[b.enemyId].round; if ((b.regras?.includes('plantao') && r >= 6) || (b.regras?.includes('fas') && PLANTAO_ANTES.includes(r))) dePlantao(b);
   startTurn(b, 'player');
-}
-// Chefe de Plantão e Casa Cheia: uma criatura barata do baralho dele já começa em campo.
-function dePlantao(b) {
-  const { deck } = b.sides.enemy, i = deck.findIndex(c => { const d = CARDS[c.id]; return d.type === 'criatura' && d.cost <= 3 && !d.tribute; });
-  if (i >= 0) { const [card] = deck.splice(i, 1); summon(b, 'enemy', card.id, { card }); }
 }

@@ -10,17 +10,17 @@ export const CLASSES_CONTRATO = ['F', 'E', 'D', 'C', 'B', 'A', 'A+', 'S', 'S+', 
 // Uma por classe, na ordem: E tem só a primeira; SSS tem as dez.
 // peso: quanto ela tira da chance de vitória, em logit, nas lutas em que vale (número, ou função da rodada). Conferido com "npm run classificar -- 110 --nivel=5" e "--nivel=10". vale(rodada, lista): em quais lutas ela pesa; sem isso, em todas. A lista evita contar duas vezes regras que se sobrepõem.
 // A escada foi refeita em 29/12, medida em docs/ascensao-proposta.md. Os ids fas, mao e final são das regras antigas e ficaram por causa das runs salvas.
-export const PLANTAO_ANTES = [5, 7]; // rodadas da Casa Cheia
+export const PAPELADA = 2; // Formulários que entram no baralho em cada luta
 export const CARACTERISTICAS = {
   vida: { nome: 'Chefe Bem Alimentado', texto: 'Chefes com +3 de vida.', peso: r => (r <= 4 ? .8 : .3) },
   fechado: { nome: 'Envelope Lacrado', texto: 'Um dos três pacotes vem fechado e mostra só o tipo.', peso: .04 },
   carta: { nome: 'Mão Extra', texto: 'O chefe começa com 1 carta a mais.', peso: .15 },
-  loja: { nome: 'Estoque Baixo', texto: 'Loja com 2 opções e 1 moeda a menos.', peso: .06, vale: r => r > 3 },
-  fas: { nome: 'Casa Cheia', texto: 'Chefe já com criatura nas rodadas 5 e 7.', peso: r => (r === 7 ? .8 : .1), vale: r => PLANTAO_ANTES.includes(r) },
+  loja: { nome: 'Estoque Baixo', texto: 'Loja com 3 opções e 1 moeda a menos.', peso: .06, vale: r => r > 3 },
+  fas: { nome: 'Papelada', texto: 'Em cada luta, 2 Formulários entram no seu baralho.', peso: .4 }, // o id é o da regra antiga, por causa das runs salvas
   mao: { nome: 'Anomalia', texto: 'Cada luta tem um efeito sorteado, que vale para você e para o chefe.', peso: .1 }, // data/anomalias.js. O id é o da regra antiga, por causa das runs salvas
   fragil: { nome: 'Plano de Saúde Básico', texto: 'Você começa cada luta com 3 de vida a menos.', peso: .2 },
   passiva: { nome: 'Treinamento Corrido', texto: 'Cada oferta de passiva mostra 2 opções em vez de 3.', peso: .1, vale: r => r > 1 },
-  plantao: { nome: 'Chefe de Plantão', texto: 'Da rodada 6 em diante, o chefe começa com uma criatura em campo.', peso: .35, vale: (r, lista) => r >= 6 && !(r === 7 && lista.includes('fas')) },
+  plantao: { nome: 'Chefe Enfurecido', texto: 'Com metade da vida, o chefe compra 2 cartas e ganha 1 de mana máxima, uma vez por luta.', peso: .35 }, // id antigo também
   final: { nome: 'Chefe Promovido', texto: 'Cada chefe ganha também a passiva de outro chefe, sorteada.', peso: .5 }, // data/promovidas.js
 };
 export const ORDEM = Object.keys(CARACTERISTICAS);

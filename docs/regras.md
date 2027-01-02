@@ -159,9 +159,9 @@ São 10 rodadas. Nas rodadas 2, 3, 4, 6 e 7, o jogador escolhe entre dois chefes
 | 4 | 3 cartas | | 20 | 24 | 22 a 24 | 94% |
 | **5 (miniboss)** | 3 cartas | Passiva e loja (+3 moedas) | 23 | 26 | 26 | 85% |
 | 6 | 3 cartas | Carta especial | 26 | 28 | 22 a 24 | 94% |
-| 7 | 3 cartas | | 30 | 30 | 20 a 24 | 83% |
+| 7 | 3 cartas | Loja (+2 moedas) | 30 | 30 | 20 a 24 | 83% |
 | 8 | 3 cartas | | 33 | 32 | 30 | 90% |
-| 9 | 3 cartas | Carta especial e loja (+4 moedas) | 36 | 34 | 36 a 38 | 88% |
+| 9 | 3 cartas | Carta especial e loja (+2 moedas) | 36 | 34 | 36 a 38 | 88% |
 | **10 (boss)** | | Fim da run | 40 | 36 | 40, mais 15 do javali | 68% |
 
 \* Aceitando todos os pacotes e sem usar a loja. As metas multiplicadas dão cerca de 34%, ou 1 vitória em 3 runs.
@@ -171,7 +171,7 @@ São 10 rodadas. Nas rodadas 2, 3, 4, 6 e 7, o jogador escolhe entre dois chefes
 - Cada pacote segue um arquétipo e pode ter 2 cópias da mesma carta. Os 3 oferecidos são de arquétipos diferentes, sorteados entre os 4 da classe, mais o quinto e o sexto tipos, depois de liberados os baralhos deles (seções 2.4 e 2.5). **[S28]**
 - **Freela:** do pagamento da rodada 6 em diante, há 50% de chance de um dos três pacotes ser de outra classe. Ficam fora o quinto tipo e as cartas que dependem de arma ou de Scripts no baralho.
 - No máximo 1 carta neutra por pacote, com 45% de chance em cada pacote. **[S29]**
-- O jogador pode recusar os 3 e, em troca, remover 1 carta do deck.
+- O jogador pode recusar os 3 e, em troca, ganhar 1 moeda. Até 01/01/2027, a troca era remover 1 carta do deck; agora isso é só na loja.
 - Não há limite de cópias. Cada carta especial só aparece se ainda não foi obtida na run. **[S30]**
 - O deck nunca fica com menos de 8 cartas. **[S31]**
 
@@ -181,9 +181,9 @@ São 10 rodadas. Nas rodadas 2, 3, 4, 6 e 7, o jogador escolhe entre dois chefes
 - A primeira carta combina com o plano da run, se houver alguma: um tipo que tenha pelo menos 3 cartas no baralho. As outras saem por peso, com o mesmo critério. A tela não diz com o que a carta combina (pedido de K, 29/12).
 - A tela diz por que cada carta apareceu.
 
-**Bolsa de moedas:** as moedas ficam na run. A guilda paga 2 depois da rodada 3, 3 depois da 5 e 4 depois da 9, ao abrir a loja, e o que sobra vale na próxima. Além disso, toda rodada paga 1 moeda, menos a última, e contratos difíceis pagam mais (ver "Contratos").
+**Bolsa de moedas:** as moedas ficam na run. A guilda paga 2 depois da rodada 3, 3 depois da 5, 2 depois da 7 e 2 depois da 9 (eram 4 na 9, sem loja na 7), ao abrir a loja, e o que sobra vale na próxima. Além disso, toda rodada paga 1 moeda, menos a última, e contratos difíceis pagam mais (ver "Contratos").
 
-**Loja (depois das rodadas 3, 5 e 9):** 3 opções sorteadas das 7 abaixo, sempre com pelo menos uma de 1 moeda e nenhuma mais cara que a bolsa. Cada opção só pode ser usada uma vez por visita.
+**Loja (depois das rodadas 3, 5, 7 e 9):** 4 opções das 7 abaixo (eram 3). Remover uma carta aparece sempre (menos com o deck no mínimo de 8) e as outras são sorteadas, nenhuma mais cara que a bolsa. Há sempre pelo menos uma de 1 moeda. Cada opção só pode ser usada uma vez por visita.
 
 | Moedas | Opção | Efeito |
 |---|---|---|
@@ -197,6 +197,8 @@ São 10 rodadas. Nas rodadas 2, 3, 4, 6 e 7, o jogador escolhe entre dois chefes
 
 *Por que os preços mudaram:* antes, toda run tinha 9 moedas. Agora são de 9 a 11 para quem escolhe sempre o contrato mais fácil e de 14 a 16 para quem escolhe sempre o mais difícil (média de 300 runs simuladas por classe). Subiram as três opções que valem a run inteira; as baratas ficaram como estavam, para o troco continuar servindo.
 
+**Rolar a loja:** por 1 moeda, troca as opções por outras, quantas vezes o jogador quiser, desde que sobrem 2 moedas (ou seja, com 3 ou mais). O que já foi usado na visita não volta, e saem primeiro as opções que não estavam à mostra. Remover uma carta continua aparecendo.
+
 **Contratos**
 - **Nota da missão:** é a classe do contrato da run (a ascensão), igual em todas as lutas: F, E, D, C, B, A, A+, S, S+, SS ou SSS. A dificuldade de cada luta, que só define o pagamento, sai da chance de vitória medida no simulador para aquela classe contra aquele chefe (`src/data/vitorias.js`), corrigida pelas Características da Guilda em vigor.
 - **Pagamento pela dificuldade:** soma-se à moeda da rodada e usa a média de todas as classes, igual para todo mundo. Com chance de vitória abaixo de 38%, 3 a mais; de 38% a 79%, 2; de 80% a 90,4%, 1; acima disso, nada além da moeda da rodada. No contrato F, a Feiticeira vale 3 ao todo, e Medusa, Paladino e Arqueira, 2. A dificuldade não aparece como letra.
@@ -209,12 +211,12 @@ São 10 rodadas. Nas rodadas 2, 3, 4, 6 e 7, o jogador escolhe entre dois chefes
 | E | Chefe Bem Alimentado | Chefes com +3 de vida. |
 | D | Envelope Lacrado | Um dos três pacotes vem fechado e mostra só o tipo. |
 | C | Mão Extra | O chefe começa com 1 carta a mais. |
-| B | Estoque Baixo | A loja mostra 2 opções e paga 1 moeda a menos. |
-| A | Casa Cheia | Nas rodadas 5 e 7, o chefe começa com uma criatura de custo até 3 em campo. |
+| B | Estoque Baixo | A loja mostra 3 opções (1 a menos) e paga 1 moeda a menos. |
+| A | Papelada | Em cada luta, 2 Formulários entram no seu baralho, depois da troca inicial. Formulário: magia, custo 1, não faz nada. Jogado, vai para o descarte e volta se o baralho recomeçar. |
 | A+ | Anomalia | Cada luta tem um efeito sorteado, que vale para você e para o chefe. |
 | S | Plano de Saúde Básico | Você começa cada luta com 3 de vida a menos. |
 | S+ | Treinamento Corrido | As duas ofertas de passiva mostram 2 opções. A segunda ainda traz pelo menos uma de boss; a troca da loja continua com 3. |
-| SS | Chefe de Plantão | Da rodada 6 em diante, o chefe começa com uma criatura de custo até 3 em campo. |
+| SS | Chefe Enfurecido | Uma vez por luta, quando o chefe fica com metade da vida ou menos, ele compra 2 cartas e ganha 1 de mana máxima, sem passar do limite de 7. |
 | SSS | Chefe Promovido | Cada chefe ganha também a passiva de outro chefe, sorteada. |
 
 **Anomalias (A+):** uma por luta, sorteada pela semente da run, sem repetir na mesma run. A missão mostra qual é, e na luta ela fica no ícone abaixo do nome da missão.
@@ -1204,7 +1206,7 @@ Tudo aqui foi decidido nas nossas conversas:
 - O herói só pode ser atacado com a mesa vazia.
 - A recompensa é um pacote de 3 cartas em todas as rodadas, em vez de 1 carta.
 - A vida do jogador cresce por rodada, em vez de ser sempre 30.
-- É possível recusar o pacote e remover 1 carta.
+- É possível recusar o pacote e ganhar 1 moeda.
 - Equipamentos também podem ir em criaturas inimigas.
 - Cada classe tem uma passiva própria, e há cerca de 10 cartas neutras.
 

@@ -1,8 +1,8 @@
-// Loja: a cada visita, 3 opções sorteadas das 7. Cada uma só pode ser usada uma vez. As moedas ficam na bolsa da run (run.moedas).
+// Loja: a cada visita, 4 opções: remover uma carta, que sempre aparece, e mais 3 sorteadas. Cada uma só pode ser usada uma vez. As moedas ficam na bolsa da run (run.moedas).
 // Preços revistos em 27/12: com a bolsa, o quadro e os contratos difíceis, a run rende mais que as 9 moedas de antes.
 import { t } from '../../idiomas/index.js';
 import { CARDS } from '../../data/cards/index.js';
-import { BOSS_ROUNDS, MIN_DECK, SHOP_HP, SHOP_OPTIONS } from '../../data/config.js';
+import { BOSS_ROUNDS, MIN_DECK, SHOP_HP, SHOP_OPTIONS, SHOP_ROLL, SHOP_ROLL_SOBRA } from '../../data/config.js';
 import { pick, shuffle } from '../rng.js';
 import { cartasDe, daClasse, makeBossPassives, makePassives, makeSpecials, shopCard } from './rewards.js';
 
@@ -23,11 +23,12 @@ export const SHOP = {
 };
 
 // Sempre há pelo menos uma opção de 1 moeda, para o troco servir para algo. O que custa mais que a bolsa não aparece.
-export function makeShop(run) {
+// antes: a oferta que está sendo rolada. O que já foi usado não volta nesta visita, e o que não estava nela tem preferência.
+export function makeShop(run, antes = null) {
   const max = Math.max(1, run.moedas), quantas = run.caracteristicas?.includes('loja') ? SHOP_OPTIONS - 1 : SHOP_OPTIONS; // Estoque Baixo
-  const ids = shuffle(run, Object.keys(SHOP).filter(id => SHOP[id].cost <= max && (SHOP[id].pode?.(run) ?? true))), barata = ids.find(id => SHOP[id].cost === 1);
-  const options = shuffle(run, [barata, ...ids.filter(id => id !== barata).slice(0, quantas - 1)]);
-  return { options, used: [], bought: [], show: Object.fromEntries(options.filter(id => SHOP[id].sorteia).map(id => [id, SHOP[id].sorteia(run)])) };
+  const ids = shuffle(run, Object.keys(SHOP).filter(id => !antes?.used.includes(id) && SHOP[id].cost <= max && (SHOP[id].pode?.(run) ?? true))), barata = ids.includes('remover') ? 'remover' : ids.find(id => SHOP[id].cost === 1); // no baralho mínimo não há o que remover
+  const options = shuffle(run, [barata, ...ids.filter(id => id !== barata).sort((a, b) => !!antes?.options.includes(a) - !!antes?.options.includes(b)).slice(0, quantas - 1)].filter(Boolean));
+  return { options, used: [...(antes?.used ?? [])], bought: [...(antes?.bought ?? [])], show: Object.fromEntries(options.filter(id => SHOP[id].sorteia).map(id => [id, SHOP[id].sorteia(run)])) };
 }
 // Por que a opção não pode ser usada agora. Vazio quando pode.
 export function whyNotShop(run, id) {
@@ -36,6 +37,12 @@ export function whyNotShop(run, id) {
   if (o.used.includes(id)) return t('Esgotado');
   if (run.moedas < SHOP[id].cost) return t('Faltam moedas');
   return (SHOP[id].pode?.(run) ?? true) ? '' : t('Não dá agora');
+}
+// Rolar a loja: troca as opções por outras. Pode repetir enquanto houver moeda.
+export const podeRolar = run => run.moedas >= SHOP_ROLL + SHOP_ROLL_SOBRA && Object.keys(SHOP).some(id => !run.offer.used.includes(id) && SHOP[id].cost <= run.moedas - SHOP_ROLL && (SHOP[id].pode?.(run) ?? true));
+export function rollShop(run) {
+  if (!podeRolar(run)) throw new Error(t('Faltam moedas'));
+  run.moedas -= SHOP_ROLL; run.offer = makeShop(run, run.offer);
 }
 export function useShop(run, id, escolha) {
   const why = whyNotShop(run, id);

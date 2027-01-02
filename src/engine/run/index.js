@@ -7,7 +7,7 @@ import { PASSIVES } from '../../data/passives/index.js';
 import { anomaliaDe } from '../../data/anomalias.js';
 import { promovidaDe } from '../../data/promovidas.js';
 import { caracteristicasDe, chance, CLASSES_CONTRATO, pagaMais } from '../../data/contratos.js';
-import { BEM_MAIS_DIFICIL, BOSS_ROUNDS, LAST_ROUND, MIN_DECK, MOEDA_RODADA, PASSIVE_ROUNDS, PACK_SIZE, QUADRO_ROUNDS, SHOP_COINS, SPECIAL_ROUNDS } from '../../data/config.js';
+import { BEM_MAIS_DIFICIL, BOSS_ROUNDS, LAST_ROUND, MIN_DECK, MOEDA_RECUSA, MOEDA_RODADA, PASSIVE_ROUNDS, PACK_SIZE, QUADRO_ROUNDS, SHOP_COINS, SPECIAL_ROUNDS } from '../../data/config.js';
 import { pick, shuffle } from '../rng.js';
 import { makeBossPassives, makePacks, makePassives, makeSpecials } from './rewards.js';
 import { makeShop, SHOP } from './shop.js';
@@ -100,13 +100,7 @@ function nextRound(run) {
   run.round++; run.extra = 0; run.stage = run.quadro?.[run.round] ? 'quadro' : 'missao';
 }
 export function takePack(run, i) { run.deck.push(...run.offer[i].cards); afterPack(run); }
-export function refusePack(run, deckIndex) {
-  if (deckIndex !== null) {
-    if (run.deck.length <= MIN_DECK) throw new Error(`O deck precisa de pelo menos ${MIN_DECK} cartas.`);
-    run.deck.splice(deckIndex, 1);
-  }
-  afterPack(run);
-}
+export function refusePack(run) { run.moedas += MOEDA_RECUSA; afterPack(run); } // tirar carta do baralho, só na loja
 export function takePassive(run, i) { run.passives.push(run.offer[i]); afterPassive(run); }
 export function takeSpecial(run, i) { run.deck.push(run.offer[i]); afterSpecial(run); }
 export function leaveShop(run) { nextRound(run); }

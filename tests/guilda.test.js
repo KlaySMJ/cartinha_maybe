@@ -8,6 +8,7 @@ import { DEBUG, SHOP_COINS } from '../src/data/config.js';
 import { ENEMIES } from '../src/data/enemies/index.js';
 import { PASSIVES } from '../src/data/passives/index.js';
 import * as B from '../src/engine/battle/index.js';
+import { checkEnd } from '../src/engine/battle/deaths.js';
 import { newCreature } from '../src/engine/battle/state.js';
 import { achou, confere, contaNova, fichaNova, olha, progresso, registra } from '../src/engine/conquistas.js';
 import { fechaRun, funcionario, nivelLiberado, perfilDe, resumoDoDia, somaFolha } from '../src/engine/ficha.js';
@@ -85,12 +86,21 @@ test('Características: cada uma muda o que diz', () => {
   assert.equal(cria('lobo', 'carta').sides.enemy.hand.length, 4); assert.equal(cria('lobo').sides.enemy.hand.length, 3);
   assert.equal(cria('lobo', 'fragil').sides.player.maxHp, 15);
   assert.equal(B.createBattle({ deck: Array(12).fill('cavaleiro'), enemyId: 'lince', caracteristicas: ['mao', 'final'] }).sides.player.hand.length, 3); // nenhuma das duas tira carta
-  for (const [k, vale] of [['plantao', r => r >= 6], ['fas', r => r === 5 || r === 7]]) for (const id of Object.keys(ENEMIES)) { const b = cria(id, k); B.mulligan(b, []); const n = b.sides.enemy.board.length, base = cria(id); B.mulligan(base, []); assert.equal(n - base.sides.enemy.board.length, vale(ENEMIES[id].round) ? 1 : 0, id); }
+  for (let seed = 1; seed < 30; seed++) { // Papelada: dois Formulários, nunca na mão inicial, e jogar um só gasta a mana
+    const b = B.createBattle({ deck: Array(12).fill('cavaleiro'), enemyId: 'lobo', seed, caracteristicas: ['fas'] }); B.mulligan(b, b.sides.player.hand.map(c => c.uid)); const p = b.sides.player;
+    assert.ok(p.hand.every(c => c.id !== 'formulario')); assert.equal(p.deck.filter(c => c.id === 'formulario').length, 2); assert.equal(p.deck.length, 11); assert.ok(b.sides.enemy.deck.every(c => c.id !== 'formulario'));
+    p.hand.push(p.deck.splice(p.deck.findIndex(c => c.id === 'formulario'), 1)[0]); p.mana = 1; B.playCard(b, 'player', p.hand.at(-1).uid); assert.equal(p.mana, 0); assert.equal(p.discard.at(-1).id, 'formulario');
+  }
+  for (const id of Object.keys(ENEMIES)) for (const k of ['plantao', null]) { // Chefe Enfurecido: uma vez, ao chegar à metade
+    const b = cria(id, k); B.mulligan(b, []); const e = b.sides.enemy, meio = Math.floor(e.maxHp / 2), n = e.hand.length, m = e.maxMana;
+    e.hp = meio + 1; checkEnd(b); assert.equal(e.hand.length, n); e.hp = meio; checkEnd(b); checkEnd(b); assert.deepEqual([e.hand.length, e.maxMana], k ? [n + 2, m + 1] : [n, m], id);
+  }
+  { const b = cria('lobo', 'plantao'); B.mulligan(b, []); const e = b.sides.enemy; e.maxMana = 7; e.hp = 1; checkEnd(b); assert.equal(e.maxMana, 7); }
   for (const [nivel, dif] of [[3, 0], [4, 1]]) { const run = ate(newRun(7, 'hacker', { nivel }), 3, 'pacote'), tinha = run.moedas; ate(run, 3, 'loja'); assert.equal(run.moedas - tinha, SHOP_COINS[3] - dif); }
   for (const [nivel, n] of [[7, 3], [8, 2]]) for (let s = 1; s < 20; s++) { const run = ate(newRun(s, 'cacador', { nivel }), 5, 'passiva'); assert.equal(run.offer.length, n); assert.ok(run.offer.some(id => PASSIVES[id].boss)); }
   for (let s = 1; s < 60; s++) {
     assert.equal(makePacks(newRun(s, 'hacker', { nivel: 2 })).filter(p => p.fechado).length, 1); assert.ok(makePacks(newRun(s, 'hacker', { nivel: 1 })).every(p => !p.fechado));
-    const loja = newRun(s, 'hacker', { nivel: 4 }); Object.assign(loja, { round: 5, moedas: 4, passives: ['colete'] }); assert.equal(makeShop(loja).options.length, 2);
+    const loja = newRun(s, 'hacker', { nivel: 4 }); Object.assign(loja, { round: 5, moedas: 4, passives: ['colete'] }); assert.equal(makeShop(loja).options.length, 3);
     const p = newRun(s, 'hacker', { nivel: 8 }); assert.equal(makePassives(p).length, 2); p.passives = ['colete']; assert.equal(makePassives(p).length, 3);
   }
   assert.equal(ORDEM.length, 10); assert.ok(Object.values(CARACTERISTICAS).every(c => c.nome && c.texto && (typeof c.peso === 'function' ? c.peso(1) > 0 && c.peso(9) > 0 : c.peso > 0)));

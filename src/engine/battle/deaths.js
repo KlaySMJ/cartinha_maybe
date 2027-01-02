@@ -1,5 +1,6 @@
 // Mortes, efeitos de "Ao morrer" e fim da luta.
 import { t } from '../../idiomas/index.js';
+import { MAX_MANA } from '../../data/config.js';
 import { PASSIVES } from '../../data/passives/index.js';
 import { ativa, ctx, draw, heal, removeEquip, sweepBoards, syncHorda } from './effects.js';
 import { emit } from './events.js';
@@ -58,7 +59,14 @@ export function checkEnd(b) {
   if (b.sides.player.hp <= 0) finish(b, 'enemy', 'vida'); // empate também é derrota
   else if (b.sides.enemy.hp <= 0 && rise(b)) return;
   else if (b.sides.enemy.hp <= 0) finish(b, 'player', 'vida');
-  else partem(b);
+  else { partem(b); enfurece(b); }
+}
+// Chefe Enfurecido (contrato SS): uma vez por luta, com metade da vida ou menos.
+function enfurece(b) {
+  const e = b.sides.enemy;
+  if (!b.regras?.includes('plantao') || e.once.furia || e.hp > Math.floor(e.maxHp / 2)) return;
+  e.once.furia = true; e.maxMana = Math.min(MAX_MANA, e.maxMana + 1);
+  emit(b, 'furia', {}, t('{0} se enfureceu: comprou 2 cartas e ganhou 1 de mana máxima.', e.name)); draw(b, 'enemy', 2);
 }
 // Rodolf: a coroa se parte com dois terços e com um terço da vida. A fase não volta, mesmo que ele se cure.
 function partem(b) {

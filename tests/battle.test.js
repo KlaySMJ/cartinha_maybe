@@ -8,6 +8,7 @@ import { draw } from '../src/engine/battle/effects.js';
 import { enemyTurn } from '../src/engine/ai/index.js';
 import { resolveDeaths } from '../src/engine/battle/deaths.js';
 import { battleSeed, enemyOf, newRun, refusePack, takePack } from '../src/engine/run/index.js';
+import { makeShop, podeRolar, rollShop, useShop } from '../src/engine/run/shop.js';
 import { makePacks, makePassives } from '../src/engine/run/rewards.js';
 
 // Luta controlada: mesa vazia, mão escolhida e 7 de mana.
@@ -231,12 +232,28 @@ test('recompensas: 3 pacotes de 3, no máximo 1 neutra, 2 passivas da classe e 1
   }
 });
 
-test('recusar pacote remove 1 carta, mas o deck nunca fica abaixo de 8', () => {
-  const run = newRun(3);
-  run.offer = makePacks(run); refusePack(run, 0);
-  assert.equal(run.deck.length, 9);
-  run.deck.length = 8;
-  assert.throws(() => refusePack(run, 0));
+test('recusar pacote dá 1 moeda e não mexe no baralho', () => {
+  const run = newRun(3), deck = [...run.deck], moedas = run.moedas;
+  run.offer = makePacks(run); refusePack(run);
+  assert.deepEqual(run.deck, deck); assert.equal(run.moedas, moedas + 1); assert.notEqual(run.stage, 'pacote');
+});
+
+test('rolar a loja custa 1 moeda, troca as opções e não devolve o que já foi usado', () => {
+  for (let s = 1; s <= 60; s++) {
+    const run = newRun(s, 'cacador'); Object.assign(run, { round: 7, moedas: 6, passives: ['colete'] }); run.offer = makeShop(run);
+    const antes = run.offer.options.filter(id => id !== 'remover'); useShop(run, 'remover', 0); rollShop(run);
+    assert.equal(run.moedas, 4); assert.ok(!run.offer.options.includes('remover')); assert.ok(run.offer.options.some(id => !antes.includes(id)));
+    rollShop(run); assert.equal(run.moedas, 3); rollShop(run); assert.equal(run.moedas, 2);
+    assert.ok(!podeRolar(run)); assert.throws(() => rollShop(run)); assert.deepEqual(run.offer.used, ['remover']);
+  }
+});
+
+test('a loja sempre oferece remover uma carta, menos com o baralho no mínimo', () => {
+  for (let s = 1; s <= 60; s++) for (const nivel of [0, 4]) {
+    const run = newRun(s, 'cacador', { nivel }); Object.assign(run, { round: 5, moedas: 4, passives: ['colete'] });
+    const { options } = makeShop(run); assert.ok(options.includes('remover')); assert.equal(new Set(options).size, options.length);
+    run.deck.length = 8; assert.ok(!makeShop(run).options.includes('remover'));
+  }
 });
 
 test('recomeçar a luta salva repete a mesma mão e o mesmo deck', () => {

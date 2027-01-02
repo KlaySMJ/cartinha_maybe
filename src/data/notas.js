@@ -5,6 +5,29 @@
 // Campos da carta: name, cost, atk, hp, dur, kw, text, pede (condição para liberar) e arte (desenho antigo, em src/ui/art/characters/antigas.js).
 // Os textos são traduzidos por src/idiomas, como os outros. Passiva secreta não entra: a surpresa é dela.
 export const NOTAS = [{
+  dia: '2027-01-02',
+  novidades: [
+    ['Regras da luta', [
+      'O contrato A agora é a Papelada: 2 Formulários entram no seu baralho em toda luta. Eles custam 1 e não fazem nada.',
+      'O contrato SS agora é o Chefe Enfurecido: uma vez por luta, com metade da vida, o chefe compra 2 cartas e ganha 1 de mana máxima.',
+      'Nenhum chefe começa mais com criatura em campo por causa do contrato.',
+    ]],
+    ['Pagamento e loja', [
+      'Recusar os três pagamentos agora dá 1 moeda, em vez de tirar uma carta do baralho.',
+      'Tirar uma carta do baralho agora é só na loja, e a opção aparece em toda visita, por 1 moeda.',
+      'A loja mostra 4 opções por visita, e não mais 3. No contrato com Estoque Baixo, são 3.',
+      'Por 1 moeda, dá para rolar a loja e trocar as opções, quantas vezes quiser. É preciso ter pelo menos 3 moedas.',
+      'A loja também abre depois da rodada 7. Ela e a da rodada 9 pagam 2 moedas cada (a da 9 pagava 4).',
+    ]],
+  ],
+  cartas: {},
+  passivas: {},
+  contrato: {
+    loja: { texto: 'Loja com 2 opções e 1 moeda a menos.' },
+    fas: { texto: 'Chefe já com criatura nas rodadas 5 e 7.' },
+    plantao: { texto: 'Da rodada 6 em diante, o chefe começa com uma criatura em campo.' },
+  },
+}, {
   dia: '2027-01-01',
   novidades: [
     ['Regras da luta', [
