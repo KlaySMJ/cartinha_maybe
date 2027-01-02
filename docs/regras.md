@@ -1291,7 +1291,7 @@ Para as recompensas funcionarem, foi preciso criar cartas e passivas que não es
 | Arremesso | Jogar a Arma Fora | Magia comum | 2 | Quebre sua arma. Cause o ataque dela +2 a uma criatura inimiga. O dano que sobrar atinge o herói inimigo. |
 | Arremesso | Colecionadora de Kunais | Criatura | 2 | 2/3. Uma vez por turno, quando sua arma quebrar, equipe uma Kunai 1/2. |
 | Arremesso | Malabarista de Facas | Criatura | 3 | 3/3. Quando você faz um Arremesso, cause 1 de dano a um inimigo aleatório. |
-| Arremesso | Caixa de Kunais | Magia de campo | 2 | Por 3 turnos: no início do seu turno, arremesse uma Kunai em um inimigo aleatório. Ela causa 1 de dano e não gasta sua arma. |
+| Arremesso | Caixa de Kunais | Magia de campo | 3 | Por 3 turnos: no início do seu turno, arremesse uma Kunai em um inimigo aleatório. Ela causa 1 de dano e não gasta sua arma. Depois, compre 1 carta. |
 
 | Passiva | Texto |
 |---|---|

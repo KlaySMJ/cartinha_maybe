@@ -47,7 +47,7 @@ test('Colecionadora, Malabarista, Caixa de Kunais e Cinto Cheio', () => {
   x.joga(0, [x.f[0].uid]); assert.deepEqual([x.p.weapon.id, x.p.weapon.atk, x.p.weapon.dur], ['kunai', 1, 2]); x.p.weapon.dur = 1; x.joga(1, [x.f[0].uid]); assert.equal(x.p.weapon, null, 'só uma vez por turno');
   x = setup('shinobi', { hand: ['bumerangue'], mine: ['colecionadora'], foes: ['trollpai'], weapon: 'kunai', passives: ['cinto'] }); x.p.weapon.dur = 1; x.joga(0, [x.f[0].uid]); assert.deepEqual([x.p.weapon.atk, x.p.weapon.dur], [2, 2]);
   x = setup('shinobi', { hand: ['bumerangue'], mine: ['malabarista'], foes: ['trollpai'], weapon: 'katana' }); const total = () => x.e.hp + x.f[0].hp, t = total(); x.joga(0, [x.f[0].uid]); assert.equal(total(), t - 5);
-  x = setup('shinobi', { hand: ['caixa_kunais'], weapon: 'katana' }); x.joga(0); const hp = x.e.hp; x.e.hand = []; x.e.deck = Array.from({ length: 9 }, (_, i) => ({ uid: 800 + i, id: 'orc' })); B.endTurn(x.b); x.e.hand = []; B.endTurn(x.b); assert.equal(x.e.hp, hp - 1); assert.equal(x.p.weapon.dur, 2);
+  x = setup('shinobi', { hand: ['caixa_kunais'], weapon: 'katana' }); x.joga(0); const baralho = x.p.deck.length; const hp = x.e.hp; x.e.hand = []; x.e.deck = Array.from({ length: 9 }, (_, i) => ({ uid: 800 + i, id: 'orc' })); B.endTurn(x.b); x.e.hand = []; B.endTurn(x.b); assert.equal(x.e.hp, hp - 1); assert.equal(x.p.weapon.dur, 2); assert.equal(x.p.deck.length, baralho - 2); // a compra do turno e a da Caixa
 });
 test('Meditação Guiada: só o primeiro ataque do herói sai sem troco', () => {
   const x = setup('shinobi', { foes: ['orc'], weapon: 'martelo', passives: ['meditacao'] }); x.f[0].hp = 30; const hp = x.p.hp;

@@ -268,8 +268,9 @@
       if (!g2.side.weapon && g2.once()) g2.equipWeapon("kunai");
     } }),
     malabarista: criatura("Malabarista de Facas", "🤹", 3, 3, 3, { arch: "arremesso", text: "Quando você faz um Arremesso, cause 1 de dano a um inimigo aleatório.", fine: "Começou com dez facas e dez dedos. Ainda tem as facas.", onThrow: (g2) => g2.damage(g2.randomFoe(), 1) }),
-    caixa_kunais: campo("Caixa de Kunais", "🧰", 2, "Por 3 turnos: no início do seu turno, arremesse uma Kunai em um inimigo aleatório. Ela causa 1 de dano e não gasta sua arma.", { arch: "arremesso", turns: 3, fine: "Contém 12 unidades. Contou 11? Olhe para trás.", onStart: (g2) => {
+    caixa_kunais: campo("Caixa de Kunais", "🧰", 3, "Por 3 turnos: no início do seu turno, arremesse uma Kunai em um inimigo aleatório. Ela causa 1 de dano e não gasta sua arma. Depois, compre 1 carta.", { arch: "arremesso", turns: 3, fine: "Contém 12 unidades. Contou 11? Olhe para trás.", onStart: (g2) => {
       g2.throwAt(g2.randomFoe(), { kunai: true });
+      g2.draw(1);
     } })
   };
 
@@ -1574,7 +1575,7 @@
       jogar_fora: ["Toss the Weapon", "Break your weapon. Deal its attack +2 as damage to an enemy creature. Excess damage hits the enemy hero."],
       colecionadora: ["Kunai Collector", "Once per turn, when your weapon breaks, equip a 1/2 Kunai."],
       malabarista: ["Knife Juggler", "When you make a Throw, deal 1 damage to a random enemy."],
-      caixa_kunais: ["Box of Kunais", "For 3 turns: at the start of your turn, throw a Kunai at a random enemy. It deals 1 damage and doesn't wear out your weapon."],
+      caixa_kunais: ["Box of Kunais", "For 3 turns: at the start of your turn, throw a Kunai at a random enemy. It deals 1 damage and doesn't wear out your weapon. Then draw 1 card."],
       popup_ficha: ["Pop-up", ""],
       folha_ficha: ["Crumpled Paper", ""],
       ping: ["Ping", "Deal 3 damage to an enemy."],
@@ -3512,6 +3513,8 @@
       "Nenhum chefe começa mais com criatura em campo por causa do contrato.": "Contracts no longer make any boss start with a creature in play.",
       "Chefe já com criatura nas rodadas 5 e 7.": "Boss has a creature on rounds 5 and 7.",
       "Da rodada 6 em diante, o chefe começa com uma criatura em campo.": "From round 6 on, the boss starts with a creature in play.",
+      "Shinobi: a Caixa de Kunais também compra 1 carta a cada arremesso e custa 3.": "Shinobi: the Box of Kunais also draws 1 card with each throw and costs 3.",
+      "Por 3 turnos: no início do seu turno, arremesse uma Kunai em um inimigo aleatório. Ela causa 1 de dano e não gasta sua arma.": "For 3 turns: at the start of your turn, throw a Kunai at a random enemy. It deals 1 damage and doesn't wear out your weapon.",
       "Classes mais fortes": "Stronger classes",
       "Shinobi: a Kunai agora é 1/2 e dura um ataque a mais. Vale para a passiva Sempre Tem uma Kunai e para a Colecionadora de Kunais.": "Shinobi: the Kunai is now 1/2 and lasts one more attack. This applies to the Always Have a Kunai passive and to the Kunai Collector.",
       "Chefes mais fortes": "Stronger bosses",
@@ -3803,7 +3806,7 @@
       jogar_fora: ["Tirar el Arma", "Rompe tu arma. Inflige su ataque +2 a una criatura enemiga. El daño que sobre golpea al héroe enemigo."],
       colecionadora: ["Coleccionista de Kunais", "Una vez por turno, cuando tu arma se rompa, equipa un Kunai 1/2."],
       malabarista: ["Malabarista de Cuchillos", "Cuando haces un Lanzamiento, inflige 1 de daño a un enemigo aleatorio."],
-      caixa_kunais: ["Caja de Kunais", "Por 3 turnos: al inicio de tu turno, haz un Lanzamiento de Kunai contra un enemigo aleatorio. Inflige 1 de daño y no gasta tu arma."],
+      caixa_kunais: ["Caja de Kunais", "Por 3 turnos: al inicio de tu turno, haz un Lanzamiento de Kunai contra un enemigo aleatorio. Inflige 1 de daño y no gasta tu arma. Después, roba 1 carta."],
       popup_ficha: ["Pop-up", ""],
       folha_ficha: ["Papel Arrugado", ""],
       ping: ["Ping", "Inflige 3 de daño a un enemigo."],
@@ -5741,6 +5744,8 @@
       "Nenhum chefe começa mais com criatura em campo por causa do contrato.": "Ningún jefe empieza ya con una criatura en juego por el contrato.",
       "Chefe já com criatura nas rodadas 5 e 7.": "Jefe con criatura en las rondas 5 y 7.",
       "Da rodada 6 em diante, o chefe começa com uma criatura em campo.": "Desde la ronda 6, el jefe empieza con una criatura en juego.",
+      "Shinobi: a Caixa de Kunais também compra 1 carta a cada arremesso e custa 3.": "Shinobi: la Caja de Kunais también roba 1 carta con cada lanzamiento y cuesta 3.",
+      "Por 3 turnos: no início do seu turno, arremesse uma Kunai em um inimigo aleatório. Ela causa 1 de dano e não gasta sua arma.": "Por 3 turnos: al inicio de tu turno, haz un Lanzamiento de Kunai contra un enemigo aleatorio. Inflige 1 de daño y no gasta tu arma.",
       "Classes mais fortes": "Clases más fuertes",
       "Shinobi: a Kunai agora é 1/2 e dura um ataque a mais. Vale para a passiva Sempre Tem uma Kunai e para a Colecionadora de Kunais.": "Shinobi: el Kunai ahora es 1/2 y dura un ataque más. Vale para la pasiva Siempre Hay un Kunai y para la Coleccionista de Kunais.",
       "Chefes mais fortes": "Jefes más fuertes",
@@ -6953,9 +6958,14 @@
         "A loja mostra 4 opções por visita, e não mais 3. No contrato com Estoque Baixo, são 3.",
         "Por 1 moeda, dá para rolar a loja e trocar as opções, quantas vezes quiser. É preciso ter pelo menos 3 moedas.",
         "A loja também abre depois da rodada 7. Ela e a da rodada 9 pagam 2 moedas cada (a da 9 pagava 4)."
+      ]],
+      ["Classes mais fortes", [
+        "Shinobi: a Caixa de Kunais também compra 1 carta a cada arremesso e custa 3."
       ]]
     ],
-    cartas: {},
+    cartas: {
+      caixa_kunais: { cost: 2, text: "Por 3 turnos: no início do seu turno, arremesse uma Kunai em um inimigo aleatório. Ela causa 1 de dano e não gasta sua arma." }
+    },
     passivas: {},
     contrato: {
       loja: { texto: "Loja com 2 opções e 1 moeda a menos." },

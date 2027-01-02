@@ -19,8 +19,13 @@ export const NOTAS = [{
       'Por 1 moeda, dá para rolar a loja e trocar as opções, quantas vezes quiser. É preciso ter pelo menos 3 moedas.',
       'A loja também abre depois da rodada 7. Ela e a da rodada 9 pagam 2 moedas cada (a da 9 pagava 4).',
     ]],
+    ['Classes mais fortes', [
+      'Shinobi: a Caixa de Kunais também compra 1 carta a cada arremesso e custa 3.',
+    ]],
   ],
-  cartas: {},
+  cartas: {
+    caixa_kunais: { cost: 2, text: 'Por 3 turnos: no início do seu turno, arremesse uma Kunai em um inimigo aleatório. Ela causa 1 de dano e não gasta sua arma.' },
+  },
   passivas: {},
   contrato: {
     loja: { texto: 'Loja com 2 opções e 1 moeda a menos.' },

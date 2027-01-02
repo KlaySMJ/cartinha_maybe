@@ -631,6 +631,15 @@ Pedidos de K, publicados por ordem dele em 02/01.
 - **Medição (168 runs por opção, equilibrado, nível rápido, sem treinar de novo), runs vencidas, sempre pegar / recusar com 18 cartas ou mais:** regra antiga 56/71; recusa por 1 moeda e remoção a 1, com a loja nova, 51/64; **remoção a 2 (publicada) 48/67**, diferença de 19 pontos (margem de 9). O preço não reduziu a vantagem de recusar. Só a recusa sem prêmio empatou (56/54, na loja antiga). **Falta K decidir** se muda de novo. Shinobi: 29% pegando, 62% recusando (42 runs cada).
 - **Perfis:** os números da seção anterior são de antes desta mudança. `vitorias.js` não foi refeito.
 
+## Shinobi: armas encalhadas e Caixa de Kunais (02/01/2027)
+
+- **Caixa de Kunais, a pedido de K:** também compra 1 carta a cada turno, junto com o dano da Kunai (3 no total), e custa 3 (era 2). Medição (660 lutas pareadas, 2 cópias a mais, margem de 5): de -9 para +7.
+- **O que puxa o Shinobi para baixo (8.400 lutas, rodadas 6 a 10, recompensas sorteadas):** excesso de armas. 40% delas terminam a luta na mão (criaturas 6%, magias 11%). Vitórias com até 4 armas no baralho 60%; 5 ou 6, 51%; 7 ou 8, 43%; 9 ou 10, 33%.
+- **Duas cópias a mais, nas mesmas 660 lutas (margem de 5):** Yari -13, Treino na Cachoeira -11, Nunchaku -11, Garantia Estendida -10, Caixa de Kunais -9 (antes da mudança); Mestre da Furtividade -4, Aprendiz do Clã +4, Acertou, Ganhou +6, Especialista em Cofres +14.
+- **Trocar de arma comprar 1 carta: recusado por K** (subia de 37% para 53% das runs).
+- **1 arma por pacote: não aplicado, falta K decidir** (300 runs: 37% para 45%; pegando tudo, 21% para 33%). Yari e Nunchaku com 2 de ataque somam 3 pontos, dentro da margem.
+- **Recusar sem moeda, com a loja nova:** 65% das runs, contra 67% com a moeda. A moeda não é a causa da vantagem de recusar.
+
 ## Depois
 
 - **Ajustes pontuais:** feitos.
