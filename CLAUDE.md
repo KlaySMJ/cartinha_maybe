@@ -604,7 +604,7 @@ Escolha de K para reforçar o Shinobi, que caiu com o primeiro turno sem compra.
 
 ## Papelada e Chefe Enfurecido (02/01/2027)
 
-Pedido de K: as regras que punham uma criatura do chefe em campo (Casa Cheia, A; Chefe de Plantão, SS) não davam dificuldade nem graça. K escolheu manter desde a rodada 1, com 2 Formulários. **Falta publicar: só no ramo de testes.**
+Pedido de K: as regras que punham uma criatura do chefe em campo (Casa Cheia, A; Chefe de Plantão, SS) não davam dificuldade nem graça. K escolheu manter desde a rodada 1, com 2 Formulários. Publicado em 02/01/2027.
 
 - **Papelada (A, id `fas`):** `PAPELADA` Formulários entram no baralho em `mulligan`, depois da troca, para nunca virem na mão inicial. O Formulário é ficha, em `cards/fichas.js`, e aparece nas Neutras do compêndio.
 - **Chefe Enfurecido (SS, id `plantao`):** `enfurece`, em `deaths.js`. A mana máxima não passa de 7. Evento `furia`.
