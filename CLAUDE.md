@@ -608,7 +608,8 @@ Pedido de K: jogadores simulados mais variados. Nenhuma regra ou carta mudou.
 
 - **Onde fica:** `ESTILOS`, em `tools/jogador.mjs`, agora com 16 perfis. Habilidade: aleatório, iniciante, distraído, casual, mediano, atento, equilibrado. Estratégia: agressivo, paciente, limpa-mesa, enxame, só carta grande, fiel ao tipo, baralho enxuto, colecionador, sem loja. Nomes e números são nossos.
 - **Comando:** `npm run estrategias -- 8 todas rapido --perfis=casual,mediano`. O relatório abre com um resumo por perfil.
-- **Prévia (24 runs por perfil; 60 em casual, mediano e atento), lutas vencidas:** casual 48%, mediano 73%, atento 79%, equilibrado 95%. Falta a medição maior e calibrar com gente jogando.
+- **Medição (96 runs por perfil, nível rápido, margem de 10 pontos), runs vencidas / lutas vencidas:** aleatório 0/16, iniciante 0/34, distraído 0/46, casual 1/49, mediano 6/74, atento 19/80, equilibrado 60/95, agressivo 35/89, paciente 58/94, limpa-mesa 40/89, enxame 41/90, só carta grande 46/91, fiel ao tipo 31/88, baralho enxuto 73/97, colecionador 19/83, sem loja 46/93. Falta calibrar com gente jogando.
+- **Recusar pacote com 18 cartas ou mais (168 runs por opção, equilibrado):** sempre pegar 56%; recusar e remover a pior carta (regra atual) 71%; recusar sem remover 54%. A remoção grátis vale uns 18 pontos (margem de 9). Proposta, **não aplicada, falta K decidir**: remover carta só na loja.
 - **"Alvo inválido":** o jogador simulado agora confere cada jogada antes de repetir o plano. O erro não foi reproduzido. O `referencia` deu os mesmos números de antes em 36 runs.
 
 ## Depois
