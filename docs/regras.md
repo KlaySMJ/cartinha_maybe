@@ -210,11 +210,11 @@ São 10 rodadas. Nas rodadas 2, 3, 4, 6 e 7, o jogador escolhe entre dois chefes
 | D | Envelope Lacrado | Um dos três pacotes vem fechado e mostra só o tipo. |
 | C | Mão Extra | O chefe começa com 1 carta a mais. |
 | B | Estoque Baixo | A loja mostra 2 opções e paga 1 moeda a menos. |
-| A | Casa Cheia | Nas rodadas 5 e 7, o chefe começa com uma criatura de custo até 3 em campo. |
+| A | Papelada | Em cada luta, 2 Formulários entram no seu baralho, depois da troca inicial. Formulário: magia, custo 1, não faz nada. Jogado, vai para o descarte e volta se o baralho recomeçar. |
 | A+ | Anomalia | Cada luta tem um efeito sorteado, que vale para você e para o chefe. |
 | S | Plano de Saúde Básico | Você começa cada luta com 3 de vida a menos. |
 | S+ | Treinamento Corrido | As duas ofertas de passiva mostram 2 opções. A segunda ainda traz pelo menos uma de boss; a troca da loja continua com 3. |
-| SS | Chefe de Plantão | Da rodada 6 em diante, o chefe começa com uma criatura de custo até 3 em campo. |
+| SS | Chefe Enfurecido | Uma vez por luta, quando o chefe fica com metade da vida ou menos, ele compra 2 cartas e ganha 1 de mana máxima, sem passar do limite de 7. |
 | SSS | Chefe Promovido | Cada chefe ganha também a passiva de outro chefe, sorteada. |
 
 **Anomalias (A+):** uma por luta, sorteada pela semente da run, sem repetir na mesma run. A missão mostra qual é, e na luta ela fica no ícone abaixo do nome da missão.

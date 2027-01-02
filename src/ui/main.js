@@ -608,6 +608,11 @@ const MOSTRA = {
     som('chefe_rodolf', .9); treme(ev.fase > 1 ? 12 : 8); desenha(ev.snap); papeis(960, 60, ['#d9a53a', '#a8752a', '#ffe08a', '#c8283c'], 16); usaHab();
     an($('#rival .figc'), [{ transform: 'none' }, { transform: 'translateY(18px) scale(1.14)', offset: .35 }, { transform: 'translateY(6px) scale(1.04)', offset: .6 }, { transform: 'none' }], { duration: 760 }); await faixa(ev.texto, 1100);
   },
+  // Chefe Enfurecido: o retrato treme e avança, com uma faixa.
+  async furia(ev) {
+    som('dano_heroi'); treme(8); desenha(ev.snap); papeis(960, 60, ['#ff5a3c', '#ffb03a', '#c8283c'], 14); usaHab();
+    an($('#rival .figc'), [{ transform: 'none' }, { transform: 'translateY(18px) scale(1.14)', offset: .35 }, { transform: 'translateY(6px) scale(1.04)', offset: .6 }, { transform: 'none' }], { duration: 760 }); await faixa(t('O chefe se enfureceu!'), 1100);
+  },
   // A falsa vitória: ele cai, tudo para, o "Quitado" começa a descer e o javali quebra a tela.
   async fall(ev) {
     desenha(ev.snap); const F = $('#rival .figc'); figura = '_caido'; if (golpe) recolhe(); await esp(200); calaMusica(true); som('gaveta'); preparaMusica('musica_javali');
@@ -909,7 +914,7 @@ const semFicha = l => l.sort((x, y) => !!CARDS[x].descoberta - !!CARDS[y].descob
 function gruposDe(aba) {
   if (aba === 'inimigas') return Array.from({ length: LAST_ROUND }, (_, i) => [t('Rodada {0}', i + 1), Object.keys(ENEMIES).filter(id => ENEMIES[id].round === i + 1)]);
   const todas = Object.keys(CARDS);
-  if (aba === 'neutras') return [[t('Neutras'), semFicha(todas.filter(id => CARDS[id].arch === 'neutra'))]];
+  if (aba === 'neutras') return [[t('Neutras'), semFicha(todas.filter(id => CARDS[id].arch === 'neutra' || id === 'formulario'))]];
   const C = CLASSES[aba], fichas = FICHAS[aba], x = { novas: TESTE || liberado(aba), terceiras: TESTE || tem3(aba) }, solto = id => liberada(x, CARDS[id]); // cada baralho e o tipo dele só aparecem depois de liberados
   return [[t('Iniciais'), semFicha([...new Set(C.deck)])], ...['novo', 'terceiro'].filter(k => C[k] && x[k === 'novo' ? 'novas' : 'terceiras']).map(k => [C[k].name, semFicha([...new Set(C[k].deck)])]), ...Object.entries(C.archetypes).filter(([k]) => tipoLiberado(x, C, k)).map(([k, n]) => [n, semFicha(todas.filter(id => CARDS[id].arch === k && !C.deck.includes(id) && !CARDS[id].inicial && !CARDS[id].token && solto(id)))]), ...[[t('Especiais ★'), semFicha(todas.filter(id => CARDS[id].special === aba && solto(id)))]].filter(([, l]) => l.length), [t('Fichas'), fichas.filter(id => solto(id) && (x.novas || !CARDS[id].novo))]];
 }

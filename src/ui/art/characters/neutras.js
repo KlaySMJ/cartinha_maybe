@@ -1,6 +1,11 @@
 import { dot, e, eyes, flat, g, idPhoto, INK, p, prop, r, text } from '../shared.js';
 import { human } from './bases.js';
 export const neutras = {
+  formulario: () => prop('#5f6b7a', '#77859a', [
+    g('rotate(9 60 62)', r(30, 14, 62, 90, '#d9cfb8', 3)), g('rotate(-5 60 62)', r(28, 14, 64, 92, '#fdf6e3', 3) + r(28, 14, 64, 15, '#4a7fc0', 3) + p('M36 21.500 H66', 'none', 'stroke="#fff" stroke-width="4"')
+      + [38, 50, 62].map(y => r(35, y, 8, 8, '#fff', 1) + p(`M49 ${y + 4} H84`, 'none', 'stroke="#9a8f86" stroke-width="3"')).join('') + p('M36 42 L39 45 L45 36', 'none', 'stroke="#d8243c" stroke-width="3.5"') + p('M36 94 H62', 'none', 'stroke="#9a8f86" stroke-width="2.5"')),
+    g('rotate(-14 78 88)', e(78, 86, 19, 13, 'none', 'stroke="#d8243c" stroke-width="3.5"') + text(78, 90, 10, '3 VIAS', '#d8243c', '', 28)),
+  ].join('')),
   aposentado: () => idPhoto('#6b5a7a', '#a594b5', [
     p('M10 124 Q14 96 42 90 H78 Q106 96 110 124Z', '#7a9a5c'), p('M60 96 V124', 'none', 'stroke-dasharray="1 9" stroke-width="5"'),
     p('M28 40 Q4 34 6 6 Q18 20 34 22Z M92 40 Q116 34 114 6 Q102 20 86 22Z', '#fff8e6'), human({ skin: '#eabf9c', dark: '#cf9c78', look: false, mouth: '' }), eyes(dot(47, 59, 3) + dot(73, 59, 3)), e(47, 59, 10, 9, 'none'), e(73, 59, 10, 9, 'none'), p('M57 58 H63'),

@@ -1,4 +1,4 @@
-import { criatura } from './helpers.js';
+import { criatura, magia } from './helpers.js';
 
 export const fichas = {
   hidra_ficha: criatura('Hidra', '🐍', 2, 2, 2, { token: true }),
@@ -10,4 +10,5 @@ export const fichas = {
   gosmicula: criatura('Gosmícula', '🫧', 0, 0, 1, { token: true, fine: 'Se espirrar, vira duas.' }),
   caixa: criatura('Caixa', '📦', 0, 0, 1, { token: true, fine: 'Frágil. Este lado para cima. Ou não.' }),
   goblin_ficha: criatura('Goblin', '👺', 0, 1, 1, { token: true, tribe: 'goblin', kw: ['Investida'], fine: 'Chegou correndo. Não sabe para quê.' }),
+  formulario: magia('Formulário', '📄', 1, 'Não faz nada.', { token: true, fine: 'Preencher em três vias. A quarta é para reclamar das três.', play: () => {} }), // da Papelada (contrato A)
 };

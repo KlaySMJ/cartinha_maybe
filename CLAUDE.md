@@ -368,7 +368,7 @@ Relatório: `docs/relatorio-fase-4.md`. Nenhuma regra mudou. Falas dos chefes e 
 Item 3 da Fase 5, pedido e aprovado por K. Tabela em `docs/regras.md`; medição em `docs/ascensao-proposta.md`.
 
 - **Mudou:** B também paga 1 moeda a menos; A põe uma criatura do chefe em campo nas rodadas 5 e 7 (eram três Fãs no Bis); A+ vale nas rodadas 3, 5 e 8 (eram 4 e 8); S tira 3 de vida (eram 2); S+ tira uma opção das duas ofertas de passiva; SSS tira 1 carta em todas as lutas (era +10 de vida no Rodolf) e não soma com A+.
-- **Ids antigos mantidos:** `mao` é a Anomalia, `fas` é a Casa Cheia nova e `final` é o Chefe Promovido, por causa das runs salvas.
+- **Ids antigos mantidos:** `mao` é a Anomalia, `fas` é a Papelada, `plantao` é o Chefe Enfurecido (trocados em 02/01/2027) e `final` é o Chefe Promovido, por causa das runs salvas.
 - **Medição:** lutas vencidas de 87% (F) a 65% (SSS), sem o salto que havia em SS. B e A quase não pesam (menos de 1 ponto, dentro da margem). O Caçador original é o que mais sofre no topo (48%).
 - **Falta:** `npm run treinar` e `npm run classificar`. O pagamento em moedas usa pesos nossos para as regras novas.
 
@@ -601,6 +601,14 @@ Escolha de K para reforçar o Shinobi, que caiu com o primeiro turno sem compra.
 - **Testado e não aplicado:** arma nova herdar ataque e durabilidade da antiga (44%, **recusado por K: muito forte**), herdar só o ataque (36%), no máximo +2 (32%), trocar de arma comprar 1 carta (41%), sofrer 2 a menos ao atacar criaturas (38%), armas iniciais com +1 de durabilidade (27%), +2 de vida (29%), começar com uma Kunai (23%).
 - **Pista que fica:** trocar de arma apaga as melhorias, então a segunda arma encalha na mão (Katana jogada em 17% das vezes).
 - **Simulador:** em casos raros, o jogador simulado repete uma jogada planejada com um alvo que já saiu e para com "Alvo inválido". É defeito de `tools/jogador.mjs`, não do jogo.
+
+## Papelada e Chefe Enfurecido (02/01/2027)
+
+Pedido de K: as regras que punham uma criatura do chefe em campo (Casa Cheia, A; Chefe de Plantão, SS) não davam dificuldade nem graça. **Só no ramo de testes até K escolher a versão.**
+
+- **Papelada (A, id `fas`):** `PAPELADA` Formulários entram no baralho em `mulligan`, depois da troca, para nunca virem na mão inicial. O Formulário é ficha, em `cards/fichas.js`, e aparece nas Neutras do compêndio.
+- **Chefe Enfurecido (SS, id `plantao`):** `enfurece`, em `deaths.js`. A mana máxima não passa de 7. Evento `furia`.
+- **Medição (144 runs por linha, nível rápido, quem perde continua; lutas vencidas, margem de uns 3 pontos):** F 94%; A sozinha 92 antes, 91 agora; SS sozinha 91 antes, 92 agora. Contrato SS inteiro: 77 antes, **69 agora**; com 1 Formulário 74; com as duas regras só da rodada 4 em diante 74. A queda está nas rodadas 2 e 3 (90→72 e 78→58). Pesos: .4 e .35.
 
 ## Depois
 

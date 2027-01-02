@@ -21,7 +21,10 @@
     sapo_ficha: criatura("Sapinho", "🐸", 0, 1, 1, { token: true, fine: "Ontem era guerreiro. Hoje tem um metro de língua." }),
     gosmicula: criatura("Gosmícula", "🫧", 0, 0, 1, { token: true, fine: "Se espirrar, vira duas." }),
     caixa: criatura("Caixa", "📦", 0, 0, 1, { token: true, fine: "Frágil. Este lado para cima. Ou não." }),
-    goblin_ficha: criatura("Goblin", "👺", 0, 1, 1, { token: true, tribe: "goblin", kw: ["Investida"], fine: "Chegou correndo. Não sabe para quê." })
+    goblin_ficha: criatura("Goblin", "👺", 0, 1, 1, { token: true, tribe: "goblin", kw: ["Investida"], fine: "Chegou correndo. Não sabe para quê." }),
+    formulario: magia("Formulário", "📄", 1, "Não faz nada.", { token: true, fine: "Preencher em três vias. A quarta é para reclamar das três.", play: () => {
+    } })
+    // da Papelada (contrato A)
   };
 
   // src/data/cards/neutras.js
@@ -1488,6 +1491,7 @@
       ex_ghost: ["Ghosting Ex", "On discard: summon a 1/1 Lil' Ghost."],
       bff: ["BFF", "On play: discard 1 card. Draw 1 card."],
       textao: ["Wall of Text", "Deal 3 damage to a random enemy. Shuffle 5 random cards from your discard pile into your deck."],
+      formulario: ["Form", "Does nothing."],
       substituto: ["Substitute", ""],
       hidra_ficha: ["Hydra", ""],
       rato_ficha: ["Rat", "On play: gains +1 attack for each other rat on your side."],
@@ -2635,8 +2639,8 @@
       "O chefe começa com 1 carta a mais.": "The boss starts with 1 extra card.",
       "Estoque Baixo": "Low Stock",
       "Loja com 2 opções e 1 moeda a menos.": "Shop with 2 options and 1 less coin.",
-      "Casa Cheia": "Full House",
-      "Chefe já com criatura nas rodadas 5 e 7.": "Boss has a creature on rounds 5 and 7.",
+      "Papelada": "Paperwork",
+      "Em cada luta, 2 Formulários entram no seu baralho.": "Each battle, 2 Forms are added to your deck.",
       "Anomalia": "Anomaly",
       "Cada luta tem um efeito sorteado, que vale para você e para o chefe.": "Each battle has a random effect that applies to both you and the boss.",
       "Anomalia: {0}.": "Anomaly: {0}.",
@@ -2670,8 +2674,10 @@
       "Você começa cada luta com 3 de vida a menos.": "You start each battle with 3 less health.",
       "Treinamento Corrido": "Rushed Training",
       "Cada oferta de passiva mostra 2 opções em vez de 3.": "Each passive offer shows 2 options instead of 3.",
-      "Chefe de Plantão": "Boss on Call",
-      "Da rodada 6 em diante, o chefe começa com uma criatura em campo.": "From round 6 on, the boss starts with a creature in play.",
+      "Chefe Enfurecido": "Enraged Boss",
+      "{0} se enfureceu: comprou 2 cartas e ganhou 1 de mana máxima.": "{0} became enraged: drew 2 cards and gained 1 max mana.",
+      "O chefe se enfureceu!": "The boss is enraged!",
+      "Com metade da vida, o chefe compra 2 cartas e ganha 1 de mana máxima, uma vez por luta.": "At half health, the boss draws 2 cards and gains 1 max mana, once per battle.",
       "1 carta a menos em todas as lutas.": "1 less card in every battle.",
       "Chefe inimigo": "Enemy boss",
       "Seu herói": "Your hero",
@@ -3494,6 +3500,11 @@
       "Quando um Pedregulho dele mata uma criatura, restaura 1 de vida.": "When one of his Boulders kills a creature, restores 1 health.",
       "Uma vez por turno, quando sua arma quebrar, equipe uma Kunai 1/1.": "Once per turn, when your weapon breaks, equip a 1/1 Kunai.",
       "Se um efeito melhorar sua arma e você não tiver uma, equipe uma Kunai 1/1, que já recebe a melhoria. Seu herói sofre 1 de dano a menos ao atacar criaturas com uma arma.": "If an effect upgrades your weapon and you don't have one, equip a 1/1 Kunai, which gets the upgrade right away. Your hero takes 1 less damage when attacking creatures with a weapon.",
+      "O contrato A agora é a Papelada: 2 Formulários entram no seu baralho em toda luta. Eles custam 1 e não fazem nada.": "Contract A is now Paperwork: 2 Forms are added to your deck in every battle. They cost 1 and do nothing.",
+      "O contrato SS agora é o Chefe Enfurecido: uma vez por luta, com metade da vida, o chefe compra 2 cartas e ganha 1 de mana máxima.": "Contract SS is now Enraged Boss: once per battle, at half health, the boss draws 2 cards and gains 1 max mana.",
+      "Nenhum chefe começa mais com criatura em campo por causa do contrato.": "Contracts no longer make any boss start with a creature in play.",
+      "Chefe já com criatura nas rodadas 5 e 7.": "Boss has a creature on rounds 5 and 7.",
+      "Da rodada 6 em diante, o chefe começa com uma criatura em campo.": "From round 6 on, the boss starts with a creature in play.",
       "Classes mais fortes": "Stronger classes",
       "Shinobi: a Kunai agora é 1/2 e dura um ataque a mais. Vale para a passiva Sempre Tem uma Kunai e para a Colecionadora de Kunais.": "Shinobi: the Kunai is now 1/2 and lasts one more attack. This applies to the Always Have a Kunai passive and to the Kunai Collector.",
       "Chefes mais fortes": "Stronger bosses",
@@ -3702,6 +3713,7 @@
       ex_ghost: ["Ex Fantasma", "Al descartar: invoca un Fantasmita 1/1."],
       bff: ["BFF", "Al entrar: descarta 1 carta. Roba 1 carta."],
       textao: ["Testamento", "Inflige 3 de daño a un enemigo aleatorio. Baraja en tu mazo 5 cartas aleatorias de tu descarte."],
+      formulario: ["Formulario", "No hace nada."],
       substituto: ["Suplente", ""],
       hidra_ficha: ["Hidra", ""],
       rato_ficha: ["Rata", "Al entrar: recibe +1 de ataque por cada otra rata de tu lado."],
@@ -4849,8 +4861,8 @@
       "O chefe começa com 1 carta a mais.": "El jefe empieza con 1 carta más.",
       "Estoque Baixo": "Poco Stock",
       "Loja com 2 opções e 1 moeda a menos.": "Tienda con 2 opciones y 1 moneda menos.",
-      "Casa Cheia": "Casa Llena",
-      "Chefe já com criatura nas rodadas 5 e 7.": "Jefe con criatura en las rondas 5 y 7.",
+      "Papelada": "Papeleo",
+      "Em cada luta, 2 Formulários entram no seu baralho.": "En cada combate, 2 Formularios entran en tu mazo.",
       "Anomalia": "Anomalía",
       "Cada luta tem um efeito sorteado, que vale para você e para o chefe.": "Cada combate tiene un efecto al azar que vale para ti y para el jefe.",
       "Anomalia: {0}.": "Anomalía: {0}.",
@@ -4884,8 +4896,10 @@
       "Você começa cada luta com 3 de vida a menos.": "Empiezas cada combate con 3 de vida menos.",
       "Treinamento Corrido": "Capacitación Apurada",
       "Cada oferta de passiva mostra 2 opções em vez de 3.": "Cada oferta de pasiva muestra 2 opciones en vez de 3.",
-      "Chefe de Plantão": "Jefe de Turno",
-      "Da rodada 6 em diante, o chefe começa com uma criatura em campo.": "Desde la ronda 6, el jefe empieza con una criatura en juego.",
+      "Chefe Enfurecido": "Jefe Enfurecido",
+      "{0} se enfureceu: comprou 2 cartas e ganhou 1 de mana máxima.": "{0} se enfureció: robó 2 cartas y ganó 1 de maná máximo.",
+      "O chefe se enfureceu!": "¡El jefe se enfureció!",
+      "Com metade da vida, o chefe compra 2 cartas e ganha 1 de mana máxima, uma vez por luta.": "Con la mitad de la vida, el jefe roba 2 cartas y gana 1 de maná máximo, una vez por combate.",
       "1 carta a menos em todas as lutas.": "1 carta menos en todos los combates.",
       "Chefe inimigo": "Jefe enemigo",
       "Seu herói": "Tu héroe",
@@ -5708,6 +5722,11 @@
       "Quando um Pedregulho dele mata uma criatura, restaura 1 de vida.": "Cuando un Peñasco suyo mata a una criatura, restaura 1 de vida.",
       "Uma vez por turno, quando sua arma quebrar, equipe uma Kunai 1/1.": "Una vez por turno, cuando tu arma se rompa, equipa un Kunai 1/1.",
       "Se um efeito melhorar sua arma e você não tiver uma, equipe uma Kunai 1/1, que já recebe a melhoria. Seu herói sofre 1 de dano a menos ao atacar criaturas com uma arma.": "Si un efecto mejora tu arma y no tienes una, equipa un Kunai 1/1, que ya recibe la mejora. Tu héroe sufre 1 de daño menos al atacar criaturas con un arma.",
+      "O contrato A agora é a Papelada: 2 Formulários entram no seu baralho em toda luta. Eles custam 1 e não fazem nada.": "El contrato A ahora es Papeleo: 2 Formularios entran en tu mazo en cada combate. Cuestan 1 y no hacen nada.",
+      "O contrato SS agora é o Chefe Enfurecido: uma vez por luta, com metade da vida, o chefe compra 2 cartas e ganha 1 de mana máxima.": "El contrato SS ahora es Jefe Enfurecido: una vez por combate, con la mitad de la vida, el jefe roba 2 cartas y gana 1 de maná máximo.",
+      "Nenhum chefe começa mais com criatura em campo por causa do contrato.": "Ningún jefe empieza ya con una criatura en juego por el contrato.",
+      "Chefe já com criatura nas rodadas 5 e 7.": "Jefe con criatura en las rondas 5 y 7.",
+      "Da rodada 6 em diante, o chefe começa com uma criatura em campo.": "Desde la ronda 6, el jefe empieza con una criatura en juego.",
       "Classes mais fortes": "Clases más fuertes",
       "Shinobi: a Kunai agora é 1/2 e dura um ataque a mais. Vale para a passiva Sempre Tem uma Kunai e para a Colecionadora de Kunais.": "Shinobi: el Kunai ahora es 1/2 y dura un ataque más. Vale para la pasiva Siempre Hay un Kunai y para la Coleccionista de Kunais.",
       "Chefes mais fortes": "Jefes más fuertes",
@@ -6823,18 +6842,20 @@
 
   // src/data/contratos.js
   var CLASSES_CONTRATO = ["F", "E", "D", "C", "B", "A", "A+", "S", "S+", "SS", "SSS"];
-  var PLANTAO_ANTES = [5, 7];
+  var PAPELADA = 2;
   var CARACTERISTICAS = {
     vida: { nome: "Chefe Bem Alimentado", texto: "Chefes com +3 de vida.", peso: (r2) => r2 <= 4 ? 0.8 : 0.3 },
     fechado: { nome: "Envelope Lacrado", texto: "Um dos três pacotes vem fechado e mostra só o tipo.", peso: 0.04 },
     carta: { nome: "Mão Extra", texto: "O chefe começa com 1 carta a mais.", peso: 0.15 },
     loja: { nome: "Estoque Baixo", texto: "Loja com 2 opções e 1 moeda a menos.", peso: 0.06, vale: (r2) => r2 > 3 },
-    fas: { nome: "Casa Cheia", texto: "Chefe já com criatura nas rodadas 5 e 7.", peso: (r2) => r2 === 7 ? 0.8 : 0.1, vale: (r2) => PLANTAO_ANTES.includes(r2) },
+    fas: { nome: "Papelada", texto: "Em cada luta, 2 Formulários entram no seu baralho.", peso: 0.4 },
+    // o id é o da regra antiga, por causa das runs salvas
     mao: { nome: "Anomalia", texto: "Cada luta tem um efeito sorteado, que vale para você e para o chefe.", peso: 0.1 },
     // data/anomalias.js. O id é o da regra antiga, por causa das runs salvas
     fragil: { nome: "Plano de Saúde Básico", texto: "Você começa cada luta com 3 de vida a menos.", peso: 0.2 },
     passiva: { nome: "Treinamento Corrido", texto: "Cada oferta de passiva mostra 2 opções em vez de 3.", peso: 0.1, vale: (r2) => r2 > 1 },
-    plantao: { nome: "Chefe de Plantão", texto: "Da rodada 6 em diante, o chefe começa com uma criatura em campo.", peso: 0.35, vale: (r2, lista2) => r2 >= 6 && !(r2 === 7 && lista2.includes("fas")) },
+    plantao: { nome: "Chefe Enfurecido", texto: "Com metade da vida, o chefe compra 2 cartas e ganha 1 de mana máxima, uma vez por luta.", peso: 0.35 },
+    // id antigo também
     final: { nome: "Chefe Promovido", texto: "Cada chefe ganha também a passiva de outro chefe, sorteada.", peso: 0.5 }
     // data/promovidas.js
   };
@@ -6905,6 +6926,21 @@
 
   // src/data/notas.js
   var NOTAS = [{
+    dia: "2027-01-02",
+    novidades: [
+      ["Regras da luta", [
+        "O contrato A agora é a Papelada: 2 Formulários entram no seu baralho em toda luta. Eles custam 1 e não fazem nada.",
+        "O contrato SS agora é o Chefe Enfurecido: uma vez por luta, com metade da vida, o chefe compra 2 cartas e ganha 1 de mana máxima.",
+        "Nenhum chefe começa mais com criatura em campo por causa do contrato."
+      ]]
+    ],
+    cartas: {},
+    passivas: {},
+    contrato: {
+      fas: { texto: "Chefe já com criatura nas rodadas 5 e 7." },
+      plantao: { texto: "Da rodada 6 em diante, o chefe começa com uma criatura em campo." }
+    }
+  }, {
     dia: "2027-01-01",
     novidades: [
       ["Regras da luta", [
@@ -8721,7 +8757,18 @@
     if (b2.sides.player.hp <= 0) finish(b2, "enemy", "vida");
     else if (b2.sides.enemy.hp <= 0 && rise(b2)) return;
     else if (b2.sides.enemy.hp <= 0) finish(b2, "player", "vida");
-    else partem(b2);
+    else {
+      partem(b2);
+      enfurece(b2);
+    }
+  }
+  function enfurece(b2) {
+    const e2 = b2.sides.enemy;
+    if (!b2.regras?.includes("plantao") || e2.once.furia || e2.hp > Math.floor(e2.maxHp / 2)) return;
+    e2.once.furia = true;
+    e2.maxMana = Math.min(MAX_MANA, e2.maxMana + 1);
+    emit(b2, "furia", {}, t("{0} se enfureceu: comprou 2 cartas e ganhou 1 de mana máxima.", e2.name));
+    draw(b2, "enemy", 2);
   }
   function partem(b2) {
     const e2 = b2.sides.enemy, aviso = e2.passives.map((id) => PASSIVES[id].crown).find(Boolean);
@@ -10064,24 +10111,12 @@
     const out = p2.hand.filter((c) => uids2.includes(c.uid));
     p2.hand = p2.hand.filter((c) => !uids2.includes(c.uid));
     p2.hand.push(...p2.deck.splice(0, out.length));
-    p2.deck = shuffle(b2, [...p2.deck, ...out]);
+    p2.deck = shuffle(b2, [...p2.deck, ...out, ...b2.regras?.includes("fas") ? Array.from({ length: PAPELADA }, () => ({ uid: b2.nextUid++, id: "formulario" })) : []]);
     b2.phase = "main";
     emit(b2, "deal");
     if (b2.anomalia) emit(b2, "anomalia", { abre: true }, t("Anomalia: {0}.", anomalia(b2).nome));
     for (const s of ["player", "enemy"]) for (const id of b2.sides[s].passives) PASSIVES[id].onBattleStart?.(ctx(b2, s));
-    const r2 = ENEMIES[b2.enemyId].round;
-    if (b2.regras?.includes("plantao") && r2 >= 6 || b2.regras?.includes("fas") && PLANTAO_ANTES.includes(r2)) dePlantao(b2);
     startTurn(b2, "player");
-  }
-  function dePlantao(b2) {
-    const { deck } = b2.sides.enemy, i = deck.findIndex((c) => {
-      const d = CARDS[c.id];
-      return d.type === "criatura" && d.cost <= 3 && !d.tribute;
-    });
-    if (i >= 0) {
-      const [card] = deck.splice(i, 1);
-      summon(b2, "enemy", card.id, { card });
-    }
   }
 
   // src/engine/ai/index.js
@@ -13241,6 +13276,11 @@ ${caixas}<path d="M88 288q14-26 24-6t24-4 26 0 30-4" fill="none" stroke="#3d4aa8
 
   // src/ui/art/characters/neutras.js
   var neutras2 = {
+    formulario: () => prop("#5f6b7a", "#77859a", [
+      g("rotate(9 60 62)", r(30, 14, 62, 90, "#d9cfb8", 3)),
+      g("rotate(-5 60 62)", r(28, 14, 64, 92, "#fdf6e3", 3) + r(28, 14, 64, 15, "#4a7fc0", 3) + p("M36 21.500 H66", "none", 'stroke="#fff" stroke-width="4"') + [38, 50, 62].map((y) => r(35, y, 8, 8, "#fff", 1) + p(`M49 ${y + 4} H84`, "none", 'stroke="#9a8f86" stroke-width="3"')).join("") + p("M36 42 L39 45 L45 36", "none", 'stroke="#d8243c" stroke-width="3.5"') + p("M36 94 H62", "none", 'stroke="#9a8f86" stroke-width="2.5"')),
+      g("rotate(-14 78 88)", e(78, 86, 19, 13, "none", 'stroke="#d8243c" stroke-width="3.5"') + text(78, 90, 10, "3 VIAS", "#d8243c", "", 28))
+    ].join("")),
     aposentado: () => idPhoto("#6b5a7a", "#a594b5", [
       p("M10 124 Q14 96 42 90 H78 Q106 96 110 124Z", "#7a9a5c"),
       p("M60 96 V124", "none", 'stroke-dasharray="1 9" stroke-width="5"'),
@@ -18878,6 +18918,16 @@ ${runs ? "" : `<p>${t("Sua ficha está em branco. Termine uma run e ela começa 
       an2($2("#rival .figc"), [{ transform: "none" }, { transform: "translateY(18px) scale(1.14)", offset: 0.35 }, { transform: "translateY(6px) scale(1.04)", offset: 0.6 }, { transform: "none" }], { duration: 760 });
       await faixa(ev.texto, 1100);
     },
+    // Chefe Enfurecido: o retrato treme e avança, com uma faixa.
+    async furia(ev) {
+      som("dano_heroi");
+      treme2(8);
+      desenha(ev.snap);
+      papeis2(960, 60, ["#ff5a3c", "#ffb03a", "#c8283c"], 14);
+      usaHab();
+      an2($2("#rival .figc"), [{ transform: "none" }, { transform: "translateY(18px) scale(1.14)", offset: 0.35 }, { transform: "translateY(6px) scale(1.04)", offset: 0.6 }, { transform: "none" }], { duration: 760 });
+      await faixa(t("O chefe se enfureceu!"), 1100);
+    },
     // A falsa vitória: ele cai, tudo para, o "Quitado" começa a descer e o javali quebra a tela.
     async fall(ev) {
       desenha(ev.snap);
@@ -19741,7 +19791,7 @@ ${liberou3 ? `<div class="liberou fim"><b>${t("Baralho liberado: {0}", CLASSES[r
   function gruposDe(aba3) {
     if (aba3 === "inimigas") return Array.from({ length: LAST_ROUND }, (_, i) => [t("Rodada {0}", i + 1), Object.keys(ENEMIES).filter((id) => ENEMIES[id].round === i + 1)]);
     const todas4 = Object.keys(CARDS);
-    if (aba3 === "neutras") return [[t("Neutras"), semFicha(todas4.filter((id) => CARDS[id].arch === "neutra"))]];
+    if (aba3 === "neutras") return [[t("Neutras"), semFicha(todas4.filter((id) => CARDS[id].arch === "neutra" || id === "formulario"))]];
     const C = CLASSES[aba3], fichas2 = FICHAS[aba3], x = { novas: TESTE || liberado(aba3), terceiras: TESTE || tem3(aba3) }, solto = (id) => liberada(x, CARDS[id]);
     return [[t("Iniciais"), semFicha([...new Set(C.deck)])], ...["novo", "terceiro"].filter((k) => C[k] && x[k === "novo" ? "novas" : "terceiras"]).map((k) => [C[k].name, semFicha([...new Set(C[k].deck)])]), ...Object.entries(C.archetypes).filter(([k]) => tipoLiberado(x, C, k)).map(([k, n]) => [n, semFicha(todas4.filter((id) => CARDS[id].arch === k && !C.deck.includes(id) && !CARDS[id].inicial && !CARDS[id].token && solto(id)))]), ...[[t("Especiais ★"), semFicha(todas4.filter((id) => CARDS[id].special === aba3 && solto(id)))]].filter(([, l2]) => l2.length), [t("Fichas"), fichas2.filter((id) => solto(id) && (x.novas || !CARDS[id].novo))]];
   }
